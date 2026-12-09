@@ -220,10 +220,11 @@
   #fcstrip b { color:#f5b921; letter-spacing:1px; }
   #fcstrip .glance { margin-left:auto; text-align:right; }
   /* flights scene */
-  #flwrap { padding:96px 40px 30px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
+  #flwrap { padding:78px 40px 24px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #flmain { display:flex; gap:18px; flex:1; min-height:0; }
-  #flgrid { display:flex; flex-direction:column; gap:12px; flex:1; min-width:0; }
-  .flcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:16px 22px; display:flex; flex-direction:row; align-items:center; gap:20px; }
+  #flgrid { display:flex; flex-direction:column; gap:10px; flex:1; min-width:0; overflow:hidden; }
+  #flgrid .flcard { flex:1 1 0; min-height:0; }
+  .flcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:12px 20px; display:flex; flex-direction:row; align-items:center; gap:20px; }
   .flcard .code { font-size:64px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1; }
   .flcard .city { font-size:25px; color:#9fc2e8; margin-top:8px; }
   .flcard .stat { margin-top:auto; font-size:27px; font-weight:800; line-height:1.3; }
@@ -231,12 +232,12 @@
   .flcard .stat.bad { color:#f87171; }
   .flcard .reason { font-size:22px; color:#cfe2f5; margin-top:8px; line-height:1.35; }
   .flcard.delayed { border-color:rgba(248,113,113,.55); }
-  #flfoot { margin-top:18px; font-size:20px; color:#8fb8e8; }
+  #flfoot { margin-top:10px; font-size:18px; color:#8fb8e8; }
   /* flights board upgrade — getting-there side + status minimap */
   .flmain2 { min-width:295px; flex:none; }
-  #flgrid .flcard .code { font-size:46px; }
+  #flgrid .flcard .code { font-size:42px; }
   #flgrid .flcard .city { font-size:23px; }
-  #flgrid .flcard .stat { margin-top:10px; font-size:25px; }
+  #flgrid .flcard .stat { margin-top:6px; font-size:25px; }
   #flgrid .flcard .reason { font-size:20px; }
   .flside { margin-left:auto; text-align:right; display:flex; flex-direction:column; gap:6px; justify-content:center; min-width:0; }
   .fldrive { font-size:21px; color:#eaf2fb; font-weight:700; }
@@ -279,7 +280,7 @@
   /* NOW / Next Hours panels — city rotation crossfade (lockstep) */
   #nowpanel, #hourspanel { transition:opacity .32s ease; }
   #nowpanel.xfade, #hourspanel.xfade { opacity:0; }
-  #day5block { transition:opacity .32s ease; border-top:1px solid rgba(159,194,232,.18); margin-top:10px; padding-top:8px; }
+  #day5block { transition:opacity .32s ease; border-top:1px solid rgba(159,194,232,.18); margin-top:7px; padding-top:6px; }
   #day5block.xfade { opacity:0; }
   #day5title { font-size:17px; letter-spacing:2.5px; color:#9fc2e8; font-weight:700; text-transform:uppercase; margin-bottom:2px; }
   /* NOW panel — animated sky keyed to the displayed city's condition */
@@ -320,8 +321,8 @@
   .d5 { text-align:center; }
   .d5d { font-size:16px; color:#9fc2e8; letter-spacing:1px; }
   .d5t { font-size:19px; color:#fff; } .d5t span { color:#8fb8e8; }
-  .d5 .wxi { width:30px; height:30px; }
-  #hours .wxi { width:30px; height:30px; }
+  .d5 .wxi { width:26px; height:26px; }
+  #hours .wxi { width:26px; height:26px; }
   #nowtemp { font-size:80px; }
   #alertlist { max-height:118px; }
   #hours .hr { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*90ms); }
@@ -403,17 +404,18 @@
   .panel { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-radius:16px; padding:13px 20px; }
   .panel h3 { font-size:21px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:8px; }
   #nowtemp { font-size:102px; font-weight:800; line-height:.95; color:#fff; }
-  #nowcond { font-size:32px; color:#f5b921; font-weight:700; }
-  .nowgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px 18px; margin-top:10px; font-size:21px; color:#cfe2f5; }
+  #nowcond { font-size:28px; color:#f5b921; font-weight:700; }
+  .nowgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px 14px; margin-top:10px; font-size:20px; color:#cfe2f5; }
   .nowgrid b { color:#fff; float:right; font-variant-numeric:tabular-nums; }
-  #hours { display:flex; justify-content:space-between; margin-top:6px; }
+  #hours { display:flex; justify-content:space-between; margin-top:2px; }
   .hr { text-align:center; }
   .hr .ht { font-size:18px; color:#9fc2e8; }
   .hr .hi2 { font-size:27px; font-weight:800; color:#fff; }
   .hr .hp { font-size:17px; color:#7fd0ff; }
   #alertpanel { border-color:rgba(245,185,33,.4); }
   #alertpanel.ok h3 { color:#7fe2a0; }
-  #alertlist { font-size:24px; line-height:1.35; color:#fff; max-height:168px; overflow:hidden; }
+  #alertpanel h3 { font-size:20px; letter-spacing:2px; white-space:nowrap; }
+  #alertlist { font-size:24px; line-height:1.35; color:#fff; max-height:118px; overflow:hidden; }
   #alertlist .none { color:#7fe2a0; font-weight:700; }
   .al { padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); }
   .al b { color:#ffb3ab; }
@@ -428,7 +430,7 @@
   /* rail sponsor zone (rotating cards) — fixed slot: the card can never
      grow past its space or collide with the alerts panel / crawl */
   #sponsorzone { margin-top:auto; flex:none; }
-  #sponsorzone .szlabel { font-size:19px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:8px; }
+  #sponsorzone .szlabel { font-size:17px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:5px; }
   #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:opacity .6s ease; background:#fff; color:#12233c; }
   #railcard > div { min-width:0; }
@@ -1747,7 +1749,7 @@ function renderFlMap(list){
     if(a.code!=='GPT') routes+=`<path class="flroute" d="M${PX(g.lon).toFixed(0)} ${PY(g.lat).toFixed(0)} Q${((PX(g.lon)+PX(apt.lon))/2).toFixed(0)} ${((PY(g.lat)+PY(apt.lat))/2-26).toFixed(0)} ${PX(apt.lon).toFixed(0)} ${PY(apt.lat).toFixed(0)}"/>`;
     pins+=`<circle class="flping${a.delayed?' bad':''}" cx="${PX(apt.lon).toFixed(0)}" cy="${PY(apt.lat).toFixed(0)}" r="14" fill="${col}"/>`+
           `<circle cx="${PX(apt.lon).toFixed(0)}" cy="${PY(apt.lat).toFixed(0)}" r="10" fill="${col}" stroke="#071426" stroke-width="3"/>`+
-          `<text class="flplab" x="${PX(apt.lon).toFixed(0)}" y="${(PY(apt.lat)+32).toFixed(0)}">${a.code}</text>`;
+          `<text class="flplab" x="${PX(apt.lon).toFixed(0)}" y="${(a.code==='MOB' ? PY(apt.lat)-20 : PY(apt.lat)+32).toFixed(0)}">${a.code}</text>`;
   }
   el.innerHTML=`<div class="flmtitle">GETTING THERE — FROM GULFPORT</div><svg id="flsvg" viewBox="0 0 620 470"><path d="${coast}" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".65"/>${routes}`+
     `<text class="flwater" x="300" y="392">MISSISSIPPI SOUND</text><text class="flwater" x="330" y="430">GULF OF MEXICO</text>${pins}`+
