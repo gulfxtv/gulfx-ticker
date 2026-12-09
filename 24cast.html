@@ -534,10 +534,6 @@
   #qrbox { background:#fff; border-radius:18px; padding:16px 16px 11px; text-align:center; flex:none; box-shadow:0 14px 44px rgba(0,0,0,.45); }
   #qrbox img { width:188px; height:188px; display:block; }
   #qrlabel { color:#0a1c33; font-weight:800; letter-spacing:2px; font-size:21px; margin-top:9px; }
-  /* promo video scene */
-  #scene-promo { background:radial-gradient(900px 620px at 50% 30%, #1c1030, #06060f); }
-  #promowrap { position:absolute; inset:0; z-index:1; }
-  #promovid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* coast check video scenes */
   #scene-ccmorning, #scene-ccevening { background:#000; }
   .ccwrap { position:absolute; inset:0; z-index:1; }
@@ -847,10 +843,6 @@
           </div>
         </div>
       </div>
-      <div class="scene" id="scene-promo">
-        <div class="tag">SOUND OF THE COAST <b>&bull; MAY 15–16, 2027</b></div>
-        <div id="promowrap"><video id="promovid" playsinline preload="auto" src="sotc-promo-1080.mp4"></video></div>
-      </div>
       <div class="scene" id="scene-ccmorning">
         <div class="tag" id="cccardm">MORNING COAST CHECK</div>
         <div class="ccwrap"><video class="ccvid" id="ccvidm" playsinline preload="metadata" src="coastcheck-morning.mp4"></video></div>
@@ -1080,7 +1072,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1105,7 +1097,7 @@ function refreshRotScenes(){
     const add=[];
     if(ccFresh('morning')) add.push('scene-ccmorning');
     if(ccFresh('evening')) add.push('scene-ccevening');
-    if(add.length) list.splice(list.indexOf('scene-promo')+1, 0, ...add);
+    if(add.length) list.splice(list.indexOf('scene-countdown')+1, 0, ...add);
   }
   rotScenes=list;
 }
@@ -1193,7 +1185,6 @@ const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c==
 function showScene(id){
   scenes.concat(CC_SCENES).concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
   document.body.classList.toggle('fcfull', id==='scene-forecast');
-  const _pv=$('promovid'); if(_pv && id!=='scene-promo') _pv.pause();
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
@@ -1210,7 +1201,6 @@ function showScene(id){
   if(id==='scene-safety') safetyEnter();
   if(id==='scene-evac') drawEvac();
   if(id==='scene-beacon') playEnter('scene-beacon');
-  if(id==='scene-promo') promoEnter();
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -2907,21 +2897,6 @@ function ccEnter(ed){
   const set=()=>{ holdUntil=Date.now()+(v.duration||120)*1000+700; };
   if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata', set, { once:true });
   v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+1200); };
-  v.muted=false; v.volume=1;
-  const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
-}
-/* promo video — plays from the top on entry; the rotation holds
-   until the video's real duration elapses */
-function promoEnter(){
-  const v=$('promovid'); if(!v) return;
-  try{ v.currentTime=0; }catch(e){}
-  const set=()=>{ holdUntil=Date.now()+(v.duration||49)*1000+700; };
-  if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata', set, { once:true });
-  /* play WITH SOUND (OBS Browser Source allows audio autoplay; the
-     audio routes when "Control audio via OBS" is enabled on the
-     source). If the browser rejects unmuted play, fall back to
-     muted so the picture never stalls; unmuted is retried on the
-     next scene entry (promoEnter runs per entry). */
   v.muted=false; v.volume=1;
   const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
 }
