@@ -43,6 +43,15 @@
   #incidents.ok { background:rgba(6,32,20,.85); border-top-color:#22c55e; }
   #incidents b { color:#ffd9d4; letter-spacing:1px; }
   #incidents.ok b { color:#7fe2a0; }
+  /* 3D traffic map scene */
+  #map3d { position:absolute; inset:0; background:#0a1e38; }
+  #map3d .maplibregl-canvas { outline:none; }
+  #maplabel { position:absolute; left:28px; bottom:26px; z-index:5; background:rgba(4,12,24,.85); border-left:6px solid #38bdf8;
+              padding:12px 22px; font-size:30px; font-weight:800; letter-spacing:2px; color:#fff; }
+  #maplabel b { color:#38bdf8; }
+  #maplegend { position:absolute; right:24px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-radius:12px;
+               padding:14px 18px; font-size:21px; line-height:1.5; color:#eaf2fb; }
+  #maplegend .sw { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:10px; vertical-align:-2px; border:2px solid #fff; }
   /* forecast scene */
   #fcwrap { padding:96px 34px 30px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); }
   #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:16px; height:100%; }
@@ -114,6 +123,8 @@
   .dot.on { background:#f5b921; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 </head>
 <body>
 <div id="stage">
@@ -148,13 +159,19 @@
           <div id="incidents" class="ok"><b>COAST INCIDENTS</b> &nbsp;Loading…</div>
         </div>
       </div>
+      <div class="scene" id="scene-map">
+        <div class="tag">3D TRAFFIC MAP <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div id="map3d"></div>
+        <div id="maplegend"><span class="sw" style="background:#38bdf8"></span>MDOT camera<br><span class="sw" style="background:#ef4444"></span>Incident</div>
+        <div id="maplabel">MISSISSIPPI GULF COAST</div>
+      </div>
       <div class="scene" id="scene-sponsor">
         <div id="spwrap">
           <div class="sp-kicker">Storm Viper Weather is brought to you by</div>
           <div id="spbody"></div>
         </div>
       </div>
-      <div id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
     </div>
     <div id="rail">
       <div class="panel"><h3>Now — Gulfport</h3>
@@ -251,13 +268,14 @@ function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'
   $('clock').textContent=`${h}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} ${ap}`;
   $('dateline').textContent=d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}); }
 tickClock(); setInterval(tickClock,1000);
-/* scene rotation — radar → forecast → marine → traffic → sponsor */
-const scenes=['scene-radar','scene-forecast','scene-marine','scene-traffic','scene-sponsor']; let cur=0;
+/* scene rotation — radar → forecast → marine → traffic cams → 3D map → sponsor */
+const scenes=['scene-radar','scene-forecast','scene-marine','scene-traffic','scene-map','scene-sponsor']; let cur=0;
 setInterval(()=>{ cur=(cur+1)%scenes.length;
   if(scenes[cur]==='scene-sponsor') renderSponsorScene();
   scenes.forEach((s,i)=>$(s).classList.toggle('on',i===cur));
   document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
-  if(scenes[cur]==='scene-traffic') trafficEnter(); else trafficLeave(); },20000);
+  if(scenes[cur]==='scene-traffic') trafficEnter(); else trafficLeave();
+  if(scenes[cur]==='scene-map') mapEnter(); else mapLeave(); },20000);
 /* weather */
 async function loadWx(){
   try{
@@ -442,6 +460,70 @@ async function loadIncidents(){
     el.className='';
     el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;'+alerts.map(a=>camEsc(a.title)).join(' &nbsp;///&nbsp; ');
   }catch(e){ el.className='ok'; el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;—'; }
+}
+/* =====================================================================
+   3D TRAFFIC MAP — MapLibre GL + OpenFreeMap vector tiles (free, no
+   key; liberty style ships a building-3d fill-extrusion layer).
+   Camera sites baked in at build time (CAMS_GEO, lat/lon per site);
+   incidents are fetched live from traffic-data.json on each visit.
+   Cinematic fly-to cycle between Coast hotspots while the scene is
+   up; timers stop when the scene is hidden.
+   ===================================================================== */
+const CAMS_GEO=[{"lat":30.42425,"lon":-89.13663,"title":"I-10 at Canal Rd"},{"lat":30.44938,"lon":-88.93429,"title":"I-10 at Cedar Lake Rd"},{"lat":30.41702,"lon":-89.19153,"title":"I-10 at County Farm Rd"},{"lat":30.43487,"lon":-88.656,"title":"I-10 at Gautier Vancleave Rd"},{"lat":30.45385,"lon":-88.89166,"title":"I-10 at Lamey Bridge"},{"lat":30.454,"lon":-88.87495,"title":"I-10 at MM 48"},{"lat":30.4541,"lon":-88.86005,"title":"I-10 at MM 49"},{"lat":30.45434,"lon":-88.82422,"title":"I-10 at MM 51"},{"lat":30.45901,"lon":-88.78896,"title":"I-10 at MM 53"},{"lat":30.44693,"lon":-88.74645,"title":"I-10 at MM 56"},{"lat":30.44623,"lon":-88.73117,"title":"I-10 at MM 57"},{"lat":30.4356,"lon":-88.70114,"title":"I-10 at MM 59"},{"lat":30.43185,"lon":-88.68528,"title":"I-10 at MM 60"},{"lat":30.43353,"lon":-88.66929,"title":"I-10 at MM 60.5"},{"lat":30.45672,"lon":-88.48335,"title":"I-10 at MM 72"},{"lat":30.44157,"lon":-88.71739,"title":"I-10 at MS 57 - Ocean Springs"},{"lat":30.35831,"lon":-89.42331,"title":"I-10 at MS 603"},{"lat":30.44435,"lon":-89.03118,"title":"I-10 at MS 605"},{"lat":30.45421,"lon":-88.84291,"title":"I-10 at MS 609 - Ocean Springs"},{"lat":30.43922,"lon":-88.54405,"title":"I-10 at MS 613"},{"lat":30.44179,"lon":-88.52873,"title":"I-10 at MS 63"},{"lat":30.46128,"lon":-88.43422,"title":"I-10 at MS Welcome Center"},{"lat":30.43822,"lon":-88.55478,"title":"I-10 at Pascagoula River Bridge (East)"},{"lat":30.43777,"lon":-88.61382,"title":"I-10 at Pascagoula River Bridge (West)"},{"lat":30.40469,"lon":-88.89458,"title":"I-110 at Division St"},{"lat":30.4467,"lon":-88.895,"title":"I-110 at Popps Ferry"},{"lat":30.42997,"lon":-88.89483,"title":"I-110 at Rodriguez St"},{"lat":30.47779,"lon":-89.67934,"title":"I-59 at LA Stateline - Picayune"},{"lat":30.51763,"lon":-89.6635,"title":"I-59 at MS 43S"},{"lat":30.36406,"lon":-88.57109,"title":"Ingalls Shipyard"},{"lat":30.54307,"lon":-89.65441,"title":"MS 43 at Highland Pkwy"},{"lat":30.51764,"lon":-89.66214,"title":"MS 43 at I-59 NB Ramp"},{"lat":30.51764,"lon":-89.66493,"title":"MS 43 at I-59 SB Ramp"},{"lat":30.51762,"lon":-89.65778,"title":"MS 43 to I-59"},{"lat":30.4292,"lon":-88.7153,"title":"MS 57 at Linda Lee"},{"lat":30.31189,"lon":-89.38657,"title":"MS 603 North of US 90"},{"lat":30.43555,"lon":-88.83041,"title":"MS 609 at Ponce De Leon"},{"lat":30.38678,"lon":-88.50328,"title":"MS 611 to US 90"},{"lat":30.39914,"lon":-88.50935,"title":"MS 63 at Frederick St"},{"lat":30.40718,"lon":-88.51037,"title":"MS 63 at Grierson St"},{"lat":30.45555,"lon":-88.53271,"title":"MS 63 at Old Saracennia Rd"},{"lat":30.47,"lon":-88.90813,"title":"MS 67 at Lickskillet Rd"},{"lat":30.35482,"lon":-88.54848,"title":"Market St at Ingalls Ave"},{"lat":30.52675,"lon":-89.67965,"title":"US 11 at 2nd St"},{"lat":30.51826,"lon":-89.6818,"title":"US 11 at Bruce St"},{"lat":30.55274,"lon":-89.66667,"title":"US 11 at Highland Pkwy"},{"lat":30.56186,"lon":-89.66449,"title":"US 11 at Lakeshore Dr"},{"lat":30.54573,"lon":-89.66931,"title":"US 11 at MS 43N"},{"lat":30.51707,"lon":-89.68215,"title":"US 11 at MS 43S"},{"lat":30.38402,"lon":-89.09312,"title":"US 49 at 28th St"},{"lat":30.44949,"lon":-89.09937,"title":"US 49 at Dedeaux Rd"},{"lat":30.50005,"lon":-89.1067,"title":"US 49 at MS 53"},{"lat":30.65909,"lon":-89.13392,"title":"US 49 at MS 67"},{"lat":30.51755,"lon":-89.10846,"title":"US 49 at School Rd"},{"lat":30.36572,"lon":-89.09273,"title":"US 49 at US 90"},{"lat":30.3032,"lon":-89.38672,"title":"US 90 West of MS 603"},{"lat":30.37126,"lon":-88.53901,"title":"US 90 at 14th St"},{"lat":30.30856,"lon":-89.37102,"title":"US 90 at Arnold St"},{"lat":30.31206,"lon":-89.28677,"title":"US 90 at Bayview St"},{"lat":30.31944,"lon":-89.32356,"title":"US 90 at Beach Blvd"},{"lat":30.3914,"lon":-88.97276,"title":"US 90 at Beauvior - Biloxi"},{"lat":30.40018,"lon":-88.49205,"title":"US 90 at Chevron Dr"},{"lat":30.37887,"lon":-88.52567,"title":"US 90 at Chicot Rd"},{"lat":30.34674,"lon":-89.143,"title":"US 90 at Cleveland Ave"},{"lat":30.37852,"lon":-89.04398,"title":"US 90 at Courthouse Rd"},{"lat":30.38801,"lon":-89.00121,"title":"US 90 at Debuys Rd - Gulfport"},{"lat":30.31976,"lon":-89.33739,"title":"US 90 at Dunbar"},{"lat":30.39193,"lon":-88.65178,"title":"US 90 at Gautier Vancleave Rd"},{"lat":30.39416,"lon":-88.89425,"title":"US 90 at I-110"},{"lat":30.40243,"lon":-88.71953,"title":"US 90 at MS 57"},{"lat":30.30604,"lon":-89.37837,"title":"US 90 at MS 603"},{"lat":30.38215,"lon":-89.02685,"title":"US 90 at MS 605"},{"lat":30.3921,"lon":-88.50482,"title":"US 90 at MS 63 NB Ramp"},{"lat":30.39022,"lon":-88.50772,"title":"US 90 at MS 63 SB Ramp"},{"lat":30.31695,"lon":-89.34645,"title":"US 90 at Main St (Bay St. Louis)"},{"lat":30.39281,"lon":-88.8856,"title":"US 90 at Main St (Biloxi)"},{"lat":30.37087,"lon":-88.54858,"title":"US 90 at Market St (Pascagoula)"},{"lat":30.31382,"lon":-89.24648,"title":"US 90 at Market St (Pass Christian)"},{"lat":30.37099,"lon":-88.55519,"title":"US 90 at Pascagoula River Bridge East"},{"lat":30.39448,"lon":-88.90182,"title":"US 90 at Porter St"},{"lat":30.39361,"lon":-88.93846,"title":"US 90 at Rodenburg Ave"},{"lat":30.39361,"lon":-88.9471,"title":"US 90 at Veterans Ave"},{"lat":30.29956,"lon":-89.39748,"title":"US 90 at Waveland Ave"},{"lat":30.38398,"lon":-88.51759,"title":"US 90 to MS 63"}];
+const HOTSPOTS=[
+  { name:'GULFPORT <b>• I-10 / US 49</b>', c:[-89.13,30.42], z:14.5, pitch:60 },
+  { name:'BILOXI <b>• I-110 / US 90</b>', c:[-89.02,30.40], z:14.5, pitch:60 },
+  { name:'OCEAN SPRINGS', c:[-88.83,30.41], z:14, pitch:58 },
+  { name:'BAY ST. LOUIS', c:[-89.33,30.31], z:14, pitch:58 },
+  { name:'MISSISSIPPI GULF COAST', c:[-89.09,30.36], z:10.8, pitch:45 }
+];
+let map3d=null, mapTimer=null, mapSpot=0, mapActive=false, mapReady=false;
+function initMap(){
+  if(map3d || !window.maplibregl) return;
+  map3d=new maplibregl.Map({ container:'map3d', style:'https://tiles.openfreemap.org/styles/liberty',
+    center:[-89.09,30.36], zoom:10.8, pitch:45, bearing:0,
+    attributionControl:false, interactive:false, fadeDuration:0 });
+  map3d.on('load', ()=>{ mapReady=true;
+    if(map3d.getLayer('building-3d')) map3d.setLayoutProperty('building-3d','visibility','visible');
+    map3d.addSource('cams',{ type:'geojson', data:{ type:'FeatureCollection',
+      features:CAMS_GEO.map(g=>({ type:'Feature', geometry:{ type:'Point', coordinates:[g.lon,g.lat] }, properties:{ title:g.title } })) } });
+    map3d.addLayer({ id:'cams-circle', type:'circle', source:'cams',
+      paint:{ 'circle-radius':7, 'circle-color':'#38bdf8', 'circle-stroke-color':'#ffffff', 'circle-stroke-width':2 } });
+    map3d.addSource('incs',{ type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+    map3d.addLayer({ id:'incs-circle', type:'circle', source:'incs',
+      paint:{ 'circle-radius':11, 'circle-color':'#ef4444', 'circle-stroke-color':'#ffffff', 'circle-stroke-width':2.5 } });
+    map3d.addLayer({ id:'incs-label', type:'symbol', source:'incs',
+      layout:{ 'text-field':'⚠', 'text-size':14, 'text-allow-overlap':true }, paint:{ 'text-color':'#ffffff' } });
+    refreshMapIncidents();
+    if(mapActive) mapFly();
+  });
+}
+async function refreshMapIncidents(){
+  if(!map3d || !mapReady) return;
+  try{
+    const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
+    const feats=(j.alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ type:'Feature',
+      geometry:{ type:'Point', coordinates:[a.lon,a.lat] }, properties:{ title:a.title } }));
+    const src=map3d.getSource('incs'); if(src) src.setData({ type:'FeatureCollection', features:feats });
+  }catch(e){}
+}
+function mapFly(){
+  if(!mapActive || !map3d || !mapReady) return;
+  const h=HOTSPOTS[mapSpot % HOTSPOTS.length]; mapSpot++;
+  $('maplabel').innerHTML=h.name;
+  map3d.flyTo({ center:h.c, zoom:h.z, pitch:h.pitch, bearing:(mapSpot*24)%360, duration:6500, essential:true });
+  mapTimer=setTimeout(mapFly, 10500);
+}
+function mapEnter(){
+  mapActive=true; initMap();
+  if(!map3d) return;
+  map3d.resize(); refreshMapIncidents();
+  if(mapReady) mapFly();
+}
+function mapLeave(){
+  mapActive=false;
+  if(mapTimer){ clearTimeout(mapTimer); mapTimer=null; }
+  if(map3d) map3d.stop();
 }
 /* radar refresh */
 setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
