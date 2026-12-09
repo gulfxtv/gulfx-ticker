@@ -1204,7 +1204,7 @@ const CITIES=[
   { name:'PASCAGOULA',    lat:30.3509,  lon:-88.5565, keys:['pascagoula','moss point'] },
   { name:'WIGGINS',       lat:30.8585,  lon:-89.1359, keys:['wiggins'] },
   { name:'LUCEDALE',      lat:30.9252,  lon:-88.8903, keys:['lucedale'] },
-  { name:'POPLARVILLE',   lat:30.7085,  lon:-89.5337, keys:['poplarville'] },
+  { name:'POPLARVILLE',   lat:30.8401,  lon:-89.5342, keys:['poplarville'] },
   { name:'HATTIESBURG',   lat:31.3271,  lon:-89.2903, keys:['hattiesburg'] }
 ];
 let cityWx={};
@@ -1573,10 +1573,8 @@ function expandText(s){
   return s.replace(/BAYSTLTOKEN/g, 'Bay St. Louis');
 }
 function incidentLabel(a){
-  const txt=((a.title||'')+' '+(a.detail||'')).toLowerCase();
   let city=null;
-  for(const c of CITIES){ if(c.keys.some(k=>txt.includes(k))){ city=c; break; } }
-  if(!city){ let bd=1e9; for(const c of CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; city=c; } } }
+  { let bd=1e9; for(const c of CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; city=c; } } }
   const road=((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||'';
   const lanes=a.lanes||''; let dir='';
   if(/both directions/i.test(lanes)) dir='BOTH DIRS';
@@ -1607,7 +1605,7 @@ function updateIncPopups(){
   let show, hidden=0;
   if(mapRegional){
     show=list.slice().sort((x,y)=>sevRank(x)-sevRank(y));
-    hidden=Math.max(0, show.length-8); show=show.slice(0,8);
+    hidden=Math.max(0, show.length-6); show=show.slice(0,6);
   } else {
     const scored=list.map(a=>({ a, d:Math.hypot(a.lat-mapCenter[1],(a.lon-mapCenter[0])*1.15) }))
                      .sort((x,y)=> sevRank(x.a)-sevRank(y.a) || x.d-y.d);
@@ -1788,7 +1786,7 @@ function hideIncBig(){
 }
 function mapFly(){ tourIdx=0; buildTourPlan();
   const l0=tourPlan[0];
-  if(l0 && l0.type==='incident' && map3d) map3d.jumpTo({ center:[l0.a.lon, l0.a.lat], zoom:14.8, pitch:55, bearing:0 });
+  if(l0 && l0.type==='incident' && map3d) map3d.jumpTo({ center:[l0.a.lon, l0.a.lat], zoom:14.8, pitch:46, bearing:0 });
   runTourLeg(); }
 function runTourLeg(){
   if(!mapActive || !map3d || !mapReady) return;
@@ -1808,14 +1806,14 @@ function runTourLeg(){
     stopPulse(); mapRegional=false; mapCenter=leg.h.c;
     try{ updateIncPopups(); }catch(e){}
     $('maplabel').innerHTML=leg.h.name;
-    map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:leg.h.pitch, bearing:0, duration:5200, essential:true });
+    map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:Math.min(leg.h.pitch, 44), bearing:0, duration:5200, essential:true });
     scheduleSwing(5400, 2400);
   } else {
     stopPulse(); mapRegional=false; mapCenter=[leg.a.lon, leg.a.lat];
     try{ updateIncPopups(); }catch(e){}
     const L=incidentLabel(leg.a);
     $('maplabel').innerHTML='\u26A0 '+escW(expandText(L.head));
-    map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:55, bearing:0, duration:4600, essential:true });
+    map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:46, bearing:0, duration:4600, essential:true });
     scheduleSwing(4900, 1100);
     const upto=tourPlan.slice(0, tourPlan.indexOf(leg)+1).filter(x=>x.type==='incident').length;
     const tot=tourPlan.filter(x=>x.type==='incident').length;
