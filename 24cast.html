@@ -137,6 +137,26 @@
   .frrow b { color:#fff; }
   .frrow .frtag { color:#f5b921; font-weight:700; }
   .frnote { font-size:19px; color:#9fc2e8; margin-top:10px; line-height:1.4; }
+  /* hunting & fishing seasons scene — its own full board (Luke, Dec 9):
+     open-now column + coming-up/notes column, big type throughout */
+  #sznwrap { padding:96px 40px 30px; height:100%; box-sizing:border-box; background:radial-gradient(900px 520px at 85% -10%, rgba(245,185,33,.12), transparent 55%), radial-gradient(760px 460px at 8% 108%, rgba(74,222,128,.10), transparent 55%), linear-gradient(165deg,#152408,#071426 78%); display:flex; flex-direction:column; gap:18px; }
+  #szncols { display:flex; gap:26px; flex:1; min-height:0; }
+  .szncol { flex:1; min-width:0; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:24px 30px; overflow:hidden; }
+  .szncol h3 { font-size:26px; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+  .szncol h3.open { color:#4ade80; }
+  .szncol h3.next { color:#f5b921; }
+  .sznrow { padding:11px 0; border-bottom:1px solid rgba(159,194,232,.15); }
+  .sznrow:last-child { border-bottom:none; }
+  .sznname { font-size:30px; font-weight:800; color:#fff; line-height:1.15; }
+  .sznchip { font-size:19px; font-weight:800; letter-spacing:1px; vertical-align:middle; margin-left:12px; padding:4px 12px; border-radius:999px; white-space:nowrap; }
+  .sznchip.open { color:#4ade80; border:1px solid rgba(74,222,128,.6); background:rgba(74,222,128,.10); }
+  .sznchip.soon { color:#f5b921; border:1px solid rgba(245,185,33,.6); background:rgba(245,185,33,.10); }
+  .sznchip.closed { color:#ff8f86; border:1px solid rgba(255,83,71,.55); background:rgba(255,83,71,.10); }
+  .sznmeta { font-size:22px; color:#cfe2f5; margin-top:5px; line-height:1.35; }
+  .sznmeta b { color:#fff; }
+  #sznfoot { font-size:21px; color:#9fc2e8; text-align:center; line-height:1.4; }
+  #scene-seasons.play .szncol { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-seasons.play .szncol:nth-child(2) { animation-delay:.15s; }
   /* coast cams scene */
   #camwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 80% -5%, rgba(56,189,248,.14), transparent 60%), linear-gradient(165deg,#0a1626,#0a0f24 75%); display:flex; flex-direction:column; gap:16px; }
   #camgrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:16px; }
@@ -629,7 +649,11 @@
   /* sponsor scene (full-screen spot) */
   #scene-sponsor { background:linear-gradient(160deg,#0b2447,#071426); }
   #spwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:60px; text-align:center; }
-  #spwrap .sp-kicker { font-size:26px; letter-spacing:6px; color:#9fc2e8; text-transform:uppercase; }
+  /* sponsor credit — big, bold white on a solid dark chip, so it reads
+     from across the room over EVERY sponsor background (Luke, Dec 9) */
+  #spwrap .sp-kicker { font-size:42px; font-weight:800; letter-spacing:2px; color:#ffffff; text-transform:uppercase;
+                       background:rgba(3,10,20,.87); border:2px solid rgba(255,255,255,.45); border-radius:16px;
+                       padding:20px 42px; box-shadow:0 14px 44px rgba(0,0,0,.55); text-align:center; line-height:1.15; }
   #spwrap img.splogo { max-width:880px; max-height:420px; border-radius:20px; box-shadow:0 18px 60px rgba(0,0,0,.5); }
   #spwrap .spname { font-size:104px; font-weight:800; line-height:1.02; }
   #spwrap .sptag { font-size:40px; opacity:.92; line-height:1.3; max-width:1150px; }
@@ -637,7 +661,7 @@
   /* rail sponsor zone (rotating cards) — fixed slot: the card can never
      grow past its space or collide with the alerts panel / crawl */
   #sponsorzone { margin-top:auto; flex:none; }
-  #sponsorzone .szlabel { font-size:17px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:5px; }
+  #sponsorzone .szlabel { font-size:25px; font-weight:800; letter-spacing:2px; color:#ffffff; text-transform:uppercase; margin-bottom:8px; }
   #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:opacity .6s ease; background:#fff; color:#12233c; }
   #railcard > div { min-width:0; }
@@ -741,7 +765,17 @@
           <div class="mrcolstack"><div class="mrcol"><h3>Water Temperature</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">Mississippi Sound — surface temperature</div></div><div class="mrcol"><h3>Surf &amp; Waves</h3><div class="mrbig" id="surfht">—</div><div class="mrsub" id="surfsub">wave height, Mississippi Sound</div><div id="fishrows" style="margin-top:14px"></div><div id="fishbuoy"></div></div></div>
           <div class="mrcol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:64px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
           <div class="mrcol"><h3>Tides — Gulfport</h3><div id="fishtides"></div></div>
-          <div class="mrcolstack"><div class="mrcol"><h3>MS DMR Fishing Report</h3><div id="fishrep"><div class="frnote">Loading DMR notices…</div></div></div><div class="mrcol"><h3>Seasons — Open Now</h3><div id="seasonbox"><div class="frnote">Loading seasons…</div></div></div></div>
+          <div class="mrcol"><h3>MS DMR Fishing Report</h3><div id="fishrep"><div class="frnote">Loading DMR notices…</div></div></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-seasons">
+        <div class="tag">HUNTING &amp; FISHING SEASONS <b>&bull; MISSISSIPPI</b></div>
+        <div id="sznwrap">
+          <div id="szncols">
+            <div class="szncol"><h3 class="open">Open Now</h3><div id="sznopen"><div class="frnote">Loading seasons…</div></div></div>
+            <div class="szncol"><h3 class="next">Coming Up &amp; Season Notes</h3><div id="sznnext"><div class="frnote">Loading seasons…</div></div></div>
+          </div>
+          <div id="sznfoot">Seasons per MDWFP &amp; MS DMR published calendars — always confirm current rules, zones and limits before you go.</div>
         </div>
       </div>
       <div class="scene" id="scene-model">
@@ -994,7 +1028,8 @@ function renderSponsorScene(){
   if(!SPONSORS.length) return;
   const s=SPONSORS[spotIdx%SPONSORS.length]; spotIdx++;
   const wrap=$('spwrap'); wrap.style.background=s.bg||''; wrap.style.color=s.text||'#fff';
-  wrap.querySelector('.sp-kicker').style.color=s.text||'#9fc2e8';
+  /* the credit chip keeps its own high-contrast CSS styling — it is
+     never re-tinted per sponsor (readability, Luke Dec 9) */
   const contact=[s.site,s.phone].filter(Boolean).join('  •  ');
   if(/green owl/i.test(s.name||'')){
     /* Green Owl's spot plays their commercial (with sound), cycling
@@ -1045,7 +1080,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1170,6 +1205,7 @@ function showScene(id){
   if(id==='scene-stocks') playEnter('scene-stocks');
   if(id==='scene-skywatch') playEnter('scene-skywatch');
   if(id==='scene-almanac') playEnter('scene-almanac');
+  if(id==='scene-seasons') playEnter('scene-seasons');
   if(id==='scene-casinos') playEnter('scene-casinos');
   if(id==='scene-safety') safetyEnter();
   if(id==='scene-evac') drawEvac();
@@ -1186,6 +1222,7 @@ function showScene(id){
      the 20s rotator from advancing until the scene's time is up */
   if(id==='scene-map') holdUntil=Date.now()+Math.max(0, mapSceneMs-20000);
   if(id==='scene-mardigras') holdUntil=Date.now()+Math.max(0, mgSceneMs-20000);
+  if(id==='scene-seasons') holdUntil=Date.now()+12000; /* unhurried: ~32s on the board */
   const _ri=rotScenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
   if(id==='scene-sponsor') renderSponsorScene();
   if(id==='scene-history') renderHistory();
@@ -1197,7 +1234,11 @@ setInterval(()=>{
   alertAlt=false;
   if(Date.now()<holdUntil) return; /* a video scene is still playing */
   let _nxt=rotScenes[rotIdx % rotScenes.length];
-  if(_nxt==='scene-shelter' && !shelterHasPet){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; }
+  for(let _g=0; _g<4; _g++){
+    if(_nxt==='scene-shelter' && !shelterHasPet){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; continue; }
+    if(_nxt==='scene-almanac' && almStale){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; continue; }
+    break;
+  }
   showScene(_nxt);
 },20000);
 function renderAlertScene(){
@@ -1771,19 +1812,34 @@ async function loadFishingReport(){
     if($('fishrep')) $('fishrep').innerHTML=html;
   }catch(e){}
 }
+/* Hunting & Fishing Seasons — its OWN scene (Luke, Dec 9). The old
+   mini-panel inside Fishing is gone; this renders the full board from
+   seasons.json: OPEN NOW (dated seasons in window + year-round
+   saltwater) and COMING UP & NOTES (next openers, closures, non-seasons). */
 async function loadSeasons(){
   try{
     const j=await (await fetch('seasons.json?t='+Date.now())).json();
     const t=new Date(); const tIso=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
     const all=j.seasons||[];
-    const open=all.filter(x=>x.opens<=tIso && x.closes>=tIso).slice(0,5);
-    const next=all.filter(x=>x.opens>tIso).sort((a,b)=>a.opens<b.opens?-1:1)[0];
-    let html=open.map(x=>{ const c=new Date(x.closes+'T12:00:00');
-      return `<div class="frrow"><b>${escW(x.name)}</b> — thru ${c.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>`; }).join('');
-    if(next){ const o=new Date(next.opens+'T12:00:00');
-      html+=`<div class="frrow">Next opener: <b>${escW(next.name)}</b> — ${o.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>`; }
-    html+=`<div class="frnote">Seasons per MDWFP &amp; MS DMR published calendars — always confirm current rules before you go.</div>`;
-    if($('seasonbox')) $('seasonbox').innerHTML=html;
+    const fmtD=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const fmtDY=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const daysTo=iso=>Math.round((new Date(iso+'T12:00:00')-new Date(tIso+'T12:00:00'))/86400000);
+    const openRows=[], nextRows=[];
+    all.filter(x=>x.opens && x.closes && x.opens<=tIso && x.closes>=tIso)
+       .sort((a,b)=>a.closes<b.closes?-1:1)
+       .forEach(x=>{ const left=daysTo(x.closes);
+         openRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name)}<span class="sznchip open">OPEN</span></div><div class="sznmeta">${fmtD(x.opens)} – ${fmtD(x.closes)} · <b>${left<=0?'last day today':left===1?'1 day left':left+' days left'}</b>${x.zone?`<br>${escW(x.zone)}`:''}</div></div>`); });
+    all.filter(x=>x.status==='no_recreational_seasonal_closure_published')
+       .forEach(x=>{ openRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name.replace(/ — recreational$/,''))}<span class="sznchip open">OPEN</span></div><div class="sznmeta">No seasonal closure — open year-round; size &amp; bag limits apply</div></div>`); });
+    all.filter(x=>x.opens && x.opens>tIso).sort((a,b)=>a.opens<b.opens?-1:1).slice(0,4)
+       .forEach(x=>{ const d=daysTo(x.opens);
+         nextRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name)}<span class="sznchip soon">OPENS ${fmtD(x.opens).toUpperCase()}</span></div><div class="sznmeta">Opens <b>${fmtDY(x.opens)}</b> (${d===1?'tomorrow':'in '+d+' days'}) · runs thru ${fmtD(x.closes)}</div></div>`); });
+    all.filter(x=>x.status==='closed')
+       .forEach(x=>{ nextRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name.replace(/ — MS state recreational season$/,''))}<span class="sznchip closed">CLOSED</span></div><div class="sznmeta">Mississippi state recreational season is <b>closed</b> per MS DMR.</div></div>`); });
+    all.filter(x=>x.status && x.status!=='closed' && x.status!=='no_recreational_seasonal_closure_published')
+       .forEach(x=>{ nextRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name)}</div><div class="sznmeta">${escW(x.status)}</div></div>`); });
+    if($('sznopen')) $('sznopen').innerHTML=openRows.join('')||'<div class="frnote">No dated seasons are open today.</div>';
+    if($('sznnext')) $('sznnext').innerHTML=nextRows.join('');
   }catch(e){}
 }
 /* Coast Cams scene — MDOT snapshot wall (cams-inventory.json, built
@@ -3233,10 +3289,25 @@ loadEvac(); setInterval(loadEvac, 1800000);
    sun/moon computed). The history line renders only when the
    updater supplies a verified same-date Coast event.
    ===================================================================== */
+/* Staleness guard (Luke, Dec 9): the almanac is only honest for the
+   calendar date stamped in almanac.json. Until a file stamped TODAY
+   (America/Chicago) has loaded, almStale stays true and the rotator
+   skips the scene; if a stale file is ever forced on screen, it shows
+   its true date + an updating notice instead of the old records. */
+let almStale=true;
 async function loadAlmanac(){
   try{
     const j=await (await fetch('almanac.json?t='+Date.now())).json();
-    const d=j.date?new Date(j.date+'T12:00:00'):new Date();
+    if(!j.date || j.date!==ccChicagoToday()){
+      almStale=true;
+      if(j.date){ const d=new Date(j.date+'T12:00:00');
+        $('almtitle').innerHTML='GULFPORT — <b>'+d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})+'</b>';
+        $('almgrid').innerHTML='<div class="almcell" style="grid-column:1/-1"><div class="al">ALMANAC UPDATING</div><div class="av" style="font-size:42px">On file: records for '+d.toLocaleDateString('en-US',{month:'long', day:'numeric'})+'</div><div class="as">Today&rsquo;s almanac arrives with the morning data refresh — this scene rejoins the rotation as soon as it lands.</div></div>';
+      }
+      return;
+    }
+    almStale=false;
+    const d=new Date(j.date+'T12:00:00');
     $('almtitle').innerHTML='GULFPORT — <b>'+d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})+'</b>';
     const cell=(i,l,v,sub)=>`<div class="almcell" style="--i:${i}"><div class="al">${l}</div><div class="av">${v}</div><div class="as">${sub}</div></div>`;
     $('almgrid').innerHTML=
