@@ -35,16 +35,17 @@
      zoom-crops, nothing upscaled into mush. */
   .rbase, .rframe, .rref { position:absolute; inset:0; width:100%; height:100%; }
   .rbase { z-index:1; } .rframe { z-index:2; } .rref { z-index:3; }
-  /* surface-analysis alternate frame (WPC chart, full-frame labeled) */
-  .sfcimg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#e8eef4; z-index:6; opacity:0; transition:opacity .8s ease; pointer-events:none; }
-  .scene.fronts .sfcimg { opacity:1; }
-  .sfcband { position:absolute; left:0; right:0; bottom:0; z-index:7; display:none; justify-content:space-between; align-items:center; padding:12px 20px; background:rgba(4,12,24,.88); }
-  .scene.fronts .sfcband { display:flex; }
-  .sfctag { font-size:21px; font-weight:800; letter-spacing:2px; color:#f5b921; }
-  .sfclegend { font-size:20px; color:#fff; }
-  .sfclegend .cf { display:inline-block; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:15px solid #2563eb; vertical-align:-2px; }
-  .sfclegend .wf { display:inline-block; width:16px; height:9px; border-radius:10px 10px 0 0; background:#dc2626; vertical-align:1px; }
-  .sfclegend .hb { color:#60a5fa; font-size:24px; } .sfclegend .lb { color:#f87171; font-size:24px; }
+  /* fronts overlay — canvas drawn from fronts.json (WPC CODSUS
+     coded surface analysis) projected with the scene's own EPSG:4326
+     bbox, stacked above the Esri labels so fronts sit ON the radar */
+  .rfronts { position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none; }
+  .frontlegend { position:absolute; left:0; bottom:0; z-index:6; display:flex; align-items:center; gap:20px;
+                 padding:9px 18px; background:rgba(4,12,24,.85); font-size:19px; color:#fff; pointer-events:none; }
+  .frontlegend .flt { font-size:20px; font-weight:800; letter-spacing:2px; color:#f5b921; }
+  .frontlegend .fvalid { color:#9fc2e8; font-size:17px; letter-spacing:1px; }
+  .frontlegend .cf { display:inline-block; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:15px solid #2f7df6; vertical-align:-2px; }
+  .frontlegend .wf { display:inline-block; width:16px; height:9px; border-radius:10px 10px 0 0; background:#f0433a; vertical-align:1px; }
+  .frontlegend .hb { color:#60a5fa; font-size:23px; } .frontlegend .lb { color:#f87171; font-size:23px; }
   .rcredit { position:absolute; right:18px; bottom:12px; z-index:4; font-size:16px; letter-spacing:1px;
              color:rgba(230,240,252,.78); text-shadow:0 1px 4px rgba(0,0,0,.9); pointer-events:none; }
   /* national radar: same cover-fill footprint as the local scene */
@@ -533,8 +534,8 @@
         <img class="rframe" id="natimg" alt="National radar — NOAA MRMS">
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-117.5,19.4,-68.5,50.8&bboxSR=4326&imageSR=4326&size=1750,1120&format=png32&transparent=true&f=image" alt="">
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
-        <img class="sfcimg" src="sfc-analysis.gif" alt="WPC surface analysis — fronts and pressure">
-        <div class="sfcband"><span class="sfctag">SURFACE ANALYSIS — WPC FRONTS &amp; PRESSURE</span><span class="sfclegend"><i class="cf"></i> Cold front &nbsp;<i class="wf"></i> Warm front &nbsp;<b class="hb">H</b> High &nbsp;<b class="lb">L</b> Low</span></div>
+        <canvas class="rfronts" id="natfronts" width="1750" height="1120"></canvas>
+        <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="natfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
       <div class="scene" id="scene-regional">
         <div class="tag">REGIONAL RADAR <b>&bull; THE SOUTH</b></div>
@@ -542,8 +543,8 @@
         <img class="rframe" id="regimg" alt="Regional radar — NOAA MRMS, the South">
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-102,24.6,-78.5,39.64&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
-        <img class="sfcimg" src="sfc-analysis.gif" alt="WPC surface analysis — fronts and pressure">
-        <div class="sfcband"><span class="sfctag">SURFACE ANALYSIS — WPC FRONTS &amp; PRESSURE</span><span class="sfclegend"><i class="cf"></i> Cold front &nbsp;<i class="wf"></i> Warm front &nbsp;<b class="hb">H</b> High &nbsp;<b class="lb">L</b> Low</span></div>
+        <canvas class="rfronts" id="regfronts" width="1400" height="896"></canvas>
+        <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="regfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
       <div class="scene" id="scene-satellite">
         <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
@@ -1312,7 +1313,7 @@ setInterval(loadLottery, 600000);
    up it advances every 10s. A camera that errors or never starts is
    skipped automatically.
    ===================================================================== */
-const CAMS=[{"host":"streaminglym3.mdottraffic.com","stream":"051404.stream","title":"I-10 E at Canal Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051906.stream","title":"I-10 E at Cedar Lake Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051406.stream","title":"I-10 E at County Farm Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051006.stream","title":"I-10 E at Gautier Vancleave Rd"},{"host":"streaminglym2.mdottraffic.com","stream":"050408.stream","title":"I-10 E at Lamey Bridge Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050602.stream","title":"I-10 E at MM 49"},{"host":"streaminglym2.mdottraffic.com","stream":"050706.stream","title":"I-10 E at MM 53"},{"host":"streaminglym2.mdottraffic.com","stream":"050804.stream","title":"I-10 E at MM 56"},{"host":"streaminglym2.mdottraffic.com","stream":"050905.stream","title":"I-10 E at MM 59"},{"host":"streaminglym2.mdottraffic.com","stream":"050908.stream","title":"I-10 E at MM 60"},{"host":"streaminglym1.mdottraffic.com","stream":"052208.stream","title":"I-10 E at MM 72"},{"host":"streaminglym2.mdottraffic.com","stream":"050901.stream","title":"I-10 E at MS 57 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051704.stream","title":"I-10 E at MS 605"},{"host":"streaminglym2.mdottraffic.com","stream":"050605.stream","title":"I-10 E at MS 609"},{"host":"streaminglym1.mdottraffic.com","stream":"051202.stream","title":"I-10 E at Pascagoula River Bridge East"},{"host":"streaminglym1.mdottraffic.com","stream":"051105.stream","title":"I-10 E at Pascagoula River Bridge West PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052401.stream","title":"I-10 E at Welcome Center"},{"host":"streaminglym3.mdottraffic.com","stream":"051405.stream","title":"I-10 W at Canal Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051905.stream","title":"I-10 W at Cedar Lake Rd"},{"host":"streaminglym2.mdottraffic.com","stream":"051005.stream","title":"I-10 W at Gautier Vancleave Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050508.stream","title":"I-10 W at MM 48"},{"host":"streaminglym2.mdottraffic.com","stream":"050506.stream","title":"I-10 W at MM 48 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050603.stream","title":"I-10 W at MM 49"},{"host":"streaminglym2.mdottraffic.com","stream":"050601.stream","title":"I-10 W at MM 49 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050701.stream","title":"I-10 W at MM 51"},{"host":"streaminglym2.mdottraffic.com","stream":"050607.stream","title":"I-10 W at MM 51 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050705.stream","title":"I-10 W at MM 53 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050805.stream","title":"I-10 W at MM 56"},{"host":"streaminglym2.mdottraffic.com","stream":"050803.stream","title":"I-10 W at MM 56 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050806.stream","title":"I-10 W at MM 57 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050904.stream","title":"I-10 W at MM 59 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"D6-0043.stream","title":"I-10 W at MM 60"},{"host":"streaminglym2.mdottraffic.com","stream":"050907.stream","title":"I-10 W at MM 60 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051003.stream","title":"I-10 W at MM 60.5"},{"host":"streaminglym1.mdottraffic.com","stream":"052301.stream","title":"I-10 W at MM 72"},{"host":"streaminglym1.mdottraffic.com","stream":"052207.stream","title":"I-10 W at MM 72 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050902.stream","title":"I-10 W at MS 57"},{"host":"streaminglym3.mdottraffic.com","stream":"051705.stream","title":"I-10 W at MS 605"},{"host":"streaminglym2.mdottraffic.com","stream":"050604.stream","title":"I-10 W at MS 609 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051203.stream","title":"I-10 W at MS 613 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051201.stream","title":"I-10 W at Pascagoula River Bridge East"},{"host":"streaminglym1.mdottraffic.com","stream":"051108.stream","title":"I-10 W at Pascagoula River Bridge East PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051106.stream","title":"I-10 W at Pascagoula River Bridge West"},{"host":"streaminglym1.mdottraffic.com","stream":"052402.stream","title":"I-10 W at Welcome Center"},{"host":"streaminglym1.mdottraffic.com","stream":"052308.stream","title":"I-10 W at Welcome Center PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052628.stream","title":"US 90 E at 14th St"},{"host":"streaminglym1.mdottraffic.com","stream":"052627.stream","title":"US 90 E at 14th St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052609.stream","title":"US 90 E at Arnold St"},{"host":"streaminglym3.mdottraffic.com","stream":"D6-0028.stream","title":"US 90 E at Bayview St"},{"host":"streaminglym3.mdottraffic.com","stream":"052612.stream","title":"US 90 E at Beach Blvd"},{"host":"streaminglym3.mdottraffic.com","stream":"050106.stream","title":"US 90 E at Beauvoir Rd PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052641.stream","title":"US 90 E at Chevron Dr"},{"host":"streaminglym1.mdottraffic.com","stream":"052632.stream","title":"US 90 E at Chicot Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"050107.stream","title":"US 90 E at Cleveland Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050201.stream","title":"US 90 E at Debuys Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052619.stream","title":"US 90 E at Dunbar Ave PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"052203.stream","title":"US 90 E at Gautier Vancleave Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050207.stream","title":"US 90 E at I-110"},{"host":"streaminglym3.mdottraffic.com","stream":"052608.stream","title":"US 90 E at MS 603"},{"host":"streaminglym3.mdottraffic.com","stream":"052008.stream","title":"US 90 E at MS 605 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052639.stream","title":"US 90 E at MS 63 NB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052636.stream","title":"US 90 E at MS 63 SB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052634.stream","title":"US 90 E at MS 63 SB Ramp PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052618.stream","title":"US 90 E at Main St (Bay St. Louis) PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052626.stream","title":"US 90 E at Market St"},{"host":"streaminglym3.mdottraffic.com","stream":"050203.stream","title":"US 90 E at Market St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050404.stream","title":"US 90 E at Porter Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050204.stream","title":"US 90 E at US 49 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050504.stream","title":"US 90 E at Veterans Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052614.stream","title":"US 90 E at Waveland Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052615.stream","title":"US 90 E to MS 603 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052633.stream","title":"US 90 E to MS 63 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052629.stream","title":"US 90 W at 14th St"},{"host":"streaminglym3.mdottraffic.com","stream":"052617.stream","title":"US 90 W at Arnold St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050205.stream","title":"US 90 W at Bayview St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052611.stream","title":"US 90 W at Beach Blvd"},{"host":"streaminglym1.mdottraffic.com","stream":"052640.stream","title":"US 90 W at Chevron Dr PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052631.stream","title":"US 90 W at Chicot Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050505.stream","title":"US 90 W at Courthouse Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050301.stream","title":"US 90 W at I-110"},{"host":"streaminglym3.mdottraffic.com","stream":"052607.stream","title":"US 90 W at MS 603"},{"host":"streaminglym1.mdottraffic.com","stream":"052638.stream","title":"US 90 W at MS 63 NB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052637.stream","title":"US 90 W at MS 63 NB Ramp PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052610.stream","title":"US 90 W at Main St (Bay St. Louis)"},{"host":"streaminglym2.mdottraffic.com","stream":"050405.stream","title":"US 90 W at Main St (Biloxi) PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052625.stream","title":"US 90 W at Market St"},{"host":"streaminglym1.mdottraffic.com","stream":"052622.stream","title":"US 90 W at Pascagoula River Bridge PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051508.stream","title":"US 90 W at Rodenburg Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052606.stream","title":"US 90 W to Waveland Ave"},{"host":"streaminglym3.mdottraffic.com","stream":"051603.stream","title":"US 49 N at Dedeaux Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"050304.stream","title":"US 49 N at MS 53 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052006.stream","title":"US 49 N at MS 67"},{"host":"streaminglym3.mdottraffic.com","stream":"050305.stream","title":"US 49 N at School Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"D6-0042.stream","title":"US 49 N at US 90 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051503.stream","title":"US 49 S at 28th St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051605.stream","title":"US 49 S at Dedeaux Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052007.stream","title":"US 49 S at MS 67 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051402.stream","title":"I-110 N at Division St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051401.stream","title":"I-110 N at Rodriguez St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050303.stream","title":"I-110 N at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050407.stream","title":"I-110 S at Popps Ferry Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052620.stream","title":"Beach Blvd S at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051008.stream","title":"Gautier Vancleave Rd N at I-10"},{"host":"streaminglym4.mdottraffic.com","stream":"052002.stream","title":"I-59 N of Weigh Station PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0026.stream","title":"I-59 S at MS 43S"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0025.stream","title":"I-59 S at MS 43S PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"052003.stream","title":"I-59 S of Weigh Station"},{"host":"streaminglym1.mdottraffic.com","stream":"051805.stream","title":"Jerry St. Pe Hwy N of MS 619"},{"host":"streaminglym1.mdottraffic.com","stream":"051806.stream","title":"Jerry St. Pe Hwy S of MS 619"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0010.stream","title":"MS 43 N at Highland Pkwy"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0023.stream","title":"MS 43 N at I-59 NB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0021.stream","title":"MS 43 N at I-59 NB Ramp PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0024.stream","title":"MS 43 N to I-59 PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0009.stream","title":"MS 43 S at Highland Pkwy"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0008.stream","title":"MS 43 S at Highland Pkwy PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0022.stream","title":"MS 43 S at I-59 NB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0020.stream","title":"MS 43 S at I-59 SB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0018.stream","title":"MS 43 S at I-59 SB Ramp PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0004.stream","title":"MS 43 S at US 11"},{"host":"streaminglym2.mdottraffic.com","stream":"052507.stream","title":"MS 57 N at US 90"},{"host":"streaminglym2.mdottraffic.com","stream":"052503.stream","title":"MS 57 N at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050503.stream","title":"MS 57 N to I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052616.stream","title":"MS 603 N at US 90 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052621.stream","title":"MS 603 N to I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050102.stream","title":"MS 603 S at I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052613.stream","title":"MS 603 S to US 90"},{"host":"streaminglym3.mdottraffic.com","stream":"051706.stream","title":"MS 605 N at I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051707.stream","title":"MS 605 S at I-10 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"052105.stream","title":"MS 609 N at I-10"},{"host":"streaminglym2.mdottraffic.com","stream":"052107.stream","title":"MS 609 S at I-10"},{"host":"streaminglym2.mdottraffic.com","stream":"052605.stream","title":"MS 609 S at Ponce De Leon PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052646.stream","title":"MS 611 N to US 90 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052647.stream","title":"MS 611 S to Old Mobile Ave"},{"host":"streaminglym1.mdottraffic.com","stream":"051204.stream","title":"MS 613 N at I-10"},{"host":"streaminglym1.mdottraffic.com","stream":"051501.stream","title":"MS 613 S at I-10"},{"host":"streaminglym1.mdottraffic.com","stream":"051804.stream","title":"MS 619 S of Jerry St. Pe Hwy PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052642.stream","title":"MS 63 N at Frederick St PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052645.stream","title":"MS 63 N at Grierson St"},{"host":"streaminglym1.mdottraffic.com","stream":"052508.stream","title":"MS 63 N to I-10 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052643.stream","title":"MS 63 S at Frederick St"},{"host":"streaminglym1.mdottraffic.com","stream":"052644.stream","title":"MS 63 S at Grierson St PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051206.stream","title":"MS 63 S at I-10 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052601.stream","title":"MS 63 S at Old Saracennia Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051601.stream","title":"MS 67 N at Lickskillet Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051602.stream","title":"MS 67 S at Lickskillet Rd"},{"host":"streaminglym1.mdottraffic.com","stream":"052649.stream","title":"Market St N at Ingalls Ave PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052623.stream","title":"Market St N at US 90 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052624.stream","title":"Market St S at US 90"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0019.stream","title":"Memorial Blvd W at I-59 SB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0012.stream","title":"US 11 N at 2nd St"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0016.stream","title":"US 11 N at Memorial Blvd"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0013.stream","title":"US 11 S at 2nd St"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0011.stream","title":"US 11 S at 2nd St PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0014.stream","title":"US 11 S at Bruce St PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0006.stream","title":"US 11 S at Highland Pkwy PTZ"},{"host":"streaminghat3.mdottraffic.com","stream":"D6-0007.stream","title":"US 11 S at Lakeshore Dr PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0003.stream","title":"US 11 S at MS 43"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0001.stream","title":"US 11 S at MS 43 PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0017.stream","title":"US 11 S at Memorial Blvd"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0015.stream","title":"US 11 S at Memorial Blvd PTZ"}];
+const CAMS=__CAMS__;
 let camNext=0, camHls=null, camDwell=null, camWatch=null, camFails=0, camActive=false, camGen=0;
 const camEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function camStatus(txt, live){ const el=$('camstatus'); el.textContent=txt;
@@ -1370,7 +1371,7 @@ function trafficLeave(){ if(!camActive) return; camActive=false; camTeardown(); 
    Cinematic fly-to cycle between Coast hotspots while the scene is
    up; timers stop when the scene is hidden.
    ===================================================================== */
-const CAMS_GEO=[{"lat":30.42425,"lon":-89.13663,"title":"I-10 at Canal Rd"},{"lat":30.44938,"lon":-88.93429,"title":"I-10 at Cedar Lake Rd"},{"lat":30.41702,"lon":-89.19153,"title":"I-10 at County Farm Rd"},{"lat":30.43487,"lon":-88.656,"title":"I-10 at Gautier Vancleave Rd"},{"lat":30.45385,"lon":-88.89166,"title":"I-10 at Lamey Bridge"},{"lat":30.454,"lon":-88.87495,"title":"I-10 at MM 48"},{"lat":30.4541,"lon":-88.86005,"title":"I-10 at MM 49"},{"lat":30.45434,"lon":-88.82422,"title":"I-10 at MM 51"},{"lat":30.45901,"lon":-88.78896,"title":"I-10 at MM 53"},{"lat":30.44693,"lon":-88.74645,"title":"I-10 at MM 56"},{"lat":30.44623,"lon":-88.73117,"title":"I-10 at MM 57"},{"lat":30.4356,"lon":-88.70114,"title":"I-10 at MM 59"},{"lat":30.43185,"lon":-88.68528,"title":"I-10 at MM 60"},{"lat":30.43353,"lon":-88.66929,"title":"I-10 at MM 60.5"},{"lat":30.45672,"lon":-88.48335,"title":"I-10 at MM 72"},{"lat":30.44157,"lon":-88.71739,"title":"I-10 at MS 57 - Ocean Springs"},{"lat":30.35831,"lon":-89.42331,"title":"I-10 at MS 603"},{"lat":30.44435,"lon":-89.03118,"title":"I-10 at MS 605"},{"lat":30.45421,"lon":-88.84291,"title":"I-10 at MS 609 - Ocean Springs"},{"lat":30.43922,"lon":-88.54405,"title":"I-10 at MS 613"},{"lat":30.44179,"lon":-88.52873,"title":"I-10 at MS 63"},{"lat":30.46128,"lon":-88.43422,"title":"I-10 at MS Welcome Center"},{"lat":30.43822,"lon":-88.55478,"title":"I-10 at Pascagoula River Bridge (East)"},{"lat":30.43777,"lon":-88.61382,"title":"I-10 at Pascagoula River Bridge (West)"},{"lat":30.40469,"lon":-88.89458,"title":"I-110 at Division St"},{"lat":30.4467,"lon":-88.895,"title":"I-110 at Popps Ferry"},{"lat":30.42997,"lon":-88.89483,"title":"I-110 at Rodriguez St"},{"lat":30.47779,"lon":-89.67934,"title":"I-59 at LA Stateline - Picayune"},{"lat":30.51763,"lon":-89.6635,"title":"I-59 at MS 43S"},{"lat":30.36406,"lon":-88.57109,"title":"Ingalls Shipyard"},{"lat":30.54307,"lon":-89.65441,"title":"MS 43 at Highland Pkwy"},{"lat":30.51764,"lon":-89.66214,"title":"MS 43 at I-59 NB Ramp"},{"lat":30.51764,"lon":-89.66493,"title":"MS 43 at I-59 SB Ramp"},{"lat":30.51762,"lon":-89.65778,"title":"MS 43 to I-59"},{"lat":30.4292,"lon":-88.7153,"title":"MS 57 at Linda Lee"},{"lat":30.31189,"lon":-89.38657,"title":"MS 603 North of US 90"},{"lat":30.43555,"lon":-88.83041,"title":"MS 609 at Ponce De Leon"},{"lat":30.38678,"lon":-88.50328,"title":"MS 611 to US 90"},{"lat":30.39914,"lon":-88.50935,"title":"MS 63 at Frederick St"},{"lat":30.40718,"lon":-88.51037,"title":"MS 63 at Grierson St"},{"lat":30.45555,"lon":-88.53271,"title":"MS 63 at Old Saracennia Rd"},{"lat":30.47,"lon":-88.90813,"title":"MS 67 at Lickskillet Rd"},{"lat":30.35482,"lon":-88.54848,"title":"Market St at Ingalls Ave"},{"lat":30.52675,"lon":-89.67965,"title":"US 11 at 2nd St"},{"lat":30.51826,"lon":-89.6818,"title":"US 11 at Bruce St"},{"lat":30.55274,"lon":-89.66667,"title":"US 11 at Highland Pkwy"},{"lat":30.56186,"lon":-89.66449,"title":"US 11 at Lakeshore Dr"},{"lat":30.54573,"lon":-89.66931,"title":"US 11 at MS 43N"},{"lat":30.51707,"lon":-89.68215,"title":"US 11 at MS 43S"},{"lat":30.38402,"lon":-89.09312,"title":"US 49 at 28th St"},{"lat":30.44949,"lon":-89.09937,"title":"US 49 at Dedeaux Rd"},{"lat":30.50005,"lon":-89.1067,"title":"US 49 at MS 53"},{"lat":30.65909,"lon":-89.13392,"title":"US 49 at MS 67"},{"lat":30.51755,"lon":-89.10846,"title":"US 49 at School Rd"},{"lat":30.36572,"lon":-89.09273,"title":"US 49 at US 90"},{"lat":30.3032,"lon":-89.38672,"title":"US 90 West of MS 603"},{"lat":30.37126,"lon":-88.53901,"title":"US 90 at 14th St"},{"lat":30.30856,"lon":-89.37102,"title":"US 90 at Arnold St"},{"lat":30.31206,"lon":-89.28677,"title":"US 90 at Bayview St"},{"lat":30.31944,"lon":-89.32356,"title":"US 90 at Beach Blvd"},{"lat":30.3914,"lon":-88.97276,"title":"US 90 at Beauvior - Biloxi"},{"lat":30.40018,"lon":-88.49205,"title":"US 90 at Chevron Dr"},{"lat":30.37887,"lon":-88.52567,"title":"US 90 at Chicot Rd"},{"lat":30.34674,"lon":-89.143,"title":"US 90 at Cleveland Ave"},{"lat":30.37852,"lon":-89.04398,"title":"US 90 at Courthouse Rd"},{"lat":30.38801,"lon":-89.00121,"title":"US 90 at Debuys Rd - Gulfport"},{"lat":30.31976,"lon":-89.33739,"title":"US 90 at Dunbar"},{"lat":30.39193,"lon":-88.65178,"title":"US 90 at Gautier Vancleave Rd"},{"lat":30.39416,"lon":-88.89425,"title":"US 90 at I-110"},{"lat":30.40243,"lon":-88.71953,"title":"US 90 at MS 57"},{"lat":30.30604,"lon":-89.37837,"title":"US 90 at MS 603"},{"lat":30.38215,"lon":-89.02685,"title":"US 90 at MS 605"},{"lat":30.3921,"lon":-88.50482,"title":"US 90 at MS 63 NB Ramp"},{"lat":30.39022,"lon":-88.50772,"title":"US 90 at MS 63 SB Ramp"},{"lat":30.31695,"lon":-89.34645,"title":"US 90 at Main St (Bay St. Louis)"},{"lat":30.39281,"lon":-88.8856,"title":"US 90 at Main St (Biloxi)"},{"lat":30.37087,"lon":-88.54858,"title":"US 90 at Market St (Pascagoula)"},{"lat":30.31382,"lon":-89.24648,"title":"US 90 at Market St (Pass Christian)"},{"lat":30.37099,"lon":-88.55519,"title":"US 90 at Pascagoula River Bridge East"},{"lat":30.39448,"lon":-88.90182,"title":"US 90 at Porter St"},{"lat":30.39361,"lon":-88.93846,"title":"US 90 at Rodenburg Ave"},{"lat":30.39361,"lon":-88.9471,"title":"US 90 at Veterans Ave"},{"lat":30.29956,"lon":-89.39748,"title":"US 90 at Waveland Ave"},{"lat":30.38398,"lon":-88.51759,"title":"US 90 to MS 63"}];
+const CAMS_GEO=__CAMS_GEO__;
 const HOTSPOTS=[
   { name:'GULFPORT <b>• I-10 / US 49</b>', c:[-89.13,30.42], z:14.5, pitch:60 },
   { name:'BILOXI <b>• I-110 / US 90</b>', c:[-89.02,30.40], z:14.5, pitch:60 },
@@ -1977,22 +1978,119 @@ function radarLoop(imgId, bbox, W, H){
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842');
 radarLoop('regimg', '-102,24.6,-78.5,39.64');
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
-/* FRONTS — nowCOAST's surface-fronts WMS answers 403 from this
-   network on every endpoint variant, so per the fallback plan the
-   national + regional scenes alternate their MRMS loop with the
-   official WPC surface-analysis chart (fronts + pressure centers),
-   shown full-frame under its own label — never cropped or
-   re-projected onto the radar. The chart is mirrored same-origin
-   by update_sfc.py (Chromium blocks the cross-origin WPC image)
-   and re-requested here every 30 min. */
-setInterval(()=>{
-  ['scene-national','scene-regional'].forEach(id=>{
-    const sc=$(id); if(!sc) return;
-    if(sc.classList.contains('on')) sc.classList.toggle('fronts');
-    else sc.classList.remove('fronts');
+/* FRONTS — drawn ON the radar. fronts.json (built by
+   update_fronts.py from the WPC CODSUS coded surface analysis,
+   ASUS02 hi-res via tgftp) carries the front polylines + H/L
+   centers as data; each scene's canvas projects them with the
+   SAME EPSG:4326 bbox as its MRMS stack, so the fronts register
+   on the map by construction. Symbology follows the bulletin
+   convention: points are ordered so pips point LEFT of travel —
+   cold-front triangles and warm-front semicircles on the leading
+   (left) side, stationary fronts triangles left / semicircles
+   right, occluded pips both left, troughs dashed. (Verified
+   against the WPC 06Z chart, 2026-12-09: the Gulf stationary
+   front's triangles point south into the warm sector.) */
+const FRONT_SCENES=[
+  { cv:'natfronts', valid:'natfvalid', bbox:[-117.5,19.4,-68.5,50.8] },
+  { cv:'regfronts', valid:'regfvalid', bbox:[-102,24.6,-78.5,39.64] },
+];
+const FCOL={ cold:'#2f7df6', warm:'#f0433a', stationary:'#d7dee9', occluded:'#b26be8', trough:'#e8a33d' };
+function fProject(lon, lat, bbox, W, H){
+  return [ (lon-bbox[0])/(bbox[2]-bbox[0])*W, (bbox[3]-lat)/(bbox[3]-bbox[1])*H ];
+}
+function fTriangle(ctx, x, y, tx, ty, nx, ny, s, color){
+  const bx=x-nx*s*0.5, by=y-ny*s*0.5, hw=s*0.68;
+  ctx.beginPath();
+  ctx.moveTo(x+nx*s, y+ny*s);
+  ctx.lineTo(bx+tx*hw, by+ty*hw);
+  ctx.lineTo(bx-tx*hw, by-ty*hw);
+  ctx.closePath();
+  ctx.fillStyle=color; ctx.fill();
+  ctx.lineWidth=1.6; ctx.strokeStyle='rgba(2,10,24,.8)'; ctx.stroke();
+}
+function fSemi(ctx, x, y, nx, ny, r, color){
+  const a=Math.atan2(ny, nx);
+  ctx.beginPath();
+  ctx.arc(x, y, r, a-Math.PI/2, a+Math.PI/2);
+  ctx.closePath();
+  ctx.fillStyle=color; ctx.fill();
+  ctx.lineWidth=1.6; ctx.strokeStyle='rgba(2,10,24,.8)'; ctx.stroke();
+}
+function fDrawLine(ctx, pts, type, W){
+  const lw=(type==='trough'?3.2:4.4)*(W/1400);
+  ctx.beginPath();
+  pts.forEach((p,i)=>{ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
+  ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.setLineDash(type==='trough'?[11*(W/1400),8*(W/1400)]:[]);
+  ctx.lineWidth=lw+3.4; ctx.strokeStyle='rgba(3,8,18,.5)'; ctx.stroke();
+  ctx.lineWidth=lw; ctx.strokeStyle=FCOL[type]; ctx.stroke();
+  ctx.setLineDash([]);
+}
+function fPips(ctx, pts, type, W){
+  const spacing=54*(W/1400), size=17.5*(W/1400);
+  let acc=0, next=spacing*0.55, k=0;
+  for(let i=1;i<pts.length;i++){
+    let [x1,y1]=pts[i-1], [x2,y2]=pts[i];
+    let seg=Math.hypot(x2-x1, y2-y1);
+    while(seg>0 && acc+seg>=next){
+      const f=(next-acc)/seg, x=x1+(x2-x1)*f, y=y1+(y2-y1)*f;
+      let tx=(x2-x1)/seg, ty=(y2-y1)/seg, nx=ty, ny=-tx; /* left of travel */
+      if(type==='cold') fTriangle(ctx, x, y, tx, ty, nx, ny, size, FCOL.cold);
+      else if(type==='warm') fSemi(ctx, x, y, nx, ny, size*0.66, FCOL.warm);
+      else if(type==='occluded'){
+        if(k%2===0) fTriangle(ctx, x, y, tx, ty, nx, ny, size, FCOL.occluded);
+        else fSemi(ctx, x, y, nx, ny, size*0.66, FCOL.occluded);
+      } else if(type==='stationary'){
+        if(k%2===0) fTriangle(ctx, x, y, tx, ty, nx, ny, size, FCOL.cold);
+        else fSemi(ctx, x, y, -nx, -ny, size*0.66, FCOL.warm);
+      }
+      k++; next+=spacing;
+    }
+    acc+=seg;
+  }
+}
+function drawFronts(data){
+  FRONT_SCENES.forEach(sc=>{
+    const cv=$(sc.cv); if(!cv) return;
+    const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    data.fronts.forEach(fr=>{
+      const pts=fr.points.map(p=>fProject(p[0], p[1], sc.bbox, W, H));
+      if(!pts.some(p=>p[0]>-80 && p[0]<W+80 && p[1]>-80 && p[1]<H+80)) return;
+      fDrawLine(ctx, pts, fr.type, W);
+      if(fr.type!=='trough') fPips(ctx, pts, fr.type, W);
+    });
+    ctx.textAlign='center';
+    data.centers.forEach(c=>{
+      const [x,y]=fProject(c.lon, c.lat, sc.bbox, W, H);
+      if(x<-40||x>W+40||y<-40||y>H+40) return;
+      const big=46*(W/1400), small=25*(W/1400);
+      ctx.font='800 '+big+'px system-ui, sans-serif';
+      ctx.lineWidth=7; ctx.strokeStyle='rgba(2,10,24,.85)';
+      ctx.strokeText(c.kind, x, y);
+      ctx.fillStyle=c.kind==='H'?'#6db3ff':'#ff7a6e';
+      ctx.fillText(c.kind, x, y);
+      ctx.font='700 '+small+'px system-ui, sans-serif';
+      ctx.lineWidth=5; ctx.strokeStyle='rgba(2,10,24,.85)';
+      ctx.strokeText(String(c.pressure), x, y+small*1.05);
+      ctx.fillStyle='#fff'; ctx.fillText(String(c.pressure), x, y+small*1.05);
+    });
+    const v=$(sc.valid);
+    if(v && data.valid){
+      const d=new Date(data.valid);
+      const days=['SUN','MON','TUE','WED','THU','FRI','SAT'], mons=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      v.textContent='WPC ANALYSIS VALID '+String(d.getUTCHours()).padStart(2,'0')+'00Z '+days[d.getUTCDay()]+' '+mons[d.getUTCMonth()]+' '+d.getUTCDate();
+    }
   });
-}, 14000);
-setInterval(()=>{ document.querySelectorAll('.sfcimg').forEach(im=>{ im.src='sfc-analysis.gif?t='+Date.now(); }); }, 1800000);
+}
+let FRONT_DATA=null;
+async function loadFronts(){
+  try{
+    const r=await fetch('fronts.json?t='+Date.now());
+    if(r.ok){ FRONT_DATA=await r.json(); drawFronts(FRONT_DATA); }
+  }catch(e){}
+}
+loadFronts(); setInterval(loadFronts, 1800000);
 /* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
 setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now(); }, 600000);
 </script>
