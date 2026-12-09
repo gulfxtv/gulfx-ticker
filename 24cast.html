@@ -485,10 +485,10 @@
   .tndir { font-size:26px; font-weight:800; letter-spacing:1px; padding:9px 18px; border-radius:999px; border:1px solid; white-space:nowrap; }
   .tndir.up { color:#4ade80; border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.10); animation:tidearrup 1.7s ease-in-out infinite; }
   .tndir.dn { color:#7fd0ff; border-color:rgba(127,208,255,.55); background:rgba(127,208,255,.10); animation:tidearrdn 1.7s ease-in-out infinite; }
-  #tidenowrows { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-top:14px; }
+  #tidenowrows { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
   .tncell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.16); border-radius:10px; padding:7px 14px 8px; }
-  .tncell .k { font-size:18px; letter-spacing:1.5px; color:#9fc2e8; text-transform:uppercase; font-weight:700; }
-  .tncell .v { font-size:26px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .tncell .k { font-size:14px; letter-spacing:.5px; color:#9fc2e8; text-transform:uppercase; font-weight:700; white-space:nowrap; }
+  .tncell .v { font-size:20px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .tncell.hot .v { color:#f5b921; }
   #scene-marine.play .tncell { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:.32s; }
   #tideobs { margin-top:12px; font-size:20px; color:#9fc2e8; }
@@ -516,8 +516,8 @@
   .stn .sv { font-size:23px; color:#eaf2fb; margin-top:5px; font-variant-numeric:tabular-nums; }
   .stn .sv b { color:#fff; }
   .mrcol { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:22px 30px; }
-  .mrcol h3 { font-size:24px; color:#f5b921; letter-spacing:1px; margin-bottom:14px; text-transform:uppercase; white-space:nowrap; }
-  #tidenow { font-size:82px; white-space:nowrap; }
+  .mrcol h3 { font-size:22px; color:#f5b921; letter-spacing:1px; margin-bottom:14px; text-transform:uppercase; white-space:nowrap; }
+  #tidenow { font-size:74px; white-space:nowrap; }
   #tideviz { margin-top:6px; }
   #tidesvg { height:62px; width:100%; display:block; }
   #buoyrow { display:flex; gap:10px; flex-wrap:nowrap; }
@@ -1129,10 +1129,10 @@ async function loadMarine(){
       const range=todayEvs.length>1 ? (Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1)+' ft' : '—';
       const nextLow=evs.find(e=>e.t>now && e.type==='L');
       $('tidenowrows').innerHTML=
-        `<div class="tncell"><div class="k">Next high tide</div><div class="v">${nextHigh?fmtClock(nextHigh.t):'\u2014'}</div></div>`+
-        `<div class="tncell"><div class="k">Next low tide</div><div class="v">${nextLow?fmtClock(nextLow.t):'\u2014'}</div></div>`+
+        `<div class="tncell"><div class="k">Next high</div><div class="v">${nextHigh?fmtClock(nextHigh.t):'\u2014'}</div></div>`+
+        `<div class="tncell"><div class="k">Next low</div><div class="v">${nextLow?fmtClock(nextLow.t):'\u2014'}</div></div>`+
         `<div class="tncell hot"><div class="k">Next tide in</div><div class="v" id="tidecd">${cd}</div></div>`+
-        `<div class="tncell"><div class="k">Tidal range today</div><div class="v">${range}</div></div>`;
+        `<div class="tncell"><div class="k">Range today</div><div class="v">${range}</div></div>`;
       try{
         const ou=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=GulfXTV&date=latest&datum=MLLW&station=8747437&time_zone=lst_ldt&units=english&format=json`;
         const oj=await (await fetch(ou)).json();
@@ -1583,7 +1583,7 @@ async function loadBuoys(){
       if(st.wave_height_ft!=null) bits.push(`${st.wave_height_ft.toFixed(1)} ft waves`);
       if(st.water_temp_f!=null) bits.push(`${Math.round(st.water_temp_f)}° water`);
       if(st.wind_speed_mph!=null) bits.push(`${Math.round(st.wind_speed_mph)} mph wind`);
-      return `<div class="rvchip"><div class="rvn">NDBC · ${escW(SHORT[st.id]||(st.name||st.id).split('—')[0].trim())}</div><div class="rvv" style="font-size:20px">${bits.join(' · ')||'—'}</div></div>`;
+      return `<div class="rvchip"><div class="rvn">NDBC · ${escW(SHORT[st.id]||(st.name||st.id).split('—')[0].trim())}</div><div class="rvv" style="font-size:18px">${bits.join(' · ')||'—'}</div></div>`;
     }).join('');
     const sound=sts.find(x=>x.wave_height_ft!=null && /Sound|Biloxi|Waveland/i.test((x.name||'')+' '+(x.location||''))) || sts.find(x=>x.wave_height_ft!=null);
     if(sound && $('fishbuoy')) $('fishbuoy').innerHTML=
