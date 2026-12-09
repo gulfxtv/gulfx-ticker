@@ -4,8 +4,8 @@
  "sources": {
   "Gulfport": {
    "status": "ok",
-   "note": "402 documents listed, 6 active in window",
-   "alerts": 6
+   "note": "403 documents listed, 5 active in window",
+   "alerts": 5
   },
   "Biloxi": {
    "status": "ok",
@@ -18,13 +18,13 @@
    "alerts": 0
   },
   "Ocean Springs": {
-   "status": "ok",
-   "note": "Alert Center fetched, 0 on-topic alerts in 45-day window",
+   "status": "blocked",
+   "note": "Remote end closed connection without response",
    "alerts": 0
   },
   "Bay St. Louis": {
    "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "note": "Alert Center page did not render (bot wall / challenge page)",
    "alerts": 0
   },
   "Long Beach": {
@@ -77,13 +77,6 @@
    "date": "2026-12-04",
    "summary": "Scheduled Lane Closure - Pass Road 12/04/2026",
    "url": "https://www.gulfport-ms.gov/Schduled Lane Closure - Pass Road 12.04.2026.pdf?t=202612041152280"
-  },
-  {
-   "title": "Boil Water Notice - Parkwood Drive South 12/03/2026",
-   "city": "Gulfport",
-   "date": "2026-12-03",
-   "summary": "Boil Water Notice - Parkwood Drive South 12/03/2026",
-   "url": "https://www.gulfport-ms.gov/Boil Water Notice - Parkwood Dr South 12.03.2026.pdf?t=202612031218090"
   },
   {
    "title": "Scheduled Lane Closure - Pass Road 12/01/2026",
