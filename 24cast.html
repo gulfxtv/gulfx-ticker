@@ -80,7 +80,7 @@
   #incpops { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
   .incpop { position:absolute; left:0; top:0; width:302px; pointer-events:none; background:rgba(5,12,22,.88); border-radius:10px; padding:8px 12px 9px;
             box-shadow:0 6px 22px rgba(0,0,0,.55); will-change:transform; }
-  .incpop .ip-head { font-size:19px; font-weight:800; letter-spacing:1px; color:#fff; white-space:nowrap;
+  .incpop .ip-head { font-size:19px; font-weight:800; letter-spacing:1px; color:#fff; white-space:normal; line-height:1.15;
                      border-left:5px solid #f5b921; padding-left:9px; }
   .incpop .ip-what { font-size:17px; color:#cfe2f5; margin-top:4px; padding-left:14px; line-height:1.3; }
   #morechip { position:absolute; right:26px; bottom:78px; z-index:6; display:none; background:rgba(125,19,13,.92);
@@ -271,15 +271,15 @@
   .trstn .sdot { width:15px; height:15px; border-radius:50%; background:#f5b921; border:3px solid #071426; box-shadow:0 0 0 2px rgba(255,255,255,.6); }
   .trstn .slab { margin-top:3px; font-size:14px; font-weight:800; letter-spacing:.5px; color:#fff; background:rgba(5,10,18,.8); padding:1px 7px; border-radius:6px; white-space:nowrap; }
   .trtrain { pointer-events:none; font-size:15px; font-weight:800; color:#071426; background:#38bdf8; border:2px solid #fff; border-radius:999px; padding:4px 11px; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.5); }
-  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:18px 24px; }
+  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:13px 22px; }
   .trhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
-  .trnum { font-size:34px; font-weight:800; color:#fff; }
-  .trroute { font-size:24px; color:#9fc2e8; }
+  .trnum { font-size:30px; font-weight:800; color:#fff; }
+  .trroute { font-size:22px; color:#9fc2e8; }
   .trlive { margin-left:auto; font-size:19px; font-weight:800; color:#4ade80; }
   .trlive.sched { color:#8fb8e8; }
-  .trstops { margin-top:10px; font-size:23px; color:#eaf2fb; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .trstops { margin-top:8px; font-size:21px; color:#eaf2fb; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .trstops b { color:#f5b921; font-weight:700; }
-  .trtimes { margin-top:8px; font-size:20px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .trtimes { margin-top:6px; font-size:19px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #trfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
   #scene-trains.play .trcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
   /* flights scene */
@@ -1633,6 +1633,7 @@ function positionIncPops(){
   if(!map3d || !incPops.length) return;
   const cv=map3d.getCanvas(); const W=cv.clientWidth, H=cv.clientHeight;
   if(!W || !H) return;
+  const placed=[];
   for(const p of incPops){
     if(window._bigA && p.a===window._bigA){ p.el.style.display='none'; continue; }
     const pt=map3d.project([p.lon, p.lat]);
@@ -1642,7 +1643,16 @@ function positionIncPops(){
     let x = pt.x > W-360 ? pt.x-16-cw : pt.x+16;
     x=Math.max(8, Math.min(W-cw-8, x));
     let y=Math.max(70, Math.min(H-ch-96, pt.y-ch/2));
+    /* de-collision: nudge down (then right) until clear of placed cards */
+    for(let tries=0; tries<10; tries++){
+      const hit=placed.find(r=> x<r.x+r.w+6 && x+cw+6>r.x && y<r.y+r.h+6 && y+ch+6>r.y);
+      if(!hit) break;
+      const ny=hit.y+hit.h+8;
+      if(ny+ch <= H-96){ y=ny; }
+      else { const nx=hit.x+hit.w+10; if(nx+cw <= W-8){ x=nx; y=Math.max(70, Math.min(H-ch-96, pt.y-ch/2)); } else break; }
+    }
     el.style.transform=`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    placed.push({ x, y, w:cw, h:ch });
   }
 }
 /* Corridor lines from the camera sites themselves (they sit on the
@@ -1687,7 +1697,7 @@ function sliceGeo(geo, a, b){
 }
 async function buildFlow(alerts){
   if(!map3d || !mapReady) return;
-  const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon, road:(a.road||'').trim(),
+  const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon, road:(((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||''),
     sev:(a.impact==='Closed'||a.impact==='High'||/clos|blocked|shut/i.test((a.title||'')+' '+(a.detail||''))) ? 'red' : 'yellow' }));
   const feats=[];
   for(const hw of HIGHWAYS){
