@@ -110,12 +110,19 @@
   .rangelabs { display:flex; justify-content:space-between; font-size:20px; color:#9fc2e8; margin-top:8px; font-variant-numeric:tabular-nums; }
   #mdconf { border-top:1px solid rgba(159,194,232,.30); margin-top:20px; padding-top:16px; font-size:27px; color:#eaf2fb; line-height:1.4; }
   #mdconf b { color:#f5b921; }
-  #md3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; flex:1; min-height:0; }
-  .mdday { background:rgba(255,255,255,.035); border-radius:12px; padding:16px 22px; display:flex; align-items:center; gap:20px; }
-  .mdday .dn { font-size:26px; font-weight:800; color:#f5b921; text-transform:uppercase; letter-spacing:1px; min-width:118px; }
-  .mdday .hl { font-size:40px; font-weight:800; color:#fff; }
-  .mdday .hl span { color:#8fb8e8; font-size:30px; }
-  .mdday .rn { margin-left:auto; font-size:25px; color:#7fd0ff; text-align:right; }
+  /* model day cards — same card grid language as the 7-day board:
+     day, animated icon, condition word, hi/lo, rain (Luke, Dec 9) */
+  #md3 { display:grid; grid-template-columns:repeat(7,1fr); gap:12px; margin-top:18px; flex:1; min-height:0; }
+  .mdday { background:rgba(255,255,255,.035); border-radius:12px; padding:18px 8px 16px; display:flex; flex-direction:column; align-items:center; text-align:center; overflow:hidden; }
+  .mdday .dn { font-size:25px; font-weight:800; color:#f5b921; text-transform:uppercase; letter-spacing:1px; }
+  .mdday .ic { font-size:56px; margin:10px 0 4px; line-height:1.1; }
+  .mdday .ic.sun { animation:fcpulse 3.2s ease-in-out infinite; }
+  .mdday .ic.cloud { animation:fcdrift 4.6s ease-in-out infinite; }
+  .mdday .ic.rain, .mdday .ic.snow { animation:fcdrip 1.7s ease-in infinite; }
+  .mdday .cd { font-size:20px; color:#cfe2f5; min-height:46px; line-height:1.25; }
+  .mdday .hl { font-size:38px; font-weight:800; color:#fff; margin-top:auto; }
+  .mdday .hl span { color:#8fb8e8; font-size:28px; }
+  .mdday .rn { font-size:22px; color:#7fd0ff; margin-top:8px; line-height:1.35; }
   #modelmeta { margin-top:16px; font-size:22px; color:#9fc2e8; text-align:center; }
   #modelmeta b { color:#f5b921; }
   /* rivers strip (marine scene) */
@@ -141,7 +148,15 @@
      open-now column + coming-up/notes column, big type throughout */
   #sznwrap { padding:96px 40px 30px; height:100%; box-sizing:border-box; background:radial-gradient(900px 520px at 85% -10%, rgba(245,185,33,.12), transparent 55%), radial-gradient(760px 460px at 8% 108%, rgba(74,222,128,.10), transparent 55%), linear-gradient(165deg,#152408,#071426 78%); display:flex; flex-direction:column; gap:18px; }
   #szncols { display:flex; gap:26px; flex:1; min-height:0; }
-  .szncol { flex:1; min-width:0; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:24px 30px; overflow:hidden; }
+  .szncol { flex:1; min-width:0; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:24px 30px; overflow:hidden; display:flex; flex-direction:column; }
+  /* season columns paginate with a crossfade (like the Mardi Gras
+     boards) — a column with more rows than fit gets a second page
+     instead of clipping its last row (Turkey — Fall was cut off,
+     Luke, Dec 9). Type sizes are unchanged. */
+  .sznpages { position:relative; flex:1; min-height:0; }
+  .sznpage { position:absolute; inset:0; opacity:0; transition:opacity 1.1s ease; }
+  .sznpage.on { opacity:1; }
+  .sznpg { font-size:18px; letter-spacing:3px; color:#9fc2e8; font-weight:800; margin-bottom:2px; }
   .szncol h3 { font-size:26px; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
   .szncol h3.open { color:#4ade80; }
   .szncol h3.next { color:#f5b921; }
@@ -162,6 +177,9 @@
   #camgrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:16px; }
   .camcell { position:relative; border-radius:14px; overflow:hidden; background:#0d1526; border:1px solid rgba(159,194,232,.25); }
   .camcell img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .camcell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cammode { color:#f5b921; font-weight:800; }
+  .camcell[data-mode="live"] .cammode { color:#4ade80; }
   .camcell .camlab { position:absolute; left:0; right:0; bottom:0; padding:10px 16px; background:linear-gradient(transparent, rgba(4,10,20,.88) 45%); color:#fff; font-size:24px; font-weight:700; letter-spacing:.4px; }
   .camcell .camlab small { display:block; font-size:19px; font-weight:600; color:#9fc2e8; }
   #camfoot { font-size:20px; color:#9fc2e8; text-align:center; }
@@ -174,8 +192,13 @@
   .hap .htime { font-size:21px; color:#9fc2e8; }
   .hap .htitle { font-size:31px; font-weight:700; color:#fff; line-height:1.2; }
   .hap .hvenue { font-size:23px; color:#cfe2f5; }
-  /* events fill the board evenly (no headline block anymore) */
-  #hapwrap .hap { flex:1 1 0; }
+  /* happenings split across TWO crossfading pages (Luke, Dec 9) —
+     same pattern as the Mardi Gras boards; no shrinking to fit */
+  #happages { position:relative; flex:1; min-height:0; }
+  .happage { position:absolute; inset:0; display:flex; flex-direction:column; gap:14px; opacity:0; transition:opacity 1.1s ease; }
+  .happage.on { opacity:1; }
+  .happage .hap { flex:1 1 0; }
+  .hapg { font-size:18px; letter-spacing:3px; color:#d8b4fe; font-weight:800; }
   /* mardi gras scene */
   #mgwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(820px 500px at 12% -5%, rgba(124,58,237,.30), transparent 60%), radial-gradient(720px 430px at 92% 105%, rgba(245,185,33,.13), transparent 55%), linear-gradient(165deg,#170b2e,#0a0f24 75%); display:flex; flex-direction:column; gap:14px; position:relative; }
   #mgwrap > *:not(.motif) { position:relative; z-index:1; }
@@ -262,15 +285,26 @@
   #fcpanel { transition:opacity .45s ease; flex:1; min-height:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px;
              padding:22px 22px 18px; display:flex; flex-direction:column; }
   #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:1fr; gap:12px; flex:1; min-height:0; }
+  /* STRICT shared grid (Luke, Dec 9): every card is the same grid —
+     fixed row tracks for day / icon / condition / temps / gusts /
+     range bar / rain / details, so corresponding rows share
+     baselines across all 7 cards for every city. Temps read
+     HI + LO, both labeled; GUSTS sit directly under the temps. */
   .fcday { background:rgba(255,255,255,.035); border-radius:12px; overflow:hidden;
-           padding:20px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+           padding:20px 8px 16px; text-align:center; display:grid; justify-items:center; align-items:center;
+           grid-template-rows:36px 86px 52px 68px 38px 30px 36px 1fr; }
   .fcday .dn { font-size:27px; font-weight:800; letter-spacing:1px; color:#f5b921; text-transform:uppercase; }
-  .fcday .ic { font-size:62px; margin:10px 0 4px; }
-  .fcday .cd { font-size:20px; color:#cfe2f5; min-height:46px; line-height:1.25; }
-  .fcday .hi { font-size:52px; font-weight:800; color:#fff; margin-top:auto; }
-  .fcday .lo { font-size:34px; color:#8fb8e8; }
-  .fcday .rn { font-size:22px; color:#7fd0ff; margin-top:10px; }
-  .fcday .xrows { margin-top:16px; border-top:1px solid rgba(159,194,232,.25); padding-top:14px; width:100%; }
+  .fcday .ic { font-size:62px; line-height:1.1; }
+  .fcday .cd { font-size:20px; color:#cfe2f5; line-height:1.25; }
+  .fcday .tm { display:flex; gap:18px; align-items:baseline; }
+  .fcday .tm .thi, .fcday .tm .tlo { font-size:20px; font-weight:800; letter-spacing:1px; }
+  .fcday .tm .thi { color:#f5b921; } .fcday .tm .tlo { color:#8fb8e8; }
+  .fcday .tm b { font-size:46px; color:#fff; }
+  .fcday .tm .tlo b { font-size:38px; color:#a8c8ee; }
+  .fcday .gu { font-size:23px; color:#d7e7f7; }
+  .fcday .gu b { color:#fff; }
+  .fcday .rn { font-size:22px; color:#7fd0ff; }
+  .fcday .xrows { border-top:1px solid rgba(159,194,232,.25); padding-top:10px; width:100%; align-self:start; }
   .fcday .xr { font-size:26px; color:#d7e7f7; line-height:1.7; white-space:nowrap; letter-spacing:0; }
   .fcday .xr b { color:#fff; }
   #fcstrip { border-top:1px solid rgba(159,194,232,.30); margin-top:16px;
@@ -330,34 +364,28 @@
   #trfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
   #scene-trains.play .trcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
   /* flights scene */
-  #flwrap { padding:78px 40px 24px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
-  #flmain { display:flex; gap:18px; flex:1; min-height:0; }
-  #flgrid { display:flex; flex-direction:column; gap:10px; flex:1; min-width:0; overflow:hidden; }
-  #flgrid .flcard { flex:1 1 0; min-height:0; overflow:hidden; padding:10px 20px; }
-  .flcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:12px 20px; display:flex; flex-direction:row; align-items:center; gap:20px; }
-  .flcard .code { font-size:64px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1; }
-  .flcard .city { font-size:25px; color:#9fc2e8; margin-top:8px; }
-  .flcard .stat { margin-top:auto; font-size:27px; font-weight:800; line-height:1.3; }
-  .flcard .stat.ok { color:#4ade80; }
-  .flcard .stat.bad { color:#f87171; }
-  .flcard .reason { font-size:22px; color:#cfe2f5; margin-top:8px; line-height:1.35; }
-  .flcard.delayed { border-color:rgba(248,113,113,.55); }
-  #flfoot { margin-top:10px; font-size:18px; color:#8fb8e8; }
-  /* flights board upgrade — getting-there side + status minimap */
-  .flmain2 { min-width:248px; flex:none; }
-  #flgrid .flcard .code { font-size:35px; }
-  #flgrid .flcard .city { font-size:20px; margin-top:6px; }
-  #flgrid .flcard .stat { margin-top:3px; font-size:20px; }
-  #flgrid .flcard .reason { font-size:16.5px; line-height:1.18; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .flmid { flex:1; min-width:0; }
-  #flgrid .flcard .flmid .stat { margin-top:0; }
-  .flside { margin-left:auto; text-align:right; display:flex; flex-direction:column; gap:6px; justify-content:center; min-width:0; }
-  .flside > div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:350px; }
-  .fldrive { font-size:21px; color:#eaf2fb; font-weight:700; }
-  .flcorr { font-size:20px; color:#9fc2e8; }
-  .flflag { font-size:22px; font-weight:800; }
-  .flflag.ok { color:#4ade80; } .flflag.warn { color:#f5b921; }
-  #flmap { flex:0 0 43%; background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; }
+  /* FLIGHT DELAYS as a terminal departures board (Luke, Dec 9 —
+     "vista board"): tabular rows, big codes, status pills, even
+     columns; map + drive/leave-earlier strip integrated BELOW the
+     board with real headroom (the old right-side card stack kept
+     overflowing its bounds). */
+  #flwrap { padding:78px 40px 24px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:14px; }
+  #flboard { background:#081120; border:1px solid rgba(159,194,232,.38); border-radius:16px; padding:8px 28px 4px; box-shadow:inset 0 0 60px rgba(0,0,0,.45); flex:none; }
+  .flb-head, .flb-row { display:grid; grid-template-columns:360px 260px 1fr; align-items:center; column-gap:26px; }
+  .flb-head { font-size:19px; letter-spacing:3px; color:#8fb8e8; font-weight:800; padding:8px 4px 10px; border-bottom:2px solid rgba(159,194,232,.35); }
+  .flb-row { padding:14px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
+  .flb-row:last-child { border-bottom:none; }
+  .flb-apt { display:flex; align-items:baseline; gap:18px; min-width:0; }
+  .flb-code { font-size:56px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; }
+  .flb-city { font-size:23px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .flb-pill { justify-self:start; font-size:23px; font-weight:800; letter-spacing:1.5px; padding:9px 20px; border-radius:999px; white-space:nowrap; }
+  .flb-pill.ok { color:#052e10; background:#4ade80; }
+  .flb-pill.delay { color:#330b0b; background:#f87171; }
+  .flb-pill.closed { color:#ffffff; background:#b91c1c; border:2px solid #f87171; }
+  .flb-det { font-size:22px; color:#cfe2f5; line-height:1.3; min-width:0; }
+  .flb-det .none { color:#8fb8e8; }
+  #flbottom { display:flex; gap:18px; flex:1; min-height:0; }
+  #flmap { flex:0 0 40%; background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:14px 18px; display:flex; flex-direction:column; }
   .flmtitle { font-size:20px; letter-spacing:2px; color:#9fc2e8; font-weight:800; margin-bottom:6px; }
   #flmap3d { flex:1; width:100%; min-height:0; border-radius:10px; overflow:hidden; background:#0a1524; }
   .flpin { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
@@ -365,16 +393,20 @@
   .flpin .plab { margin-top:3px; font-size:17px; font-weight:800; letter-spacing:1px; color:#fff; background:rgba(5,10,18,.78); border:1px solid rgba(159,194,232,.4); padding:1px 8px; border-radius:7px; white-space:nowrap; }
   @keyframes flpulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.22);} }
   .fldot { width:13px; height:13px; border-radius:50%; background:#7fd0ff; border:2px solid #071426; box-shadow:0 0 10px rgba(127,208,255,.9); pointer-events:none; }
-  .flroute { fill:none; stroke:#7fd0ff; stroke-width:2.6; stroke-dasharray:7 8; opacity:.75; animation:fldash 1.1s linear infinite; }
-  @keyframes fldash { to { stroke-dashoffset:-15; } }
-  .flping { opacity:.35; animation:flping 2.6s ease-out infinite; transform-box:fill-box; transform-origin:center; }
-  .flping.bad { animation-duration:1.25s; }
-  @keyframes flping { 0% { transform:scale(.6); opacity:.5; } 100% { transform:scale(2.1); opacity:0; } }
-  .flplab { fill:#fff; font-size:21px; font-weight:800; text-anchor:middle; letter-spacing:1px; }
-  .flwater { fill:#5b83ad; font-size:19px; letter-spacing:4px; text-anchor:middle; }
-  .flstar { fill:#f5b921; font-size:20px; font-weight:800; text-anchor:middle; letter-spacing:1px; }
   .flmleg { display:flex; gap:20px; font-size:19px; color:#cfe2f5; margin-top:8px; }
   .flmleg i { display:inline-block; width:13px; height:13px; border-radius:50%; margin-right:7px; }
+  /* drive & leave-earlier strip — one clean row per airport */
+  #flstrip { flex:1; min-width:0; background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:14px 22px; display:flex; flex-direction:column; }
+  .fls-title { font-size:20px; letter-spacing:2px; color:#9fc2e8; font-weight:800; margin-bottom:4px; }
+  #flsrows { flex:1; display:flex; flex-direction:column; min-height:0; }
+  .fls-row { flex:1; display:flex; align-items:center; gap:16px; border-bottom:1px solid rgba(159,194,232,.14); min-height:0; overflow:hidden; }
+  .fls-row:last-child { border-bottom:none; }
+  .fls-code { font-size:26px; font-weight:800; color:#fff; letter-spacing:1px; flex:none; width:76px; }
+  .fls-drive { font-size:21px; color:#eaf2fb; font-weight:700; flex:none; width:288px; white-space:nowrap; }
+  .fls-corr { flex:1; min-width:0; font-size:20px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fls-flag { flex:none; font-size:21px; font-weight:800; white-space:nowrap; }
+  .fls-flag.ok { color:#4ade80; } .fls-flag.warn { color:#f5b921; }
+  #flfoot { font-size:18px; color:#8fb8e8; flex:none; }
   /* topic motifs — inline SVG, purely decorative, behind the cards */
   .motif { position:absolute; pointer-events:none; z-index:0; opacity:.15; }
   #fcwrap, #mrwrap, #fishwrap, #hapwrap, #cdwrap, #flwrap { position:relative; }
@@ -393,7 +425,7 @@
   .fcday .ic.sun { animation:fcpulse 3.2s ease-in-out infinite; }
   .fcday .ic.cloud { animation:fcdrift 4.6s ease-in-out infinite; }
   .fcday .ic.rain, .fcday .ic.snow { animation:fcdrip 1.7s ease-in infinite; }
-  .fcbar { position:relative; height:12px; border-radius:6px; background:rgba(255,255,255,.13); margin:12px 4px 4px; }
+  .fcbar { position:relative; height:12px; border-radius:6px; background:rgba(255,255,255,.13); width:calc(100% - 8px); }
   .fcbar-fill { position:absolute; top:0; height:100%; border-radius:6px; background:linear-gradient(90deg,#38bdf8,#f5b921,#ef4444); width:var(--w); }
   /* NOW / Next Hours panels — city rotation crossfade (lockstep) */
   #nowpanel, #hourspanel { transition:opacity .32s ease; }
@@ -456,13 +488,10 @@
   @keyframes flglow { from { box-shadow:0 0 0 rgba(239,68,68,0); } to { box-shadow:0 0 34px rgba(239,68,68,.45); } }
   @keyframes flshimmer { 0%,100% { opacity:.82; } 50% { opacity:1; text-shadow:0 0 14px rgba(74,222,128,.65); } }
   @keyframes flfly { from { left:-90px; } to { left:103%; } }
-  #scene-flights.play .flcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
-  .flcard.delayed { animation:flglow 2.4s ease-in-out infinite alternate; }
-  #scene-flights.play .flcard.delayed { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both, flglow 2.4s ease-in-out 1s infinite alternate; }
-  .flcard .stat.ok { animation:flshimmer 3s ease-in-out infinite; }
-  .flcard .stat { transition:opacity .3s ease; }
-  #flgrid { transition:opacity .3s ease; }
-  #flgrid.flfade { opacity:0; }
+  #scene-flights.play .flb-row { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+  .flb-pill.delay, .flb-pill.closed { animation:flglow 2.4s ease-in-out infinite alternate; }
+  #flrows { transition:opacity .3s ease; }
+  #flrows.flfade { opacity:0; }
   #flplane { position:absolute; top:660px; left:-90px; font-size:44px; opacity:0; z-index:3; pointer-events:none; animation:fltakeoff 17s ease-in infinite; }
   @keyframes fltakeoff { 0% { left:-90px; top:660px; opacity:0; transform:rotate(-6deg); } 5% { opacity:.85; } 26% { left:104%; top:110px; opacity:.85; transform:rotate(-17deg); } 27%,100% { left:104%; top:110px; opacity:0; } }
 
@@ -474,13 +503,42 @@
   .stkcard .sv { font-size:62px; font-weight:800; color:#fff; line-height:1.08; }
   .stkcard .sc { font-size:31px; font-weight:800; }
   .up { color:#4ade80; } .dn { color:#f87171; }
-  #stkgrid { flex:1; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; min-height:0; }
+  #stkpages { position:relative; flex:1; min-height:0; }
+  .stkpage { position:absolute; inset:0; display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:1fr; gap:12px; opacity:0; transition:opacity 1.1s ease; }
+  .stkpage.on { opacity:1; }
+  #stkpg { font-size:18px; letter-spacing:3px; color:#9fc2e8; font-weight:800; }
   .stkcell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.18); border-radius:12px; padding:10px 16px; display:flex; flex-direction:column; justify-content:center; }
   .stkcell .ss { font-size:27px; font-weight:800; color:#fff; }
   .stkcell .sn { font-size:19px; color:#9fc2e8; }
   .stkcell .sp { font-size:26px; color:#e6f0fa; margin-top:2px; }
   .stkcell .sc2 { font-size:23px; font-weight:800; }
   #stkfoot { font-size:21px; color:#9fc2e8; }
+  /* lottery scene — ball graphics from lottery.json (Luke, Dec 9) */
+  #lotwrap { padding:96px 40px 30px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#101d33,#071426); display:flex; flex-direction:column; gap:18px; }
+  #lotgrid { flex:1; display:flex; flex-direction:column; gap:18px; min-height:0; }
+  .lotcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:20px 30px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+  .lotcard.pb { border-left:8px solid #e31837; } .lotcard.mm { border-left:8px solid #f5b921; } .lotcard.la { border-left:8px solid #3b82f6; }
+  .lothead { display:flex; align-items:baseline; gap:22px; }
+  .lotname { font-size:40px; font-weight:800; color:#fff; letter-spacing:1px; }
+  .lotdate { font-size:24px; color:#9fc2e8; }
+  .lotballs { display:flex; align-items:center; gap:16px; }
+  .lball { width:78px; height:78px; flex:none; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff, #b9c9de); color:#12233c; font-size:36px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.45); }
+  .lball.sp { color:#fff; margin-left:16px; }
+  .lotcard.pb .lball.sp { background:radial-gradient(circle at 35% 30%, #ff7a8a, #b3001b); }
+  .lotcard.mm .lball.sp { background:radial-gradient(circle at 35% 30%, #ffe08a, #d99a06); color:#231a00; }
+  .lotcard.la .lball.sp { background:radial-gradient(circle at 35% 30%, #7db4ff, #1d4ed8); }
+  .lotsp { font-size:22px; color:#9fc2e8; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .lotmeta { display:flex; gap:34px; font-size:25px; color:#cfe2f5; }
+  .lotmeta b { color:#f5b921; }
+  #lotfoot { font-size:20px; color:#9fc2e8; }
+  /* sports scene — followed teams from sports.json + Shuckers card */
+  #sptwrap { padding:96px 40px 30px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:16px; }
+  #sptgrid { flex:1; display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .sptrow { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:6px solid #38bdf8; border-radius:12px; padding:14px 26px; display:flex; align-items:center; }
+  .sptrow.shuck { border-left-color:#f5b921; background:rgba(245,185,33,.07); }
+  .sptmain { font-size:31px; font-weight:700; color:#fff; line-height:1.25; }
+  #sptfoot { font-size:20px; color:#9fc2e8; }
+  #scene-lottery.play .lotcard, #scene-sports.play .sptrow { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
   #scene-stocks.play .stkcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
   #scene-stocks.play .stkcell { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(300ms + var(--i)*45ms); }
   /* safety scene */
@@ -549,7 +607,7 @@
   /* map flow legend chip */
   #flowchip { position:absolute; left:26px; bottom:24px; z-index:5; background:rgba(5,10,18,.8); border:1px solid rgba(159,194,232,.35); border-radius:12px; padding:11px 17px; font-size:20px; letter-spacing:1px; color:#fff; display:flex; gap:9px; align-items:center; }
   #flowchip .fdot { width:14px; height:14px; border-radius:50%; display:inline-block; margin-left:8px; }
-  #incbig { position:absolute; left:50%; top:55%; transform:translate(-50%,-50%) scale(.92); width:660px; max-width:86%; z-index:6; background:rgba(5,10,18,.92); border:2px solid rgba(159,194,232,.4); border-top:9px solid #f5b921; border-radius:18px; padding:26px 34px 24px; opacity:0; pointer-events:none; transition:opacity .45s ease, transform .45s ease; box-shadow:0 24px 70px rgba(0,0,0,.6); }
+  #incbig { position:absolute; left:50%; top:55%; transform:translate(-50%,-50%) scale(.92); width:800px; max-width:88%; z-index:6; background:rgba(5,10,18,.92); border:2px solid rgba(159,194,232,.4); border-top:9px solid #f5b921; border-radius:18px; padding:26px 34px 24px; opacity:0; pointer-events:none; transition:opacity .45s ease, transform .45s ease; box-shadow:0 24px 70px rgba(0,0,0,.6); }
   #incbig.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
   #incbig .ib-kick { font-size:19px; letter-spacing:3px; color:#9fc2e8; font-weight:800; }
   #incbig .ib-head { font-size:34px; font-weight:800; color:#fff; margin-top:8px; line-height:1.15; }
@@ -768,8 +826,8 @@
         <div class="tag">HUNTING &amp; FISHING SEASONS <b>&bull; MISSISSIPPI</b></div>
         <div id="sznwrap">
           <div id="szncols">
-            <div class="szncol"><h3 class="open">Open Now</h3><div id="sznopen"><div class="frnote">Loading seasons…</div></div></div>
-            <div class="szncol"><h3 class="next">Coming Up &amp; Season Notes</h3><div id="sznnext"><div class="frnote">Loading seasons…</div></div></div>
+            <div class="szncol"><h3 class="open">Open Now</h3><div class="sznpages" id="sznopen"><div class="frnote">Loading seasons…</div></div></div>
+            <div class="szncol"><h3 class="next">Coming Up &amp; Season Notes</h3><div class="sznpages" id="sznnext"><div class="frnote">Loading seasons…</div></div></div>
           </div>
           <div id="sznfoot">Seasons per MDWFP &amp; MS DMR published calendars — always confirm current rules, zones and limits before you go.</div>
         </div>
@@ -792,7 +850,7 @@
       </div>
       <div class="scene" id="scene-happenings">
         <div class="tag">COAST HAPPENINGS <b>&bull; LOCAL EVENTS</b></div>
-        <div id="hapwrap"><svg class="motif" style="left:0;top:60px;width:100%;height:130px;opacity:.38" viewBox="0 0 1400 130" preserveAspectRatio="none"><path d="M0 18 Q350 84 700 26 T1400 20" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/><g stroke="#ffffff" stroke-opacity=".3" stroke-width="2"><path d="M120 34v20M300 52v20M480 44v20M660 34v20M840 36v20M1020 44v20M1200 34v20"/></g><g><circle cx="120" cy="66" r="11" fill="#f5b921"/><circle cx="300" cy="84" r="11" fill="#f472b6"/><circle cx="480" cy="76" r="11" fill="#38bdf8"/><circle cx="660" cy="66" r="11" fill="#4ade80"/><circle cx="840" cy="68" r="11" fill="#f5b921"/><circle cx="1020" cy="76" r="11" fill="#f472b6"/><circle cx="1200" cy="66" r="11" fill="#38bdf8"/></g></svg></div>
+        <div id="hapwrap"><svg class="motif" style="left:0;top:60px;width:100%;height:130px;opacity:.38" viewBox="0 0 1400 130" preserveAspectRatio="none"><path d="M0 18 Q350 84 700 26 T1400 20" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/><g stroke="#ffffff" stroke-opacity=".3" stroke-width="2"><path d="M120 34v20M300 52v20M480 44v20M660 34v20M840 36v20M1020 44v20M1200 34v20"/></g><g><circle cx="120" cy="66" r="11" fill="#f5b921"/><circle cx="300" cy="84" r="11" fill="#f472b6"/><circle cx="480" cy="76" r="11" fill="#38bdf8"/><circle cx="660" cy="66" r="11" fill="#4ade80"/><circle cx="840" cy="68" r="11" fill="#f5b921"/><circle cx="1020" cy="76" r="11" fill="#f472b6"/><circle cx="1200" cy="66" r="11" fill="#38bdf8"/></g></svg><div id="happages"><div class="happage on" id="happage1"></div><div class="happage" id="happage2"></div></div></div>
       </div>
       <div class="scene" id="scene-mardigras">
         <div class="tag">MARDI GRAS 2027 <b>&bull; COAST PARADE GUIDE</b></div>
@@ -861,7 +919,7 @@
       </div>
       <div class="scene" id="scene-cams">
         <div class="tag">COAST CAMS <b>&bull; LIVE MDOT CAMERAS</b></div>
-        <div id="camwrap"><div id="camgrid"></div><div id="camfoot">Live MDOT camera snapshots from across the Coast — refreshed while you watch. Cameras offline at check time are skipped.</div></div>
+        <div id="camwrap"><div id="camgrid"></div><div id="camfoot">Live MDOT video wherever the camera stream is up — snapshot cameras refresh every few seconds. Mississippi 511.</div></div>
       </div>
       <div class="scene" id="scene-map">
         <div class="tag">3D TRAFFIC MAP <b>&bull; MISSISSIPPI GULF COAST</b></div>
@@ -885,7 +943,7 @@
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
-        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flmain"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div></div><div id="flgrid"></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
+        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.” Typical drive times are from Gulfport and are planning estimates, not live traffic.</div></div>
       </div>
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
@@ -896,7 +954,15 @@
       </div>
       <div class="scene" id="scene-stocks">
         <div class="tag">STOCKS <b>&bull; WALL STREET CLOSE</b></div>
-        <div id="stkwrap"><div id="stkidx"></div><div id="stkgrid"></div><div id="stkfoot">Loading the closing numbers…</div></div>
+        <div id="stkwrap"><div id="stkidx"></div><div id="stkpg">WATCHLIST</div><div id="stkpages"><div class="stkpage on" id="stkpage1"></div><div class="stkpage" id="stkpage2"></div></div><div id="stkfoot">Loading the closing numbers…</div></div>
+      </div>
+      <div class="scene" id="scene-lottery">
+        <div class="tag">MISSISSIPPI LOTTERY <b>&bull; LATEST DRAWINGS</b></div>
+        <div id="lotwrap"><div id="lotgrid"></div><div id="lotfoot">Winning numbers from the Mississippi Lottery (mslottery.com) — check your ticket against the official results.</div></div>
+      </div>
+      <div class="scene" id="scene-sports">
+        <div class="tag">COAST SPORTS <b>&bull; SCORES &amp; SCHEDULE</b></div>
+        <div id="sptwrap"><div id="sptgrid"></div><div id="sptfoot"></div></div>
       </div>
       <div class="scene" id="scene-skywatch">
         <div class="tag">SKY WATCH <b>&bull; WHAT'S UP TONIGHT</b></div>
@@ -989,6 +1055,7 @@ async function loadSponsors(){
       if(Array.isArray(list)&&list.length) SPONSORS=list; }
   }catch(e){ /* no sponsors.json — built-in list stays */ }
   renderRailCard(true); renderSponsorScene();
+  try{ loadWire(); }catch(e){} /* wire sponsor credits follow sponsors.json */
 }
 /* rail card rotation (every 15s, with fade) */
 let railIdx=0;
@@ -1072,7 +1139,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1093,6 +1160,11 @@ function ccFresh(ed){
 }
 function refreshRotScenes(){
   const list=scenes.slice();
+  /* EVACUATION ROUTES is OUT of the rotation while it is not
+     hurricane season (Luke, Dec 9) — the scene's code, markup and
+     data stay in the page, dormant. TO RESTORE for hurricane
+     season (June 1, 2027): delete the next line. */
+  const _ev=list.indexOf('scene-evac'); if(_ev>=0) list.splice(_ev,1);
   if(ccGateOpen()){
     const add=[];
     if(ccFresh('morning')) add.push('scene-ccmorning');
@@ -1150,11 +1222,11 @@ function renderForecastBoard(D, cityName){
     const hum=D.relative_humidity_2m_mean?D.relative_humidity_2m_mean[i]:null;
     const hiV=D.temperature_2m_max[i], loV=D.temperature_2m_min[i];
     const barL=((loV-weekLo)/weekRg*100).toFixed(1), barW=Math.max(7,(hiV-loV)/weekRg*100).toFixed(1);
-    let xr=`<div class="xr">\u{1F4A8} ${wdir} <b>${wspd} mph</b>${gust>=25?` \u00B7 <span style="font-size:16px">G <b>${gust}</b></span>`:''}</div>`;
-    if(psum>0) xr+=`<div class="xr">\u{1F327} <b>${psum.toFixed(2)} in</b></div>`;
-    if(uv!=null) xr+=`<div class="xr">\u2600\uFE0F UV <b>${Math.round(uv)}</b> \u00B7 ${uvLbl(uv)}</div>`;
-    if(hum!=null) xr+=`<div class="xr">\u{1F4A7} Humidity <b>${Math.round(hum)}%</b></div>`;
-    fg+=`<div class="fcday" style="--i:${i}"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic ${icoClass(D.weather_code[i])}">${ico(D.weather_code[i])}</div><div class="cd">${WMO[D.weather_code[i]]||''}</div><div class="hi">${Math.round(hiV)}\u00B0</div><div class="lo">${Math.round(loV)}\u00B0</div><div class="fcbar"><div class="fcbar-fill" style="--w:${barW}%;left:${barL}%"></div></div><div class="rn">\u{1F4A7} ${D.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
+    let xr=`<div class="xr">\u{1F4A8} ${wdir} <b>${wspd} mph</b></div>`;
+    xr+=`<div class="xr">\u{1F327} <b>${psum.toFixed(2)} in</b></div>`;
+    xr+= uv!=null ? `<div class="xr">\u2600\uFE0F UV <b>${Math.round(uv)}</b> \u00B7 ${uvLbl(uv)}</div>` : `<div class="xr">\u2600\uFE0F UV <b>\u2014</b></div>`;
+    xr+= hum!=null ? `<div class="xr">\u{1F4A7} Humidity <b>${Math.round(hum)}%</b></div>` : `<div class="xr">\u{1F4A7} Humidity <b>\u2014</b></div>`;
+    fg+=`<div class="fcday" style="--i:${i}"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic ${icoClass(D.weather_code[i])}">${ico(D.weather_code[i])}</div><div class="cd">${WMO[D.weather_code[i]]||''}</div><div class="tm"><span class="thi">HI <b>${Math.round(hiV)}\u00B0</b></span><span class="tlo">LO <b>${Math.round(loV)}\u00B0</b></span></div><div class="gu">\u{1F4A8} Gusts <b>${gust} mph</b></div><div class="fcbar"><div class="fcbar-fill" style="--w:${barW}%;left:${barL}%"></div></div><div class="rn">\u{1F4A7} ${D.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
   $('fcgrid').innerHTML=fg;
   let warmI=0, wetI=0;
   D.time.forEach((t,i)=>{ if(D.temperature_2m_max[i]>D.temperature_2m_max[warmI]) warmI=i;
@@ -1193,10 +1265,13 @@ function showScene(id){
   if(id==='scene-marine') marineEnter();
   if(id==='scene-beaches') playEnter('scene-beaches');
   if(id==='scene-trains') trainsEnter(); else trainsLeave();
-  if(id==='scene-stocks') playEnter('scene-stocks');
+  if(id==='scene-stocks') stocksEnter(); else stocksLeave();
+  if(id==='scene-sports') playEnter('scene-sports');
+  if(id==='scene-lottery') playEnter('scene-lottery');
   if(id==='scene-skywatch') playEnter('scene-skywatch');
   if(id==='scene-almanac') playEnter('scene-almanac');
-  if(id==='scene-seasons') playEnter('scene-seasons');
+  if(id==='scene-seasons') seasonsEnter(); else seasonsLeave();
+  if(id==='scene-happenings') hapEnter(); else hapLeave();
   if(id==='scene-casinos') playEnter('scene-casinos');
   if(id==='scene-safety') safetyEnter();
   if(id==='scene-evac') drawEvac();
@@ -1438,11 +1513,50 @@ async function loadSports(){
     const j=await (await fetch('sports.json?t='+Date.now())).json();
     sportItems=(j.items||[]).map(t=>escW(t));
   }catch(e){}
+  try{ renderSportsScene(); }catch(e){}
   loadWire();
+}
+/* LOTTERY scene — the three multi-state games only (MS Match 5
+   stays out: no verified numbers). Next-draw day/time comes from
+   each game's published draw schedule applied to the last drawn
+   date in lottery.json; the jackpot shows only when the updater
+   captured one. */
+const LOT_SCHED={ 'Powerball':{ days:[1,3,6], time:'9:59 PM CT', cls:'pb' },
+  'Mega Millions':{ days:[2,5], time:'10:00 PM CT', cls:'mm' },
+  'Lotto America':{ days:[1,3,6], time:'9:15 PM CT', cls:'la' } };
+function lotDate(ds){ const m=String(ds||'').split('/'); if(m.length!==3) return null;
+  const d=new Date(+m[2], +m[0]-1, +m[1]); return isNaN(d)?null:d; }
+function renderLotteryScene(j){
+  const grid=$('lotgrid'); if(!grid) return;
+  const games=(j.games||[]).filter(g=>LOT_SCHED[g.name]);
+  grid.innerHTML=games.map((g,x)=>{ const s=LOT_SCHED[g.name];
+    const drawn=lotDate(g.date);
+    let next='';
+    if(drawn){ const d=new Date(drawn); do{ d.setDate(d.getDate()+1); }while(!s.days.includes(d.getDay()));
+      next='Next draw: '+d.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})+' \u2022 '+s.time; }
+    const balls=(g.numbers||[]).map(n=>`<span class="lball">${escW(n)}</span>`).join('')+
+      (g.special!=null&&g.special!==''?`<span class="lball sp">${escW(g.special)}</span><span class="lotsp">${escW(g.specialLabel||'Bonus')}</span>`:'');
+    return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span><span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
+  }).join('')||'<div class="lotcard"><div class="lotname">Lottery numbers are updating</div></div>';
+}
+/* SPORTS scene — Shuckers card (off-season honest framing comes
+   from shuckers.json via shuckersLine) + followed-team lines from
+   sports.json. Nothing is shown for a team with no games on the
+   board — no invented scores. */
+function renderSportsScene(){
+  const grid=$('sptgrid'); if(!grid) return;
+  const TEAMRE=/Saints|Pelicans|Ole Miss|Mississippi St|Mississippi State|Southern Miss|LSU/;
+  const rows=[]; let i=0;
+  if(shuckersLine) rows.push(`<div class="sptrow shuck" style="--i:${i++}"><div class="sptmain">${shuckersLine}</div></div>`);
+  sportItems.filter(t=>TEAMRE.test(t)).slice(0,7).forEach(t=>rows.push(`<div class="sptrow" style="--i:${i++}"><div class="sptmain">${t}</div></div>`));
+  if(rows.length<=1) rows.push(`<div class="sptrow" style="--i:${i++}"><div class="sptmain">No other followed-team games on the board right now \u2014 scores refresh through the day.</div></div>`);
+  grid.innerHTML=rows.join('');
+  const f=$('sptfoot'); if(f) f.textContent='Scores from ESPN \u2022 Saints \u2022 Pelicans \u2022 Ole Miss \u2022 Mississippi State \u2022 Southern Miss \u2022 LSU \u2022 Biloxi Shuckers';
 }
 async function loadLottery(){
   try{
     const j=await (await fetch('lottery.json?t='+Date.now())).json();
+    try{ renderLotteryScene(j); }catch(e){}
     lotteryItems=(j.games||[]).map(g=>{
       const nums=(g.numbers||[]).join(' · ');
       const sp=g.special?` + ${escW(g.specialLabel||'Bonus')} ${escW(g.special)}`:'';
@@ -1469,11 +1583,41 @@ function renderStocks(j){
   const chCls=c=>String(c||'').trim().startsWith('-')?'dn':'up';
   const chTxt=c=>{ const d=String(c||'').trim().startsWith('-'); return (d?'▼ ':'▲ ')+String(c||'').replace(/^[+-]/,''); };
   $('stkidx').innerHTML=(j.items||[]).map((i,x)=>`<div class="stkcard" style="--i:${x}"><div class="sl">${escW(i.label)}</div><div class="sv">${escW(i.value)}</div><div class="sc ${chCls(i.change)}">${chTxt(i.change)}</div></div>`).join('');
-  $('stkgrid').innerHTML=(j.watchlist||[]).map((w,x)=>`<div class="stkcell" style="--i:${x}"><div class="ss">${escW(w.symbol)}</div><div class="sn">${escW(w.name)}</div><div class="sp">${escW(w.value)} <span class="sc2 ${chCls(w.change)}">${chTxt(w.change)}</span></div></div>`).join('');
+  const _wl=j.watchlist||[];
+  const _cell=(w,x)=>`<div class="stkcell" style="--i:${x}"><div class="ss">${escW(w.symbol)}</div><div class="sn">${escW(w.name)}</div><div class="sp">${escW(w.value)} <span class="sc2 ${chCls(w.change)}">${chTxt(w.change)}</span></div></div>`;
+  /* the 25-symbol watchlist splits across two crossfading pages
+     (13 + 12) so no row is ever clipped (Luke, Dec 9) */
+  $('stkpage1').innerHTML=_wl.slice(0,13).map(_cell).join('');
+  $('stkpage2').innerHTML=_wl.slice(13).map(_cell).join('');
+  const _pgl=$('stkpg'); if(_pgl) _pgl.textContent=_wl.length>13?'WATCHLIST — PAGE 1 OF 2':'WATCHLIST';
   const d=j.date?new Date(j.date+'T12:00:00'):null;
   $('stkfoot').textContent='Closing prices as of '+(d?d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}):(j.date||''))+' — '+(j.source||'Yahoo Finance');
 }
 const escW=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* stocks pages crossfade (page 1 \u2192 page 2 \u2192 back) while the scene is up */
+let stkTimer=null, stkPageIdx=0;
+function stkFlip(){ const p1=$('stkpage1'), p2=$('stkpage2'); if(!p1||!p2||!p2.children.length) return;
+  stkPageIdx=1-stkPageIdx;
+  p1.classList.toggle('on', stkPageIdx===0); p2.classList.toggle('on', stkPageIdx===1);
+  const l=$('stkpg'); if(l) l.textContent='WATCHLIST \u2014 PAGE '+(stkPageIdx+1)+' OF 2'; }
+function stocksEnter(){ playEnter('scene-stocks'); stkPageIdx=0;
+  const p1=$('stkpage1'), p2=$('stkpage2');
+  if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
+  const l=$('stkpg'); if(l) l.textContent=(p2&&p2.children.length)?'WATCHLIST \u2014 PAGE 1 OF 2':'WATCHLIST';
+  if(stkTimer) clearInterval(stkTimer);
+  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 10000); }
+function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } }
+/* happenings pages crossfade, same pattern */
+let hapTimer=null, hapPageIdx=0;
+function hapFlip(){ const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2||!p2.children.length) return;
+  hapPageIdx=1-hapPageIdx;
+  p1.classList.toggle('on', hapPageIdx===0); p2.classList.toggle('on', hapPageIdx===1); }
+function hapEnter(){ const sc=$('scene-happenings'); if(sc){ sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); }
+  hapPageIdx=0; const p1=$('happage1'), p2=$('happage2');
+  if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
+  if(hapTimer) clearInterval(hapTimer);
+  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 10000); }
+function hapLeave(){ if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } }
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
 function matchCity(text){ const t=String(text||'').toLowerCase();
   for(const c of CITIES){ if(c.keys.some(k=>t.indexOf(k)>=0)) return c.name; } return null; }
@@ -1609,15 +1753,24 @@ async function loadWire(){
   /* top local headlines run as BREAKING at the front of the Coast block */
   const breakingItems=(tickerNews||[]).slice(0,2).map(t=>'🔴 <b>BREAKING</b> — '+escW(t));
   (tickerNews||[]).slice(2,10).forEach(t=>newsPool.push({ city:matchCity(t), html:escW(t) }));
-  /* city blocks */
+  /* city blocks — after EACH city block, a sponsor credit item,
+     cycling the channel sponsors in sponsors.json order (Green Owl
+     Services Pest Control, The Sound 228, The Burger Bar, Shirt
+     Shack — the GulfX TV house card is not a sponsor credit), so
+     consecutive cities never carry the same sponsor (Luke, Dec 9).
+     Credits live ONLY between city blocks — never inside the
+     MARKETS / SPORTS / LOTTERY / etc. blocks below. */
   const used=new Set(), blocks=[];
+  const wireSponsors=SPONSORS.filter(s=>s && s.name && s.name!=='GulfX TV');
+  let wireSpIdx=0;
   CITIES.forEach(c=>{
     const items=[];
     if(cityWx[c.name]) items.push('🌡 '+escW(cityWx[c.name]));
     evPool.forEach((e,ix)=>{ if(e.city===c.name){ items.push(e.html); used.add('e'+ix); } });
     incPool.forEach((a,ix)=>{ if(a.city===c.name){ items.push(a.html); used.add('i'+ix); } });
     newsPool.forEach((n,ix)=>{ if(n.city===c.name){ items.push(n.html); used.add('n'+ix); } });
-    if(items.length) blocks.push('<b>◆ '+c.name+'</b>', ...items);
+    if(items.length){ blocks.push('<b>◆ '+c.name+'</b>', ...items);
+      if(wireSponsors.length){ blocks.push('<b>◆ BROUGHT TO YOU BY '+escW(wireSponsors[wireSpIdx%wireSponsors.length].name)+'</b>'); wireSpIdx++; } }
   });
   if(stockItems.length) blocks.push('<b>◆ MARKETS</b>', ...stockItems);
   if(gasItems.length) blocks.push('<b>◆ GAS</b>', ...gasItems);
@@ -1739,6 +1892,7 @@ async function loadShuckers(){
       shuckersLine=`⚾ Biloxi Shuckers open the 2027 season Fri, Apr 2 vs the Pensacola Blue Wahoos at Keesler Federal Park — ${days} day${days===1?'':'s'} away`;
     } else shuckersLine='⚾ Biloxi Shuckers baseball at Keesler Federal Park — schedules & tickets at milb.com/biloxi';
   }catch(e){}
+  try{ renderSportsScene(); }catch(e){}
   loadWire();
 }
 async function loadRoadProjects(){
@@ -1828,30 +1982,94 @@ async function loadSeasons(){
        .forEach(x=>{ nextRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name.replace(/ — MS state recreational season$/,''))}<span class="sznchip closed">CLOSED</span></div><div class="sznmeta">Mississippi state recreational season is <b>closed</b> per MS DMR.</div></div>`); });
     all.filter(x=>x.status && x.status!=='closed' && x.status!=='no_recreational_seasonal_closure_published')
        .forEach(x=>{ nextRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name)}</div><div class="sznmeta">${escW(x.status)}</div></div>`); });
-    if($('sznopen')) $('sznopen').innerHTML=openRows.join('')||'<div class="frnote">No dated seasons are open today.</div>';
-    if($('sznnext')) $('sznnext').innerHTML=nextRows.join('');
+    if($('sznopen')) $('sznopen').innerHTML=sznPaginate(openRows,'<div class="frnote">No dated seasons are open today.</div>');
+    if($('sznnext')) $('sznnext').innerHTML=sznPaginate(nextRows,'');
+    sznPageReset();
   }catch(e){}
 }
+/* seasons columns paginate at 4 rows/page with a crossfade — no row
+   is ever clipped (Turkey \u2014 Fall was cut off at the column foot) */
+function sznPaginate(rows, emptyHtml){
+  if(!rows.length) return emptyHtml||'';
+  const per=4, pages=[];
+  for(let i=0;i<rows.length;i+=per) pages.push(rows.slice(i,i+per));
+  if(pages.length===1) return pages[0].join('');
+  return pages.map((pg,i)=>`<div class="sznpage${i===0?' on':''}"><div class="sznpg">PAGE ${i+1} OF ${pages.length}</div>${pg.join('')}</div>`).join('');
+}
+let sznTimer=null, sznPageIdx=0;
+function sznFlip(){ sznPageIdx++;
+  for(const id of ['sznopen','sznnext']){ const box=$(id); if(!box) continue;
+    const pages=box.querySelectorAll('.sznpage');
+    if(pages.length>1) pages.forEach((pg,i)=>pg.classList.toggle('on', i===sznPageIdx%pages.length)); } }
+function sznPageReset(){ sznPageIdx=0;
+  for(const id of ['sznopen','sznnext']){ const box=$(id); if(!box) continue;
+    box.querySelectorAll('.sznpage').forEach((pg,i)=>pg.classList.toggle('on', i===0)); } }
+function seasonsEnter(){ playEnter('scene-seasons'); sznPageReset();
+  if(sznTimer) clearInterval(sznTimer);
+  sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, 10500); }
+function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; } }
 /* Coast Cams scene — MDOT snapshot wall (cams-inventory.json, built
    by the cam inventory pass: every URL verified hotlinkable with a
    plain GET; cameras that 404 at check time are skipped live). */
-let camWall=[], camPage=0, camWallTimer=null;
+let camWall=[], camPage=0, camSnapTimer=null, camHlsList=[], camWallActive=false;
 async function loadCamWall(){
   try{
     const j=await (await fetch('cams-inventory.json?t='+Date.now())).json();
     camWall=j.cams||[];
+    if(!camWallActive) renderCamPage();
   }catch(e){}
+}
+/* TRUE STREAMS FIRST (Luke, Dec 9): every MDOT camera's thumbnail
+   URL carries its Wowza host + stream name; the live HLS playlist
+   is https://<host>/rtplive/<stream>/playlist.m3u8 (CORS *). Cells
+   whose stream plays show LIVE VIDEO; cells whose stream fails or
+   never starts fall back to snapshots refreshed every ~2.5s, so
+   the wall visibly moves either way. */
+function camStreamUrl(c){
+  try{ const u=new URL(c.image_url); const sn=u.searchParams.get('streamname'); if(!sn) return '';
+    return `${u.protocol}//${u.host}/rtplive/${sn}/playlist.m3u8`; }catch(e){ return ''; }
+}
+function teardownCamWall(){
+  camHlsList.forEach(h=>{ try{ h.destroy(); }catch(e){} }); camHlsList=[];
+  if(camSnapTimer){ clearInterval(camSnapTimer); camSnapTimer=null; }
+  const grid=$('camgrid'); if(grid) grid.querySelectorAll('video').forEach(v=>{ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} });
 }
 function renderCamPage(){
   const grid=$('camgrid'); if(!grid || !camWall.length) return;
+  teardownCamWall();
   const per=6, pages=Math.max(1, Math.ceil(camWall.length/per));
-  camPage=camPage%pages;
+  camPage=((camPage%pages)+pages)%pages;
   const slice=camWall.slice(camPage*per, camPage*per+per);
-  grid.innerHTML=slice.map(c=>`<div class="camcell"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="this.parentElement.style.display='none'"><div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} · MDOT</small></div></div>`).join('');
-  camPage++;
+  grid.innerHTML=slice.map(c=>{
+    const su=camStreamUrl(c);
+    return `<div class="camcell" data-mode="snap"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="this.parentElement.style.display='none'">`+
+    (su?`<video muted playsinline autoplay data-su="${su}"></video>`:'')+
+    `<div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">${su?'CONNECTING\u2026':'SNAPSHOT'}</span></small></div></div>`;
+  }).join('');
+  if(!camWallActive) return;
+  grid.querySelectorAll('.camcell').forEach(cell=>{
+    const v=cell.querySelector('video'); if(!v) return;
+    const badge=cell.querySelector('.cammode'); let live=false;
+    const fail=()=>{ if(live) return; cell.dataset.mode='snap'; if(badge) badge.textContent='SNAPSHOT';
+      const h=v._hls; if(h){ try{ h.destroy(); }catch(e){} camHlsList=camHlsList.filter(x=>x!==h); v._hls=null; }
+      try{ v.pause(); v.remove(); }catch(e){} };
+    const to=setTimeout(fail, 7000);
+    v.addEventListener('playing', ()=>{ live=true; clearTimeout(to); cell.dataset.mode='live'; if(badge) badge.textContent='\u25CF LIVE VIDEO'; }, { once:true });
+    if(window.Hls && Hls.isSupported()){
+      const h=new Hls({ maxBufferLength:8, liveSyncDurationCount:2, fragLoadingMaxRetry:1, manifestLoadingMaxRetry:1 });
+      v._hls=h; camHlsList.push(h); h.loadSource(v.dataset.su); h.attachMedia(v);
+      h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal){ clearTimeout(to); fail(); } });
+      v.play().catch(()=>{});
+    } else if(v.canPlayType('application/vnd.apple.mpegurl')){
+      v.src=v.dataset.su; v.addEventListener('error', ()=>{ clearTimeout(to); fail(); }, { once:true }); v.play().catch(()=>{});
+    } else { clearTimeout(to); fail(); }
+  });
+  camSnapTimer=setInterval(()=>{ if(!camWallActive) return;
+    grid.querySelectorAll('.camcell[data-mode="snap"] img').forEach(img=>{ img.src=img.src.replace(/&t=\d+$/,'')+'&t='+Date.now(); });
+  }, 2500);
 }
-function camsEnter(){ renderCamPage(); if(camWallTimer) clearInterval(camWallTimer); camWallTimer=setInterval(renderCamPage, 9000); }
-function camsLeave(){ if(camWallTimer){ clearInterval(camWallTimer); camWallTimer=null; } }
+function camsEnter(){ camWallActive=true; renderCamPage(); camPage++; }
+function camsLeave(){ camWallActive=false; teardownCamWall(); }
 loadRivers(); loadCityAlerts(); loadClosings(); loadBurnBans(); loadCruise();
 loadShuckers(); loadRoadProjects(); loadAir(); loadBuoys(); loadFishingReport(); loadSeasons(); loadCamWall();
 setInterval(loadRivers, 900000); setInterval(loadCityAlerts, 900000); setInterval(loadClosings, 900000);
@@ -2019,9 +2237,7 @@ function incidentLabel(a){
     const side=Math.abs(dLat)>=Math.abs(dLon) ? (dLat>=0?'NORTH':'SOUTH') : (dLon>=0?'EAST':'WEST');
     head=city.name+' \u2014 '+side; }
   let what='';
-  const det=(a.detail||'').trim();
-  if(det){ const m=det.match(/^[^.!?]+[.!?]?/); const s=m?m[0].trim():det;
-    what=s.length>64 ? s.slice(0,61).trim()+'\u2026' : s; }
+  try{ const st=incidentStory(a); const m=st.match(/^[^.!?]+[.!?]/); what=m?m[0].trim():st; }catch(e){}
   if(!what) what=lanes.replace(/\s+(Both Directions|Westbound|Eastbound|Northbound|Southbound)\s*$/i,'').trim() || a.impact || '';
   const sev=(a.impact==='Closed'||a.impact==='High') ? '#ff5347' : (a.impact==='Moderate' ? '#f5b921' : '#7fd0ff');
   return { head, what, sev };
@@ -2171,31 +2387,35 @@ function stopPulse(){ if(pulseTimer){ clearInterval(pulseTimer); pulseTimer=null
 let tourPlan=[], tourIdx=0, tourExtra=0, incBigTimer=null, mapSceneMs=66000;
 const sevRankOf=a=> a.impact==='Closed'?0 : a.impact==='High'?1 : a.impact==='Moderate'?2 : 3;
 function buildTourPlan(){
+  /* TOUR (Luke, Dec 9): incident stop to incident stop \u2014 EVERY
+     incident in the data gets exactly one stop per cycle, in
+     severity order (ties west \u2192 east), then ONE regional overview,
+     then the cycle loops back to the first stop. No top-6 cap (it
+     silently dropped Bay St. Louis + Biloxi), no city flyover legs
+     to camp on, and no incident leg is ever trimmed \u2014 the scene
+     length flexes to fit them all. The plan is also STABLE across
+     mid-tour data refreshes: the stop after the one on screen is
+     preserved by identity, so a rebuild never sends the camera
+     back to a stop it already visited. */
   const incs=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon))
-    .slice().sort((x,y)=>sevRankOf(x)-sevRankOf(y));
-  const stops=incs.slice(0,6); tourExtra=incs.length-stops.length;
-  const byHot={}, orphans=[];
-  for(const a of stops){
-    let bi=0, bd=1e9;
-    HOTSPOTS.forEach((h,i)=>{ const d=Math.hypot(a.lat-h.c[1],(a.lon-h.c[0])*1.15); if(d<bd){ bd=d; bi=i; } });
-    if(bd<=0.55){ (byHot[bi]=byHot[bi]||[]).push(a); } else orphans.push(a);
-  }
-  const plan=[{ type:'regional' }];
-  HOTSPOTS.forEach((h,i)=>{ plan.push({ type:'city', h });
-    for(const a of (byHot[i]||[])) plan.push({ type:'incident', a }); });
-  for(const a of orphans) plan.push({ type:'incident', a });
+    .slice().sort((x,y)=> sevRankOf(x)-sevRankOf(y) || x.lon-y.lon);
+  const plan=incs.map(a=>({ type:'incident', a }));
+  plan.push({ type:'regional' });
   let total=0;
-  for(const leg of plan){ leg.ms = leg.type==='regional'?11000 : leg.type==='city'?7500 : 9500; total+=leg.ms; }
-  while(total>125000){
-    let j=-1; for(let i=plan.length-1;i>=0;i--){ if(plan[i].type==='incident'){ j=i; break; } }
-    if(j<0) break; tourExtra++; total-=plan[j].ms; plan.splice(j,1);
+  for(const leg of plan){
+    leg.ms = leg.type==='regional' ? 9000
+      : Math.min(17000, Math.max(10000, 5200 + incidentStory(leg.a).length*40));
+    total+=leg.ms;
   }
-  /* Luke (Dec 9): the scene OPENS on the first incident — move the
-     first incident leg to the front; the rest of the tour follows. */
-  const fi=plan.findIndex(l=>l.type==='incident');
-  if(fi>0){ const first=plan.splice(fi,1)[0]; plan.unshift(first); }
+  tourExtra=0;
+  if(tourCurrentKey){
+    const i=plan.findIndex(l=>legKey(l)===tourCurrentKey);
+    if(i>=0) tourIdx=i+1;
+  }
   tourPlan=plan; mapSceneMs=Math.max(30000, total);
 }
+let tourCurrentKey='';
+const legKey=l=> l.type==='incident' ? (l.a.title+'|'+l.a.lat+'|'+l.a.lon) : l.type;
 function incWhatLong(a){
   const det=(a.detail||'').trim();
   if(det){ const m=det.match(/^[^.!?]+[.!?]?/); const s=m?m[0].trim():det;
@@ -2208,7 +2428,7 @@ function showIncBig(a, n, m){
   el.style.borderTopColor=L.sev;
   el.innerHTML=`<div class="ib-kick">\u26A0 INCIDENT STOP ${n} OF ${m}</div>`+
     `<div class="ib-head">${escW(expandText(L.head))}</div>`+
-    `<div class="ib-what">${escW(expandText(incWhatLong(a)))}</div>`;
+    `<div class="ib-what">${escW(incidentStory(a))}</div>`;
   el.classList.add('on');
 }
 function hideIncBig(){
@@ -2216,7 +2436,7 @@ function hideIncBig(){
   if(incBigTimer){ clearTimeout(incBigTimer); incBigTimer=null; }
   const el=$('incbig'); if(el) el.classList.remove('on');
 }
-function mapFly(){ tourIdx=0; buildTourPlan();
+function mapFly(){ tourIdx=0; tourCurrentKey=''; buildTourPlan();
   const l0=tourPlan[0];
   if(l0 && l0.type==='incident' && map3d) map3d.jumpTo({ center:[l0.a.lon, l0.a.lat], zoom:14.8, pitch:46, bearing:0 });
   runTourLeg(); }
@@ -2224,6 +2444,7 @@ function runTourLeg(){
   if(!mapActive || !map3d || !mapReady) return;
   if(!tourPlan.length) buildTourPlan();
   const leg=tourPlan[tourIdx % tourPlan.length]; tourIdx++;
+  tourCurrentKey=legKey(leg);
   hideIncBig();
   if(leg.type==='regional'){
     mapRegional=true; mapCenter=[-89.15,30.72];
@@ -2231,7 +2452,7 @@ function runTourLeg(){
     scheduleSwing(6800, 3800); startPulse();
     const n=(MAP_ALERTS||[]).length;
     $('maplabel').innerHTML = n>0
-      ? `REGIONAL TRAFFIC <b>\u2022 ${n} ACTIVE INCIDENT${n===1?'':'S'}${tourExtra>0?' \u2022 +'+tourExtra+' MORE IN THE WIRE':''}</b>`
+      ? `REGIONAL TRAFFIC <b>\u2022 ${n} ACTIVE INCIDENT${n===1?'':'S'} \u2022 THE TOUR STOPS AT EACH ONE</b>`
       : 'REGIONAL TRAFFIC <b>\u2022 NO ACTIVE INCIDENTS \u2014 ROADS CLEAR</b>';
     try{ updateIncPopups(); }catch(e){}
   } else if(leg.type==='city'){
@@ -2300,12 +2521,16 @@ async function loadModel(){
     const confLine = day.confidence==='HIGH' ? 'members agree tightly — most land within a few degrees of the call'
       : day.confidence==='MEDIUM' ? 'members mostly agree, with some spread in the details'
       : 'members are spread out — treat the exact numbers with caution';
-    $('mdconf').innerHTML=`<b>${day.confidence||''} CONFIDENCE</b> — ${confLine}. The high/low are the median call of ${loc.members??'—'} ensemble members; the bars show where the middle 80% of members land.`;
+    const todayCond=day.condition||(day.weather_code!=null?(WMO[day.weather_code]||''):'');
+    const todayIco=day.weather_code!=null?ico(day.weather_code)+' ':'';
+    $('mdconf').innerHTML=(todayCond?`<b>${todayIco}${escW(todayCond).toUpperCase()}</b> — `:'')+`<b>${day.confidence||''} CONFIDENCE</b> — ${confLine}. The high/low are the median call of ${loc.members??'—'} ensemble members; the bars show where the middle 80% of members land.`;
     const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const start=Math.max(0, days.indexOf(day));
-    $('md3').innerHTML=days.slice(start, start+3).map((d,i)=>{
+    $('md3').innerHTML=days.slice(start, start+7).map((d,i)=>{
       const dt=new Date(d.date+'T12:00:00');
-      return `<div class="mdday"><div class="dn">${i===0?'Today':dn[dt.getDay()]}</div><div class="hl">${d.hi}° <span>/ ${d.lo}°</span></div><div class="rn">💧 ${d.rain_chance_pct??'—'}%<br>${(d.rain_in_median??0).toFixed(2)} in</div></div>`;
+      const code=d.weather_code, cond=d.condition||(code!=null?(WMO[code]||''):'');
+      const iconHtml=code!=null?`<div class="ic ${icoClass(code)}">${ico(code)}</div><div class="cd">${escW(cond)}</div>`:'';
+      return `<div class="mdday"><div class="dn">${i===0?'Today':dn[dt.getDay()]}</div>${iconHtml}<div class="hl">${d.hi}° <span>/ ${d.lo}°</span></div><div class="rn">💧 ${d.rain_chance_pct??'—'}%<br>${(d.rain_in_median??0).toFixed(2)} in</div></div>`;
     }).join('');
     const gen=j.generated_utc?new Date(j.generated_utc).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
     $('modelmeta').innerHTML=`<b>${camEsc(j.model||'Storm Viper Model')}</b> &nbsp;•&nbsp; ${camEsc(loc.location)} &nbsp;•&nbsp; ${loc.members??'—'} ensemble members${gen?` &nbsp;•&nbsp; Run ${camEsc(gen)}`:''}`;
@@ -2370,25 +2595,36 @@ async function loadHappenings(){
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,5); /* 5 events + cruise card + seasonal lights card = 7 rows, the board's comfortable fit */ }catch(e){}
-  let html='';
+    evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,5); }catch(e){}
+  /* cards are built as a pool, then split across two crossfading
+     pages with breathing room (Luke, Dec 9): events spread over
+     both pages; the cruise card is spliced mid-pool and the lights
+     + submit cards land late, so the specials distribute between
+     the pages instead of stacking into one */
+  const cards=[];
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
-    html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); if(evs.length<3) html+=`<div class="hap"><div><div class="htitle">Your event on CoastCast 24</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
-  else { html+=`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
+    cards.push(`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`); }); }
+  else { cards.push(`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`); }
   try{ const cj=await (await fetch('cruise.json?t='+Date.now())).json();
     const t2=new Date(); const tIso2=`${t2.getFullYear()}-${String(t2.getMonth()+1).padStart(2,'0')}-${String(t2.getDate()).padStart(2,'0')}`;
     const nx=(cj.sailings||[]).filter(x=>x.departure>=tIso2).sort((a,b)=>a.departure<b.departure?-1:1)[0];
     if(nx){ const d=new Date(nx.departure+'T12:00:00');
-      html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${nx.nights} nights</div></div><div><div class="htitle">🛳 ${camEsc(nx.ship)} sails from Mobile</div><div class="hvenue">${camEsc(nx.itinerary)} — the Coast's cruise port, about an hour east</div></div></div>`; }
+      cards.splice(Math.min(3,cards.length),0,`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${nx.nights} nights</div></div><div><div class="htitle">\u{1F6F3} ${camEsc(nx.ship)} sails from Mobile</div><div class="hvenue">${camEsc(nx.itinerary)} \u2014 the Coast's cruise port, about an hour east</div></div></div>`); }
   }catch(e){}
   try{ const lj=await (await fetch('lights.json?t='+Date.now())).json();
     const t3=new Date(); const tIso3=`${t3.getFullYear()}-${String(t3.getMonth()+1).padStart(2,'0')}-${String(t3.getDate()).padStart(2,'0')}`;
     if(lj.season_end && tIso3<=lj.season_end && (lj.displays||[]).length){
       const dl=lj.displays[0];
-      html+=`<div class="hap"><div class="hd"><div class="hdate">${camEsc(dl.dates)}</div><div class="htime">${camEsc(dl.hours||'')}</div></div><div><div class="htitle">🎄 ${camEsc(dl.name)}</div><div class="hvenue">${camEsc(dl.place||'')} — ${camEsc(dl.note||'')}</div></div></div>`;
+      cards.push(`<div class="hap"><div class="hd"><div class="hdate">${camEsc(dl.dates)}</div><div class="htime">${camEsc(dl.hours||'')}</div></div><div><div class="htitle">\u{1F384} ${camEsc(dl.name)}</div><div class="hvenue">${camEsc(dl.place||'')} \u2014 ${camEsc(dl.note||'')}</div></div></div>`);
     }
   }catch(e){}
-  $('hapwrap').innerHTML=html;
+  if(evs.length && evs.length<3) cards.push(`<div class="hap"><div><div class="htitle">Your event on CoastCast 24</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`);
+  const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2) return;
+  if(cards.length<=4){ p1.innerHTML=cards.join(''); p2.innerHTML=''; }
+  else { const half=Math.ceil(cards.length/2);
+    p1.innerHTML='<div class="hapg">PAGE 1 OF 2</div>'+cards.slice(0,half).join('');
+    p2.innerHTML='<div class="hapg">PAGE 2 OF 2</div>'+cards.slice(half).join(''); }
+  p1.classList.add('on'); p2.classList.remove('on'); hapPageIdx=0;
 }
 /* Ship Island ferry: OFF AIR at Luke's direction (Dec 9, out of
    season) — update_ferry.py + ferry.json stay in place dormant;
@@ -2605,29 +2841,44 @@ function mgRouteCalcs(coords){
     const n=Math.max(1, Math.round(d/6));
     for(let k=1;k<=n;k++) dense.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]);
   }
+  /* LOOP or POINT-TO-POINT? Only 2 of the 7 routed parades actually
+     close (start == end). The old code treated EVERY route as a loop:
+     it wrapped the smoothing across the ends and appended a phantom
+     closing segment from END back to START — for Ocean Springs that
+     phantom leg is 2.8 km, so the camera left the route at the end of
+     every flight and "did its own thing" (Luke, Dec 9). Now: wrap
+     only for true loops; open routes clamp at their real ends. */
+  const a0=coords[0], aN=coords[coords.length-1];
+  const gapM=Math.hypot((aN[0]-a0[0])*Math.cos(a0[1]*Math.PI/180)*111320,(aN[1]-a0[1])*110540);
+  const loop=gapM<=25;
   const W=[1,2,3,2,1], WS=9, N=dense.length, pts=[];
   for(let i=0;i<N;i++){ let x=0, y=0;
-    for(let k=-2;k<=2;k++){ const q=dense[(i+k+N)%N]; x+=q[0]*W[k+2]; y+=q[1]*W[k+2]; }
+    for(let k=-2;k<=2;k++){ const q=loop?dense[(i+k+N)%N]:dense[Math.max(0,Math.min(N-1,i+k))]; x+=q[0]*W[k+2]; y+=q[1]*W[k+2]; }
     pts.push([x/WS, y/WS]); }
-  pts.push(pts[0].slice());
+  if(loop) pts.push(pts[0].slice());
   const cum=[0];
   for(let i=1;i<pts.length;i++)
     cum.push(cum[i-1]+Math.hypot((pts[i][0]-pts[i-1][0])*Math.cos(pts[i][1]*Math.PI/180)*111320,(pts[i][1]-pts[i-1][1])*110540));
   const lons=pts.map(p=>p[0]), lats=pts.map(p=>p[1]);
-  return { pts, cum, total:cum[cum.length-1],
+  return { pts, cum, total:cum[cum.length-1], loop,
     bounds:[[Math.min(...lons),Math.min(...lats)],[Math.max(...lons),Math.max(...lats)]],
     center:[(Math.min(...lons)+Math.max(...lons))/2,(Math.min(...lats)+Math.max(...lats))/2] };
 }
+let mgLastBrg=0;
 function mgPointAt(d, look, dir){
-  const { pts, cum, total }=mgCalc;
-  const wrap=x=>((x%total)+total)%total;
-  const posAt=x=>{ x=wrap(x); let lo=0, hi=cum.length-1;
+  const { pts, cum, total, loop }=mgCalc;
+  const place=x=> loop? ((x%total)+total)%total : Math.max(0, Math.min(total, x));
+  const posAt=x=>{ x=place(x); let lo=0, hi=cum.length-1;
     while(lo<hi){ const mid=(lo+hi)>>1; if(cum[mid]<x) lo=mid+1; else hi=mid; }
     const i=Math.max(1, lo), seg=(cum[i]-cum[i-1])||1, f=(x-cum[i-1])/seg;
     const a=pts[i-1], b=pts[i];
     return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f]; };
   const pos=posAt(d), ahead=posAt(d+dir*look);
-  return { pos, brg: Math.atan2((ahead[0]-pos[0])*Math.cos(pos[1]*Math.PI/180), ahead[1]-pos[1])*180/Math.PI };
+  const dx=(ahead[0]-pos[0])*Math.cos(pos[1]*Math.PI/180), dy=ahead[1]-pos[1];
+  let brg;
+  if(Math.abs(dx)<1e-10 && Math.abs(dy)<1e-10){ brg=mgLastBrg; } /* at the end marker: hold the final bearing, never snap */
+  else { brg=Math.atan2(dx, dy)*180/Math.PI; mgLastBrg=brg; }
+  return { pos, brg };
 }
 function initMgMap(){
   if(mgMap || !window.maplibregl || !MG_ROUTE) return;
@@ -2656,16 +2907,21 @@ function initMgMap(){
 }
 function mgFlyStart(){
   mgFlyStop(); if(!mgMap || !mgMapReady || !mgCalc) return;
-  const V=MG_CAM, total=mgCalc.total, t0=performance.now(); let pulled=false;
-  const CYCLE=44; /* wide 3.5s \u2022 fly-along 27.5s \u2022 pull-back \u2022 hold */
+  const V=MG_CAM, total=mgCalc.total, t0=performance.now();
+  /* wide 3.5s \u2022 fly-along 27.5s (smoothstep ease \u2014 decelerates INTO
+     the end marker) \u2022 HOLD on the end marker for the rest of the
+     cycle. The old flyTo pull-back is gone: it swooped the camera off
+     the route at the end of every flight (Luke, Dec 9). The hold
+     re-applies the exact final frame every tick \u2014 no drift, no
+     wander, no snap. */
+  const CYCLE=44;
   const step=(now)=>{
     if(!mgActive) return;
     const tt=((now-t0)/1000)%CYCLE;
-    if(tt<3.5){ mgMap.jumpTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0 }); pulled=false; }
-    else if(tt<31){ const p=mgPointAt((tt-3.5)/27.5*total, V.look, V.dir);
+    if(tt<3.5){ mgMap.jumpTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0 }); }
+    else { const raw=Math.min(1,(tt-3.5)/27.5), e=raw*raw*(3-2*raw);
+      const p=mgPointAt(e*total, V.look, V.dir);
       mgMap.jumpTo({ center:p.pos, zoom:V.zoom, pitch:V.pitch, bearing:p.brg }); }
-    else if(tt<36){ if(!pulled){ pulled=true;
-      mgMap.flyTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0, duration:4200, essential:true }); } }
     mgRAF=requestAnimationFrame(step);
   };
   mgRAF=requestAnimationFrame(step);
@@ -2783,25 +3039,39 @@ function corridorFor(code){
   else if(code==='PNS'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-87.95); }
   return { road, found };
 }
+/* Departures-board render (Luke, Dec 9): rows sorted home-first
+   (GPT, MOB, MSY, PNS, JAN); status pill from the FAA record only —
+   ON TIME / DELAYED / CLOSED (closure = the updater's "Airport
+   closed…" reason). The drive & leave-earlier strip below the board
+   carries one bounded row per airport; corridor text truncates
+   inside its own cell, never across the board. */
+const FL_ORDER={ GPT:0, MOB:1, MSY:2, PNS:3, JAN:4 };
+function flStatus(a){
+  if(!a.delayed) return { cls:'ok', label:'✓ ON TIME' };
+  if(/clos/i.test(a.reason||'')) return { cls:'closed', label:'CLOSED' };
+  return { cls:'delay', label:'DELAYED'+(a.avgDelay?' ~'+a.avgDelay:'') };
+}
 function renderFlights(data){
-  const list=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
-  const paint=()=>{ $('flgrid').innerHTML=list.map((a,i)=>{
-      const apt=APT[a.code]||{};
-      const cor=corridorFor(a.code);
-      const inc=cor.found ? (cor.found.title.length>64 ? cor.found.title.slice(0,61)+'…' : cor.found.title) : '';
+  const raw=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
+  const list=raw.slice().sort((a,b)=>((FL_ORDER[a.code]??9)-(FL_ORDER[b.code]??9)));
+  const paint=()=>{
+    $('flrows').innerHTML=list.map((a,i)=>{ const st=flStatus(a);
+      const det=a.delayed ? escW(a.reason||'Delay program in effect (FAA)') : '<span class="none">No delays reported</span>';
+      return `<div class="flb-row" style="--i:${i}"><div class="flb-apt"><span class="flb-code">${escW(a.code)}</span><span class="flb-city">${escW(a.city||'')}</span></div>`+
+      `<span class="flb-pill ${st.cls}">${escW(st.label)}</span><div class="flb-det">${det}</div></div>`;
+    }).join('');
+    $('flsrows').innerHTML=list.map(a=>{
+      const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
       const warn=a.delayed || !!cor.found;
-      return `<div class="flcard${a.delayed?' delayed':''}" style="--i:${i}"><div class="flmain2"><div class="code">${escW(a.code)}</div><div class="city">${escW(a.city||'')}</div></div>`+
-      `<div class="flmid">`+(a.delayed
-        ? `<div class="stat bad">DELAYED${a.avgDelay?' ~'+escW(a.avgDelay):''}</div>${a.reason?`<div class="reason">${escW(a.reason)}</div>`:''}`
-        : `<div class="stat ok">✓ NO DELAYS REPORTED</div>`)+`</div>`+
-      `<div class="flside"><div class="fldrive">🚗 ${apt.drive||''} typical drive from Gulfport</div>`+
-      `<div class="flcorr">${cor.road}: ${inc?escW(inc):'no incidents reported'}</div>`+
-      `<div class="flflag ${warn?'warn':'ok'}">${warn?'⚠ Leave earlier — delays reported':'✓ Normal travel'}</div></div></div>`;
+      return `<div class="fls-row"><span class="fls-code">${escW(a.code)}</span>`+
+      `<span class="fls-drive">🚗 ${escW(apt.drive||'')} typical drive</span>`+
+      `<span class="fls-corr">${escW(cor.road)}: ${cor.found?escW(cor.found.title):'no incidents reported'}</span>`+
+      `<span class="fls-flag ${warn?'warn':'ok'}">${warn?'⚠ Leave earlier':'✓ Normal travel'}</span></div>`;
     }).join('');
     renderFlMap(list); };
-  const grid=$('flgrid');
-  if(grid.children.length && !grid.classList.contains('flfade')){
-    grid.classList.add('flfade'); setTimeout(()=>{ paint(); grid.classList.remove('flfade'); }, 310);
+  const rows=$('flrows');
+  if(rows.children.length && !rows.classList.contains('flfade')){
+    rows.classList.add('flfade'); setTimeout(()=>{ paint(); rows.classList.remove('flfade'); }, 310);
   } else paint();
   const delayed=list.filter(a=>a.delayed);
   flightCrawlItems = delayed.length
