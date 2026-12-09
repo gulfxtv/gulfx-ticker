@@ -1,0 +1,254 @@
+{
+ "generated": "2026-12-09 (America/Chicago)",
+ "source_note": "MDOT thumbnail endpoint pattern is the one already used by ~/workspace/build_traffic_page.py and ~/workspace/your_files/gulfx-cam-standalone.html. 'city' is the nearest municipality (approximate for I-10 mile-marker cams). Only cameras that returned 200 image/jpeg in live tests are listed; MDOT cameras that 404 at test time (offline) are excluded \u2014 see parent report.",
+ "cams": [
+  {
+   "label": "I-10 E at County Farm Rd PTZ",
+   "city": "Gulfport",
+   "image_url": "https://streaminglym3.mdottraffic.com/thumbnail?application=rtplive&streamname=051406.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (27714 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at Lamey Bridge Rd PTZ",
+   "city": "D'Iberville",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050408.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (19982 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at MM 49",
+   "city": "Biloxi",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050602.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (27370 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at MM 53",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050706.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (15839 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at MM 56",
+   "city": "Gautier",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050804.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (12657 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at MM 72",
+   "city": "Moss Point",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=052208.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (11199 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at MS 57 PTZ (Ocean Springs)",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050901.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (22908 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at MS 609",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050605.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (34441 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at Pascagoula River Bridge East",
+   "city": "Pascagoula",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=051202.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (20564 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at Pascagoula River Bridge West PTZ",
+   "city": "Pascagoula",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=051105.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (22084 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 E at Welcome Center",
+   "city": "Moss Point",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=052401.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (23613 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 48",
+   "city": "Biloxi",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050508.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (19694 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 48 PTZ",
+   "city": "Biloxi",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050506.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (9588 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 49",
+   "city": "Biloxi",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050603.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (27916 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 49 PTZ",
+   "city": "Biloxi",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050601.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (33338 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 51",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050701.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (14962 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 51 PTZ",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050607.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (37390 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 53 PTZ",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050705.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (15286 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 56",
+   "city": "Gautier",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050805.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (15251 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 56 PTZ",
+   "city": "Gautier",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050803.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (12655 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 57 PTZ",
+   "city": "Gautier",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050806.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (14984 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 72",
+   "city": "Moss Point",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=052301.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (9759 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MM 72 PTZ",
+   "city": "Moss Point",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=052207.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (37463 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MS 57",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050902.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (15325 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MS 609 PTZ",
+   "city": "Ocean Springs",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050604.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (17246 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-10 W at MS 613 PTZ",
+   "city": "Moss Point",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=051203.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (32470 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "I-110 at US 90",
+   "city": "Biloxi",
+   "image_url": "https://streaminglym2.mdottraffic.com/thumbnail?application=rtplive&streamname=050303.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (54559 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "US 90 at Main St",
+   "city": "Bay St. Louis",
+   "image_url": "https://streaminglym3.mdottraffic.com/thumbnail?application=rtplive&streamname=052618.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (26502 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "Beach Blvd facing the Gulf",
+   "city": "Bay St. Louis",
+   "image_url": "https://streaminglym3.mdottraffic.com/thumbnail?application=rtplive&streamname=052620.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (30122 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "Market St at US 90",
+   "city": "Pascagoula",
+   "image_url": "https://streaminglym1.mdottraffic.com/thumbnail?application=rtplive&streamname=052623.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (39689 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  },
+  {
+   "label": "US 90 at Market St",
+   "city": "Pass Christian",
+   "image_url": "https://streaminglym3.mdottraffic.com/thumbnail?application=rtplive&streamname=050203.stream&size=640x480&format=jpg&fitmode=stretch",
+   "kind": "snapshot",
+   "tested_status": "200 image/jpeg (32696 bytes) \u2014 plain GET, no referer/cookie, tested 2026-12-09",
+   "source": "MDOT / MDOTtraffic.com (streaminglym*.mdottraffic.com)"
+  }
+ ]
+}
