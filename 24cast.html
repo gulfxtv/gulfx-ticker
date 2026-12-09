@@ -1127,7 +1127,13 @@ loadSponsors();
    16:9 the X/Y scales are identical, so TVs get a pixel-exact fill;
    other aspects stretch fluidly. Body carries the stage gradient so
    nothing ever reads as a border. */
-function fit(){ const sx=innerWidth/1920, sy=innerHeight/1080; $('stage').style.transform=`translate(-50%,-50%) scale(${sx},${sy})`; }
+function fit(){ /* UNIFORM scale (Luke, Dec 9): the stage scales by
+   ONE factor \u2014 the smaller of the two axis ratios \u2014 and letterboxes,
+   centered. The old code scaled X and Y independently, which
+   squished/bunched the whole board on phone-sized viewports. At
+   1920\u00D71080 the factor is exactly 1: TV rendering unchanged. */
+  const s=Math.min(innerWidth/1920, innerHeight/1080);
+  $('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize',fit); fit();
 /* clock */
 function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'; h=h%12||12;
@@ -1179,6 +1185,15 @@ async function loadCoastCheck(){
 }
 loadCoastCheck(); setInterval(loadCoastCheck, 1800000);
 let rotIdx=1, alertAlt=false, alertVisit=0;
+/* per-scene hold seconds for the roomier rotation (see showScene) */
+const SCENE_HOLD={ 'scene-radar':20, 'scene-national':20, 'scene-satellite':20,
+  'scene-forecast':40, 'scene-marine':30, 'scene-beaches':30, 'scene-fishing':30,
+  'scene-seasons':44, 'scene-model':40, 'scene-skywatch':30, 'scene-almanac':30,
+  'scene-happenings':40, 'scene-casinos':30, 'scene-poll':25, 'scene-beacon':25,
+  'scene-history':30, 'scene-countdown':25, 'scene-traffic':20, 'scene-cams':30,
+  'scene-evac':30, 'scene-flights':30, 'scene-stocks':40, 'scene-sports':30,
+  'scene-lottery':30, 'scene-trains':30, 'scene-safety':30, 'scene-shelter':30,
+  'scene-alert':20 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 function forecastEnter(){
@@ -1197,7 +1212,7 @@ function forecastEnter(){
       if(sc.classList.contains('on')){ renderForecastCity(fcCityIdx); fcCityIdx=(fcCityIdx+1)%CITIES.length; }
       panel.style.opacity='1';
     }, 480);
-  }, 10500);
+  }, 19500);
 }
 function renderForecastCity(idx){
   const city=CITIES[idx]; if(!city) return;
@@ -1285,9 +1300,18 @@ function showScene(id){
   /* flexible scene lengths: the 3D map tour and the Mardi Gras route
      flight take the time they need (Luke, Dec 9) — holdUntil keeps
      the 20s rotator from advancing until the scene's time is up */
-  if(id==='scene-map') holdUntil=Date.now()+Math.max(0, mapSceneMs-20000);
-  if(id==='scene-mardigras') holdUntil=Date.now()+Math.max(0, mgSceneMs-20000);
-  if(id==='scene-seasons') holdUntil=Date.now()+12000; /* unhurried: ~32s on the board */
+  /* ROOMIER ROTATION (Luke, Dec 9): per-scene holds \u2014 information
+     boards hold ~30\u201340s so they can actually be read; multi-page
+     scenes (Happenings / Stocks / Seasons / Mardi Gras) get full
+     time per page; radar / video / map scenes keep their natural
+     lengths (map + Mardi Gras holds come from their own plans;
+     sponsor + Coast Check videos set holdUntil from the video
+     itself, with a long cap here that their handlers refine). */
+  if(id==='scene-map') holdUntil=Date.now()+mapSceneMs;
+  else if(id==='scene-mardigras') holdUntil=Date.now()+mgSceneMs;
+  else if(id==='scene-sponsor' || id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
+  else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
+  else holdUntil=0;
   const _ri=rotScenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
   if(id==='scene-sponsor') renderSponsorScene();
   if(id==='scene-history') renderHistory();
@@ -1305,7 +1329,7 @@ setInterval(()=>{
     break;
   }
   showScene(_nxt);
-},20000);
+},10000);
 function renderAlertScene(){
   if(!severeAlerts.length) return;
   const f=severeAlerts[alertVisit % severeAlerts.length]; alertVisit++;
@@ -1605,7 +1629,7 @@ function stocksEnter(){ playEnter('scene-stocks'); stkPageIdx=0;
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   const l=$('stkpg'); if(l) l.textContent=(p2&&p2.children.length)?'WATCHLIST \u2014 PAGE 1 OF 2':'WATCHLIST';
   if(stkTimer) clearInterval(stkTimer);
-  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 10000); }
+  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 20000); }
 function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } }
 /* happenings pages crossfade, same pattern */
 let hapTimer=null, hapPageIdx=0;
@@ -1616,7 +1640,7 @@ function hapEnter(){ const sc=$('scene-happenings'); if(sc){ sc.classList.remove
   hapPageIdx=0; const p1=$('happage1'), p2=$('happage2');
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   if(hapTimer) clearInterval(hapTimer);
-  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 10000); }
+  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 20000); }
 function hapLeave(){ if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } }
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
 function matchCity(text){ const t=String(text||'').toLowerCase();
@@ -2976,7 +3000,7 @@ function mgEnter(){
     mgBoardIdx=0; b1.classList.add('on'); b2.classList.remove('on');
     if(mgBoardTimer) clearInterval(mgBoardTimer);
     mgBoardTimer=setInterval(()=>{ if(!mgActive) return; mgBoardIdx=1-mgBoardIdx;
-      b1.classList.toggle('on', mgBoardIdx===0); b2.classList.toggle('on', mgBoardIdx===1); }, 8000);
+      b1.classList.toggle('on', mgBoardIdx===0); b2.classList.toggle('on', mgBoardIdx===1); }, 15000);
   }
   initMgMap();
   if(mgMap){ try{ mgMap.resize(); }catch(e){} }
