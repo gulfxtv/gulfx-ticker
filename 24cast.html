@@ -34,9 +34,11 @@
   #radarmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
   /* regional radar: no tighter NWS sector loop exists (SOUTH_MISS,
      CENTRAL_GULF, MISSISSIPPI, GULF… all 404), so the Southeast
-     sector loop is zoom-cropped to the LA–MS–AL window — Mississippi
-     centered, northern Gulf band */
-  #regimg { width:100%; height:100%; object-fit:cover; transform:scale(2.2) translate(0%,3%); }
+     sector loop is zoom-cropped to the LA–MS–AL window. Measured on
+     the source frame: MS/AL line at x≈118/600, Gulfport ≈ x 96
+     (fraction 0.16) — translate +77% at 2.2x puts Mississippi in the
+     middle, Louisiana left, Alabama right (verified in screenshot) */
+  #regimg { width:100%; height:100%; object-fit:cover; transform:translate(77%,6%) scale(2.2); }
   /* satellite: the NESDIS Southeast sector loop does not exist, so the
      Gulf of Mexico sector loop is reframed — zoomed and shifted so the
      southeastern US / Gulf South fills the frame */
