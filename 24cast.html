@@ -1833,19 +1833,24 @@ async function loadWire(){
   if(crawlItems.length) startCrawl();
 }
 let crawlAnim=null;
+let crawlX=0; /* survives rebuilds: loadWire() re-runs on every data
+   refresh (and every 120s), and the old startCrawl reset x=0 each time —
+   the crawl never got past its first ~20,000px, so most city sponsor
+   credits (and most of the wire) NEVER reached the screen (Luke, Dec 9). */
 function startCrawl(){
   const track=$('crawltrack');
   const sep=' &nbsp;<b>///</b>&nbsp; ';
   let seq=crawlItems.map(t=>`<span>${t}</span>`).join(sep)+sep;
-  track.style.transform='translateX(0px)';
   track.innerHTML=seq;
   const win=$('crawlwin').clientWidth||1920;
   let reps=1;
   while(track.scrollWidth<win && reps<16){ seq+=seq; reps*=2; track.innerHTML=seq; }
   track.innerHTML=seq+seq; /* two identical halves, each >= window: gapless seamless loop, full from load */
+  const half0=track.scrollWidth/2;
+  if(half0) crawlX=crawlX%half0; /* keep our place in the new track */
+  track.style.transform=`translateX(${crawlX}px)`;
   if(crawlAnim) cancelAnimationFrame(crawlAnim);
-  let x=0;
-  (function step(){ const half=track.scrollWidth/2; x-=2.8; if(half && x<=-half) x+=half; track.style.transform=`translateX(${x}px)`; crawlAnim=requestAnimationFrame(step); })();
+  (function step(){ const half=track.scrollWidth/2; crawlX-=2.8; if(half && crawlX<=-half) crawlX+=half; track.style.transform=`translateX(${crawlX}px)`; crawlAnim=requestAnimationFrame(step); })();
 }
 loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadSports(); loadLottery(); loadWire(); });
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
