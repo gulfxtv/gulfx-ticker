@@ -61,15 +61,29 @@
   #maplegend .sw { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:10px; vertical-align:-2px; border:2px solid #fff; }
   /* fishing scene */
   #fishwrap { padding:96px 40px 34px; height:100%; background:linear-gradient(165deg,#06283a,#071426); display:flex; gap:26px; }
-  /* model scene */
-  #modelwrap { padding:100px 44px 36px; height:100%; background:linear-gradient(165deg,#101d3a,#071426); display:flex; flex-direction:column; }
-  #modelgrid { display:flex; gap:22px; flex:1; }
-  .modelcell { flex:1; background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.25); border-radius:16px;
-               display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:20px; text-align:center; }
-  .modelcell .mv { font-size:92px; font-weight:800; color:#fff; line-height:1; }
-  .modelcell .mv.small { font-size:64px; }
-  .modelcell .ml { font-size:23px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; }
-  #modelmeta { margin-top:20px; font-size:24px; color:#9fc2e8; text-align:center; }
+  /* model scene — one cohesive panel: range bars, rain, confidence,
+     plain-language readout and a 3-day mini outlook */
+  #modelwrap { position:absolute; inset:0; padding:100px 44px 30px; background:linear-gradient(165deg,#101d3a,#071426); display:flex; flex-direction:column; }
+  #mdpanel { flex:1; min-height:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px; padding:26px 28px 20px; display:flex; flex-direction:column; }
+  #mdtop { display:grid; grid-template-columns:1.35fr 1.35fr 1fr 1fr; gap:20px; }
+  .mdblock { background:rgba(255,255,255,.035); border-radius:12px; padding:20px 22px; }
+  .mdblock .mlab { font-size:22px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; }
+  .mdblock .mbig { font-size:76px; font-weight:800; color:#fff; line-height:1.05; }
+  .mdblock .mbig small { font-size:30px; color:#9fc2e8; font-weight:700; }
+  .mdblock .msub { font-size:22px; color:#cfe2f5; margin-top:6px; line-height:1.35; }
+  .rangebar { position:relative; height:26px; background:rgba(255,255,255,.10); border-radius:13px; margin-top:16px; }
+  .rangebar .band { position:absolute; top:0; bottom:0; left:0; right:0; border-radius:13px; background:linear-gradient(90deg,#38bdf8,#f5b921); opacity:.85; }
+  .rangebar .mark { position:absolute; top:-7px; width:6px; height:40px; background:#fff; border-radius:3px; box-shadow:0 0 8px rgba(0,0,0,.6); }
+  .rangelabs { display:flex; justify-content:space-between; font-size:20px; color:#9fc2e8; margin-top:8px; font-variant-numeric:tabular-nums; }
+  #mdconf { border-top:1px solid rgba(159,194,232,.30); margin-top:20px; padding-top:16px; font-size:27px; color:#eaf2fb; line-height:1.4; }
+  #mdconf b { color:#f5b921; }
+  #md3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; flex:1; min-height:0; }
+  .mdday { background:rgba(255,255,255,.035); border-radius:12px; padding:16px 22px; display:flex; align-items:center; gap:20px; }
+  .mdday .dn { font-size:26px; font-weight:800; color:#f5b921; text-transform:uppercase; letter-spacing:1px; min-width:118px; }
+  .mdday .hl { font-size:40px; font-weight:800; color:#fff; }
+  .mdday .hl span { color:#8fb8e8; font-size:30px; }
+  .mdday .rn { margin-left:auto; font-size:25px; color:#7fd0ff; text-align:right; }
+  #modelmeta { margin-top:16px; font-size:22px; color:#9fc2e8; text-align:center; }
   #modelmeta b { color:#f5b921; }
   /* happenings scene */
   #hapwrap { padding:96px 40px 32px; height:100%; background:linear-gradient(165deg,#14240f,#071426); display:flex; flex-direction:column; gap:14px; }
@@ -259,13 +273,17 @@
       <div class="scene" id="scene-model">
         <div class="tag">STORM VIPER MODEL <b>&bull; ENSEMBLE FORECAST</b></div>
         <div id="modelwrap">
-          <div id="modelgrid">
-            <div class="modelcell"><div class="mv" id="modelhi">—</div><div class="ml">Model High</div></div>
-            <div class="modelcell"><div class="mv" id="modello">—</div><div class="ml">Model Low</div></div>
-            <div class="modelcell"><div class="mv" id="modelrain">—</div><div class="ml">Rain Chance</div></div>
-            <div class="modelcell"><div class="mv small" id="modelconf">—</div><div class="ml">Confidence</div></div>
+          <div id="mdpanel">
+            <div id="mdtop">
+              <div class="mdblock"><div class="mlab">High — model call</div><div class="mbig" id="modelhi">—</div><div class="msub">Member range (10th–90th percentile)</div><div class="rangebar"><div class="band"></div><div class="mark" id="himark"></div></div><div class="rangelabs"><span id="hip10">—</span><span id="hip90">—</span></div></div>
+              <div class="mdblock"><div class="mlab">Low — model call</div><div class="mbig" id="modello">—</div><div class="msub">Member range (10th–90th percentile)</div><div class="rangebar"><div class="band"></div><div class="mark" id="lomark"></div></div><div class="rangelabs"><span id="lop10">—</span><span id="lop90">—</span></div></div>
+              <div class="mdblock"><div class="mlab">Rain chance</div><div class="mbig" id="modelrain">—</div><div class="msub" id="modelrainsub">—</div></div>
+              <div class="mdblock"><div class="mlab">Confidence</div><div class="mbig" id="modelconf" style="font-size:56px;padding-top:12px">—</div><div class="msub" id="modelconfsub">—</div></div>
+            </div>
+            <div id="mdconf">Loading the Storm Viper Model…</div>
+            <div id="md3"></div>
+            <div id="modelmeta"></div>
           </div>
-          <div id="modelmeta">Loading the Storm Viper Model…</div>
         </div>
       </div>
       <div class="scene" id="scene-happenings">
@@ -274,7 +292,7 @@
       </div>
       <div class="scene" id="scene-poll">
         <div class="tag">COAST POLL <b>&bull; HAVE YOUR SAY</b></div>
-        <iframe id="pollframe" src="https://gulfxtv.github.io/gulfx-ticker/poll.html" title="Coast Poll" loading="lazy"></iframe>
+        <iframe id="pollframe" src="https://gulfxtv.github.io/gulfx-ticker/poll.html?tv=1" title="Coast Poll" loading="lazy"></iframe>
       </div>
       <div class="scene" id="scene-history">
         <div class="tag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
@@ -415,7 +433,11 @@ function renderSponsorScene(){
 }
 loadSponsors();
 /* fit stage to any screen */
-function fit(){ const s=Math.min(innerWidth/1920, innerHeight/1080); $('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
+/* scale-to-fit for ANY screen (720p → 4K, any aspect) with a ~3.5%
+   TV overscan safe area: the stage is scaled to 93% of the fit so
+   top bar, rail and crawl survive TV edge-cropping; the page
+   background fills the margin so it reads as an intentional frame */
+function fit(){ const s=Math.min(innerWidth/1920, innerHeight/1080)*0.93; $('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize',fit); fit();
 /* clock */
 function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'; h=h%12||12;
@@ -916,12 +938,38 @@ async function loadModel(){
     if(!loc) return;
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const iso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    const day=(loc.daily||[]).find(d=>d.date===iso) || (loc.daily||[])[0];
+    const days=loc.daily||[];
+    const day=days.find(d=>d.date===iso) || days[0];
     if(!day) return;
     $('modelhi').textContent=day.hi+'°'; $('modello').textContent=day.lo+'°';
+    const setRange=(mark,p10el,p90el,med,p10,p90)=>{
+      if(p10==null||p90==null||!(p90>p10)){ $(mark).style.display='none'; return; }
+      $(p10el).textContent=p10+'°'; $(p90el).textContent=p90+'°';
+      const pctv=Math.max(0,Math.min(100,(med-p10)/(p90-p10)*100));
+      $(mark).style.left=`calc(${pctv}% - 3px)`;
+    };
+    setRange('himark','hip10','hip90', day.hi, day.hi_p10, day.hi_p90);
+    setRange('lomark','lop10','lop90', day.lo, day.lo_p10, day.lo_p90);
     $('modelrain').textContent=(day.rain_chance_pct??'—')+'%';
+    $('modelrainsub').innerHTML=`Expected <b>${(day.rain_in_median??0).toFixed(2)} in</b>`+
+      ((day.rain_in_p10!=null&&day.rain_in_p90!=null)?`<br>Member range ${day.rain_in_p10.toFixed(2)}–${day.rain_in_p90.toFixed(2)} in`:'')+
+      `<br>Gusts to <b>${day.gust_max_mph??'—'} mph</b>`;
     $('modelconf').textContent=day.confidence||'—';
-    $('modelmeta').innerHTML=`<b>${camEsc(j.model||'Storm Viper Model')}</b> &nbsp;•&nbsp; ${camEsc(loc.location)} &nbsp;•&nbsp; ${loc.members??'—'} ensemble members &nbsp;•&nbsp; Expected rain <b>${(day.rain_in_median??0).toFixed(2)} in</b> &nbsp;•&nbsp; Gusts to <b>${day.gust_max_mph??'—'} mph</b>`;
+    $('modelconfsub').innerHTML=`${loc.members??'—'} ensemble members`+
+      (day.hi_agreement_pct!=null?`<br><b>${day.hi_agreement_pct}%</b> of members within ±3° of the high`:'')+
+      (day.hi_spread_f!=null?`<br>Member spread ${day.hi_spread_f}°`:'');
+    const confLine = day.confidence==='HIGH' ? 'members agree tightly — most land within a few degrees of the call'
+      : day.confidence==='MEDIUM' ? 'members mostly agree, with some spread in the details'
+      : 'members are spread out — treat the exact numbers with caution';
+    $('mdconf').innerHTML=`<b>${day.confidence||''} CONFIDENCE</b> — ${confLine}. The high/low are the median call of ${loc.members??'—'} ensemble members; the bars show where the middle 80% of members land.`;
+    const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const start=Math.max(0, days.indexOf(day));
+    $('md3').innerHTML=days.slice(start, start+3).map((d,i)=>{
+      const dt=new Date(d.date+'T12:00:00');
+      return `<div class="mdday"><div class="dn">${i===0?'Today':dn[dt.getDay()]}</div><div class="hl">${d.hi}° <span>/ ${d.lo}°</span></div><div class="rn">💧 ${d.rain_chance_pct??'—'}%<br>${(d.rain_in_median??0).toFixed(2)} in</div></div>`;
+    }).join('');
+    const gen=j.generated_utc?new Date(j.generated_utc).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+    $('modelmeta').innerHTML=`<b>${camEsc(j.model||'Storm Viper Model')}</b> &nbsp;•&nbsp; ${camEsc(loc.location)} &nbsp;•&nbsp; ${loc.members??'—'} ensemble members${gen?` &nbsp;•&nbsp; Run ${camEsc(gen)}`:''}`;
   }catch(e){}
 }
 loadModel(); setInterval(loadModel, 1800000);
