@@ -28,7 +28,21 @@
                 padding:10px 20px; font-size:27px; font-weight:700; letter-spacing:2px; color:#fff; }
   .scene .tag b { color:#f5b921; }
   #radarimg { width:100%; height:100%; object-fit:cover; }
-  #trafficframe { width:100%; height:100%; border:0; display:block; background:#02060c; }
+  /* traffic scene — one live MDOT camera, full-bleed */
+  #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+  #camshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:54px 30px 0;
+              background:linear-gradient(180deg,transparent,rgba(2,8,18,.88) 45%); }
+  #camname { font-size:46px; font-weight:800; letter-spacing:1px; color:#fff; line-height:1.05;
+             text-shadow:0 2px 14px rgba(0,0,0,.7); text-transform:uppercase; }
+  #cammeta { display:flex; align-items:center; gap:16px; margin-top:8px; }
+  #camcount { font-size:21px; font-weight:700; letter-spacing:3px; color:#f5b921; }
+  #camstatus { font-size:21px; font-weight:700; letter-spacing:2px; color:#7fe2a0; }
+  #camstatus.connecting { color:#f5b921; }
+  #incidents { margin:14px -30px 0; padding:11px 30px; background:rgba(125,19,13,.85); border-top:3px solid #ff5347;
+               font-size:24px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #incidents.ok { background:rgba(6,32,20,.85); border-top-color:#22c55e; }
+  #incidents b { color:#ffd9d4; letter-spacing:1px; }
+  #incidents.ok b { color:#7fe2a0; }
   /* forecast scene */
   #fcwrap { padding:96px 34px 30px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); }
   #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:16px; height:100%; }
@@ -99,6 +113,7 @@
   .dot { width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,.3); box-shadow:0 0 0 1px rgba(0,0,0,.35); }
   .dot.on { background:#f5b921; }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 </head>
 <body>
 <div id="stage">
@@ -125,8 +140,13 @@
         </div>
       </div>
       <div class="scene" id="scene-traffic">
-        <div class="tag">LIVE TRAFFIC <b>&bull; MISSISSIPPI GULF COAST</b></div>
-        <iframe id="trafficframe" src="https://gulfxtv.github.io/gulfx-ticker/traffic.html" title="Coast Traffic" loading="lazy"></iframe>
+        <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
+        <video id="camvideo" muted playsinline autoplay></video>
+        <div id="camshade">
+          <div id="camname">—</div>
+          <div id="cammeta"><span id="camcount">CAM — OF —</span><span id="camstatus" class="connecting">CONNECTING…</span></div>
+          <div id="incidents" class="ok"><b>COAST INCIDENTS</b> &nbsp;Loading…</div>
+        </div>
       </div>
       <div class="scene" id="scene-sponsor">
         <div id="spwrap">
@@ -236,7 +256,8 @@ const scenes=['scene-radar','scene-forecast','scene-marine','scene-traffic','sce
 setInterval(()=>{ cur=(cur+1)%scenes.length;
   if(scenes[cur]==='scene-sponsor') renderSponsorScene();
   scenes.forEach((s,i)=>$(s).classList.toggle('on',i===cur));
-  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur)); },20000);
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  if(scenes[cur]==='scene-traffic') trafficEnter(); else trafficLeave(); },20000);
 /* weather */
 async function loadWx(){
   try{
@@ -347,10 +368,81 @@ function startCrawl(){
   const track=$('crawltrack'); track.innerHTML=crawlItems.map(t=>`<span>${t}</span>`).join(' &nbsp;<b>///</b>&nbsp; ')+' &nbsp;<b>///</b>&nbsp; ';
   const w=track.scrollWidth, win=$('crawlwin').clientWidth; let x=win;
   if(crawlAnim) cancelAnimationFrame(crawlAnim);
-  (function step(){ x-=1.6; if(x<-w) x=win; track.style.transform=`translateX(${x}px)`; crawlAnim=requestAnimationFrame(step); })();
+  (function step(){ x-=2.8; if(x<-w) x=win; track.style.transform=`translateX(${x}px)`; crawlAnim=requestAnimationFrame(step); })();
 }
 loadWireConfig().finally(()=>loadWire());
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
+/* =====================================================================
+   LIVE MDOT CAMERAS — one camera full-bleed per flip.
+   CAMS is baked in at build time from MDOT LoadCameraData merged with
+   mdot_cam_streams.json (Coast filter, corridor order I-10 → US 90 →
+   US 49 → I-110). Stream URL pattern (Wowza):
+     https://<host>/rtplive/<stream>/playlist.m3u8   (CORS: *)
+   Each traffic-scene visit shows the NEXT camera; while the scene is
+   up it advances every 10s. A camera that errors or never starts is
+   skipped automatically.
+   ===================================================================== */
+const CAMS=[{"host":"streaminglym3.mdottraffic.com","stream":"051404.stream","title":"I-10 E at Canal Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051906.stream","title":"I-10 E at Cedar Lake Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051406.stream","title":"I-10 E at County Farm Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051006.stream","title":"I-10 E at Gautier Vancleave Rd"},{"host":"streaminglym2.mdottraffic.com","stream":"050408.stream","title":"I-10 E at Lamey Bridge Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050602.stream","title":"I-10 E at MM 49"},{"host":"streaminglym2.mdottraffic.com","stream":"050706.stream","title":"I-10 E at MM 53"},{"host":"streaminglym2.mdottraffic.com","stream":"050804.stream","title":"I-10 E at MM 56"},{"host":"streaminglym2.mdottraffic.com","stream":"050905.stream","title":"I-10 E at MM 59"},{"host":"streaminglym2.mdottraffic.com","stream":"050908.stream","title":"I-10 E at MM 60"},{"host":"streaminglym1.mdottraffic.com","stream":"052208.stream","title":"I-10 E at MM 72"},{"host":"streaminglym2.mdottraffic.com","stream":"050901.stream","title":"I-10 E at MS 57 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051704.stream","title":"I-10 E at MS 605"},{"host":"streaminglym2.mdottraffic.com","stream":"050605.stream","title":"I-10 E at MS 609"},{"host":"streaminglym1.mdottraffic.com","stream":"051202.stream","title":"I-10 E at Pascagoula River Bridge East"},{"host":"streaminglym1.mdottraffic.com","stream":"051105.stream","title":"I-10 E at Pascagoula River Bridge West PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052401.stream","title":"I-10 E at Welcome Center"},{"host":"streaminglym3.mdottraffic.com","stream":"051405.stream","title":"I-10 W at Canal Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051905.stream","title":"I-10 W at Cedar Lake Rd"},{"host":"streaminglym2.mdottraffic.com","stream":"051005.stream","title":"I-10 W at Gautier Vancleave Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050508.stream","title":"I-10 W at MM 48"},{"host":"streaminglym2.mdottraffic.com","stream":"050506.stream","title":"I-10 W at MM 48 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050603.stream","title":"I-10 W at MM 49"},{"host":"streaminglym2.mdottraffic.com","stream":"050601.stream","title":"I-10 W at MM 49 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050701.stream","title":"I-10 W at MM 51"},{"host":"streaminglym2.mdottraffic.com","stream":"050607.stream","title":"I-10 W at MM 51 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050705.stream","title":"I-10 W at MM 53 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050805.stream","title":"I-10 W at MM 56"},{"host":"streaminglym2.mdottraffic.com","stream":"050803.stream","title":"I-10 W at MM 56 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050806.stream","title":"I-10 W at MM 57 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050904.stream","title":"I-10 W at MM 59 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"D6-0043.stream","title":"I-10 W at MM 60"},{"host":"streaminglym2.mdottraffic.com","stream":"050907.stream","title":"I-10 W at MM 60 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051003.stream","title":"I-10 W at MM 60.5"},{"host":"streaminglym1.mdottraffic.com","stream":"052301.stream","title":"I-10 W at MM 72"},{"host":"streaminglym1.mdottraffic.com","stream":"052207.stream","title":"I-10 W at MM 72 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050902.stream","title":"I-10 W at MS 57"},{"host":"streaminglym3.mdottraffic.com","stream":"051705.stream","title":"I-10 W at MS 605"},{"host":"streaminglym2.mdottraffic.com","stream":"050604.stream","title":"I-10 W at MS 609 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051203.stream","title":"I-10 W at MS 613 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051201.stream","title":"I-10 W at Pascagoula River Bridge East"},{"host":"streaminglym1.mdottraffic.com","stream":"051108.stream","title":"I-10 W at Pascagoula River Bridge East PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051106.stream","title":"I-10 W at Pascagoula River Bridge West"},{"host":"streaminglym1.mdottraffic.com","stream":"052402.stream","title":"I-10 W at Welcome Center"},{"host":"streaminglym1.mdottraffic.com","stream":"052308.stream","title":"I-10 W at Welcome Center PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052628.stream","title":"US 90 E at 14th St"},{"host":"streaminglym1.mdottraffic.com","stream":"052627.stream","title":"US 90 E at 14th St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052609.stream","title":"US 90 E at Arnold St"},{"host":"streaminglym3.mdottraffic.com","stream":"D6-0028.stream","title":"US 90 E at Bayview St"},{"host":"streaminglym3.mdottraffic.com","stream":"052612.stream","title":"US 90 E at Beach Blvd"},{"host":"streaminglym3.mdottraffic.com","stream":"050106.stream","title":"US 90 E at Beauvoir Rd PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052641.stream","title":"US 90 E at Chevron Dr"},{"host":"streaminglym1.mdottraffic.com","stream":"052632.stream","title":"US 90 E at Chicot Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"050107.stream","title":"US 90 E at Cleveland Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050201.stream","title":"US 90 E at Debuys Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052619.stream","title":"US 90 E at Dunbar Ave PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"052203.stream","title":"US 90 E at Gautier Vancleave Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050207.stream","title":"US 90 E at I-110"},{"host":"streaminglym3.mdottraffic.com","stream":"052608.stream","title":"US 90 E at MS 603"},{"host":"streaminglym3.mdottraffic.com","stream":"052008.stream","title":"US 90 E at MS 605 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052639.stream","title":"US 90 E at MS 63 NB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052636.stream","title":"US 90 E at MS 63 SB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052634.stream","title":"US 90 E at MS 63 SB Ramp PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052618.stream","title":"US 90 E at Main St (Bay St. Louis) PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052626.stream","title":"US 90 E at Market St"},{"host":"streaminglym3.mdottraffic.com","stream":"050203.stream","title":"US 90 E at Market St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050404.stream","title":"US 90 E at Porter Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050204.stream","title":"US 90 E at US 49 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050504.stream","title":"US 90 E at Veterans Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052614.stream","title":"US 90 E at Waveland Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052615.stream","title":"US 90 E to MS 603 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052633.stream","title":"US 90 E to MS 63 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052629.stream","title":"US 90 W at 14th St"},{"host":"streaminglym3.mdottraffic.com","stream":"052617.stream","title":"US 90 W at Arnold St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050205.stream","title":"US 90 W at Bayview St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052611.stream","title":"US 90 W at Beach Blvd"},{"host":"streaminglym1.mdottraffic.com","stream":"052640.stream","title":"US 90 W at Chevron Dr PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052631.stream","title":"US 90 W at Chicot Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050505.stream","title":"US 90 W at Courthouse Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050301.stream","title":"US 90 W at I-110"},{"host":"streaminglym3.mdottraffic.com","stream":"052607.stream","title":"US 90 W at MS 603"},{"host":"streaminglym1.mdottraffic.com","stream":"052638.stream","title":"US 90 W at MS 63 NB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052637.stream","title":"US 90 W at MS 63 NB Ramp PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052610.stream","title":"US 90 W at Main St (Bay St. Louis)"},{"host":"streaminglym2.mdottraffic.com","stream":"050405.stream","title":"US 90 W at Main St (Biloxi) PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052625.stream","title":"US 90 W at Market St"},{"host":"streaminglym1.mdottraffic.com","stream":"052622.stream","title":"US 90 W at Pascagoula River Bridge PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051508.stream","title":"US 90 W at Rodenburg Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052606.stream","title":"US 90 W to Waveland Ave"},{"host":"streaminglym3.mdottraffic.com","stream":"051603.stream","title":"US 49 N at Dedeaux Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"050304.stream","title":"US 49 N at MS 53 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052006.stream","title":"US 49 N at MS 67"},{"host":"streaminglym3.mdottraffic.com","stream":"050305.stream","title":"US 49 N at School Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"D6-0042.stream","title":"US 49 N at US 90 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051503.stream","title":"US 49 S at 28th St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051605.stream","title":"US 49 S at Dedeaux Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052007.stream","title":"US 49 S at MS 67 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051402.stream","title":"I-110 N at Division St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051401.stream","title":"I-110 N at Rodriguez St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050303.stream","title":"I-110 N at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050407.stream","title":"I-110 S at Popps Ferry Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052620.stream","title":"Beach Blvd S at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051008.stream","title":"Gautier Vancleave Rd N at I-10"},{"host":"streaminglym4.mdottraffic.com","stream":"052002.stream","title":"I-59 N of Weigh Station PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0026.stream","title":"I-59 S at MS 43S"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0025.stream","title":"I-59 S at MS 43S PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"052003.stream","title":"I-59 S of Weigh Station"},{"host":"streaminglym1.mdottraffic.com","stream":"051805.stream","title":"Jerry St. Pe Hwy N of MS 619"},{"host":"streaminglym1.mdottraffic.com","stream":"051806.stream","title":"Jerry St. Pe Hwy S of MS 619"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0010.stream","title":"MS 43 N at Highland Pkwy"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0023.stream","title":"MS 43 N at I-59 NB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0021.stream","title":"MS 43 N at I-59 NB Ramp PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0024.stream","title":"MS 43 N to I-59 PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0009.stream","title":"MS 43 S at Highland Pkwy"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0008.stream","title":"MS 43 S at Highland Pkwy PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0022.stream","title":"MS 43 S at I-59 NB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0020.stream","title":"MS 43 S at I-59 SB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0018.stream","title":"MS 43 S at I-59 SB Ramp PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0004.stream","title":"MS 43 S at US 11"},{"host":"streaminglym2.mdottraffic.com","stream":"052507.stream","title":"MS 57 N at US 90"},{"host":"streaminglym2.mdottraffic.com","stream":"052503.stream","title":"MS 57 N at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050503.stream","title":"MS 57 N to I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052616.stream","title":"MS 603 N at US 90 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052621.stream","title":"MS 603 N to I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050102.stream","title":"MS 603 S at I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052613.stream","title":"MS 603 S to US 90"},{"host":"streaminglym3.mdottraffic.com","stream":"051706.stream","title":"MS 605 N at I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051707.stream","title":"MS 605 S at I-10 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"052105.stream","title":"MS 609 N at I-10"},{"host":"streaminglym2.mdottraffic.com","stream":"052107.stream","title":"MS 609 S at I-10"},{"host":"streaminglym2.mdottraffic.com","stream":"052605.stream","title":"MS 609 S at Ponce De Leon PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052646.stream","title":"MS 611 N to US 90 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052647.stream","title":"MS 611 S to Old Mobile Ave"},{"host":"streaminglym1.mdottraffic.com","stream":"051204.stream","title":"MS 613 N at I-10"},{"host":"streaminglym1.mdottraffic.com","stream":"051501.stream","title":"MS 613 S at I-10"},{"host":"streaminglym1.mdottraffic.com","stream":"051804.stream","title":"MS 619 S of Jerry St. Pe Hwy PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052642.stream","title":"MS 63 N at Frederick St PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052645.stream","title":"MS 63 N at Grierson St"},{"host":"streaminglym1.mdottraffic.com","stream":"052508.stream","title":"MS 63 N to I-10 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052643.stream","title":"MS 63 S at Frederick St"},{"host":"streaminglym1.mdottraffic.com","stream":"052644.stream","title":"MS 63 S at Grierson St PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051206.stream","title":"MS 63 S at I-10 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052601.stream","title":"MS 63 S at Old Saracennia Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051601.stream","title":"MS 67 N at Lickskillet Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051602.stream","title":"MS 67 S at Lickskillet Rd"},{"host":"streaminglym1.mdottraffic.com","stream":"052649.stream","title":"Market St N at Ingalls Ave PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052623.stream","title":"Market St N at US 90 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052624.stream","title":"Market St S at US 90"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0019.stream","title":"Memorial Blvd W at I-59 SB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0012.stream","title":"US 11 N at 2nd St"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0016.stream","title":"US 11 N at Memorial Blvd"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0013.stream","title":"US 11 S at 2nd St"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0011.stream","title":"US 11 S at 2nd St PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0014.stream","title":"US 11 S at Bruce St PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0006.stream","title":"US 11 S at Highland Pkwy PTZ"},{"host":"streaminghat3.mdottraffic.com","stream":"D6-0007.stream","title":"US 11 S at Lakeshore Dr PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0003.stream","title":"US 11 S at MS 43"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0001.stream","title":"US 11 S at MS 43 PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0017.stream","title":"US 11 S at Memorial Blvd"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0015.stream","title":"US 11 S at Memorial Blvd PTZ"}];
+let camNext=0, camHls=null, camDwell=null, camWatch=null, camFails=0, camActive=false, camGen=0;
+const camEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function camStatus(txt, live){ const el=$('camstatus'); el.textContent=txt;
+  el.classList.toggle('connecting', !live); }
+function camTeardown(){
+  camGen++;
+  if(camDwell){ clearTimeout(camDwell); camDwell=null; }
+  if(camWatch){ clearTimeout(camWatch); camWatch=null; }
+  if(camHls){ try{ camHls.destroy(); }catch(e){} camHls=null; }
+  const v=$('camvideo'); try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){}
+}
+function camFail(gen){
+  if(!camActive || gen!==camGen) return;
+  camFails++;
+  if(camFails>=CAMS.length){ camStatus('CAMERAS OFFLINE', false); camTeardown(); return; }
+  camStatus('CAMERA OFFLINE — SKIPPING…', false);
+  const g=camGen;
+  setTimeout(()=>{ if(camActive && g===camGen) showCam(); }, 600);
+}
+function showCam(){
+  camTeardown();
+  if(!CAMS.length){ camStatus('NO CAMERAS', false); return; }
+  const gen=camGen;
+  const i=camNext % CAMS.length; camNext++;
+  const c=CAMS[i];
+  $('camname').textContent=c.title;
+  $('camcount').textContent='CAM '+(i+1)+' OF '+CAMS.length;
+  camStatus('CONNECTING…', false);
+  const v=$('camvideo');
+  const url='https://'+c.host+'/rtplive/'+c.stream+'/playlist.m3u8';
+  let started=false;
+  const onPlaying=()=>{ if(started || gen!==camGen) return; started=true; camFails=0;
+    if(camWatch){ clearTimeout(camWatch); camWatch=null; }
+    camStatus('● LIVE — MDOT', true);
+    camDwell=setTimeout(()=>{ if(camActive && gen===camGen) showCam(); }, 10000); };
+  v.addEventListener('playing', onPlaying);
+  camWatch=setTimeout(()=>camFail(gen), 8000);
+  if(window.Hls && Hls.isSupported()){
+    camHls=new Hls({ maxBufferLength:10, liveSyncDurationCount:2, fragLoadingMaxRetry:1, manifestLoadingMaxRetry:1 });
+    camHls.loadSource(url); camHls.attachMedia(v);
+    camHls.on(Hls.Events.ERROR, (ev, data)=>{ if(data && data.fatal) camFail(gen); });
+    v.play().catch(()=>{});
+  } else if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=url; v.addEventListener('error', ()=>camFail(gen), { once:true });
+    v.play().catch(()=>{});
+  } else { camFail(gen); }
+}
+function trafficEnter(){ camActive=true; camFails=0; showCam(); loadIncidents(); }
+function trafficLeave(){ if(!camActive) return; camActive=false; camTeardown(); }
+/* incidents strip — current MDOT Coast alerts from traffic-data.json */
+async function loadIncidents(){
+  const el=$('incidents');
+  try{
+    const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
+    const alerts=j.alerts||[];
+    if(!alerts.length){ el.className='ok'; el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;✓ No active MDOT alerts on the Coast'; return; }
+    el.className='';
+    el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;'+alerts.map(a=>camEsc(a.title)).join(' &nbsp;///&nbsp; ');
+  }catch(e){ el.className='ok'; el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;—'; }
+}
 /* radar refresh */
 setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
 </script>
