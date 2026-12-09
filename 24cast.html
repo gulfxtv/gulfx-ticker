@@ -43,11 +43,11 @@
      the source frame: Gulfport at fraction (0.16, coast 0.377);
      scale 3.4 (>= 0.5/0.16) so the shifted frame still covers the
      scene — Mississippi centered, Louisiana left, Alabama right */
-  #regimg { width:100%; height:100%; object-fit:cover; transform:translate(115.6%,61%) scale(3.4); }
+  #regimg { width:100%; height:100%; object-fit:cover; transform:translate(125.7%,7%) scale(3.4); }
   /* satellite: the NESDIS Southeast sector loop does not exist, so the
      Gulf of Mexico sector loop is reframed — zoomed and shifted so the
      southeastern US / Gulf South fills the frame */
-  #satimg { width:100%; height:100%; object-fit:cover; transform:scale(1.22) translateY(4.5%); }
+  #satimg { width:100%; height:100%; object-fit:cover; transform:translate(0%,31%) scale(1.04); }
   /* traffic scene — one live MDOT camera, full-bleed */
   #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
   #camshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:54px 30px 0;
@@ -146,7 +146,7 @@
   .hmrow .hmf { font-size:23px; color:#d8cdb4; line-height:1.35; }
   /* countdown scene */
   #cdwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-            padding:60px; background:radial-gradient(720px 720px at 50% 42%, rgba(245,185,33,.15), transparent 62%), linear-gradient(165deg,#2a0f24,#071426); }
+            padding:60px; background:radial-gradient(760px 760px at 50% 42%, rgba(8,8,16,.18), rgba(5,5,11,.66) 78%), radial-gradient(720px 720px at 50% 42%, rgba(245,185,33,.15), transparent 62%), linear-gradient(165deg,#2a0f24,#071426); }
   #cdname { font-size:88px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1.05; }
   #cdsub { font-size:32px; color:#f5b921; letter-spacing:3px; margin-top:12px; text-transform:uppercase; }
   #cdgrid { display:flex; gap:22px; margin-top:44px; }
@@ -200,7 +200,54 @@
   #fcwrap, #mrwrap, #fishwrap, #hapwrap, #cdwrap, #flwrap { position:relative; }
   #fcwrap > *:not(.motif), #modelwrap > *:not(.motif), #mrwrap > *:not(.motif), #fishwrap > *:not(.motif),
   #hapwrap > *:not(.motif), #histwrap > *:not(.motif), #cdwrap > *:not(.motif), #flwrap > *:not(.motif) { position:relative; z-index:1; }
-  /* marine scene */
+  /* forecast goes FULL SCREEN: the right rail hides for this scene only */
+  body.fcfull #rail { display:none; }
+  /* forecast entrance + icon motion (replays every scene visit) */
+  @keyframes fcrise { from { opacity:0; transform:translateY(52px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fcgrow { from { width:0; } to { width:var(--w); } }
+  @keyframes fcpulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.13); } }
+  @keyframes fcdrift { 0%,100% { transform:translateX(-4px); } 50% { transform:translateX(5px); } }
+  @keyframes fcdrip { 0% { transform:translateY(0); opacity:1; } 55% { transform:translateY(4px); opacity:.75; } 100% { transform:translateY(0); opacity:1; } }
+  #scene-forecast.play .fcday { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*130ms); }
+  #scene-forecast.play .fcbar-fill { animation:fcgrow .7s ease both; animation-delay:calc(var(--i)*130ms + 320ms); }
+  .fcday .ic.sun { animation:fcpulse 3.2s ease-in-out infinite; }
+  .fcday .ic.cloud { animation:fcdrift 4.6s ease-in-out infinite; }
+  .fcday .ic.rain, .fcday .ic.snow { animation:fcdrip 1.7s ease-in infinite; }
+  .fcbar { position:relative; height:12px; border-radius:6px; background:rgba(255,255,255,.13); margin:12px 4px 4px; }
+  .fcbar-fill { position:absolute; top:0; height:100%; border-radius:6px; background:linear-gradient(90deg,#38bdf8,#f5b921,#ef4444); width:var(--w); }
+  /* NOW / Next Hours panels — city rotation crossfade (lockstep) */
+  #nowpanel, #hourspanel { transition:opacity .32s ease; }
+  #nowpanel.xfade, #hourspanel.xfade { opacity:0; }
+  #hours .hr { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*90ms); }
+  #hours .hr .hp { animation:fcdrift 3.8s ease-in-out infinite; }
+  #hours .hr.now .ht { color:#f5b921; font-weight:800; }
+  #hours .hr.now .ht::after { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; background:#f5b921; margin-left:7px; vertical-align:2px; animation:fcpulse 1.8s ease-in-out infinite; }
+  /* flights scene motion */
+  @keyframes flglow { from { box-shadow:0 0 0 rgba(239,68,68,0); } to { box-shadow:0 0 34px rgba(239,68,68,.45); } }
+  @keyframes flshimmer { 0%,100% { opacity:.82; } 50% { opacity:1; text-shadow:0 0 14px rgba(74,222,128,.65); } }
+  @keyframes flfly { from { left:-90px; } to { left:103%; } }
+  #scene-flights.play .flcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+  .flcard.delayed { animation:flglow 2.4s ease-in-out infinite alternate; }
+  #scene-flights.play .flcard.delayed { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both, flglow 2.4s ease-in-out 1s infinite alternate; }
+  .flcard .stat.ok { animation:flshimmer 3s ease-in-out infinite; }
+  .flcard .stat { transition:opacity .3s ease; }
+  #flgrid { transition:opacity .3s ease; }
+  #flgrid.flfade { opacity:0; }
+  #flplane { position:absolute; top:52px; left:-90px; font-size:40px; opacity:.45; z-index:3; pointer-events:none; animation:flfly 30s linear infinite; }
+  /* poll QR */
+  #pollctarow { display:flex; align-items:center; gap:38px; }
+  #qrbox { background:#fff; border-radius:18px; padding:16px 16px 11px; text-align:center; flex:none; box-shadow:0 14px 44px rgba(0,0,0,.45); }
+  #qrbox img { width:188px; height:188px; display:block; }
+  #qrlabel { color:#0a1c33; font-weight:800; letter-spacing:2px; font-size:21px; margin-top:9px; }
+  /* countdown — festival poster backdrop */
+  #scene-countdown { background:radial-gradient(900px 620px at 50% 30%, #1c1030, #06060f); }
+  #cdbg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); height:96%; border-radius:14px; opacity:.5; box-shadow:0 24px 80px rgba(0,0,0,.65); }
+  #cdwrap { position:relative; z-index:1; }
+  #cdname, #cdsub { text-shadow:0 2px 20px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9); }
+  .cdcell { background:rgba(8,10,20,.55); }
+  /* map flow legend chip */
+  #flowchip { position:absolute; left:26px; bottom:24px; z-index:5; background:rgba(5,10,18,.8); border:1px solid rgba(159,194,232,.35); border-radius:12px; padding:11px 17px; font-size:20px; letter-spacing:1px; color:#fff; display:flex; gap:9px; align-items:center; }
+  #flowchip .fdot { width:14px; height:14px; border-radius:50%; display:inline-block; margin-left:8px; }
   #mrwrap { padding:96px 40px 30px; height:100%; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:22px; }
   #mrcols { display:flex; gap:26px; flex:1; min-height:0; }
   #stnrow { display:flex; gap:16px; }
@@ -215,8 +262,11 @@
   .mrbig { font-size:96px; font-weight:800; color:#fff; line-height:1; }
   .mrsub { font-size:25px; color:#9fc2e8; margin-top:8px; }
   /* ---------- right rail ---------- */
-  #rail { width:520px; padding:20px 24px; display:flex; flex-direction:column; gap:14px;
+  #rail { width:520px; padding:20px 24px; display:flex; flex-direction:column; gap:14px; overflow:hidden; box-sizing:border-box;
           background:linear-gradient(180deg,#0a1c33,#071426); border-left:2px solid rgba(245,185,33,.35); }
+  #rail > .panel { flex:none; }
+  #alertpanel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  #alertlist { flex:1; min-height:0; }
   .panel { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-radius:16px; padding:16px 22px; }
   .panel h3 { font-size:21px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:8px; }
   #nowtemp { font-size:102px; font-weight:800; line-height:.95; color:#fff; }
@@ -257,13 +307,14 @@
   .flipstack .flipb { animation:flipfade 10s ease-in-out infinite; }
   @keyframes flipfade { 0%,42% { opacity:0; } 50%,92% { opacity:1; } 100% { opacity:0; } }
   #railcard .flipstack { width:118px; height:78px; }
+  #railcard .flipstack img { height:100%; width:100%; }
   /* logo presentation on the designed card backgrounds: white-backed
      logos sit on a clean white rounded panel; photo logos (truck,
      badge) get the same panel so every card reads designed */
   #railcard .logopanel { background:#fff; border-radius:10px; padding:6px 8px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
   #railcard .logopanel img { height:64px; max-width:118px; }
   #spwrap img.splogo { background:#fff; padding:16px 20px; box-sizing:border-box; }
-  #spwrap .flipstack { width:760px; height:430px; margin:0 auto; box-shadow:0 18px 60px rgba(0,0,0,.5); }
+  #spwrap .flipstack { width:760px; height:430px; margin:0 auto; box-shadow:0 18px 60px rgba(0,0,0,.5); border:3px solid rgba(255,255,255,.25); border-radius:16px; }
   #spwrap .flipstack img { object-fit:contain; background:transparent; }
   #railcard .sb2 { font-size:23px; font-weight:800; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   #railcard .sbt { font-size:17px; line-height:1.25; margin-top:3px; opacity:.85; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -359,9 +410,8 @@
           <div id="polltext">
             <div id="pollkick">🗳️ Today's Coast Poll</div>
             <div id="pollq">Today's question is live now</div>
-            <div id="pollcta">VOTE AT<br>GULFXTV.COM</div>
-            <div id="pollsub">Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>
-          </div>
+            <div id="pollctarow"><div id="pollcta">VOTE AT<br>GULFXTV.COM</div><div id="qrbox"><img src="qr-gulfxtv.png" alt="QR code — scan to vote at gulfxtv.com"><div id="qrlabel">SCAN TO VOTE</div></div></div>
+            <div id="pollsub">Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>          </div>
           <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">Today's question is live now</div><div class="popt">○ &nbsp;Choice one</div><div class="popt">○ &nbsp;Choice two</div><div class="popt">○ &nbsp;Choice three</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
         </div>
       </div>
@@ -370,8 +420,8 @@
         <div id="histwrap"><svg class="motif" style="right:2px;top:120px;width:320px;opacity:.17" viewBox="0 0 400 400"><polygon points="196,128 404,66 404,120" fill="#f5b921" fill-opacity=".5"/><polygon points="196,128 404,196 404,250" fill="#f5b921" fill-opacity=".35"/><rect x="182" y="104" width="30" height="26" fill="#d9a441"/><polygon points="176,130 218,130 240,392 154,392" fill="#d9a441"/><rect x="166" y="196" width="62" height="16" fill="#8a6a2f"/><rect x="160" y="286" width="74" height="16" fill="#8a6a2f"/><path d="M40 392 q30-16 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#d9a441" stroke-width="7"/></svg><div id="histpanel"><div id="histdate">—</div><div id="histname">—</div><div id="histfact">—</div><div id="histnote">Mississippi Gulf Coast Weather History</div><div id="histmore"></div></div></div>
       </div>
       <div class="scene" id="scene-countdown">
+        <img id="cdbg" src="sotc-poster.jpg" alt="">
         <div id="cdwrap">
-          <svg class="motif" style="left:50%;top:0;transform:translateX(-50%);width:980px;opacity:.13" viewBox="0 0 980 500"><polygon points="120,0 220,0 330,500 30,500" fill="#f5b921"/><polygon points="760,0 860,0 950,500 650,500" fill="#a855f7"/><polygon points="440,0 540,0 610,500 370,500" fill="#38bdf8" fill-opacity=".6"/></svg>
           <div id="cdname">SOUND OF THE COAST</div>
           <div id="cdsub">Live Music Festival &bull; May 15–16, 2027 &bull; Mississippi Gulf Coast</div>
           <div id="cdgrid">
@@ -396,6 +446,7 @@
         <div id="map3d"></div>
         <div id="maplegend"><span class="sw" style="background:#38bdf8"></span>MDOT camera<br><span class="sw" style="background:#ef4444"></span>Incident</div>
         <div id="maplabel">MISSISSIPPI GULF COAST</div>
+        <div id="flowchip"><b>TRAFFIC — INCIDENT IMPACT</b><span><span class="fdot" style="background:#22c55e"></span> Clear</span><span><span class="fdot" style="background:#f5b921"></span> Incident</span><span><span class="fdot" style="background:#ef4444"></span> Closure / Major</span></div>
       </div>
       <div class="scene" id="scene-alert">
         <div id="alertwrap">
@@ -408,6 +459,7 @@
       </div>
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
+        <div id="flplane">✈</div>
         <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flgrid"></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
       </div>
       <div class="scene" id="scene-sponsor">
@@ -418,7 +470,7 @@
       </div>
     </div>
     <div id="rail">
-      <div class="panel"><h3>Now — Gulfport</h3>
+      <div class="panel" id="nowpanel"><h3 id="nowcity">Now — Gulfport</h3>
         <div id="nowtemp">—°</div><div id="nowcond">Loading…</div>
         <div class="nowgrid">
           <div>Feels like <b id="nfeel">—</b></div><div>Wind <b id="nwind">—</b></div>
@@ -426,7 +478,7 @@
           <div>Sunrise <b id="nsunr">—</b></div><div>Sunset <b id="nsuns">—</b></div>
         </div>
       </div>
-      <div class="panel"><h3>Next Hours</h3><div id="hours"></div></div>
+      <div class="panel" id="hourspanel"><h3>Next Hours</h3><div id="hours"></div></div>
       <div class="panel ok" id="alertpanel"><h3>Weather Alerts — Coast Counties</h3><div id="alertlist"><span class="none">Checking…</span></div></div>
       <div id="sponsorzone"><div class="szlabel">Brought to you by</div><div id="railcard"></div></div>
     </div>
@@ -529,8 +581,20 @@ tickClock(); setInterval(tickClock,1000);
 var lastWindMph=null;
 const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-fishing','scene-model','scene-happenings','scene-poll','scene-history','scene-countdown','scene-traffic','scene-map','scene-flights','scene-sponsor'];
 let rotIdx=1, alertAlt=false, alertVisit=0;
+function forecastEnter(){
+  const sc=$('scene-forecast'); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+}
+function flightsEnter(){
+  const sc=$('scene-flights'); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+}
+const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82||c>=95) ? 'rain' : (c===71||c===73||c===75||c===77||c===85||c===86) ? 'snow' : 'cloud';
 function showScene(id){
   scenes.concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
+  document.body.classList.toggle('fcfull', id==='scene-forecast');
+  if(id==='scene-forecast') forecastEnter();
+  if(id==='scene-flights') flightsEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-map') mapEnter(); else mapLeave();
   if(id==='scene-sponsor') renderSponsorScene();
@@ -555,33 +619,30 @@ function renderAlertScene(){
 /* weather */
 async function loadWx(){
   try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
     const j=await (await fetch(u)).json(); const c=j.current;
-    $('nowtemp').textContent=Math.round(c.temperature_2m)+'°';
-    $('nowcond').textContent=WMO[c.weather_code]||'—';
-    $('nfeel').textContent=Math.round(c.apparent_temperature)+'°';
-    const dirs=['N','NE','E','SE','S','SW','W','NW']; $('nwind').textContent=`${dirs[Math.round(c.wind_direction_10m/45)%8]} ${Math.round(c.wind_speed_10m)} mph`;
+    /* NOW panel + Next Hours are owned by the rotating city display
+       (renderCityNow, fed by loadCities) — loadWx keeps the Gulfport
+       wind for the marine scene and builds the 7-day forecast */
     lastWindMph=c.wind_speed_10m;
-    $('nhum').textContent=c.relative_humidity_2m+'%'; $('npres').textContent=(c.pressure_msl*0.02953).toFixed(2)+' in';
     const fmtT=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
-    $('nsunr').textContent=fmtT(j.daily.sunrise[0]); $('nsuns').textContent=fmtT(j.daily.sunset[0]);
-    /* next hours */
-    const nowH=new Date().getHours(); let hh='';
-    for(let k=1;k<=6;k++){ const i=nowH+k; if(i>=j.hourly.time.length) break; const d=new Date(j.hourly.time[i]);
-      hh+=`<div class="hr"><div class="ht">${fmtT(j.hourly.time[i])}</div><div class="hi2">${Math.round(j.hourly.temperature_2m[i])}°</div><div class="hp">${j.hourly.precipitation_probability[i]??0}% 💧</div></div>`; }
-    $('hours').innerHTML=hh;
     /* 7-day */
     let fg=''; const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const dirs8=['N','NE','E','SE','S','SW','W','NW'];
     const uvLbl=u=>u==null?'':(u<=2?'Low':u<=5?'Mod':u<=7?'High':'Very High');
+    const weekLo=Math.min(...j.daily.temperature_2m_min), weekHi=Math.max(...j.daily.temperature_2m_max), weekRg=Math.max(1,weekHi-weekLo);
     j.daily.time.forEach((t,i)=>{ const d=new Date(t+'T12:00:00');
       const wdir=dirs8[Math.round((j.daily.wind_direction_10m_dominant[i]||0)/45)%8];
       const wspd=Math.round(j.daily.wind_speed_10m_max[i]||0), gust=Math.round(j.daily.wind_gusts_10m_max[i]||0);
       const psum=j.daily.precipitation_sum[i]||0, uv=j.daily.uv_index_max[i];
+      const hum=j.daily.relative_humidity_2m_mean?j.daily.relative_humidity_2m_mean[i]:null;
+      const hiV=j.daily.temperature_2m_max[i], loV=j.daily.temperature_2m_min[i];
+      const barL=((loV-weekLo)/weekRg*100).toFixed(1), barW=Math.max(7,(hiV-loV)/weekRg*100).toFixed(1);
       let xr=`<div class="xr">💨 ${wdir} <b>${wspd} mph</b>${gust>=25?` · <span style="font-size:16px">G <b>${gust}</b></span>`:''}</div>`;
       if(psum>0) xr+=`<div class="xr">🌧 <b>${psum.toFixed(2)} in</b></div>`;
       if(uv!=null) xr+=`<div class="xr">☀️ UV <b>${Math.round(uv)}</b> · ${uvLbl(uv)}</div>`;
-      fg+=`<div class="fcday"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic">${ico(j.daily.weather_code[i])}</div><div class="cd">${WMO[j.daily.weather_code[i]]||''}</div><div class="hi">${Math.round(j.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(j.daily.temperature_2m_min[i])}°</div><div class="rn">💧 ${j.daily.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
+      if(hum!=null) xr+=`<div class="xr">💧 Humidity <b>${Math.round(hum)}%</b></div>`;
+      fg+=`<div class="fcday" style="--i:${i}"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic ${icoClass(j.daily.weather_code[i])}">${ico(j.daily.weather_code[i])}</div><div class="cd">${WMO[j.daily.weather_code[i]]||''}</div><div class="hi">${Math.round(hiV)}°</div><div class="lo">${Math.round(loV)}°</div><div class="fcbar"><div class="fcbar-fill" style="--w:${barW}%;left:${barL}%"></div></div><div class="rn">💧 ${j.daily.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
     $('fcgrid').innerHTML=fg;
     /* bottom strip — today's sun times + week at a glance (from the same daily data) */
     let warmI=0, wetI=0;
@@ -742,15 +803,52 @@ const escW=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
 function matchCity(text){ const t=String(text||'').toLowerCase();
   for(const c of CITIES){ if(c.keys.some(k=>t.indexOf(k)>=0)) return c.name; } return null; }
+let cityData=[];
 async function loadCities(){
   try{
     const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+
-            '&longitude='+CITIES.map(c=>c.lon).join(',')+'&current=temperature_2m,weather_code&temperature_unit=fahrenheit';
+            '&longitude='+CITIES.map(c=>c.lon).join(',')+
+            '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl'+
+            '&hourly=temperature_2m,precipitation_probability&daily=sunrise,sunset'+
+            '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=2';
     const j=await (await fetch(u)).json(); const arr=Array.isArray(j)?j:[j];
+    cityData=arr;
     arr.forEach((r,i)=>{ if(r&&r.current) cityWx[CITIES[i].name]=Math.round(r.current.temperature_2m)+'° '+((typeof WMO!=='undefined'&&WMO[r.current.weather_code])||''); });
+    if(!nowCityStarted){ nowCityStarted=true; renderCityNow(nowCityIdx); }
   }catch(e){}
   loadWire();
 }
+/* NOW panel city rotation — NOW and Next Hours swap in the SAME
+   crossfade (lockstep, never a stale mix); hours always start at the
+   displayed city's current hour */
+let nowCityIdx=1, nowCityStarted=false; /* start on Gulfport */
+const fmtTOD=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
+function renderCityNow(idx){
+  const r=cityData[idx], city=CITIES[idx]; if(!r||!r.current) return;
+  const c=r.current, dirs=['N','NE','E','SE','S','SW','W','NW'];
+  $('nowcity').textContent='NOW — '+city.name.charAt(0)+city.name.slice(1).toLowerCase().replace(/ \w/g, m=>m.toUpperCase());
+  $('nowtemp').textContent=Math.round(c.temperature_2m)+'°';
+  $('nowcond').textContent=WMO[c.weather_code]||'—';
+  $('nfeel').textContent=Math.round(c.apparent_temperature)+'°';
+  $('nwind').textContent=`${dirs[Math.round(c.wind_direction_10m/45)%8]} ${Math.round(c.wind_speed_10m)} mph`;
+  $('nhum').textContent=c.relative_humidity_2m+'%';
+  $('npres').textContent=(c.pressure_msl*0.02953).toFixed(2)+' in';
+  if(r.daily){ $('nsunr').textContent=fmtTOD(r.daily.sunrise[0]); $('nsuns').textContent=fmtTOD(r.daily.sunset[0]); }
+  const times=r.hourly.time, now=new Date();
+  const key=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}T${String(now.getHours()).padStart(2,'0')}:00`;
+  let start=times.indexOf(key); if(start<0) start=0;
+  let hh='';
+  for(let k=0;k<6;k++){ const i=start+k; if(i>=times.length) break;
+    hh+=`<div class="hr${k===0?' now':''}" style="--i:${k}"><div class="ht">${fmtTOD(times[i])}</div><div class="hi2">${Math.round(r.hourly.temperature_2m[i])}°</div><div class="hp">${r.hourly.precipitation_probability[i]??0}% 💧</div></div>`; }
+  $('hours').innerHTML=hh;
+}
+setInterval(()=>{
+  if(!cityData.length) return;
+  const np=$('nowpanel'), hp=$('hourspanel'); if(!np||!hp) return;
+  np.classList.add('xfade'); hp.classList.add('xfade');
+  setTimeout(()=>{ nowCityIdx=(nowCityIdx+1)%CITIES.length; renderCityNow(nowCityIdx);
+    np.classList.remove('xfade'); hp.classList.remove('xfade'); }, 330);
+}, 15000);
 async function loadWire(){
   let severe=false, alertHtml='';
   const alertItems=[];
@@ -959,6 +1057,13 @@ function initMap(){
       features:CAMS_GEO.map(g=>({ type:'Feature', geometry:{ type:'Point', coordinates:[g.lon,g.lat] }, properties:{ title:g.title } })) } });
     map3d.addLayer({ id:'cams-circle', type:'circle', source:'cams',
       paint:{ 'circle-radius':7, 'circle-color':'#38bdf8', 'circle-stroke-color':'#ffffff', 'circle-stroke-width':2 } });
+    map3d.addSource('flow',{ type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+    map3d.addLayer({ id:'flow-casing', type:'line', source:'flow',
+      layout:{ 'line-cap':'round', 'line-join':'round' },
+      paint:{ 'line-color':'#0b1220', 'line-width':10, 'line-opacity':0.5 } }, 'cams-circle');
+    map3d.addLayer({ id:'flow-line', type:'line', source:'flow',
+      layout:{ 'line-cap':'round', 'line-join':'round' },
+      paint:{ 'line-width':5.5, 'line-color':['match',['get','sev'],'red','#ef4444','yellow','#f5b921','#22c55e'] } }, 'cams-circle');
     map3d.addSource('incs',{ type:'geojson', data:{ type:'FeatureCollection', features:[] } });
     map3d.addLayer({ id:'incs-pulse', type:'circle', source:'incs',
       paint:{ 'circle-radius':16, 'circle-color':'#ef4444', 'circle-opacity':0.30 } });
@@ -979,7 +1084,35 @@ async function refreshMapIncidents(){
       geometry:{ type:'Point', coordinates:[a.lon,a.lat] }, properties:{ title:a.title } }));
     mapIncCount=feats.length;
     const src=map3d.getSource('incs'); if(src) src.setData({ type:'FeatureCollection', features:feats });
+    buildFlow(j.alerts||[]);
   }catch(e){}
+}
+/* Corridor lines from the camera sites themselves (they sit on the
+   corridors), colored by NEARBY INCIDENT IMPACT from traffic-data —
+   MDOT publishes no public speed/flow layer we could reach (their
+   ArcGIS hosts don't resolve publicly), so this is impact, never
+   measured speed; the on-screen chip says exactly that. */
+const CORRIDORS=[
+  { re:/^I-10\b/,  by:'lon' }, { re:/^US 90\b/, by:'lon' }, { re:/^I-110\b/, by:'lon' },
+  { re:/^US 49\b/, by:'lat' }, { re:/^MS 605\b/, by:'lat' }
+];
+function buildFlow(alerts){
+  if(!map3d || !mapReady) return;
+  const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon,
+    sev:/clos|blocked|shut|major/i.test((a.title||'')+' '+(a.detail||'')) ? 'red' : 'yellow' }));
+  const feats=[];
+  CORRIDORS.forEach(cd=>{
+    let pts=CAMS_GEO.filter(g=>cd.re.test(g.title)).map(g=>[g.lon,g.lat]);
+    pts.sort((a,b)=> cd.by==='lon' ? a[0]-b[0] : a[1]-b[1]);
+    pts=pts.filter((p,i)=> i===0 || Math.abs(p[0]-pts[i-1][0])+Math.abs(p[1]-pts[i-1][1])>0.004);
+    for(let i=0;i<pts.length-1;i++){
+      const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2;
+      let sev='green';
+      for(const a of incs){ if(Math.abs(a.lon-mx)<0.035 && Math.abs(a.lat-my)<0.035){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
+      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:[pts[i],pts[i+1]] }, properties:{ sev } });
+    }
+  });
+  const src=map3d.getSource('flow'); if(src) src.setData({ type:'FeatureCollection', features:feats });
 }
 /* wide regional leg — every 4th leg zooms out to all of south
    Mississippi with incident pins pulsing; held ~12s, then the tour
@@ -1215,10 +1348,14 @@ const FLIGHTS_BUILTIN={ airports:[
 let flightCrawlItems=['✈ All regional airports on time'];
 function renderFlights(data){
   const list=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
-  $('flgrid').innerHTML=list.map(a=>`<div class="flcard${a.delayed?' delayed':''}"><div class="code">${escW(a.code)}</div><div class="city">${escW(a.city||'')}</div>`+
+  const paint=()=>{ $('flgrid').innerHTML=list.map((a,i)=>`<div class="flcard${a.delayed?' delayed':''}" style="--i:${i}"><div class="code">${escW(a.code)}</div><div class="city">${escW(a.city||'')}</div>`+
     (a.delayed
       ? `<div class="stat bad">DELAYED${a.avgDelay?' ~'+escW(a.avgDelay):''}</div>${a.reason?`<div class="reason">${escW(a.reason)}</div>`:''}`
-      : `<div class="stat ok">NO DELAYS REPORTED</div>`)+`</div>`).join('');
+      : `<div class="stat ok">✓ NO DELAYS REPORTED</div>`)+`</div>`).join(''); };
+  const grid=$('flgrid');
+  if(grid.children.length && !grid.classList.contains('flfade')){
+    grid.classList.add('flfade'); setTimeout(()=>{ paint(); grid.classList.remove('flfade'); }, 310);
+  } else paint();
   const delayed=list.filter(a=>a.delayed);
   flightCrawlItems = delayed.length
     ? delayed.map(a=>`✈ ${a.code} delayed${a.avgDelay?' ~'+a.avgDelay:''}${a.reason?' — '+a.reason:''}`)
