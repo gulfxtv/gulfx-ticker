@@ -352,6 +352,11 @@
   @keyframes skyfall { 0% { transform:translateY(-8px); opacity:0; } 25% { opacity:.95; } 100% { transform:translateY(64px); opacity:0; } }
   .sky-fog { position:absolute; right:-10px; width:240px; height:20px; border-radius:10px;
              background:linear-gradient(90deg,transparent,rgba(207,226,245,.4),transparent); animation:skydrift 11s ease-in-out infinite; }
+  /* clear NIGHT sky — crescent moon + twinkling stars (a clear code
+     after sunset must not render a sun) */
+  .sky-moon { position:absolute; top:6px; right:14px; width:104px; height:104px; animation:skydrift 15s ease-in-out infinite; }
+  .sky-star { position:absolute; background:#eaf4ff; border-radius:50%; animation:skytwinkle 2.8s ease-in-out infinite; }
+  @keyframes skytwinkle { 0%,100% { opacity:.18; } 50% { opacity:.95; } }
   /* mini animated condition icons (Next Hours + 5-Day) */
   .wxi { width:36px; height:36px; display:block; margin:1px auto; }
   .wxi .wxr { animation:skyrot 14s linear infinite; transform-box:view-box; transform-origin:24px 24px; }
@@ -409,7 +414,7 @@
   /* tide animation — bobbing water fill, pulsing now-dot, bobbing
      rise/fall arrow, live next-tide countdown (ticked in JS) */
   #tideviz { margin-top:14px; background:rgba(56,189,248,.06); border:1px solid rgba(56,189,248,.25); border-radius:12px; padding:8px 10px 2px; }
-  #tidesvg { width:100%; height:104px; display:block; }
+  #tidesvg { width:100%; height:76px; display:block; }
   @keyframes tidebob { 0%,100% { transform:translateY(-2.5px); } 50% { transform:translateY(2.5px); } }
   #tidebob { animation:tidebob 3.6s ease-in-out infinite; }
   @keyframes tidearrup { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
@@ -432,9 +437,13 @@
   .stn .sn { font-size:23px; font-weight:800; letter-spacing:1px; color:#f5b921; text-transform:uppercase; }
   .stn .sv { font-size:23px; color:#eaf2fb; margin-top:5px; font-variant-numeric:tabular-nums; }
   .stn .sv b { color:#fff; }
-  .mrcol { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:26px 30px; }
+  .mrcol { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:22px 30px; }
   .mrcol h3 { font-size:30px; color:#f5b921; letter-spacing:2px; margin-bottom:18px; text-transform:uppercase; }
   .mrrow { display:flex; justify-content:space-between; font-size:28px; padding:11px 0; border-bottom:1px solid rgba(159,194,232,.15); }
+  /* marine rows run tighter — the Tide Now column (big number + sub +
+     animated curve + 4 data rows) overflowed its card and spilled
+     onto the station row below at the old 28px/11px sizing */
+  #scene-marine .mrrow { font-size:26px; padding:8px 0; }
   .mrrow span:last-child { font-weight:700; color:#fff; }
   .mrbig { font-size:96px; font-weight:800; color:#fff; line-height:1; }
   .mrsub { font-size:25px; color:#9fc2e8; margin-top:8px; }
@@ -557,7 +566,7 @@
       <div class="scene" id="scene-marine">
         <div class="tag">MARINE &amp; TIDES <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="mrwrap">
-          <svg class="motif" style="right:14px;top:64px;width:300px;opacity:.16" viewBox="0 0 400 400"><path d="M292 36 a128 128 0 1 0 72 168 a104 104 0 1 1 -72 -168 Z" fill="#cfe2f5"/><g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"><path d="M30 316 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/><path d="M30 356 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/></g></svg>
+          <svg class="motif" style="right:14px;bottom:132px;width:200px;opacity:.14" viewBox="0 0 400 400"><path d="M292 36 a128 128 0 1 0 72 168 a104 104 0 1 1 -72 -168 Z" fill="#cfe2f5"/><g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"><path d="M30 316 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/><path d="M30 356 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/></g></svg>
           <div id="mrcols">
             <div class="mrcol"><h3>On the Water</h3><div class="mrbig" id="waveht">—</div><div class="mrsub" id="wavesub">wave height, Mississippi Sound</div><div id="marinerows" style="margin-top:16px"></div></div>
             <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="mrbig" id="tidenow">—</div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tideviz"><svg id="tidesvg" viewBox="0 0 460 120" preserveAspectRatio="none"><g id="tidebob"><path id="tidefill" fill="rgba(56,189,248,.28)"/><path id="tidecurve" fill="none" stroke="#38bdf8" stroke-width="3"/><circle id="tidenowdot" r="7" fill="#f5b921" stroke="#ffffff" stroke-width="2.5"/></g></svg></div><div id="tidenowrows" style="margin-top:14px"></div></div>
@@ -891,7 +900,7 @@ function renderAlertScene(){
 async function loadWx(){
   try{
     const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
-    const j=await (await fetch(u)).json(); const c=j.current;
+    const j=await (await fetch(u, {cache:'no-store'})).json(); const c=j.current;
     /* NOW panel + Next Hours are owned by the rotating city display
        (renderCityNow, fed by loadCities) — loadWx keeps the Gulfport
        wind for the marine scene and builds the 7-day forecast */
@@ -953,7 +962,7 @@ async function fetchHilo(station, back, fwd){
 const fmtClock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 async function loadMarine(){
   try{
-    const u=`https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period&daily=wave_height_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=1`;
+    const u=`https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period&daily=wave_height_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=1&_=${Date.now()}`;
     const j=await (await fetch(u)).json();
     const ft=j.current.wave_height*3.281; $('waveht').textContent=ft.toFixed(1)+' ft';
     $('marinerows').innerHTML=`<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div><div class="mrrow"><span>Max waves today</span><span>${(j.daily.wave_height_max[0]*3.281).toFixed(1)} ft</span></div>`;
@@ -983,7 +992,7 @@ async function loadMarine(){
         const ou=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=GulfXTV&date=latest&datum=MLLW&station=8747437&time_zone=lst_ldt&units=english&format=json`;
         const oj=await (await fetch(ou)).json();
         const od=(oj.data||[])[0];
-        if(od) rows+=`<div class="mrrow"><span>Observed — Bay Waveland gauge</span><span>${parseFloat(od.v).toFixed(1)} ft</span></div>`;
+        if(od) rows+=`<div class="mrrow"><span>Observed — Bay Waveland</span><span>${parseFloat(od.v).toFixed(1)} ft</span></div>`;
       }catch(e){}
       $('tidenowrows').innerHTML=rows;
       /* coming tides — next 24 hours (Gulf tides are diurnal; extend to 3 events if the window is sparse) */
@@ -1142,7 +1151,7 @@ async function loadCities(){
             '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl'+
             '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset'+
             '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=6';
-    const j=await (await fetch(u)).json(); const arr=Array.isArray(j)?j:[j];
+    const j=await (await fetch(u, {cache:'no-store'})).json(); const arr=Array.isArray(j)?j:[j];
     cityData=arr;
     arr.forEach((r,i)=>{ if(r&&r.current) cityWx[CITIES[i].name]=Math.round(r.current.temperature_2m)+'° '+((typeof WMO!=='undefined'&&WMO[r.current.weather_code])||''); });
     if(!nowCityStarted){ nowCityStarted=true; renderCityNow(nowCityIdx); }
@@ -1160,7 +1169,14 @@ function renderCityNow(idx){
   $('nowcity').textContent='NOW — '+city.name.charAt(0)+city.name.slice(1).toLowerCase().replace(/ \w/g, m=>m.toUpperCase());
   $('nowtemp').textContent=Math.round(c.temperature_2m)+'°';
   $('nowcond').textContent=WMO[c.weather_code]||'—';
-  $('nowsky').innerHTML=skyHTML(c.weather_code===2?'partly':icoClass(c.weather_code));
+  /* day/night from the displayed city's own sunrise/sunset, so a
+     clear night renders moon + stars instead of a sun */
+  let skyCls=c.weather_code===2?'partly':icoClass(c.weather_code);
+  if(r.daily && r.daily.sunrise && r.daily.sunset){
+    const nw=new Date(), sr=new Date(r.daily.sunrise[0]), ss=new Date(r.daily.sunset[0]);
+    if(!(nw>=sr && nw<ss)){ if(skyCls==='sun') skyCls='night'; else if(skyCls==='partly') skyCls='partlynight'; }
+  }
+  $('nowsky').innerHTML=skyHTML(skyCls);
   $('nfeel').textContent=Math.round(c.apparent_temperature)+'°';
   $('nwind').textContent=`${dirs[Math.round(c.wind_direction_10m/45)%8]} ${Math.round(c.wind_speed_10m)} mph`;
   $('nhum').textContent=c.relative_humidity_2m+'%';
@@ -1192,7 +1208,11 @@ function wxIcon(cls){
 function skyHTML(cls){
   const cloud=(x)=>`<svg class="sky-cloud ${x}" viewBox="0 0 200 90"><path d="M40 70 a24 24 0 1 1 6-47 a30 30 0 0 1 56-8 a22 22 0 0 1 30 20 a20 20 0 0 1 8 35 Z" fill="#cfe2f5"/></svg>`;
   const sun=`<svg class="sky-sun" viewBox="0 0 120 120"><g class="rays" stroke="#f5b921" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22L88 32M32 88L22 98"/></g><circle cx="60" cy="60" r="24" fill="#f5b921" opacity=".92"/></svg>`;
+  const moon=`<svg class="sky-moon" viewBox="0 0 120 120"><path d="M82 14 a46 46 0 1 0 24 92 a38 38 0 1 1 -24 -92 Z" fill="#f3e9c8"/></svg>`;
+  const stars=[[18,16,4],[52,8,3],[96,30,3],[140,12,4],[176,40,3],[66,44,3],[30,58,3],[150,64,4],[196,86,3],[110,84,3]].map((s,i)=>`<span class="sky-star" style="right:${s[0]}px;top:${s[1]}px;width:${s[2]}px;height:${s[2]}px;animation-delay:${(i%5)*0.55}s"></span>`).join('');
   if(cls==='sun') return sun;
+  if(cls==='night') return moon+stars;
+  if(cls==='partlynight') return moon+stars+cloud('c2');
   if(cls==='partly') return sun+cloud('c1');
   if(cls==='rain') return cloud('c1')+`<div class="sky-rain">${'<i></i>'.repeat(9)}</div>`;
   if(cls==='snow') return cloud('c1')+`<div class="sky-snow">${'<i></i>'.repeat(9)}</div>`;
