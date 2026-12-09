@@ -211,7 +211,7 @@
      single background/border; the strip is the panel's footer,
      divided by a thin line only */
   #fcwrap { position:absolute; inset:0; padding:92px 34px 26px; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
-  #fcpanel { flex:1; min-height:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px;
+  #fcpanel { transition:opacity .45s ease; flex:1; min-height:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px;
              padding:22px 22px 18px; display:flex; flex-direction:column; }
   #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:1fr; gap:12px; flex:1; min-height:0; }
   .fcday { background:rgba(255,255,255,.035); border-radius:12px; overflow:hidden;
@@ -580,7 +580,7 @@
         <img id="satimg" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif" alt="GOES East satellite — Gulf of Mexico">
       </div>
       <div class="scene" id="scene-forecast">
-        <div class="tag">7-DAY FORECAST <b>&bull; GULFPORT</b></div>
+        <div class="tag" id="fctag">7-DAY FORECAST <b>&bull; GULFPORT</b></div>
         <div id="fcwrap"><svg class="motif" style="right:-24px;top:56px;width:330px" viewBox="0 0 400 400"><g fill="none" stroke="#f5b921" stroke-width="9" stroke-linecap="round"><circle cx="272" cy="118" r="50"/><path d="M272 34v-22M272 224v-22M188 118h-22M356 118h-22M213 59l-16-16M331 59l16-16M213 177l-16 16M331 177l16 16"/></g><path d="M96 300 a56 44 0 0 1 10-87 a72 72 0 0 1 138 12 a48 48 0 0 1-6 75 z" fill="none" stroke="#9fc2e8" stroke-width="9"/></svg><div id="fcpanel"><div id="fcgrid"></div><div id="fcstrip"></div></div></div>
       </div>
       <div class="scene" id="scene-marine">
@@ -868,9 +868,62 @@ var lastWindMph=null;
 const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-map','scene-flights','scene-trains','scene-sponsor'];
 let rotIdx=1, alertAlt=false, alertVisit=0;
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
+let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 function forecastEnter(){
   const sc=$('scene-forecast'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+  /* the 7-day board rotates through all 9 Coast cities: a new city
+     each visit, plus a mid-scene crossfade to the next one */
+  if(fcSwapTimer){ clearTimeout(fcSwapTimer); fcSwapTimer=null; }
+  renderForecastCity(fcCityIdx);
+  fcCityIdx=(fcCityIdx+1)%CITIES.length;
+  fcSwapTimer=setTimeout(()=>{
+    if(!sc.classList.contains('on')) return;
+    const panel=$('fcpanel'); if(!panel) return;
+    panel.style.opacity='0';
+    setTimeout(()=>{
+      if(sc.classList.contains('on')){ renderForecastCity(fcCityIdx); fcCityIdx=(fcCityIdx+1)%CITIES.length; }
+      panel.style.opacity='1';
+    }, 480);
+  }, 10500);
+}
+function renderForecastCity(idx){
+  const city=CITIES[idx]; if(!city) return;
+  let D=null;
+  if(cityData[idx] && cityData[idx].daily) D=cityData[idx].daily;
+  if(!D) D=GPT_DAILY;
+  if(!D) return;
+  fcShownIdx=idx;
+  renderForecastBoard(D, city.name);
+}
+function renderForecastBoard(D, cityName){
+  const fmtT=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
+  const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dirs8=['N','NE','E','SE','S','SW','W','NW'];
+  const uvLbl=u=>u==null?'':(u<=2?'Low':u<=5?'Mod':u<=7?'High':'Very High');
+  const weekLo=Math.min(...D.temperature_2m_min), weekHi=Math.max(...D.temperature_2m_max), weekRg=Math.max(1,weekHi-weekLo);
+  let fg='';
+  D.time.forEach((t,i)=>{ const d=new Date(t+'T12:00:00');
+    const wdir=dirs8[Math.round((D.wind_direction_10m_dominant[i]||0)/45)%8];
+    const wspd=Math.round(D.wind_speed_10m_max[i]||0), gust=Math.round(D.wind_gusts_10m_max[i]||0);
+    const psum=D.precipitation_sum[i]||0, uv=D.uv_index_max[i];
+    const hum=D.relative_humidity_2m_mean?D.relative_humidity_2m_mean[i]:null;
+    const hiV=D.temperature_2m_max[i], loV=D.temperature_2m_min[i];
+    const barL=((loV-weekLo)/weekRg*100).toFixed(1), barW=Math.max(7,(hiV-loV)/weekRg*100).toFixed(1);
+    let xr=`<div class="xr">\u{1F4A8} ${wdir} <b>${wspd} mph</b>${gust>=25?` \u00B7 <span style="font-size:16px">G <b>${gust}</b></span>`:''}</div>`;
+    if(psum>0) xr+=`<div class="xr">\u{1F327} <b>${psum.toFixed(2)} in</b></div>`;
+    if(uv!=null) xr+=`<div class="xr">\u2600\uFE0F UV <b>${Math.round(uv)}</b> \u00B7 ${uvLbl(uv)}</div>`;
+    if(hum!=null) xr+=`<div class="xr">\u{1F4A7} Humidity <b>${Math.round(hum)}%</b></div>`;
+    fg+=`<div class="fcday" style="--i:${i}"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic ${icoClass(D.weather_code[i])}">${ico(D.weather_code[i])}</div><div class="cd">${WMO[D.weather_code[i]]||''}</div><div class="hi">${Math.round(hiV)}\u00B0</div><div class="lo">${Math.round(loV)}\u00B0</div><div class="fcbar"><div class="fcbar-fill" style="--w:${barW}%;left:${barL}%"></div></div><div class="rn">\u{1F4A7} ${D.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
+  $('fcgrid').innerHTML=fg;
+  let warmI=0, wetI=0;
+  D.time.forEach((t,i)=>{ if(D.temperature_2m_max[i]>D.temperature_2m_max[warmI]) warmI=i;
+    if((D.precipitation_sum[i]||0)>(D.precipitation_sum[wetI]||0)) wetI=i; });
+  const dayName=i=>i===0?'Today':dn[new Date(D.time[i]+'T12:00:00').getDay()];
+  const wetSum=D.precipitation_sum[wetI]||0, wetProb=D.precipitation_probability_max[wetI]??0;
+  $('fcstrip').innerHTML=`<span>\u{1F305} Sunrise <b>${fmtT(D.sunrise[0])}</b></span><span>\u{1F307} Sunset <b>${fmtT(D.sunset[0])}</b></span>`+
+    `<span class="glance"><b>WEEK AT A GLANCE</b> &nbsp;Warmest: ${dayName(warmI)} ${Math.round(D.temperature_2m_max[warmI])}\u00B0 &nbsp;\u2022&nbsp; Wettest: ${dayName(wetI)}${wetSum>0?` ${wetSum.toFixed(2)} in`:` ${wetProb}% chance`}</span>`;
+  const tag=$('fctag'); if(tag) tag.innerHTML=`7-DAY FORECAST <b>\u2022 ${escW(cityName)}</b>`;
 }
 function marineEnter(){
   const sc=$('scene-marine'); if(!sc) return;
@@ -939,33 +992,8 @@ async function loadWx(){
        (renderCityNow, fed by loadCities) — loadWx keeps the Gulfport
        wind for the marine scene and builds the 7-day forecast */
     lastWindMph=c.wind_speed_10m;
-    const fmtT=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
-    /* 7-day */
-    let fg=''; const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    const dirs8=['N','NE','E','SE','S','SW','W','NW'];
-    const uvLbl=u=>u==null?'':(u<=2?'Low':u<=5?'Mod':u<=7?'High':'Very High');
-    const weekLo=Math.min(...j.daily.temperature_2m_min), weekHi=Math.max(...j.daily.temperature_2m_max), weekRg=Math.max(1,weekHi-weekLo);
-    j.daily.time.forEach((t,i)=>{ const d=new Date(t+'T12:00:00');
-      const wdir=dirs8[Math.round((j.daily.wind_direction_10m_dominant[i]||0)/45)%8];
-      const wspd=Math.round(j.daily.wind_speed_10m_max[i]||0), gust=Math.round(j.daily.wind_gusts_10m_max[i]||0);
-      const psum=j.daily.precipitation_sum[i]||0, uv=j.daily.uv_index_max[i];
-      const hum=j.daily.relative_humidity_2m_mean?j.daily.relative_humidity_2m_mean[i]:null;
-      const hiV=j.daily.temperature_2m_max[i], loV=j.daily.temperature_2m_min[i];
-      const barL=((loV-weekLo)/weekRg*100).toFixed(1), barW=Math.max(7,(hiV-loV)/weekRg*100).toFixed(1);
-      let xr=`<div class="xr">💨 ${wdir} <b>${wspd} mph</b>${gust>=25?` · <span style="font-size:16px">G <b>${gust}</b></span>`:''}</div>`;
-      if(psum>0) xr+=`<div class="xr">🌧 <b>${psum.toFixed(2)} in</b></div>`;
-      if(uv!=null) xr+=`<div class="xr">☀️ UV <b>${Math.round(uv)}</b> · ${uvLbl(uv)}</div>`;
-      if(hum!=null) xr+=`<div class="xr">💧 Humidity <b>${Math.round(hum)}%</b></div>`;
-      fg+=`<div class="fcday" style="--i:${i}"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic ${icoClass(j.daily.weather_code[i])}">${ico(j.daily.weather_code[i])}</div><div class="cd">${WMO[j.daily.weather_code[i]]||''}</div><div class="hi">${Math.round(hiV)}°</div><div class="lo">${Math.round(loV)}°</div><div class="fcbar"><div class="fcbar-fill" style="--w:${barW}%;left:${barL}%"></div></div><div class="rn">💧 ${j.daily.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
-    $('fcgrid').innerHTML=fg;
-    /* bottom strip — today's sun times + week at a glance (from the same daily data) */
-    let warmI=0, wetI=0;
-    j.daily.time.forEach((t,i)=>{ if(j.daily.temperature_2m_max[i]>j.daily.temperature_2m_max[warmI]) warmI=i;
-      if((j.daily.precipitation_sum[i]||0)>(j.daily.precipitation_sum[wetI]||0)) wetI=i; });
-    const dayName=i=>i===0?'Today':dn[new Date(j.daily.time[i]+'T12:00:00').getDay()];
-    const wetSum=j.daily.precipitation_sum[wetI]||0, wetProb=j.daily.precipitation_probability_max[wetI]??0;
-    $('fcstrip').innerHTML=`<span>🌅 Sunrise <b>${fmtT(j.daily.sunrise[0])}</b></span><span>🌇 Sunset <b>${fmtT(j.daily.sunset[0])}</b></span>`+
-      `<span class="glance"><b>WEEK AT A GLANCE</b> &nbsp;Warmest: ${dayName(warmI)} ${Math.round(j.daily.temperature_2m_max[warmI])}° &nbsp;•&nbsp; Wettest: ${dayName(wetI)}${wetSum>0?` ${wetSum.toFixed(2)} in`:` ${wetProb}% chance`}</span>`;
+    GPT_DAILY=j.daily;
+    if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?1:fcShownIdx);
   }catch(e){ /* keep last good data */ }
 }
 loadWx(); setInterval(loadWx, 600000);
@@ -1183,8 +1211,8 @@ async function loadCities(){
     const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+
             '&longitude='+CITIES.map(c=>c.lon).join(',')+
             '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl'+
-            '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset'+
-            '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=6';
+            '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset'+
+            '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7';
     const j=await (await fetch(u, {cache:'no-store'})).json(); const arr=Array.isArray(j)?j:[j];
     cityData=arr;
     arr.forEach((r,i)=>{ if(r&&r.current) cityWx[CITIES[i].name]=Math.round(r.current.temperature_2m)+'° '+((typeof WMO!=='undefined'&&WMO[r.current.weather_code])||''); });
