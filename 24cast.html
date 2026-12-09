@@ -500,7 +500,7 @@ async function loadWx(){
       const wdir=dirs8[Math.round((j.daily.wind_direction_10m_dominant[i]||0)/45)%8];
       const wspd=Math.round(j.daily.wind_speed_10m_max[i]||0), gust=Math.round(j.daily.wind_gusts_10m_max[i]||0);
       const psum=j.daily.precipitation_sum[i]||0, uv=j.daily.uv_index_max[i];
-      let xr=`<div class="xr">💨 ${wdir} <b>${wspd} mph</b>${gust>=25?` · G <b>${gust}</b>`:''}</div>`;
+      let xr=`<div class="xr">💨 ${wdir} <b>${wspd} mph</b>${gust>=25?` · <span style="font-size:16px">G <b>${gust}</b></span>`:''}</div>`;
       if(psum>0) xr+=`<div class="xr">🌧 <b>${psum.toFixed(2)} in</b></div>`;
       if(uv!=null) xr+=`<div class="xr">☀️ UV <b>${Math.round(uv)}</b> · ${uvLbl(uv)}</div>`;
       fg+=`<div class="fcday"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic">${ico(j.daily.weather_code[i])}</div><div class="cd">${WMO[j.daily.weather_code[i]]||''}</div><div class="hi">${Math.round(j.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(j.daily.temperature_2m_min[i])}°</div><div class="rn">💧 ${j.daily.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
