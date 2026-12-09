@@ -440,6 +440,25 @@
   @keyframes tidearrup { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
   @keyframes tidearrdn { 0%,100% { transform:translateY(-2px); } 50% { transform:translateY(3px); } }
   #tidearrow { display:inline-block; }
+  /* Tide Now tidy grid (Luke, Dec 9): big height + direction chip on
+     one line, then a clean 2x2 grid — next high / next low /
+     countdown / range — and the observed gauge as a separated
+     caption line. Nothing touches. */
+  .tn-main { display:flex; align-items:center; gap:22px; }
+  .tndir { font-size:26px; font-weight:800; letter-spacing:1px; padding:9px 18px; border-radius:999px; border:1px solid; white-space:nowrap; }
+  .tndir.up { color:#4ade80; border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.10); animation:tidearrup 1.7s ease-in-out infinite; }
+  .tndir.dn { color:#7fd0ff; border-color:rgba(127,208,255,.55); background:rgba(127,208,255,.10); animation:tidearrdn 1.7s ease-in-out infinite; }
+  #tidenowrows { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-top:14px; }
+  .tncell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.16); border-radius:10px; padding:9px 14px 10px; }
+  .tncell .k { font-size:18px; letter-spacing:1.5px; color:#9fc2e8; text-transform:uppercase; font-weight:700; }
+  .tncell .v { font-size:29px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .tncell.hot .v { color:#f5b921; }
+  #scene-marine.play .tncell { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:.32s; }
+  #tideobs { margin-top:12px; font-size:20px; color:#9fc2e8; }
+  #tideobs b { color:#fff; }
+  /* fishing: two stacked panels replace the combined Water & Surf column */
+  .mrcolstack { flex:1; display:flex; flex-direction:column; gap:26px; min-height:0; }
+  .mrcolstack .mrcol { flex:1; }
   #tidearrow.up { animation:tidearrup 1.7s ease-in-out infinite; }
   #tidearrow.dn { animation:tidearrdn 1.7s ease-in-out infinite; }
   /* marine entrance — staggered rise, forecast/flights language */
@@ -589,7 +608,7 @@
           <svg class="motif" style="right:14px;bottom:132px;width:200px;opacity:.14" viewBox="0 0 400 400"><path d="M292 36 a128 128 0 1 0 72 168 a104 104 0 1 1 -72 -168 Z" fill="#cfe2f5"/><g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"><path d="M30 316 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/><path d="M30 356 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/></g></svg>
           <div id="mrcols">
             <div class="mrcol"><h3>On the Water</h3><div class="mrbig" id="waveht">—</div><div class="mrsub" id="wavesub">wave height, Mississippi Sound</div><div id="marinerows" style="margin-top:16px"></div></div>
-            <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="mrbig" id="tidenow">—</div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tideviz"><svg id="tidesvg" viewBox="0 0 460 120" preserveAspectRatio="none"><g id="tidebob"><path id="tidefill" fill="rgba(56,189,248,.28)"/><path id="tidecurve" fill="none" stroke="#38bdf8" stroke-width="3"/><circle id="tidenowdot" r="7" fill="#f5b921" stroke="#ffffff" stroke-width="2.5"/></g></svg></div><div id="tidenowrows" style="margin-top:14px"></div></div>
+            <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="tn-main"><div class="mrbig" id="tidenow">—</div><div id="tidedir" class="tndir">—</div></div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tideviz"><svg id="tidesvg" viewBox="0 0 460 120" preserveAspectRatio="none"><g id="tidebob"><path id="tidefill" fill="rgba(56,189,248,.28)"/><path id="tidecurve" fill="none" stroke="#38bdf8" stroke-width="3"/><circle id="tidenowdot" r="7" fill="#f5b921" stroke="#ffffff" stroke-width="2.5"/></g></svg></div><div id="tidenowrows"></div><div id="tideobs"></div></div>
             <div class="mrcol"><h3>Coming Tides — Gulfport</h3><div id="tiderows"></div></div>
           </div>
           <div id="stnrow"></div>
@@ -607,7 +626,7 @@
         <div class="tag">FISHING &amp; BOATING <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="fishwrap">
           <svg class="motif" style="left:-16px;bottom:2px;width:400px;opacity:.14" viewBox="0 0 400 400"><g fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"><circle cx="200" cy="66" r="26"/><path d="M200 92v190M126 148h148M118 236 a82 66 0 0 0 164 0"/><path d="M118 236l-14-30M118 236l30-8M282 236l14-30M282 236l-30-8"/></g><path d="M16 348 q32-20 64 0 t64 0 t64 0 t64 0 t64 0" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/></svg>
-          <div class="mrcol"><h3>Water &amp; Surf</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">water temperature</div><div id="fishrows" style="margin-top:16px"></div></div>
+          <div class="mrcolstack"><div class="mrcol"><h3>Water Temperature</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">Mississippi Sound — surface temperature</div></div><div class="mrcol"><h3>Surf &amp; Waves</h3><div class="mrbig" id="surfht">—</div><div class="mrsub" id="surfsub">wave height, Mississippi Sound</div><div id="fishrows" style="margin-top:14px"></div></div></div>
           <div class="mrcol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:64px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
           <div class="mrcol"><h3>Tides — Gulfport</h3><div id="fishtides"></div></div>
         </div>
@@ -1038,7 +1057,8 @@ async function loadMarine(){
       const hNow=prev.v + (next.v-prev.v)*(1-Math.cos(Math.PI*p))/2;
       const rising=next.type==='H';
       $('tidenow').textContent=hNow.toFixed(1)+' ft';
-      $('tidenowsub').innerHTML=`predicted height now • <span id="tidearrow" class="${rising?'up':'dn'}">${rising?'▲':'▼'}</span> ${rising?'rising':'falling'} toward ${rising?'high':'low'} tide at ${fmtClock(next.t)}`;
+      const td=$('tidedir'); td.className='tndir '+(rising?'up':'dn'); td.textContent=rising?'\u25B2 RISING':'\u25BC FALLING';
+      $('tidenowsub').textContent=`predicted height now \u2022 toward ${rising?'high':'low'} tide at ${fmtClock(next.t)}`;
       buildTideCurve(evs, prev, next, hNow);
       const nextHigh=evs.find(e=>e.t>now && e.type==='H');
       TIDE_NEXT=next;
@@ -1047,16 +1067,18 @@ async function loadMarine(){
         cd=mins<60?`${mins}m`:`${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`; }
       const todayEvs=evs.filter(e=>e.t.toDateString()===now.toDateString());
       const range=todayEvs.length>1 ? (Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1)+' ft' : '—';
-      let rows=`<div class="mrrow"><span>Next high tide</span><span>${nextHigh?fmtClock(nextHigh.t):'—'}</span></div>`+
-               `<div class="mrrow"><span>Next tide in</span><span id="tidecd">${cd}</span></div>`+
-               `<div class="mrrow"><span>Tidal range today</span><span>${range}</span></div>`;
+      const nextLow=evs.find(e=>e.t>now && e.type==='L');
+      $('tidenowrows').innerHTML=
+        `<div class="tncell"><div class="k">Next high tide</div><div class="v">${nextHigh?fmtClock(nextHigh.t):'\u2014'}</div></div>`+
+        `<div class="tncell"><div class="k">Next low tide</div><div class="v">${nextLow?fmtClock(nextLow.t):'\u2014'}</div></div>`+
+        `<div class="tncell hot"><div class="k">Next tide in</div><div class="v" id="tidecd">${cd}</div></div>`+
+        `<div class="tncell"><div class="k">Tidal range today</div><div class="v">${range}</div></div>`;
       try{
         const ou=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=GulfXTV&date=latest&datum=MLLW&station=8747437&time_zone=lst_ldt&units=english&format=json`;
         const oj=await (await fetch(ou)).json();
         const od=(oj.data||[])[0];
-        if(od) rows+=`<div class="mrrow"><span>Observed — Bay Waveland</span><span>${parseFloat(od.v).toFixed(1)} ft</span></div>`;
+        if(od) $('tideobs').innerHTML=`Observed \u2014 Bay Waveland gauge: <b>${parseFloat(od.v).toFixed(1)} ft</b>`;
       }catch(e){}
-      $('tidenowrows').innerHTML=rows;
       /* coming tides — next 24 hours (Gulf tides are diurnal; extend to 3 events if the window is sparse) */
       let upcoming=evs.filter(e=>e.t>now && e.t<=new Date(now.getTime()+864e5));
       if(upcoming.length<3) upcoming=evs.filter(e=>e.t>now).slice(0,3);
@@ -1786,9 +1808,9 @@ async function loadFishing(){
     $('watertemp').textContent=Math.round(j.current.sea_surface_temperature*9/5+32)+'°F';
     const ft=j.current.wave_height*3.281;
     const surf= ft<0.7?'Calm — glassy to a light ripple' : ft<1.5?'Light chop — small surf' : ft<2.5?'Moderate surf — choppy' : ft<4?'Rough surf — whitecaps likely' : 'Heavy surf — use caution';
-    $('fishrows').innerHTML=`<div class="mrrow"><span>Wave height</span><span>${ft.toFixed(1)} ft</span></div>`+
-      `<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div>`+
-      `<div class="mrrow"><span>Surf</span><span>${surf}</span></div>`+
+    $('surfht').textContent=ft.toFixed(1)+' ft';
+    $('surfsub').textContent=surf;
+    $('fishrows').innerHTML=`<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div>`+
       (lastWindMph!=null?`<div class="mrrow"><span>Wind (Gulfport)</span><span>${Math.round(lastWindMph)} mph</span></div>`:'');
   }catch(e){}
   try{
