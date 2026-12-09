@@ -38,7 +38,8 @@
   .rcredit { position:absolute; right:18px; bottom:12px; z-index:4; font-size:16px; letter-spacing:1px;
              color:rgba(230,240,252,.78); text-shadow:0 1px 4px rgba(0,0,0,.9); pointer-events:none; }
   /* national radar: same cover-fill footprint as the local scene */
-  #natimg { width:100%; height:100%; object-fit:cover; display:block; }
+  /* national radar uses the same .rbase/.rframe/.rref MRMS stack as
+     the local and regional scenes (CONUS framing) */
   /* center marker — the reframed radar puts Gulfport exactly here */
   #radarmark { position:absolute; left:50%; top:50%; z-index:4; pointer-events:none; display:flex; align-items:center; gap:10px; transform:translate(-6px,-50%); }
   #radarmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
@@ -68,7 +69,16 @@
   #incwin { flex:1; overflow:hidden; position:relative; display:flex; align-items:center; }
   #inctrack { white-space:nowrap; font-size:24px; color:#fff; position:absolute; will-change:transform; }
   /* 3D traffic map scene */
+  #scene-map { background:#071426; }
   #map3d { position:absolute; inset:0; background:#0a1e38; }
+  /* always-on incident popup cards (TV: nobody clicks) */
+  .incpop { pointer-events:none; background:rgba(5,12,22,.88); border-radius:10px; padding:8px 12px 9px;
+            max-width:330px; box-shadow:0 6px 22px rgba(0,0,0,.55); }
+  .incpop .ip-head { font-size:19px; font-weight:800; letter-spacing:1px; color:#fff; white-space:nowrap;
+                     border-left:5px solid #f5b921; padding-left:9px; }
+  .incpop .ip-what { font-size:17px; color:#cfe2f5; margin-top:4px; padding-left:14px; line-height:1.3; }
+  #morechip { position:absolute; right:26px; bottom:78px; z-index:6; display:none; background:rgba(125,19,13,.92);
+              color:#fff; font-size:20px; font-weight:800; letter-spacing:1px; border-radius:10px; padding:9px 15px; }
   #map3d .maplibregl-canvas { outline:none; }
   #maplabel { position:absolute; left:28px; bottom:26px; z-index:5; background:rgba(4,12,24,.85); border-left:6px solid #38bdf8;
               padding:12px 22px; font-size:30px; font-weight:800; letter-spacing:2px; color:#fff; }
@@ -172,13 +182,13 @@
   .fcday { background:rgba(255,255,255,.035); border-radius:12px; overflow:hidden;
            padding:20px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; }
   .fcday .dn { font-size:27px; font-weight:800; letter-spacing:1px; color:#f5b921; text-transform:uppercase; }
-  .fcday .ic { font-size:74px; margin:16px 0 6px; }
-  .fcday .cd { font-size:20px; color:#cfe2f5; min-height:52px; line-height:1.25; }
+  .fcday .ic { font-size:62px; margin:10px 0 4px; }
+  .fcday .cd { font-size:20px; color:#cfe2f5; min-height:46px; line-height:1.25; }
   .fcday .hi { font-size:52px; font-weight:800; color:#fff; margin-top:auto; }
   .fcday .lo { font-size:34px; color:#8fb8e8; }
   .fcday .rn { font-size:22px; color:#7fd0ff; margin-top:10px; }
-  .fcday .xrows { margin-top:14px; border-top:1px solid rgba(159,194,232,.2); padding-top:12px; width:100%; }
-  .fcday .xr { font-size:17px; color:#cfe2f5; line-height:1.5; white-space:nowrap; letter-spacing:-1px; }
+  .fcday .xrows { margin-top:16px; border-top:1px solid rgba(159,194,232,.25); padding-top:14px; width:100%; }
+  .fcday .xr { font-size:26px; color:#d7e7f7; line-height:1.7; white-space:nowrap; letter-spacing:0; }
   .fcday .xr b { color:#fff; }
   #fcstrip { border-top:1px solid rgba(159,194,232,.30); margin-top:16px;
              padding:16px 6px 2px; font-size:26px; color:#eaf2fb; display:flex; gap:34px; align-items:center; }
@@ -250,6 +260,26 @@
   #flowchip { position:absolute; left:26px; bottom:24px; z-index:5; background:rgba(5,10,18,.8); border:1px solid rgba(159,194,232,.35); border-radius:12px; padding:11px 17px; font-size:20px; letter-spacing:1px; color:#fff; display:flex; gap:9px; align-items:center; }
   #flowchip .fdot { width:14px; height:14px; border-radius:50%; display:inline-block; margin-left:8px; }
   #mrwrap { padding:96px 40px 30px; height:100%; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:22px; }
+  /* tide animation — bobbing water fill, pulsing now-dot, bobbing
+     rise/fall arrow, live next-tide countdown (ticked in JS) */
+  #tideviz { margin-top:14px; background:rgba(56,189,248,.06); border:1px solid rgba(56,189,248,.25); border-radius:12px; padding:8px 10px 2px; }
+  #tidesvg { width:100%; height:104px; display:block; }
+  @keyframes tidebob { 0%,100% { transform:translateY(-2.5px); } 50% { transform:translateY(2.5px); } }
+  #tidebob { animation:tidebob 3.6s ease-in-out infinite; }
+  @keyframes tidearrup { 0%,100% { transform:translateY(2px); } 50% { transform:translateY(-3px); } }
+  @keyframes tidearrdn { 0%,100% { transform:translateY(-2px); } 50% { transform:translateY(3px); } }
+  #tidearrow { display:inline-block; }
+  #tidearrow.up { animation:tidearrup 1.7s ease-in-out infinite; }
+  #tidearrow.dn { animation:tidearrdn 1.7s ease-in-out infinite; }
+  /* marine entrance — staggered rise, forecast/flights language */
+  #scene-marine.play .mrcol { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-marine.play .mrcol:nth-child(2) { animation-delay:.13s; }
+  #scene-marine.play .mrcol:nth-child(3) { animation-delay:.26s; }
+  #scene-marine.play .stn { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-marine.play .stn:nth-child(2) { animation-delay:.1s; }
+  #scene-marine.play .stn:nth-child(3) { animation-delay:.2s; }
+  #scene-marine.play .stn:nth-child(4) { animation-delay:.3s; }
+  #scene-marine.play .mrrow { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:.32s; }
   #mrcols { display:flex; gap:26px; flex:1; min-height:0; }
   #stnrow { display:flex; gap:16px; }
   .stn { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:14px; padding:14px 20px; }
@@ -353,7 +383,10 @@
       </div>
       <div class="scene" id="scene-national">
         <div class="tag">NATIONAL RADAR <b>&bull; UNITED STATES</b></div>
-        <img id="natimg" src="https://radar.weather.gov/ridge/standard/CONUS_loop.gif" alt="National radar">
+        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-117.5,19.4,-68.5,50.8&bboxSR=4326&imageSR=4326&size=1750,1120&format=png32&transparent=false&f=image" alt="">
+        <img class="rframe" id="natimg" alt="National radar — NOAA MRMS">
+        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-117.5,19.4,-68.5,50.8&bboxSR=4326&imageSR=4326&size=1750,1120&format=png32&transparent=true&f=image" alt="">
+        <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
       </div>
       <div class="scene" id="scene-regional">
         <div class="tag">REGIONAL RADAR <b>&bull; THE SOUTH</b></div>
@@ -376,7 +409,7 @@
           <svg class="motif" style="right:14px;top:64px;width:300px;opacity:.16" viewBox="0 0 400 400"><path d="M292 36 a128 128 0 1 0 72 168 a104 104 0 1 1 -72 -168 Z" fill="#cfe2f5"/><g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"><path d="M30 316 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/><path d="M30 356 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/></g></svg>
           <div id="mrcols">
             <div class="mrcol"><h3>On the Water</h3><div class="mrbig" id="waveht">—</div><div class="mrsub" id="wavesub">wave height, Mississippi Sound</div><div id="marinerows" style="margin-top:16px"></div></div>
-            <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="mrbig" id="tidenow">—</div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tidenowrows" style="margin-top:14px"></div></div>
+            <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="mrbig" id="tidenow">—</div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tideviz"><svg id="tidesvg" viewBox="0 0 460 120" preserveAspectRatio="none"><g id="tidebob"><path id="tidefill" fill="rgba(56,189,248,.28)"/><path id="tidecurve" fill="none" stroke="#38bdf8" stroke-width="3"/><circle id="tidenowdot" r="7" fill="#f5b921" stroke="#ffffff" stroke-width="2.5"/></g></svg></div><div id="tidenowrows" style="margin-top:14px"></div></div>
             <div class="mrcol"><h3>Coming Tides — Gulfport</h3><div id="tiderows"></div></div>
           </div>
           <div id="stnrow"></div>
@@ -453,6 +486,7 @@
         <div id="map3d"></div>
         <div id="maplegend"><span class="sw" style="background:#38bdf8"></span>MDOT camera<br><span class="sw" style="background:#ef4444"></span>Incident</div>
         <div id="maplabel">MISSISSIPPI GULF COAST</div>
+        <div id="morechip"></div>
         <div id="flowchip"><b>TRAFFIC — INCIDENT IMPACT</b><span><span class="fdot" style="background:#22c55e"></span> Clear</span><span><span class="fdot" style="background:#f5b921"></span> Incident</span><span><span class="fdot" style="background:#ef4444"></span> Closure / Major</span></div>
       </div>
       <div class="scene" id="scene-alert">
@@ -592,6 +626,10 @@ function forecastEnter(){
   const sc=$('scene-forecast'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
 }
+function marineEnter(){
+  const sc=$('scene-marine'); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+}
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
@@ -602,8 +640,10 @@ function showScene(id){
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-flights') flightsEnter();
+  if(id==='scene-marine') marineEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-map') mapEnter(); else mapLeave();
+  const _ri=scenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
   if(id==='scene-sponsor') renderSponsorScene();
   if(id==='scene-history') renderHistory();
   if(id==='scene-countdown') tickCountdown();
@@ -611,7 +651,7 @@ function showScene(id){
 setInterval(()=>{
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
   alertAlt=false;
-  showScene(scenes[rotIdx % scenes.length]); rotIdx++;
+  showScene(scenes[rotIdx % scenes.length]);
 },20000);
 function renderAlertScene(){
   if(!severeAlerts.length) return;
@@ -703,15 +743,17 @@ async function loadMarine(){
       const hNow=prev.v + (next.v-prev.v)*(1-Math.cos(Math.PI*p))/2;
       const rising=next.type==='H';
       $('tidenow').textContent=hNow.toFixed(1)+' ft';
-      $('tidenowsub').textContent=`predicted height now • ${rising?'▲ rising':'▼ falling'} toward ${rising?'high':'low'} tide at ${fmtClock(next.t)}`;
+      $('tidenowsub').innerHTML=`predicted height now • <span id="tidearrow" class="${rising?'up':'dn'}">${rising?'▲':'▼'}</span> ${rising?'rising':'falling'} toward ${rising?'high':'low'} tide at ${fmtClock(next.t)}`;
+      buildTideCurve(evs, prev, next, hNow);
       const nextHigh=evs.find(e=>e.t>now && e.type==='H');
+      TIDE_NEXT=next;
       let cd='—';
-      if(nextHigh){ const mins=Math.round((nextHigh.t-now)/6e4);
+      { const mins=Math.round((next.t-now)/6e4);
         cd=mins<60?`${mins}m`:`${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`; }
       const todayEvs=evs.filter(e=>e.t.toDateString()===now.toDateString());
       const range=todayEvs.length>1 ? (Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1)+' ft' : '—';
       let rows=`<div class="mrrow"><span>Next high tide</span><span>${nextHigh?fmtClock(nextHigh.t):'—'}</span></div>`+
-               `<div class="mrrow"><span>High tide in</span><span>${cd}</span></div>`+
+               `<div class="mrrow"><span>Next tide in</span><span id="tidecd">${cd}</span></div>`+
                `<div class="mrrow"><span>Tidal range today</span><span>${range}</span></div>`;
       try{
         const ou=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=GulfXTV&date=latest&datum=MLLW&station=8747437&time_zone=lst_ldt&units=english&format=json`;
@@ -739,6 +781,43 @@ async function loadMarine(){
     if(chips.length) $('stnrow').innerHTML=chips.join('');
   }catch(e){}
 }
+let TIDE_NEXT=null, TIDE_CTX=null;
+function tideHeightAt(evs, t){
+  let p=null, n=null;
+  for(const e of evs){ if(e.t<=t) p=e; if(e.t>t){ n=e; break; } }
+  if(!p||!n) return null;
+  const f=(t-p.t)/(n.t-p.t);
+  return p.v + (n.v-p.v)*(1-Math.cos(Math.PI*f))/2;
+}
+function buildTideCurve(evs, prev, next, hNow){
+  const svg=$('tidesvg'); if(!svg) return;
+  const t0=new Date(prev.t.getTime()-36e5), t1=new Date(next.t.getTime()+36e5);
+  const pts=[];
+  for(let k=0;k<=48;k++){ const t=new Date(t0.getTime()+(t1-t0)*k/48); const h=tideHeightAt(evs,t); if(h!=null) pts.push([t,h]); }
+  if(pts.length<4) return;
+  let mn=Math.min(...pts.map(p=>p[1])), mx=Math.max(...pts.map(p=>p[1]));
+  const pad=(mx-mn)*0.25+0.1; mn-=pad; mx+=pad;
+  const X=t=>((t-t0)/(t1-t0)*460).toFixed(1), Y=h=>(108-(h-mn)/(mx-mn)*92).toFixed(1);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
+  $('tidecurve').setAttribute('d', line);
+  $('tidefill').setAttribute('d', line+' L460 120 L0 120 Z');
+  const dot=$('tidenowdot'); const now=new Date();
+  dot.setAttribute('cx', X(now)); dot.setAttribute('cy', Y(hNow));
+  TIDE_CTX={ evs, t0, t1, mn, mx };
+}
+/* live tick: next-tide countdown every second + the now-marker
+   glides along the curve (and Tide Now follows the same cosine
+   interpolation the NOAA hi/lo events already use) */
+setInterval(()=>{
+  const now=new Date();
+  if(TIDE_NEXT){ const cdEl=$('tidecd');
+    if(cdEl){ let s=Math.max(0, Math.floor((TIDE_NEXT-now)/1000));
+      cdEl.textContent=Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); } }
+  if(TIDE_CTX){ const h=tideHeightAt(TIDE_CTX.evs, now); const dot=$('tidenowdot');
+    if(h!=null && dot){ dot.setAttribute('cx', ((now-TIDE_CTX.t0)/(TIDE_CTX.t1-TIDE_CTX.t0)*460).toFixed(1));
+      dot.setAttribute('cy', (108-(h-TIDE_CTX.mn)/(TIDE_CTX.mx-TIDE_CTX.mn)*92).toFixed(1));
+      const tn=$('tidenow'); if(tn) tn.textContent=h.toFixed(1)+' ft'; } }
+}, 1000);
 loadMarine(); setInterval(loadMarine, 1800000);
 /* =====================================================================
    ★ EDIT THE COAST WIRE HERE ★
@@ -1090,9 +1169,66 @@ async function refreshMapIncidents(){
     const feats=(j.alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ type:'Feature',
       geometry:{ type:'Point', coordinates:[a.lon,a.lat] }, properties:{ title:a.title } }));
     mapIncCount=feats.length;
+    MAP_ALERTS=j.alerts||[];
     const src=map3d.getSource('incs'); if(src) src.setData({ type:'FeatureCollection', features:feats });
     buildFlow(j.alerts||[]);
+    try{ updateIncPopups(); }catch(e){}
   }catch(e){}
+}
+let MAP_ALERTS=[], incMarkers=[], mapRegional=true, mapCenter=[-89.15,30.72];
+/* always-on incident popup cards: CITY \u2022 ROAD DIR + a what's-
+   happening line taken from the incident's OWN text (detail first
+   sentence, trimmed \u2014 never invented). Regional leg shows all
+   (cap 8, worst first, rest in the +N MORE chip); city legs show
+   the incidents near the current stop (cap 4). */
+function incidentLabel(a){
+  const txt=((a.title||'')+' '+(a.detail||'')).toLowerCase();
+  let city=null;
+  for(const c of CITIES){ if(c.keys.some(k=>txt.includes(k))){ city=c; break; } }
+  if(!city){ let bd=1e9; for(const c of CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; city=c; } } }
+  const road=((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||'';
+  const lanes=a.lanes||''; let dir='';
+  if(/both directions/i.test(lanes)) dir='BOTH DIRS';
+  else if(/westbound/i.test(lanes)) dir='WB'; else if(/eastbound/i.test(lanes)) dir='EB';
+  else if(/northbound/i.test(lanes)) dir='NB'; else if(/southbound/i.test(lanes)) dir='SB';
+  let head;
+  if(road && dir) head=city.name+' \u2022 '+road+' '+dir;
+  else if(road) head=city.name+' \u2022 '+road;
+  else { const dLat=a.lat-city.lat, dLon=(a.lon-city.lon)*1.15;
+    const side=Math.abs(dLat)>=Math.abs(dLon) ? (dLat>=0?'NORTH':'SOUTH') : (dLon>=0?'EAST':'WEST');
+    head=city.name+' \u2014 '+side; }
+  let what='';
+  const det=(a.detail||'').trim();
+  if(det){ const m=det.match(/^[^.!?]+[.!?]?/); const s=m?m[0].trim():det;
+    what=s.length>64 ? s.slice(0,61).trim()+'\u2026' : s; }
+  if(!what) what=lanes.replace(/\s+(Both Directions|Westbound|Eastbound|Northbound|Southbound)\s*$/i,'').trim() || a.impact || '';
+  const sev=(a.impact==='Closed'||a.impact==='High') ? '#ff5347' : (a.impact==='Moderate' ? '#f5b921' : '#7fd0ff');
+  return { head, what, sev };
+}
+function updateIncPopups(){
+  incMarkers.forEach(m=>{ try{ m.remove(); }catch(e){} }); incMarkers=[];
+  const chip=$('morechip'); if(chip) chip.style.display='none';
+  if(!map3d || !window.maplibregl) return;
+  const list=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon));
+  if(!list.length) return;
+  const sevRank=a=> a.impact==='Closed'?0 : a.impact==='High'?1 : a.impact==='Moderate'?2 : 3;
+  let show, hidden=0;
+  if(mapRegional){
+    show=list.slice().sort((x,y)=>sevRank(x)-sevRank(y));
+    hidden=Math.max(0, show.length-8); show=show.slice(0,8);
+  } else {
+    const scored=list.map(a=>({ a, d:Math.hypot(a.lat-mapCenter[1],(a.lon-mapCenter[0])*1.15) }))
+                     .sort((x,y)=> sevRank(x.a)-sevRank(y.a) || x.d-y.d);
+    let use=scored.filter(o=>o.d<=0.5); if(!use.length) use=scored.slice(0,1);
+    hidden=Math.max(0, use.length-4); show=use.slice(0,4).map(o=>o.a);
+  }
+  for(const a of show){
+    const L=incidentLabel(a);
+    const el=document.createElement('div'); el.className='incpop';
+    el.innerHTML=`<div class="ip-head" style="border-color:${L.sev}">${escW(L.head)}</div><div class="ip-what">${escW(L.what)}</div>`;
+    incMarkers.push(new maplibregl.Marker({ element:el, anchor:'left', offset:[16,-8] }).setLngLat([a.lon,a.lat]).addTo(map3d));
+  }
+  if(hidden>0 && chip){ chip.textContent='+'+hidden+' MORE'; chip.style.display='block'; }
 }
 /* Corridor lines from the camera sites themselves (they sit on the
    corridors), colored by NEARBY INCIDENT IMPACT from traffic-data —
@@ -1144,6 +1280,7 @@ function mapFly(){
   if(!mapActive || !map3d || !mapReady) return;
   tourLeg++;
   if(tourLeg % 4 === 0){
+    mapRegional=true; mapCenter=[-89.15,30.72];
     $('maplabel').innerHTML='REGIONAL TRAFFIC';
     map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:7000, essential:true });
     scheduleSwing(7200, 4600);
@@ -1157,11 +1294,14 @@ function mapFly(){
   }
   stopPulse();
   const h=HOTSPOTS[mapSpot % HOTSPOTS.length]; mapSpot++;
+  mapRegional=false; mapCenter=h.c;
+  try{ updateIncPopups(); }catch(e){}
   $('maplabel').innerHTML=h.name;
   map3d.flyTo({ center:h.c, zoom:h.z, pitch:h.pitch, bearing:0, duration:6500, essential:true });
   scheduleSwing(6700, 3600);
   mapTimer=setTimeout(mapFly, 10500);
 }
+setTimeout(()=>{ try{ initMap(); }catch(e){} }, 4000);
 function mapEnter(){
   mapActive=true; initMap();
   if(!map3d) return;
@@ -1399,17 +1539,17 @@ loadPollQuestion(); setInterval(loadPollQuestion, 1800000);
    central. If MRMS frames can't load, fall back to IEM's NEXRAD
    n0q offset layers on the identical stack and framing.
    ===================================================================== */
-function mrmsURL(bbox, t){
+function mrmsURL(bbox, t, W, H){
   const p=n=>String(n).padStart(2,'0');
   return 'https://mesonet.agron.iastate.edu/cgi-bin/wms/us/mrms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap'+
-    '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH=1400&HEIGHT=896&LAYERS=mrms-archive&prod=lcref'+
+    '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH='+(W||1400)+'&HEIGHT='+(H||896)+'&LAYERS=mrms-archive&prod=lcref'+
     '&year='+t.getUTCFullYear()+'&month='+p(t.getUTCMonth()+1)+'&day='+p(t.getUTCDate())+'&time='+p(t.getUTCHours())+p(t.getUTCMinutes());
 }
-function n0qURL(bbox, layer){
+function n0qURL(bbox, layer, W, H){
   return 'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap'+
-    '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH=1400&HEIGHT=896&LAYERS='+layer;
+    '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH='+(W||1400)+'&HEIGHT='+(H||896)+'&LAYERS='+layer;
 }
-function radarLoop(imgId, bbox){
+function radarLoop(imgId, bbox, W, H){
   const el=$(imgId); let frames=[], idx=0;
   setInterval(()=>{ if(frames.length){ el.src=frames[idx%frames.length]; idx++; } }, 700);
   function useFallback(){
@@ -1418,27 +1558,26 @@ function radarLoop(imgId, bbox){
     const loaded=[];
     layers.forEach(L=>{ const im=new Image();
       im.onload=()=>{ loaded.push(im.src); if(loaded.length>=3 && frames.length<3) frames=loaded.slice(); };
-      im.src=n0qURL(bbox, L); });
+      im.src=n0qURL(bbox, L, W, H); });
     setTimeout(()=>{ if(frames.length<3 && loaded.length) frames=loaded; }, 9000);
   }
   function build(){
     const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
     base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%4));
-    if(!frames.length) el.src=mrmsURL(bbox, base);
+    if(!frames.length) el.src=mrmsURL(bbox, base, W, H);
     const loaded=[];
     for(let k=9;k>=0;k--){ const t=new Date(base.getTime()-k*4*60000); const im=new Image();
       im.onload=()=>{ loaded.push({ t:t.getTime(), src:im.src }); loaded.sort((a,b)=>a.t-b.t);
         if(loaded.length>=3) frames=loaded.map(o=>o.src); };
       im.onerror=()=>{};
-      im.src=mrmsURL(bbox, t); }
+      im.src=mrmsURL(bbox, t, W, H); }
     setTimeout(()=>{ if(frames.length<3) useFallback(); }, 12000);
   }
   build(); setInterval(build, 300000);
 }
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842');
 radarLoop('regimg', '-102,24.6,-78.5,39.64');
-/* national radar refresh */
-setInterval(()=>{ $('natimg').src='https://radar.weather.gov/ridge/standard/CONUS_loop.gif?t='+Date.now(); }, 300000);
+radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
 /* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
 setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now(); }, 600000);
 </script>
