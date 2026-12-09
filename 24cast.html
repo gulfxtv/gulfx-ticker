@@ -478,6 +478,8 @@
   .skycol h3 { font-size:27px; letter-spacing:2px; color:#f5b921; margin:0 0 14px; }
   .skyrow { font-size:26px; color:#e6f0fa; line-height:1.3; padding:11px 0; border-bottom:1px solid rgba(159,194,232,.14); }
   .skyrow b { color:#fff; } .skyrow .dim { color:#9fc2e8; font-size:23px; }
+  .skyrow.c { padding:8px 0; font-size:24px; line-height:1.25; }
+  .skyrow.c .dim { font-size:20.5px; line-height:1.28; display:block; margin-top:3px; }
   .skybig { font-size:56px; font-weight:800; color:#fff; line-height:1.1; }
   #almgrid { flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; min-height:0; }
   .almcell { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; }
@@ -2322,7 +2324,7 @@ async function loadHappenings(){
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,6); }catch(e){}
+    evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,5); /* 5 events + cruise card + seasonal lights card = 7 rows, the board's comfortable fit */ }catch(e){}
   let html='';
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
     html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); if(evs.length<3) html+=`<div class="hap"><div><div class="htitle">Your event on CoastCast 24</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
@@ -3115,7 +3117,7 @@ async function loadSky(){
     const j=await (await fetch('skywatch.json?t='+Date.now())).json();
     const ps=j.iss_passes||[];
     $('skyiss').innerHTML='<h3>\u{1F6F0} SPACE STATION — VISIBLE PASSES</h3>'+(ps.length?ps.map(p=>
-      `<div class="skyrow"><b>${escW(p.date)} — brightest ${escW(p.max_time)}</b><br><span class="dim">rises ${escW(p.start)} · up to ${p.max_elev_deg}° high · about ${Math.round(p.duration_min)} minutes · travels ${escW(p.direction)} · brightness about magnitude ${p.mag_est} (estimated)</span></div>`).join('')
+      `<div class="skyrow c"><b>${escW(p.date)} — brightest ${escW(p.max_time)}</b><span class="dim">rises ${escW(p.start)} · up to ${p.max_elev_deg}° high · about ${Math.round(p.duration_min)} minutes · travels ${escW(p.direction)} · brightness about magnitude ${p.mag_est} (estimated)</span></div>`).join('')
       :'<div class="skyrow">No visible passes in the next few days — check back as new ones come around.</div>');
     const mt=j.meteor||{};
     $('skymet').innerHTML='<h3>\u2604 METEOR SHOWERS</h3>'+(mt.name
@@ -3224,6 +3226,52 @@ function drawEvac(){
     '<br>When an evacuation is ordered, leave early. Contraflow can reverse lanes on the interstates — follow MDOT and law-enforcement instructions.';
 }
 loadEvac(); setInterval(loadEvac, 1800000);
+
+/* =====================================================================
+   WEATHER ALMANAC — almanac.json (update_almanac.py: NOAA ACIS
+   records + normals for Gulfport, threaded KGPT + COOP series;
+   sun/moon computed). The history line renders only when the
+   updater supplies a verified same-date Coast event.
+   ===================================================================== */
+async function loadAlmanac(){
+  try{
+    const j=await (await fetch('almanac.json?t='+Date.now())).json();
+    const d=j.date?new Date(j.date+'T12:00:00'):new Date();
+    $('almtitle').innerHTML='GULFPORT — <b>'+d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})+'</b>';
+    const cell=(i,l,v,sub)=>`<div class="almcell" style="--i:${i}"><div class="al">${l}</div><div class="av">${v}</div><div class="as">${sub}</div></div>`;
+    $('almgrid').innerHTML=
+      cell(0,'RECORD HIGH', j.record_high.value+'°', 'set in '+j.record_high.year)+
+      cell(1,'RECORD LOW', j.record_low.value+'°', 'set in '+j.record_low.year)+
+      cell(2,'RECORD RAIN FOR THIS DATE', j.record_rain.value.toFixed(2)+' in', 'fell in '+j.record_rain.year)+
+      cell(3,'NORMAL HIGH / LOW', j.normal_high+'° / '+j.normal_low+'°', '1991–2020 climate normals')+
+      cell(4,'SUNRISE / SUNSET', j.sunrise+' / '+j.sunset, 'daylight on the Coast today')+
+      cell(5,'MOON', escW(j.moon.phase), 'illumination '+j.moon.illumination_pct+'%');
+    if(j.history && j.history.text){
+      $('almfoot').innerHTML='\u{1F4DC} On this day in Coast weather history — '+escW(j.history.year)+': '+escW(j.history.text)+' &nbsp;·&nbsp; Records: NOAA ACIS';
+    }
+  }catch(e){}
+}
+loadAlmanac(); setInterval(loadAlmanac, 1800000);
+
+/* =====================================================================
+   CASINO SHOWS — casinos.json (update_casinos.py: the casinos' own
+   entertainment pages; walled calendars are simply absent, never
+   filled from aggregators).
+   ===================================================================== */
+async function loadCasinos(){
+  try{
+    const j=await (await fetch('casinos.json?t='+Date.now())).json();
+    const shows=(j.shows||[]).slice(0,6);
+    if(shows.length){
+      $('caswrap').innerHTML=shows.map(x=>{ const d=new Date(x.date+'T12:00:00');
+        return `<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${d.getFullYear()}</div></div><div><div class="htitle">${camEsc(x.name)}</div><div class="hvenue">${camEsc(x.venue)}</div></div></div>`; }).join('')+
+        `<div style="font-size:21px;color:#9fc2e8">Show listings from the casinos' own entertainment pages — call the casino or visit its site for tickets and times.</div>`;
+    } else {
+      $('caswrap').innerHTML='<div class="hap"><div><div class="htitle">Casino show listings are updating</div><div class="hvenue">Headline acts at Coast casinos will appear here as their calendars publish.</div></div></div>';
+    }
+  }catch(e){}
+}
+loadCasinos(); setInterval(loadCasinos, 1800000);
 </script>
 </body>
 </html>
