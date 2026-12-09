@@ -230,7 +230,7 @@
   .hr .hp { font-size:19px; color:#7fd0ff; }
   #alertpanel { border-color:rgba(245,185,33,.4); }
   #alertpanel.ok h3 { color:#7fe2a0; }
-  #alertlist { font-size:24px; line-height:1.35; color:#fff; }
+  #alertlist { font-size:24px; line-height:1.35; color:#fff; max-height:168px; overflow:hidden; }
   #alertlist .none { color:#7fe2a0; font-weight:700; }
   .al { padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); }
   .al b { color:#ffb3ab; }
@@ -242,11 +242,13 @@
   #spwrap .spname { font-size:104px; font-weight:800; line-height:1.02; }
   #spwrap .sptag { font-size:40px; opacity:.92; line-height:1.3; max-width:1150px; }
   #spwrap .spcontact { font-size:38px; font-weight:700; letter-spacing:1px; }
-  /* rail sponsor zone (rotating cards) */
-  #sponsorzone { margin-top:auto; }
+  /* rail sponsor zone (rotating cards) — fixed slot: the card can never
+     grow past its space or collide with the alerts panel / crawl */
+  #sponsorzone { margin-top:auto; flex:none; }
   #sponsorzone .szlabel { font-size:19px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:8px; }
-  #railcard { border-radius:16px; padding:16px 20px; display:flex; gap:18px; align-items:center; min-height:136px;
+  #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:opacity .6s ease; background:#fff; color:#12233c; }
+  #railcard > div { min-width:0; }
   #railcard.fade { opacity:0; }
   #railcard img { height:88px; max-width:130px; object-fit:contain; border-radius:8px; }
   /* alternating image stack (holiday house card: Christmas ⇄ New Year) */
@@ -254,18 +256,18 @@
   .flipstack img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; max-width:none; }
   .flipstack .flipb { animation:flipfade 10s ease-in-out infinite; }
   @keyframes flipfade { 0%,42% { opacity:0; } 50%,92% { opacity:1; } 100% { opacity:0; } }
-  #railcard .flipstack { width:130px; height:88px; }
+  #railcard .flipstack { width:118px; height:78px; }
   /* logo presentation on the designed card backgrounds: white-backed
      logos sit on a clean white rounded panel; photo logos (truck,
      badge) get the same panel so every card reads designed */
   #railcard .logopanel { background:#fff; border-radius:10px; padding:6px 8px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
-  #railcard .logopanel img { height:76px; }
-  #spwrap img.splogo { background:#fff; padding:16px 20px; }
+  #railcard .logopanel img { height:64px; max-width:118px; }
+  #spwrap img.splogo { background:#fff; padding:16px 20px; box-sizing:border-box; }
   #spwrap .flipstack { width:760px; height:430px; margin:0 auto; box-shadow:0 18px 60px rgba(0,0,0,.5); }
   #spwrap .flipstack img { object-fit:contain; background:transparent; }
-  #railcard .sb2 { font-size:24px; font-weight:800; line-height:1.15; }
-  #railcard .sbt { font-size:18px; line-height:1.25; margin-top:3px; opacity:.85; }
-  #railcard .sb3 { font-size:19px; font-weight:700; margin-top:5px; }
+  #railcard .sb2 { font-size:23px; font-weight:800; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #railcard .sbt { font-size:17px; line-height:1.25; margin-top:3px; opacity:.85; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #railcard .sb3 { font-size:18px; font-weight:700; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   /* ---------- crawl ---------- */
   #crawl { height:80px; background:#0b2447; border-top:4px solid #f5b921; display:flex; align-items:stretch; overflow:hidden; }
   #crawl.severe { background:#7d130d; border-top-color:#ff5347; }
