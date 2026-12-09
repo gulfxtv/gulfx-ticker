@@ -143,7 +143,16 @@
   .mgf-route { font-size:23px; color:#fff; margin-top:6px; line-height:1.4; }
   .mgroute { width:100%; margin-top:10px; }
   .mgstop { fill:#fff; font-size:19px; font-weight:700; text-anchor:middle; }
-  #mglist { flex:1; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+  #mglistwrap { flex:1; position:relative; min-height:0; }
+  .mgboard { position:absolute; inset:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; opacity:0; transition:opacity 1.1s ease; }
+  .mgboard.on { opacity:1; }
+  .mgboard .mgpg { font-size:18px; letter-spacing:3px; color:#d8b4fe; font-weight:800; margin-bottom:2px; }
+  #mgmapwrap { margin-top:16px; }
+  #mgmaplab { font-size:19px; font-weight:800; letter-spacing:1px; color:#d8b4fe; margin-bottom:8px; }
+  #mgmap3d { height:262px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
+  #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
+  #mgfeat.withmap .mgf-name { font-size:34px; }
+  .mgmark { font-size:15px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:3px 9px; border-radius:8px; white-space:nowrap; pointer-events:none; }
   .mgrow { display:flex; gap:16px; align-items:baseline; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; }
   .mgd { font-size:20px; font-weight:800; color:#f5b921; min-width:86px; }
   .mgn { font-size:22px; color:#fff; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -266,7 +275,7 @@
   #flwrap { padding:78px 40px 24px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #flmain { display:flex; gap:18px; flex:1; min-height:0; }
   #flgrid { display:flex; flex-direction:column; gap:10px; flex:1; min-width:0; overflow:hidden; }
-  #flgrid .flcard { flex:1 1 0; min-height:0; }
+  #flgrid .flcard { flex:1 1 0; min-height:0; overflow:hidden; }
   .flcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:12px 20px; display:flex; flex-direction:row; align-items:center; gap:20px; }
   .flcard .code { font-size:64px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1; }
   .flcard .city { font-size:25px; color:#9fc2e8; margin-top:8px; }
@@ -277,19 +286,25 @@
   .flcard.delayed { border-color:rgba(248,113,113,.55); }
   #flfoot { margin-top:10px; font-size:18px; color:#8fb8e8; }
   /* flights board upgrade — getting-there side + status minimap */
-  .flmain2 { min-width:295px; flex:none; }
-  #flgrid .flcard .code { font-size:42px; }
-  #flgrid .flcard .city { font-size:23px; }
-  #flgrid .flcard .stat { margin-top:6px; font-size:25px; }
-  #flgrid .flcard .reason { font-size:20px; }
+  .flmain2 { min-width:248px; flex:none; }
+  #flgrid .flcard .code { font-size:38px; }
+  #flgrid .flcard .city { font-size:20px; }
+  #flgrid .flcard .stat { margin-top:5px; font-size:22px; }
+  #flgrid .flcard .reason { font-size:18px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .flside { margin-left:auto; text-align:right; display:flex; flex-direction:column; gap:6px; justify-content:center; min-width:0; }
+  .flside > div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:350px; }
   .fldrive { font-size:21px; color:#eaf2fb; font-weight:700; }
   .flcorr { font-size:20px; color:#9fc2e8; }
   .flflag { font-size:22px; font-weight:800; }
   .flflag.ok { color:#4ade80; } .flflag.warn { color:#f5b921; }
   #flmap { flex:0 0 43%; background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; }
   .flmtitle { font-size:20px; letter-spacing:2px; color:#9fc2e8; font-weight:800; margin-bottom:6px; }
-  #flsvg { flex:1; width:100%; min-height:0; }
+  #flmap3d { flex:1; width:100%; min-height:0; border-radius:10px; overflow:hidden; background:#0a1524; }
+  .flpin { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .flpin .pdot { width:26px; height:26px; border-radius:50%; border:3px solid #071426; box-shadow:0 0 0 2px rgba(255,255,255,.55), 0 4px 14px rgba(0,0,0,.55); animation:flpulse 2.2s ease-in-out infinite; }
+  .flpin .plab { margin-top:3px; font-size:17px; font-weight:800; letter-spacing:1px; color:#fff; background:rgba(5,10,18,.78); border:1px solid rgba(159,194,232,.4); padding:1px 8px; border-radius:7px; white-space:nowrap; }
+  @keyframes flpulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.22);} }
+  .fldot { width:13px; height:13px; border-radius:50%; background:#7fd0ff; border:2px solid #071426; box-shadow:0 0 10px rgba(127,208,255,.9); pointer-events:none; }
   .flroute { fill:none; stroke:#7fd0ff; stroke-width:2.6; stroke-dasharray:7 8; opacity:.75; animation:fldash 1.1s linear infinite; }
   @keyframes fldash { to { stroke-dashoffset:-15; } }
   .flping { opacity:.35; animation:flping 2.6s ease-out infinite; transform-box:fill-box; transform-origin:center; }
@@ -410,6 +425,11 @@
   /* map flow legend chip */
   #flowchip { position:absolute; left:26px; bottom:24px; z-index:5; background:rgba(5,10,18,.8); border:1px solid rgba(159,194,232,.35); border-radius:12px; padding:11px 17px; font-size:20px; letter-spacing:1px; color:#fff; display:flex; gap:9px; align-items:center; }
   #flowchip .fdot { width:14px; height:14px; border-radius:50%; display:inline-block; margin-left:8px; }
+  #incbig { position:absolute; left:50%; top:55%; transform:translate(-50%,-50%) scale(.92); width:660px; max-width:86%; z-index:6; background:rgba(5,10,18,.92); border:2px solid rgba(159,194,232,.4); border-top:9px solid #f5b921; border-radius:18px; padding:26px 34px 24px; opacity:0; pointer-events:none; transition:opacity .45s ease, transform .45s ease; box-shadow:0 24px 70px rgba(0,0,0,.6); }
+  #incbig.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #incbig .ib-kick { font-size:19px; letter-spacing:3px; color:#9fc2e8; font-weight:800; }
+  #incbig .ib-head { font-size:34px; font-weight:800; color:#fff; margin-top:8px; line-height:1.15; }
+  #incbig .ib-what { font-size:27px; color:#eaf2fb; margin-top:12px; line-height:1.35; }
   #mrwrap { padding:96px 40px 30px; height:100%; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:22px; }
   /* tide animation — bobbing water fill, pulsing now-dot, bobbing
      rise/fall arrow, live next-tide countdown (ticked in JS) */
@@ -616,7 +636,7 @@
         <div class="tag">MARDI GRAS 2027 <b>&bull; COAST PARADE GUIDE</b></div>
         <div id="mgwrap"><svg class="motif" style="right:6px;top:56px;width:340px;opacity:.15" viewBox="0 0 400 400"><circle cx="120" cy="120" r="34" fill="#a855f7"/><circle cx="200" cy="90" r="34" fill="#22c55e"/><circle cx="280" cy="120" r="34" fill="#f5b921"/><path d="M60 200 q140 90 280 0" fill="none" stroke="#d8b4fe" stroke-width="7"/><circle cx="90" cy="222" r="15" fill="#f5b921"/><circle cx="150" cy="248" r="15" fill="#a855f7"/><circle cx="210" cy="252" r="15" fill="#22c55e"/><circle cx="270" cy="240" r="15" fill="#f5b921"/><circle cx="325" cy="216" r="15" fill="#a855f7"/></svg>
           <div id="mghead"><div id="mgtitle">🎭 MARDI GRAS 2027</div><div id="mgsub">Fat Tuesday — February 9, 2027 • Mississippi Gulf Coast</div></div>
-          <div id="mgcols"><div id="mgfeat"></div><div id="mglist"></div></div>
+          <div id="mgcols"><div id="mgfeat"></div><div id="mglistwrap"><div class="mgboard on" id="mgboard1"></div><div class="mgboard" id="mgboard2"></div></div></div>
           <div id="mgfoot">Dates &amp; routes as published by Coastal Mississippi, the City of Pascagoula &amp; the North Bay Area Mardi Gras Association</div>
         </div>
       </div>
@@ -663,7 +683,7 @@
       </div>
       <div class="scene" id="scene-promo">
         <div class="tag">SOUND OF THE COAST <b>&bull; MAY 15–16, 2027</b></div>
-        <div id="promowrap"><video id="promovid" muted playsinline preload="auto" src="sotc-promo.mp4"></video></div>
+        <div id="promowrap"><video id="promovid" playsinline preload="auto" src="sotc-promo.mp4"></video></div>
       </div>
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
@@ -679,6 +699,7 @@
         <div id="maplegend"><span class="sw" style="background:#38bdf8"></span>MDOT camera<br><span class="sw" style="background:#ef4444"></span>Incident</div>
         <div id="maplabel">MISSISSIPPI GULF COAST</div>
         <div id="morechip"></div>
+        <div id="incbig"></div>
         <div id="flowchip"><b>TRAFFIC — INCIDENT IMPACT</b><span><span class="fdot" style="background:#22c55e"></span> Clear</span><span><span class="fdot" style="background:#f5b921"></span> Incident</span><span><span class="fdot" style="background:#ef4444"></span> Closure / Major</span></div>
       </div>
       <div class="scene" id="scene-alert">
@@ -693,7 +714,7 @@
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
-        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flmain"><div id="flmap"></div><div id="flgrid"></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
+        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flmain"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div></div><div id="flgrid"></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
       </div>
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
@@ -796,12 +817,12 @@ function renderSponsorScene(){
   wrap.querySelector('.sp-kicker').style.color=s.text||'#9fc2e8';
   const contact=[s.site,s.phone].filter(Boolean).join('  •  ');
   if(/green owl/i.test(s.name||'')){
-    /* Green Owl's spot plays their commercial (muted), cycling
+    /* Green Owl's spot plays their commercial (with sound), cycling
        1→10 across successive spots; the scene lasts the video's
        duration; any failure falls back to the static card */
     goAdIdx++;
     const n=((goAdIdx-1)%10)+1;
-    $('spbody').innerHTML=`<video id="spvid" muted playsinline preload="auto" src="green-owl-ad-${n}.mp4"></video>`+
+    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto" src="green-owl-ad-${n}.mp4"></video>`+
       `<div class="spname" style="font-size:56px">${s.name}</div>`+
       (contact?`<div class="spcontact">${contact}</div>`:'');
     const v=$('spvid');
@@ -809,7 +830,10 @@ function renderSponsorScene(){
     if($('scene-sponsor').classList.contains('on')){
       const set=()=>{ holdUntil=Date.now()+(v.duration||16)*1000+700; };
       if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata', set, { once:true });
-      v.play().catch(()=>{});
+      /* WITH SOUND — same policy as the promo video: unmuted first,
+         muted fallback only if the browser rejects the play. */
+      v.muted=false; v.volume=1;
+      const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
     }
     return;
   }
@@ -855,7 +879,11 @@ function marineEnter(){
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+  flActive=true; initFlMap();
+  if(flMap){ try{ flMap.resize(); }catch(e){} }
+  if(flMapReady) startFlDots();
 }
+function flightsLeave(){ flActive=false; stopFlDots(); }
 function playEnter(id){
   const sc=$(id); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
@@ -867,7 +895,7 @@ function showScene(id){
   const _pv=$('promovid'); if(_pv && id!=='scene-promo') _pv.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
   if(id==='scene-forecast') forecastEnter();
-  if(id==='scene-flights') flightsEnter();
+  if(id==='scene-flights') flightsEnter(); else flightsLeave();
   if(id==='scene-marine') marineEnter();
   if(id==='scene-beaches') playEnter('scene-beaches');
   if(id==='scene-trains') playEnter('scene-trains');
@@ -875,6 +903,12 @@ function showScene(id){
   if(id==='scene-promo') promoEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-map') mapEnter(); else mapLeave();
+  if(id==='scene-mardigras') mgEnter(); else mgLeave();
+  /* flexible scene lengths: the 3D map tour and the Mardi Gras route
+     flight take the time they need (Luke, Dec 9) — holdUntil keeps
+     the 20s rotator from advancing until the scene's time is up */
+  if(id==='scene-map') holdUntil=Date.now()+Math.max(0, mapSceneMs-20000);
+  if(id==='scene-mardigras') holdUntil=Date.now()+Math.max(0, mgSceneMs-20000);
   const _ri=scenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
   if(id==='scene-sponsor') renderSponsorScene();
   if(id==='scene-history') renderHistory();
@@ -1441,6 +1475,7 @@ async function refreshMapIncidents(){
       geometry:{ type:'Point', coordinates:[a.lon,a.lat] }, properties:{ title:a.title } }));
     mapIncCount=feats.length;
     MAP_ALERTS=j.alerts||[];
+    try{ buildTourPlan(); }catch(e){}
     const src=map3d.getSource('incs'); if(src) src.setData({ type:'FeatureCollection', features:feats });
     buildFlow(j.alerts||[]);
     try{ updateIncPopups(); }catch(e){}
@@ -1531,7 +1566,7 @@ function buildFlow(alerts){
 /* wide regional leg — every 4th leg zooms out to all of south
    Mississippi with incident pins pulsing; held ~12s, then the tour
    resumes where it left off */
-let tourLeg=0, pulseTimer=null, swingTimer=null, swingSign=1;
+let pulseTimer=null, swingTimer=null, swingSign=1;
 function scheduleSwing(delayMs, durMs){
   if(swingTimer){ clearTimeout(swingTimer); swingTimer=null; }
   const target=35*swingSign; swingSign*=-1; /* alternate direction every leg */
@@ -1547,30 +1582,89 @@ function startPulse(){
   }, 90);
 }
 function stopPulse(){ if(pulseTimer){ clearInterval(pulseTimer); pulseTimer=null; } }
-function mapFly(){
-  if(!mapActive || !map3d || !mapReady) return;
-  tourLeg++;
-  if(tourLeg % 4 === 0){
-    mapRegional=true; mapCenter=[-89.15,30.72];
-    $('maplabel').innerHTML='REGIONAL TRAFFIC';
-    map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:7000, essential:true });
-    scheduleSwing(7200, 4600);
-    startPulse();
-    refreshMapIncidents().then(()=>{ if(mapActive)
-      $('maplabel').innerHTML = mapIncCount>0
-        ? `REGIONAL TRAFFIC <b>• ${mapIncCount} ACTIVE INCIDENT${mapIncCount===1?'':'S'}</b>`
-        : 'REGIONAL TRAFFIC <b>• NO ACTIVE INCIDENTS — ROADS CLEAR</b>'; });
-    mapTimer=setTimeout(mapFly, 12500);
-    return;
+/* =====================================================================
+   TOUR ITINERARY — regional overview, then every city stop with the
+   active incidents near it woven in right after (nearest-city
+   assignment), orphan incidents last. Incident stops are capped at
+   6 (most severe first); the rest are counted into tourExtra and
+   noted on the regional label + the +N MORE chip. The scene's
+   duration flexes to the plan (mapSceneMs) — see showScene.
+   ===================================================================== */
+let tourPlan=[], tourIdx=0, tourExtra=0, incBigTimer=null, mapSceneMs=66000;
+const sevRankOf=a=> a.impact==='Closed'?0 : a.impact==='High'?1 : a.impact==='Moderate'?2 : 3;
+function buildTourPlan(){
+  const incs=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon))
+    .slice().sort((x,y)=>sevRankOf(x)-sevRankOf(y));
+  const stops=incs.slice(0,6); tourExtra=incs.length-stops.length;
+  const byHot={}, orphans=[];
+  for(const a of stops){
+    let bi=0, bd=1e9;
+    HOTSPOTS.forEach((h,i)=>{ const d=Math.hypot(a.lat-h.c[1],(a.lon-h.c[0])*1.15); if(d<bd){ bd=d; bi=i; } });
+    if(bd<=0.55){ (byHot[bi]=byHot[bi]||[]).push(a); } else orphans.push(a);
   }
-  stopPulse();
-  const h=HOTSPOTS[mapSpot % HOTSPOTS.length]; mapSpot++;
-  mapRegional=false; mapCenter=h.c;
-  try{ updateIncPopups(); }catch(e){}
-  $('maplabel').innerHTML=h.name;
-  map3d.flyTo({ center:h.c, zoom:h.z, pitch:h.pitch, bearing:0, duration:6500, essential:true });
-  scheduleSwing(6700, 3600);
-  mapTimer=setTimeout(mapFly, 10500);
+  const plan=[{ type:'regional' }];
+  HOTSPOTS.forEach((h,i)=>{ plan.push({ type:'city', h });
+    for(const a of (byHot[i]||[])) plan.push({ type:'incident', a }); });
+  for(const a of orphans) plan.push({ type:'incident', a });
+  let total=0;
+  for(const leg of plan){ leg.ms = leg.type==='regional'?11000 : leg.type==='city'?8000 : 10000; total+=leg.ms; }
+  while(total>100000){
+    let j=-1; for(let i=plan.length-1;i>=0;i--){ if(plan[i].type==='incident'){ j=i; break; } }
+    if(j<0) break; tourExtra++; total-=plan[j].ms; plan.splice(j,1);
+  }
+  tourPlan=plan; mapSceneMs=Math.max(30000, total);
+}
+function incWhatLong(a){
+  const det=(a.detail||'').trim();
+  if(det){ const m=det.match(/^[^.!?]+[.!?]?/); const s=m?m[0].trim():det;
+    return s.length>118 ? s.slice(0,115).trim()+'\u2026' : s; }
+  return (a.lanes||'').replace(/\s+(Both Directions|Westbound|Eastbound|Northbound|Southbound)\s*$/i,'').trim() || a.impact || '';
+}
+function showIncBig(a, n, m){
+  const L=incidentLabel(a); const el=$('incbig'); if(!el) return;
+  el.style.borderTopColor=L.sev;
+  el.innerHTML=`<div class="ib-kick">\u26A0 INCIDENT STOP ${n} OF ${m}</div>`+
+    `<div class="ib-head">${escW(L.head)}</div>`+
+    `<div class="ib-what">${escW(incWhatLong(a))}</div>`;
+  el.classList.add('on');
+}
+function hideIncBig(){
+  if(incBigTimer){ clearTimeout(incBigTimer); incBigTimer=null; }
+  const el=$('incbig'); if(el) el.classList.remove('on');
+}
+function mapFly(){ tourIdx=0; buildTourPlan(); runTourLeg(); }
+function runTourLeg(){
+  if(!mapActive || !map3d || !mapReady) return;
+  if(!tourPlan.length) buildTourPlan();
+  const leg=tourPlan[tourIdx % tourPlan.length]; tourIdx++;
+  hideIncBig();
+  if(leg.type==='regional'){
+    mapRegional=true; mapCenter=[-89.15,30.72];
+    map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:6500, essential:true });
+    scheduleSwing(6800, 3800); startPulse();
+    const n=(MAP_ALERTS||[]).length;
+    $('maplabel').innerHTML = n>0
+      ? `REGIONAL TRAFFIC <b>\u2022 ${n} ACTIVE INCIDENT${n===1?'':'S'}${tourExtra>0?' \u2022 +'+tourExtra+' MORE IN THE WIRE':''}</b>`
+      : 'REGIONAL TRAFFIC <b>\u2022 NO ACTIVE INCIDENTS \u2014 ROADS CLEAR</b>';
+    try{ updateIncPopups(); }catch(e){}
+  } else if(leg.type==='city'){
+    stopPulse(); mapRegional=false; mapCenter=leg.h.c;
+    try{ updateIncPopups(); }catch(e){}
+    $('maplabel').innerHTML=leg.h.name;
+    map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:leg.h.pitch, bearing:0, duration:5200, essential:true });
+    scheduleSwing(5400, 2400);
+  } else {
+    stopPulse(); mapRegional=false; mapCenter=[leg.a.lon, leg.a.lat];
+    try{ updateIncPopups(); }catch(e){}
+    const L=incidentLabel(leg.a);
+    $('maplabel').innerHTML='\u26A0 '+escW(L.head);
+    map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:55, bearing:0, duration:4600, essential:true });
+    scheduleSwing(4900, 1100);
+    const upto=tourPlan.slice(0, tourPlan.indexOf(leg)+1).filter(x=>x.type==='incident').length;
+    const tot=tourPlan.filter(x=>x.type==='incident').length;
+    incBigTimer=setTimeout(()=>{ if(mapActive) showIncBig(leg.a, upto, tot); }, 4300);
+  }
+  mapTimer=setTimeout(runTourLeg, leg.ms);
 }
 setTimeout(()=>{ try{ initMap(); }catch(e){} }, 4000);
 function mapEnter(){
@@ -1580,7 +1674,7 @@ function mapEnter(){
   if(mapReady) mapFly();
 }
 function mapLeave(){
-  mapActive=false; stopPulse();
+  mapActive=false; stopPulse(); hideIncBig();
   if(swingTimer){ clearTimeout(swingTimer); swingTimer=null; }
   if(mapTimer){ clearTimeout(mapTimer); mapTimer=null; }
   if(map3d) map3d.stop();
@@ -1768,6 +1862,7 @@ function mgBeadsSVG(){
       c+=`<circle cx="${x}" cy="${yy.toFixed(0)}" r="9" fill="${cols[(k+s)%3]}" opacity=".8"/>`; } }
   return `<svg class="mgroute" viewBox="0 0 560 132">${c}</svg>`;
 }
+let MG_ROUTE=null, mgSceneMs=20000;
 function renderMardiGras(){
   if(!MG_PARADES.length) return;
   const t0=new Date(); t0.setHours(0,0,0,0);
@@ -1775,16 +1870,115 @@ function renderMardiGras(){
   const feat=up[0] || MG_PARADES[MG_PARADES.length-1];
   const rest=(up.length>1?up.slice(1):MG_PARADES.filter(p=>p!==feat));
   const fd=new Date(feat.date+'T12:00:00');
+  const rp=MG_PARADES.find(x=>x.routeGeo && x.routeGeo.length>2) || null;
+  MG_ROUTE=rp; mgSceneMs = rp ? 36000 : 20000;
+  if(mgMap){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; }
+  const visual = rp
+    ? (feat===rp ? `<div class="mgf-routelab">PARADE ROUTE</div><div class="mgf-route">${escW(feat.route||'')}</div>` : '')
+    : (feat.route ? `<div class="mgf-routelab">PARADE ROUTE</div>${mgRouteSVG(feat.route)}<div class="mgf-route">${escW(feat.route)}</div>` : mgBeadsSVG());
+  $('mgfeat').className = rp ? 'withmap' : '';
   $('mgfeat').innerHTML=`<div class="mgf-kick">${up.length?'NEXT PARADE':'SEASON RECAP'}</div>`+
     `<div class="mgf-name">${escW(feat.name)}</div>`+
-    `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' • '+escW(feat.time):''}</div>`+
-    `<div class="mgf-where">📍 ${escW(feat.where||feat.city)}</div>`+
-    (feat.route?`<div class="mgf-routelab">PARADE ROUTE</div>${mgRouteSVG(feat.route)}<div class="mgf-route">${escW(feat.route)}</div>`:mgBeadsSVG());
-  const maxRows=10;
-  let rows=rest.slice(0,maxRows).map(p=>{ const d=new Date(p.date+'T12:00:00');
-    return `<div class="mgrow"><span class="mgd">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</span><span class="mgn">${escW(p.name)}</span><span class="mgc">${escW(p.city)}${p.time?' • '+escW(p.time):''}</span></div>`; }).join('');
-  if(rest.length>maxRows) rows+=`<div class="mgrow"><span class="mgn" style="color:#d8b4fe">+ ${rest.length-maxRows} more parades — full guide at coastalmississippi.com</span></div>`;
-  $('mglist').innerHTML=rows;
+    `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' \u2022 '+escW(feat.time):''}</div>`+
+    `<div class="mgf-where">\u{1F4CD} ${escW(feat.where||feat.city)}</div>`+ visual +
+    (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''}</div></div>` : '');
+  /* two boards, crossfading inside the scene — all parades shown,
+     type sizes unchanged; page 1 / page 2 split the list in half */
+  const row=p=>{ const d=new Date(p.date+'T12:00:00');
+    return `<div class="mgrow"><span class="mgd">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</span><span class="mgn">${escW(p.name)}</span><span class="mgc">${escW(p.city)}${p.time?' \u2022 '+escW(p.time):''}</span></div>`; };
+  const per=Math.max(1, Math.ceil(rest.length/2));
+  const b1=$('mgboard1'), b2=$('mgboard2');
+  if(b1) b1.innerHTML='<div class="mgpg">PARADE BOARD \u2022 1 / 2</div>'+rest.slice(0,per).map(row).join('');
+  if(b2) b2.innerHTML='<div class="mgpg">PARADE BOARD \u2022 2 / 2</div>'+rest.slice(per).map(row).join('');
+  if(b1){ b1.classList.add('on'); } if(b2){ b2.classList.remove('on'); }
+}
+/* =====================================================================
+   MARDI GRAS 3D ROUTE MAP — MapLibre/OpenFreeMap, pitched with 3D
+   buildings; the camera flies ALONG the featured route parade's
+   published route (bold glowing line, labeled corner markers),
+   then pulls back to a wide shot of the whole loop, and repeats.
+   Only parades with baked routeGeo get the map; the rest stay
+   text-only — no route is ever invented.
+   ===================================================================== */
+let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0;
+function mgRouteCalcs(coords){
+  const pts=coords, cum=[0];
+  for(let i=1;i<pts.length;i++){
+    const dx=(pts[i][0]-pts[i-1][0])*Math.cos(pts[i][1]*Math.PI/180)*111320;
+    const dy=(pts[i][1]-pts[i-1][1])*110540;
+    cum.push(cum[i-1]+Math.hypot(dx,dy));
+  }
+  const lons=pts.map(p=>p[0]), lats=pts.map(p=>p[1]);
+  return { pts, cum, total:cum[cum.length-1],
+    bounds:[[Math.min(...lons),Math.min(...lats)],[Math.max(...lons),Math.max(...lats)]],
+    center:[(Math.min(...lons)+Math.max(...lons))/2,(Math.min(...lats)+Math.max(...lats))/2] };
+}
+function mgPointAt(d){
+  const { pts, cum, total }=mgCalc;
+  d=((d%total)+total)%total;
+  let i=1; while(i<cum.length-1 && cum[i]<d) i++;
+  const seg=(cum[i]-cum[i-1])||1, f=(d-cum[i-1])/seg;
+  const a=pts[i-1], b=pts[i];
+  return { pos:[a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f],
+    brg: Math.atan2((b[0]-a[0])*Math.cos(a[1]*Math.PI/180), b[1]-a[1])*180/Math.PI };
+}
+function initMgMap(){
+  if(mgMap || !window.maplibregl || !MG_ROUTE) return;
+  const el=$('mgmap3d'); if(!el) return;
+  mgCalc=mgRouteCalcs(MG_ROUTE.routeGeo);
+  mgMap=new maplibregl.Map({ container:'mgmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
+    center:mgCalc.center, zoom:14, pitch:45, bearing:0,
+    attributionControl:false, interactive:false, fadeDuration:0 });
+  mgMap.on('load', ()=>{ mgMapReady=true;
+    if(mgMap.getLayer('building-3d')) mgMap.setLayoutProperty('building-3d','visibility','visible');
+    mgMap.addSource('mgroute',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:MG_ROUTE.routeGeo } } });
+    mgMap.addLayer({ id:'mgroute-casing', type:'line', source:'mgroute',
+      layout:{ 'line-cap':'round', 'line-join':'round' },
+      paint:{ 'line-color':'#f5b921', 'line-width':11, 'line-opacity':0.85 } });
+    mgMap.addLayer({ id:'mgroute-core', type:'line', source:'mgroute',
+      layout:{ 'line-cap':'round', 'line-join':'round' },
+      paint:{ 'line-color':'#a855f7', 'line-width':5.5 } });
+    for(const m of (MG_ROUTE.routeMarks||[])){
+      const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
+      mgMarks.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-8] }).setLngLat(m.at).addTo(mgMap));
+    }
+    try{ const cam=mgMap.cameraForBounds(mgCalc.bounds, { padding:26 });
+      mgCalc.fitZoom=cam.zoom; mgCalc.fitCenter=[cam.center.lng, cam.center.lat]; }catch(e){ mgCalc.fitZoom=13.6; mgCalc.fitCenter=mgCalc.center; }
+    if(mgActive) mgFlyStart();
+  });
+}
+function mgFlyStart(){
+  mgFlyStop(); if(!mgMap || !mgMapReady || !mgCalc) return;
+  const total=mgCalc.total, t0=performance.now(); let pulled=false;
+  const step=(now)=>{
+    if(!mgActive) return;
+    const tt=((now-t0)/1000)%30;
+    if(tt<3){ mgMap.jumpTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0 }); pulled=false; }
+    else if(tt<23){ const p=mgPointAt((tt-3)/20*total);
+      mgMap.jumpTo({ center:p.pos, zoom:16.4, pitch:58, bearing:p.brg }); }
+    else if(tt<27){ if(!pulled){ pulled=true;
+      mgMap.flyTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0, duration:3400, essential:true }); } }
+    mgRAF=requestAnimationFrame(step);
+  };
+  mgRAF=requestAnimationFrame(step);
+}
+function mgFlyStop(){ if(mgRAF){ cancelAnimationFrame(mgRAF); mgRAF=null; } }
+function mgEnter(){
+  mgActive=true;
+  const b1=$('mgboard1'), b2=$('mgboard2');
+  if(b1 && b2 && b2.children.length){
+    mgBoardIdx=0; b1.classList.add('on'); b2.classList.remove('on');
+    if(mgBoardTimer) clearInterval(mgBoardTimer);
+    mgBoardTimer=setInterval(()=>{ if(!mgActive) return; mgBoardIdx=1-mgBoardIdx;
+      b1.classList.toggle('on', mgBoardIdx===0); b2.classList.toggle('on', mgBoardIdx===1); }, 8000);
+  }
+  initMgMap();
+  if(mgMap){ try{ mgMap.resize(); }catch(e){} }
+  if(mgMapReady) mgFlyStart();
+}
+function mgLeave(){
+  mgActive=false; mgFlyStop();
+  if(mgBoardTimer){ clearInterval(mgBoardTimer); mgBoardTimer=null; }
 }
 async function loadMardiGras(){
   try{ const j=await (await fetch('mardigras.json?t='+Date.now())).json();
@@ -1897,26 +2091,57 @@ function renderFlights(data){
     ? delayed.map(a=>`✈ ${a.code} delayed${a.avgDelay?' ~'+a.avgDelay:''}${a.reason?' — '+a.reason:''}`)
     : ['✈ All regional airports on time'];
 }
-function renderFlMap(list){
-  const el=$('flmap'); if(!el) return;
-  const PX=lon=>((lon+92.6)/7.4*620), PY=lat=>((33.2-lat)/4.6*470);
-  const coast=[[-92.6,30.02],[-91.6,30.18],[-90.7,30.12],[-89.9,30.33],[-89.07,30.37],[-88.4,30.24],[-87.6,30.27],[-86.8,30.34],[-85.9,29.88],[-85.2,29.68]]
-    .map((p,i)=>(i?'L':'M')+PX(p[0]).toFixed(0)+' '+PY(p[1]).toFixed(0)).join(' ');
-  const g={ lon:-89.07, lat:30.41 };
-  let pins='', routes='';
-  for(const a of list){
+let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false;
+function initFlMap(){
+  if(flMap || !window.maplibregl) return;
+  flMap=new maplibregl.Map({ container:'flmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
+    center:[-88.75,31.02], zoom:6.55, pitch:28, bearing:0,
+    attributionControl:false, interactive:false, fadeDuration:0 });
+  flMap.on('load', ()=>{ flMapReady=true;
+    const g={ lon:-89.07, lat:30.41 };
+    const feats=Object.keys(APT).filter(c=>c!=='GPT').map(c=>({ type:'Feature',
+      geometry:{ type:'LineString', coordinates:[[g.lon,g.lat],[APT[c].lon,APT[c].lat]] }, properties:{ code:c } }));
+    flMap.addSource('flroutes',{ type:'geojson', data:{ type:'FeatureCollection', features:feats } });
+    flMap.addLayer({ id:'flroutes-line', type:'line', source:'flroutes',
+      layout:{ 'line-cap':'round' }, paint:{ 'line-color':'#7fd0ff', 'line-width':2.6, 'line-opacity':0.75, 'line-dasharray':[2.2,2.2] } });
+    /* the Coast anchor */
+    const star=document.createElement('div'); star.className='flpin';
+    star.innerHTML='<div class="plab" style="color:#f5b921;border-color:rgba(245,185,33,.65)">\u2605 GULFPORT \u2014 THE COAST</div>';
+    flMarkers.push(new maplibregl.Marker({ element:star, anchor:'top', offset:[0,10] }).setLngLat([g.lon,g.lat]).addTo(flMap));
+    /* traveling dots, one per route */
+    for(const f of feats){
+      const d=document.createElement('div'); d.className='fldot';
+      const mk=new maplibregl.Marker({ element:d }).setLngLat(f.geometry.coordinates[0]).addTo(flMap);
+      flDots.push({ mk, a:f.geometry.coordinates[0], b:f.geometry.coordinates[1], ph:Math.random() });
+    }
+    updateFlPins(FLIGHTS_BUILTIN.airports);
+    if(flActive) startFlDots();
+  });
+}
+function updateFlPins(list){
+  if(!flMap || !flMapReady || !window.maplibregl) return;
+  flMarkers=flMarkers.filter(m=>{ if(m._apt){ try{ m.remove(); }catch(e){} return false; } return true; });
+  for(const a of (list||[])){
     const apt=APT[a.code]; if(!apt) continue;
     const col=a.delayed ? (/clos/i.test(a.reason||'')?'#ef4444':'#f5b921') : '#22c55e';
-    if(a.code!=='GPT') routes+=`<path class="flroute" d="M${PX(g.lon).toFixed(0)} ${PY(g.lat).toFixed(0)} Q${((PX(g.lon)+PX(apt.lon))/2).toFixed(0)} ${((PY(g.lat)+PY(apt.lat))/2-26).toFixed(0)} ${PX(apt.lon).toFixed(0)} ${PY(apt.lat).toFixed(0)}"/>`;
-    pins+=`<circle class="flping${a.delayed?' bad':''}" cx="${PX(apt.lon).toFixed(0)}" cy="${PY(apt.lat).toFixed(0)}" r="14" fill="${col}"/>`+
-          `<circle cx="${PX(apt.lon).toFixed(0)}" cy="${PY(apt.lat).toFixed(0)}" r="10" fill="${col}" stroke="#071426" stroke-width="3"/>`+
-          `<text class="flplab" x="${PX(apt.lon).toFixed(0)}" y="${(a.code==='MOB' ? PY(apt.lat)-20 : PY(apt.lat)+32).toFixed(0)}">${a.code}</text>`;
+    const el=document.createElement('div'); el.className='flpin';
+    el.innerHTML=`<div class="pdot" style="background:${col}"></div><div class="plab">${escW(a.code)}</div>`;
+    const mk=new maplibregl.Marker({ element:el, anchor:'top', offset:[0,-4] }).setLngLat([apt.lon,apt.lat]).addTo(flMap);
+    mk._apt=true; flMarkers.push(mk);
   }
-  el.innerHTML=`<div class="flmtitle">GETTING THERE — FROM GULFPORT</div><svg id="flsvg" viewBox="0 0 620 470"><path d="${coast}" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".65"/>${routes}`+
-    `<text class="flwater" x="300" y="392">MISSISSIPPI SOUND</text><text class="flwater" x="330" y="430">GULF OF MEXICO</text>${pins}`+
-    `<text class="flstar" x="${PX(g.lon).toFixed(0)}" y="${(PY(g.lat)-22).toFixed(0)}">★ GULFPORT</text></svg>`+
-    `<div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div>`;
 }
+function startFlDots(){
+  stopFlDots(); const t0=Date.now();
+  const step=()=>{ if(!flActive) return;
+    const tt=(Date.now()-t0)/1000;
+    for(const d of flDots){ const f=((tt/9)+d.ph)%1;
+      d.mk.setLngLat([ d.a[0]+(d.b[0]-d.a[0])*f, d.a[1]+(d.b[1]-d.a[1])*f ]); }
+    flDotRAF=requestAnimationFrame(step); };
+  step();
+}
+function stopFlDots(){ if(flDotRAF){ cancelAnimationFrame(flDotRAF); flDotRAF=null; } }
+function renderFlMap(list){ updateFlPins(list); }
+setTimeout(()=>{ try{ initFlMap(); }catch(e){} }, 6000);
 async function loadFlights(){
   try{ const r=await fetch('flights.json?t='+Date.now());
     if(r.ok){ FL_DATA=await r.json(); } }catch(e){}
@@ -1945,7 +2170,13 @@ function promoEnter(){
   try{ v.currentTime=0; }catch(e){}
   const set=()=>{ holdUntil=Date.now()+(v.duration||49)*1000+700; };
   if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata', set, { once:true });
-  v.play().catch(()=>{});
+  /* play WITH SOUND (OBS Browser Source allows audio autoplay; the
+     audio routes when "Control audio via OBS" is enabled on the
+     source). If the browser rejects unmuted play, fall back to
+     muted so the picture never stalls; unmuted is retried on the
+     next scene entry (promoEnter runs per entry). */
+  v.muted=false; v.volume=1;
+  const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
 }
 /* =====================================================================
    RADAR — NOAA MRMS merged reflectivity (SeamlessHSR "lcref") via
