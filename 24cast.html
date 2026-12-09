@@ -27,7 +27,11 @@
   .scene .tag { position:absolute; left:28px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-left:6px solid #f5b921;
                 padding:10px 20px; font-size:27px; font-weight:700; letter-spacing:2px; color:#fff; }
   .scene .tag b { color:#f5b921; }
-  #radarimg, #natimg, #regimg, #satimg { width:100%; height:100%; object-fit:cover; }
+  #radarimg, #natimg, #regimg { width:100%; height:100%; object-fit:cover; }
+  /* satellite: the NESDIS Southeast sector loop does not exist, so the
+     Gulf of Mexico sector loop is reframed — zoomed and shifted so the
+     southeastern US / Gulf South fills the frame */
+  #satimg { width:100%; height:100%; object-fit:cover; transform:scale(1.22) translateY(4.5%); }
   /* traffic scene — one live MDOT camera, full-bleed */
   #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
   #camshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:54px 30px 0;
@@ -107,11 +111,11 @@
   /* forecast scene — ONE unified panel: grid + footer strip share a
      single background/border; the strip is the panel's footer,
      divided by a thin line only */
-  #fcwrap { padding:92px 34px 26px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); }
-  #fcpanel { height:100%; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px;
+  #fcwrap { position:absolute; inset:0; padding:92px 34px 26px; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
+  #fcpanel { flex:1; min-height:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px;
              padding:22px 22px 18px; display:flex; flex-direction:column; }
   #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:1fr; gap:12px; flex:1; min-height:0; }
-  .fcday { background:rgba(255,255,255,.035); border-radius:12px;
+  .fcday { background:rgba(255,255,255,.035); border-radius:12px; overflow:hidden;
            padding:20px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; }
   .fcday .dn { font-size:27px; font-weight:800; letter-spacing:1px; color:#f5b921; text-transform:uppercase; }
   .fcday .ic { font-size:74px; margin:16px 0 6px; }
@@ -226,7 +230,7 @@
         <img id="regimg" src="https://radar.weather.gov/ridge/standard/SOUTHEAST_loop.gif" alt="Regional radar — Southeast">
       </div>
       <div class="scene" id="scene-satellite">
-        <div class="tag">SATELLITE <b>&bull; GOES EAST — GULF OF MEXICO</b></div>
+        <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
         <img id="satimg" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif" alt="GOES East satellite — Gulf of Mexico">
       </div>
       <div class="scene" id="scene-forecast">
