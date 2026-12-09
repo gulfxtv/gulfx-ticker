@@ -125,9 +125,6 @@
   #crawlwin { flex:1; overflow:hidden; position:relative; display:flex; align-items:center; }
   #crawltrack { white-space:nowrap; font-size:31px; color:#fff; position:absolute; will-change:transform; }
   #crawltrack b { color:#f5b921; }
-  #dots { position:absolute; right:22px; bottom:16px; z-index:6; display:flex; gap:10px; }
-  .dot { width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,.3); box-shadow:0 0 0 1px rgba(0,0,0,.35); }
-  .dot.on { background:#f5b921; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -186,7 +183,6 @@
           <div id="spbody"></div>
         </div>
       </div>
-      <div id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
     </div>
     <div id="rail">
       <div class="panel"><h3>Now — Gulfport</h3>
@@ -288,7 +284,6 @@ const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast',
 setInterval(()=>{ cur=(cur+1)%scenes.length;
   if(scenes[cur]==='scene-sponsor') renderSponsorScene();
   scenes.forEach((s,i)=>$(s).classList.toggle('on',i===cur));
-  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
   if(scenes[cur]==='scene-traffic') trafficEnter(); else trafficLeave();
   if(scenes[cur]==='scene-map') mapEnter(); else mapLeave(); },20000);
 /* weather */
