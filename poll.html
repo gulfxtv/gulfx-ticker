@@ -23,13 +23,14 @@ html.tv .gx-w{max-width:none;height:100vh;border:0;border-radius:0;display:flex;
 html.tv .gx-w-head{font-size:30px;padding:20px 30px;flex:none}
 html.tv .gx-w-sub{font-size:22px}
 html.tv .gx-w-foot{font-size:20px;padding:14px;text-align:center;flex:none}
+html.tv .gx-w-frame{height:calc(100vh - 134px);overflow:hidden;flex:none}
 html.tv #poll-frame{flex:none;width:76.92%;height:calc((100vh - 134px)/1.3);margin:0 auto;transform:scale(1.3);transform-origin:top center;background:#fff}
 </style>
 </head>
 <body>
 <div class="gx-w">
   <div class="gx-w-head"><span class="dot"></span>Coast Poll<span class="gx-w-sub">GulfX TV</span></div>
-  <iframe id="poll-frame" title="GulfX TV poll" scrolling="no"></iframe>
+  <div class="gx-w-frame"><iframe id="poll-frame" title="GulfX TV poll" scrolling="no"></iframe></div>
   <div class="gx-w-foot">One vote per person &middot; <a id="poll-link" href="#" target="_blank" rel="noopener">open full poll</a></div>
 </div>
 <script>
