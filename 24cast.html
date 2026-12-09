@@ -430,9 +430,9 @@
   /* NOW / Next Hours panels — city rotation crossfade (lockstep) */
   #nowpanel, #hourspanel { transition:opacity .32s ease; }
   #nowpanel.xfade, #hourspanel.xfade { opacity:0; }
-  #day5block { transition:opacity .32s ease; border-top:1px solid rgba(159,194,232,.18); margin-top:7px; padding-top:6px; }
+  #day5block { transition:opacity .32s ease; border-top:1px solid rgba(159,194,232,.18); margin-top:5px; padding-top:5px; }
   #day5block.xfade { opacity:0; }
-  #day5title { font-size:17px; letter-spacing:2.5px; color:#9fc2e8; font-weight:700; text-transform:uppercase; margin-bottom:2px; }
+  #day5title { font-size:16px; letter-spacing:2.5px; color:#9fc2e8; font-weight:700; text-transform:uppercase; margin-bottom:2px; }
   /* NOW panel — animated sky keyed to the displayed city's condition */
   #nowpanel { position:relative; overflow:hidden; }
   #nowsky { position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.5; }
@@ -476,8 +476,8 @@
   .d5 { text-align:center; }
   .d5d { font-size:16px; color:#9fc2e8; letter-spacing:1px; }
   .d5t { font-size:19px; color:#fff; } .d5t span { color:#8fb8e8; }
-  .d5 .wxi { width:26px; height:26px; }
-  #hours .wxi { width:26px; height:26px; }
+  .d5 .wxi { width:22px; height:22px; }
+  #hours .wxi { width:22px; height:22px; }
   #nowtemp { font-size:80px; }
   #alertlist { max-height:118px; }
   #hours .hr { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*90ms); }
@@ -677,22 +677,23 @@
   .mrbig { font-size:96px; font-weight:800; color:#fff; line-height:1; }
   .mrsub { font-size:25px; color:#9fc2e8; margin-top:8px; }
   /* ---------- right rail ---------- */
-  #rail { width:520px; padding:16px 24px; display:flex; flex-direction:column; gap:10px; overflow:hidden; box-sizing:border-box;
+  #rail { width:520px; padding:16px 24px; display:flex; flex-direction:column; gap:8px; overflow:hidden; box-sizing:border-box;
           background:linear-gradient(180deg,#0a1c33,#071426); border-left:2px solid rgba(245,185,33,.35); }
   #rail > .panel { flex:none; }
   #alertpanel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   #alertlist { flex:1; min-height:0; }
-  .panel { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-radius:16px; padding:13px 20px; }
-  .panel h3 { font-size:21px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:8px; }
-  #nowtemp { font-size:102px; font-weight:800; line-height:.95; color:#fff; }
-  #nowcond { font-size:28px; color:#f5b921; font-weight:700; }
-  .nowgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px 14px; margin-top:10px; font-size:20px; color:#cfe2f5; }
-  .nowgrid b { color:#fff; float:right; font-variant-numeric:tabular-nums; }
+  .panel { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-radius:16px; padding:11px 14px; }
+  .panel h3 { font-size:20px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:6px; }
+  #nowtemp { font-size:88px; font-weight:800; line-height:.95; color:#fff; }
+  #nowcond { font-size:26px; color:#f5b921; font-weight:700; }
+  .nowgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; margin-top:6px; font-size:18px; color:#cfe2f5; }
+  .nowgrid > div { display:flex; justify-content:space-between; align-items:baseline; white-space:nowrap; gap:8px; min-width:0; }
+  .nowgrid b { color:#fff; font-variant-numeric:tabular-nums; }
   #hours { display:flex; justify-content:space-between; margin-top:2px; }
   .hr { text-align:center; }
   .hr .ht { font-size:18px; color:#9fc2e8; }
-  .hr .hi2 { font-size:27px; font-weight:800; color:#fff; }
-  .hr .hp { font-size:17px; color:#7fd0ff; }
+  .hr .hi2 { font-size:24px; font-weight:800; color:#fff; }
+  .hr .hp { font-size:16px; color:#7fd0ff; }
   #alertpanel { border-color:rgba(245,185,33,.4); }
   #alertpanel.ok h3 { color:#7fe2a0; }
   #alertpanel h3 { font-size:20px; letter-spacing:2px; white-space:nowrap; }
@@ -712,10 +713,11 @@
   #spwrap .spname { font-size:104px; font-weight:800; line-height:1.02; }
   #spwrap .sptag { font-size:40px; opacity:.92; line-height:1.3; max-width:1150px; }
   #spwrap .spcontact { font-size:38px; font-weight:700; letter-spacing:1px; }
+  #spwrap .spsocial { font-size:36px; font-weight:700; letter-spacing:.5px; opacity:.95; line-height:1.25; }
   /* rail sponsor zone (rotating cards) — fixed slot: the card can never
      grow past its space or collide with the alerts panel / crawl */
   #sponsorzone { margin-top:auto; flex:none; }
-  #sponsorzone .szlabel { display:inline-block; background:#f5b921; color:#12233c; font-size:27px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:7px 18px; border-radius:10px; margin-bottom:10px; }
+  #sponsorzone .szlabel { display:inline-block; background:#f5b921; color:#12233c; font-size:25px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:6px 18px; border-radius:10px; margin-bottom:8px; }
   #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:opacity .6s ease; background:#fff; color:#12233c; }
   #railcard > div { min-width:0; }
@@ -726,16 +728,20 @@
   .flipstack img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; max-width:none; }
   .flipstack .flipb { animation:flipfade 10s ease-in-out infinite; }
   @keyframes flipfade { 0%,42% { opacity:0; } 50%,92% { opacity:1; } 100% { opacity:0; } }
-  #railcard .flipstack { width:118px; height:78px; }
+  #railcard .flipstack { width:172px; height:112px; }
+  #railcard .flipstack img { object-fit:contain; }
   #railcard .flipstack img { height:100%; width:100%; }
   /* logo presentation on the designed card backgrounds: white-backed
      logos sit on a clean white rounded panel; photo logos (truck,
      badge) get the same panel so every card reads designed */
-  #railcard .logopanel { background:#fff; border-radius:10px; padding:6px 8px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
-  #railcard .logopanel img { height:64px; max-width:118px; }
+  #railcard .logopanel { background:#fff; border-radius:10px; padding:10px 12px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+  #railcard .logopanel img { height:102px; max-width:175px; }
   #spwrap img.splogo { background:#fff; padding:16px 20px; box-sizing:border-box; }
   #spwrap .flipstack { width:760px; height:430px; margin:0 auto; box-shadow:0 18px 60px rgba(0,0,0,.5); border:3px solid rgba(255,255,255,.25); border-radius:16px; }
   #spwrap .flipstack img { object-fit:contain; background:transparent; }
+  /* rail card carries ONLY logo + name (Luke, Dec 9) — contact/social
+     lines live on the full-screen sponsor scene, not the rail */
+  #railcard .sbname { font-size:30px; font-weight:800; line-height:1.12; }
   #railcard .sb2 { font-size:23px; font-weight:800; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   #railcard .sbt { font-size:17px; line-height:1.25; margin-top:3px; opacity:.85; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   #railcard .sb3 { font-size:17px; font-weight:700; margin-top:4px; line-height:1.2; }
@@ -1012,7 +1018,7 @@
           <div>Feels like <b id="nfeel">—</b></div><div>Wind <b id="nwind">—</b></div>
           <div>Humidity <b id="nhum">—</b></div><div>Pressure <b id="npres">—</b></div>
           <div>Sunrise <b id="nsunr">—</b></div><div>Sunset <b id="nsuns">—</b></div>
-          <div>Air Quality — Gulfport <b id="naqi">—</b></div><div>UV Index <b id="nuv">—</b></div>
+          <div>Air Quality <b id="naqi">—</b></div><div>UV Index <b id="nuv">—</b></div>
         </div>
       </div>
       <div class="panel" id="hourspanel"><h3>Next Hours</h3><div id="hours"></div><div id="day5block"><div id="day5title">5-Day — Gulfport</div><div id="day5"></div></div></div>
@@ -1044,15 +1050,15 @@ const $=id=>document.getElementById(id);
    ===================================================================== */
 const SPONSORS_BUILTIN=[
   { name:"Green Owl Services Pest Control", tagline:"Eco-friendly, pet-safe pest control — zero contracts",
-    phone:"(228) 641-2256", site:"OwlGreenServices.com", logo:"sponsor-greenowl.jpg", bg:"linear-gradient(150deg,#14532d,#052e16)", text:"#ffffff", seconds:20 },
+    phone:"(228) 641-2256", site:"OwlGreenServices.com", social:"Follow Green Owl Services Pest Control on Facebook", logo:"sponsor-greenowl.jpg", bg:"linear-gradient(150deg,#14532d,#052e16)", text:"#ffffff", seconds:20 },
   { name:"The Sound 228", tagline:"The Coast's rock & metal soundtrack",
-    phone:"", site:"", logo:"sponsor-sound228.jpg", bg:"linear-gradient(150deg,#26060a,#0b0b10)", text:"#ffffff", seconds:20 },
+    phone:"", site:"", social:"@thesound228 — Facebook • Instagram • TikTok", logo:"sponsor-sound228.jpg", bg:"linear-gradient(150deg,#26060a,#0b0b10)", text:"#ffffff", seconds:20 },
   { name:"The Burger Bar", tagline:"Official sponsor of Storm Viper Weather",
     phone:"", site:"", logo:"sponsor-burgerbar.jpg", bg:"linear-gradient(150deg,#571f16,#2a0f0a)", text:"#ffffff", seconds:20 },
   { name:"Shirt Shack", tagline:"Official sponsor of Storm Viper Weather",
     phone:"", site:"", logo:"sponsor-shirtshack.jpg", bg:"linear-gradient(150deg,#00695c,#00332e)", text:"#ffffff", seconds:20 },
   { name:"GulfX TV", tagline:"Merry Christmas & Happy New Year from the Mississippi Gulf Coast",
-    phone:"", site:"gulfxtv.com", images:["house-christmas.jpg","house-newyear.jpg"], bg:"#f7f3e8", text:"#12233c", seconds:20 }
+    phone:"", site:"gulfxtv.com", social:"Follow GulfX TV on Facebook", images:["house-christmas.jpg","house-newyear.jpg"], bg:"#f7f3e8", text:"#12233c", seconds:20 }
 ];
 let SPONSORS=SPONSORS_BUILTIN;
 async function loadSponsors(){
@@ -1072,13 +1078,10 @@ function flipHTML(s){
   return '';
 }
 function railCardHTML(s){
+  /* JUST the logo and the name — nothing else (Luke, Dec 9). Tagline,
+     site, phone and social live on the full-screen sponsor scene. */
   const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt=""></span>`:'');
-  /* site and phone get their OWN lines — the phone number must
-     always show in full, never ellipsized (Luke, Dec 9) */
-  const site=s.site?`<div class="sb3">${s.site}</div>`:'';
-  const phone=s.phone?`<div class="sb3 ph">${s.phone}</div>`:'';
-  return media+
-    `<div><div class="sb2">${s.name}</div>${s.tagline?`<div class="sbt${s.phone?' one':''}">${s.tagline}</div>`:''}${site}${phone}</div>`;
+  return media+`<div><div class="sbname">${s.name}</div></div>`;
 }
 function renderRailCard(first){
   const card=$('railcard'); if(!SPONSORS.length) return;
@@ -1105,7 +1108,8 @@ function renderSponsorScene(){
     const n=((goAdIdx-1)%10)+1;
     $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto" src="green-owl-ad-${n}.mp4"></video>`+
       `<div class="spname" style="font-size:56px">${s.name}</div>`+
-      (contact?`<div class="spcontact">${contact}</div>`:'');
+      (contact?`<div class="spcontact">${contact}</div>`:'')+
+      (s.social?`<div class="spsocial">${s.social}</div>`:'');
     const v=$('spvid');
     v.addEventListener('error', ()=>renderSponsorCard(s, wrap, contact), { once:true });
     if($('scene-sponsor').classList.contains('on')){
@@ -1125,7 +1129,8 @@ function renderSponsorCard(s, wrap, contact){
   $('spbody').innerHTML=(flip || (s.logo?`<img class="splogo" src="${s.logo}" alt="">`:`<div class="spname">${s.name}</div>`))+
     ((s.logo||flip)&&s.name?`<div class="spname" style="font-size:64px">${s.name}</div>`:'')+
     (s.tagline?`<div class="sptag">${s.tagline}</div>`:'')+
-    (contact?`<div class="spcontact">${contact}</div>`:'');
+    (contact?`<div class="spcontact">${contact}</div>`:'')+
+    (s.social?`<div class="spsocial">${s.social}</div>`:'');
 }
 loadSponsors();
 /* fit stage to any screen */
