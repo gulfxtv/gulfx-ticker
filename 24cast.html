@@ -1607,8 +1607,8 @@ function buildTourPlan(){
     for(const a of (byHot[i]||[])) plan.push({ type:'incident', a }); });
   for(const a of orphans) plan.push({ type:'incident', a });
   let total=0;
-  for(const leg of plan){ leg.ms = leg.type==='regional'?11000 : leg.type==='city'?8000 : 10000; total+=leg.ms; }
-  while(total>100000){
+  for(const leg of plan){ leg.ms = leg.type==='regional'?11000 : leg.type==='city'?7500 : 9500; total+=leg.ms; }
+  while(total>125000){
     let j=-1; for(let i=plan.length-1;i>=0;i--){ if(plan[i].type==='incident'){ j=i; break; } }
     if(j<0) break; tourExtra++; total-=plan[j].ms; plan.splice(j,1);
   }
