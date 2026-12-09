@@ -3,22 +3,562 @@
   "note": "Fat Tuesday 2027 is February 9, 2027 (per Coastal Mississippi). Only published dates/times/routes are listed; time and route are null where the source did not publish them.",
   "fatTuesday": "2027-02-09",
   "parades": [
-    {"name": "Jeep-A-Gras", "city": "Long Beach", "date": "2027-01-09", "time": null, "where": "Downtown Long Beach", "route": null},
-    {"name": "Ocean Springs Elks & Krewe Unique Parade", "city": "Ocean Springs", "date": "2027-01-23", "time": null, "where": "Downtown Ocean Springs", "route": null},
-    {"name": "Shoe-Be-Boozie Shoebox Float Parade", "city": "Gulfport", "date": "2027-01-23", "time": null, "where": "Chandeleur Brewery, Downtown Gulfport", "route": null},
-    {"name": "Krewe of Little Rascals Parade", "city": "Pascagoula", "date": "2027-01-30", "time": "10:30 AM", "where": "Downtown Pascagoula", "route": null},
-    {"name": "Carnival Association of Long Beach Parade", "city": "Long Beach", "date": "2027-01-30", "time": null, "where": "Long Beach High School Stadium", "route": null},
-    {"name": "59th Annual Krewe of Nereids Parade", "city": "Waveland", "date": "2027-01-31", "time": null, "where": "Highway 90, Waveland", "route": null},
-    {"name": "Ocean Springs Carnival Association Night Parade", "city": "Ocean Springs", "date": "2027-02-05", "time": null, "where": "Front Beach & Downtown Ocean Springs", "route": null},
-    {"name": "ChandyGras & Krewe of Gemini Parade", "city": "Gulfport", "date": "2027-02-06", "time": null, "where": "Downtown Gulfport", "route": null},
-    {"name": "Second Liners Mardi Gras Club Parade", "city": "Biloxi", "date": "2027-02-06", "time": null, "where": "Frank Gruich Sr. Community Center, East Biloxi", "route": null},
-    {"name": "Jackson County Carnival Association Parade", "city": "Pascagoula", "date": "2027-02-06", "time": "12:00 PM", "where": "Pascagoula", "route": "Ingalls Ave → Market St → Jackson Ave → Pascagoula St"},
-    {"name": "Krewe of Neptune Night Parade", "city": "Biloxi", "date": "2027-02-06", "time": null, "where": "Downtown Biloxi", "route": null},
-    {"name": "St. Paul's Carnival Association Parade", "city": "Pass Christian", "date": "2027-02-07", "time": null, "where": "Downtown Pass Christian", "route": null},
-    {"name": "North Bay Area Mardi Gras Association Parade", "city": "D'Iberville", "date": "2027-02-07", "time": "12:00 PM", "where": "D'Iberville & St. Martin", "route": null},
-    {"name": "Mystic Krewe of the Seahorse Lundi Gras Golf Cart Parade", "city": "Bay St. Louis", "date": "2027-02-08", "time": null, "where": "Old Town Bay St. Louis", "route": null},
-    {"name": "GCCA Mardi Gras Day Parade", "city": "Biloxi", "date": "2027-02-09", "time": null, "where": "Downtown Biloxi — Fat Tuesday", "route": null},
-    {"name": "Krewe of Real People Parade", "city": "Bay St. Louis", "date": "2027-02-09", "time": null, "where": "Downtown Bay St. Louis — Fat Tuesday", "route": null},
-    {"name": "Krewe of PAWseidon Parade", "city": "Bay St. Louis", "date": "2027-02-14", "time": null, "where": "Bay St. Louis", "route": null}
+    {
+      "name": "Jeep-A-Gras",
+      "city": "Long Beach",
+      "date": "2027-01-09",
+      "time": null,
+      "where": "Downtown Long Beach",
+      "route": null
+    },
+    {
+      "name": "Ocean Springs Elks & Krewe Unique Parade",
+      "city": "Ocean Springs",
+      "date": "2027-01-23",
+      "time": null,
+      "where": "Downtown Ocean Springs",
+      "route": null
+    },
+    {
+      "name": "Shoe-Be-Boozie Shoebox Float Parade",
+      "city": "Gulfport",
+      "date": "2027-01-23",
+      "time": null,
+      "where": "Chandeleur Brewery, Downtown Gulfport",
+      "route": null
+    },
+    {
+      "name": "Krewe of Little Rascals Parade",
+      "city": "Pascagoula",
+      "date": "2027-01-30",
+      "time": "10:30 AM",
+      "where": "Downtown Pascagoula",
+      "route": null
+    },
+    {
+      "name": "Carnival Association of Long Beach Parade",
+      "city": "Long Beach",
+      "date": "2027-01-30",
+      "time": null,
+      "where": "Long Beach High School Stadium",
+      "route": null
+    },
+    {
+      "name": "59th Annual Krewe of Nereids Parade",
+      "city": "Waveland",
+      "date": "2027-01-31",
+      "time": null,
+      "where": "Highway 90, Waveland",
+      "route": null
+    },
+    {
+      "name": "Ocean Springs Carnival Association Night Parade",
+      "city": "Ocean Springs",
+      "date": "2027-02-05",
+      "time": null,
+      "where": "Front Beach & Downtown Ocean Springs",
+      "route": null
+    },
+    {
+      "name": "ChandyGras & Krewe of Gemini Parade",
+      "city": "Gulfport",
+      "date": "2027-02-06",
+      "time": null,
+      "where": "Downtown Gulfport",
+      "route": null
+    },
+    {
+      "name": "Second Liners Mardi Gras Club Parade",
+      "city": "Biloxi",
+      "date": "2027-02-06",
+      "time": null,
+      "where": "Frank Gruich Sr. Community Center, East Biloxi",
+      "route": null
+    },
+    {
+      "name": "Jackson County Carnival Association Parade",
+      "city": "Pascagoula",
+      "date": "2027-02-06",
+      "time": "12:00 PM",
+      "where": "Pascagoula",
+      "route": "Ingalls Ave \u2192 Market St \u2192 Jackson Ave \u2192 Pascagoula St",
+      "routeGeo": [
+        [
+          -88.55402,
+          30.35472
+        ],
+        [
+          -88.55311,
+          30.35474
+        ],
+        [
+          -88.55262,
+          30.35475
+        ],
+        [
+          -88.5522,
+          30.35476
+        ],
+        [
+          -88.55154,
+          30.35478
+        ],
+        [
+          -88.55074,
+          30.35479
+        ],
+        [
+          -88.55062,
+          30.35479
+        ],
+        [
+          -88.54973,
+          30.35481
+        ],
+        [
+          -88.54932,
+          30.35482
+        ],
+        [
+          -88.54853,
+          30.35484
+        ],
+        [
+          -88.54842,
+          30.35484
+        ],
+        [
+          -88.54843,
+          30.3565
+        ],
+        [
+          -88.54843,
+          30.35669
+        ],
+        [
+          -88.54843,
+          30.35694
+        ],
+        [
+          -88.54844,
+          30.35764
+        ],
+        [
+          -88.54844,
+          30.35833
+        ],
+        [
+          -88.54844,
+          30.35847
+        ],
+        [
+          -88.54845,
+          30.35929
+        ],
+        [
+          -88.54845,
+          30.35951
+        ],
+        [
+          -88.54845,
+          30.35959
+        ],
+        [
+          -88.54845,
+          30.3602
+        ],
+        [
+          -88.54845,
+          30.36068
+        ],
+        [
+          -88.54845,
+          30.36074
+        ],
+        [
+          -88.54845,
+          30.36134
+        ],
+        [
+          -88.54845,
+          30.36139
+        ],
+        [
+          -88.54845,
+          30.36154
+        ],
+        [
+          -88.54846,
+          30.36233
+        ],
+        [
+          -88.54846,
+          30.3624
+        ],
+        [
+          -88.54846,
+          30.36246
+        ],
+        [
+          -88.54846,
+          30.36293
+        ],
+        [
+          -88.54846,
+          30.36305
+        ],
+        [
+          -88.54846,
+          30.36334
+        ],
+        [
+          -88.54846,
+          30.36358
+        ],
+        [
+          -88.54846,
+          30.36375
+        ],
+        [
+          -88.54847,
+          30.36391
+        ],
+        [
+          -88.54847,
+          30.36398
+        ],
+        [
+          -88.54847,
+          30.36405
+        ],
+        [
+          -88.54847,
+          30.36426
+        ],
+        [
+          -88.54847,
+          30.3645
+        ],
+        [
+          -88.54847,
+          30.36477
+        ],
+        [
+          -88.54847,
+          30.36501
+        ],
+        [
+          -88.54847,
+          30.36508
+        ],
+        [
+          -88.54847,
+          30.36518
+        ],
+        [
+          -88.54847,
+          30.36529
+        ],
+        [
+          -88.54842,
+          30.36529
+        ],
+        [
+          -88.54836,
+          30.36529
+        ],
+        [
+          -88.54836,
+          30.36518
+        ],
+        [
+          -88.54826,
+          30.36518
+        ],
+        [
+          -88.54826,
+          30.36512
+        ],
+        [
+          -88.54826,
+          30.36505
+        ],
+        [
+          -88.54842,
+          30.36507
+        ],
+        [
+          -88.54847,
+          30.36508
+        ],
+        [
+          -88.54859,
+          30.36509
+        ],
+        [
+          -88.5487,
+          30.36511
+        ],
+        [
+          -88.54973,
+          30.36522
+        ],
+        [
+          -88.55039,
+          30.3653
+        ],
+        [
+          -88.55073,
+          30.36534
+        ],
+        [
+          -88.55114,
+          30.36538
+        ],
+        [
+          -88.55244,
+          30.36553
+        ],
+        [
+          -88.55258,
+          30.36555
+        ],
+        [
+          -88.55265,
+          30.36555
+        ],
+        [
+          -88.55284,
+          30.36557
+        ],
+        [
+          -88.55303,
+          30.3656
+        ],
+        [
+          -88.55377,
+          30.36568
+        ],
+        [
+          -88.55402,
+          30.3657
+        ],
+        [
+          -88.55416,
+          30.36572
+        ],
+        [
+          -88.55454,
+          30.36577
+        ],
+        [
+          -88.55471,
+          30.36579
+        ],
+        [
+          -88.55498,
+          30.36582
+        ],
+        [
+          -88.5551,
+          30.36583
+        ],
+        [
+          -88.55535,
+          30.36586
+        ],
+        [
+          -88.55563,
+          30.36589
+        ],
+        [
+          -88.55571,
+          30.36591
+        ],
+        [
+          -88.55572,
+          30.36591
+        ],
+        [
+          -88.55597,
+          30.36594
+        ],
+        [
+          -88.55605,
+          30.36593
+        ],
+        [
+          -88.55623,
+          30.36591
+        ],
+        [
+          -88.55637,
+          30.36589
+        ],
+        [
+          -88.55653,
+          30.36581
+        ],
+        [
+          -88.55632,
+          30.36491
+        ],
+        [
+          -88.55616,
+          30.36427
+        ],
+        [
+          -88.55605,
+          30.36381
+        ],
+        [
+          -88.55591,
+          30.36322
+        ],
+        [
+          -88.55584,
+          30.36292
+        ],
+        [
+          -88.55575,
+          30.36257
+        ],
+        [
+          -88.55574,
+          30.36253
+        ],
+        [
+          -88.55564,
+          30.36211
+        ],
+        [
+          -88.55554,
+          30.3617
+        ],
+        [
+          -88.5553,
+          30.3607
+        ],
+        [
+          -88.55519,
+          30.3602
+        ],
+        [
+          -88.55497,
+          30.35922
+        ],
+        [
+          -88.5548,
+          30.35841
+        ],
+        [
+          -88.55463,
+          30.35761
+        ],
+        [
+          -88.55446,
+          30.35677
+        ],
+        [
+          -88.55429,
+          30.356
+        ],
+        [
+          -88.55424,
+          30.35575
+        ],
+        [
+          -88.55402,
+          30.35472
+        ]
+      ],
+      "routeNote": "Loop \u2014 starts & ends at Ingalls Ave & Pascagoula St",
+      "routeMarks": [
+        {
+          "at": [
+            -88.55402,
+            30.35472
+          ],
+          "label": "START / FINISH \u2014 Ingalls Ave & Pascagoula St"
+        },
+        {
+          "at": [
+            -88.54842,
+            30.35484
+          ],
+          "label": "Ingalls Ave & Market St"
+        },
+        {
+          "at": [
+            -88.54842,
+            30.36507
+          ],
+          "label": "Market St & Jackson Ave"
+        },
+        {
+          "at": [
+            -88.554,
+            30.3658
+          ],
+          "label": "Jackson Ave & Pascagoula St"
+        }
+      ]
+    },
+    {
+      "name": "Krewe of Neptune Night Parade",
+      "city": "Biloxi",
+      "date": "2027-02-06",
+      "time": null,
+      "where": "Downtown Biloxi",
+      "route": null
+    },
+    {
+      "name": "St. Paul's Carnival Association Parade",
+      "city": "Pass Christian",
+      "date": "2027-02-07",
+      "time": null,
+      "where": "Downtown Pass Christian",
+      "route": null
+    },
+    {
+      "name": "North Bay Area Mardi Gras Association Parade",
+      "city": "D'Iberville",
+      "date": "2027-02-07",
+      "time": "12:00 PM",
+      "where": "D'Iberville & St. Martin",
+      "route": null
+    },
+    {
+      "name": "Mystic Krewe of the Seahorse Lundi Gras Golf Cart Parade",
+      "city": "Bay St. Louis",
+      "date": "2027-02-08",
+      "time": null,
+      "where": "Old Town Bay St. Louis",
+      "route": null
+    },
+    {
+      "name": "GCCA Mardi Gras Day Parade",
+      "city": "Biloxi",
+      "date": "2027-02-09",
+      "time": null,
+      "where": "Downtown Biloxi \u2014 Fat Tuesday",
+      "route": null
+    },
+    {
+      "name": "Krewe of Real People Parade",
+      "city": "Bay St. Louis",
+      "date": "2027-02-09",
+      "time": null,
+      "where": "Downtown Bay St. Louis \u2014 Fat Tuesday",
+      "route": null
+    },
+    {
+      "name": "Krewe of PAWseidon Parade",
+      "city": "Bay St. Louis",
+      "date": "2027-02-14",
+      "time": null,
+      "where": "Bay St. Louis",
+      "route": null
+    }
   ]
 }
