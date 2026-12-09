@@ -55,6 +55,55 @@
   #maplegend { position:absolute; right:24px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-radius:12px;
                padding:14px 18px; font-size:21px; line-height:1.5; color:#eaf2fb; }
   #maplegend .sw { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:10px; vertical-align:-2px; border:2px solid #fff; }
+  /* fishing scene */
+  #fishwrap { padding:96px 40px 34px; height:100%; background:linear-gradient(165deg,#06283a,#071426); display:flex; gap:26px; }
+  /* model scene */
+  #modelwrap { padding:100px 44px 36px; height:100%; background:linear-gradient(165deg,#101d3a,#071426); display:flex; flex-direction:column; }
+  #modelgrid { display:flex; gap:22px; flex:1; }
+  .modelcell { flex:1; background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.25); border-radius:16px;
+               display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:20px; text-align:center; }
+  .modelcell .mv { font-size:92px; font-weight:800; color:#fff; line-height:1; }
+  .modelcell .mv.small { font-size:64px; }
+  .modelcell .ml { font-size:23px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; }
+  #modelmeta { margin-top:20px; font-size:24px; color:#9fc2e8; text-align:center; }
+  #modelmeta b { color:#f5b921; }
+  /* happenings scene */
+  #hapwrap { padding:96px 40px 32px; height:100%; background:linear-gradient(165deg,#14240f,#071426); display:flex; flex-direction:column; gap:14px; }
+  .hap { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-left:6px solid #7fe2a0; border-radius:12px;
+         padding:16px 24px; display:flex; gap:24px; align-items:center; }
+  .hap .hd { min-width:170px; }
+  .hap .hdate { font-size:27px; font-weight:800; color:#f5b921; }
+  .hap .htime { font-size:21px; color:#9fc2e8; }
+  .hap .htitle { font-size:31px; font-weight:700; color:#fff; line-height:1.2; }
+  .hap .hvenue { font-size:23px; color:#cfe2f5; }
+  #hapheadline { background:rgba(245,185,33,.12); border:1px solid rgba(245,185,33,.45); border-radius:12px; padding:18px 24px; font-size:29px; color:#fff; }
+  #hapheadline b { color:#f5b921; letter-spacing:1px; }
+  /* poll scene */
+  #pollframe { width:100%; height:100%; border:0; display:block; background:#071426; }
+  /* history scene */
+  #histwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+              padding:60px 90px; background:linear-gradient(165deg,#241a08,#071426); }
+  #histdate { font-size:44px; letter-spacing:5px; color:#f5b921; font-weight:700; text-transform:uppercase; }
+  #histname { font-size:104px; font-weight:800; color:#fff; line-height:1.05; margin:18px 0; }
+  #histfact { font-size:36px; color:#cfe2f5; line-height:1.45; max-width:1150px; }
+  #histnote { margin-top:30px; font-size:22px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; }
+  /* countdown scene */
+  #cdwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+            padding:60px; background:linear-gradient(165deg,#2a0f24,#071426); }
+  #cdname { font-size:88px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1.05; }
+  #cdsub { font-size:32px; color:#f5b921; letter-spacing:3px; margin-top:12px; text-transform:uppercase; }
+  #cdgrid { display:flex; gap:22px; margin-top:44px; }
+  .cdcell { background:rgba(255,255,255,.06); border:1px solid rgba(245,185,33,.4); border-radius:16px; width:230px; padding:26px 0 20px; }
+  .cdcell .cv { font-size:96px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
+  .cdcell .cl { font-size:22px; letter-spacing:4px; color:#9fc2e8; margin-top:8px; }
+  /* severe alert takeover scene */
+  #scene-alert { background:linear-gradient(165deg,#5c0d08,#2a0503); }
+  #alertwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:70px 100px; }
+  #alertkicker { font-size:34px; font-weight:800; letter-spacing:6px; color:#ffb3ab; text-transform:uppercase; }
+  #alertevent { font-size:96px; font-weight:800; color:#fff; line-height:1.05; margin:20px 0 8px; text-transform:uppercase; }
+  #alertarea { font-size:38px; color:#ffd9d4; }
+  #alerthead { font-size:33px; color:#fff; line-height:1.45; max-width:1180px; margin-top:26px; }
+  #alertuntil { margin-top:30px; font-size:25px; letter-spacing:2px; color:#ffb3ab; text-transform:uppercase; }
   /* forecast scene */
   #fcwrap { padding:92px 34px 26px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:18px; }
   #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:16px; flex:1; min-height:0; }
@@ -165,6 +214,50 @@
           <div class="mrcol"><h3>Tides — Gulfport</h3><div id="tiderows"></div></div>
         </div>
       </div>
+      <div class="scene" id="scene-fishing">
+        <div class="tag">FISHING &amp; BOATING <b>&bull; MISSISSIPPI SOUND</b></div>
+        <div id="fishwrap">
+          <div class="mrcol"><h3>Water &amp; Surf</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">water temperature</div><div id="fishrows" style="margin-top:16px"></div></div>
+          <div class="mrcol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:64px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
+          <div class="mrcol"><h3>Tides — Gulfport</h3><div id="fishtides"></div></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-model">
+        <div class="tag">STORM VIPER MODEL <b>&bull; ENSEMBLE FORECAST</b></div>
+        <div id="modelwrap">
+          <div id="modelgrid">
+            <div class="modelcell"><div class="mv" id="modelhi">—</div><div class="ml">Model High</div></div>
+            <div class="modelcell"><div class="mv" id="modello">—</div><div class="ml">Model Low</div></div>
+            <div class="modelcell"><div class="mv" id="modelrain">—</div><div class="ml">Rain Chance</div></div>
+            <div class="modelcell"><div class="mv small" id="modelconf">—</div><div class="ml">Confidence</div></div>
+          </div>
+          <div id="modelmeta">Loading the Storm Viper Model…</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-happenings">
+        <div class="tag">COAST HAPPENINGS <b>&bull; LOCAL EVENTS</b></div>
+        <div id="hapwrap"></div>
+      </div>
+      <div class="scene" id="scene-poll">
+        <div class="tag">COAST POLL <b>&bull; HAVE YOUR SAY</b></div>
+        <iframe id="pollframe" src="https://gulfxtv.github.io/gulfx-ticker/poll.html" title="Coast Poll" loading="lazy"></iframe>
+      </div>
+      <div class="scene" id="scene-history">
+        <div class="tag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
+        <div id="histwrap"><div id="histdate">—</div><div id="histname">—</div><div id="histfact">—</div><div id="histnote">Mississippi Gulf Coast Weather History</div></div>
+      </div>
+      <div class="scene" id="scene-countdown">
+        <div id="cdwrap">
+          <div id="cdname">SOUND OF THE COAST</div>
+          <div id="cdsub">Live Music Festival &bull; May 15–16, 2027 &bull; Mississippi Gulf Coast</div>
+          <div id="cdgrid">
+            <div class="cdcell"><div class="cv" id="cdd">—</div><div class="cl">DAYS</div></div>
+            <div class="cdcell"><div class="cv" id="cdh">—</div><div class="cl">HOURS</div></div>
+            <div class="cdcell"><div class="cv" id="cdm">—</div><div class="cl">MINUTES</div></div>
+            <div class="cdcell"><div class="cv" id="cds">—</div><div class="cl">SECONDS</div></div>
+          </div>
+        </div>
+      </div>
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
         <video id="camvideo" muted playsinline autoplay></video>
@@ -179,6 +272,15 @@
         <div id="map3d"></div>
         <div id="maplegend"><span class="sw" style="background:#38bdf8"></span>MDOT camera<br><span class="sw" style="background:#ef4444"></span>Incident</div>
         <div id="maplabel">MISSISSIPPI GULF COAST</div>
+      </div>
+      <div class="scene" id="scene-alert">
+        <div id="alertwrap">
+          <div id="alertkicker">⚠ Severe Weather Alert ⚠</div>
+          <div id="alertevent">—</div>
+          <div id="alertarea">—</div>
+          <div id="alerthead">—</div>
+          <div id="alertuntil">—</div>
+        </div>
       </div>
       <div class="scene" id="scene-sponsor">
         <div id="spwrap">
@@ -282,13 +384,36 @@ function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'
   $('clock').textContent=`${h}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} ${ap}`;
   $('dateline').textContent=d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}); }
 tickClock(); setInterval(tickClock,1000);
-/* scene rotation — radar → national → satellite → forecast → marine → traffic cams → 3D map → sponsor */
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-traffic','scene-map','scene-sponsor']; let cur=0;
-setInterval(()=>{ cur=(cur+1)%scenes.length;
-  if(scenes[cur]==='scene-sponsor') renderSponsorScene();
-  scenes.forEach((s,i)=>$(s).classList.toggle('on',i===cur));
-  if(scenes[cur]==='scene-traffic') trafficEnter(); else trafficLeave();
-  if(scenes[cur]==='scene-map') mapEnter(); else mapLeave(); },20000);
+/* scene rotation — radar → national → satellite → forecast → marine → fishing →
+   model → happenings → poll → history → countdown → traffic cams → 3D map → sponsor.
+   SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
+   scene takes every other slot. */
+var lastWindMph=null;
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-fishing','scene-model','scene-happenings','scene-poll','scene-history','scene-countdown','scene-traffic','scene-map','scene-sponsor'];
+let rotIdx=1, alertAlt=false, alertVisit=0;
+function showScene(id){
+  scenes.concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
+  if(id==='scene-traffic') trafficEnter(); else trafficLeave();
+  if(id==='scene-map') mapEnter(); else mapLeave();
+  if(id==='scene-sponsor') renderSponsorScene();
+  if(id==='scene-history') renderHistory();
+  if(id==='scene-countdown') tickCountdown();
+}
+setInterval(()=>{
+  if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
+  alertAlt=false;
+  showScene(scenes[rotIdx % scenes.length]); rotIdx++;
+},20000);
+function renderAlertScene(){
+  if(!severeAlerts.length) return;
+  const f=severeAlerts[alertVisit % severeAlerts.length]; alertVisit++;
+  const pr=f.properties||{};
+  $('alertevent').textContent=pr.event||'Weather Warning';
+  $('alertarea').textContent=pr.areaDesc||'';
+  $('alerthead').textContent=(pr.headline||pr.description||'').slice(0,300);
+  const exp=pr.ends||pr.expires;
+  $('alertuntil').textContent=exp?('In effect until '+new Date(exp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' — National Weather Service'):'National Weather Service';
+}
 /* weather */
 async function loadWx(){
   try{
@@ -298,6 +423,7 @@ async function loadWx(){
     $('nowcond').textContent=WMO[c.weather_code]||'—';
     $('nfeel').textContent=Math.round(c.apparent_temperature)+'°';
     const dirs=['N','NE','E','SE','S','SW','W','NW']; $('nwind').textContent=`${dirs[Math.round(c.wind_direction_10m/45)%8]} ${Math.round(c.wind_speed_10m)} mph`;
+    lastWindMph=c.wind_speed_10m;
     $('nhum').textContent=c.relative_humidity_2m+'%'; $('npres').textContent=(c.pressure_msl*0.02953).toFixed(2)+' in';
     const fmtT=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
     $('nsunr').textContent=fmtT(j.daily.sunrise[0]); $('nsuns').textContent=fmtT(j.daily.sunset[0]);
@@ -376,6 +502,7 @@ async function loadWireConfig(){
 }
 /* alerts + crawl from the Coast wire (ticker-data.json) */
 let crawlItems=[];
+let severeMode=false, severeAlerts=[];
 function interleave(custom, live){
   const out=[]; let ci=0;
   live.forEach((item,i)=>{ out.push(item); if((i+1)%2===0&&ci<custom.length) out.push(custom[ci++]); });
@@ -396,6 +523,9 @@ async function loadWire(){
   try{
     const aj=await (await fetch('https://api.weather.gov/alerts/active?point='+LAT+','+LON)).json();
     const feats=aj.features||[];
+    severeAlerts=feats.filter(f=>/Warning|Emergency/.test((f.properties||{}).event||''));
+    severeMode=severeAlerts.length>0;
+    if(severeMode && $('scene-alert').classList.contains('on')) renderAlertScene();
     if(feats.length){ severe=feats.some(f=>/Warning|Emergency/.test(f.properties.event));
       alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${f.properties.event}</b> — ${f.properties.areaDesc||''}</div>`).join('');
       alertItems.unshift(...feats.map(f=>'⚠ '+f.properties.event+': '+(f.properties.headline||''))); }
@@ -571,6 +701,134 @@ function mapLeave(){
   if(mapTimer){ clearTimeout(mapTimer); mapTimer=null; }
   if(map3d) map3d.stop();
 }
+/* =====================================================================
+   STORM VIPER MODEL scene — viper-model.json (Gulfport location,
+   today's entry; only fields the JSON actually carries are shown)
+   ===================================================================== */
+async function loadModel(){
+  try{
+    const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/viper-model.json?t='+Date.now())).json();
+    const loc=(j.locations||[]).find(l=>/Gulfport/.test(l.location)) || (j.locations||[])[0];
+    if(!loc) return;
+    const t=new Date(), p=n=>String(n).padStart(2,'0');
+    const iso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
+    const day=(loc.daily||[]).find(d=>d.date===iso) || (loc.daily||[])[0];
+    if(!day) return;
+    $('modelhi').textContent=day.hi+'°'; $('modello').textContent=day.lo+'°';
+    $('modelrain').textContent=(day.rain_chance_pct??'—')+'%';
+    $('modelconf').textContent=day.confidence||'—';
+    $('modelmeta').innerHTML=`<b>${camEsc(j.model||'Storm Viper Model')}</b> &nbsp;•&nbsp; ${camEsc(loc.location)} &nbsp;•&nbsp; ${loc.members??'—'} ensemble members &nbsp;•&nbsp; Expected rain <b>${(day.rain_in_median??0).toFixed(2)} in</b> &nbsp;•&nbsp; Gusts to <b>${day.gust_max_mph??'—'} mph</b>`;
+  }catch(e){}
+}
+loadModel(); setInterval(loadModel, 1800000);
+/* =====================================================================
+   FISHING & BOATING — water temp + waves (Open-Meteo marine), tides
+   (NOAA), moon phase + solunar feeding times computed from the lunar
+   cycle (transit approximation — labelled as an estimate on screen)
+   ===================================================================== */
+function solunar(){
+  const SYN=29.530588853, NM=Date.UTC(2000,0,6,18,14)/864e5;
+  let age=(Date.now()/864e5 - NM) % SYN; if(age<0) age+=SYN;
+  const illum=Math.round((1-Math.cos(2*Math.PI*age/SYN))/2*100);
+  const table=[[1,'New Moon'],[6.4,'Waxing Crescent'],[8.4,'First Quarter'],[13.8,'Waxing Gibbous'],[15.8,'Full Moon'],[21.1,'Waning Gibbous'],[23.1,'Last Quarter'],[28.6,'Waning Crescent'],[29.6,'New Moon']];
+  let phase='New Moon'; for(const [lim,n] of table){ if(age<=lim){ phase=n; break; } }
+  const transit=(12*60 + age*0.819*60) % 1440; /* upper moon transit, approx */
+  const fmt=m=>{ m=((Math.round(m)%1440)+1440)%1440; const h=Math.floor(m/60), ap=h>=12?'PM':'AM';
+    return `${h%12||12}:${String(m%60).padStart(2,'0')} ${ap}`; };
+  const win=(c,half)=>fmt(c-half)+' – '+fmt(c+half);
+  return { age, illum, phase, major1:win(transit,60), major2:win(transit+745,60),
+           minor1:win(transit-373,30), minor2:win(transit+373,30) };
+}
+async function loadFishing(){
+  const s=solunar();
+  $('moonphase').textContent=s.phase;
+  $('moonsub').textContent=`${s.illum}% illuminated • moon age ${s.age.toFixed(1)} days`;
+  $('solunarrows').innerHTML=
+    `<div class="mrrow"><span>Major feeding</span><span>${s.major1}</span></div>`+
+    `<div class="mrrow"><span>Major feeding</span><span>${s.major2}</span></div>`+
+    `<div class="mrrow"><span>Minor feeding</span><span>${s.minor1}</span></div>`+
+    `<div class="mrrow"><span>Minor feeding</span><span>${s.minor2}</span></div>`+
+    `<div style="font-size:19px;color:#9fc2e8;margin-top:10px">Best fishing times — solunar estimate</div>`;
+  try{
+    const j=await (await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period,sea_surface_temperature&timezone=America%2FChicago')).json();
+    $('watertemp').textContent=Math.round(j.current.sea_surface_temperature*9/5+32)+'°F';
+    const ft=j.current.wave_height*3.281;
+    const surf= ft<0.7?'Calm — glassy to a light ripple' : ft<1.5?'Light chop — small surf' : ft<2.5?'Moderate surf — choppy' : ft<4?'Rough surf — whitecaps likely' : 'Heavy surf — use caution';
+    $('fishrows').innerHTML=`<div class="mrrow"><span>Wave height</span><span>${ft.toFixed(1)} ft</span></div>`+
+      `<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div>`+
+      `<div class="mrrow"><span>Surf</span><span>${surf}</span></div>`+
+      (lastWindMph!=null?`<div class="mrrow"><span>Wind (Gulfport)</span><span>${Math.round(lastWindMph)} mph</span></div>`:'');
+  }catch(e){}
+  try{
+    const t=new Date(), p=n=>String(n).padStart(2,'0');
+    const b=`${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}`, e2=new Date(t.getTime()+864e5), e=`${e2.getFullYear()}${p(e2.getMonth()+1)}${p(e2.getDate())}`;
+    const u=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GulfXTV&begin_date=${b}&end_date=${e}&datum=MLLW&station=8745557&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
+    const j=await (await fetch(u)).json(); let rows='';
+    (j.predictions||[]).slice(0,6).forEach(pr=>{ const d=new Date(pr.t.replace(' ','T'));
+      rows+=`<div class="mrrow"><span>${pr.type==='H'?'High tide':'Low tide'}</span><span>${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} · ${parseFloat(pr.v).toFixed(1)} ft</span></div>`; });
+    if(rows) $('fishtides').innerHTML=rows;
+  }catch(e){}
+}
+loadFishing(); setInterval(loadFishing, 1800000);
+/* =====================================================================
+   COAST HAPPENINGS — events.json (community calendar) + top headline
+   ===================================================================== */
+async function loadHappenings(){
+  let headline='';
+  try{ const tj=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/ticker-data.json?t='+Date.now())).json();
+    const loc=(tj.local||[])[0]; if(loc) headline=Array.isArray(loc)?(loc[1]||''):String(loc); }catch(e){}
+  let evs=[];
+  try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
+    const t=new Date(), p=n=>String(n).padStart(2,'0');
+    const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
+    evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,6); }catch(e){}
+  let html='';
+  if(headline) html+=`<div id="hapheadline"><b>TOP STORY</b> &nbsp;${camEsc(headline)}</div>`;
+  if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
+    html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); }
+  else { html+=`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
+  $('hapwrap').innerHTML=html;
+}
+loadHappenings(); setInterval(loadHappenings, 1800000);
+/* =====================================================================
+   WEATHER HISTORY — verified Coast entries; shows the entry whose
+   anniversary is nearest today
+   ===================================================================== */
+const HISTORY=[
+ { m:8, d:29, y:2005, n:"Hurricane Katrina", f:"Katrina came ashore near the Louisiana–Mississippi line and drove a record storm surge across the Mississippi Gulf Coast, devastating the shoreline." },
+ { m:8, d:17, y:1969, n:"Hurricane Camille", f:"Category 5 Camille slammed into the Mississippi Coast near Pass Christian with 175 mph winds — one of the most intense U.S. hurricane landfalls ever recorded." },
+ { m:9, d:19, y:1947, n:"The 1947 Hurricane", f:"After crossing South Florida, the 1947 hurricane came ashore again on the Mississippi/Louisiana coast, flooding Gulfport, Biloxi and Bay St. Louis." },
+ { m:9, d:2, y:1985, n:"Hurricane Elena", f:"Elena stalled off the Coast over Labor Day weekend 1985, battering the shoreline for days before finally coming ashore near Biloxi." },
+ { m:9, d:28, y:1998, n:"Hurricane Georges", f:"Georges crawled ashore near Biloxi on September 28, 1998, drenching the Coast with flooding rains and a damaging storm surge." },
+ { m:8, d:29, y:2012, n:"Hurricane Isaac", f:"Slow-moving Isaac came ashore on August 29, 2012 — seven years to the day after Katrina — and flooded Coast lowlands for days." },
+ { m:10, d:28, y:2020, n:"Hurricane Zeta", f:"Fast-moving Zeta struck Louisiana on October 28, 2020 and raked the Mississippi Coast with hurricane-force gusts and widespread power outages." },
+ { m:8, d:29, y:2021, n:"Hurricane Ida", f:"Ida hit Louisiana on August 29, 2021 — Katrina's 16th anniversary — and battered the Mississippi Coast with wind, surge and flooding rain." },
+ { m:9, d:13, y:1979, n:"Hurricane Frederic", f:"Frederic roared ashore near the Alabama–Mississippi line on September 13, 1979, hammering the Coast with wind and storm surge." }
+];
+function renderHistory(){
+  const now=new Date();
+  const doy=x=>Math.floor((Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())-Date.UTC(x.getFullYear(),0,0))/864e5);
+  const td=doy(now); let best=null, bestDist=999;
+  HISTORY.forEach(h=>{ const hd=doy(new Date(now.getFullYear(), h.m-1, h.d));
+    let dist=Math.abs(hd-td); dist=Math.min(dist, 365-dist);
+    if(dist<bestDist){ bestDist=dist; best=h; } });
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  $('histdate').textContent=`${months[best.m-1]} ${best.d}, ${best.y}`;
+  $('histname').textContent=best.n;
+  $('histfact').textContent=best.f;
+  $('histnote').textContent= bestDist===0 ? 'On this date in Coast weather history' : `Nearest anniversary — ${bestDist} day${bestDist===1?'':'s'} from today`;
+}
+/* =====================================================================
+   COUNTDOWN — Sound of the Coast, May 15, 2027
+   ===================================================================== */
+const CD_TARGET=new Date('2027-05-15T00:00:00-05:00').getTime();
+function tickCountdown(){
+  const diff=Math.max(0, CD_TARGET-Date.now());
+  const set=(id,v)=>{ const e=$(id); if(e) e.textContent=String(v).padStart(2,'0'); };
+  set('cdd', Math.floor(diff/864e5)); set('cdh', Math.floor(diff/36e5)%24);
+  set('cdm', Math.floor(diff/6e4)%60); set('cds', Math.floor(diff/1e3)%60);
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
 /* radar refresh */
 setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
 /* national radar refresh */
