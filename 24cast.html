@@ -77,8 +77,9 @@
   #scene-map { background:#071426; }
   #map3d { position:absolute; inset:0; background:#0a1e38; }
   /* always-on incident popup cards (TV: nobody clicks) */
-  .incpop { pointer-events:none; background:rgba(5,12,22,.88); border-radius:10px; padding:8px 12px 9px;
-            max-width:330px; box-shadow:0 6px 22px rgba(0,0,0,.55); }
+  #incpops { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:4; }
+  .incpop { position:absolute; left:0; top:0; width:302px; pointer-events:none; background:rgba(5,12,22,.88); border-radius:10px; padding:8px 12px 9px;
+            box-shadow:0 6px 22px rgba(0,0,0,.55); will-change:transform; }
   .incpop .ip-head { font-size:19px; font-weight:800; letter-spacing:1px; color:#fff; white-space:nowrap;
                      border-left:5px solid #f5b921; padding-left:9px; }
   .incpop .ip-what { font-size:17px; color:#cfe2f5; margin-top:4px; padding-left:14px; line-height:1.3; }
@@ -260,6 +261,16 @@
   /* trains scene — Amtrak Mardi Gras Service */
   #trwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
+  #trmain { display:flex; gap:20px; flex:1; min-height:0; }
+  #trmain #trgrid { display:flex; flex-direction:column; gap:14px; flex:1; min-height:0; }
+  #trmain .trcard { flex:1; }
+  #trmapwrap { flex:1.3; position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(159,194,232,.25); background:#0a1524; min-height:0; }
+  #trmap3d { position:absolute; inset:0; }
+  #trmapstat { position:absolute; left:16px; bottom:14px; z-index:3; background:rgba(5,10,18,.88); border:1px solid rgba(159,194,232,.4); border-left:6px solid #38bdf8; border-radius:10px; padding:10px 16px; font-size:22px; font-weight:800; color:#fff; max-width:92%; }
+  .trstn { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .trstn .sdot { width:15px; height:15px; border-radius:50%; background:#f5b921; border:3px solid #071426; box-shadow:0 0 0 2px rgba(255,255,255,.6); }
+  .trstn .slab { margin-top:3px; font-size:14px; font-weight:800; letter-spacing:.5px; color:#fff; background:rgba(5,10,18,.8); padding:1px 7px; border-radius:6px; white-space:nowrap; }
+  .trtrain { pointer-events:none; font-size:15px; font-weight:800; color:#071426; background:#38bdf8; border:2px solid #fff; border-radius:999px; padding:4px 11px; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.5); }
   .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:18px 24px; }
   .trhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
   .trnum { font-size:34px; font-weight:800; color:#fff; }
@@ -287,10 +298,10 @@
   #flfoot { margin-top:10px; font-size:18px; color:#8fb8e8; }
   /* flights board upgrade — getting-there side + status minimap */
   .flmain2 { min-width:248px; flex:none; }
-  #flgrid .flcard .code { font-size:38px; }
+  #flgrid .flcard .code { font-size:36px; }
   #flgrid .flcard .city { font-size:20px; }
-  #flgrid .flcard .stat { margin-top:5px; font-size:22px; }
-  #flgrid .flcard .reason { font-size:18px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #flgrid .flcard .stat { margin-top:4px; font-size:21px; }
+  #flgrid .flcard .reason { font-size:17px; line-height:1.2; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .flside { margin-left:auto; text-align:right; display:flex; flex-direction:column; gap:6px; justify-content:center; min-width:0; }
   .flside > div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:350px; }
   .fldrive { font-size:21px; color:#eaf2fb; font-weight:700; }
@@ -412,8 +423,8 @@
   #qrlabel { color:#0a1c33; font-weight:800; letter-spacing:2px; font-size:21px; margin-top:9px; }
   /* promo video scene */
   #scene-promo { background:radial-gradient(900px 620px at 50% 30%, #1c1030, #06060f); }
-  #promowrap { height:100%; display:flex; align-items:center; justify-content:center; position:relative; z-index:1; }
-  #promovid { height:94%; max-width:94%; border-radius:14px; box-shadow:0 24px 80px rgba(0,0,0,.65); background:#000; }
+  #promowrap { position:absolute; inset:0; z-index:1; }
+  #promovid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   #spbody { display:flex; flex-direction:column; align-items:center; gap:18px; }
   #spvid { height:600px; max-width:1000px; border-radius:16px; box-shadow:0 18px 60px rgba(0,0,0,.5); background:#000; }
   /* countdown — festival poster backdrop */
@@ -544,7 +555,9 @@
   #spwrap .flipstack img { object-fit:contain; background:transparent; }
   #railcard .sb2 { font-size:23px; font-weight:800; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   #railcard .sbt { font-size:17px; line-height:1.25; margin-top:3px; opacity:.85; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  #railcard .sb3 { font-size:18px; font-weight:700; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #railcard .sb3 { font-size:17px; font-weight:700; margin-top:4px; line-height:1.2; }
+  #railcard .sb3.ph { font-size:20px; letter-spacing:.5px; white-space:nowrap; }
+  #railcard .sbt.one { -webkit-line-clamp:1; }
   /* ---------- crawl ---------- */
   #crawl { height:80px; background:#0b2447; border-top:4px solid #f5b921; display:flex; align-items:stretch; overflow:hidden; }
   #crawl.severe { background:#7d130d; border-top-color:#ff5347; }
@@ -702,7 +715,7 @@
       </div>
       <div class="scene" id="scene-promo">
         <div class="tag">SOUND OF THE COAST <b>&bull; MAY 15–16, 2027</b></div>
-        <div id="promowrap"><video id="promovid" playsinline preload="auto" src="sotc-promo.mp4"></video></div>
+        <div id="promowrap"><video id="promovid" playsinline preload="auto" src="sotc-promo-full.mp4"></video></div>
       </div>
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
@@ -717,6 +730,7 @@
         <div id="map3d"></div>
         <div id="maplegend"><span class="sw" style="background:#38bdf8"></span>MDOT camera<br><span class="sw" style="background:#ef4444"></span>Incident</div>
         <div id="maplabel">MISSISSIPPI GULF COAST</div>
+        <div id="incpops"></div>
         <div id="morechip"></div>
         <div id="incbig"></div>
         <div id="flowchip"><b>TRAFFIC — INCIDENT IMPACT</b><span><span class="fdot" style="background:#22c55e"></span> Clear</span><span><span class="fdot" style="background:#f5b921"></span> Incident</span><span><span class="fdot" style="background:#ef4444"></span> Closure / Major</span></div>
@@ -738,7 +752,7 @@
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
         <div id="trwrap">
-          <div id="trgrid"></div>
+          <div id="trmain"><div id="trmapwrap"><div id="trmap3d"></div><div id="trmapstat">Loading the Mardi Gras Service…</div></div><div id="trgrid"></div></div>
           <div id="trfoot">Schedule: Amtrak Mardi Gras Service timetable — trains run daily between New Orleans and Mobile. Live status: Amtrak train data via Amtraker (amtraker.com).</div>
         </div>
       </div>
@@ -814,10 +828,13 @@ function flipHTML(s){
   return '';
 }
 function railCardHTML(s){
-  const contact=[s.site,s.phone].filter(Boolean).join(' • ');
   const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt=""></span>`:'');
+  /* site and phone get their OWN lines — the phone number must
+     always show in full, never ellipsized (Luke, Dec 9) */
+  const site=s.site?`<div class="sb3">${s.site}</div>`:'';
+  const phone=s.phone?`<div class="sb3 ph">${s.phone}</div>`:'';
   return media+
-    `<div><div class="sb2">${s.name}</div>${s.tagline?`<div class="sbt">${s.tagline}</div>`:''}${contact?`<div class="sb3">${contact}</div>`:''}</div>`;
+    `<div><div class="sb2">${s.name}</div>${s.tagline?`<div class="sbt${s.phone?' one':''}">${s.tagline}</div>`:''}${site}${phone}</div>`;
 }
 function renderRailCard(first){
   const card=$('railcard'); if(!SPONSORS.length) return;
@@ -970,7 +987,7 @@ function showScene(id){
   if(id==='scene-flights') flightsEnter(); else flightsLeave();
   if(id==='scene-marine') marineEnter();
   if(id==='scene-beaches') playEnter('scene-beaches');
-  if(id==='scene-trains') playEnter('scene-trains');
+  if(id==='scene-trains') trainsEnter(); else trainsLeave();
   if(id==='scene-beacon') playEnter('scene-beacon');
   if(id==='scene-promo') promoEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -1494,6 +1511,7 @@ function initMap(){
     attributionControl:false, interactive:false, fadeDuration:0 });
   map3d.on('load', ()=>{ mapReady=true;
     if(map3d.getLayer('building-3d')) map3d.setLayoutProperty('building-3d','visibility','visible');
+    map3d.on('move', ()=>{ try{ positionIncPops(); }catch(e){} });
     map3d.addSource('cams',{ type:'geojson', data:{ type:'FeatureCollection',
       features:CAMS_GEO.map(g=>({ type:'Feature', geometry:{ type:'Point', coordinates:[g.lon,g.lat] }, properties:{ title:g.title } })) } });
     map3d.addLayer({ id:'cams-circle', type:'circle', source:'cams',
@@ -1531,7 +1549,7 @@ async function refreshMapIncidents(){
     try{ updateIncPopups(); }catch(e){}
   }catch(e){}
 }
-let MAP_ALERTS=[], incMarkers=[], mapRegional=true, mapCenter=[-89.15,30.72];
+let MAP_ALERTS=[], mapRegional=true, mapCenter=[-89.15,30.72];
 /* always-on incident popup cards: CITY \u2022 ROAD DIR + a what's-
    happening line taken from the incident's OWN text (detail first
    sentence, trimmed \u2014 never invented). Regional leg shows all
@@ -1561,12 +1579,13 @@ function incidentLabel(a){
   const sev=(a.impact==='Closed'||a.impact==='High') ? '#ff5347' : (a.impact==='Moderate' ? '#f5b921' : '#7fd0ff');
   return { head, what, sev };
 }
+let incPops=[];
 function updateIncPopups(){
-  incMarkers.forEach(m=>{ try{ m.remove(); }catch(e){} }); incMarkers=[];
+  const wrap=$('incpops'); if(wrap) wrap.innerHTML=''; incPops=[];
   const chip=$('morechip'); if(chip) chip.style.display='none';
   if(!map3d || !window.maplibregl) return;
   const list=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon));
-  if(!list.length) return;
+  if(!list.length){ return; }
   const sevRank=a=> a.impact==='Closed'?0 : a.impact==='High'?1 : a.impact==='Moderate'?2 : 3;
   let show, hidden=0;
   if(mapRegional){
@@ -1578,13 +1597,35 @@ function updateIncPopups(){
     let use=scored.filter(o=>o.d<=0.5); if(!use.length) use=scored.slice(0,1);
     hidden=Math.max(0, use.length-4); show=use.slice(0,4).map(o=>o.a);
   }
+  if(!wrap) return;
   for(const a of show){
     const L=incidentLabel(a);
     const el=document.createElement('div'); el.className='incpop';
     el.innerHTML=`<div class="ip-head" style="border-color:${L.sev}">${escW(L.head)}</div><div class="ip-what">${escW(L.what)}</div>`;
-    incMarkers.push(new maplibregl.Marker({ element:el, anchor:'left', offset:[16,-8] }).setLngLat([a.lon,a.lat]).addTo(map3d));
+    wrap.appendChild(el);
+    incPops.push({ el, lat:a.lat, lon:a.lon });
   }
+  positionIncPops();
   if(hidden>0 && chip){ chip.textContent='+'+hidden+' MORE'; chip.style.display='block'; }
+}
+/* popups FOLLOW the map: re-projected from the incident's real
+   coordinates on every camera move, flipped/clamped so a card is
+   always fully on screen (Luke, Dec 9 — cards were trailing off
+   the edges and out over the Gulf at Bay St. Louis) */
+function positionIncPops(){
+  if(!map3d || !incPops.length) return;
+  const cv=map3d.getCanvas(); const W=cv.clientWidth, H=cv.clientHeight;
+  if(!W || !H) return;
+  for(const p of incPops){
+    const pt=map3d.project([p.lon, p.lat]);
+    const el=p.el, cw=el.offsetWidth||302, ch=el.offsetHeight||92;
+    if(pt.x<-30 || pt.x>W+30 || pt.y<-30 || pt.y>H+30){ el.style.display='none'; continue; }
+    el.style.display='block';
+    let x = pt.x > W-360 ? pt.x-16-cw : pt.x+16;
+    x=Math.max(8, Math.min(W-cw-8, x));
+    let y=Math.max(64, Math.min(H-ch-96, pt.y-ch/2));
+    el.style.transform=`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  }
 }
 /* Corridor lines from the camera sites themselves (they sit on the
    corridors), colored by NEARBY INCIDENT IMPACT from traffic-data —
@@ -1592,25 +1633,53 @@ function updateIncPopups(){
    ArcGIS hosts don't resolve publicly), so this is impact, never
    measured speed; the on-screen chip says exactly that. */
 const CORRIDORS=[
-  { re:/^I-10\b/,  by:'lon' }, { re:/^US 90\b/, by:'lon' }, { re:/^I-110\b/, by:'lon' },
-  { re:/^US 49\b/, by:'lat' }, { re:/^MS 605\b/, by:'lat' }
+  { name:'I-10', re:/^I-10\b/,  by:'lon' }, { name:'US 90', re:/^US 90\b/, by:'lon' },
+  { name:'I-110', re:/^I-110\b/, by:'lon' }, { name:'US 49', re:/^US 49\b/, by:'lat' },
+  { name:'MS 605', re:/^MS 605\b/, by:'lat' }
 ];
-function buildFlow(alerts){
+/* corridor geometry comes from OSRM routing along the actual road
+   through the corridor's anchor points (camera sites on the road;
+   US 49 also anchors on Wiggins + Hattiesburg so the line runs the
+   full inland road) — never straight chords across blocks or water */
+const FLOW_CACHE={};
+async function corridorGeo(name, pts){
+  const key=name+'|'+pts.map(p=>p.map(x=>x.toFixed(3)).join(',')).join(';');
+  if(FLOW_CACHE[key]) return FLOW_CACHE[key];
+  let geo=pts;
+  try{
+    const u='https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p.join(',')).join(';')+'?overview=full&geometries=geojson&steps=false';
+    const r=await (await fetch(u)).json();
+    if(r && r.code==='Ok' && r.routes && r.routes[0]) geo=r.routes[0].geometry.coordinates;
+  }catch(e){}
+  FLOW_CACHE[key]=geo; return geo;
+}
+function sliceGeo(geo, a, b){
+  let ia=0, ib=0, da=1e18, db=1e18;
+  geo.forEach((g,i)=>{ const x=Math.hypot(g[0]-a[0],g[1]-a[1]); if(x<da){ da=x; ia=i; }
+                       const y=Math.hypot(g[0]-b[0],g[1]-b[1]); if(y<db){ db=y; ib=i; } });
+  if(ia>ib){ const tmp=ia; ia=ib; ib=tmp; }
+  const sub=geo.slice(ia, ib+1);
+  return sub.length>=2 ? sub : [a,b];
+}
+async function buildFlow(alerts){
   if(!map3d || !mapReady) return;
   const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon,
     sev:/clos|blocked|shut|major/i.test((a.title||'')+' '+(a.detail||'')) ? 'red' : 'yellow' }));
   const feats=[];
-  CORRIDORS.forEach(cd=>{
+  for(const cd of CORRIDORS){
     let pts=CAMS_GEO.filter(g=>cd.re.test(g.title)).map(g=>[g.lon,g.lat]);
+    if(cd.name==='US 49') pts=pts.concat([[-89.1359,30.8585],[-89.2903,31.3271]]);
     pts.sort((a,b)=> cd.by==='lon' ? a[0]-b[0] : a[1]-b[1]);
     pts=pts.filter((p,i)=> i===0 || Math.abs(p[0]-pts[i-1][0])+Math.abs(p[1]-pts[i-1][1])>0.004);
+    if(pts.length<2) continue;
+    const geo=await corridorGeo(cd.name, pts);
     for(let i=0;i<pts.length-1;i++){
       const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2;
       let sev='green';
       for(const a of incs){ if(Math.abs(a.lon-mx)<0.035 && Math.abs(a.lat-my)<0.035){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
-      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:[pts[i],pts[i+1]] }, properties:{ sev } });
+      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, pts[i], pts[i+1]) }, properties:{ sev } });
     }
-  });
+  }
   const src=map3d.getSource('flow'); if(src) src.setData({ type:'FeatureCollection', features:feats });
 }
 /* wide regional leg — every 4th leg zooms out to all of south
@@ -1838,17 +1907,11 @@ async function loadHappenings(){
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
     html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); if(evs.length<3) html+=`<div class="hap"><div><div class="htitle">Your event on CoastCast 24</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
   else { html+=`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
-  if(FERRY && FERRY.card){
-    html+=`<div class="hap" style="border-left-color:#38bdf8"><div><div class="htitle">⛴ ${camEsc(FERRY.card.title)}</div><div class="hvenue">${camEsc(FERRY.card.text)}</div></div></div>`;
-  }
   $('hapwrap').innerHTML=html;
 }
-let FERRY=null;
-async function loadFerry(){
-  try{ FERRY=await (await fetch('ferry.json?t='+Date.now())).json(); }catch(e){}
-  loadHappenings();
-}
-loadFerry(); setInterval(loadFerry, 1800000);
+/* Ship Island ferry: OFF AIR at Luke's direction (Dec 9, out of
+   season) — update_ferry.py + ferry.json stay in place dormant;
+   nothing ferry-related renders until he brings it back. */
 loadHappenings(); setInterval(loadHappenings, 1800000);
 /* =====================================================================
    COAST BEACHES — MDEQ beach monitoring stations (beaches.json,
@@ -1875,9 +1938,100 @@ loadBeaches(); setInterval(loadBeaches, 600000);
    update_trains.py: Amtrak's published timetable + live status from
    Amtrak's train data via Amtraker when a train is running).
    ===================================================================== */
+let trData=null, trMap=null, trMapReady=false, trActive=false, trTrainMarkers=[], RAIL=null, trRefreshTimer=null;
+async function loadRail(){
+  try{ RAIL=await (await fetch('rail-route.json?t='+Date.now())).json(); if(trActive) initTrMap(); }catch(e){}
+}
+loadRail();
+function initTrMap(){
+  if(trMap || !window.maplibregl || !RAIL) return;
+  const el=$('trmap3d'); if(!el) return;
+  trMap=new maplibregl.Map({ container:'trmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
+    center:[-89.1,30.35], zoom:8.2, pitch:38, bearing:0,
+    attributionControl:false, interactive:false, fadeDuration:0 });
+  trMap.on('load', ()=>{ trMapReady=true;
+    if(trMap.getLayer('building-3d')) trMap.setLayoutProperty('building-3d','visibility','visible');
+    trMap.addSource('rail',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:RAIL.route } } });
+    trMap.addLayer({ id:'rail-casing', type:'line', source:'rail',
+      layout:{ 'line-cap':'round', 'line-join':'round' }, paint:{ 'line-color':'#0b1220', 'line-width':8, 'line-opacity':0.55 } });
+    trMap.addLayer({ id:'rail-core', type:'line', source:'rail',
+      layout:{ 'line-cap':'round', 'line-join':'round' }, paint:{ 'line-color':'#38bdf8', 'line-width':4 } });
+    for(const s of RAIL.stations){
+      const d=document.createElement('div'); d.className='trstn';
+      d.innerHTML=`<div class="sdot"></div><div class="slab">${escW(s.name)}</div>`;
+      new maplibregl.Marker({ element:d, anchor:'top', offset:[0,-2] }).setLngLat([s.lon,s.lat]).addTo(trMap);
+    }
+    updateTrainMarkers(); frameTrains(true);
+  });
+}
+function liveTrains(){ return ((trData&&trData.trains)||[]).filter(t=>t.live && t.live.lat!=null && t.live.lon!=null); }
+function trainStateText(t){
+  const L=t.live;
+  if(L.stoppedAt) return `\u{1F686} Train ${t.num} \u2014 STOPPED \u2014 ${String(L.stoppedAt).toUpperCase()}`;
+  if(L.speed!=null && L.speed<1) return `\u{1F686} Train ${t.num} \u2014 STOPPED`;
+  if(L.speed!=null) return `\u{1F686} Train ${t.num} \u2014 MOVING \u2014 ${Math.round(L.speed)} MPH`;
+  return `\u{1F686} Train ${t.num} \u2014 EN ROUTE`;
+}
+function nextDepartureText(){
+  if(!trData || !trData.trains) return 'Schedule loading…';
+  const now=new Date(); let best=null;
+  for(const t of trData.trains){
+    for(const s of (t.stops||[])){
+      const m=String(s.time).match(/(\d+):(\d+)\s*(AM|PM)/i); if(!m) continue;
+      let h=+m[1]%12; if(/PM/i.test(m[3])) h+=12;
+      const d=new Date(now); d.setHours(h, +m[2], 0, 0);
+      if(d>now && (!best || d<best.d)) best={ d, t, s };
+    }
+  }
+  if(!best) return 'No more Coast departures today \u2014 service resumes tomorrow morning';
+  return `NEXT DEPARTURE \u2014 Train ${best.t.num} \u2022 ${best.s.name} ${best.s.time}`;
+}
+function updateTrainMarkers(){
+  trTrainMarkers.forEach(m=>{ try{ m.remove(); }catch(e){} }); trTrainMarkers=[];
+  if(!trMap || !trMapReady || !window.maplibregl) return;
+  const live=liveTrains();
+  for(const t of live){
+    const d=document.createElement('div'); d.className='trtrain';
+    d.textContent=`\u{1F686} ${t.num}`;
+    trTrainMarkers.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-10] }).setLngLat([t.live.lon, t.live.lat]).addTo(trMap));
+  }
+  const banner=$('trmapstat'); if(!banner) return;
+  if(live.length){
+    const g={ lat:30.3674, lon:-89.0928 };
+    const near=live.slice().sort((a,b)=> Math.hypot(a.live.lat-g.lat, a.live.lon-g.lon) - Math.hypot(b.live.lat-g.lat, b.live.lon-g.lon))[0];
+    banner.textContent=trainStateText(near)+(live.length>1?' \u2022 both trains running':'');
+  } else {
+    banner.textContent='\u{1F686} '+nextDepartureText();
+  }
+}
+function frameTrains(first){
+  if(!trMap || !trMapReady || !RAIL) return;
+  const live=liveTrains();
+  if(live.length){
+    const g={ lat:30.3674, lon:-89.0928 };
+    const near=live.slice().sort((a,b)=> Math.hypot(a.live.lat-g.lat, a.live.lon-g.lon) - Math.hypot(b.live.lat-g.lat, b.live.lon-g.lon))[0];
+    trMap.easeTo({ center:[near.live.lon, near.live.lat], zoom:9.6, pitch:38, duration:first?0:2400, essential:true });
+  } else {
+    try{ const cam=trMap.cameraForBounds([[ -90.25,29.80 ],[ -87.85,30.80 ]], { padding:26 });
+      trMap.easeTo({ center:cam.center, zoom:cam.zoom, pitch:38, duration:first?0:2000, essential:true }); }catch(e){}
+  }
+}
+function trainsEnter(){
+  playEnter('scene-trains');
+  trActive=true; initTrMap();
+  if(trMap){ try{ trMap.resize(); }catch(e){} }
+  loadTrains();
+  if(trRefreshTimer) clearInterval(trRefreshTimer);
+  trRefreshTimer=setInterval(()=>{ if(trActive) loadTrains(); }, 60000);
+}
+function trainsLeave(){
+  trActive=false;
+  if(trRefreshTimer){ clearInterval(trRefreshTimer); trRefreshTimer=null; }
+}
 async function loadTrains(){
   try{
     const j=await (await fetch('trains.json?t='+Date.now())).json();
+    trData=j;
     $('trgrid').innerHTML=(j.trains||[]).map((t,i)=>{
       const stops=t.stops.map(s=>`<b>${escW(s.name)}</b> ${escW(s.time)}`).join(' • ');
       const live=t.live
@@ -1885,6 +2039,7 @@ async function loadTrains(){
         : `<span class="trlive sched">Scheduled</span>`;
       return `<div class="trcard" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)}</span>${live}</div><div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
     }).join('');
+    if(trActive){ initTrMap(); updateTrainMarkers(); frameTrains(false); }
   }catch(e){}
 }
 loadTrains(); setInterval(loadTrains, 600000);
@@ -1920,8 +2075,8 @@ function renderMardiGras(){
   const feat=up[0] || MG_PARADES[MG_PARADES.length-1];
   const rest=(up.length>1?up.slice(1):MG_PARADES.filter(p=>p!==feat));
   const fd=new Date(feat.date+'T12:00:00');
-  const rp=MG_PARADES.find(x=>x.routeGeo && x.routeGeo.length>2) || null;
-  MG_ROUTE=rp; mgSceneMs = rp ? 36000 : 20000;
+  const rp=(MG_ROUTE && MG_ROUTE.routeGeo) ? MG_ROUTE : (MG_PARADES.find(x=>x.routeGeo && x.routeGeo.length>2) || null);
+  MG_ROUTE=rp; mgSceneMs = rp ? 44000 : 20000;
   if(mgMap){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; }
   const visual = rp
     ? (feat===rp ? `<div class="mgf-routelab">PARADE ROUTE</div><div class="mgf-route">${escW(feat.route||'')}</div>` : '')
@@ -1931,7 +2086,7 @@ function renderMardiGras(){
     `<div class="mgf-name">${escW(feat.name)}</div>`+
     `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' \u2022 '+escW(feat.time):''}</div>`+
     `<div class="mgf-where">\u{1F4CD} ${escW(feat.where||feat.city)}</div>`+ visual +
-    (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''}</div></div>` : '');
+    (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''} \u2022 Camera: ${mgVariant.name}</div></div>` : '');
   /* two boards, crossfading inside the scene — all parades shown,
      type sizes unchanged; page 1 / page 2 split the list in half */
   const row=p=>{ const d=new Date(p.date+'T12:00:00');
@@ -1951,26 +2106,53 @@ function renderMardiGras(){
    text-only — no route is ever invented.
    ===================================================================== */
 let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0;
+/* a DIFFERENT route is featured each visit (cycle through every
+   parade with a published street-level route, in order), and the
+   camera treatment varies per visit — street-level chase, high
+   sweep, reverse run, low chase (Luke, Dec 9) */
+let mgRouteSel=0, mgVisitN=0;
+const MG_VARIANTS=[
+  { name:'STREET-LEVEL CHASE', zoom:16.6, pitch:62, dir:1,  look:30 },
+  { name:'HIGH SWEEP',         zoom:15.3, pitch:47, dir:1,  look:48 },
+  { name:'REVERSE RUN',        zoom:16.2, pitch:56, dir:-1, look:34 },
+  { name:'LOW CHASE',          zoom:17.0, pitch:66, dir:1,  look:24 }
+];
+let mgVariant=MG_VARIANTS[0];
+/* SMOOTH path: the published route is resampled to ~6 m steps and
+   gently averaged (weighted [1,2,3,2,1], wrapping the loop), and the
+   camera bearing is read from a LOOKAHEAD point down-path — so the
+   glide is continuous, with no waypoint snaps or bearing jumps */
 function mgRouteCalcs(coords){
-  const pts=coords, cum=[0];
-  for(let i=1;i<pts.length;i++){
-    const dx=(pts[i][0]-pts[i-1][0])*Math.cos(pts[i][1]*Math.PI/180)*111320;
-    const dy=(pts[i][1]-pts[i-1][1])*110540;
-    cum.push(cum[i-1]+Math.hypot(dx,dy));
+  const dense=[coords[0]];
+  for(let i=1;i<coords.length;i++){
+    const a=coords[i-1], b=coords[i];
+    const d=Math.hypot((b[0]-a[0])*Math.cos(a[1]*Math.PI/180)*111320,(b[1]-a[1])*110540);
+    const n=Math.max(1, Math.round(d/6));
+    for(let k=1;k<=n;k++) dense.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]);
   }
+  const W=[1,2,3,2,1], WS=9, N=dense.length, pts=[];
+  for(let i=0;i<N;i++){ let x=0, y=0;
+    for(let k=-2;k<=2;k++){ const q=dense[(i+k+N)%N]; x+=q[0]*W[k+2]; y+=q[1]*W[k+2]; }
+    pts.push([x/WS, y/WS]); }
+  pts.push(pts[0].slice());
+  const cum=[0];
+  for(let i=1;i<pts.length;i++)
+    cum.push(cum[i-1]+Math.hypot((pts[i][0]-pts[i-1][0])*Math.cos(pts[i][1]*Math.PI/180)*111320,(pts[i][1]-pts[i-1][1])*110540));
   const lons=pts.map(p=>p[0]), lats=pts.map(p=>p[1]);
   return { pts, cum, total:cum[cum.length-1],
     bounds:[[Math.min(...lons),Math.min(...lats)],[Math.max(...lons),Math.max(...lats)]],
     center:[(Math.min(...lons)+Math.max(...lons))/2,(Math.min(...lats)+Math.max(...lats))/2] };
 }
-function mgPointAt(d){
+function mgPointAt(d, look, dir){
   const { pts, cum, total }=mgCalc;
-  d=((d%total)+total)%total;
-  let i=1; while(i<cum.length-1 && cum[i]<d) i++;
-  const seg=(cum[i]-cum[i-1])||1, f=(d-cum[i-1])/seg;
-  const a=pts[i-1], b=pts[i];
-  return { pos:[a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f],
-    brg: Math.atan2((b[0]-a[0])*Math.cos(a[1]*Math.PI/180), b[1]-a[1])*180/Math.PI };
+  const wrap=x=>((x%total)+total)%total;
+  const posAt=x=>{ x=wrap(x); let lo=0, hi=cum.length-1;
+    while(lo<hi){ const mid=(lo+hi)>>1; if(cum[mid]<x) lo=mid+1; else hi=mid; }
+    const i=Math.max(1, lo), seg=(cum[i]-cum[i-1])||1, f=(x-cum[i-1])/seg;
+    const a=pts[i-1], b=pts[i];
+    return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f]; };
+  const pos=posAt(d), ahead=posAt(d+dir*look);
+  return { pos, brg: Math.atan2((ahead[0]-pos[0])*Math.cos(pos[1]*Math.PI/180), ahead[1]-pos[1])*180/Math.PI };
 }
 function initMgMap(){
   if(mgMap || !window.maplibregl || !MG_ROUTE) return;
@@ -1999,15 +2181,16 @@ function initMgMap(){
 }
 function mgFlyStart(){
   mgFlyStop(); if(!mgMap || !mgMapReady || !mgCalc) return;
-  const total=mgCalc.total, t0=performance.now(); let pulled=false;
+  const V=mgVariant, total=mgCalc.total, t0=performance.now(); let pulled=false;
+  const CYCLE=44; /* wide 3.5s \u2022 fly-along 27.5s \u2022 pull-back \u2022 hold */
   const step=(now)=>{
     if(!mgActive) return;
-    const tt=((now-t0)/1000)%30;
-    if(tt<3){ mgMap.jumpTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0 }); pulled=false; }
-    else if(tt<23){ const p=mgPointAt((tt-3)/20*total);
-      mgMap.jumpTo({ center:p.pos, zoom:16.4, pitch:58, bearing:p.brg }); }
-    else if(tt<27){ if(!pulled){ pulled=true;
-      mgMap.flyTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0, duration:3400, essential:true }); } }
+    const tt=((now-t0)/1000)%CYCLE;
+    if(tt<3.5){ mgMap.jumpTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0 }); pulled=false; }
+    else if(tt<31){ const p=mgPointAt((tt-3.5)/27.5*total, V.look, V.dir);
+      mgMap.jumpTo({ center:p.pos, zoom:V.zoom, pitch:V.pitch, bearing:p.brg }); }
+    else if(tt<36){ if(!pulled){ pulled=true;
+      mgMap.flyTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0, duration:4200, essential:true }); } }
     mgRAF=requestAnimationFrame(step);
   };
   mgRAF=requestAnimationFrame(step);
@@ -2015,6 +2198,13 @@ function mgFlyStart(){
 function mgFlyStop(){ if(mgRAF){ cancelAnimationFrame(mgRAF); mgRAF=null; } }
 function mgEnter(){
   mgActive=true;
+  /* feature the next route parade + the next camera treatment */
+  const routes=MG_PARADES.filter(x=>x.routeGeo && x.routeGeo.length>2);
+  if(routes.length){
+    MG_ROUTE=routes[mgRouteSel%routes.length]; mgRouteSel++;
+    mgVariant=MG_VARIANTS[mgVisitN%MG_VARIANTS.length]; mgVisitN++;
+    renderMardiGras();
+  }
   const b1=$('mgboard1'), b2=$('mgboard2');
   if(b1 && b2 && b2.children.length){
     mgBoardIdx=0; b1.classList.add('on'); b2.classList.remove('on');
