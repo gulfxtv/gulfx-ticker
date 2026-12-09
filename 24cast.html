@@ -119,12 +119,15 @@
   #modelmeta { margin-top:16px; font-size:22px; color:#9fc2e8; text-align:center; }
   #modelmeta b { color:#f5b921; }
   /* rivers strip (marine scene) */
-  #riverrow { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
-  .rvchip { flex:1 1 0; min-width:200px; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.25); border-radius:12px; padding:10px 16px; }
-  .rvchip .rvn { font-size:19px; color:#9fc2e8; letter-spacing:.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .rvchip .rvv { font-size:27px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; }
-  .rvchip .rvv small { font-size:19px; color:#9fc2e8; font-weight:600; }
+  #riverrow { display:flex; gap:10px; margin-top:12px; flex-wrap:nowrap; }
+  .rvchip { flex:1 1 0; min-width:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.25); border-radius:12px; padding:8px 12px; }
+  .rvchip .rvn { font-size:15px; color:#9fc2e8; letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rvchip .rvv { font-size:21px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .rvchip .rvv small { font-size:14px; color:#9fc2e8; font-weight:600; }
   .rvchip.warn { border-color:#f5b921; background:rgba(245,185,33,.10); }
+  .buoyrow { font-size:22px !important; padding:6px 0 !important; }
+  .buoyrow span { white-space:nowrap; }
+  .buoyrow span:first-child { overflow:hidden; text-overflow:ellipsis; padding-right:10px; }
   .rvchip.warn .rvv { color:#f5b921; }
   /* fishing report / seasons panels */
   .frrow { font-size:23px; padding:9px 0; border-bottom:1px solid rgba(159,194,232,.15); color:#eaf2fb; line-height:1.35; }
@@ -1558,12 +1561,13 @@ async function loadBuoys(){
   try{
     const j=await (await fetch('buoys.json?t='+Date.now())).json();
     const sts=j.stations||[];
+    const SHORT={'42416':'Biloxi Spotter','WYCM6':'Bay Waveland YC','42012':'Orange Beach','42039':'Pensacola'};
     const rows=sts.map(st=>{
       const bits=[];
-      if(st.wave_height_ft!=null) bits.push(`waves ${st.wave_height_ft.toFixed(1)} ft`);
-      if(st.water_temp_f!=null) bits.push(`water ${Math.round(st.water_temp_f)}°`);
-      if(st.wind_speed_mph!=null) bits.push(`wind ${Math.round(st.wind_speed_mph)} mph`);
-      return `<div class="mrrow"><span>NDBC ${escW((st.name||st.id).split('—')[0].trim())}</span><span>${bits.join(' · ')||'—'}</span></div>`;
+      if(st.wave_height_ft!=null) bits.push(`${st.wave_height_ft.toFixed(1)} ft waves`);
+      if(st.water_temp_f!=null) bits.push(`${Math.round(st.water_temp_f)}° water`);
+      if(st.wind_speed_mph!=null) bits.push(`${Math.round(st.wind_speed_mph)} mph wind`);
+      return `<div class="mrrow buoyrow"><span>NDBC ${escW(SHORT[st.id]||(st.name||st.id).split('—')[0].trim())}</span><span>${bits.join(' · ')||'—'}</span></div>`;
     }).join('');
     if($('buoyrows')) $('buoyrows').innerHTML=rows;
     const sound=sts.find(x=>x.wave_height_ft!=null && /Sound|Biloxi|Waveland/i.test((x.name||'')+' '+(x.location||''))) || sts.find(x=>x.wave_height_ft!=null);
