@@ -3272,6 +3272,10 @@ async function loadCasinos(){
   }catch(e){}
 }
 loadCasinos(); setInterval(loadCasinos, 1800000);
+
+/* boot retries for the round-3 loaders (idempotent renders) */
+setTimeout(()=>{ loadSky(); loadAlmanac(); loadCasinos(); loadShelter(); loadEvac(); loadGas(); loadNeeds(); loadRip(); }, 25000);
+setTimeout(()=>{ loadAlmanac(); loadCasinos(); loadShelter(); }, 75000);
 </script>
 </body>
 </html>
