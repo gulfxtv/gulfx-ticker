@@ -2108,8 +2108,8 @@ function renderMardiGras(){
   if(!MG_PARADES.length) return;
   const t0=new Date(); t0.setHours(0,0,0,0);
   const up=MG_PARADES.filter(p=>new Date(p.date+'T12:00:00')>=t0);
-  const feat=up[0] || MG_PARADES[MG_PARADES.length-1];
-  const rest=(up.length>1?up.slice(1):MG_PARADES.filter(p=>p!==feat));
+  const feat=(MG_ROUTE && MG_PARADES.indexOf(MG_ROUTE)>=0) ? MG_ROUTE : (up[0] || MG_PARADES[MG_PARADES.length-1]);
+  const rest=MG_PARADES.filter(p=>p!==feat);
   const fd=new Date(feat.date+'T12:00:00');
   const rp=(MG_ROUTE && MG_ROUTE.routeGeo) ? MG_ROUTE : (MG_PARADES.find(x=>x.routeGeo && x.routeGeo.length>2) || null);
   MG_ROUTE=rp; mgSceneMs = rp ? 44000 : 20000;
@@ -2118,7 +2118,7 @@ function renderMardiGras(){
     ? (feat===rp ? `<div class="mgf-routelab">PARADE ROUTE</div><div class="mgf-route">${escW(feat.route||'')}</div>` : '')
     : (feat.route ? `<div class="mgf-routelab">PARADE ROUTE</div>${mgRouteSVG(feat.route)}<div class="mgf-route">${escW(feat.route)}</div>` : mgBeadsSVG());
   $('mgfeat').className = rp ? 'withmap' : '';
-  $('mgfeat').innerHTML=`<div class="mgf-kick">${up.length?'NEXT PARADE':'SEASON RECAP'}</div>`+
+  $('mgfeat').innerHTML=`<div class="mgf-kick">${(MG_ROUTE && feat===MG_ROUTE)?'FEATURED PARADE':(up.length?'NEXT PARADE':'SEASON RECAP')}</div>`+
     `<div class="mgf-name">${escW(feat.name)}</div>`+
     `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' \u2022 '+escW(feat.time):''}</div>`+
     `<div class="mgf-where">\u{1F4CD} ${escW(feat.where||feat.city)}</div>`+ visual +
@@ -2146,6 +2146,7 @@ let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=
    parade with a published street-level route, in order) — one
    smooth flight style for all of them (Luke, Dec 9) */
 let mgRouteSel=0;
+try{ mgRouteSel=parseInt(localStorage.getItem('cc24_mg_route_sel')||'0',10)||0; }catch(e){}
 const MG_CAM={ zoom:16.4, pitch:58, dir:1, look:30 };
 /* SMOOTH path: the published route is resampled to ~6 m steps and
    gently averaged (weighted [1,2,3,2,1], wrapping the loop), and the
@@ -2231,6 +2232,7 @@ function mgEnter(){
   const routes=MG_PARADES.filter(x=>x.routeGeo && x.routeGeo.length>2);
   if(routes.length){
     MG_ROUTE=routes[mgRouteSel%routes.length]; mgRouteSel++;
+    try{ localStorage.setItem('cc24_mg_route_sel', String(mgRouteSel)); }catch(e){}
     renderMardiGras();
   }
   const b1=$('mgboard1'), b2=$('mgboard2');
@@ -2251,6 +2253,8 @@ function mgLeave(){
 async function loadMardiGras(){
   try{ const j=await (await fetch('mardigras.json?t='+Date.now())).json();
     MG_PARADES=(j.parades||[]).slice().sort((a,b)=>a.date<b.date?-1:1);
+    const _rts=MG_PARADES.filter(x=>x.routeGeo && x.routeGeo.length>2);
+    if(_rts.length && !MG_ROUTE) MG_ROUTE=_rts[mgRouteSel%_rts.length];
     renderMardiGras(); }catch(e){}
 }
 loadMardiGras(); setInterval(loadMardiGras, 1800000);
