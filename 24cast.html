@@ -2086,7 +2086,7 @@ function renderMardiGras(){
     `<div class="mgf-name">${escW(feat.name)}</div>`+
     `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' \u2022 '+escW(feat.time):''}</div>`+
     `<div class="mgf-where">\u{1F4CD} ${escW(feat.where||feat.city)}</div>`+ visual +
-    (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''} \u2022 Camera: ${mgVariant.name}</div></div>` : '');
+    (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''}</div></div>` : '');
   /* two boards, crossfading inside the scene — all parades shown,
      type sizes unchanged; page 1 / page 2 split the list in half */
   const row=p=>{ const d=new Date(p.date+'T12:00:00');
@@ -2107,17 +2107,10 @@ function renderMardiGras(){
    ===================================================================== */
 let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0;
 /* a DIFFERENT route is featured each visit (cycle through every
-   parade with a published street-level route, in order), and the
-   camera treatment varies per visit — street-level chase, high
-   sweep, reverse run, low chase (Luke, Dec 9) */
-let mgRouteSel=0, mgVisitN=0;
-const MG_VARIANTS=[
-  { name:'STREET-LEVEL CHASE', zoom:16.6, pitch:62, dir:1,  look:30 },
-  { name:'HIGH SWEEP',         zoom:15.3, pitch:47, dir:1,  look:48 },
-  { name:'REVERSE RUN',        zoom:16.2, pitch:56, dir:-1, look:34 },
-  { name:'LOW CHASE',          zoom:17.0, pitch:66, dir:1,  look:24 }
-];
-let mgVariant=MG_VARIANTS[0];
+   parade with a published street-level route, in order) — one
+   smooth flight style for all of them (Luke, Dec 9) */
+let mgRouteSel=0;
+const MG_CAM={ zoom:16.4, pitch:58, dir:1, look:30 };
 /* SMOOTH path: the published route is resampled to ~6 m steps and
    gently averaged (weighted [1,2,3,2,1], wrapping the loop), and the
    camera bearing is read from a LOOKAHEAD point down-path — so the
@@ -2181,7 +2174,7 @@ function initMgMap(){
 }
 function mgFlyStart(){
   mgFlyStop(); if(!mgMap || !mgMapReady || !mgCalc) return;
-  const V=mgVariant, total=mgCalc.total, t0=performance.now(); let pulled=false;
+  const V=MG_CAM, total=mgCalc.total, t0=performance.now(); let pulled=false;
   const CYCLE=44; /* wide 3.5s \u2022 fly-along 27.5s \u2022 pull-back \u2022 hold */
   const step=(now)=>{
     if(!mgActive) return;
@@ -2202,7 +2195,6 @@ function mgEnter(){
   const routes=MG_PARADES.filter(x=>x.routeGeo && x.routeGeo.length>2);
   if(routes.length){
     MG_ROUTE=routes[mgRouteSel%routes.length]; mgRouteSel++;
-    mgVariant=MG_VARIANTS[mgVisitN%MG_VARIANTS.length]; mgVisitN++;
     renderMardiGras();
   }
   const b1=$('mgboard1'), b2=$('mgboard2');
