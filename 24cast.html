@@ -486,9 +486,9 @@
   .tndir.up { color:#4ade80; border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.10); animation:tidearrup 1.7s ease-in-out infinite; }
   .tndir.dn { color:#7fd0ff; border-color:rgba(127,208,255,.55); background:rgba(127,208,255,.10); animation:tidearrdn 1.7s ease-in-out infinite; }
   #tidenowrows { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-top:14px; }
-  .tncell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.16); border-radius:10px; padding:9px 14px 10px; }
+  .tncell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.16); border-radius:10px; padding:7px 14px 8px; }
   .tncell .k { font-size:18px; letter-spacing:1.5px; color:#9fc2e8; text-transform:uppercase; font-weight:700; }
-  .tncell .v { font-size:29px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .tncell .v { font-size:26px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; }
   .tncell.hot .v { color:#f5b921; }
   #scene-marine.play .tncell { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:.32s; }
   #tideobs { margin-top:12px; font-size:20px; color:#9fc2e8; }
@@ -516,9 +516,12 @@
   .stn .sv { font-size:23px; color:#eaf2fb; margin-top:5px; font-variant-numeric:tabular-nums; }
   .stn .sv b { color:#fff; }
   .mrcol { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:22px 30px; }
-  .mrcol h3 { font-size:27px; color:#f5b921; letter-spacing:1.5px; margin-bottom:14px; text-transform:uppercase; white-space:nowrap; }
+  .mrcol h3 { font-size:24px; color:#f5b921; letter-spacing:1px; margin-bottom:14px; text-transform:uppercase; white-space:nowrap; }
   #tidenow { font-size:82px; white-space:nowrap; }
   #tideviz { margin-top:6px; }
+  #tidesvg { height:62px; width:100%; display:block; }
+  #buoyrow { display:flex; gap:10px; flex-wrap:nowrap; }
+  #buoyrow .rvchip .rvn { color:#7fd0ff; }
   #tideobs { margin-top:8px; }
   .mrrow { display:flex; justify-content:space-between; font-size:28px; padding:11px 0; border-bottom:1px solid rgba(159,194,232,.15); }
   /* marine rows run tighter — the Tide Now column (big number + sub +
@@ -651,10 +654,11 @@
         <div id="mrwrap">
           <svg class="motif" style="right:14px;bottom:132px;width:200px;opacity:.14" viewBox="0 0 400 400"><path d="M292 36 a128 128 0 1 0 72 168 a104 104 0 1 1 -72 -168 Z" fill="#cfe2f5"/><g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"><path d="M30 316 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/><path d="M30 356 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/></g></svg>
           <div id="mrcols">
-            <div class="mrcol"><h3>On the Water</h3><div class="mrbig" id="waveht">—</div><div class="mrsub" id="wavesub">wave height, Mississippi Sound</div><div id="marinerows" style="margin-top:16px"></div><div id="buoyrows" style="margin-top:6px"></div></div>
+            <div class="mrcol"><h3>On the Water</h3><div class="mrbig" id="waveht">—</div><div class="mrsub" id="wavesub">wave height, Mississippi Sound</div><div id="marinerows" style="margin-top:16px"></div></div>
             <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="tn-main"><div class="mrbig" id="tidenow">—</div><div id="tidedir" class="tndir">—</div></div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tideviz"><svg id="tidesvg" viewBox="0 0 460 120" preserveAspectRatio="none"><g id="tidebob"><path id="tidefill" fill="rgba(56,189,248,.28)"/><path id="tidecurve" fill="none" stroke="#38bdf8" stroke-width="3"/><circle id="tidenowdot" r="7" fill="#f5b921" stroke="#ffffff" stroke-width="2.5"/></g></svg></div><div id="tidenowrows"></div><div id="tideobs"></div></div>
             <div class="mrcol"><h3>Coming Tides — Gulfport</h3><div id="tiderows"></div></div>
           </div>
+          <div id="buoyrow"></div>
           <div id="stnrow"></div>
           <div id="riverrow"></div>
         </div>
@@ -1574,7 +1578,13 @@ async function loadBuoys(){
       if(st.wind_speed_mph!=null) bits.push(`${Math.round(st.wind_speed_mph)} mph wind`);
       return `<div class="mrrow buoyrow"><span>NDBC ${escW(SHORT[st.id]||(st.name||st.id).split('—')[0].trim())}</span><span>${bits.join(' · ')||'—'}</span></div>`;
     }).join('');
-    if($('buoyrows')) $('buoyrows').innerHTML=rows;
+    if($('buoyrow')) $('buoyrow').innerHTML=sts.map(st=>{
+      const bits=[];
+      if(st.wave_height_ft!=null) bits.push(`${st.wave_height_ft.toFixed(1)} ft waves`);
+      if(st.water_temp_f!=null) bits.push(`${Math.round(st.water_temp_f)}° water`);
+      if(st.wind_speed_mph!=null) bits.push(`${Math.round(st.wind_speed_mph)} mph wind`);
+      return `<div class="rvchip"><div class="rvn">NDBC · ${escW(SHORT[st.id]||(st.name||st.id).split('—')[0].trim())}</div><div class="rvv" style="font-size:20px">${bits.join(' · ')||'—'}</div></div>`;
+    }).join('');
     const sound=sts.find(x=>x.wave_height_ft!=null && /Sound|Biloxi|Waveland/i.test((x.name||'')+' '+(x.location||''))) || sts.find(x=>x.wave_height_ft!=null);
     if(sound && $('fishbuoy')) $('fishbuoy').innerHTML=
       `<div class="mrrow"><span>NDBC buoy — ${escW((sound.name||'').split('—')[0].trim())}</span><span>waves ${sound.wave_height_ft.toFixed(1)} ft${sound.dominant_period_s?` · ${sound.dominant_period_s} sec`:''}</span></div>`;
