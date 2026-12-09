@@ -38,11 +38,14 @@
   #camcount { font-size:21px; font-weight:700; letter-spacing:3px; color:#f5b921; }
   #camstatus { font-size:21px; font-weight:700; letter-spacing:2px; color:#7fe2a0; }
   #camstatus.connecting { color:#f5b921; }
-  #incidents { margin:14px -30px 0; padding:11px 30px; background:rgba(125,19,13,.85); border-top:3px solid #ff5347;
-               font-size:24px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #incidents { margin:14px -30px 0; background:rgba(125,19,13,.85); border-top:3px solid #ff5347;
+               display:flex; align-items:stretch; overflow:hidden; }
   #incidents.ok { background:rgba(6,32,20,.85); border-top-color:#22c55e; }
-  #incidents b { color:#ffd9d4; letter-spacing:1px; }
-  #incidents.ok b { color:#7fe2a0; }
+  #incidents .inctag { font-size:22px; font-weight:800; letter-spacing:1px; color:#ffd9d4; white-space:nowrap;
+                       display:flex; align-items:center; padding:11px 18px 11px 30px; }
+  #incidents.ok .inctag { color:#7fe2a0; }
+  #incwin { flex:1; overflow:hidden; position:relative; display:flex; align-items:center; }
+  #inctrack { white-space:nowrap; font-size:24px; color:#fff; position:absolute; will-change:transform; }
   /* 3D traffic map scene */
   #map3d { position:absolute; inset:0; background:#0a1e38; }
   #map3d .maplibregl-canvas { outline:none; }
@@ -168,7 +171,7 @@
         <div id="camshade">
           <div id="camname">—</div>
           <div id="cammeta"><span id="camcount">CAM — OF —</span><span id="camstatus" class="connecting">CONNECTING…</span></div>
-          <div id="incidents" class="ok"><b>COAST INCIDENTS</b> &nbsp;Loading…</div>
+          <div id="incidents" class="ok"><span class="inctag">COAST INCIDENTS</span><div id="incwin"><div id="inctrack">Loading…</div></div></div>
         </div>
       </div>
       <div class="scene" id="scene-map">
@@ -476,17 +479,34 @@ function showCam(){
 }
 function trafficEnter(){ camActive=true; camFails=0; showCam(); loadIncidents(); }
 function trafficLeave(){ if(!camActive) return; camActive=false; camTeardown(); }
-/* incidents strip — current MDOT Coast alerts from traffic-data.json */
+/* incidents strip — current MDOT Coast alerts from traffic-data.json,
+   scrolled as a seamless marquee (same approach as the Coast Wire) */
+let incAnim=null;
+function stopIncidents(){ if(incAnim){ cancelAnimationFrame(incAnim); incAnim=null; } }
+function startIncidents(items){
+  stopIncidents();
+  const track=$('inctrack');
+  const seq=items.map(t=>`<span>${camEsc(t)}</span>`).join(' &nbsp;///&nbsp; ')+' &nbsp;///&nbsp; ';
+  track.innerHTML=seq+seq; /* two copies = seamless wrap */
+  track.style.transform='translateX(0px)';
+  requestAnimationFrame(()=>{
+    const half=track.scrollWidth/2; if(!half) return;
+    let x=0;
+    (function step(){ x-=2.2; if(x<=-half) x+=half; track.style.transform=`translateX(${x}px)`; incAnim=requestAnimationFrame(step); })();
+  });
+}
 async function loadIncidents(){
   const el=$('incidents');
   try{
     const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
     const alerts=j.alerts||[];
-    if(!alerts.length){ el.className='ok'; el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;✓ No active MDOT alerts on the Coast'; return; }
+    if(!alerts.length){ el.className='ok'; stopIncidents(); $('inctrack').style.transform='translateX(0px)';
+      $('inctrack').textContent='✓ No incidents reported on the Coast'; return; }
     el.className='';
-    el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;'+alerts.map(a=>camEsc(a.title)).join(' &nbsp;///&nbsp; ');
-  }catch(e){ el.className='ok'; el.innerHTML='<b>COAST INCIDENTS</b> &nbsp;—'; }
+    startIncidents(alerts.map(a=>a.title));
+  }catch(e){ el.className='ok'; stopIncidents(); $('inctrack').textContent='—'; }
 }
+setInterval(loadIncidents, 180000);
 /* =====================================================================
    3D TRAFFIC MAP — MapLibre GL + OpenFreeMap vector tiles (free, no
    key; liberty style ships a building-3d fill-extrusion layer).
