@@ -131,7 +131,9 @@
   .rvchip.warn .rvv { color:#f5b921; }
   /* fishing report / seasons panels */
   .frrow { font-size:21px; padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); color:#eaf2fb; line-height:1.35; }
-  #fishbuoy .mrrow { font-size:24px; padding:6px 0; }
+  #fishbuoy .mrrow { font-size:22px; padding:6px 0; flex-wrap:nowrap; }
+  #fishbuoy .mrrow span { white-space:nowrap; }
+  #fishbuoy .mrrow span:first-child { overflow:hidden; text-overflow:ellipsis; padding-right:10px; }
   .frrow b { color:#fff; }
   .frrow .frtag { color:#f5b921; font-weight:700; }
   .frnote { font-size:19px; color:#9fc2e8; margin-top:10px; line-height:1.4; }
@@ -1588,7 +1590,7 @@ async function loadBuoys(){
     }).join('');
     const sound=sts.find(x=>x.wave_height_ft!=null && /Sound|Biloxi|Waveland/i.test((x.name||'')+' '+(x.location||''))) || sts.find(x=>x.wave_height_ft!=null);
     if(sound && $('fishbuoy')) $('fishbuoy').innerHTML=
-      `<div class="mrrow"><span>NDBC buoy — ${escW((sound.name||'').split('—')[0].trim())}</span><span>waves ${sound.wave_height_ft.toFixed(1)} ft${sound.dominant_period_s?` · ${sound.dominant_period_s} sec`:''}</span></div>`;
+      `<div class="mrrow"><span>NDBC ${escW(SHORT[sound.id]||'Buoy')}</span><span>${sound.wave_height_ft.toFixed(1)} ft waves${sound.dominant_period_s?` · ${sound.dominant_period_s} sec`:''}</span></div>`;
   }catch(e){}
 }
 function seasonNow(){
