@@ -4,8 +4,8 @@
  "sources": {
   "Gulfport": {
    "status": "ok",
-   "note": "404 documents listed, 6 active in window",
-   "alerts": 6
+   "note": "405 documents listed, 7 active in window",
+   "alerts": 7
   },
   "Biloxi": {
    "status": "ok",
@@ -24,7 +24,7 @@
   },
   "Bay St. Louis": {
    "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "note": "Alert Center page did not render (bot wall / challenge page)",
    "alerts": 0
   },
   "Long Beach": {
@@ -64,6 +64,13 @@
   }
  },
  "alerts": [
+  {
+   "title": "Rescheduled Lane Closure - Pass Road 12/09/2026",
+   "city": "Gulfport",
+   "date": "2026-12-09",
+   "summary": "Rescheduled Lane Closure - Pass Road 12/09/2026",
+   "url": "https://www.gulfport-ms.gov/Rescheduled Lane Closure - Pass Road 12.09.2026.pdf?t=202612091619280"
+  },
   {
    "title": "Boil Water Notice - Red Fox Drive 12/09/2026",
    "city": "Gulfport",
