@@ -219,6 +219,35 @@
              padding:16px 6px 2px; font-size:26px; color:#eaf2fb; display:flex; gap:34px; align-items:center; }
   #fcstrip b { color:#f5b921; letter-spacing:1px; }
   #fcstrip .glance { margin-left:auto; text-align:right; }
+  /* beaches scene — MDEQ water quality board */
+  #bchwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 12% -10%, rgba(45,212,191,.15), transparent 55%), linear-gradient(165deg,#0a2e35,#071426); display:flex; flex-direction:column; }
+  #bchsum { font-size:31px; font-weight:800; color:#fff; margin-bottom:16px; }
+  #bchsum .bad { color:#fbbf24; } #bchsum .closed { color:#f87171; }
+  #bchgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px 26px; flex:1; align-content:start; }
+  .bchrow { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.20); border-radius:10px; padding:10px 14px; }
+  .bchrow .bn { flex:1; min-width:0; }
+  .bchrow .bname { font-size:21px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bchrow .bloc { font-size:16px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bchip { font-size:16px; font-weight:800; letter-spacing:1px; padding:4px 10px; border-radius:999px; flex:none; }
+  .bchip.open { background:rgba(34,197,94,.18); color:#4ade80; }
+  .bchip.adv { background:rgba(245,185,33,.20); color:#fbbf24; }
+  .bchip.closed { background:rgba(239,68,68,.22); color:#f87171; }
+  #bchfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
+  #scene-beaches.play .bchrow { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*45ms); }
+  /* trains scene — Amtrak Mardi Gras Service */
+  #trwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
+  #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
+  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:18px 24px; }
+  .trhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .trnum { font-size:34px; font-weight:800; color:#fff; }
+  .trroute { font-size:24px; color:#9fc2e8; }
+  .trlive { margin-left:auto; font-size:19px; font-weight:800; color:#4ade80; }
+  .trlive.sched { color:#8fb8e8; }
+  .trstops { margin-top:12px; font-size:23px; color:#eaf2fb; line-height:1.5; }
+  .trstops b { color:#f5b921; font-weight:700; }
+  .trtimes { margin-top:8px; font-size:20px; color:#9fc2e8; }
+  #trfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
+  #scene-trains.play .trcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
   /* flights scene */
   #flwrap { padding:78px 40px 24px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #flmain { display:flex; gap:18px; flex:1; min-height:0; }
@@ -523,6 +552,14 @@
           <div id="stnrow"></div>
         </div>
       </div>
+      <div class="scene" id="scene-beaches">
+        <div class="tag">COAST BEACHES <b>&bull; WATER QUALITY — MDEQ</b></div>
+        <div id="bchwrap">
+          <div id="bchsum">Loading beach status…</div>
+          <div id="bchgrid"></div>
+          <div id="bchfoot">Water quality from the Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov. An advisory means bacteria levels are up: the beach stays open, but swimming carries more risk.</div>
+        </div>
+      </div>
       <div class="scene" id="scene-fishing">
         <div class="tag">FISHING &amp; BOATING <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="fishwrap">
@@ -621,6 +658,13 @@
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
         <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flmain"><div id="flmap"></div><div id="flgrid"></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
+      </div>
+      <div class="scene" id="scene-trains">
+        <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
+        <div id="trwrap">
+          <div id="trgrid"></div>
+          <div id="trfoot">Schedule: Amtrak Mardi Gras Service timetable — trains run daily between New Orleans and Mobile. Live status: Amtrak train data via Amtraker (amtraker.com).</div>
+        </div>
       </div>
       <div class="scene" id="scene-sponsor">
         <div id="spwrap">
@@ -761,7 +805,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-history','scene-countdown','scene-promo','scene-traffic','scene-map','scene-flights','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-history','scene-countdown','scene-promo','scene-traffic','scene-map','scene-flights','scene-trains','scene-sponsor'];
 let rotIdx=1, alertAlt=false, alertVisit=0;
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 function forecastEnter(){
@@ -776,6 +820,10 @@ function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
 }
+function playEnter(id){
+  const sc=$(id); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+}
 const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82||c>=95) ? 'rain' : (c===71||c===73||c===75||c===77||c===85||c===86) ? 'snow' : 'cloud';
 function showScene(id){
   scenes.concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
@@ -785,6 +833,8 @@ function showScene(id){
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-flights') flightsEnter();
   if(id==='scene-marine') marineEnter();
+  if(id==='scene-beaches') playEnter('scene-beaches');
+  if(id==='scene-trains') playEnter('scene-trains');
   if(id==='scene-promo') promoEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-map') mapEnter(); else mapLeave();
@@ -1020,10 +1070,23 @@ const CITIES=[
 let cityWx={};
 let stockItems=[];
 let sportItems=[];
+let lotteryItems=[];
 async function loadSports(){
   try{
     const j=await (await fetch('sports.json?t='+Date.now())).json();
     sportItems=(j.items||[]).map(t=>escW(t));
+  }catch(e){}
+  loadWire();
+}
+async function loadLottery(){
+  try{
+    const j=await (await fetch('lottery.json?t='+Date.now())).json();
+    lotteryItems=(j.games||[]).map(g=>{
+      const nums=(g.numbers||[]).join(' · ');
+      const sp=g.special?` + ${escW(g.specialLabel||'Bonus')} ${escW(g.special)}`:'';
+      const jk=g.jackpot?` — next est. ${escW(g.jackpot)}`:'';
+      return `🎟 ${escW(g.name)} (${escW(g.date)}): ${nums}${sp}${jk}`;
+    });
   }catch(e){}
   loadWire();
 }
@@ -1174,6 +1237,7 @@ async function loadWire(){
   });
   if(stockItems.length) blocks.push('<b>◆ MARKETS</b>', ...stockItems);
   if(sportItems.length) blocks.push('<b>◆ SPORTS</b>', ...sportItems);
+  if(lotteryItems.length) blocks.push('<b>◆ LOTTERY</b>', ...lotteryItems);
   const coast=['<b>◆ THE COAST</b>', ...breakingItems];
   evPool.forEach((e,ix)=>{ if(!used.has('e'+ix)) coast.push(e.html); });
   incPool.forEach((a,ix)=>{ if(!used.has('i'+ix)) coast.push(a.html); });
@@ -1204,11 +1268,12 @@ function startCrawl(){
   let x=0;
   (function step(){ const half=track.scrollWidth/2; x-=2.8; if(half && x<=-half) x+=half; track.style.transform=`translateX(${x}px)`; crawlAnim=requestAnimationFrame(step); })();
 }
-loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadSports(); loadWire(); });
+loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadSports(); loadLottery(); loadWire(); });
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
 setInterval(loadCities, 600000);
 setInterval(loadStocks, 600000);
 setInterval(loadSports, 600000);
+setInterval(loadLottery, 600000);
 /* =====================================================================
    LIVE MDOT CAMERAS — one camera full-bleed per flip.
    CAMS is baked in at build time from MDOT LoadCameraData merged with
@@ -1580,9 +1645,56 @@ async function loadHappenings(){
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
     html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); if(evs.length<3) html+=`<div class="hap"><div><div class="htitle">Your event on CoastCast 24</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
   else { html+=`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
+  if(FERRY && FERRY.card){
+    html+=`<div class="hap" style="border-left-color:#38bdf8"><div><div class="htitle">⛴ ${camEsc(FERRY.card.title)}</div><div class="hvenue">${camEsc(FERRY.card.text)}</div></div></div>`;
+  }
   $('hapwrap').innerHTML=html;
 }
+let FERRY=null;
+async function loadFerry(){
+  try{ FERRY=await (await fetch('ferry.json?t='+Date.now())).json(); }catch(e){}
+  loadHappenings();
+}
+loadFerry(); setInterval(loadFerry, 1800000);
 loadHappenings(); setInterval(loadHappenings, 1800000);
+/* =====================================================================
+   COAST BEACHES — MDEQ beach monitoring stations (beaches.json,
+   written by update_beaches.py from the official ArcGIS service
+   behind beaches.mdeq.ms.gov). Advisory/closure flags are MDEQ's
+   own — rendered, never interpreted.
+   ===================================================================== */
+async function loadBeaches(){
+  try{
+    const j=await (await fetch('beaches.json?t='+Date.now())).json();
+    const sts=j.stations||[];
+    const adv=sts.filter(s=>s.advisory), cls=sts.filter(s=>s.closed);
+    $('bchsum').innerHTML = cls.length
+      ? `<span class="closed">${cls.length} station${cls.length>1?'s':''} CLOSED</span> • ${adv.length} under advisory • ${sts.length} monitored`
+      : adv.length
+        ? `<span class="bad">${adv.length} station${adv.length>1?'s':''} under a water-contact advisory</span> • ${sts.length-adv.length} of ${sts.length} clear`
+        : `✓ All ${sts.length} monitored Coast stations clear — no advisories in effect`;
+    $('bchgrid').innerHTML=sts.map((s,i)=>`<div class="bchrow" style="--i:${i}"><div class="bn"><div class="bname">${escW(s.name)}</div><div class="bloc">${escW(s.location||s.county||'')}</div></div><span class="bchip ${s.closed?'closed':(s.advisory?'adv':'open')}">${s.closed?'CLOSED':(s.advisory?'ADVISORY':'OPEN')}</span></div>`).join('');
+  }catch(e){}
+}
+loadBeaches(); setInterval(loadBeaches, 600000);
+/* =====================================================================
+   COAST TRAINS — Amtrak Mardi Gras Service (trains.json, written by
+   update_trains.py: Amtrak's published timetable + live status from
+   Amtrak's train data via Amtraker when a train is running).
+   ===================================================================== */
+async function loadTrains(){
+  try{
+    const j=await (await fetch('trains.json?t='+Date.now())).json();
+    $('trgrid').innerHTML=(j.trains||[]).map((t,i)=>{
+      const stops=t.stops.map(s=>`<b>${escW(s.name)}</b> ${escW(s.time)}`).join(' • ');
+      const live=t.live
+        ? `<span class="trlive">● LIVE — ${escW(t.live.msg||t.live.state||'En route')}</span>`
+        : `<span class="trlive sched">Scheduled</span>`;
+      return `<div class="trcard" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)}</span>${live}</div><div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
+    }).join('');
+  }catch(e){}
+}
+loadTrains(); setInterval(loadTrains, 600000);
 /* =====================================================================
    MARDI GRAS 2027 — parade guide from mardigras.json (verified
    published dates/times/routes only; see the file's source field).
