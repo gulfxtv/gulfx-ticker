@@ -445,6 +445,68 @@
   #flgrid.flfade { opacity:0; }
   #flplane { position:absolute; top:660px; left:-90px; font-size:44px; opacity:0; z-index:3; pointer-events:none; animation:fltakeoff 17s ease-in infinite; }
   @keyframes fltakeoff { 0% { left:-90px; top:660px; opacity:0; transform:rotate(-6deg); } 5% { opacity:.85; } 26% { left:104%; top:110px; opacity:.85; transform:rotate(-17deg); } 27%,100% { left:104%; top:110px; opacity:0; } }
+
+  /* stocks scene */
+  #stkwrap { padding:84px 40px 24px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:16px; }
+  #stkidx { display:flex; gap:16px; }
+  .stkcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:18px 22px; }
+  .stkcard .sl { font-size:24px; letter-spacing:2px; color:#9fc2e8; font-weight:800; }
+  .stkcard .sv { font-size:62px; font-weight:800; color:#fff; line-height:1.08; }
+  .stkcard .sc { font-size:31px; font-weight:800; }
+  .up { color:#4ade80; } .dn { color:#f87171; }
+  #stkgrid { flex:1; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; min-height:0; }
+  .stkcell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.18); border-radius:12px; padding:10px 16px; display:flex; flex-direction:column; justify-content:center; }
+  .stkcell .ss { font-size:27px; font-weight:800; color:#fff; }
+  .stkcell .sn { font-size:19px; color:#9fc2e8; }
+  .stkcell .sp { font-size:26px; color:#e6f0fa; margin-top:2px; }
+  .stkcell .sc2 { font-size:23px; font-weight:800; }
+  #stkfoot { font-size:21px; color:#9fc2e8; }
+  #scene-stocks.play .stkcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+  #scene-stocks.play .stkcell { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(300ms + var(--i)*45ms); }
+  /* safety scene */
+  #safewrap { padding:92px 48px 30px; height:100%; background:linear-gradient(165deg,#12325e,#071426); display:flex; flex-direction:column; gap:15px; }
+  #safetitle { font-size:45px; font-weight:800; color:#fff; }
+  #safesub { font-size:26px; color:#f5b921; font-weight:700; margin-top:-8px; }
+  .safecard { flex:1; background:rgba(255,255,255,.055); border-left:8px solid #f5b921; border-radius:14px; padding:20px 28px; display:flex; flex-direction:column; justify-content:center; }
+  .safecard .st { font-size:34px; font-weight:800; color:#fff; }
+  .safecard .sd { font-size:26px; color:#cfe2f5; line-height:1.35; margin-top:7px; }
+  #scene-safety.play .safecard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
+  /* skywatch + almanac scenes */
+  #skywrap, #almwrap { padding:84px 40px 24px; height:100%; background:linear-gradient(165deg,#0b1030,#05070f); display:flex; flex-direction:column; gap:16px; }
+  .skycols { flex:1; display:flex; gap:16px; min-height:0; }
+  .skycol { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 24px; overflow:hidden; }
+  .skycol h3 { font-size:27px; letter-spacing:2px; color:#f5b921; margin:0 0 14px; }
+  .skyrow { font-size:26px; color:#e6f0fa; line-height:1.3; padding:11px 0; border-bottom:1px solid rgba(159,194,232,.14); }
+  .skyrow b { color:#fff; } .skyrow .dim { color:#9fc2e8; font-size:23px; }
+  .skybig { font-size:56px; font-weight:800; color:#fff; line-height:1.1; }
+  #almgrid { flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; min-height:0; }
+  .almcell { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; }
+  .almcell .al { font-size:24px; letter-spacing:2px; color:#9fc2e8; font-weight:800; }
+  .almcell .av { font-size:58px; font-weight:800; color:#fff; line-height:1.12; }
+  .almcell .as { font-size:23px; color:#cfe2f5; }
+  #almtitle { font-size:40px; font-weight:800; color:#fff; }
+  #almtitle b { color:#f5b921; }
+  #almfoot, #skyfoot { font-size:21px; color:#9fc2e8; }
+  #scene-skywatch.play .skycol, #scene-almanac.play .almcell { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
+  /* evac scene */
+  #evacbar { position:absolute; left:26px; bottom:24px; z-index:5; background:rgba(5,10,18,.85); border:1px solid rgba(159,194,232,.35); border-radius:12px; padding:13px 19px; font-size:21px; color:#fff; max-width:72%; line-height:1.45; }
+  #evacbar b { color:#f5b921; }
+  /* casinos scene */
+  #caswrap { padding:96px 40px 32px; height:100%; background:radial-gradient(900px 520px at 85% -5%, rgba(244,114,182,.16), transparent 60%), linear-gradient(165deg,#1c1030,#0a0f24 72%); display:flex; flex-direction:column; gap:14px; }
+  #caswrap .hap { flex:1 1 0; }
+  /* shelter scene */
+  #shelwrap { padding:92px 44px 30px; height:100%; background:linear-gradient(165deg,#0d2b1d,#071426); display:flex; gap:30px; align-items:stretch; }
+  #shelphoto { width:560px; flex:none; border-radius:18px; object-fit:cover; background:rgba(255,255,255,.06); }
+  #shelinfo { flex:1; display:flex; flex-direction:column; justify-content:center; gap:13px; }
+  #shelname { font-size:62px; font-weight:800; color:#fff; line-height:1.05; }
+  .shelrow { font-size:30px; color:#cfe2f5; line-height:1.35; }
+  .shelrow b { color:#fff; }
+  #shelcta { font-size:27px; color:#4ade80; font-weight:800; }
+  /* beaches rip bar */
+  #ripbar { font-size:27px; font-weight:800; color:#fff; margin:-4px 0 14px; }
+  #ripbar .riplo { color:#4ade80; } #ripbar .ripmod { color:#fbbf24; } #ripbar .riphi { color:#f87171; }
+  /* radar crossfade */
+  .rframe { transition:opacity .5s ease; }
   /* poll QR */
   #pollctarow { display:flex; align-items:center; gap:38px; }
   #qrbox { background:#fff; border-radius:18px; padding:16px 16px 11px; text-align:center; flex:none; box-shadow:0 14px 44px rgba(0,0,0,.45); }
@@ -454,6 +516,10 @@
   #scene-promo { background:radial-gradient(900px 620px at 50% 30%, #1c1030, #06060f); }
   #promowrap { position:absolute; inset:0; z-index:1; }
   #promovid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+  /* coast check video scenes */
+  #scene-ccmorning, #scene-ccevening { background:#000; }
+  .ccwrap { position:absolute; inset:0; z-index:1; }
+  .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   #spbody { display:flex; flex-direction:column; align-items:center; gap:18px; }
   #spvid { height:600px; max-width:1000px; border-radius:16px; box-shadow:0 18px 60px rgba(0,0,0,.5); background:#000; }
   /* countdown — festival poster backdrop */
@@ -661,6 +727,7 @@
         <div class="tag">COAST BEACHES <b>&bull; WATER QUALITY — MDEQ</b></div>
         <div id="bchwrap">
           <div id="bchsum">Loading beach status…</div>
+          <div id="ripbar"></div>
           <div id="bchgrid"></div>
           <div id="bchfoot">Water quality from the Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov. An advisory means bacteria levels are up: the beach stays open, but swimming carries more risk.</div>
         </div>
@@ -748,6 +815,14 @@
         <div class="tag">SOUND OF THE COAST <b>&bull; MAY 15–16, 2027</b></div>
         <div id="promowrap"><video id="promovid" playsinline preload="auto" src="sotc-promo-1080.mp4"></video></div>
       </div>
+      <div class="scene" id="scene-ccmorning">
+        <div class="tag" id="cccardm">MORNING COAST CHECK</div>
+        <div class="ccwrap"><video class="ccvid" id="ccvidm" playsinline preload="metadata" src="coastcheck-morning.mp4"></video></div>
+      </div>
+      <div class="scene" id="scene-ccevening">
+        <div class="tag" id="cccarde">EVENING COAST CHECK</div>
+        <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="metadata" src="coastcheck-evening.mp4"></video></div>
+      </div>
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
         <video id="camvideo" muted playsinline autoplay></video>
@@ -790,6 +865,37 @@
           <div id="trmain"><div id="trmapwrap"><div id="trmap3d"></div><div id="trmapstat">Loading the Mardi Gras Service…</div></div><div id="trgrid"></div></div>
           <div id="trfoot">Schedule: Amtrak Mardi Gras Service timetable — trains run daily between New Orleans and Mobile. Live status: Amtrak train data via Amtraker (amtraker.com).</div>
         </div>
+      </div>
+      <div class="scene" id="scene-stocks">
+        <div class="tag">STOCKS <b>&bull; WALL STREET CLOSE</b></div>
+        <div id="stkwrap"><div id="stkidx"></div><div id="stkgrid"></div><div id="stkfoot">Loading the closing numbers…</div></div>
+      </div>
+      <div class="scene" id="scene-skywatch">
+        <div class="tag">SKY WATCH <b>&bull; WHAT'S UP TONIGHT</b></div>
+        <div id="skywrap"><div class="skycols"><div class="skycol" id="skyiss"></div><div class="skycol" id="skymet"></div><div class="skycol" id="skysw"></div></div><div id="skyfoot">Space station passes computed from CelesTrak orbital data &bull; Meteor showers: International Meteor Organization &bull; Space weather: NOAA Space Weather Prediction Center</div></div>
+      </div>
+      <div class="scene" id="scene-almanac">
+        <div class="tag">WEATHER ALMANAC <b>&bull; GULFPORT</b></div>
+        <div id="almwrap"><div id="almtitle">Loading the almanac…</div><div id="almgrid"></div><div id="almfoot">Records and normals: NOAA Applied Climate Information System (ACIS) &bull; Sun and moon computed for Gulfport</div></div>
+      </div>
+      <div class="scene" id="scene-evac">
+        <div class="tag">HURRICANE EVACUATION ROUTES <b>&bull; OFFICIAL — MDOT / MEMA</b></div>
+        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-90.75,29.95,-88.05,31.55&bboxSR=4326&imageSR=4326&size=1400,830&format=png32&transparent=false&f=image" alt="">
+        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-90.75,29.95,-88.05,31.55&bboxSR=4326&imageSR=4326&size=1400,830&format=png32&transparent=true&f=image" alt="">
+        <canvas class="rfronts" id="evaccv" width="1400" height="830"></canvas>
+        <div id="evacbar">Loading the official evacuation corridors…</div>
+      </div>
+      <div class="scene" id="scene-casinos">
+        <div class="tag">CASINO SHOWS <b>&bull; COAST ENTERTAINMENT</b></div>
+        <div id="caswrap"></div>
+      </div>
+      <div class="scene" id="scene-shelter">
+        <div class="tag">SHELTER SPOTLIGHT <b>&bull; ADOPT ON THE COAST</b></div>
+        <div id="shelwrap"><img id="shelphoto" alt="Adoptable pet of the week"><div id="shelinfo"><div id="shelname">—</div><div id="shelrows"></div><div id="shelcta"></div></div></div>
+      </div>
+      <div class="scene" id="scene-safety">
+        <div class="tag">WEATHER SAFETY <b>&bull; BE READY</b></div>
+        <div id="safewrap"><div><div id="safetitle">Weather Safety</div><div id="safesub"></div></div><div id="safecards" style="display:contents"></div></div>
       </div>
       <div class="scene" id="scene-sponsor">
         <div id="spwrap">
@@ -937,7 +1043,40 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-flights','scene-trains','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+/* COAST CHECK scenes — date-gated: they join the rotation only on/after
+   Monday, December 14, 2026 (America/Chicago), and only while that
+   edition's video is fresh (<36h old). Fed by coastcheck.json, written
+   by ~/workspace/publish_coastcheck.py after each briefing build. */
+const CC_SCENES=['scene-ccmorning','scene-ccevening'];
+let ccInfo={};
+let rotScenes=scenes.slice();
+function ccChicagoToday(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }catch(e){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); } }
+function ccGateOpen(){ return ccChicagoToday()>='2026-12-14'; }
+function ccFresh(ed){
+  const info=ccInfo[ed]; if(!info) return false;
+  let t=NaN;
+  if(info.published) t=Date.parse(info.published);
+  if(isNaN(t) && info.date) t=Date.parse(info.date+'T12:00:00');
+  if(isNaN(t)) return false;
+  const age=Date.now()-t;
+  return age>-3600000 && age<36*3600000;
+}
+function refreshRotScenes(){
+  const list=scenes.slice();
+  if(ccGateOpen()){
+    const add=[];
+    if(ccFresh('morning')) add.push('scene-ccmorning');
+    if(ccFresh('evening')) add.push('scene-ccevening');
+    if(add.length) list.splice(list.indexOf('scene-promo')+1, 0, ...add);
+  }
+  rotScenes=list;
+}
+async function loadCoastCheck(){
+  try{ const j=await (await fetch('coastcheck.json?t='+Date.now())).json(); if(j && typeof j==='object') ccInfo=j; }catch(e){}
+  refreshRotScenes();
+}
+loadCoastCheck(); setInterval(loadCoastCheck, 1800000);
 let rotIdx=1, alertAlt=false, alertVisit=0;
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
@@ -1015,17 +1154,27 @@ function playEnter(id){
 }
 const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82||c>=95) ? 'rain' : (c===71||c===73||c===75||c===77||c===85||c===86) ? 'snow' : 'cloud';
 function showScene(id){
-  scenes.concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
+  scenes.concat(CC_SCENES).concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _pv=$('promovid'); if(_pv && id!=='scene-promo') _pv.pause();
+  const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
+  const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-flights') flightsEnter(); else flightsLeave();
   if(id==='scene-marine') marineEnter();
   if(id==='scene-beaches') playEnter('scene-beaches');
   if(id==='scene-trains') trainsEnter(); else trainsLeave();
+  if(id==='scene-stocks') playEnter('scene-stocks');
+  if(id==='scene-skywatch') playEnter('scene-skywatch');
+  if(id==='scene-almanac') playEnter('scene-almanac');
+  if(id==='scene-casinos') playEnter('scene-casinos');
+  if(id==='scene-safety') safetyEnter();
+  if(id==='scene-evac') drawEvac();
   if(id==='scene-beacon') playEnter('scene-beacon');
   if(id==='scene-promo') promoEnter();
+  if(id==='scene-ccmorning') ccEnter('morning');
+  if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-map') mapEnter(); else mapLeave();
   if(id==='scene-cams') camsEnter(); else camsLeave();
@@ -1035,16 +1184,19 @@ function showScene(id){
      the 20s rotator from advancing until the scene's time is up */
   if(id==='scene-map') holdUntil=Date.now()+Math.max(0, mapSceneMs-20000);
   if(id==='scene-mardigras') holdUntil=Date.now()+Math.max(0, mgSceneMs-20000);
-  const _ri=scenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
+  const _ri=rotScenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
   if(id==='scene-sponsor') renderSponsorScene();
   if(id==='scene-history') renderHistory();
   if(id==='scene-countdown') tickCountdown();
 }
 setInterval(()=>{
+  refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
   alertAlt=false;
   if(Date.now()<holdUntil) return; /* a video scene is still playing */
-  showScene(scenes[rotIdx % scenes.length]);
+  let _nxt=rotScenes[rotIdx % rotScenes.length];
+  if(_nxt==='scene-shelter' && !shelterHasPet){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; }
+  showScene(_nxt);
 },20000);
 function renderAlertScene(){
   if(!severeAlerts.length) return;
@@ -1244,6 +1396,8 @@ const CITIES=[
 ];
 let cityWx={};
 let stockItems=[];
+let gasItems=[];
+let needsItems=[];
 let sportItems=[];
 let lotteryItems=[];
 async function loadSports(){
@@ -1274,8 +1428,17 @@ async function loadStocks(){
       const col=down?'#f87171':'#4ade80';
       return `📈 ${escW(i.label)} ${escW(i.value)} <span style="color:${col}">${arrow}${escW(String(i.change||'').replace(/^[+-]/,''))}</span>`;
     });
+    renderStocks(j);
   }catch(e){}
   loadWire();
+}
+function renderStocks(j){
+  const chCls=c=>String(c||'').trim().startsWith('-')?'dn':'up';
+  const chTxt=c=>{ const d=String(c||'').trim().startsWith('-'); return (d?'▼ ':'▲ ')+String(c||'').replace(/^[+-]/,''); };
+  $('stkidx').innerHTML=(j.items||[]).map((i,x)=>`<div class="stkcard" style="--i:${x}"><div class="sl">${escW(i.label)}</div><div class="sv">${escW(i.value)}</div><div class="sc ${chCls(i.change)}">${chTxt(i.change)}</div></div>`).join('');
+  $('stkgrid').innerHTML=(j.watchlist||[]).map((w,x)=>`<div class="stkcell" style="--i:${x}"><div class="ss">${escW(w.symbol)}</div><div class="sn">${escW(w.name)}</div><div class="sp">${escW(w.value)} <span class="sc2 ${chCls(w.change)}">${chTxt(w.change)}</span></div></div>`).join('');
+  const d=j.date?new Date(j.date+'T12:00:00'):null;
+  $('stkfoot').textContent='Closing prices as of '+(d?d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}):(j.date||''))+' — '+(j.source||'Yahoo Finance');
 }
 const escW=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
@@ -1424,9 +1587,11 @@ async function loadWire(){
     if(items.length) blocks.push('<b>◆ '+c.name+'</b>', ...items);
   });
   if(stockItems.length) blocks.push('<b>◆ MARKETS</b>', ...stockItems);
+  if(gasItems.length) blocks.push('<b>◆ GAS</b>', ...gasItems);
   if(sportItems.length) blocks.push('<b>◆ SPORTS</b>', ...sportItems);
   if(lotteryItems.length) blocks.push('<b>◆ LOTTERY</b>', ...lotteryItems);
   if(cityAlertItems.length) blocks.push('<b>◆ CITY ALERTS</b>', ...cityAlertItems);
+  if(needsItems.length) blocks.push('<b>◆ COAST NEEDS</b>', ...needsItems);
   if(closingItems.length) blocks.push('<b>◆ SCHOOL CLOSINGS</b>', ...closingItems);
   if(burnItems.length) blocks.push('<b>◆ BURN BAN</b>', ...burnItems);
   if(riverWireItems.length) blocks.push('<b>◆ RIVER WATCH</b>', ...riverWireItems);
@@ -2168,6 +2333,13 @@ async function loadHappenings(){
     if(nx){ const d=new Date(nx.departure+'T12:00:00');
       html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${nx.nights} nights</div></div><div><div class="htitle">🛳 ${camEsc(nx.ship)} sails from Mobile</div><div class="hvenue">${camEsc(nx.itinerary)} — the Coast's cruise port, about an hour east</div></div></div>`; }
   }catch(e){}
+  try{ const lj=await (await fetch('lights.json?t='+Date.now())).json();
+    const t3=new Date(); const tIso3=`${t3.getFullYear()}-${String(t3.getMonth()+1).padStart(2,'0')}-${String(t3.getDate()).padStart(2,'0')}`;
+    if(lj.season_end && tIso3<=lj.season_end && (lj.displays||[]).length){
+      const dl=lj.displays[0];
+      html+=`<div class="hap"><div class="hd"><div class="hdate">${camEsc(dl.dates)}</div><div class="htime">${camEsc(dl.hours||'')}</div></div><div><div class="htitle">🎄 ${camEsc(dl.name)}</div><div class="hvenue">${camEsc(dl.place||'')} — ${camEsc(dl.note||'')}</div></div></div>`;
+    }
+  }catch(e){}
   $('hapwrap').innerHTML=html;
 }
 /* Ship Island ferry: OFF AIR at Luke's direction (Dec 9, out of
@@ -2660,6 +2832,26 @@ async function loadPollQuestion(){
   }catch(e){}
 }
 loadPollQuestion(); setInterval(loadPollQuestion, 1800000);
+/* coast check videos — same treatment as the promo: from the top,
+   WITH SOUND, rotation holds for the video's real duration (~2 min).
+   The overlay card names the edition + its date from coastcheck.json. */
+function ccEnter(ed){
+  const v=$(ed==='morning'?'ccvidm':'ccvide'); if(!v) return;
+  const info=ccInfo[ed]||{};
+  const card=$(ed==='morning'?'cccardm':'cccarde');
+  if(card){
+    let lbl=(ed==='morning'?'MORNING':'EVENING')+' COAST CHECK';
+    if(info.date){ const d=new Date(info.date+'T12:00:00'); if(!isNaN(d)) lbl+=' \u2014 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase(); }
+    card.textContent=lbl;
+  }
+  if(v.error){ holdUntil=Date.now()+4000; return; } /* no playable file: don't sit on black */
+  try{ v.currentTime=0; }catch(e){}
+  const set=()=>{ holdUntil=Date.now()+(v.duration||120)*1000+700; };
+  if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata', set, { once:true });
+  v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+1200); };
+  v.muted=false; v.volume=1;
+  const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+}
 /* promo video — plays from the top on entry; the rotation holds
    until the video's real duration elapses */
 function promoEnter(){
@@ -2699,7 +2891,16 @@ function n0qURL(bbox, layer, W, H){
 }
 function radarLoop(imgId, bbox, W, H){
   const el=$(imgId); let frames=[], idx=0;
-  setInterval(()=>{ if(frames.length){ el.src=frames[idx%frames.length]; idx++; } }, 700);
+  /* crossfade between frames: a twin layer fades in over the current
+     one (frames are preloaded by build(), so the swap never waits on
+     the network) — no jump cuts, even 700ms cadence */
+  let twin=null, twinFront=false;
+  setInterval(()=>{ if(!frames.length) return;
+    const src=frames[idx%frames.length]; idx++;
+    if(!twin){ twin=el.cloneNode(); twin.removeAttribute('id'); twin.style.opacity='0'; el.parentNode.insertBefore(twin, el.nextSibling); }
+    const showEl=twinFront?el:twin, hideEl=twinFront?twin:el;
+    showEl.src=src; showEl.style.opacity='1'; hideEl.style.opacity='0'; twinFront=!twinFront;
+  }, 700);
   function useFallback(){
     const layers=['nexrad-n0q-m50m','nexrad-n0q-m45m','nexrad-n0q-m40m','nexrad-n0q-m35m','nexrad-n0q-m30m',
                   'nexrad-n0q-m25m','nexrad-n0q-m20m','nexrad-n0q-m15m','nexrad-n0q-m10m','nexrad-n0q-m05m','nexrad-n0q'];
@@ -2839,6 +3040,190 @@ async function loadFronts(){
 loadFronts(); setInterval(loadFronts, 1800000);
 /* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
 setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now(); }, 600000);
+
+/* =====================================================================
+   WEATHER SAFETY — maintained tips (not scraped), sets activate by
+   date: winter Dec–Feb, tornado season Mar–May, hurricane season
+   Jun–Nov (heat & cleanup safety rides along in the hurricane set).
+   Each visit shows the next 4 tips in the active set.
+   ===================================================================== */
+const SAFETY_SETS={
+ winter:{ title:'Winter on the Coast', tips:[
+   ['Protect the pipes','When a hard freeze is coming, let faucets drip, open the cabinet doors under sinks, and wrap outdoor pipes and spigots.'],
+   ['Space heaters need space','Keep space heaters at least three feet from anything that can burn — and turn them off when you leave the room or go to sleep.'],
+   ['Bring the pets inside','If it is too cold for you, it is too cold for them. Bring dogs and cats indoors on freeze nights.'],
+   ['Never heat with an oven','Never use a stove, oven, or grill to heat your home. Carbon monoxide builds up with no smell and no warning.'],
+   ['Bridges freeze first','Bridge decks and overpasses ice over before the road does. Slow down on cold mornings, especially before sunrise.'],
+   ['Check on your neighbors','Look in on elderly neighbors during a freeze and make sure everyone has working heat.'],
+ ]},
+ tornado:{ title:'Tornado Season on the Coast', tips:[
+   ['Know your safe room','An interior room on the lowest floor, away from windows — a bathroom or a closet works. Decide yours today.'],
+   ['A warning means act now','A tornado warning means one is happening or about to. Get to your safe place first — check your phone after.'],
+   ['Mobile home? Leave early','If you live in a mobile home, head for a sturdy building or shelter when a watch is issued. Do not wait for the warning.'],
+   ['Never shelter under an overpass','Driving? Get inside a sturdy building. An overpass is one of the most dangerous places in a tornado.'],
+   ['Shoes and a helmet help','Keep sturdy shoes and a bike helmet in your safe room — they protect against the debris that causes most injuries.'],
+   ['Keep warnings on','Make sure weather alerts can wake you: phone alerts on, weather radio plugged in with fresh batteries.'],
+ ]},
+ hurricane:{ title:'Hurricane Season on the Coast', tips:[
+   ['Know your zone','Know whether your home sits in an evacuation zone — and decide now where you would go. Family inland beats a shelter.'],
+   ['Seven days of supplies','Keep a week of water, food, medications, and pet supplies ready all season. Stores empty fast when a storm aims at the Coast.'],
+   ['Gas up early','When a storm enters the Gulf, fill your tank and get cash. Lines and outages come long before landfall.'],
+   ['When they say go, go','If officials order your zone out, leave early on the official routes — they are on this channel — and give contraflow time to work.'],
+   ['Generators stay outside','Run generators outdoors, at least twenty feet from windows. Carbon monoxide kills after every major storm.'],
+   ['Heat is a killer too','After a storm, pace yourself in the shade, drink water constantly, and check on neighbors — heat illness sneaks up during cleanup.'],
+ ]},
+};
+let safetyVisit=0;
+function safetyEnter(){
+  const sc=$('scene-safety'); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+  const m=new Date().getMonth()+1;
+  const key=(m===12||m<=2)?'winter':(m<=5?'tornado':'hurricane');
+  const set=SAFETY_SETS[key];
+  $('safetitle').textContent='Weather Safety — '+set.title;
+  $('safesub').textContent=key==='winter'?'Freeze nights happen here too — a little prep beats a burst pipe.':key==='tornado'?'Spring storms spin up fast on the Coast. Know your plan before the sirens.':'June through November — the plan you make now is the one that works.';
+  const n=set.tips.length, start=(safetyVisit*4)%n; safetyVisit++;
+  let html='';
+  for(let k=0;k<4;k++){ const t=set.tips[(start+k)%n];
+    html+=`<div class="safecard" style="--i:${k}"><div class="st">${escW(t[0])}</div><div class="sd">${escW(t[1])}</div></div>`; }
+  $('safecards').innerHTML=html;
+}
+/* =====================================================================
+   GAS — EIA weekly Gulf Coast (PADD 3) average (gas.json via
+   update_gas.py). Labeled as the regional average it is — never as
+   a Mississippi or per-station price.
+   ===================================================================== */
+async function loadGas(){
+  try{
+    const j=await (await fetch('gas.json?t='+Date.now())).json();
+    if(j && j.regular!=null){
+      const d=j.week_of?new Date(j.week_of+'T12:00:00'):null;
+      const wk=d?d.toLocaleDateString('en-US',{month:'long', day:'numeric'}):'';
+      gasItems=[`⛽ ${escW(j.label||'Gulf Coast average')} (EIA, week of ${wk}): Regular $${Number(j.regular).toFixed(3)} · Diesel $${Number(j.diesel).toFixed(3)}`];
+    }
+  }catch(e){}
+  loadWire();
+}
+loadGas(); setInterval(loadGas, 1800000);
+
+/* =====================================================================
+   SKY WATCH — skywatch.json (update_skywatch.py: CelesTrak TLE +
+   Skyfield ISS passes, IMO shower calendar, NOAA SWPC Kp)
+   ===================================================================== */
+async function loadSky(){
+  try{
+    const j=await (await fetch('skywatch.json?t='+Date.now())).json();
+    const ps=j.iss_passes||[];
+    $('skyiss').innerHTML='<h3>\u{1F6F0} SPACE STATION — VISIBLE PASSES</h3>'+(ps.length?ps.map(p=>
+      `<div class="skyrow"><b>${escW(p.date)} — brightest ${escW(p.max_time)}</b><br><span class="dim">rises ${escW(p.start)} · up to ${p.max_elev_deg}° high · about ${Math.round(p.duration_min)} minutes · travels ${escW(p.direction)} · brightness about magnitude ${p.mag_est} (estimated)</span></div>`).join('')
+      :'<div class="skyrow">No visible passes in the next few days — check back as new ones come around.</div>');
+    const mt=j.meteor||{};
+    $('skymet').innerHTML='<h3>\u2604 METEOR SHOWERS</h3>'+(mt.name
+      ?`<div class="skybig">${escW(mt.name)}</div><div class="skyrow">Peak nights: <b>${escW(mt.peak)}</b></div><div class="skyrow">Up to <b>${mt.zhr} meteors an hour</b> under dark skies at the peak</div><div class="skyrow"><b>${mt.nights_until} night${mt.nights_until===1?'':'s'}</b> to the peak — find a dark spot away from city lights</div>`
+      :'<div class="skyrow">Shower calendar unavailable.</div>');
+    const sw=j.space_weather||{};
+    const kpCls=v=>v>=5?'dn':(v>=4?'':'up');
+    $('skysw').innerHTML='<h3>\u{1F30C} SPACE WEATHER</h3>'+(sw.kp_now!=null
+      ?`<div class="skyrow">Planetary K-index right now: <b class="${kpCls(sw.kp_now)}" style="font-size:34px">${sw.kp_now}</b> <span class="dim">(0 = quiet, 9 = severe storm)</span></div>`+
+       (sw.forecast||[]).map(f=>{ const d=new Date(f.date+'T12:00:00'); return `<div class="skyrow">${d.toLocaleDateString('en-US',{weekday:'long'})} — up to <b>Kp ${f.max_kp}</b></div>`; }).join('')+
+       `<div class="skyrow">${escW(sw.aurora_note||'')}</div>`
+      :'<div class="skyrow">Space weather unavailable.</div>');
+  }catch(e){}
+}
+loadSky(); setInterval(loadSky, 1800000);
+
+/* =====================================================================
+   RIP CURRENTS — rip.json (update_rip.py, NWS Surf Zone Forecast).
+   NWS issues no Mississippi surf product in winter, so the bar
+   simply stays empty until a real product exists — nothing faked.
+   ===================================================================== */
+async function loadRip(){
+  try{
+    const j=await (await fetch('rip.json?t='+Date.now())).json();
+    const offs=j.offices||[];
+    if(offs.length){
+      const cls=r=>/high/i.test(r)?'riphi':(/moderate/i.test(r)?'ripmod':'riplo');
+      $('ripbar').innerHTML='\u{1F30A} Rip Current Risk — '+offs.map(o=>`${escW(o.area)}: <span class="${cls(o.risk||'')}">${escW(String(o.risk||'').toUpperCase())}</span>`).join(' &nbsp;·&nbsp; ');
+    }
+  }catch(e){}
+}
+loadRip(); setInterval(loadRip, 600000);
+/* =====================================================================
+   COAST NEEDS — needs.json (update_needs.py): blood drives when the
+   Red Cross listings are reachable + Feeding the Gulf Coast appeals.
+   Empty items = the Wire block stays off, honestly.
+   ===================================================================== */
+async function loadNeeds(){
+  try{
+    const j=await (await fetch('needs.json?t='+Date.now())).json();
+    needsItems=(j.items||[]).map(it=>{
+      const icon=it.type==='blood_drive'?'\u{1FA78}':'\u{1F96B}';
+      return icon+' '+escW(it.text||'')+(it.place?' — '+escW(it.place):'')+(it.date?' — '+escW(it.date):'');
+    });
+  }catch(e){}
+  loadWire();
+}
+loadNeeds(); setInterval(loadNeeds, 1800000);
+/* =====================================================================
+   SHELTER SPOTLIGHT — shelter.json feed (Jackson County Animal
+   Shelter adoptables). pet is null until a real feed exists; the
+   rotator skips this scene entirely while shelterHasPet is false.
+   ===================================================================== */
+let shelterHasPet=false;
+async function loadShelter(){
+  try{
+    const j=await (await fetch('shelter.json?t='+Date.now())).json();
+    const p=j.pet;
+    if(p && p.name){
+      shelterHasPet=true;
+      $('shelname').textContent=p.name;
+      if(p.photo_url) $('shelphoto').src=p.photo_url;
+      $('shelrows').innerHTML=
+        `<div class="shelrow"><b>${escW(p.species||'')}</b>${p.breed?' · '+escW(p.breed):''}${p.age?' · '+escW(p.age):''}${p.sex?' · '+escW(p.sex):''}</div>`+
+        (p.blurb?`<div class="shelrow">${escW(p.blurb)}</div>`:'')+
+        `<div class="shelrow">Waiting at <b>${escW(j.shelter||'Jackson County Animal Shelter')}</b>, Gautier</div>`;
+      $('shelcta').textContent='Adopt, do not shop — ask for '+p.name+' at the shelter desk';
+    }
+  }catch(e){}
+}
+loadShelter(); setInterval(loadShelter, 1800000);
+
+/* =====================================================================
+   EVACUATION ROUTES — evac.json (build_evac.py: MDOT/MEMA published
+   corridors, geometry routed along the named highways via OSRM and
+   name-verified). Drawn on the same Esri basemap stack as the radar
+   scenes, projected with the scene's own bbox.
+   ===================================================================== */
+const EVAC_BBOX=[-90.75,29.95,-88.05,31.55];
+const EVAC_COL={'I-10':'#f0433a','I-59':'#f0433a','US-49':'#f5b921','US-90':'#f5b921','US-98':'#f5b921','MS-63':'#38bdf8','MS-67':'#38bdf8'};
+let EVAC=null;
+async function loadEvac(){
+  try{ EVAC=await (await fetch('evac.json?t='+Date.now())).json(); drawEvac(); }catch(e){}
+}
+function drawEvac(){
+  const cv=$('evaccv'); if(!cv || !EVAC) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  for(const r of (EVAC.routes||[])){
+    const pts=r.path.map(p=>fProject(p[0], p[1], EVAC_BBOX, W, H));
+    const col=EVAC_COL[r.short]||'#e6f0fa';
+    ctx.beginPath(); pts.forEach((p,i)=>{ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    ctx.lineWidth=9; ctx.strokeStyle='rgba(3,8,18,.65)'; ctx.stroke();
+    ctx.lineWidth=4.6; ctx.strokeStyle=col; ctx.stroke();
+    const mid=pts[Math.floor(pts.length/2)];
+    ctx.font='800 25px system-ui, sans-serif'; ctx.textAlign='center';
+    const tw=ctx.measureText(r.short).width+22;
+    ctx.fillStyle='rgba(4,10,20,.88)';
+    ctx.beginPath(); ctx.roundRect(mid[0]-tw/2, mid[1]-38, tw, 34, 8); ctx.fill();
+    ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.fillText(r.short, mid[0], mid[1]-14);
+  }
+  $('evacbar').innerHTML='<b>OFFICIAL EVACUATION CORRIDORS</b> — '+
+    (EVAC.routes||[]).map(r=>`<b>${escW(r.short)}</b> ${escW(r.dir)}`).join(' · ')+
+    '<br>When an evacuation is ordered, leave early. Contraflow can reverse lanes on the interstates — follow MDOT and law-enforcement instructions.';
+}
+loadEvac(); setInterval(loadEvac, 1800000);
 </script>
 </body>
 </html>

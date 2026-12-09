@@ -1,0 +1,58 @@
+{
+ "generated": "2026-12-09T05:12:06-06:00",
+ "iss_passes": [
+  {
+   "date": "Wed Dec 9",
+   "start": "6:33 AM",
+   "max_time": "6:37 AM",
+   "max_elev_deg": 77,
+   "duration_min": 6.7,
+   "direction": "SW → NE",
+   "mag_est": -2.9
+  },
+  {
+   "date": "Thu Dec 10",
+   "start": "5:45 AM",
+   "max_time": "5:48 AM",
+   "max_elev_deg": 35,
+   "duration_min": 6.2,
+   "direction": "SSW → ENE",
+   "mag_est": -1.0
+  },
+  {
+   "date": "Fri Dec 11",
+   "start": "6:34 AM",
+   "max_time": "6:37 AM",
+   "max_elev_deg": 28,
+   "duration_min": 5.9,
+   "direction": "WSW → NNE",
+   "mag_est": -2.4
+  }
+ ],
+ "meteor": {
+  "name": "Geminids",
+  "peak": "Dec 13–14, 2026",
+  "zhr": 150,
+  "nights_until": 4
+ },
+ "space_weather": {
+  "kp_now": 1.33,
+  "forecast": [
+   {
+    "date": "2026-12-10",
+    "max_kp": 2.67
+   },
+   {
+    "date": "2026-12-11",
+    "max_kp": 1.67
+   },
+   {
+    "date": "2026-12-12",
+    "max_kp": 1.67
+   }
+  ],
+  "aurora_flag": false,
+  "aurora_note": "No aurora expected on the Mississippi Gulf Coast — visibility here generally needs Kp 7 or higher."
+ },
+ "sources": "CelesTrak TLE + Skyfield · IMO shower calendar · NOAA SWPC"
+}
