@@ -130,7 +130,8 @@
   .buoyrow span:first-child { overflow:hidden; text-overflow:ellipsis; padding-right:10px; }
   .rvchip.warn .rvv { color:#f5b921; }
   /* fishing report / seasons panels */
-  .frrow { font-size:23px; padding:9px 0; border-bottom:1px solid rgba(159,194,232,.15); color:#eaf2fb; line-height:1.35; }
+  .frrow { font-size:21px; padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); color:#eaf2fb; line-height:1.35; }
+  #fishbuoy .mrrow { font-size:24px; padding:6px 0; }
   .frrow b { color:#fff; }
   .frrow .frtag { color:#f5b921; font-weight:700; }
   .frnote { font-size:19px; color:#9fc2e8; margin-top:10px; line-height:1.4; }
@@ -1132,7 +1133,7 @@ async function loadMarine(){
         `<div class="tncell"><div class="k">Next high</div><div class="v">${nextHigh?fmtClock(nextHigh.t):'\u2014'}</div></div>`+
         `<div class="tncell"><div class="k">Next low</div><div class="v">${nextLow?fmtClock(nextLow.t):'\u2014'}</div></div>`+
         `<div class="tncell hot"><div class="k">Next tide in</div><div class="v" id="tidecd">${cd}</div></div>`+
-        `<div class="tncell"><div class="k">Range today</div><div class="v">${range}</div></div>`;
+        `<div class="tncell"><div class="k">Range</div><div class="v">${range}</div></div>`;
       try{
         const ou=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=GulfXTV&date=latest&datum=MLLW&station=8747437&time_zone=lst_ldt&units=english&format=json`;
         const oj=await (await fetch(ou)).json();
@@ -1598,13 +1599,13 @@ async function loadFishingReport(){
   try{
     const j=await (await fetch('fishing.json?t='+Date.now())).json();
     let html='';
-    (j.current_notices||[]).slice(0,3).forEach(n=>{
+    (j.current_notices||[]).slice(0,2).forEach(n=>{
       html+=`<div class="frrow"><span class="frtag">${escW(n.scope||'')} ${escW(n.status||'')}</span> — <b>${escW(n.species||'')}</b> · ${escW(n.date||'')}</div>`;
     });
     const sn=seasonNow();
     const items=((j.seasonal_guidance||{}).items||[]);
     const inSeason=items.filter(x=>new RegExp(sn,'i').test(x.season||''));
-    const show=(inSeason.length?inSeason:items).slice(0,4);
+    const show=(inSeason.length?inSeason:items).slice(0,3);
     if(show.length) html+=show.map(x=>`<div class="frrow"><b>${escW(x.species)}</b> — ${escW(x.season||'')} · ${escW(x.area||'')}</div>`).join('');
     html+=`<div class="frnote">Notices: Mississippi DMR (dmr.ms.gov) · Seasonal guidance: MS DMR Saltwater Fish ID Booklet</div>`;
     if($('fishrep')) $('fishrep').innerHTML=html;
