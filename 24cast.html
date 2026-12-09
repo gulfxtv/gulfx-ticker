@@ -86,7 +86,7 @@
   #morechip { position:absolute; right:26px; bottom:78px; z-index:6; display:none; background:rgba(125,19,13,.92);
               color:#fff; font-size:20px; font-weight:800; letter-spacing:1px; border-radius:10px; padding:9px 15px; }
   #map3d .maplibregl-canvas { outline:none; }
-  #maplabel { position:absolute; left:28px; bottom:26px; z-index:5; background:rgba(4,12,24,.85); border-left:6px solid #38bdf8;
+  #maplabel { position:absolute; left:28px; bottom:88px; z-index:5; background:rgba(4,12,24,.85); border-left:6px solid #38bdf8;
               padding:12px 22px; font-size:30px; font-weight:800; letter-spacing:2px; color:#fff; }
   #maplabel b { color:#38bdf8; }
   #maplegend { position:absolute; right:24px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-radius:12px;
@@ -262,8 +262,8 @@
   #trwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
   #trmain { display:flex; gap:20px; flex:1; min-height:0; }
-  #trmain #trgrid { display:flex; flex-direction:column; gap:14px; flex:1; min-height:0; }
-  #trmain .trcard { flex:1; }
+  #trmain #trgrid { display:grid; grid-template-rows:repeat(4, 1fr); gap:14px; flex:1; min-height:0; }
+  #trmain .trcard { min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
   #trmapwrap { flex:1.3; position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(159,194,232,.25); background:#0a1524; min-height:0; }
   #trmap3d { position:absolute; inset:0; }
   #trmapstat { position:absolute; left:16px; bottom:14px; z-index:3; background:rgba(5,10,18,.88); border:1px solid rgba(159,194,232,.4); border-left:6px solid #38bdf8; border-radius:10px; padding:10px 16px; font-size:22px; font-weight:800; color:#fff; max-width:92%; }
@@ -277,16 +277,16 @@
   .trroute { font-size:24px; color:#9fc2e8; }
   .trlive { margin-left:auto; font-size:19px; font-weight:800; color:#4ade80; }
   .trlive.sched { color:#8fb8e8; }
-  .trstops { margin-top:12px; font-size:23px; color:#eaf2fb; line-height:1.5; }
+  .trstops { margin-top:10px; font-size:23px; color:#eaf2fb; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .trstops b { color:#f5b921; font-weight:700; }
-  .trtimes { margin-top:8px; font-size:20px; color:#9fc2e8; }
+  .trtimes { margin-top:8px; font-size:20px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #trfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
   #scene-trains.play .trcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
   /* flights scene */
   #flwrap { padding:78px 40px 24px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #flmain { display:flex; gap:18px; flex:1; min-height:0; }
   #flgrid { display:flex; flex-direction:column; gap:10px; flex:1; min-width:0; overflow:hidden; }
-  #flgrid .flcard { flex:1 1 0; min-height:0; overflow:hidden; }
+  #flgrid .flcard { flex:1 1 0; min-height:0; overflow:hidden; padding:10px 20px; }
   .flcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:12px 20px; display:flex; flex-direction:row; align-items:center; gap:20px; }
   .flcard .code { font-size:64px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1; }
   .flcard .city { font-size:25px; color:#9fc2e8; margin-top:8px; }
@@ -302,6 +302,8 @@
   #flgrid .flcard .city { font-size:20px; margin-top:6px; }
   #flgrid .flcard .stat { margin-top:3px; font-size:20px; }
   #flgrid .flcard .reason { font-size:16.5px; line-height:1.18; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .flmid { flex:1; min-width:0; }
+  #flgrid .flcard .flmid .stat { margin-top:0; }
   .flside { margin-left:auto; text-align:right; display:flex; flex-direction:column; gap:6px; justify-content:center; min-width:0; }
   .flside > div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:350px; }
   .fldrive { font-size:21px; color:#eaf2fb; font-weight:700; }
@@ -1508,7 +1510,7 @@ function initMap(){
   if(map3d || !window.maplibregl) return;
   map3d=new maplibregl.Map({ container:'map3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:[-89.09,30.36], zoom:10.8, pitch:45, bearing:0,
-    attributionControl:false, interactive:false, fadeDuration:0 });
+    attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   map3d.on('load', ()=>{ mapReady=true;
     if(map3d.getLayer('building-3d')) map3d.setLayoutProperty('building-3d','visibility','visible');
     map3d.on('move', ()=>{ try{ positionIncPops(); }catch(e){} });
@@ -1555,6 +1557,21 @@ let MAP_ALERTS=[], mapRegional=true, mapCenter=[-89.15,30.72];
    sentence, trimmed \u2014 never invented). Regional leg shows all
    (cap 8, worst first, rest in the +N MORE chip); city legs show
    the incidents near the current stop (cap 4). */
+/* Luke (Dec 9): spell out words in incident text — no abbreviations
+   (BOTH DIRS -> Both Directions, WB -> Westbound, St -> Street...).
+   Road shields (I-10, US 49, MS 26) keep their standard form. */
+function expandText(s){
+  if(!s) return s;
+  s=String(s).replace(/Bay St\. Louis/g, 'BAYSTLTOKEN');
+  s=s.replace(/\bBOTH DIRS\b/g,'Both Directions')
+     .replace(/\bWB\b/g,'Westbound').replace(/\bEB\b/g,'Eastbound')
+     .replace(/\bNB\b/g,'Northbound').replace(/\bSB\b/g,'Southbound')
+     .replace(/\bHwy\b/g,'Highway')
+     .replace(/\bSt\b\.?/g,'Street').replace(/\bAve\b\.?/g,'Avenue')
+     .replace(/\bBlvd\b\.?/g,'Boulevard').replace(/\bRd\b\.?/g,'Road')
+     .replace(/\bDr\b\.?/g,'Drive').replace(/\bLn\b\.?/g,'Lane');
+  return s.replace(/BAYSTLTOKEN/g, 'Bay St. Louis');
+}
 function incidentLabel(a){
   const txt=((a.title||'')+' '+(a.detail||'')).toLowerCase();
   let city=null;
@@ -1601,9 +1618,9 @@ function updateIncPopups(){
   for(const a of show){
     const L=incidentLabel(a);
     const el=document.createElement('div'); el.className='incpop';
-    el.innerHTML=`<div class="ip-head" style="border-color:${L.sev}">${escW(L.head)}</div><div class="ip-what">${escW(L.what)}</div>`;
+    el.innerHTML=`<div class="ip-head" style="border-color:${L.sev}">${escW(expandText(L.head))}</div><div class="ip-what">${escW(expandText(L.what))}</div>`;
     wrap.appendChild(el);
-    incPops.push({ el, lat:a.lat, lon:a.lon });
+    incPops.push({ el, lat:a.lat, lon:a.lon, a });
   }
   positionIncPops();
   if(hidden>0 && chip){ chip.textContent='+'+hidden+' MORE'; chip.style.display='block'; }
@@ -1617,6 +1634,7 @@ function positionIncPops(){
   const cv=map3d.getCanvas(); const W=cv.clientWidth, H=cv.clientHeight;
   if(!W || !H) return;
   for(const p of incPops){
+    if(window._bigA && p.a===window._bigA){ p.el.style.display='none'; continue; }
     const pt=map3d.project([p.lon, p.lat]);
     const el=p.el, cw=el.offsetWidth||302, ch=el.offsetHeight||92;
     if(pt.x<-30 || pt.x>W+30 || pt.y<-30 || pt.y>H+30){ el.style.display='none'; continue; }
@@ -1632,15 +1650,21 @@ function positionIncPops(){
    MDOT publishes no public speed/flow layer we could reach (their
    ArcGIS hosts don't resolve publicly), so this is impact, never
    measured speed; the on-screen chip says exactly that. */
-const CORRIDORS=[
-  { name:'I-10', re:/^I-10\b/,  by:'lon' }, { name:'US 90', re:/^US 90\b/, by:'lon' },
-  { name:'I-110', re:/^I-110\b/, by:'lon' }, { name:'US 49', re:/^US 49\b/, by:'lat' },
-  { name:'MS 605', re:/^MS 605\b/, by:'lat' }
+/* Corridor lines follow the tour's highways end to end (Luke,
+   Dec 9): each highway is routed via OSRM through its city
+   waypoints, so the line follows the real road and forms a
+   complete connected set — colored per stretch by the worst
+   incident ON that highway near the stretch (green = clear).
+   Never straight chords across blocks or water. */
+const HIGHWAYS=[
+  { name:'I-10',  via:[[-88.40,30.42],[-88.55,30.36],[-88.83,30.41],[-89.09,30.37],[-89.33,30.31],[-89.62,30.30],[-89.80,30.28]] },
+  { name:'I-110', via:[[-88.895,30.405],[-88.895,30.447]] },
+  { name:'I-59',  via:[[-89.80,30.28],[-89.68,30.53],[-89.53,30.84],[-89.35,31.10],[-89.29,31.33]] },
+  { name:'US 90', via:[[-88.42,30.40],[-88.56,30.35],[-88.83,30.40],[-89.02,30.39],[-89.09,30.35],[-89.25,30.32],[-89.33,30.31],[-89.45,30.30]] },
+  { name:'US 49', via:[[-89.09,30.37],[-89.12,30.60],[-89.14,30.86],[-89.25,31.10],[-89.29,31.33]] },
+  { name:'US 98', via:[[-89.29,31.33],[-88.95,31.05],[-88.59,30.93],[-88.35,30.70],[-88.20,30.55]] },
+  { name:'MS 26', via:[[-89.68,30.53],[-89.53,30.84],[-89.14,30.86],[-88.59,30.93]] }
 ];
-/* corridor geometry comes from OSRM routing along the actual road
-   through the corridor's anchor points (camera sites on the road;
-   US 49 also anchors on Wiggins + Hattiesburg so the line runs the
-   full inland road) — never straight chords across blocks or water */
 const FLOW_CACHE={};
 async function corridorGeo(name, pts){
   const key=name+'|'+pts.map(p=>p.map(x=>x.toFixed(3)).join(',')).join(';');
@@ -1663,21 +1687,16 @@ function sliceGeo(geo, a, b){
 }
 async function buildFlow(alerts){
   if(!map3d || !mapReady) return;
-  const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon,
-    sev:/clos|blocked|shut|major/i.test((a.title||'')+' '+(a.detail||'')) ? 'red' : 'yellow' }));
+  const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon, road:(a.road||'').trim(),
+    sev:(a.impact==='Closed'||a.impact==='High'||/clos|blocked|shut/i.test((a.title||'')+' '+(a.detail||''))) ? 'red' : 'yellow' }));
   const feats=[];
-  for(const cd of CORRIDORS){
-    let pts=CAMS_GEO.filter(g=>cd.re.test(g.title)).map(g=>[g.lon,g.lat]);
-    if(cd.name==='US 49') pts=pts.concat([[-89.1359,30.8585],[-89.2903,31.3271]]);
-    pts.sort((a,b)=> cd.by==='lon' ? a[0]-b[0] : a[1]-b[1]);
-    pts=pts.filter((p,i)=> i===0 || Math.abs(p[0]-pts[i-1][0])+Math.abs(p[1]-pts[i-1][1])>0.004);
-    if(pts.length<2) continue;
-    const geo=await corridorGeo(cd.name, pts);
-    for(let i=0;i<pts.length-1;i++){
-      const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2;
+  for(const hw of HIGHWAYS){
+    const geo=await corridorGeo(hw.name, hw.via);
+    for(let i=0;i<hw.via.length-1;i++){
+      const mx=(hw.via[i][0]+hw.via[i+1][0])/2, my=(hw.via[i][1]+hw.via[i+1][1])/2;
       let sev='green';
-      for(const a of incs){ if(Math.abs(a.lon-mx)<0.035 && Math.abs(a.lat-my)<0.035){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
-      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, pts[i], pts[i+1]) }, properties:{ sev } });
+      for(const a of incs){ if(a.road===hw.name && Math.abs(a.lon-mx)<0.10 && Math.abs(a.lat-my)<0.10){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
+      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, hw.via[i], hw.via[i+1]) }, properties:{ sev } });
     }
   }
   const src=map3d.getSource('flow'); if(src) src.setData({ type:'FeatureCollection', features:feats });
@@ -1731,6 +1750,10 @@ function buildTourPlan(){
     let j=-1; for(let i=plan.length-1;i>=0;i--){ if(plan[i].type==='incident'){ j=i; break; } }
     if(j<0) break; tourExtra++; total-=plan[j].ms; plan.splice(j,1);
   }
+  /* Luke (Dec 9): the scene OPENS on the first incident — move the
+     first incident leg to the front; the rest of the tour follows. */
+  const fi=plan.findIndex(l=>l.type==='incident');
+  if(fi>0){ const first=plan.splice(fi,1)[0]; plan.unshift(first); }
   tourPlan=plan; mapSceneMs=Math.max(30000, total);
 }
 function incWhatLong(a){
@@ -1740,18 +1763,23 @@ function incWhatLong(a){
   return (a.lanes||'').replace(/\s+(Both Directions|Westbound|Eastbound|Northbound|Southbound)\s*$/i,'').trim() || a.impact || '';
 }
 function showIncBig(a, n, m){
+  window._bigA=a; try{ positionIncPops(); }catch(e){}
   const L=incidentLabel(a); const el=$('incbig'); if(!el) return;
   el.style.borderTopColor=L.sev;
   el.innerHTML=`<div class="ib-kick">\u26A0 INCIDENT STOP ${n} OF ${m}</div>`+
-    `<div class="ib-head">${escW(L.head)}</div>`+
-    `<div class="ib-what">${escW(incWhatLong(a))}</div>`;
+    `<div class="ib-head">${escW(expandText(L.head))}</div>`+
+    `<div class="ib-what">${escW(expandText(incWhatLong(a)))}</div>`;
   el.classList.add('on');
 }
 function hideIncBig(){
+  window._bigA=null; try{ positionIncPops(); }catch(e){}
   if(incBigTimer){ clearTimeout(incBigTimer); incBigTimer=null; }
   const el=$('incbig'); if(el) el.classList.remove('on');
 }
-function mapFly(){ tourIdx=0; buildTourPlan(); runTourLeg(); }
+function mapFly(){ tourIdx=0; buildTourPlan();
+  const l0=tourPlan[0];
+  if(l0 && l0.type==='incident' && map3d) map3d.jumpTo({ center:[l0.a.lon, l0.a.lat], zoom:14.8, pitch:55, bearing:0 });
+  runTourLeg(); }
 function runTourLeg(){
   if(!mapActive || !map3d || !mapReady) return;
   if(!tourPlan.length) buildTourPlan();
@@ -1776,7 +1804,7 @@ function runTourLeg(){
     stopPulse(); mapRegional=false; mapCenter=[leg.a.lon, leg.a.lat];
     try{ updateIncPopups(); }catch(e){}
     const L=incidentLabel(leg.a);
-    $('maplabel').innerHTML='\u26A0 '+escW(L.head);
+    $('maplabel').innerHTML='\u26A0 '+escW(expandText(L.head));
     map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:55, bearing:0, duration:4600, essential:true });
     scheduleSwing(4900, 1100);
     const upto=tourPlan.slice(0, tourPlan.indexOf(leg)+1).filter(x=>x.type==='incident').length;
@@ -1948,7 +1976,7 @@ function initTrMap(){
   const el=$('trmap3d'); if(!el) return;
   trMap=new maplibregl.Map({ container:'trmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:[-89.1,30.35], zoom:8.2, pitch:38, bearing:0,
-    attributionControl:false, interactive:false, fadeDuration:0 });
+    attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   trMap.on('load', ()=>{ trMapReady=true;
     if(trMap.getLayer('building-3d')) trMap.setLayoutProperty('building-3d','visibility','visible');
     trMap.addSource('rail',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:RAIL.route } } });
@@ -2153,7 +2181,7 @@ function initMgMap(){
   mgCalc=mgRouteCalcs(MG_ROUTE.routeGeo);
   mgMap=new maplibregl.Map({ container:'mgmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:mgCalc.center, zoom:14, pitch:45, bearing:0,
-    attributionControl:false, interactive:false, fadeDuration:0 });
+    attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   mgMap.on('load', ()=>{ mgMapReady=true;
     if(mgMap.getLayer('building-3d')) mgMap.setLayoutProperty('building-3d','visibility','visible');
     mgMap.addSource('mgroute',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:MG_ROUTE.routeGeo } } });
@@ -2305,8 +2333,8 @@ function renderFlights(data){
       const cor=corridorFor(a.code);
       const inc=cor.found ? (cor.found.title.length>64 ? cor.found.title.slice(0,61)+'…' : cor.found.title) : '';
       const warn=a.delayed || !!cor.found;
-      return `<div class="flcard${a.delayed?' delayed':''}" style="--i:${i}"><div class="flmain2"><div class="code">${escW(a.code)}</div><div class="city">${escW(a.city||'')}</div>`+
-      (a.delayed
+      return `<div class="flcard${a.delayed?' delayed':''}" style="--i:${i}"><div class="flmain2"><div class="code">${escW(a.code)}</div><div class="city">${escW(a.city||'')}</div></div>`+
+      `<div class="flmid">`+(a.delayed
         ? `<div class="stat bad">DELAYED${a.avgDelay?' ~'+escW(a.avgDelay):''}</div>${a.reason?`<div class="reason">${escW(a.reason)}</div>`:''}`
         : `<div class="stat ok">✓ NO DELAYS REPORTED</div>`)+`</div>`+
       `<div class="flside"><div class="fldrive">🚗 ${apt.drive||''} typical drive from Gulfport</div>`+
@@ -2328,7 +2356,7 @@ function initFlMap(){
   if(flMap || !window.maplibregl) return;
   flMap=new maplibregl.Map({ container:'flmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:[-88.75,31.02], zoom:6.55, pitch:28, bearing:0,
-    attributionControl:false, interactive:false, fadeDuration:0 });
+    attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   flMap.on('load', ()=>{ flMapReady=true;
     const g={ lon:-89.07, lat:30.41 };
     const feats=Object.keys(APT).filter(c=>c!=='GPT').map(c=>({ type:'Feature',
