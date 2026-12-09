@@ -27,7 +27,7 @@
   .scene .tag { position:absolute; left:28px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-left:6px solid #f5b921;
                 padding:10px 20px; font-size:27px; font-weight:700; letter-spacing:2px; color:#fff; }
   .scene .tag b { color:#f5b921; }
-  #radarimg, #natimg, #satimg { width:100%; height:100%; object-fit:cover; }
+  #radarimg, #natimg, #regimg, #satimg { width:100%; height:100%; object-fit:cover; }
   /* traffic scene — one live MDOT camera, full-bleed */
   #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
   #camshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:54px 30px 0;
@@ -220,6 +220,10 @@
       <div class="scene" id="scene-national">
         <div class="tag">NATIONAL RADAR <b>&bull; UNITED STATES</b></div>
         <img id="natimg" src="https://radar.weather.gov/ridge/standard/CONUS_loop.gif" alt="National radar">
+      </div>
+      <div class="scene" id="scene-regional">
+        <div class="tag">REGIONAL RADAR <b>&bull; THE SOUTH</b></div>
+        <img id="regimg" src="https://radar.weather.gov/ridge/standard/SOUTHEAST_loop.gif" alt="Regional radar — Southeast">
       </div>
       <div class="scene" id="scene-satellite">
         <div class="tag">SATELLITE <b>&bull; GOES EAST — GULF OF MEXICO</b></div>
@@ -419,7 +423,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-fishing','scene-model','scene-happenings','scene-poll','scene-history','scene-countdown','scene-traffic','scene-map','scene-flights','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-fishing','scene-model','scene-happenings','scene-poll','scene-history','scene-countdown','scene-traffic','scene-map','scene-flights','scene-sponsor'];
 let rotIdx=1, alertAlt=false, alertVisit=0;
 function showScene(id){
   scenes.concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
@@ -847,7 +851,13 @@ async function refreshMapIncidents(){
 /* wide regional leg — every 4th leg zooms out to all of south
    Mississippi with incident pins pulsing; held ~12s, then the tour
    resumes where it left off */
-let tourLeg=0, pulseTimer=null;
+let tourLeg=0, pulseTimer=null, swingTimer=null, swingSign=1;
+function scheduleSwing(delayMs, durMs){
+  if(swingTimer){ clearTimeout(swingTimer); swingTimer=null; }
+  const target=35*swingSign; swingSign*=-1; /* alternate direction every leg */
+  swingTimer=setTimeout(()=>{ if(mapActive && map3d && mapReady)
+    map3d.easeTo({ bearing:target, duration:durMs, essential:true }); }, delayMs);
+}
 function startPulse(){
   stopPulse(); let t0=Date.now();
   pulseTimer=setInterval(()=>{ if(!map3d || !mapReady || !map3d.getLayer('incs-pulse')) return;
@@ -863,6 +873,7 @@ function mapFly(){
   if(tourLeg % 4 === 0){
     $('maplabel').innerHTML='REGIONAL TRAFFIC';
     map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:7000, essential:true });
+    scheduleSwing(7200, 4600);
     startPulse();
     refreshMapIncidents().then(()=>{ if(mapActive)
       $('maplabel').innerHTML = mapIncCount>0
@@ -874,7 +885,8 @@ function mapFly(){
   stopPulse();
   const h=HOTSPOTS[mapSpot % HOTSPOTS.length]; mapSpot++;
   $('maplabel').innerHTML=h.name;
-  map3d.flyTo({ center:h.c, zoom:h.z, pitch:h.pitch, bearing:(mapSpot*24)%360, duration:6500, essential:true });
+  map3d.flyTo({ center:h.c, zoom:h.z, pitch:h.pitch, bearing:0, duration:6500, essential:true });
+  scheduleSwing(6700, 3600);
   mapTimer=setTimeout(mapFly, 10500);
 }
 function mapEnter(){
@@ -885,6 +897,7 @@ function mapEnter(){
 }
 function mapLeave(){
   mapActive=false; stopPulse();
+  if(swingTimer){ clearTimeout(swingTimer); swingTimer=null; }
   if(mapTimer){ clearTimeout(mapTimer); mapTimer=null; }
   if(map3d) map3d.stop();
 }
@@ -1054,6 +1067,8 @@ renderFlights(FLIGHTS_BUILTIN); loadFlights(); setInterval(loadFlights, 300000);
 setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
 /* national radar refresh */
 setInterval(()=>{ $('natimg').src='https://radar.weather.gov/ridge/standard/CONUS_loop.gif?t='+Date.now(); }, 300000);
+/* regional radar refresh (NWS Southeast sector loop) */
+setInterval(()=>{ $('regimg').src='https://radar.weather.gov/ridge/standard/SOUTHEAST_loop.gif?t='+Date.now(); }, 300000);
 /* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
 setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now(); }, 600000);
 </script>
