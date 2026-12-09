@@ -60,14 +60,8 @@
   #camcount { font-size:21px; font-weight:700; letter-spacing:3px; color:#f5b921; }
   #camstatus { font-size:21px; font-weight:700; letter-spacing:2px; color:#7fe2a0; }
   #camstatus.connecting { color:#f5b921; }
-  #incidents { margin:14px -30px 0; background:rgba(125,19,13,.85); border-top:3px solid #ff5347;
-               display:flex; align-items:stretch; overflow:hidden; }
-  #incidents.ok { background:rgba(6,32,20,.85); border-top-color:#22c55e; }
-  #incidents .inctag { font-size:22px; font-weight:800; letter-spacing:1px; color:#ffd9d4; white-space:nowrap;
-                       display:flex; align-items:center; padding:11px 18px 11px 30px; }
-  #incidents.ok .inctag { color:#7fe2a0; }
-  #incwin { flex:1; overflow:hidden; position:relative; display:flex; align-items:center; }
-  #inctrack { white-space:nowrap; font-size:24px; color:#fff; position:absolute; will-change:transform; }
+  /* incidents strip REMOVED (Luke's merge): incidents live only in
+     the Coast Wire crawl — the camera scene is all camera now */
   /* 3D traffic map scene */
   #scene-map { background:#071426; }
   #map3d { position:absolute; inset:0; background:#0a1e38; }
@@ -121,8 +115,8 @@
   .hap .htime { font-size:21px; color:#9fc2e8; }
   .hap .htitle { font-size:31px; font-weight:700; color:#fff; line-height:1.2; }
   .hap .hvenue { font-size:23px; color:#cfe2f5; }
-  #hapheadline { background:rgba(245,185,33,.12); border:1px solid rgba(245,185,33,.45); border-radius:12px; padding:18px 24px; font-size:29px; color:#fff; }
-  #hapheadline b { color:#f5b921; letter-spacing:1px; }
+  /* events fill the board evenly (no headline block anymore) */
+  #hapwrap .hap { flex:1 1 0; }
   /* poll scene */
   /* poll scene — website link card (no embed; drives viewers to vote
      on gulfxtv.com). Question text is read from poll.html's
@@ -478,7 +472,6 @@
         <div id="camshade">
           <div id="camname">—</div>
           <div id="cammeta"><span id="camcount">CAM — OF —</span><span id="camstatus" class="connecting">CONNECTING…</span></div>
-          <div id="incidents" class="ok"><span class="inctag">COAST INCIDENTS</span><div id="incwin"><div id="inctrack">Loading…</div></div></div>
         </div>
       </div>
       <div class="scene" id="scene-map">
@@ -811,7 +804,7 @@ function buildTideCurve(evs, prev, next, hNow){
 setInterval(()=>{
   const now=new Date();
   if(TIDE_NEXT){ const cdEl=$('tidecd');
-    if(cdEl){ let s=Math.max(0, Math.floor((TIDE_NEXT-now)/1000));
+    if(cdEl){ let s=Math.max(0, Math.floor((TIDE_NEXT.t-now)/1000));
       cdEl.textContent=Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); } }
   if(TIDE_CTX){ const h=tideHeightAt(TIDE_CTX.evs, now); const dot=$('tidenowdot');
     if(h!=null && dot){ dot.setAttribute('cx', ((now-TIDE_CTX.t0)/(TIDE_CTX.t1-TIDE_CTX.t0)*460).toFixed(1));
@@ -1078,40 +1071,8 @@ function showCam(){
     v.play().catch(()=>{});
   } else { camFail(gen); }
 }
-function trafficEnter(){ camActive=true; camFails=0; showCam(); loadIncidents(); }
+function trafficEnter(){ camActive=true; camFails=0; showCam(); }
 function trafficLeave(){ if(!camActive) return; camActive=false; camTeardown(); }
-/* incidents strip — current MDOT Coast alerts from traffic-data.json,
-   scrolled as a seamless marquee (same approach as the Coast Wire) */
-let incAnim=null;
-function stopIncidents(){ if(incAnim){ cancelAnimationFrame(incAnim); incAnim=null; } }
-function startIncidents(items){
-  stopIncidents();
-  const track=$('inctrack');
-  let seq=items.map(t=>`<span>${camEsc(t)}</span>`).join(' &nbsp;///&nbsp; ')+' &nbsp;///&nbsp; ';
-  track.innerHTML=seq;
-  const winW=track.parentElement?track.parentElement.clientWidth:1800;
-  let reps=1;
-  while(track.scrollWidth<winW && reps<16){ seq+=seq; reps*=2; track.innerHTML=seq; }
-  track.innerHTML=seq+seq; /* two copies = seamless wrap, always full-width */
-  track.style.transform='translateX(0px)';
-  requestAnimationFrame(()=>{
-    const half=track.scrollWidth/2; if(!half) return;
-    let x=0;
-    (function step(){ x-=2.2; if(x<=-half) x+=half; track.style.transform=`translateX(${x}px)`; incAnim=requestAnimationFrame(step); })();
-  });
-}
-async function loadIncidents(){
-  const el=$('incidents');
-  try{
-    const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
-    const alerts=j.alerts||[];
-    if(!alerts.length){ el.className='ok'; stopIncidents(); $('inctrack').style.transform='translateX(0px)';
-      $('inctrack').textContent='✓ No incidents reported on the Coast'; return; }
-    el.className='';
-    startIncidents(alerts.map(a=>a.title));
-  }catch(e){ el.className='ok'; stopIncidents(); $('inctrack').textContent='—'; }
-}
-setInterval(loadIncidents, 180000);
 /* =====================================================================
    3D TRAFFIC MAP — MapLibre GL + OpenFreeMap vector tiles (free, no
    key; liberty style ships a building-3d fill-extrusion layer).
@@ -1410,21 +1371,18 @@ async function loadFishing(){
 }
 loadFishing(); setInterval(loadFishing, 1800000);
 /* =====================================================================
-   COAST HAPPENINGS — events.json (community calendar) + top headline
+   COAST HAPPENINGS — events.json (community calendar), events only
+   (headlines live in the Coast Wire crawl, not on this board)
    ===================================================================== */
 async function loadHappenings(){
-  let headline='';
-  try{ const tj=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/ticker-data.json?t='+Date.now())).json();
-    const loc=(tj.local||[])[0]; if(loc) headline=Array.isArray(loc)?(loc[1]||''):String(loc); }catch(e){}
   let evs=[];
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
     evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,6); }catch(e){}
   let html='';
-  if(headline) html+=`<div id="hapheadline"><b>TOP STORY</b> &nbsp;${camEsc(headline)}</div>`;
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
-    html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); }
+    html+=`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`; }); if(evs.length<3) html+=`<div class="hap"><div><div class="htitle">Your event on CoastCast 24</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
   else { html+=`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`; }
   $('hapwrap').innerHTML=html;
 }
