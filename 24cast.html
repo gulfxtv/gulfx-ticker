@@ -27,7 +27,7 @@
   .scene .tag { position:absolute; left:28px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-left:6px solid #f5b921;
                 padding:10px 20px; font-size:27px; font-weight:700; letter-spacing:2px; color:#fff; }
   .scene .tag b { color:#f5b921; }
-  #radarimg { width:100%; height:100%; object-fit:cover; }
+  #radarimg, #natimg, #satimg { width:100%; height:100%; object-fit:cover; }
   /* traffic scene — one live MDOT camera, full-bleed */
   #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
   #camshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:54px 30px 0;
@@ -53,8 +53,8 @@
                padding:14px 18px; font-size:21px; line-height:1.5; color:#eaf2fb; }
   #maplegend .sw { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:10px; vertical-align:-2px; border:2px solid #fff; }
   /* forecast scene */
-  #fcwrap { padding:96px 34px 30px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); }
-  #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:16px; height:100%; }
+  #fcwrap { padding:92px 34px 26px; height:100%; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:18px; }
+  #fcgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:16px; flex:1; min-height:0; }
   .fcday { background:rgba(255,255,255,.06); border:1px solid rgba(159,194,232,.25); border-radius:16px;
            padding:22px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; }
   .fcday .dn { font-size:27px; font-weight:800; letter-spacing:1px; color:#f5b921; text-transform:uppercase; }
@@ -63,6 +63,13 @@
   .fcday .hi { font-size:52px; font-weight:800; color:#fff; margin-top:auto; }
   .fcday .lo { font-size:34px; color:#8fb8e8; }
   .fcday .rn { font-size:22px; color:#7fd0ff; margin-top:10px; }
+  .fcday .xrows { margin-top:14px; border-top:1px solid rgba(159,194,232,.2); padding-top:12px; width:100%; }
+  .fcday .xr { font-size:21px; color:#cfe2f5; line-height:1.45; white-space:nowrap; }
+  .fcday .xr b { color:#fff; }
+  #fcstrip { background:rgba(255,255,255,.06); border:1px solid rgba(245,185,33,.35); border-radius:14px;
+             padding:16px 26px; font-size:26px; color:#eaf2fb; display:flex; gap:34px; align-items:center; }
+  #fcstrip b { color:#f5b921; letter-spacing:1px; }
+  #fcstrip .glance { margin-left:auto; text-align:right; }
   /* marine scene */
   #mrwrap { padding:96px 40px 34px; height:100%; background:linear-gradient(165deg,#082238,#071426); display:flex; gap:26px; }
   .mrcol { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:26px 30px; }
@@ -139,9 +146,17 @@
         <div class="tag">LIVE RADAR <b>&bull; MOBILE / GULF COAST</b></div>
         <img id="radarimg" src="https://radar.weather.gov/ridge/standard/KMOB_loop.gif" alt="Live radar">
       </div>
+      <div class="scene" id="scene-national">
+        <div class="tag">NATIONAL RADAR <b>&bull; UNITED STATES</b></div>
+        <img id="natimg" src="https://radar.weather.gov/ridge/standard/CONUS_loop.gif" alt="National radar">
+      </div>
+      <div class="scene" id="scene-satellite">
+        <div class="tag">SATELLITE <b>&bull; GOES EAST — CONUS</b></div>
+        <img id="satimg" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/CONUS/GEOCOLOR/2500x1500.jpg" alt="GOES East satellite">
+      </div>
       <div class="scene" id="scene-forecast">
         <div class="tag">7-DAY FORECAST <b>&bull; GULFPORT</b></div>
-        <div id="fcwrap"><div id="fcgrid"></div></div>
+        <div id="fcwrap"><div id="fcgrid"></div><div id="fcstrip"></div></div>
       </div>
       <div class="scene" id="scene-marine">
         <div class="tag">MARINE &amp; TIDES <b>&bull; MISSISSIPPI SOUND</b></div>
@@ -171,7 +186,7 @@
           <div id="spbody"></div>
         </div>
       </div>
-      <div id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
     </div>
     <div id="rail">
       <div class="panel"><h3>Now — Gulfport</h3>
@@ -268,8 +283,8 @@ function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'
   $('clock').textContent=`${h}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} ${ap}`;
   $('dateline').textContent=d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}); }
 tickClock(); setInterval(tickClock,1000);
-/* scene rotation — radar → forecast → marine → traffic cams → 3D map → sponsor */
-const scenes=['scene-radar','scene-forecast','scene-marine','scene-traffic','scene-map','scene-sponsor']; let cur=0;
+/* scene rotation — radar → national → satellite → forecast → marine → traffic cams → 3D map → sponsor */
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-traffic','scene-map','scene-sponsor']; let cur=0;
 setInterval(()=>{ cur=(cur+1)%scenes.length;
   if(scenes[cur]==='scene-sponsor') renderSponsorScene();
   scenes.forEach((s,i)=>$(s).classList.toggle('on',i===cur));
@@ -279,7 +294,7 @@ setInterval(()=>{ cur=(cur+1)%scenes.length;
 /* weather */
 async function loadWx(){
   try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=7`;
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
     const j=await (await fetch(u)).json(); const c=j.current;
     $('nowtemp').textContent=Math.round(c.temperature_2m)+'°';
     $('nowcond').textContent=WMO[c.weather_code]||'—';
@@ -295,9 +310,25 @@ async function loadWx(){
     $('hours').innerHTML=hh;
     /* 7-day */
     let fg=''; const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const dirs8=['N','NE','E','SE','S','SW','W','NW'];
+    const uvLbl=u=>u==null?'':(u<=2?'Low':u<=5?'Mod':u<=7?'High':'Very High');
     j.daily.time.forEach((t,i)=>{ const d=new Date(t+'T12:00:00');
-      fg+=`<div class="fcday"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic">${ico(j.daily.weather_code[i])}</div><div class="cd">${WMO[j.daily.weather_code[i]]||''}</div><div class="hi">${Math.round(j.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(j.daily.temperature_2m_min[i])}°</div><div class="rn">💧 ${j.daily.precipitation_probability_max[i]??0}%</div></div>`; });
+      const wdir=dirs8[Math.round((j.daily.wind_direction_10m_dominant[i]||0)/45)%8];
+      const wspd=Math.round(j.daily.wind_speed_10m_max[i]||0), gust=Math.round(j.daily.wind_gusts_10m_max[i]||0);
+      const psum=j.daily.precipitation_sum[i]||0, uv=j.daily.uv_index_max[i];
+      let xr=`<div class="xr">💨 ${wdir} <b>${wspd} mph</b>${gust>=25?` · G <b>${gust}</b>`:''}</div>`;
+      if(psum>0) xr+=`<div class="xr">🌧 <b>${psum.toFixed(2)} in</b></div>`;
+      if(uv!=null) xr+=`<div class="xr">☀️ UV <b>${Math.round(uv)}</b> · ${uvLbl(uv)}</div>`;
+      fg+=`<div class="fcday"><div class="dn">${i===0?'Today':dn[d.getDay()]}</div><div class="ic">${ico(j.daily.weather_code[i])}</div><div class="cd">${WMO[j.daily.weather_code[i]]||''}</div><div class="hi">${Math.round(j.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(j.daily.temperature_2m_min[i])}°</div><div class="rn">💧 ${j.daily.precipitation_probability_max[i]??0}%</div><div class="xrows">${xr}</div></div>`; });
     $('fcgrid').innerHTML=fg;
+    /* bottom strip — today's sun times + week at a glance (from the same daily data) */
+    let warmI=0, wetI=0;
+    j.daily.time.forEach((t,i)=>{ if(j.daily.temperature_2m_max[i]>j.daily.temperature_2m_max[warmI]) warmI=i;
+      if((j.daily.precipitation_sum[i]||0)>(j.daily.precipitation_sum[wetI]||0)) wetI=i; });
+    const dayName=i=>i===0?'Today':dn[new Date(j.daily.time[i]+'T12:00:00').getDay()];
+    const wetSum=j.daily.precipitation_sum[wetI]||0, wetProb=j.daily.precipitation_probability_max[wetI]??0;
+    $('fcstrip').innerHTML=`<span>🌅 Sunrise <b>${fmtT(j.daily.sunrise[0])}</b></span><span>🌇 Sunset <b>${fmtT(j.daily.sunset[0])}</b></span>`+
+      `<span class="glance"><b>WEEK AT A GLANCE</b> &nbsp;Warmest: ${dayName(warmI)} ${Math.round(j.daily.temperature_2m_max[warmI])}° &nbsp;•&nbsp; Wettest: ${dayName(wetI)}${wetSum>0?` ${wetSum.toFixed(2)} in`:` ${wetProb}% chance`}</span>`;
   }catch(e){ /* keep last good data */ }
 }
 loadWx(); setInterval(loadWx, 600000);
@@ -527,6 +558,10 @@ function mapLeave(){
 }
 /* radar refresh */
 setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
+/* national radar refresh */
+setInterval(()=>{ $('natimg').src='https://radar.weather.gov/ridge/standard/CONUS_loop.gif?t='+Date.now(); }, 300000);
+/* satellite refresh (GOES East CONUS GeoColor, ~10-min cadence) */
+setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/CONUS/GEOCOLOR/2500x1500.jpg?t='+Date.now(); }, 600000);
 </script>
 </body>
 </html>
