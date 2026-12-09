@@ -2416,6 +2416,41 @@ function buildTourPlan(){
 }
 let tourCurrentKey='';
 const legKey=l=> l.type==='incident' ? (l.a.title+'|'+l.a.lat+'|'+l.a.lon) : l.type;
+/* COMPLETE-SENTENCE incident story (Luke, Dec 9): built ONLY from
+   the incident's own record \u2014 road + segment from the title,
+   direction spelled out from lanes, the FULL detail text (never
+   truncated), and the scheduled end when the detail doesn't carry
+   it. No invented causes, delays or detours. */
+function fmtEnd(end){ const m=String(end||'').match(/(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+)\s*(AM|PM)/i); if(!m) return '';
+  const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const yr=+m[3]<100?2000+(+m[3]):+m[3];
+  return MO[+m[1]-1]+' '+(+m[2])+', '+yr+' at '+(+m[4])+':'+m[5]+' '+m[6].toUpperCase(); }
+function roadSpoken(r){ if(/^I-/.test(r)) return 'Interstate '+r.slice(2);
+  if(/^US /.test(r)) return 'U.S. '+r.slice(3);
+  if(/^MS /.test(r)) return 'Highway '+r.slice(3); return r; }
+function cityNameFor(a){ let city=CITIES[0], bd=1e9;
+  for(const c of CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; city=c; } }
+  return city.name.split(' ').map(w=> w==='ST.'?'St.':(w.charAt(0)+w.slice(1).toLowerCase())).join(' '); }
+function incidentStory(a){
+  const city=cityNameFor(a);
+  const tm=(a.title||'').match(/^(I-\d+|US \d+|MS \d+)\s*(.*)$/);
+  const lanes=(a.lanes||'').replace(/\u00a0/g,' ');
+  const dirM=lanes.match(/(Both Directions|Westbound|Eastbound|Northbound|Southbound)/i);
+  const dir=dirM?dirM[1].toLowerCase():'';
+  const dirPhrase= dir==='both directions' ? ' in both directions' : (dir?' '+dir:'');
+  const act= a.type==='closed-roads' ? 'The road is closed' : a.type==='incident-alerts' ? 'An incident is reported' : 'Road work is underway';
+  let s1;
+  if(tm){ const seg=expandText(tm[2].trim()); s1=`${act} on ${roadSpoken(tm[1])}${seg?' '+seg:''}${dirPhrase} in ${city}.`; }
+  else { s1=`${act} \u2014 ${expandText((a.title||'').trim())} in ${city}.`; }
+  let det=expandText((a.detail||'').trim()).replace(/\s+\./g,'.').replace(/\s{2,}/g,' ');
+  let story=s1;
+  if(det) story+=' '+det;
+  else if(a.type!=='closed-roads'){ const status=lanes.replace(dirM?dirM[0]:'','').trim();
+    if(status) story+=' '+status+'.'; }
+  const fe=fmtEnd(a.end);
+  if(fe && !/through|until/i.test(det)) story+=` This is scheduled through ${fe}.`;
+  return story;
+}
 function incWhatLong(a){
   const det=(a.detail||'').trim();
   if(det){ const m=det.match(/^[^.!?]+[.!?]?/); const s=m?m[0].trim():det;
