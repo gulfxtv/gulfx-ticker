@@ -69,10 +69,10 @@
                padding:14px 18px; font-size:21px; line-height:1.5; color:#eaf2fb; }
   #maplegend .sw { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:10px; vertical-align:-2px; border:2px solid #fff; }
   /* fishing scene */
-  #fishwrap { padding:96px 40px 34px; height:100%; background:linear-gradient(165deg,#06283a,#071426); display:flex; gap:26px; }
+  #fishwrap { padding:96px 40px 34px; height:100%; background:radial-gradient(900px 520px at 15% -10%, rgba(45,212,191,.16), transparent 55%), linear-gradient(165deg,#07332f,#071426); display:flex; gap:26px; }
   /* model scene — one cohesive panel: range bars, rain, confidence,
      plain-language readout and a 3-day mini outlook */
-  #modelwrap { position:absolute; inset:0; padding:100px 44px 30px; background:linear-gradient(165deg,#101d3a,#071426); display:flex; flex-direction:column; }
+  #modelwrap { position:absolute; inset:0; padding:100px 44px 30px; background:radial-gradient(900px 480px at 80% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#101d3a,#071426); display:flex; flex-direction:column; }
   #mdpanel { flex:1; min-height:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.30); border-radius:18px; padding:26px 28px 20px; display:flex; flex-direction:column; }
   #mdtop { display:grid; grid-template-columns:1.35fr 1.35fr 1fr 1fr; gap:20px; }
   .mdblock { background:rgba(255,255,255,.035); border-radius:12px; padding:20px 22px; }
@@ -95,7 +95,7 @@
   #modelmeta { margin-top:16px; font-size:22px; color:#9fc2e8; text-align:center; }
   #modelmeta b { color:#f5b921; }
   /* happenings scene */
-  #hapwrap { padding:96px 40px 32px; height:100%; background:linear-gradient(165deg,#14240f,#071426); display:flex; flex-direction:column; gap:14px; }
+  #hapwrap { padding:96px 40px 32px; height:100%; background:radial-gradient(900px 520px at 85% -5%, rgba(168,85,247,.20), transparent 60%), radial-gradient(700px 420px at 5% 110%, rgba(245,185,33,.10), transparent 55%), linear-gradient(165deg,#1b1035,#0a0f24 72%); display:flex; flex-direction:column; gap:14px; }
   .hap { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-left:6px solid #7fe2a0; border-radius:12px;
          padding:16px 24px; display:flex; gap:24px; align-items:center; }
   .hap .hd { min-width:170px; }
@@ -109,7 +109,10 @@
   /* poll scene — website link card (no embed; drives viewers to vote
      on gulfxtv.com). Question text is read from poll.html's
      POLL_QUESTION so it stays in sync with the live poll. */
-  #pollwrap { position:absolute; inset:0; padding:110px 60px 40px; background:linear-gradient(160deg,#2a2008,#071426); display:flex; align-items:center; gap:64px; }
+  #pollwrap { position:absolute; inset:0; padding:110px 60px 40px; background:radial-gradient(800px 500px at 12% -10%, rgba(56,189,248,.12), transparent 55%), linear-gradient(160deg,#2a2008,#071426); display:flex; align-items:center; gap:64px; overflow:hidden; }
+  #pollwrap::before { content:""; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:560px; height:560px; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect x='58' y='58' width='284' height='284' rx='42' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='13'/%3E%3Cpath d='M118 212 L186 278 L292 138' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain; }
+  #polltext, #phone { position:relative; z-index:1; }
   #polltext { flex:1; }
   #pollkick { font-size:30px; font-weight:800; letter-spacing:6px; color:#f5b921; text-transform:uppercase; }
   #pollq { font-size:66px; font-weight:800; color:#fff; line-height:1.15; margin-top:22px; }
@@ -121,16 +124,22 @@
   #phone .popt { margin-top:16px; background:rgba(255,255,255,.08); border:1px solid rgba(159,194,232,.35); border-radius:10px; padding:11px 14px; font-size:19px; color:#cfe2f5; }
   #phone .pbtn { margin-top:22px; background:#f5b921; color:#231a02; font-weight:800; text-align:center; font-size:23px; border-radius:10px; padding:13px 0; letter-spacing:2px; }
   #phone .parrow { text-align:center; font-size:40px; color:#f5b921; margin-top:16px; }
-  /* history scene */
-  #histwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-              padding:60px 90px; background:linear-gradient(165deg,#241a08,#071426); }
-  #histdate { font-size:44px; letter-spacing:5px; color:#f5b921; font-weight:700; text-transform:uppercase; }
-  #histname { font-size:104px; font-weight:800; color:#fff; line-height:1.05; margin:18px 0; }
-  #histfact { font-size:36px; color:#cfe2f5; line-height:1.45; max-width:1150px; }
-  #histnote { margin-top:30px; font-size:22px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; }
+  /* history scene — sepia archival backdrop + one cohesive panel */
+  #histwrap { position:absolute; inset:0; padding:104px 44px 30px; background:radial-gradient(820px 480px at 50% -6%, rgba(217,164,65,.15), transparent 60%), linear-gradient(170deg,#241a10,#0d0a07); display:flex; flex-direction:column; }
+  #histpanel { flex:1; min-height:0; background:rgba(255,248,232,.05); border:1px solid rgba(217,164,65,.35); border-radius:18px; padding:30px 44px 24px; display:flex; flex-direction:column; }
+  #histdate { font-size:38px; letter-spacing:5px; color:#f5b921; font-weight:700; text-transform:uppercase; text-align:center; }
+  #histname { font-size:88px; font-weight:800; color:#fff; line-height:1.05; margin:12px 0 6px; text-align:center; }
+  #histfact { font-size:31px; color:#efe6d0; line-height:1.45; max-width:1180px; margin:8px auto 0; text-align:center; }
+  #histnote { margin-top:12px; font-size:21px; letter-spacing:3px; color:#c9a86a; text-transform:uppercase; text-align:center; }
+  #histmore { border-top:1px solid rgba(217,164,65,.30); margin-top:auto; padding-top:16px; }
+  #histmore .hmh { font-size:22px; font-weight:800; letter-spacing:3px; color:#f5b921; text-transform:uppercase; margin-bottom:10px; }
+  .hmrow { display:flex; gap:20px; align-items:baseline; padding:7px 0; }
+  .hmrow .hmd { flex:none; width:210px; font-size:23px; font-weight:800; color:#f5b921; }
+  .hmrow .hmn { flex:none; width:300px; font-size:25px; font-weight:700; color:#fff; }
+  .hmrow .hmf { font-size:23px; color:#d8cdb4; line-height:1.35; }
   /* countdown scene */
   #cdwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-            padding:60px; background:linear-gradient(165deg,#2a0f24,#071426); }
+            padding:60px; background:radial-gradient(720px 720px at 50% 42%, rgba(245,185,33,.15), transparent 62%), linear-gradient(165deg,#2a0f24,#071426); }
   #cdname { font-size:88px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1.05; }
   #cdsub { font-size:32px; color:#f5b921; letter-spacing:3px; margin-top:12px; text-transform:uppercase; }
   #cdgrid { display:flex; gap:22px; margin-top:44px; }
@@ -179,6 +188,11 @@
   .flcard .reason { font-size:22px; color:#cfe2f5; margin-top:8px; line-height:1.35; }
   .flcard.delayed { border-color:rgba(248,113,113,.55); }
   #flfoot { margin-top:18px; font-size:20px; color:#8fb8e8; }
+  /* topic motifs — inline SVG, purely decorative, behind the cards */
+  .motif { position:absolute; pointer-events:none; z-index:0; opacity:.15; }
+  #fcwrap, #mrwrap, #fishwrap, #hapwrap, #cdwrap, #flwrap { position:relative; }
+  #fcwrap > *:not(.motif), #modelwrap > *:not(.motif), #mrwrap > *:not(.motif), #fishwrap > *:not(.motif),
+  #hapwrap > *:not(.motif), #histwrap > *:not(.motif), #cdwrap > *:not(.motif), #flwrap > *:not(.motif) { position:relative; z-index:1; }
   /* marine scene */
   #mrwrap { padding:96px 40px 30px; height:100%; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:22px; }
   #mrcols { display:flex; gap:26px; flex:1; min-height:0; }
@@ -234,6 +248,12 @@
   .flipstack .flipb { animation:flipfade 10s ease-in-out infinite; }
   @keyframes flipfade { 0%,42% { opacity:0; } 50%,92% { opacity:1; } 100% { opacity:0; } }
   #railcard .flipstack { width:130px; height:88px; }
+  /* logo presentation on the designed card backgrounds: white-backed
+     logos sit on a clean white rounded panel; photo logos (truck,
+     badge) get the same panel so every card reads designed */
+  #railcard .logopanel { background:#fff; border-radius:10px; padding:6px 8px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+  #railcard .logopanel img { height:76px; }
+  #spwrap img.splogo { background:#fff; padding:16px 20px; }
   #spwrap .flipstack { width:760px; height:430px; margin:0 auto; box-shadow:0 18px 60px rgba(0,0,0,.5); }
   #spwrap .flipstack img { object-fit:contain; background:transparent; }
   #railcard .sb2 { font-size:24px; font-weight:800; line-height:1.15; }
@@ -281,11 +301,12 @@
       </div>
       <div class="scene" id="scene-forecast">
         <div class="tag">7-DAY FORECAST <b>&bull; GULFPORT</b></div>
-        <div id="fcwrap"><div id="fcpanel"><div id="fcgrid"></div><div id="fcstrip"></div></div></div>
+        <div id="fcwrap"><svg class="motif" style="right:-24px;top:56px;width:330px" viewBox="0 0 400 400"><g fill="none" stroke="#f5b921" stroke-width="9" stroke-linecap="round"><circle cx="272" cy="118" r="50"/><path d="M272 34v-22M272 224v-22M188 118h-22M356 118h-22M213 59l-16-16M331 59l16-16M213 177l-16 16M331 177l16 16"/></g><path d="M96 300 a56 44 0 0 1 10-87 a72 72 0 0 1 138 12 a48 48 0 0 1-6 75 z" fill="none" stroke="#9fc2e8" stroke-width="9"/></svg><div id="fcpanel"><div id="fcgrid"></div><div id="fcstrip"></div></div></div>
       </div>
       <div class="scene" id="scene-marine">
         <div class="tag">MARINE &amp; TIDES <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="mrwrap">
+          <svg class="motif" style="right:14px;top:64px;width:300px;opacity:.16" viewBox="0 0 400 400"><path d="M292 36 a128 128 0 1 0 72 168 a104 104 0 1 1 -72 -168 Z" fill="#cfe2f5"/><g fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"><path d="M30 316 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/><path d="M30 356 q32-20 64 0 t64 0 t64 0 t64 0 t64 0"/></g></svg>
           <div id="mrcols">
             <div class="mrcol"><h3>On the Water</h3><div class="mrbig" id="waveht">—</div><div class="mrsub" id="wavesub">wave height, Mississippi Sound</div><div id="marinerows" style="margin-top:16px"></div></div>
             <div class="mrcol"><h3>Tide Now — Gulfport</h3><div class="mrbig" id="tidenow">—</div><div class="mrsub" id="tidenowsub">predicted height, Gulfport Harbor</div><div id="tidenowrows" style="margin-top:14px"></div></div>
@@ -297,6 +318,7 @@
       <div class="scene" id="scene-fishing">
         <div class="tag">FISHING &amp; BOATING <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="fishwrap">
+          <svg class="motif" style="left:-16px;bottom:2px;width:400px;opacity:.14" viewBox="0 0 400 400"><g fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"><circle cx="200" cy="66" r="26"/><path d="M200 92v190M126 148h148M118 236 a82 66 0 0 0 164 0"/><path d="M118 236l-14-30M118 236l30-8M282 236l14-30M282 236l-30-8"/></g><path d="M16 348 q32-20 64 0 t64 0 t64 0 t64 0 t64 0" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/></svg>
           <div class="mrcol"><h3>Water &amp; Surf</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">water temperature</div><div id="fishrows" style="margin-top:16px"></div></div>
           <div class="mrcol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:64px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
           <div class="mrcol"><h3>Tides — Gulfport</h3><div id="fishtides"></div></div>
@@ -304,7 +326,7 @@
       </div>
       <div class="scene" id="scene-model">
         <div class="tag">STORM VIPER MODEL <b>&bull; ENSEMBLE FORECAST</b></div>
-        <div id="modelwrap">
+        <div id="modelwrap"><svg class="motif" style="right:-46px;top:84px;width:430px" viewBox="0 0 400 400"><g fill="none" stroke="#38bdf8" stroke-width="7"><circle cx="200" cy="200" r="62"/><circle cx="200" cy="200" r="122"/><circle cx="200" cy="200" r="182"/></g><path d="M200 200 L200 18 A182 182 0 0 1 330 292 Z" fill="#38bdf8" fill-opacity=".45"/><path d="M18 200h364M200 18v364" stroke="#38bdf8" stroke-width="5"/></svg>
           <div id="mdpanel">
             <div id="mdtop">
               <div class="mdblock"><div class="mlab">High — model call</div><div class="mbig" id="modelhi">—</div><div class="msub">Member range (10th–90th percentile)</div><div class="rangebar"><div class="band"></div><div class="mark" id="himark"></div></div><div class="rangelabs"><span id="hip10">—</span><span id="hip90">—</span></div></div>
@@ -320,7 +342,7 @@
       </div>
       <div class="scene" id="scene-happenings">
         <div class="tag">COAST HAPPENINGS <b>&bull; LOCAL EVENTS</b></div>
-        <div id="hapwrap"></div>
+        <div id="hapwrap"><svg class="motif" style="left:0;top:60px;width:100%;height:130px;opacity:.38" viewBox="0 0 1400 130" preserveAspectRatio="none"><path d="M0 18 Q350 84 700 26 T1400 20" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/><g stroke="#ffffff" stroke-opacity=".3" stroke-width="2"><path d="M120 34v20M300 52v20M480 44v20M660 34v20M840 36v20M1020 44v20M1200 34v20"/></g><g><circle cx="120" cy="66" r="11" fill="#f5b921"/><circle cx="300" cy="84" r="11" fill="#f472b6"/><circle cx="480" cy="76" r="11" fill="#38bdf8"/><circle cx="660" cy="66" r="11" fill="#4ade80"/><circle cx="840" cy="68" r="11" fill="#f5b921"/><circle cx="1020" cy="76" r="11" fill="#f472b6"/><circle cx="1200" cy="66" r="11" fill="#38bdf8"/></g></svg></div>
       </div>
       <div class="scene" id="scene-poll">
         <div class="tag">COAST POLL <b>&bull; HAVE YOUR SAY</b></div>
@@ -336,10 +358,11 @@
       </div>
       <div class="scene" id="scene-history">
         <div class="tag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
-        <div id="histwrap"><div id="histdate">—</div><div id="histname">—</div><div id="histfact">—</div><div id="histnote">Mississippi Gulf Coast Weather History</div></div>
+        <div id="histwrap"><svg class="motif" style="right:2px;top:120px;width:320px;opacity:.17" viewBox="0 0 400 400"><polygon points="196,128 404,66 404,120" fill="#f5b921" fill-opacity=".5"/><polygon points="196,128 404,196 404,250" fill="#f5b921" fill-opacity=".35"/><rect x="182" y="104" width="30" height="26" fill="#d9a441"/><polygon points="176,130 218,130 240,392 154,392" fill="#d9a441"/><rect x="166" y="196" width="62" height="16" fill="#8a6a2f"/><rect x="160" y="286" width="74" height="16" fill="#8a6a2f"/><path d="M40 392 q30-16 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#d9a441" stroke-width="7"/></svg><div id="histpanel"><div id="histdate">—</div><div id="histname">—</div><div id="histfact">—</div><div id="histnote">Mississippi Gulf Coast Weather History</div><div id="histmore"></div></div></div>
       </div>
       <div class="scene" id="scene-countdown">
         <div id="cdwrap">
+          <svg class="motif" style="left:50%;top:0;transform:translateX(-50%);width:980px;opacity:.13" viewBox="0 0 980 500"><polygon points="120,0 220,0 330,500 30,500" fill="#f5b921"/><polygon points="760,0 860,0 950,500 650,500" fill="#a855f7"/><polygon points="440,0 540,0 610,500 370,500" fill="#38bdf8" fill-opacity=".6"/></svg>
           <div id="cdname">SOUND OF THE COAST</div>
           <div id="cdsub">Live Music Festival &bull; May 15–16, 2027 &bull; Mississippi Gulf Coast</div>
           <div id="cdgrid">
@@ -376,7 +399,7 @@
       </div>
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
-        <div id="flwrap"><div id="flgrid"></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
+        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flgrid"></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.”</div></div>
       </div>
       <div class="scene" id="scene-sponsor">
         <div id="spwrap">
@@ -423,13 +446,13 @@ const $=id=>document.getElementById(id);
    ===================================================================== */
 const SPONSORS_BUILTIN=[
   { name:"Green Owl Services Pest Control", tagline:"Eco-friendly, pet-safe pest control — zero contracts",
-    phone:"(228) 641-2256", site:"OwlGreenServices.com", logo:"sponsor-greenowl.jpg", bg:"#ffffff", text:"#12233c", seconds:20 },
+    phone:"(228) 641-2256", site:"OwlGreenServices.com", logo:"sponsor-greenowl.jpg", bg:"linear-gradient(150deg,#14532d,#052e16)", text:"#ffffff", seconds:20 },
   { name:"The Sound 228", tagline:"The Coast's rock & metal soundtrack",
-    phone:"", site:"", logo:"sponsor-sound228.jpg", bg:"#ffffff", text:"#12233c", seconds:20 },
+    phone:"", site:"", logo:"sponsor-sound228.jpg", bg:"linear-gradient(150deg,#26060a,#0b0b10)", text:"#ffffff", seconds:20 },
   { name:"The Burger Bar", tagline:"Official sponsor of Storm Viper Weather",
-    phone:"", site:"", logo:"sponsor-burgerbar.jpg", bg:"#ffffff", text:"#12233c", seconds:20 },
+    phone:"", site:"", logo:"sponsor-burgerbar.jpg", bg:"linear-gradient(150deg,#571f16,#2a0f0a)", text:"#ffffff", seconds:20 },
   { name:"Shirt Shack", tagline:"Official sponsor of Storm Viper Weather",
-    phone:"", site:"", logo:"sponsor-shirtshack.jpg", bg:"#00a693", text:"#ffffff", seconds:20 },
+    phone:"", site:"", logo:"sponsor-shirtshack.jpg", bg:"linear-gradient(150deg,#00695c,#00332e)", text:"#ffffff", seconds:20 },
   { name:"GulfX TV", tagline:"Merry Christmas & Happy New Year from the Mississippi Gulf Coast",
     phone:"", site:"gulfxtv.com", images:["house-christmas.jpg","house-newyear.jpg"], bg:"#f7f3e8", text:"#12233c", seconds:20 }
 ];
@@ -451,7 +474,7 @@ function flipHTML(s){
 }
 function railCardHTML(s){
   const contact=[s.site,s.phone].filter(Boolean).join(' • ');
-  const media=flipHTML(s) || (s.logo?`<img src="${s.logo}" alt="">`:'');
+  const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt=""></span>`:'');
   return media+
     `<div><div class="sb2">${s.name}</div>${s.tagline?`<div class="sbt">${s.tagline}</div>`:''}${contact?`<div class="sb3">${contact}</div>`:''}</div>`;
 }
@@ -693,6 +716,19 @@ const CITIES=[
   { name:'HATTIESBURG',   lat:31.3271,  lon:-89.2903, keys:['hattiesburg'] }
 ];
 let cityWx={};
+let stockItems=[];
+async function loadStocks(){
+  try{
+    const j=await (await fetch('stocks.json?t='+Date.now())).json();
+    stockItems=(j.items||[]).map(i=>{
+      const down=String(i.change||'').trim().startsWith('-');
+      const arrow=down?'▼':'▲';
+      const col=down?'#f87171':'#4ade80';
+      return `📈 ${escW(i.label)} ${escW(i.value)} <span style="color:${col}">${arrow}${escW(String(i.change||'').replace(/^[+-]/,''))}</span>`;
+    });
+  }catch(e){}
+  loadWire();
+}
 const escW=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
 function matchCity(text){ const t=String(text||'').toLowerCase();
@@ -743,7 +779,9 @@ async function loadWire(){
           html:'📅 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(e.title)+(e.location?' · '+escW(e.location):'') }); });
   }catch(e){}
   (tickerTraffic||[]).forEach(t=>newsPool.push({ city:matchCity(t), html:'🚗 '+escW(t) }));
-  (tickerNews||[]).slice(0,10).forEach(t=>newsPool.push({ city:matchCity(t), html:escW(t) }));
+  /* top local headlines run as BREAKING at the front of the Coast block */
+  const breakingItems=(tickerNews||[]).slice(0,2).map(t=>'🔴 <b>BREAKING</b> — '+escW(t));
+  (tickerNews||[]).slice(2,10).forEach(t=>newsPool.push({ city:matchCity(t), html:escW(t) }));
   /* city blocks */
   const used=new Set(), blocks=[];
   CITIES.forEach(c=>{
@@ -754,7 +792,8 @@ async function loadWire(){
     newsPool.forEach((n,ix)=>{ if(n.city===c.name){ items.push(n.html); used.add('n'+ix); } });
     if(items.length) blocks.push('<b>◆ '+c.name+'</b>', ...items);
   });
-  const coast=['<b>◆ THE COAST</b>'];
+  if(stockItems.length) blocks.push('<b>◆ MARKETS</b>', ...stockItems);
+  const coast=['<b>◆ THE COAST</b>', ...breakingItems];
   evPool.forEach((e,ix)=>{ if(!used.has('e'+ix)) coast.push(e.html); });
   incPool.forEach((a,ix)=>{ if(!used.has('i'+ix)) coast.push(a.html); });
   newsPool.forEach((n,ix)=>{ if(!used.has('n'+ix)) coast.push(n.html); });
@@ -776,9 +815,10 @@ function startCrawl(){
   if(crawlAnim) cancelAnimationFrame(crawlAnim);
   (function step(){ x-=2.8; if(x<-w) x=win; track.style.transform=`translateX(${x}px)`; crawlAnim=requestAnimationFrame(step); })();
 }
-loadWireConfig().finally(()=>{ loadCities(); loadWire(); });
+loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadWire(); });
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
 setInterval(loadCities, 600000);
+setInterval(loadStocks, 600000);
 /* =====================================================================
    LIVE MDOT CAMERAS — one camera full-bleed per flip.
    CAMS is baked in at build time from MDOT LoadCameraData merged with
@@ -1101,20 +1141,28 @@ const HISTORY=[
  { m:8, d:29, y:2012, n:"Hurricane Isaac", f:"Slow-moving Isaac came ashore on August 29, 2012 — seven years to the day after Katrina — and flooded Coast lowlands for days." },
  { m:10, d:28, y:2020, n:"Hurricane Zeta", f:"Fast-moving Zeta struck Louisiana on October 28, 2020 and raked the Mississippi Coast with hurricane-force gusts and widespread power outages." },
  { m:8, d:29, y:2021, n:"Hurricane Ida", f:"Ida hit Louisiana on August 29, 2021 — Katrina's 16th anniversary — and battered the Mississippi Coast with wind, surge and flooding rain." },
- { m:9, d:13, y:1979, n:"Hurricane Frederic", f:"Frederic roared ashore near the Alabama–Mississippi line on September 13, 1979, hammering the Coast with wind and storm surge." }
+ { m:9, d:13, y:1979, n:"Hurricane Frederic", f:"Frederic roared ashore near the Alabama–Mississippi line on September 13, 1979, hammering the Coast with wind and storm surge." },
+ { m:9, d:16, y:2004, n:"Hurricane Ivan", f:"Category 3 Ivan came ashore near Gulf Shores, Alabama on September 16, 2004, battering the Alabama coast and pushing storm surge west into Mississippi." },
+ { m:9, d:16, y:2020, n:"Hurricane Sally", f:"Slow-moving Sally crawled ashore near Gulf Shores, Alabama on September 16, 2020, drenching the Alabama–Mississippi coast with flooding rains." },
+ { m:10, d:8, y:2017, n:"Hurricane Nate", f:"Nate came ashore near Biloxi on October 8, 2017 after a first landfall at the mouth of the Mississippi River, bringing surge and heavy rain to the Coast." },
+ { m:10, d:10, y:2018, n:"Hurricane Michael", f:"Category 5 Michael devastated the Florida Panhandle near Mexico Beach on October 10, 2018; the Mississippi Coast caught its outer rain bands." }
 ];
 function renderHistory(){
   const now=new Date();
   const doy=x=>Math.floor((Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())-Date.UTC(x.getFullYear(),0,0))/864e5);
-  const td=doy(now); let best=null, bestDist=999;
-  HISTORY.forEach(h=>{ const hd=doy(new Date(now.getFullYear(), h.m-1, h.d));
-    let dist=Math.abs(hd-td); dist=Math.min(dist, 365-dist);
-    if(dist<bestDist){ bestDist=dist; best=h; } });
+  const td=doy(now);
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ranked=HISTORY.map(h=>{ const hd=doy(new Date(now.getFullYear(), h.m-1, h.d));
+    let dist=Math.abs(hd-td); dist=Math.min(dist, 365-dist); return { h, dist }; })
+    .sort((a,b)=>a.dist-b.dist);
+  const best=ranked[0].h, bestDist=ranked[0].dist;
   $('histdate').textContent=`${months[best.m-1]} ${best.d}, ${best.y}`;
   $('histname').textContent=best.n;
   $('histfact').textContent=best.f;
   $('histnote').textContent= bestDist===0 ? 'On this date in Coast weather history' : `Nearest anniversary — ${bestDist} day${bestDist===1?'':'s'} from today`;
+  const more=ranked.slice(1,4);
+  $('histmore').innerHTML=`<div class="hmh">More this week in Coast weather history</div>`+
+    more.map(({h})=>`<div class="hmrow"><div class="hmd">${months[h.m-1].slice(0,3)} ${h.d}, ${h.y}</div><div class="hmn">${h.n}</div><div class="hmf">${h.f.split(' — ')[0]}</div></div>`).join('');
 }
 /* =====================================================================
    COUNTDOWN — Sound of the Coast, May 15, 2027
