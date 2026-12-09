@@ -36,6 +36,8 @@ html.tv #poll-frame{flex:none;width:76.92%;height:calc((100vh - 134px)/1.3);marg
 <script>
 if (new URLSearchParams(location.search).get('tv') === '1') document.documentElement.classList.add('tv');
 // TO RUN A NEW POLL: create it on strawpoll.com, then set POLL_ID below to the new poll's id.
+// POLL_QUESTION is read by the Storm Viper 24Cast poll scene — keep it matching the live poll.
+var POLL_QUESTION = 'Best snowball stand on the Coast?';
 var POLL_ID = 'kjn1DPzwAyQ';
 document.getElementById('poll-frame').src = 'https://strawpoll.com/embed/' + POLL_ID;
 document.getElementById('poll-link').href = 'https://strawpoll.com/' + POLL_ID;

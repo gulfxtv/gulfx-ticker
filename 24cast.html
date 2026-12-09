@@ -6,7 +6,7 @@
 <title>Storm Viper 24Cast — Mississippi Gulf Coast Weather, Always On</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { background:#04070d; height:100%; overflow:hidden; font-family:'Segoe UI', Arial, Helvetica, sans-serif; }
+  html,body { background:linear-gradient(160deg,#071426 0%,#0a1e38 55%,#06101f 100%); height:100%; overflow:hidden; font-family:'Segoe UI', Arial, Helvetica, sans-serif; }
   #stage { width:1920px; height:1080px; position:absolute; left:50%; top:50%; transform-origin:center center;
            background:linear-gradient(160deg,#071426 0%,#0a1e38 55%,#06101f 100%); color:#eaf2fb; overflow:hidden; }
   /* ---------- top bar ---------- */
@@ -27,7 +27,12 @@
   .scene .tag { position:absolute; left:28px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-left:6px solid #f5b921;
                 padding:10px 20px; font-size:27px; font-weight:700; letter-spacing:2px; color:#fff; }
   .scene .tag b { color:#f5b921; }
-  #radarimg, #natimg, #regimg { width:100%; height:100%; object-fit:cover; }
+  #radarimg, #natimg { width:100%; height:100%; object-fit:cover; }
+  /* regional radar: no tighter NWS sector loop exists (SOUTH_MISS,
+     CENTRAL_GULF, MISSISSIPPI, GULF… all 404), so the Southeast
+     sector loop is zoom-cropped to the LA–MS–AL window — Mississippi
+     centered, northern Gulf band */
+  #regimg { width:100%; height:100%; object-fit:cover; transform:scale(2.2) translate(0%,3%); }
   /* satellite: the NESDIS Southeast sector loop does not exist, so the
      Gulf of Mexico sector loop is reframed — zoomed and shifted so the
      southeastern US / Gulf South fills the frame */
@@ -97,7 +102,21 @@
   #hapheadline { background:rgba(245,185,33,.12); border:1px solid rgba(245,185,33,.45); border-radius:12px; padding:18px 24px; font-size:29px; color:#fff; }
   #hapheadline b { color:#f5b921; letter-spacing:1px; }
   /* poll scene */
-  #pollframe { width:100%; height:100%; border:0; display:block; background:#071426; }
+  /* poll scene — website link card (no embed; drives viewers to vote
+     on gulfxtv.com). Question text is read from poll.html's
+     POLL_QUESTION so it stays in sync with the live poll. */
+  #pollwrap { position:absolute; inset:0; padding:110px 60px 40px; background:linear-gradient(160deg,#2a2008,#071426); display:flex; align-items:center; gap:64px; }
+  #polltext { flex:1; }
+  #pollkick { font-size:30px; font-weight:800; letter-spacing:6px; color:#f5b921; text-transform:uppercase; }
+  #pollq { font-size:66px; font-weight:800; color:#fff; line-height:1.15; margin-top:22px; }
+  #pollcta { font-size:88px; font-weight:800; color:#f5b921; letter-spacing:1px; margin-top:40px; line-height:1.05; }
+  #pollsub { font-size:27px; color:#cfe2f5; margin-top:20px; }
+  #phone { width:300px; flex:none; border:4px solid #f5b921; border-radius:42px; padding:26px 22px; background:rgba(255,255,255,.04); }
+  #phone .notch { width:90px; height:8px; border-radius:4px; background:rgba(255,255,255,.35); margin:0 auto 22px; }
+  #phone .pq { font-size:23px; font-weight:800; color:#fff; line-height:1.3; }
+  #phone .popt { margin-top:16px; background:rgba(255,255,255,.08); border:1px solid rgba(159,194,232,.35); border-radius:10px; padding:11px 14px; font-size:19px; color:#cfe2f5; }
+  #phone .pbtn { margin-top:22px; background:#f5b921; color:#231a02; font-weight:800; text-align:center; font-size:23px; border-radius:10px; padding:13px 0; letter-spacing:2px; }
+  #phone .parrow { text-align:center; font-size:40px; color:#f5b921; margin-top:16px; }
   /* history scene */
   #histwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
               padding:60px 90px; background:linear-gradient(165deg,#241a08,#071426); }
@@ -292,7 +311,15 @@
       </div>
       <div class="scene" id="scene-poll">
         <div class="tag">COAST POLL <b>&bull; HAVE YOUR SAY</b></div>
-        <iframe id="pollframe" src="https://gulfxtv.github.io/gulfx-ticker/poll.html?tv=1" title="Coast Poll" loading="lazy"></iframe>
+        <div id="pollwrap">
+          <div id="polltext">
+            <div id="pollkick">🗳️ Today's Coast Poll</div>
+            <div id="pollq">Today's question is live now</div>
+            <div id="pollcta">VOTE AT<br>GULFXTV.COM</div>
+            <div id="pollsub">Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>
+          </div>
+          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">Today's question is live now</div><div class="popt">○ &nbsp;Choice one</div><div class="popt">○ &nbsp;Choice two</div><div class="popt">○ &nbsp;Choice three</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
+        </div>
       </div>
       <div class="scene" id="scene-history">
         <div class="tag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
@@ -433,11 +460,12 @@ function renderSponsorScene(){
 }
 loadSponsors();
 /* fit stage to any screen */
-/* scale-to-fit for ANY screen (720p → 4K, any aspect) with a ~3.5%
-   TV overscan safe area: the stage is scaled to 93% of the fit so
-   top bar, rail and crawl survive TV edge-cropping; the page
-   background fills the margin so it reads as an intentional frame */
-function fit(){ const s=Math.min(innerWidth/1920, innerHeight/1080)*0.93; $('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
+/* full-bleed: the stage stretches to fill 100% of the viewport at
+   every size (Luke's call — no letterbox, no safe-area inset). At
+   16:9 the X/Y scales are identical, so TVs get a pixel-exact fill;
+   other aspects stretch fluidly. Body carries the stage gradient so
+   nothing ever reads as a border. */
+function fit(){ const sx=innerWidth/1920, sy=innerHeight/1080; $('stage').style.transform=`translate(-50%,-50%) scale(${sx},${sy})`; }
 addEventListener('resize',fit); fit();
 /* clock */
 function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'; h=h%12||12;
@@ -1115,6 +1143,19 @@ async function loadFlights(){
   renderFlights(FLIGHTS_BUILTIN);
 }
 renderFlights(FLIGHTS_BUILTIN); loadFlights(); setInterval(loadFlights, 300000);
+/* =====================================================================
+   COAST POLL card — no embed; the question text is read from
+   poll.html's POLL_QUESTION (same folder, same origin) so the card
+   always matches the live poll. Fallback line if unreadable.
+   ===================================================================== */
+async function loadPollQuestion(){
+  try{
+    const txt=await (await fetch('poll.html?t='+Date.now())).text();
+    const m=txt.match(/POLL_QUESTION\s*=\s*'([^']+)'/) || txt.match(/POLL_QUESTION\s*=\s*"([^"]+)"/);
+    if(m && m[1]){ $('pollq').textContent=m[1]; $('phoneq').textContent=m[1]; }
+  }catch(e){}
+}
+loadPollQuestion(); setInterval(loadPollQuestion, 1800000);
 /* radar refresh */
 setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
 /* national radar refresh */
