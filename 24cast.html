@@ -219,6 +219,19 @@
              padding:16px 6px 2px; font-size:26px; color:#eaf2fb; display:flex; gap:34px; align-items:center; }
   #fcstrip b { color:#f5b921; letter-spacing:1px; }
   #fcstrip .glance { margin-left:auto; text-align:right; }
+  /* beacon awards promo scene */
+  #bcnwrap { position:absolute; inset:0; padding:110px 60px 40px; background:radial-gradient(800px 500px at 12% -10%, rgba(245,185,33,.14), transparent 55%), linear-gradient(160deg,#241a06,#071426); display:flex; align-items:center; gap:56px; overflow:hidden; }
+  #bcnlogo { width:340px; height:340px; object-fit:contain; border-radius:24px; flex:none; }
+  #bcnkick { font-size:26px; letter-spacing:3px; color:#f5b921; font-weight:800; }
+  #bcntitle { font-size:64px; font-weight:800; color:#fff; line-height:1.08; margin-top:14px; }
+  #bcnopen { font-size:40px; font-weight:800; color:#f5b921; margin-top:16px; }
+  #bcnsub { font-size:26px; color:#cfe2f5; line-height:1.45; margin-top:14px; max-width:820px; }
+  #bcnctarow { display:flex; align-items:center; gap:36px; margin-top:26px; }
+  #bcncta { font-size:34px; font-weight:800; color:#fff; line-height:1.25; }
+  #bcnqrbox { text-align:center; }
+  #bcnqrbox img { width:190px; height:190px; border-radius:12px; }
+  #bcnqrlabel { font-size:19px; letter-spacing:2px; color:#9fc2e8; margin-top:8px; font-weight:700; }
+  #scene-beacon.play #bcnwrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
   /* beaches scene — MDEQ water quality board */
   #bchwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 12% -10%, rgba(45,212,191,.15), transparent 55%), linear-gradient(165deg,#0a2e35,#071426); display:flex; flex-direction:column; }
   #bchsum { font-size:31px; font-weight:800; color:#fff; margin-bottom:16px; }
@@ -608,6 +621,19 @@
           <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">Today's question is live now</div><div class="popt">○ &nbsp;Choice one</div><div class="popt">○ &nbsp;Choice two</div><div class="popt">○ &nbsp;Choice three</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
         </div>
       </div>
+      <div class="scene" id="scene-beacon">
+        <div class="tag">THE BEACON AWARDS <b>&bull; GULFX TV</b></div>
+        <div id="bcnwrap">
+          <img id="bcnlogo" src="beacon-logo.png" alt="The Beacon Awards logo">
+          <div id="bcntext">
+            <div id="bcnkick">🏆 GULFX TV PRESENTS</div>
+            <div id="bcntitle">THE BEACON AWARDS</div>
+            <div id="bcnopen">Nominations open January 1, 2027</div>
+            <div id="bcnsub">Nominate your favorite Coast businesses — 44 categories across Hancock, Harrison, Jackson, Pearl River, Stone &amp; George counties. Winners will be honored at the 2028 ceremony.</div>
+            <div id="bcnctarow"><div id="bcncta">NOMINATE AT<br>GULFXTV.COM</div><div id="bcnqrbox"><img src="qr-beacon.png" alt="QR code — scan to open the Beacon Awards page at gulfxtv.com"><div id="bcnqrlabel">SCAN TO NOMINATE</div></div></div>
+          </div>
+        </div>
+      </div>
       <div class="scene" id="scene-history">
         <div class="tag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
         <div id="histwrap"><svg class="motif" style="right:2px;top:120px;width:320px;opacity:.17" viewBox="0 0 400 400"><polygon points="196,128 404,66 404,120" fill="#f5b921" fill-opacity=".5"/><polygon points="196,128 404,196 404,250" fill="#f5b921" fill-opacity=".35"/><rect x="182" y="104" width="30" height="26" fill="#d9a441"/><polygon points="176,130 218,130 240,392 154,392" fill="#d9a441"/><rect x="166" y="196" width="62" height="16" fill="#8a6a2f"/><rect x="160" y="286" width="74" height="16" fill="#8a6a2f"/><path d="M40 392 q30-16 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#d9a441" stroke-width="7"/></svg><div id="histpanel"><div id="histdate">—</div><div id="histname">—</div><div id="histfact">—</div><div id="histnote">Mississippi Gulf Coast Weather History</div><div id="histmore"></div></div></div>
@@ -805,7 +831,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-history','scene-countdown','scene-promo','scene-traffic','scene-map','scene-flights','scene-trains','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-map','scene-flights','scene-trains','scene-sponsor'];
 let rotIdx=1, alertAlt=false, alertVisit=0;
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 function forecastEnter(){
@@ -835,6 +861,7 @@ function showScene(id){
   if(id==='scene-marine') marineEnter();
   if(id==='scene-beaches') playEnter('scene-beaches');
   if(id==='scene-trains') playEnter('scene-trains');
+  if(id==='scene-beacon') playEnter('scene-beacon');
   if(id==='scene-promo') promoEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-map') mapEnter(); else mapLeave();
@@ -1238,6 +1265,7 @@ async function loadWire(){
   if(stockItems.length) blocks.push('<b>◆ MARKETS</b>', ...stockItems);
   if(sportItems.length) blocks.push('<b>◆ SPORTS</b>', ...sportItems);
   if(lotteryItems.length) blocks.push('<b>◆ LOTTERY</b>', ...lotteryItems);
+  blocks.push('<b>◆ BEACON AWARDS</b>', '🏆 THE BEACON AWARDS — Nominations open January 1, 2027 · Nominate your favorite Coast businesses at gulfxtv.com');
   const coast=['<b>◆ THE COAST</b>', ...breakingItems];
   evPool.forEach((e,ix)=>{ if(!used.has('e'+ix)) coast.push(e.html); });
   incPool.forEach((a,ix)=>{ if(!used.has('i'+ix)) coast.push(a.html); });
