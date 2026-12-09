@@ -27,23 +27,24 @@
   .scene .tag { position:absolute; left:28px; top:24px; z-index:5; background:rgba(4,12,24,.82); border-left:6px solid #f5b921;
                 padding:10px 20px; font-size:27px; font-weight:700; letter-spacing:2px; color:#fff; }
   .scene .tag b { color:#f5b921; }
-  /* local radar reframed on Gulfport: measured source fraction
-     (0.243, 0.584) in the KMOB frame; scale 2.2 (>= 0.5/0.243) so the
-     shifted frame still covers the scene edge-to-edge — no gaps */
-  #radarimg { width:100%; height:100%; object-fit:cover; transform:translate(56.5%,-28.6%) scale(2.2); }
+  /* radar scenes — three stacked layers, all rendered server-side at
+     the scene's native 1400x896 with ONE shared EPSG:4326 bbox, so
+     they register pixel-perfect: Esri dark basemap (bottom), animated
+     NOAA MRMS reflectivity frames via Iowa State IEM (middle), Esri
+     reference labels (top). Framing lives in the bbox — no CSS
+     zoom-crops, nothing upscaled into mush. */
+  .rbase, .rframe, .rref { position:absolute; inset:0; width:100%; height:100%; }
+  .rbase { z-index:1; } .rframe { z-index:2; } .rref { z-index:3; }
+  .rcredit { position:absolute; right:18px; bottom:12px; z-index:4; font-size:16px; letter-spacing:1px;
+             color:rgba(230,240,252,.78); text-shadow:0 1px 4px rgba(0,0,0,.9); pointer-events:none; }
   /* national radar: same cover-fill footprint as the local scene */
   #natimg { width:100%; height:100%; object-fit:cover; display:block; }
   /* center marker — the reframed radar puts Gulfport exactly here */
   #radarmark { position:absolute; left:50%; top:50%; z-index:4; pointer-events:none; display:flex; align-items:center; gap:10px; transform:translate(-6px,-50%); }
   #radarmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
   #radarmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
-  /* regional radar: no tighter NWS sector loop exists (SOUTH_MISS,
-     CENTRAL_GULF, MISSISSIPPI, GULF… all 404), so the Southeast
-     sector loop is zoom-cropped to the LA–MS–AL window. Measured on
-     the source frame: Gulfport at fraction (0.16, coast 0.377);
-     scale 3.4 (>= 0.5/0.16) so the shifted frame still covers the
-     scene — Mississippi centered, Louisiana left, Alabama right */
-  #regimg { width:100%; height:100%; object-fit:cover; transform:translate(120%,7%) scale(3.4); }
+  /* (regional radar uses the same .rbase/.rframe/.rref stack as the
+     local scene — its bbox spans the whole South) */
   /* satellite: the NESDIS Southeast sector loop does not exist, so the
      Gulf of Mexico sector loop is reframed — zoomed and shifted so the
      southeastern US / Gulf South fills the frame */
@@ -344,7 +345,10 @@
     <div id="stagebox">
       <div class="scene on" id="scene-radar">
         <div class="tag">LIVE RADAR <b>&bull; GULFPORT / MISSISSIPPI COAST</b></div>
-        <img id="radarimg" src="https://radar.weather.gov/ridge/standard/KMOB_loop.gif" alt="Live radar">
+        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
+        <img class="rframe" id="radarimg" alt="Live radar — NOAA MRMS">
+        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
+        <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <div id="radarmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
       </div>
       <div class="scene" id="scene-national">
@@ -353,7 +357,10 @@
       </div>
       <div class="scene" id="scene-regional">
         <div class="tag">REGIONAL RADAR <b>&bull; THE SOUTH</b></div>
-        <img id="regimg" src="https://radar.weather.gov/ridge/standard/SOUTHEAST_loop.gif" alt="Regional radar — Southeast">
+        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-102,24.6,-78.5,39.64&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
+        <img class="rframe" id="regimg" alt="Regional radar — NOAA MRMS, the South">
+        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-102,24.6,-78.5,39.64&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
+        <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
       </div>
       <div class="scene" id="scene-satellite">
         <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
@@ -1380,12 +1387,58 @@ async function loadPollQuestion(){
   }catch(e){}
 }
 loadPollQuestion(); setInterval(loadPollQuestion, 1800000);
-/* radar refresh */
-setInterval(()=>{ $('radarimg').src='https://radar.weather.gov/ridge/standard/KMOB_loop.gif?t='+Date.now(); }, 300000);
+/* =====================================================================
+   RADAR — NOAA MRMS merged reflectivity (SeamlessHSR "lcref") via
+   Iowa State IEM's WMS archive (frames every 2 min; we step 4 min x
+   10 frames), stacked over an Esri dark basemap + reference labels
+   rendered with the SAME EPSG:4326 bbox at the scene's native
+   1400x896 — pixel registration, no zoom-crop, no upscale mush.
+   Local bbox is centered on Gulfport (the gold marker at frame
+   center IS Gulfport); regional bbox spans the whole South
+   (TX to FL, Gulf up through TN/KY) with Mississippi roughly
+   central. If MRMS frames can't load, fall back to IEM's NEXRAD
+   n0q offset layers on the identical stack and framing.
+   ===================================================================== */
+function mrmsURL(bbox, t){
+  const p=n=>String(n).padStart(2,'0');
+  return 'https://mesonet.agron.iastate.edu/cgi-bin/wms/us/mrms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap'+
+    '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH=1400&HEIGHT=896&LAYERS=mrms-archive&prod=lcref'+
+    '&year='+t.getUTCFullYear()+'&month='+p(t.getUTCMonth()+1)+'&day='+p(t.getUTCDate())+'&time='+p(t.getUTCHours())+p(t.getUTCMinutes());
+}
+function n0qURL(bbox, layer){
+  return 'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap'+
+    '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH=1400&HEIGHT=896&LAYERS='+layer;
+}
+function radarLoop(imgId, bbox){
+  const el=$(imgId); let frames=[], idx=0;
+  setInterval(()=>{ if(frames.length){ el.src=frames[idx%frames.length]; idx++; } }, 700);
+  function useFallback(){
+    const layers=['nexrad-n0q-m50m','nexrad-n0q-m45m','nexrad-n0q-m40m','nexrad-n0q-m35m','nexrad-n0q-m30m',
+                  'nexrad-n0q-m25m','nexrad-n0q-m20m','nexrad-n0q-m15m','nexrad-n0q-m10m','nexrad-n0q-m05m','nexrad-n0q'];
+    const loaded=[];
+    layers.forEach(L=>{ const im=new Image();
+      im.onload=()=>{ loaded.push(im.src); if(loaded.length>=3 && frames.length<3) frames=loaded.slice(); };
+      im.src=n0qURL(bbox, L); });
+    setTimeout(()=>{ if(frames.length<3 && loaded.length) frames=loaded; }, 9000);
+  }
+  function build(){
+    const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
+    base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%4));
+    if(!frames.length) el.src=mrmsURL(bbox, base);
+    const loaded=[];
+    for(let k=9;k>=0;k--){ const t=new Date(base.getTime()-k*4*60000); const im=new Image();
+      im.onload=()=>{ loaded.push({ t:t.getTime(), src:im.src }); loaded.sort((a,b)=>a.t-b.t);
+        if(loaded.length>=3) frames=loaded.map(o=>o.src); };
+      im.onerror=()=>{};
+      im.src=mrmsURL(bbox, t); }
+    setTimeout(()=>{ if(frames.length<3) useFallback(); }, 12000);
+  }
+  build(); setInterval(build, 300000);
+}
+radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842');
+radarLoop('regimg', '-102,24.6,-78.5,39.64');
 /* national radar refresh */
 setInterval(()=>{ $('natimg').src='https://radar.weather.gov/ridge/standard/CONUS_loop.gif?t='+Date.now(); }, 300000);
-/* regional radar refresh (NWS Southeast sector loop) */
-setInterval(()=>{ $('regimg').src='https://radar.weather.gov/ridge/standard/SOUTHEAST_loop.gif?t='+Date.now(); }, 300000);
 /* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
 setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now(); }, 600000);
 </script>
