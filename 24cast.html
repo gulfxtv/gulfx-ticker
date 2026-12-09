@@ -1575,7 +1575,7 @@ function seasonNow(){
   const m=new Date().getMonth();
   return m<=1?'Winter':m<=4?'Spring':m<=7?'Summer':'Fall';
 }
-async function loadFishing(){
+async function loadFishingReport(){
   try{
     const j=await (await fetch('fishing.json?t='+Date.now())).json();
     let html='';
@@ -1627,11 +1627,11 @@ function renderCamPage(){
 function camsEnter(){ renderCamPage(); if(camWallTimer) clearInterval(camWallTimer); camWallTimer=setInterval(renderCamPage, 9000); }
 function camsLeave(){ if(camWallTimer){ clearInterval(camWallTimer); camWallTimer=null; } }
 loadRivers(); loadCityAlerts(); loadClosings(); loadBurnBans(); loadCruise();
-loadShuckers(); loadRoadProjects(); loadAir(); loadBuoys(); loadFishing(); loadSeasons(); loadCamWall();
+loadShuckers(); loadRoadProjects(); loadAir(); loadBuoys(); loadFishingReport(); loadSeasons(); loadCamWall();
 setInterval(loadRivers, 900000); setInterval(loadCityAlerts, 900000); setInterval(loadClosings, 900000);
 setInterval(loadBurnBans, 1800000); setInterval(loadCruise, 1800000); setInterval(loadShuckers, 1800000);
 setInterval(loadRoadProjects, 1800000); setInterval(loadAir, 900000); setInterval(loadBuoys, 900000);
-setInterval(loadFishing, 1800000); setInterval(loadSeasons, 1800000);
+setInterval(loadFishingReport, 1800000); setInterval(loadSeasons, 1800000);
 /* =====================================================================
    LIVE MDOT CAMERAS — one camera full-bleed per flip.
    CAMS is baked in at build time from MDOT LoadCameraData merged with
