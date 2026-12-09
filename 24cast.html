@@ -715,7 +715,7 @@
   /* rail sponsor zone (rotating cards) — fixed slot: the card can never
      grow past its space or collide with the alerts panel / crawl */
   #sponsorzone { margin-top:auto; flex:none; }
-  #sponsorzone .szlabel { font-size:25px; font-weight:800; letter-spacing:2px; color:#ffffff; text-transform:uppercase; margin-bottom:8px; }
+  #sponsorzone .szlabel { display:inline-block; background:#f5b921; color:#12233c; font-size:27px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:7px 18px; border-radius:10px; margin-bottom:10px; }
   #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:opacity .6s ease; background:#fff; color:#12233c; }
   #railcard > div { min-width:0; }
@@ -750,6 +750,13 @@
   #crawlwin { flex:1; overflow:hidden; position:relative; display:flex; align-items:center; }
   #crawltrack { white-space:nowrap; font-size:31px; color:#fff; position:absolute; will-change:transform; }
   #crawltrack b { color:#f5b921; }
+  /* sponsor credit CHIP in the crawl (Luke, Dec 9: the credits were styled
+     exactly like the gold section headers and read as more crawl text —
+     now a solid gold badge with navy type, larger than the headers, so a
+     "brought to you by" can never be missed as it scrolls by) */
+  #crawltrack .spchip { display:inline-block; background:#f5b921; color:#0b2447; font-size:35px; font-weight:800;
+    letter-spacing:.5px; padding:9px 30px; margin:0 12px; border-radius:12px; vertical-align:middle;
+    box-shadow:0 0 0 3px rgba(245,185,33,.35), 0 3px 0 rgba(0,0,0,.45); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -1794,7 +1801,7 @@ async function loadWire(){
     incPool.forEach((a,ix)=>{ if(a.city===c.name){ items.push(a.html); used.add('i'+ix); } });
     newsPool.forEach((n,ix)=>{ if(n.city===c.name){ items.push(n.html); used.add('n'+ix); } });
     if(items.length){ blocks.push('<b>◆ '+c.name+'</b>', ...items);
-      if(wireSponsors.length){ blocks.push('<b>◆ BROUGHT TO YOU BY '+escW(wireSponsors[wireSpIdx%wireSponsors.length].name)+'</b>'); wireSpIdx++; } }
+      if(wireSponsors.length){ blocks.push('<span class="spchip">BROUGHT TO YOU BY&nbsp;&nbsp;'+escW(wireSponsors[wireSpIdx%wireSponsors.length].name)+'</span>'); wireSpIdx++; } }
   });
   if(stockItems.length) blocks.push('<b>◆ MARKETS</b>', ...stockItems);
   if(gasItems.length) blocks.push('<b>◆ GAS</b>', ...gasItems);
