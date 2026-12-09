@@ -635,15 +635,6 @@
         <canvas class="rfronts" id="natfronts" width="1750" height="1120"></canvas>
         <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="natfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
-      <div class="scene" id="scene-regional">
-        <div class="tag">REGIONAL RADAR <b>&bull; THE SOUTH</b></div>
-        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-102,24.6,-78.5,39.64&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
-        <img class="rframe" id="regimg" alt="Regional radar — NOAA MRMS, the South">
-        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-102,24.6,-78.5,39.64&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
-        <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
-        <canvas class="rfronts" id="regfronts" width="1400" height="896"></canvas>
-        <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="regfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
-      </div>
       <div class="scene" id="scene-satellite">
         <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
         <img id="satimg" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif" alt="GOES East satellite — Gulf of Mexico">
@@ -946,7 +937,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-regional','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-flights','scene-trains','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-model','scene-happenings','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-promo','scene-traffic','scene-cams','scene-map','scene-flights','scene-trains','scene-sponsor'];
 let rotIdx=1, alertAlt=false, alertVisit=0;
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
@@ -2733,7 +2724,6 @@ function radarLoop(imgId, bbox, W, H){
   build(); setInterval(build, 300000);
 }
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842');
-radarLoop('regimg', '-102,24.6,-78.5,39.64');
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
 /* FRONTS — drawn ON the radar. fronts.json (built by
    update_fronts.py from the WPC CODSUS coded surface analysis,
@@ -2749,7 +2739,6 @@ radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
    front's triangles point south into the warm sector.) */
 const FRONT_SCENES=[
   { cv:'natfronts', valid:'natfvalid', bbox:[-117.5,19.4,-68.5,50.8] },
-  { cv:'regfronts', valid:'regfvalid', bbox:[-102,24.6,-78.5,39.64] },
 ];
 const FCOL={ cold:'#2f7df6', warm:'#f0433a', stationary:'#d7dee9', occluded:'#b26be8', trough:'#e8a33d' };
 function fProject(lon, lat, bbox, W, H){
