@@ -126,10 +126,14 @@
   #modelmeta { margin-top:16px; font-size:22px; color:#9fc2e8; text-align:center; }
   #modelmeta b { color:#f5b921; }
   /* rivers strip (marine scene) */
-  #riverrow { display:flex; gap:10px; margin-top:12px; flex-wrap:nowrap; }
+  #riverrow { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  /* 7 gauges in one nowrap row squeezed each chip to ~180px and the
+     nowrap values spilled over their neighbours (Luke, Dec 9 eve) —
+     chips now get a ~300px floor and wrap 4+3 onto two rows */
+  #riverrow .rvchip { flex:1 1 300px; }
   .rvchip { flex:1 1 0; min-width:0; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.25); border-radius:12px; padding:8px 12px; }
   .rvchip .rvn { font-size:15px; color:#9fc2e8; letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .rvchip .rvv { font-size:21px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .rvchip .rvv { font-size:21px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; white-space:normal; line-height:1.3; overflow-wrap:break-word; }
   .rvchip .rvv small { font-size:14px; color:#9fc2e8; font-weight:600; }
   .rvchip.warn { border-color:#f5b921; background:rgba(245,185,33,.10); }
   .buoyrow { font-size:22px !important; padding:6px 0 !important; }
@@ -1198,7 +1202,7 @@ async function loadCoastCheck(){
 loadCoastCheck(); setInterval(loadCoastCheck, 1800000);
 let rotIdx=1, alertAlt=false, alertVisit=0;
 /* per-scene hold seconds for the roomier rotation (see showScene) */
-const SCENE_HOLD={ 'scene-radar':20, 'scene-national':20, 'scene-satellite':20,
+const SCENE_HOLD={ 'scene-radar':20, 'scene-national':10, 'scene-satellite':20,
   'scene-forecast':40, 'scene-marine':30, 'scene-beaches':30, 'scene-fishing':30,
   'scene-seasons':44, 'scene-model':40, 'scene-skywatch':30, 'scene-almanac':30,
   'scene-happenings':40, 'scene-casinos':30, 'scene-poll':25, 'scene-beacon':25,
@@ -1208,20 +1212,26 @@ const SCENE_HOLD={ 'scene-radar':20, 'scene-national':20, 'scene-satellite':20,
   'scene-alert':20 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
+/* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
+   holds the NEXT city to show, so every forecast-scene appearance (and every
+   reload) lands on a different city instead of restarting at Gulfport */
+try{ const v=parseInt(localStorage.getItem('cc24_fc_city_idx')||'1',10); if(!isNaN(v)) fcCityIdx=v; }catch(e){}
+function fcNextIdx(){ return ((fcCityIdx%CITIES.length)+CITIES.length)%CITIES.length; }
+function fcAdvanceCity(){ fcCityIdx=fcNextIdx()+1; try{ localStorage.setItem('cc24_fc_city_idx', String(fcCityIdx%CITIES.length)); }catch(e){} }
 function forecastEnter(){
   const sc=$('scene-forecast'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
   /* the 7-day board rotates through all 9 Coast cities: a new city
      each visit, plus a mid-scene crossfade to the next one */
   if(fcSwapTimer){ clearTimeout(fcSwapTimer); fcSwapTimer=null; }
-  renderForecastCity(fcCityIdx);
-  fcCityIdx=(fcCityIdx+1)%CITIES.length;
+  renderForecastCity(fcNextIdx());
+  fcAdvanceCity();
   fcSwapTimer=setTimeout(()=>{
     if(!sc.classList.contains('on')) return;
     const panel=$('fcpanel'); if(!panel) return;
     panel.style.opacity='0';
     setTimeout(()=>{
-      if(sc.classList.contains('on')){ renderForecastCity(fcCityIdx); fcCityIdx=(fcCityIdx+1)%CITIES.length; }
+      if(sc.classList.contains('on')){ renderForecastCity(fcNextIdx()); fcAdvanceCity(); }
       panel.style.opacity='1';
     }, 480);
   }, 19500);
@@ -1362,7 +1372,7 @@ async function loadWx(){
        wind for the marine scene and builds the 7-day forecast */
     lastWindMph=c.wind_speed_10m;
     GPT_DAILY=j.daily;
-    if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?1:fcShownIdx);
+    if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx);
   }catch(e){ /* keep last good data */ }
 }
 loadWx(); setInterval(loadWx, 600000);
@@ -1768,7 +1778,11 @@ async function loadWire(){
   try{
     const td=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
     (td.alerts||[]).forEach(a=>{ const mt=`${a.title||''} ${a.detail||''} ${a.impact||''} ${a.lanes||''}`;
-      incPool.push({ city:matchCity(mt), html:'🚗 '+escW(a.title||'')+(a.impact?' — '+escW(a.impact):'') }); });
+      const lanes=(a.lanes||'').replace(/[\s ]+/g,' ').trim();
+      /* FULL road condition on the Wire: title + lane status + the complete
+         detail text. The old build aired title + impact only, so items read
+         cut off mid-thought (Luke, Dec 9) — never drop detail/lanes again. */
+      incPool.push({ city:matchCity(mt), html:'🚗 '+escW(a.title||'')+((lanes||a.impact)?' — '+escW(lanes||a.impact):'')+(a.detail?' — '+escW(a.detail):'') }); });
   }catch(e){}
   try{
     const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
