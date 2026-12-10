@@ -1396,6 +1396,18 @@
 #scene-boilwater .bwmeta .bwdate{color:#fde68a;font-weight:700}
 #scene-boilwater #bwguide{text-align:center;font-size:30px;font-weight:800;color:#fff;background:linear-gradient(90deg,#7f1d1d,#b91c1c);border:2px solid #ef4444;border-radius:14px;padding:18px 28px}
 #scene-boilwater #bwsrc{text-align:center;font-size:24px;color:#d6d3d1}
+#scene-health #hwrap{padding:118px 64px 40px;display:flex;flex-direction:column;gap:16px}
+#scene-health #hpg{font-size:30px;font-weight:800;letter-spacing:2px;color:#fbbf24;text-transform:uppercase;text-align:center}
+#scene-health #hpages{position:relative;flex:1;min-height:0}
+#scene-health .hpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity 1.1s ease}
+#scene-health .hpage.on{opacity:1}
+#scene-health .hrow{background:rgba(69,26,3,.82);border:2px solid #b45309;border-left:10px solid #f59e0b;border-radius:14px;padding:14px 26px;display:flex;align-items:center;gap:24px}
+#scene-health .hgrade{flex-shrink:0;width:92px;height:92px;border-radius:12px;background:#dc2626;color:#fff;font-size:56px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#scene-health .hmain{flex:1;min-width:0}
+#scene-health .hname{font-size:36px;font-weight:800;color:#fff;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene-health .hmeta{font-size:26px;color:#fde68a;margin-top:4px}
+#scene-health .hmeta .hdate{color:#fff;font-weight:700}
+#scene-health #hfoot{text-align:center;font-size:24px;color:#d6d3d1}
   /* church service times scene — calm Sunday dawn card, navy + soft gold */
   #scene-church { background:linear-gradient(165deg,#16283f,#0a1728 72%); }
   #scene-church #churchwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:16px;
@@ -2065,6 +2077,17 @@
           <div id="bwsrc"></div>
         </div>
       </div>
+      <div class="scene" id="scene-health">
+        <div class="tag">HEALTH INSPECTIONS <b>&bull; GRADE C &bull; MISSISSIPPI GULF COAST</b></div>
+        <div id="hwrap">
+          <div id="hpg">GRADE C INSPECTIONS — LAST 90 DAYS</div>
+          <div id="hpages">
+            <div class="hpage on" id="hpage1"></div>
+            <div class="hpage" id="hpage2"></div>
+          </div>
+          <div id="hfoot"></div>
+        </div>
+      </div>
       <div class="scene" id="scene-church">
         <div class="tag">CHURCH SERVICE TIMES <b>• MISSISSIPPI GULF COAST</b></div>
         <div id="churchwrap">
@@ -2382,7 +2405,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -2525,7 +2548,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
   'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
   'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
-  'scene-tournaments':13, 'scene-boilwater':13, 'scene-church':13,
+  'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':13, 'scene-church':13,
   'scene-music':13, 'scene-gpt':13, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':13, 'scene-connect':13, 'scene-obits':13, 'scene-markets':18,
   'scene-thennow':13 };
@@ -2737,7 +2760,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-hsgame':()=>hsgameOk, 'scene-nonprofit':()=>nonprofitOk, 'scene-krewe':()=>kreweOk,
   'scene-lunch':()=>lunchOk, 'scene-movies':()=>moviesOk, 'scene-shoutouts':()=>shoutoutsOk,
   'scene-openings':()=>openingsOk, 'scene-tournaments':()=>tournamentsOk,
-  'scene-boilwater':()=>boilwaterOk, 'scene-church':()=>churchOk,
+  'scene-boilwater':()=>boilwaterOk, 'scene-health':()=>healthOk, 'scene-church':()=>churchOk,
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
   'scene-hourly':()=>hourlyOk, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-thennow':()=>thennowOk };
@@ -6401,6 +6424,48 @@ async function loadBoilwater(){
 }
 loadBoilwater(); setInterval(loadBoilwater, 1800000);
 /* =====================================================================
+   HEALTH INSPECTIONS — healthviolations.json (update_healthviolations.py:
+   MSDH Online Health Inspection Database, District IX Grade C
+   inspections, last 90 days, latest inspection per facility, newest
+   12; Grade C is MSDH's lowest food-facility grade. The export
+   carries no per-item violation text, so the scene airs grade, name,
+   city, date and type exactly as published — nothing more.
+   6 per page across two crossfading pages; flip only advances while
+   the scene is on screen. Rotator skips this scene while healthOk
+   is false (no recent Grade C inspections = scene out of rotation).
+   ===================================================================== */
+let healthOk=false;
+let healthPageIdx=0, healthFlipTimer=null;
+function healthRenderPage(){
+  const p1=$('hpage1'), p2=$('hpage2'); if(!p1||!p2) return;
+  p1.classList.toggle('on', healthPageIdx===0);
+  p2.classList.toggle('on', healthPageIdx===1);
+  const l=$('hpg');
+  if(l) l.textContent = p2.children.length ? 'GRADE C INSPECTIONS — LAST 90 DAYS — PAGE '+(healthPageIdx+1)+' OF 2' : 'GRADE C INSPECTIONS — LAST 90 DAYS';
+}
+function healthFlip(){
+  if(!$('scene-health').classList.contains('on')) return;
+  const p2=$('hpage2'); if(!p2||!p2.children.length) return;
+  healthPageIdx=1-healthPageIdx; healthRenderPage();
+}
+async function loadHealth(){
+  try{
+    const j=await (await fetch('healthviolations.json?t='+Date.now())).json();
+    const items=(j && j.items)||[];
+    if(items.length){
+      healthOk=true;
+      const fmt=d=>{ const dt=new Date(d+'T12:00:00'); return dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); };
+      const row=(c,x)=>`<div class="hrow" style="--i:${x}"><div class="hgrade">${escW(c.grade||'C')}</div><div class="hmain"><div class="hname">${escW(c.name)}</div><div class="hmeta">${escW(c.city||'')}${c.type?' • '+escW(c.type):''} • <span class="hdate">Inspected ${fmt(c.date)}</span></div></div></div>`;
+      $('hpage1').innerHTML=items.slice(0,6).map(row).join('');
+      $('hpage2').innerHTML=items.slice(6,12).map(row).join('');
+      healthPageIdx=0; healthRenderPage();
+      const f=$('hfoot'); if(f) f.textContent='Source: Mississippi State Dept. of Health — Online Health Inspection Database • Updated '+(j.updated||'');
+      if(!healthFlipTimer) healthFlipTimer=setInterval(healthFlip, 6000);
+    }
+  }catch(e){}
+}
+loadHealth(); setInterval(loadHealth, 1800000);
+/* =====================================================================
    CHURCH SERVICE TIMES — church.json (STATIC verified seed, no updater:
    every time hand-copied from that church's own website, Dec 9, 2026;
    refresh by hand — re-verify on each church's site, edit, redeploy).
@@ -6858,7 +6923,9 @@ function mktRenderPage(){
 function mktFlip(){
   if(!$('scene-markets').classList.contains('on')) return;
   const p2=$('mktpage2'); if(!p2||!p2.children.length) return;
-  mktPageIdx=1-mktPageIdx; mktRenderPage();
+  if(mktPageIdx!==0) return; /* one flip per visit: page 1 -> page 2 only,
+    never wrap back to page 1 right as the 18s scene hold ends */
+  mktPageIdx=1; mktRenderPage();
 }
 /* Luke, Dec 10: markets flipped too fast AND the flip clock ran from
    page load, so a viewer could enter mid-phase and see a flip 1s in.
