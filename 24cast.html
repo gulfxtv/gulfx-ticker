@@ -710,6 +710,19 @@
   #almtitle b { color:#f5b921; }
   #almfoot, #skyfoot { font-size:21px; color:#9fc2e8; }
   #scene-skywatch.play .skycol, #scene-almanac.play .almcell { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
+  /* skywatch night-sky dressing: starfield, phase moon, shooting stars */
+  #skyfx { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  #skyfx i { position:absolute; border-radius:50%; background:#dbeafe; animation:skytw 3.4s ease-in-out infinite; }
+  @keyframes skytw { 0%,100% { opacity:.22; } 50% { opacity:.8; } }
+  #skywrap { position:relative; z-index:1; }
+  #skyshoot { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
+  .shoot { position:absolute; width:170px; height:3px; border-radius:3px; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55) 55%, #fff 92%); box-shadow:0 0 9px rgba(255,255,255,.8); opacity:0; animation:shootfly 1.15s ease-out forwards; }
+  @keyframes shootfly { 0% { transform:rotate(var(--ang)) translateX(-40px); opacity:0; } 10% { opacity:1; } 72% { opacity:1; } 100% { transform:rotate(var(--ang)) translateX(var(--dist,430px)); opacity:0; } }
+  #skymoon { position:absolute; top:6px; right:44px; z-index:4; display:flex; align-items:center; gap:14px; pointer-events:none; }
+  #skymoon .mtxt { text-align:right; }
+  #skymoon .mph { font-size:24px; font-weight:800; letter-spacing:2px; color:#f3e9c8; text-shadow:0 2px 10px rgba(0,0,0,.65); }
+  #skymoon .mil { font-size:19px; font-weight:700; letter-spacing:1px; color:#9fc2e8; margin-top:2px; text-shadow:0 2px 8px rgba(0,0,0,.65); }
+  #skymoon svg { display:block; filter:drop-shadow(0 0 16px rgba(250,240,200,.45)) drop-shadow(0 0 44px rgba(190,205,255,.22)); }
   /* evac scene */
   #evacbar { position:absolute; left:26px; bottom:24px; z-index:5; background:rgba(5,10,18,.85); border:1px solid rgba(159,194,232,.35); border-radius:12px; padding:13px 19px; font-size:21px; color:#fff; max-width:72%; line-height:1.45; }
   #evacbar b { color:#f5b921; }
@@ -793,6 +806,23 @@
   #mooncol .mrrow { flex-direction:column; gap:1px; font-size:20px; padding:9px 0; }
   #mooncol .mrrow span:first-child { color:#9fc2e8; }
   #mooncol .mrrow span:last-child { font-size:23px; white-space:nowrap; }
+  /* DMR report header refit — same clipping class as the solunar
+     header: the nowrap 22px header is wider than its narrow column
+     (measured 61px of header text past the content box, clipped by
+     the card's overflow:hidden). Wrap it cleanly like #mooncol. */
+  #dmrcol h3 { white-space:normal; line-height:1.3; }
+  /* Surf & Waves card refit — its content (big number + sub + wave /
+     wind rows + buoy row) overran the card (measured 34px past the
+     inner bottom before the buoy row even rendered), leaving the
+     Wind row at/past the card's bottom edge. Rebalance the stack so
+     Surf gets more height than Water Temperature (whose content is
+     short) and tighten Surf's rows — layout only, no values change. */
+  .mrcolstack .mrcol:first-child { flex:.85; }
+  #surfcol { flex:1.15; }
+  #surfcol .mrbig { font-size:76px; }
+  #surfcol .mrsub { font-size:22px; }
+  #surfcol #fishrows .mrrow { font-size:23px; padding:8px 0; }
+  #surfcol #fishrows .mrrow span:first-child { white-space:nowrap; }
   #tidearrow.up { animation:tidearrup 1.7s ease-in-out infinite; }
   #tidearrow.dn { animation:tidearrdn 1.7s ease-in-out infinite; }
   /* marine entrance — staggered rise, forecast/flights language */
@@ -983,10 +1013,10 @@
         <div class="tag">FISHING &amp; BOATING <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="fishwrap">
           <svg class="motif" style="left:-16px;bottom:2px;width:400px;opacity:.14" viewBox="0 0 400 400"><g fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"><circle cx="200" cy="66" r="26"/><path d="M200 92v190M126 148h148M118 236 a82 66 0 0 0 164 0"/><path d="M118 236l-14-30M118 236l30-8M282 236l14-30M282 236l-30-8"/></g><path d="M16 348 q32-20 64 0 t64 0 t64 0 t64 0 t64 0" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/></svg>
-          <div class="mrcolstack"><div class="mrcol"><h3>Water Temperature</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">Mississippi Sound — surface temperature</div></div><div class="mrcol"><h3>Surf &amp; Waves</h3><div class="mrbig" id="surfht">—</div><div class="mrsub" id="surfsub">wave height, Mississippi Sound</div><div id="fishrows" style="margin-top:14px"></div><div id="fishbuoy"></div></div></div>
+          <div class="mrcolstack"><div class="mrcol"><h3>Water Temperature</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">Mississippi Sound — surface temperature</div></div><div class="mrcol" id="surfcol"><h3>Surf &amp; Waves</h3><div class="mrbig" id="surfht">—</div><div class="mrsub" id="surfsub">wave height, Mississippi Sound</div><div id="fishrows" style="margin-top:8px"></div><div id="fishbuoy"></div></div></div>
           <div class="mrcol" id="mooncol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:50px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
           <div class="mrcol"><h3>Tides — Gulfport</h3><div id="fishtides"></div></div>
-          <div class="mrcol"><h3>MS DMR Fishing Report</h3><div id="fishrep"><div class="frnote">Loading DMR notices…</div></div></div>
+          <div class="mrcol" id="dmrcol"><h3>MS DMR Fishing Report</h3><div id="fishrep"><div class="frnote">Loading DMR notices…</div></div></div>
         </div>
       </div>
       <div class="scene" id="scene-seasons">
@@ -1148,7 +1178,7 @@
       </div>
       <div class="scene" id="scene-skywatch">
         <div class="tag">SKY WATCH <b>&bull; WHAT'S UP TONIGHT</b></div>
-        <div id="skywrap"><div class="skycols"><div class="skycol" id="skyiss"></div><div class="skycol" id="skymet"></div><div class="skycol" id="skysw"></div></div><div id="skyfoot">Space station passes computed from CelesTrak orbital data &bull; Meteor showers: International Meteor Organization &bull; Space weather: NOAA Space Weather Prediction Center</div></div>
+        <div id="skyfx"></div><div id="skyshoot"></div><div id="skymoon"></div><div id="skywrap"><div class="skycols"><div class="skycol" id="skyiss"></div><div class="skycol" id="skymet"></div><div class="skycol" id="skysw"></div></div><div id="skyfoot">Space station passes computed from CelesTrak orbital data &bull; Meteor showers: International Meteor Organization &bull; Space weather: NOAA Space Weather Prediction Center</div></div>
       </div>
       <div class="scene" id="scene-almanac">
         <div class="tag">WEATHER ALMANAC <b>&bull; GULFPORT</b></div>
@@ -4249,9 +4279,74 @@ async function loadSky(){
        (sw.forecast||[]).map(f=>{ const d=new Date(f.date+'T12:00:00'); return `<div class="skyrow">${d.toLocaleDateString('en-US',{weekday:'long'})} — up to <b>Kp ${f.max_kp}</b></div>`; }).join('')+
        `<div class="skyrow">${escW(sw.aurora_note||'')}</div>`
       :'<div class="skyrow">Space weather unavailable.</div>');
+    try{
+      const am=await (await fetch('almanac.json?t='+Date.now())).json();
+      if(am && am.moon) paintMoon(am.moon);
+    }catch(e){}
   }catch(e){}
 }
 loadSky(); setInterval(loadSky, 1800000);
+
+/* SKY WATCH dressing — moon drawn to the real phase (almanac.json:
+   astral-computed phase name + illumination for Gulfport), a faint
+   starfield, and a shooting star every few seconds while the scene
+   is up. Pure decoration layered around the data columns. */
+function moonSVG(illum, waxing){
+  const R=44, cx=50, cy=50, k=Math.max(0, Math.min(1, illum/100)), s=2*k-1;
+  const limb=[], term=[];
+  for(let y=-R; y<=R; y+=3.5){
+    const w=Math.sqrt(R*R-y*y);
+    limb.push((cx+(waxing?w:-w)).toFixed(1)+','+(cy+y).toFixed(1));
+    term.push((cx+(waxing?-s*w:s*w)).toFixed(1)+','+(cy+y).toFixed(1));
+  }
+  term.reverse();
+  const d='M'+limb.join(' L')+' L'+term.join(' L')+' Z';
+  return `<svg width="76" height="76" viewBox="0 0 100 100">`+
+    `<defs><radialGradient id="mlit" cx="38%" cy="32%" r="85%">`+
+    `<stop offset="0%" stop-color="#fffbe8"/><stop offset="55%" stop-color="#f7ecc4"/><stop offset="100%" stop-color="#e0cd8e"/></radialGradient>`+
+    `<radialGradient id="mdark" cx="42%" cy="38%" r="85%">`+
+    `<stop offset="0%" stop-color="#3a476b"/><stop offset="70%" stop-color="#1e2947"/><stop offset="100%" stop-color="#141d35"/></radialGradient>`+
+    `<clipPath id="mclip"><path d="${d}"/></clipPath></defs>`+
+    `<circle cx="50" cy="50" r="44" fill="url(#mdark)" stroke="rgba(190,205,255,.35)" stroke-width="1.5"/>`+
+    `<path d="${d}" fill="url(#mlit)"/>`+
+    `<g clip-path="url(#mclip)" fill="rgba(122,108,64,.16)">`+
+    `<circle cx="38" cy="36" r="7"/><circle cx="60" cy="58" r="9.5"/><circle cx="44" cy="66" r="5"/>`+
+    `<circle cx="66" cy="30" r="4.5"/><circle cx="30" cy="52" r="4"/></g></svg>`;
+}
+function paintMoon(m){
+  const host=$('skymoon'); if(!host) return;
+  const name=String(m.phase||'Moon');
+  const illum=(m.illumination_pct!=null)?m.illumination_pct:0;
+  const waxing=/waxing|first quarter/i.test(name);
+  host.innerHTML=`<div class="mtxt"><div class="mph">${escW(name.toUpperCase())}</div>`+
+    `<div class="mil">${illum}% ILLUMINATED</div></div>`+moonSVG(illum, waxing);
+}
+(function buildStars(){
+  const host=$('skyfx'); if(!host) return;
+  let h='';
+  for(let i=0;i<110;i++){
+    const sz=Math.random()<0.85?2:3;
+    h+=`<i style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;animation-delay:${(Math.random()*3.4).toFixed(1)}s"></i>`;
+  }
+  host.innerHTML=h;
+})();
+function spawnShoot(){
+  const sc=$('scene-skywatch'), host=$('skyshoot');
+  if(sc && host && sc.classList.contains('on')){
+    const el=document.createElement('div');
+    el.className='shoot';
+    const downRight=Math.random()<0.5;
+    const ang=downRight ? 24+Math.random()*16 : 140+Math.random()*16;
+    el.style.left=(downRight ? 4+Math.random()*48 : 42+Math.random()*46)+'%';
+    el.style.top=(3+Math.random()*34)+'%';
+    el.style.setProperty('--ang', ang.toFixed(1)+'deg');
+    el.style.setProperty('--dist', (380+Math.random()*150).toFixed(0)+'px');
+    host.appendChild(el);
+    setTimeout(()=>el.remove(), 1500);
+  }
+  setTimeout(spawnShoot, 2600+Math.random()*3400);
+}
+setTimeout(spawnShoot, 1800);
 
 /* =====================================================================
    RIP CURRENTS — rip.json (update_rip.py, NWS Surf Zone Forecast).
