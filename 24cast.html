@@ -4944,6 +4944,8 @@ function radarLoop(imgId, bbox, W, H, opts){
     layers.forEach((L,i)=>{ const im=new Image();
       im.onload=()=>{ loaded.push({ t:i, img:im });
         if(loaded.length>=3 && stack.length<3 && !mrmsOK) install(loaded); };
+      im.onerror=()=>{ if(im.crossOrigin){ im.crossOrigin=null; im.src=n0qURL(bbox, L, W, H); } };
+      im.crossOrigin='anonymous';
       im.src=n0qURL(bbox, L, W, H); });
     setTimeout(()=>{ if(stack.length<3 && loaded.length && !mrmsOK) install(loaded); }, 9000);
   }
@@ -4959,7 +4961,9 @@ function radarLoop(imgId, bbox, W, H, opts){
         if(opts.atomic){ if(!installed){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
           else if(loaded.length>installedCount){ installedCount=loaded.length; install(loaded); } }
         else if(loaded.length>=3) install(loaded); };
-      im.onerror=()=>{ settled++; if(opts.atomic && (settled>=opts.n || Date.now()-t0>12000)) finish(); };
+      im.onerror=()=>{ if(im.crossOrigin){ im.crossOrigin=null; im.src=mrmsURL(bbox, t, W, H); return; }
+        settled++; if(opts.atomic && (settled>=opts.n || Date.now()-t0>12000)) finish(); };
+      im.crossOrigin='anonymous';
       im.src=mrmsURL(bbox, t, W, H); }
     if(opts.atomic){ setTimeout(finish, 15000); setTimeout(finish, 30000); }
     setTimeout(()=>{ if(stack.length<3) useFallback(); }, 12000);
