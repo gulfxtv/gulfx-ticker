@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T15:46:29.416754+00:00",
+ "updated": "2026-12-10T16:16:31.897248+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,12 +15,12 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 29 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
@@ -57,6 +57,36 @@
    "summary": "A New York judge has ruled that Luigi Mangione's state murder trial can proceed. CBS News legal contributor Rebecca Roiphe shares her analysis.",
    "url": "https://www.cbsnews.com/video/judge-rules-luigi-mangione-can-face-state-murder-trial-despite-federal-guilty-plea/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Trump officials back off some proposals to overhaul Head Start",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T16:00:51+00:00",
+   "summary": "By MORIAH BALINGIT WASHINGTON (AP) \u2014 The Trump administration is moving forward with its effort to deregulate Head Start preschools, but backing off many of its proposals to completely scrap rules outlining signature aspects of the program serving the nation\u2019s neediest children. ",
+   "url": "https://www.wxxv25.com/trump-officials-back-off-some-proposals-to-overhaul-head-start/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Senator Hyde-Smith promotes bill to preserve, expand critical marine habitat in the Gulf",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T16:00:34+00:00",
+   "summary": "Senator Cindy Hyde-Smith is advocating for the passage of legislation she sponsored recently. The bill would improve a federal program that uses inactive and decommissioned oil and gas infrastructure to create reef habitats in the Gulf. She promoted the Marine Fisheries Habitat P",
+   "url": "https://www.wxxv25.com/senator-hyde-smith-promotes-bill-to-preserve-expand-critical-marine-habitat-in-the-gulf/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Vulnerable monarch butterflies have found refuge on a Mississippi barrier island, new MSU research finds",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-10T15:46:28+00:00",
+   "summary": "Monarch butterfly populations have dropped dramatically, but an MSU scientist has found packs of them on Cat Island off the Mississippi Coast.",
+   "url": "https://mississippitoday.org/2026/12/10/vulnerable-monarch-butterflies-have-found-refuge-on-a-mississippi-barrier-island-new-msu-research-finds/?utm_medium=rss",
+   "breaking": false,
    "marked": false
   },
   {
@@ -153,9 +183,49 @@
    "title": "Trump named honorary FBI special agent at graduation ceremony",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T15:44:20+00:00",
+   "published": "2026-12-10T16:11:52+00:00",
    "summary": "President Trump was named an honorary special agent at a ceremony for new graduates of the FBI Academy in Quantico, Virginia.",
    "url": "https://www.cbsnews.com/news/trump-honorary-fbi-special-agent-kash-patel/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sunday on 60 Minutes: Anthropic's Dario Amodei",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:09:52+00:00",
+   "summary": "Watch the interview Sunday at 7 p.m. ET/PT on the CBS Television Network or Paramount+.",
+   "url": "https://www.cbsnews.com/news/sunday-60-minutes-dario-amodei/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "U.S. inflation eased in November, new CPI data shows",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T15:56:11+00:00",
+   "summary": "Gasoline prices fell nearly 9% last month, while the cost of apparel, health care services and used vehicles also dipped.",
+   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hunt for killer tiger intensifies in India as big cat dodges traps",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T15:45:54+00:00",
+   "summary": "An escaped tiger blamed for killing two people remained out of reach as hundreds of wildlife rescuers and trackers scrambled to capture the animal.",
+   "url": "https://www.cbsnews.com/news/escaped-tiger-hunt-intensifies-india/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Bad Bunny says he's \"been blessed his whole life\" after winning Time's \"Icon of the Year\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T15:40:20+00:00",
+   "summary": "Bad Bunny, who was named Time magazine's \"Icon of the Year,\" sat down with Gayle King at an event in New York City on Wednesday to reflect on his career and success.",
+   "url": "https://www.cbsnews.com/video/bad-bunny-says-hes-been-blessed-his-whole-life-after-winning-times-icon-of-the-year/",
    "breaking": false,
    "marked": false
   },
@@ -236,16 +306,6 @@
    "published": "2026-12-10T14:31:50+00:00",
    "summary": "Shannon Abloh spoke with Gayle King in her first television interview since her husband Virgil's death in 2021, detailing a new exhibit called \"Virgil Abloh: The Codes\" about carrying on the designer's legacy.",
    "url": "https://www.cbsnews.com/video/virgil-ablohs-wife-shannon-on-preserving-his-legacy-new-exhibit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "U.S. inflation eased in November, new CPI data shows",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:23:34+00:00",
-   "summary": "Gasoline prices fell nearly 9% last month, while the cost of apparel, health care services and used vehicles also dipped.",
-   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
    "breaking": false,
    "marked": false
   },
@@ -340,52 +400,12 @@
    "marked": false
   },
   {
-   "title": "Israel could soon have a new prime minister. Here's what to know.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:54:04+00:00",
-   "summary": "Gadi Eisenkot could become Israel's new prime minister as soon as Thursday, pending a parliamentary vote. Sir Trevor Phillips reports.",
-   "url": "https://www.cbsnews.com/video/israel-could-soon-have-a-new-prime-minister-heres-what-to-know/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Judge weighs Luigi Mangione's double jeopardy claim in state murder case",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:50:54+00:00",
-   "summary": "A judge will assess whether Luigi Mangione can be tried on state murder charges in the murder of UnitedHealthcare CEO Brian Thompson, or if his lawyers' double jeopardy argument holds. CBS News' Katrina Kaufman explains.",
-   "url": "https://www.cbsnews.com/video/judge-weighs-luigi-mangiones-double-jeopardy-claim-in-state-murder-case/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Israeli lawmakers poised to oust Prime Minister Netanyahu",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-10T13:50:41+00:00",
    "summary": "Long-time Israeli leader and Trump ally Benjamin Netanyahu's government is widely expected to be replaced today by a new coalition helmed by centrist Gadi Eisenkot.",
    "url": "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "How the Fed interest rate hike impacts your bank account",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:49:40+00:00",
-   "summary": "Jill Schlesinger and Kelly O'Grady break down what you should know about the Federal Reserve raising interest rates by a quarter percentage point, including how it could impact your bank account.",
-   "url": "https://www.cbsnews.com/video/how-the-fed-interest-rate-hike-impacts-your-bank-account/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eisenkot's plan to topple Netanyahu and reset Israeli policy on Gaza, Iran",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:48:46+00:00",
-   "summary": "Israeli Prime Minister Benjamin Netanyahu's tenure will end if opposition leader Gadi Eisenkot secures the votes needed to oust him. CBS News' Dov Lieber reports.",
-   "url": "https://www.cbsnews.com/video/eisenkots-israel-gaza-iran-netanyahu/",
    "breaking": false,
    "marked": false
   },
@@ -410,26 +430,6 @@
    "marked": false
   },
   {
-   "title": "House votes to fund government through mid-March, sending bill to Senate",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:40:08+00:00",
-   "summary": "The House overwhelmingly passed a bill Wednesday to fund the government through mid-March, sending the bill to the Senate to avoid a shutdown. Weijia Jiang reports.",
-   "url": "https://www.cbsnews.com/video/house-votes-to-fund-government-through-mid-march-sending-bill-to-senate/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Here's how much interest a $50,000 CD account can earn in 2027",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:19:00+00:00",
-   "summary": "Want to grow and protect your $50,000 in the new year? Here's how much interest you'd earn by moving it into a CD.",
-   "url": "https://www.cbsnews.com/news/how-much-interest-50000-cd-account-earn-in-2027/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Putin boasts about Russia's position in Ukraine, nuclear arsenal in year-end news conference",
    "source": "NPR News",
    "scope": "national",
@@ -440,12 +440,12 @@
    "marked": false
   },
   {
-   "title": "Pet insurance vs. a pet emergency fund: Which makes more sense?",
+   "title": "Colombian president says his chopper was targeted by drone strike",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T13:18:00+00:00",
-   "summary": "If something happens to your pet and you are handed a bill for thousands of dollars, what's your plan to pay for it?",
-   "url": "https://www.cbsnews.com/news/pet-insurance-vs-pet-emergency-fund/",
+   "published": "2026-12-10T12:39:22+00:00",
+   "summary": "Colombia's President Abelardo de la Espriella said attackers targeted his helicopter with a drone, but it missed and crashed into a house where officials reported two people were killed.",
+   "url": "https://www.cbsnews.com/news/colombian-president-chopper-targeted-drone-strike-abelardo-de-la-espriella/",
    "breaking": false,
    "marked": false
   },
@@ -460,42 +460,12 @@
    "marked": false
   },
   {
-   "title": "Crocodiles used to disappear gang victims found in \"torture center\"",
+   "title": "Nvidia's Jensen Huang to face House panel in classified hearing today",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T11:44:54+00:00",
-   "summary": "Ecuador's defense ministry announced Wednesday that it had found about a dozen crocodiles believed to be used by a criminal gang to \"disappear\" their victims.",
-   "url": "https://www.cbsnews.com/news/crocodiles-used-disappear-victims-gang-ecuador-torture-center/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "This California city already had a soda tax. Voters just agreed to double it",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T10:00:00+00:00",
-   "summary": "Many midterm voters were motivated by concerns about inflation and affordability. But in Berkeley, Calif. voters chose to double an existing tax on sodas and sugary drinks.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6049119/this-california-city-already-had-a-soda-tax-voters-just-agreed-to-double-it",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Morning news brief",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T09:47:41+00:00",
-   "summary": "Lawmakers race to avoid government shutdown, Labor Department cost-of-living report expected to show prices are still climbing, Israeli parliament to vote on opposition leader Gadi Eisenkot.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6064818/morning-news-brief",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "DOJ wants to use new permitting reform law to advance DC golf course plan",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T09:46:36+00:00",
-   "summary": "BAAJA aims to make it easier for the government to build energy and infrastructure projects. The Trump administration hopes it will also pave the way for its Washington, D.C., golf course.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6069629/doj-wants-to-used-new-permitting-reform-law-to-advance-dc-golf-course-plan",
+   "published": "2026-12-10T11:00:15+00:00",
+   "summary": "The Nvidia executive returns to Capitol Hill on Thursday as lawmakers remain largely dissatisfied with answers about his conduct.",
+   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/",
    "breaking": false,
    "marked": false
   }
