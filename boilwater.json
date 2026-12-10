@@ -33,18 +33,18 @@
    "notices": 0
   },
   "Long Beach": {
-   "status": "ok",
-   "note": "news page parsed, 0 water notices in 21-day window",
+   "status": "blocked",
+   "note": "Remote end closed connection without response",
    "notices": 0
   },
   "D'Iberville": {
-   "status": "ok",
-   "note": "banner present (2026-09-25) but not a water notice or stale",
+   "status": "blocked",
+   "note": "<urlopen error [Errno 111] Connection refused>",
    "notices": 0
   },
   "Gautier": {
-   "status": "ok",
-   "note": "Alert Center fetched: no active alerts",
+   "status": "blocked",
+   "note": "<urlopen error [Errno 111] Connection refused>",
    "notices": 0
   }
  },

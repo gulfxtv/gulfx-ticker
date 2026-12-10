@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T16:16:31.897248+00:00",
+ "updated": "2026-12-10T16:46:34.195711+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 8 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,38 +25,58 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
   {
+   "title": "NTSB releases preliminary report on fatal plane crash at Hawkins Field",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T16:30:52+00:00",
+   "summary": "JACKSON, Miss. (WJTV) \u2013 The National Transportation Safety Board (NTSB) released a preliminary report on the plane crash that killed two men at Hawkins Field Airport (HKS) in Jackson. The plane crashed just after noon on November 21, 2026, killing Dr. Derek Culnan, the medical di",
+   "url": "https://www.wjtv.com/news/local-news/ntsb-releases-preliminary-report-on-fatal-plane-crash-at-hawkins-field/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Luigi Mangione's state murder trial will proceed as judge rejects double jeopardy argument",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T15:40:52+00:00",
+   "published": "2026-12-10T16:45:57+00:00",
    "summary": "A New York judge ruled Luigi Mangione's state murder case will continue and double jeopardy from his federal case does not apply.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
    "breaking": true,
    "marked": false
   },
   {
-   "title": "Judge rules Luigi Mangione can face state murder trial despite federal guilty plea",
+   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T15:05:35+00:00",
-   "summary": "A New York judge has ruled that Luigi Mangione's state murder trial can proceed. CBS News legal contributor Rebecca Roiphe shares her analysis.",
-   "url": "https://www.cbsnews.com/video/judge-rules-luigi-mangione-can-face-state-murder-trial-despite-federal-guilty-plea/",
+   "published": "2026-12-10T16:39:35+00:00",
+   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
+   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T16:23:49+00:00",
+   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
+   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -150,16 +170,6 @@
    "marked": false
   },
   {
-   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T11:56:08+00:00",
-   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
-   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "New details emerge about the night a deputy ran over and killed a 16-year-old girl",
    "source": "WLOX",
    "scope": "local",
@@ -170,12 +180,42 @@
    "marked": false
   },
   {
-   "title": "Infant found alive in bouncy chair near parents\u2019 bodies at \u2018gruesome\u2019 scene, sheriff says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T10:22:27+00:00",
-   "summary": "Authorities say an infant was found alive and unharmed in a bouncy chair near her parents\u2019 bodies at the scene of an alleged murder-suicide.",
-   "url": "https://www.wlox.com/2026/12/10/infant-found-alive-bouncy-chair-near-parents-bodies-gruesome-scene-sheriff-says/",
+   "title": "U.S. inflation eased in November, new CPI data shows",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:31:34+00:00",
+   "summary": "Gasoline prices fell nearly 9% last month, while the cost of apparel, health care services and used vehicles also dipped.",
+   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eisenkot secured support to oust Netanyahu and form new government. Now what?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:29:39+00:00",
+   "summary": "Israeli opposition leader Gadi Eisenkot has secured enough support to form a new government. CBS News' Trevor Phillips and \"The Mossad Files\" host Dav Raviv join with more.",
+   "url": "https://www.cbsnews.com/video/eisenkot-secures-support-for-new-government-to-oust-netanyahu-now-what/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Joint research mission reaches Mercury after nearly a decade",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:29:05+00:00",
+   "summary": "The European Space Agency shared a photo of Mercury to celebrate the successful separation of two spacecraft.",
+   "url": "https://www.cbsnews.com/news/bepicolombo-spacecraft-mercury-orbit-esa-photo/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump administration strips ABA's authority to accredit law schools",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T16:24:06+00:00",
+   "summary": "The U.S. Department of Education claims the American Bar Association lacks independence and has failed to comply with federal law.",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6071683/trump-administration-strips-abas-authority-to-accredit-law-schools",
    "breaking": false,
    "marked": false
   },
@@ -183,9 +223,19 @@
    "title": "Trump named honorary FBI special agent at graduation ceremony",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T16:11:52+00:00",
+   "published": "2026-12-10T16:21:31+00:00",
    "summary": "President Trump was named an honorary special agent at a ceremony for new graduates of the FBI Academy in Quantico, Virginia.",
    "url": "https://www.cbsnews.com/news/trump-honorary-fbi-special-agent-kash-patel/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Here's how much interest a $50,000 CD account can earn in 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:17:34+00:00",
+   "summary": "Want to grow and protect your $50,000 in the new year? Here's how much interest you'd earn by moving it into a CD.",
+   "url": "https://www.cbsnews.com/news/how-much-interest-50000-cd-account-earn-in-2027/",
    "breaking": false,
    "marked": false
   },
@@ -200,12 +250,12 @@
    "marked": false
   },
   {
-   "title": "U.S. inflation eased in November, new CPI data shows",
+   "title": "Missing motorcyclist found alive 7 days after crash in Montrose County",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T15:56:11+00:00",
-   "summary": "Gasoline prices fell nearly 9% last month, while the cost of apparel, health care services and used vehicles also dipped.",
-   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+   "published": "2026-12-10T15:49:34+00:00",
+   "summary": "A man who crashed his motorcycle survived after he was found seven days later in Montrose County.",
+   "url": "https://www.cbsnews.com/news/missing-motorcyclist-found-alive-7-days-after-crash-montrose-county-western-colorado/",
    "breaking": false,
    "marked": false
   },
@@ -250,6 +300,16 @@
    "marked": false
   },
   {
+   "title": "Judge rules Luigi Mangione can face state murder trial despite federal guilty plea",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T15:05:35+00:00",
+   "summary": "A New York judge has ruled that Luigi Mangione's state murder trial can proceed. CBS News legal contributor Rebecca Roiphe shares her analysis.",
+   "url": "https://www.cbsnews.com/video/judge-rules-luigi-mangione-can-face-state-murder-trial-despite-federal-guilty-plea/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Lamorne Morris on why he wanted to be the voice of Garfield",
    "source": "CBS News",
    "scope": "national",
@@ -280,16 +340,6 @@
    "marked": false
   },
   {
-   "title": "Rubio calls Ukraine's Zelenskyy \"ungrateful\"; Putin boasts about Russia's nuclear arsenal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:36:00+00:00",
-   "summary": "U.S.-Ukrainian relations appear strained as Secretary of State Marco Rubio urged Ukrainian President Volodymyr Zelenskyy to show his gratitude for U.S. funding. Meanwhile, Russia's Vladimir Putin is speaking at an annual news conference in Moscow. CBS News' Ramy Inocencio reports",
-   "url": "https://www.cbsnews.com/video/rubio-calls-ukraines-zelenskyy-ungrateful/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "ICE failed to track use-of-force complaints, top DHS watchdog finds",
    "source": "CBS News",
    "scope": "national",
@@ -300,42 +350,22 @@
    "marked": false
   },
   {
+   "title": "Rubio calls Ukraine's Zelenskyy \"ungrateful\"; Putin boasts about Russia's nuclear arsenal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T14:36:00+00:00",
+   "summary": "U.S.-Ukrainian relations appear strained as Secretary of State Marco Rubio urged Ukrainian President Volodymyr Zelenskyy to show his gratitude for U.S. funding. Meanwhile, Russia's Vladimir Putin is speaking at an annual news conference in Moscow. CBS News' Ramy Inocencio reports",
+   "url": "https://www.cbsnews.com/video/rubio-calls-ukraines-zelenskyy-ungrateful/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Virgil Abloh's wife Shannon on preserving his legacy in new exhibit",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-10T14:31:50+00:00",
    "summary": "Shannon Abloh spoke with Gayle King in her first television interview since her husband Virgil's death in 2021, detailing a new exhibit called \"Virgil Abloh: The Codes\" about carrying on the designer's legacy.",
    "url": "https://www.cbsnews.com/video/virgil-ablohs-wife-shannon-on-preserving-his-legacy-new-exhibit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Questions emerge after Kash Patel made risky stock bet",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:20:40+00:00",
-   "summary": "Kash Patel made a risky investment last year on the same day an announcement from President Trump caused the fund to skyrocket. Nancy Cordes reports.",
-   "url": "https://www.cbsnews.com/video/questions-emerge-after-kash-patel-made-risky-stock-bet/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\"48 Hours\" show schedule",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:20:30+00:00",
-   "summary": "\"48 Hours\" uncovers the narrative behind true crime cases with unmatched reporting and suspense.",
-   "url": "https://www.cbsnews.com/48-hours/episode-schedule/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Luigi Mangione due back in court over state murder charges",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:14:25+00:00",
-   "summary": "Luigi Mangione, who pleaded guilty to federal charges related to killing UnitedHealthcare CEO Brian Thompson in 2024, is due back in court Thursday when a judge is set to decide if the state case will still go to trial. Lilia Luciano reports.",
-   "url": "https://www.cbsnews.com/video/luigi-mangione-due-back-in-court-over-state-murder-charges/",
    "breaking": false,
    "marked": false
   },
@@ -360,16 +390,6 @@
    "marked": false
   },
   {
-   "title": "Meghan's dad, Thomas Markle, extradited from Florida to Los Angeles",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:07:14+00:00",
-   "summary": "Thomas Markle, the father of Meghan, Duchess of Sussex, is due in Los Angeles court Thursday, where he faces child pornography charges. Tom Hanson reports.",
-   "url": "https://www.cbsnews.com/video/meghans-dad-thomas-markle-extradited-from-florida-to-los-angeles/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Pediatric group recommends earlier measles vaccine for some babies",
    "source": "CBS News",
    "scope": "national",
@@ -386,16 +406,6 @@
    "published": "2026-12-10T14:00:00+00:00",
    "summary": "FBI Director Kash Patel invested over $100,000 in a fund betting on the value of computer chip companies on the same day President Trump paused tariffs, documents show. It's unclear whether Patel invested before or after Mr. Trump's announcement caused the fund's price to soar. C",
    "url": "https://www.cbsnews.com/video/kash-patel-ai-chip-fund-investment-trump/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What parents need to know about new measles guidelines amid recent outbreaks",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:58:33+00:00",
-   "summary": "The American Academy of Pediatrics has expanded its measles vaccine recommendations for infants as a response to recent outbreaks across the U.S. Dr. Edith Bracho Sanchez, a pediatrician from Columbia University Irving Medical Center and a spokesperson for the AAP, explains the n",
-   "url": "https://www.cbsnews.com/video/what-parents-need-to-know-about-new-measles-guidelines-amid-recent-outbreaks/",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +446,16 @@
    "published": "2026-12-10T13:18:59+00:00",
    "summary": "Putin boasted that Russia has far more battlefield nuclear weapons than NATO and claimed his forces are making gains in Ukraine, even as the conflict takes an increasing toll on the Russian economy.",
    "url": "https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Pet insurance vs. a pet emergency fund: Which makes more sense?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:18:00+00:00",
+   "summary": "If something happens to your pet and you are handed a bill for thousands of dollars, what's your plan to pay for it?",
+   "url": "https://www.cbsnews.com/news/pet-insurance-vs-pet-emergency-fund/",
    "breaking": false,
    "marked": false
   },
