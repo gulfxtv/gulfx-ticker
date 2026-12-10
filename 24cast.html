@@ -3656,22 +3656,20 @@ function initMgMap(){
     mgMap.addLayer({ id:'mgroute-core', type:'line', source:'mgroute',
       layout:{ 'line-cap':'round', 'line-join':'round' },
       paint:{ 'line-color':'#a855f7', 'line-width':5.5 } });
-    let aN=0, bN=0;
     (MG_ROUTE.routeMarks||[]).forEach((m,mi,arr)=>{
       const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
-      /* Labels alternate above / below their corner AND spread left /
-         right within each side, so neighbouring corners never stack
-         their chips on top of each other. The END label goes above
-         its marker (below-point chips grazed the frame's bottom
-         edge) unless the route loops back onto its start. */
+      /* Labels alternate above / below their corner so neighbouring
+         corners never stack their chips on top of each other. The END
+         label goes above its marker (below-point chips grazed the
+         frame's bottom edge) — except on loop routes, where END sits
+         on the START point and takes the opposite side instead. */
       let above = mi%2===0;
       if(mi===arr.length-1 && arr.length>1){
         const a=arr[0].at;
         const dm=Math.hypot((m.at[0]-a[0])*111319.49*Math.cos(a[1]*Math.PI/180),(m.at[1]-a[1])*110540);
-        if(dm>=60) above=true;
+        above = dm>=60;
       }
-      const dx = above ? ((aN++%2===0) ? -24 : 24) : ((bN++%2===0) ? 24 : -24);
-      mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[dx, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
+      mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[0, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
     });
     mgProfile=mgZoomProfile();
     if(mgProfile){ const f=mgProfile.prof[0];
