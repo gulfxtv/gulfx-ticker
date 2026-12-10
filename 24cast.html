@@ -551,6 +551,16 @@
   .sptmain { font-size:31px; font-weight:700; color:#fff; line-height:1.25; }
   #sptfoot { font-size:20px; color:#9fc2e8; }
   #scene-lottery.play .lotcard, #scene-sports.play .sptrow { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+  /* lottery DRAW animation (Luke, Dec 9): when the scene enters, the
+     balls pop up one by one like a televised ball draw — game by game,
+     ball by ball — revealing the REAL drawn numbers from lottery.json
+     (never random), then settle into the normal readable layout well
+     inside the scene's 13s hold. --i = game index, --b = ball index. */
+  #scene-lottery.play .lball { animation:lotpop .62s cubic-bezier(.3,1.35,.4,1) both; animation-delay:calc(var(--i)*880ms + var(--b,0)*135ms); }
+  #scene-lottery.play .lotsp { animation:lotfade .5s ease both; animation-delay:calc(var(--i)*880ms + 830ms); }
+  #scene-lottery.play .lotmeta { animation:lotfade .6s ease both; animation-delay:calc(var(--i)*880ms + 950ms); }
+  @keyframes lotpop { 0% { opacity:0; transform:translateY(58px) scale(.5); } 55% { opacity:1; transform:translateY(-10px) scale(1.07); } 78% { transform:translateY(3px) scale(.98); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes lotfade { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
   #scene-stocks.play .stkcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
   #scene-stocks.play .stkcell { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(300ms + var(--i)*45ms); }
   /* safety scene */
@@ -1597,8 +1607,8 @@ function renderLotteryScene(j){
     let next='';
     if(drawn){ const d=new Date(drawn); do{ d.setDate(d.getDate()+1); }while(!s.days.includes(d.getDay()));
       next='Next draw: '+d.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})+' \u2022 '+s.time; }
-    const balls=(g.numbers||[]).map(n=>`<span class="lball">${escW(n)}</span>`).join('')+
-      (g.special!=null&&g.special!==''?`<span class="lball sp">${escW(g.special)}</span><span class="lotsp">${escW(g.specialLabel||'Bonus')}</span>`:'');
+    const balls=(g.numbers||[]).map((n,k)=>`<span class="lball" style="--b:${k}">${escW(n)}</span>`).join('')+
+      (g.special!=null&&g.special!==''?`<span class="lball sp" style="--b:${(g.numbers||[]).length}">${escW(g.special)}</span><span class="lotsp">${escW(g.specialLabel||'Bonus')}</span>`:'');
     return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span><span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
   }).join('')||'<div class="lotcard"><div class="lotname">Lottery numbers are updating</div></div>';
 }
