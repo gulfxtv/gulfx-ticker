@@ -644,6 +644,13 @@
   #hours .hr.now .ht { color:#f5b921; font-weight:800; }
   #hours .hr.now .ht::after { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; background:#f5b921; margin-left:7px; vertical-align:2px; animation:fcpulse 1.8s ease-in-out infinite; }
   /* flights scene motion */
+  /* Luke, Dec 10: "i want to see the flip when it first shows up" —
+     the generic 1.2s scene crossfade ran while the flap clock was
+     already ticking, so the top rows had locked before the board
+     was even opaque and page 1 read as pre-settled. Flights fades
+     in fast (.25s) so the opening flip happens in front of the
+     viewer. */
+  #scene-flights { transition:opacity .25s ease; }
   @keyframes flglow { from { box-shadow:0 0 0 rgba(239,68,68,0); } to { box-shadow:0 0 34px rgba(239,68,68,.45); } }
   @keyframes flshimmer { 0%,100% { opacity:.82; } 50% { opacity:1; text-shadow:0 0 14px rgba(74,222,128,.65); } }
   @keyframes flfly { from { left:-90px; } to { left:103%; } }
@@ -2590,11 +2597,20 @@ function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
   flActive=true; initFlMap();
-  if(flMap){ try{ flMap.resize(); }catch(e){} }
-  requestAnimationFrame(()=>fitFlMap());
-  setTimeout(()=>fitFlMap(), 400);
+  /* Luke, Dec 10: no map resize/refit at enter — it blocks the main
+     thread and stalls the fade + flap clock (measured: first frame
+     3.7s late headless). The map is precached and pre-fitted during
+     the preceding scenes; only refit if that never happened, and
+     then after the opening flap has settled. */
+  if(!flFitted) setTimeout(()=>fitFlMap(), 3200);
   if(flMapReady) startFlDots();
-  flPageIdx=0; paintFlights();
+  flPageIdx=0;
+  /* Luke, Dec 10: paint page 1 synchronously at enter (.on is
+     already applied by showScene) so the first frame the viewer
+     sees is scrambled tiles mid-flip — never the old pre-settled
+     board, and never a flip that ran off-screen during the fade.
+     The .25s flights fade above keeps the clock honest. */
+  paintFlights();
   if(flPageTimer) clearInterval(flPageTimer);
   /* Luke, Dec 10: slow the Vista board down — the split-flap was
      being cut off. Flap now settles in ~2.5-3.3s (slowed Dec 10
@@ -5166,7 +5182,11 @@ function renderFlights(data){
   FL_LIST=raw.slice().sort((a,b)=>((FL_ORDER[a.code]??9)-(FL_ORDER[b.code]??9)));
   const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
   if(flPageIdx>=pages) flPageIdx=0;
-  paintFlights();
+  /* Luke, Dec 10: a 5-min data refresh landing mid-scene must not
+     repaint and restart the flap in front of the viewer — while
+     the scene is on air, update the list/crawl only; the new data
+     paints on the page-2 flip or the next visit's opening flip. */
+  if(!(flActive && $('scene-flights') && $('scene-flights').classList.contains('on'))) paintFlights();
   const delayed=FL_LIST.filter(a=>a.delayed);
   flightCrawlItems = delayed.length
     ? delayed.map(a=>`✈ ${a.code} delayed${a.avgDelay?' ~'+a.avgDelay:''}${a.reason?' — '+a.reason:''}`)
@@ -5185,9 +5205,11 @@ function flapify(el, text, rowIdx){
   if(!el) return;
   const final=String(text||'');
   const chars=final.split('').filter(c=>c!==' ');
+  /* first frame is already scrambled — never flash the final text
+     before the first 90ms tick (Luke, Dec 10: see the flip) */
   el.innerHTML=final.split('').map((c,i)=> c===' '
     ? '<span class="flch-sp">&nbsp;</span>'
-    : `<span class="flch flip" style="--d:${(rowIdx||0)*4+i}">${escW(c)}</span>`).join('');
+    : `<span class="flch flip" style="--d:${(rowIdx||0)*4+i}">${FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]}</span>`).join('');
   const spans=el.querySelectorAll('.flch');
   if(!spans.length) return;
   /* slow flap (Luke, Dec 10): glyphs cycle at 90ms ticks and lock
@@ -5213,6 +5235,7 @@ function flapifyPlain(el, text, rowIdx, step){
      even a 60-char line settles by ~3.3s on the last row. */
   let stp=step||85; const base=500;
   if(final.length>1) stp=Math.min(stp, Math.max(14, 1600/(final.length-1)));
+  el.textContent=final.split('').map(c=>c===' '?' ':FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]).join('');
   const t0=Date.now()+(rowIdx||0)*300;
   const iv=setInterval(()=>{
     const elap=Date.now()-t0; let all=true; let out='';
@@ -5283,7 +5306,7 @@ function flFlip(){
   flPageIdx++;
   paintFlights();
 }
-let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false;
+let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false, flFitted=false;
 function initFlMap(){
   if(flMap || !window.maplibregl) return;
   /* Luke, Dec 10: same 3D map as the traffic scene — same Liberty
@@ -5323,6 +5346,7 @@ function fitFlMap(){
   try{ flMap.resize();
     flMap.fitBounds([[-92.3,29.7],[-86.2,32.65]],
       { padding:{top:44,bottom:40,left:36,right:36}, pitch:45, bearing:0, duration:0 });
+    flFitted=true;
   }catch(e){}
 }
 const FL_LAB_OFF={ JAN:-38, MEI:38, PIB:-36, MSY:-12, MOB:12, PNS:-8, VPS:8, LFT:8 };
