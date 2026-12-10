@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T13:17:20.508903+00:00",
+ "updated": "2026-12-10T13:46:10.912219+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,25 +30,15 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 9 in 6h window"
+   "note": "30 items in feed, 15 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Judge to rule if Luigi Mangione's state murder trial can move forward",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T11:48:04+00:00",
-   "summary": "Luigi Mangione pleaded guilty to fatally shooting UnitedHealthcare CEO Brian Thompson in his federal case. A New York judge will now determine if his state case will continue.",
-   "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "\u2018Mean Girls\u2019 musical actress jumps into river to rescue drowning dog",
    "source": "WLOX",
@@ -100,6 +90,86 @@
    "marked": false
   },
   {
+   "title": "Suspected AI cyberattacks hit multiple state unemployment websites",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:45:52+00:00",
+   "summary": "Maryland officials say a cybersecurity incident that hit the state's unemployment insurance system is widespread, affecting \"multiple states across the country.\"",
+   "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "U.S. inflation eased in November, new CPI data shows",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:44:23+00:00",
+   "summary": "The latest CPI reading comes a day after the Fed announced it would raise interest rates by 0.25 percentage points to combat inflation.",
+   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "House votes to fund government through mid-March, sending bill to Senate",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:40:08+00:00",
+   "summary": "The House overwhelmingly passed a bill Wednesday to fund the government through mid-March, sending the bill to the Senate to avoid a shutdown. Weijia Jiang reports.",
+   "url": "https://www.cbsnews.com/video/house-votes-to-fund-government-through-mid-march-sending-bill-to-senate/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Cyberattacks impact at least 17 states, force shutdowns of unemployment sites",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:36:23+00:00",
+   "summary": "Cyberattacks have impacted at least 17 states across the U.S. so far, forcing shutdowns of unemployment sites. Officials are still unclear who's behind the attacks. Jo Ling Kent reports.",
+   "url": "https://www.cbsnews.com/video/cyberattacks-impact-at-least-17-states-force-shutdowns-of-unemployment-sites/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eye Opener: Cyberattacks hit 17 states",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:30:05+00:00",
+   "summary": "Cyberattacks hit 17 states, forcing the shutdown of government websites. All that and all that matters in today's Eye Opener.",
+   "url": "https://www.cbsnews.com/video/eye-opener-cyberattacks-hit-17-states/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Here's how much interest a $50,000 CD account can earn in 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:19:00+00:00",
+   "summary": "Want to grow and protect your $50,000 in the new year? Here's how much interest you'd earn by moving it into a CD.",
+   "url": "https://www.cbsnews.com/news/how-much-interest-50000-cd-account-earn-in-2027/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Putin boasts about Russia's position in Ukraine, nuclear arsenal in year-end news conference",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T13:18:59+00:00",
+   "summary": "Putin boasted that Russia has far more battlefield nuclear weapons than NATO and claimed his forces are making gains in Ukraine, even as the conflict takes an increasing toll on the Russian economy.",
+   "url": "https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Pet insurance vs. a pet emergency fund: Which makes more sense?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:18:00+00:00",
+   "summary": "If something happens to your pet and you are handed a bill for thousands of dollars, what's your plan to pay for it?",
+   "url": "https://www.cbsnews.com/news/pet-insurance-vs-pet-emergency-fund/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Wilmington library pushes back on Biden Presidential Center plan",
    "source": "CBS News",
    "scope": "national",
@@ -110,10 +180,10 @@
    "marked": false
   },
   {
-   "title": "Israeli lawmakers poised to oust Prime Minister Benjamin Netanyahu",
+   "title": "Israeli lawmakers poised to oust Prime Minister Netanyahu",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T12:56:30+00:00",
+   "published": "2026-12-10T12:56:00+00:00",
    "summary": "Long-time Israeli leader and Trump ally Benjamin Netanyahu's government is widely expected to be replaced today by a new coalition helmed by centrist Gadi Eisenkot.",
    "url": "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/",
    "breaking": false,
@@ -146,6 +216,16 @@
    "published": "2026-12-10T12:00:00+00:00",
    "summary": "ALL NEW: A newly engaged woman disappears on vacation. A shadowy figure dragging a suitcase becomes key to the case. \"48 Hours\" correspondent Natalie Morales reports Saturday, Dec. 12 at 10/9c on CBS and streaming on Paramount+.",
    "url": "https://www.cbsnews.com/video/sneak-peek-the-missing-fiancee/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Judge to rule if Luigi Mangione's state murder trial can move forward",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T11:48:04+00:00",
+   "summary": "Luigi Mangione pleaded guilty to fatally shooting UnitedHealthcare CEO Brian Thompson in his federal case. A New York judge will now determine if his state case will continue.",
+   "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
    "breaking": false,
    "marked": false
   },
@@ -216,16 +296,6 @@
    "published": "2026-12-10T09:44:44+00:00",
    "summary": "Israel's parliament is expected to vote Thursday to approve a new government led by Gadi Eisenkot. Israel's 38th government is expected to be sworn in Thursday afternoon local time, following the historic elections in October.",
    "url": "https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Suspected AI cyberattacks hit multiple state unemployment websites",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T09:21:49+00:00",
-   "summary": "Maryland officials say a cybersecurity incident that hit the state's unemployment insurance system is widespread, affecting \"multiple states across the country.\"",
-   "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
    "breaking": false,
    "marked": false
   }
