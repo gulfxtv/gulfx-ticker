@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T04:17:35.537161+00:00",
+ "updated": "2026-12-10T04:47:18.477745+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 15 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,12 +20,12 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -39,6 +39,46 @@
   }
  },
  "items": [
+  {
+   "title": "Police investigate fatal shooting of 23-year-old in Yazoo City",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T04:25:25+00:00",
+   "summary": "YAZOO CITY, Miss. (WJTV) - Police are investigating a fatal shooting that killed a 23-year-old man Tuesday evening in Yazoo City, according to Yazoo City Police Chief Joseph Daughtry. Officers responded just before 7 p.m. on December 9, 2026, to the 300 block of White Street afte",
+   "url": "https://www.wjtv.com/news/local-news/police-investigate-fatal-shooting-of-23-year-old-in-yazoo-city/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Briarwood Arts Center mentors youth through Kuumba program",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T04:26:14+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The Briarwood Arts Center held its weekly Kuumba Youth Mentorship Night on Wednesday evening, offering children games, food and open conversations aimed at helping them learn and grow outside of school. A project that started just over four years ago conti",
+   "url": "https://www.wjtv.com/news/local-news/briarwood-arts-center-mentors-youth-through-kuumba-program/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "A Latte Opportunities opens Sunshine Sips caf\u00e9 at Mississippi Antique Galleria",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T04:22:07+00:00",
+   "summary": "Nonprofit that employs people with special abilities moves into new space after D\u2019Iberville shop closed",
+   "url": "https://www.wlox.com/2026/12/10/latte-opportunities-opens-sunshine-sips-caf-mississippi-antique-galleria/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "North Gulfport conservancy to rededicate resource center for founder Rose Johnson",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T04:20:46+00:00",
+   "summary": "\u201cIt\u2019s very close to being reopened. We\u2019ve recently got all that hurricane damage fixed,\u201d conservancy President Howard Page said.",
+   "url": "https://www.wlox.com/2026/12/10/north-gulfport-conservancy-rededicate-resource-center-founder-rose-johnson/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Fed rate hike will hit those with credit card debt hardest",
    "source": "WXXV",
@@ -350,12 +390,12 @@
    "marked": false
   },
   {
-   "title": "Who would win under Mississippi\u2019s legislative redistricting proposals?",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-09T22:43:59+00:00",
-   "summary": "Mississippi lawmakers on Wednesday opened a special session in which Republican leaders are trying to push through redistricting to give the GOP an advantage.",
-   "url": "https://mississippitoday.org/2026/12/09/redistricting-mississippi-legislature-republicans/?utm_medium=rss",
+   "title": "New 401(k) rule opens door to investing in riskier assets",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T04:23:52+00:00",
+   "summary": "A new federal rule gives 401(k) plans more room to offer riskier investment options. Here are the pros and cons for employees.",
+   "url": "https://www.cbsnews.com/news/401k-rule-change-retirement-savings-alternative-investment/",
    "breaking": false,
    "marked": false
   },
@@ -616,16 +656,6 @@
    "published": "2026-12-10T00:02:10+00:00",
    "summary": "The Wilmington Institute Free Library says it has not agreed to vacate its historic building, one day after Mayor John Carney announced that the site had been chosen for former President Joe Biden's presidential center.",
    "url": "https://www.cbsnews.com/news/wilmington-institute-free-library-biden-center-pushback/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Fed signals more interest rate increases coming after hiking rates by 0.25% over Trump's objections",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-09T23:55:24+00:00",
-   "summary": "The Federal Reserve on Wednesday decided to increase interest rates by 0.25% in the face of ongoing inflation. CBS News' Kelly O'Grady and Nancy Cordes have more.",
-   "url": "https://www.cbsnews.com/video/fed-signals-more-interest-rate-increases-coming-after-hiking-rates-by-025-over-trumps-objections/",
    "breaking": false,
    "marked": false
   },
