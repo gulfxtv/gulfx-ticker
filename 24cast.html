@@ -467,14 +467,14 @@
      overflowing its bounds). */
   #flwrap { padding:78px 40px 24px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:14px; }
   #flboard { background:#081120; border:1px solid rgba(159,194,232,.38); border-radius:16px; padding:8px 28px 4px; box-shadow:inset 0 0 60px rgba(0,0,0,.45); flex:none; }
-  .flb-head, .flb-row { display:grid; grid-template-columns:360px 260px 1fr; align-items:center; column-gap:26px; }
+  .flb-head, .flb-row { display:grid; grid-template-columns:350px 280px 1fr; align-items:center; column-gap:26px; }
   .flb-head { font-size:19px; letter-spacing:3px; color:#8fb8e8; font-weight:800; padding:8px 4px 10px; border-bottom:2px solid rgba(159,194,232,.35); }
   .flb-row { padding:14px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
   .flb-row:last-child { border-bottom:none; }
   .flb-apt { display:flex; align-items:baseline; gap:18px; min-width:0; }
   .flb-code { font-size:56px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
   .flb-city { font-size:23px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
-  .flb-pill { justify-self:start; font-size:23px; font-weight:800; letter-spacing:1.5px; padding:9px 20px; border-radius:999px; white-space:nowrap; }
+  .flb-pill { justify-self:start; font-size:27px; font-weight:800; letter-spacing:1.5px; padding:11px 26px; border-radius:999px; white-space:nowrap; }
   .flb-pill.ok { color:#052e10; background:#4ade80; }
   .flb-pill.delay { color:#330b0b; background:#f87171; }
   .flb-pill.closed { color:#ffffff; background:#b91c1c; border:2px solid #f87171; }
@@ -597,14 +597,16 @@
           background:linear-gradient(180deg,#1a2c46 0%,#0e1c30 49%,#04090f 50%,#122239 100%);
           border-radius:4px; box-shadow:inset 0 0 0 1px rgba(159,194,232,.25), 0 2px 5px rgba(0,0,0,.45);
           transform-origin:50% 50%; backface-visibility:hidden; }
-  .flch.flip { animation:flflip .42s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*30ms); }
+  .flch.flip { animation:flflip .42s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*22ms); }
   @keyframes flflip { 0% { transform:rotateX(-92deg); filter:brightness(2.1); }
                       55% { transform:rotateX(16deg); }
                       78% { transform:rotateX(-6deg); }
                       100% { transform:rotateX(0deg); filter:brightness(1); } }
   .flch-sp { display:inline-block; width:.32em; }
-  .flb-pill.flipping { animation:flpillflip .55s cubic-bezier(.3,.7,.4,1) both; transform-origin:50% 50%; }
-  @keyframes flpillflip { 0% { transform:rotateX(-88deg); } 60% { transform:rotateX(14deg); } 100% { transform:rotateX(0deg); } }
+  /* the status pill itself NO LONGER rotateX-flips (Luke, Dec 9: the
+     status was unreadable) — the pill stays solid and its letters
+     flip in via flapifyPlain only, so the status block is a clean,
+     high-contrast read the instant the letters lock (~0.6s). */
   #flpageind { color:#f5b921; font-weight:800; letter-spacing:1px; }
   #flplane { position:absolute; top:660px; left:-90px; font-size:44px; opacity:0; z-index:3; pointer-events:none; animation:fltakeoff 17s ease-in infinite; }
   @keyframes fltakeoff { 0% { left:-90px; top:660px; opacity:0; transform:rotate(-6deg); } 5% { opacity:.85; } 26% { left:104%; top:110px; opacity:.85; transform:rotate(-17deg); } 27%,100% { left:104%; top:110px; opacity:0; } }
@@ -1526,7 +1528,24 @@ function playEnter(id){
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
 }
 const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82||c>=95) ? 'rain' : (c===71||c===73||c===75||c===77||c===85||c===86) ? 'snow' : 'cloud';
+function mapGateOpen(){
+  if(window.maplibregl && mapReady && mapDataReady && map3d){
+    try{ if(map3d.loaded()){ mapGateSince=0; return true; } }catch(e){}
+  }
+  if(!mapGateSince) mapGateSince=Date.now();
+  return Date.now()-mapGateSince > 9000; /* failsafe: never freeze the rotation */
+}
 function showScene(id){
+  if(id==='scene-map' && !mapGateOpen()){
+    /* NO WHITE FLASH (Luke, Dec 9, TOP PRIORITY): the traffic scene
+       is revealed ONLY when the warm map is fully rendered \u2014
+       tiles loaded, incidents + corridor overlays in, canvas idle.
+       Until then the current scene stays on air and the rotator
+       retries in ~700ms. */
+    try{ initMap(); }catch(e){}
+    holdUntil=Date.now()+700;
+    return;
+  }
   scenes.concat(CC_SCENES).concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
@@ -2503,6 +2522,7 @@ const HOTSPOTS=[
   { name:'PICAYUNE', c:[-89.6793,30.5255], z:13.5, pitch:56 }
 ];
 let map3d=null, mapTimer=null, mapSpot=0, mapActive=false, mapReady=false;
+let mapDataReady=false, mapGateSince=0;
 function initMap(){
   if(map3d || !window.maplibregl) return;
   map3d=new maplibregl.Map({ container:'map3d', style:'https://tiles.openfreemap.org/styles/liberty',
@@ -2510,6 +2530,7 @@ function initMap(){
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   map3d.on('load', ()=>{ mapReady=true;
     if(map3d.getLayer('building-3d')) map3d.setLayoutProperty('building-3d','visibility','visible');
+    try{ if(map3d.getLayer('background')) map3d.setPaintProperty('background','background-color','#0a1e38'); }catch(e){}
     map3d.on('move', ()=>{ try{ positionIncPops(); }catch(e){} });
     map3d.addSource('cams',{ type:'geojson', data:{ type:'FeatureCollection',
       features:CAMS_GEO.map(g=>({ type:'Feature', geometry:{ type:'Point', coordinates:[g.lon,g.lat] }, properties:{ title:g.title } })) } });
@@ -2540,10 +2561,9 @@ function initMap(){
        tiles cache, then back to the regional view. When the scene
        airs, the map is already rendered \u2014 no blank/loading frame. */
     setTimeout(()=>{ if(!mapActive && map3d && mapReady){ try{
-      const cs=tourCities();
-      const c=cs[(Math.max(0,tourPageCur)*MAP_TOUR_PAGE_SIZE) % cs.length] || cs[0];
+      const c=MAP_CITY_ORDER[mapCityIdx % MAP_CITY_ORDER.length];
       if(c) map3d.jumpTo({ center:c.c, zoom:14.6, pitch:44 });
-      setTimeout(()=>{ if(!mapActive && map3d) map3d.jumpTo({ center:[-89.15,30.72], zoom:8.4, pitch:30 }); }, 2800);
+      setTimeout(()=>{ if(!mapActive && map3d) map3d.jumpTo({ center:[-89.15,30.72], zoom:8.6, pitch:30 }); }, 2800);
     }catch(e){} } }, 4000);
   });
 }
@@ -2559,6 +2579,7 @@ async function refreshMapIncidents(){
     try{ buildTourPlan(); }catch(e){}
     const src=map3d.getSource('incs'); if(src) src.setData({ type:'FeatureCollection', features:feats });
     buildFlow(j.alerts||[]);
+    mapDataReady=true;
     try{ updateIncPopups(); }catch(e){}
   }catch(e){}
 }
@@ -2772,69 +2793,83 @@ function stopPulse(){ if(pulseTimer){ clearInterval(pulseTimer); pulseTimer=null
    duration flexes to the plan (mapSceneMs) — see showScene.
    ===================================================================== */
 let tourPlan=[], tourIdx=0, tourExtra=0, incBigTimer=null, mapSceneMs=66000;
-/* master tour sequence (Luke's coast \u2192 north order) + paging state */
-const TOUR_CITY_NAMES=['OCEAN SPRINGS','BILOXI','GULFPORT','BAY ST. LOUIS','HATTIESBURG','POPLARVILLE','PICAYUNE'];
-const MAP_TOUR_PAGE_SIZE=4;
-let tourPageCur=-1;
-function tourCities(){
-  return TOUR_CITY_NAMES
-    .map(n=> HOTSPOTS.find(h=> h.name.replace(/ <b>.*$/,'')===n)).filter(Boolean);
+/* CONTINUOUS GLIDE (Luke, Dec 9): one persistent map, one rAF-driven
+   camera. flyTo's arc (zoom out, swing, dive) read as bouncing on
+   the TV; glideTo interpolates center/zoom/pitch with a smoothstep
+   ease at a steady bearing \u2014 a flowing sweep, brief pause at each
+   stop, glide on. No teleports anywhere in the tour. */
+let glideRAF=null;
+function glideTo(target, durMs){
+  if(glideRAF){ cancelAnimationFrame(glideRAF); glideRAF=null; }
+  const m=map3d; if(!m) return;
+  const c0=m.getCenter(), z0=m.getZoom(), p0=m.getPitch(), b0=m.getBearing();
+  const c1=target.center, z1=(target.zoom!=null?target.zoom:z0), p1=(target.pitch!=null?target.pitch:p0);
+  const t0=performance.now(), dur=Math.max(900, durMs||4000);
+  const ease=t=> t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{
+    if(!mapActive){ glideRAF=null; return; }
+    let t=(now-t0)/dur; if(t>=1) t=1;
+    const e=ease(t);
+    try{ m.jumpTo({ center:[c0.lng+(c1[0]-c0.lng)*e, c0.lat+(c1[1]-c0.lat)*e],
+                    zoom:z0+(z1-z0)*e, pitch:p0+(p1-p0)*e, bearing:b0 }); }catch(err){ glideRAF=null; return; }
+    if(t<1) glideRAF=requestAnimationFrame(step); else glideRAF=null;
+  };
+  glideRAF=requestAnimationFrame(step);
 }
-function tourPageCount(){
-  return Math.max(1, Math.ceil(tourCities().length / MAP_TOUR_PAGE_SIZE));
-}
+/* ONE CITY PER ROTATION (Luke, Dec 9, 7:49 PM \u2014 supersedes the
+   4\u20135-stop paging): each map visit features exactly ONE city.
+   The featured city advances persistently across visits
+   (cc24_map_city, same localStorage pattern as the forecast
+   cities) in Luke's order: Bay St. Louis FIRST, then east along
+   the coast \u2014 Long Beach, Pass Christian, Gulfport, Biloxi,
+   Ocean Springs, Pascagoula \u2014 then north: Hattiesburg,
+   Poplarville, Picayune \u2014 then wrap back to Bay St. Louis. */
+const MAP_CITY_ORDER=[
+  { name:'BAY ST. LOUIS', c:[-89.33,30.31], z:13.2, pitch:56 },
+  { name:'LONG BEACH', c:[-89.1524,30.3503], z:13.2, pitch:56 },
+  { name:'PASS CHRISTIAN', c:[-89.2475,30.3150], z:13.2, pitch:56 },
+  { name:'GULFPORT', c:[-89.115,30.40], z:13.6, pitch:58 },
+  { name:'BILOXI', c:[-88.99,30.40], z:13.6, pitch:58 },
+  { name:'OCEAN SPRINGS', c:[-88.83,30.41], z:13.2, pitch:56 },
+  { name:'PASCAGOULA', c:[-88.5565,30.3509], z:13.2, pitch:56 },
+  { name:'HATTIESBURG', c:[-89.2903,31.3271], z:12.8, pitch:54 },
+  { name:'POPLARVILLE', c:[-89.5337,30.7085], z:13.0, pitch:54 },
+  { name:'PICAYUNE', c:[-89.6793,30.5255], z:13.0, pitch:54 }
+];
+let mapCityIdx=0, mapFeatured=null;
+try{ const v=parseInt(localStorage.getItem('cc24_map_city')||'0',10);
+     if(isFinite(v)&&v>=0) mapCityIdx=v%MAP_CITY_ORDER.length; }catch(e){}
 const sevRankOf=a=> a.impact==='Closed'?0 : a.impact==='High'?1 : a.impact==='Moderate'?2 : 3;
 function buildTourPlan(){
-  /* TOUR (Luke, Dec 9, round 3): geographic COAST \u2192 NORTH walk \u2014
-     Ocean Springs \u2192 Biloxi \u2192 Gulfport \u2192 Bay St. Louis \u2192
-     Hattiesburg \u2192 Poplarville \u2192 Picayune \u2014 no bouncing between
-     far-apart cities. Each city stop is followed by the incidents
-     nearest that city (every incident in the feed is assigned to
-     its nearest tour city, so each one airs on its city's page),
-     and a regional overview closes the page. PAGING: one scene
-     visit shows ONE page of MAP_TOUR_PAGE_SIZE city stops; the
-     next visit continues with the next page \u2014 the pointer
-     persists in localStorage (cc24_map_tour_page, same pattern as
-     cc24_fc_city_idx) and wraps after the last page. Mid-tour data
-     refreshes rebuild the SAME page and preserve the current stop
-     by identity (tourCurrentKey), like before. */
-  const cities=tourCities();
-  if(tourPageCur<0){
-    let p=0;
-    try{ p=parseInt(localStorage.getItem('cc24_map_tour_page')||'0',10); }catch(e){}
-    if(!isFinite(p)||p<0) p=0;
-    tourPageCur=p % tourPageCount();
-  }
-  const pageCities=cities.slice(tourPageCur*MAP_TOUR_PAGE_SIZE,
-                                tourPageCur*MAP_TOUR_PAGE_SIZE+MAP_TOUR_PAGE_SIZE);
-  const byCity=new Map(pageCities.map(h=>[h,[]]));
-  const incs=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon));
-  for(const a of incs){
-    let bh=null, bd=1e18;
-    for(const h of cities){ const d=Math.hypot(a.lat-h.c[1],(a.lon-h.c[0])*1.15); if(d<bd){ bd=d; bh=h; } }
-    if(bh && byCity.has(bh)) byCity.get(bh).push(a);
-  }
-  const plan=[];
-  for(const h of pageCities){
-    const mine=(byCity.get(h)||[]).slice()
-      .sort((x,y)=> sevRankOf(x)-sevRankOf(y) || x.lon-y.lon);
-    plan.push({ type:'city', h, n:mine.length, ms:11000 });
-    for(const a of mine) plan.push({ type:'incident', a });
-  }
-  plan.push({ type:'regional' });
-  let total=0;
-  for(const leg of plan){
-    if(leg.type==='regional') leg.ms=9000;
-    else if(leg.type==='incident')
-      leg.ms=Math.min(17000, Math.max(10000, 5200 + incidentStory(leg.a).length*40));
-    total+=leg.ms;
-  }
+  /* the visit's plan: glide in to the featured city, pause, glide
+     to each of its incidents (nearest-city assignment, worst
+     first, cap 5), then glide back out to the regional view so
+     the NEXT visit starts from the same wide shot and sweeps to
+     the next city \u2014 one unbroken motion across the whole loop */
+  const feat=mapFeatured || MAP_CITY_ORDER[mapCityIdx];
+  const mine=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon))
+    .map(a=>({ a, d:Math.hypot(a.lat-feat.c[1],(a.lon-feat.c[0])*1.15) }))
+    .filter(o=>{ /* assigned to the featured city = nearest of the order */
+      let bd=1e18, bc=null;
+      for(const c of MAP_CITY_ORDER){ const d=Math.hypot(o.a.lat-c.c[1],(o.a.lon-c.c[0])*1.15); if(d<bd){ bd=d; bc=c; } }
+      return bc===feat;
+    })
+    .sort((x,y)=> sevRankOf(x.a)-sevRankOf(y.a) || x.d-y.d)
+    .map(o=>o.a);
+  /* SHORT visit (Luke, Dec 9, 8:00 PM): ~13s class, like the other
+     short scenes. Glide in to the city (~6.4s), then one short
+     glide to its worst incident so that incident's pointer popup
+     sits on its exact spot for the read. No multi-stop touring,
+     no regional leg, no long dwell. */
+  const plan=[{ type:'city', h:feat, n:mine.length, ms:7200, glide:6400 }];
+  if(mine.length) plan.push({ type:'incident', a:mine[0], ms:7800, glide:3600 });
+  let total=0; for(const leg of plan) total+=leg.ms;
   tourExtra=0;
   if(tourCurrentKey){
     const i=plan.findIndex(l=>legKey(l)===tourCurrentKey);
     if(i>=0) tourIdx=i+1;
   }
-  tourPlan=plan; mapSceneMs=Math.max(30000, total);
+  tourPlan=plan; mapSceneMs=Math.max(13000, total);
 }
 let tourCurrentKey='';
 const legKey=l=> l.type==='incident' ? (l.a.title+'|'+l.a.lat+'|'+l.a.lon) : (l.type==='city' ? 'city|'+l.h.name : l.type);
@@ -2894,15 +2929,12 @@ function hideIncBig(){
   const el=$('incbig'); if(el) el.classList.remove('on');
 }
 function mapFly(){
-  let p=0;
-  try{ p=parseInt(localStorage.getItem('cc24_map_tour_page')||'0',10); }catch(e){}
-  if(!isFinite(p)||p<0) p=0;
-  tourPageCur=p % tourPageCount();
-  try{ localStorage.setItem('cc24_map_tour_page', String((tourPageCur+1) % tourPageCount())); }catch(e){}
+  /* feature the persisted city, then advance the pointer for the
+     NEXT visit (persists across reloads via cc24_map_city) */
+  mapFeatured=MAP_CITY_ORDER[mapCityIdx % MAP_CITY_ORDER.length];
+  try{ localStorage.setItem('cc24_map_city', String((mapCityIdx+1) % MAP_CITY_ORDER.length)); }catch(e){}
+  mapCityIdx=(mapCityIdx+1) % MAP_CITY_ORDER.length;
   tourIdx=0; tourCurrentKey=''; buildTourPlan();
-  /* NO jumpTo (Luke, Dec 9): the first leg glides in from wherever
-     the warm map is parked. The whole tour is one continuous eased
-     motion \u2014 stop-to-stop teleports \u201Cwill make people seasick.\u201D */
   runTourLeg(); }
 function runTourLeg(){
   if(!mapActive || !map3d || !mapReady) return;
@@ -2912,7 +2944,7 @@ function runTourLeg(){
   hideIncBig();
   if(leg.type==='regional'){
     mapRegional=true; mapCenter=[-89.15,30.72];
-    map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:6800, essential:true });
+    glideTo({ center:[-89.15,30.72], zoom:8.6, pitch:30 }, leg.glide||7000);
     startPulse();
     const n=(MAP_ALERTS||[]).length;
     $('maplabel').innerHTML = n>0
@@ -2925,17 +2957,17 @@ function runTourLeg(){
     $('maplabel').innerHTML=leg.h.name + (leg.n
       ? ` <b>\u2022 ${leg.n} ACTIVE INCIDENT${leg.n===1?'':'S'} NEARBY</b>`
       : ' <b>\u2022 NO ACTIVE INCIDENTS \u2014 ROADS CLEAR</b>');
-    map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:Math.min(leg.h.pitch, 44), bearing:0, duration:6600, essential:true });
+    glideTo({ center:leg.h.c, zoom:leg.h.z, pitch:Math.min(leg.h.pitch, 44) }, leg.glide||7000);
   } else {
     stopPulse(); mapRegional=false; mapCenter=[leg.a.lon, leg.a.lat];
     try{ updateIncPopups(); }catch(e){}
     const L=incidentLabel(leg.a);
     $('maplabel').innerHTML='\u26A0 '+escW(expandText(L.head));
-    const flyMs=Math.min(8400, Math.max(5200, Math.round(leg.ms*0.55)));
-    map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:46, bearing:0, duration:flyMs, essential:true });
-    const upto=tourPlan.slice(0, tourPlan.indexOf(leg)+1).filter(x=>x.type==='incident').length;
-    const tot=tourPlan.filter(x=>x.type==='incident').length;
-    incBigTimer=setTimeout(()=>{ if(mapActive) showIncBig(leg.a, upto, tot); }, Math.max(600, flyMs-500));
+    glideTo({ center:[leg.a.lon, leg.a.lat], zoom:14.7, pitch:46 }, leg.glide||3600);
+    /* NO big card on this leg (Luke, Dec 9, 8:00 PM): the read is
+       the incident's own pointer popup, tail on its exact spot.
+       showIncBig would hide that popup (it suppresses its own
+       incident's card), so it is not used here. */
   }
   mapTimer=setTimeout(runTourLeg, leg.ms);
 }
@@ -2947,7 +2979,8 @@ function mapEnter(){
   if(mapReady) mapFly();
 }
 function mapLeave(){
-  mapActive=false; stopPulse(); hideIncBig();
+  mapActive=false; if(glideRAF){ cancelAnimationFrame(glideRAF); glideRAF=null; }
+  stopPulse(); hideIncBig();
   if(swingTimer){ clearTimeout(swingTimer); swingTimer=null; }
   if(mapTimer){ clearTimeout(mapTimer); mapTimer=null; }
   if(map3d) map3d.stop();
@@ -3712,7 +3745,11 @@ const FL_ORDER={ GPT:0, MOB:1, MSY:2, PNS:3, JAN:4, PIB:5, MEI:6, VPS:7, BTR:8, 
 function flStatus(a){
   if(!a.delayed) return { cls:'ok', label:'✓ ON TIME' };
   if(/clos/i.test(a.reason||'')) return { cls:'closed', label:'CLOSED' };
-  return { cls:'delay', label:'DELAYED'+(a.avgDelay?' ~'+a.avgDelay:'') };
+  /* pill carries the status WORD only — the average-delay amount
+     moves to the details column (a "DELAYED ~16 to 30 minutes" pill
+     overflowed its 260px column and ran under the details text:
+     unreadable. Luke, Dec 9.) */
+  return { cls:'delay', label:'DELAYED' };
 }
 function renderFlights(data){
   const raw=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
@@ -3742,25 +3779,26 @@ function flapify(el, text, rowIdx){
     : `<span class="flch flip" style="--d:${(rowIdx||0)*4+i}">${escW(c)}</span>`).join('');
   const spans=el.querySelectorAll('.flch');
   if(!spans.length) return;
-  const t0=Date.now()+(rowIdx||0)*110;
+  const t0=Date.now()+(rowIdx||0)*70;
   const iv=setInterval(()=>{
     const elap=Date.now()-t0; let all=true;
-    spans.forEach((sp,i)=>{ const lock=i*38+240;
+    spans.forEach((sp,i)=>{ const lock=i*24+130;
       if(elap>=lock){ if(sp.textContent!==chars[i]) sp.textContent=chars[i]; }
       else { all=false; sp.textContent=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } });
     if(all){ clearInterval(iv); }
   },40);
   flFlapTimers.push(iv);
 }
-function flapifyPlain(el, text, rowIdx){
+function flapifyPlain(el, text, rowIdx, step){
   if(!el) return;
   const final=String(text||'');
-  const t0=Date.now()+(rowIdx||0)*110;
+  const stp=step||24, base=130;
+  const t0=Date.now()+(rowIdx||0)*70;
   const iv=setInterval(()=>{
     const elap=Date.now()-t0; let all=true; let out='';
     for(let i=0;i<final.length;i++){
       if(final[i]===' '){ out+=' '; continue; }
-      if(elap>=i*38+240) out+=final[i];
+      if(elap>=i*stp+base) out+=final[i];
       else { all=false; out+=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } }
     el.textContent=out;
     if(all){ clearInterval(iv); el.textContent=final; }
@@ -3775,16 +3813,22 @@ function paintFlights(){
   const paint=()=>{
     clearFlapTimers();
     $('flrows').innerHTML=slice.map((a,i)=>{ const st=flStatus(a);
-      const det=a.delayed ? escW(a.reason||'Delay program in effect (FAA)') : '<span class="none">No delays reported</span>';
       return `<div class="flb-row" style="--i:${i}"><div class="flb-apt"><span class="flb-code">${escW(a.code)}</span><span class="flb-city">${escW(a.city||'')}</span></div>`+
-      `<span class="flb-pill ${st.cls}">${escW(st.label)}</span><div class="flb-det">${det}</div></div>`;
+      `<span class="flb-pill ${st.cls}">${escW(st.label)}</span><div class="flb-det">${a.delayed?'':'<span class="none">No delays reported</span>'}</div></div>`;
     }).join('');
     slice.forEach((a,i)=>{ const row=$('flrows').children[i]; if(!row) return;
+      /* whole row flips in split-flap style: code tiles, then city,
+         status and details letters lock left-to-right — everything
+         settled and crisp within ~0.7s of the paint */
       flapify(row.querySelector('.flb-code'), a.code, i);
       flapifyPlain(row.querySelector('.flb-city'), a.city||'', i);
-      const pill=row.querySelector('.flb-pill');
-      flapifyPlain(pill, flStatus(a).label, i);
-      if(pill){ pill.classList.remove('flipping'); void pill.offsetWidth; pill.classList.add('flipping'); }
+      flapifyPlain(row.querySelector('.flb-pill'), flStatus(a).label, i);
+      const det=row.querySelector('.flb-det');
+      if(a.delayed){ const parts=[];
+        if(a.avgDelay) parts.push('Average delay '+a.avgDelay);
+        if(a.reason) parts.push(a.reason);
+        flapifyPlain(det, parts.length?parts.join(' — '):'Delay program in effect (FAA)', i, 9);
+      } else { const nn=det.querySelector('.none'); if(nn) flapifyPlain(nn, 'No delays reported', i, 9); }
     });
     $('flsrows').innerHTML=slice.map(a=>{
       const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
@@ -3796,10 +3840,11 @@ function paintFlights(){
     }).join('');
     const ind=$('flpageind'); if(ind) ind.textContent=pages>1?`• AIRPORTS PAGE ${flPageIdx+1} OF ${pages}`:'';
     renderFlMap(list); };
-  const rows=$('flrows');
-  if(rows.children.length && !rows.classList.contains('flfade')){
-    rows.classList.add('flfade'); setTimeout(()=>{ paint(); rows.classList.remove('flfade'); }, 310);
-  } else paint();
+  /* paint immediately — the old 310ms fade-out/in blanked the whole
+     board on every page flip, stacking dead time on top of the rise
+     and the letter scramble (a big part of why the status read as
+     unreadable). The split-flap flip IS the transition now. */
+  paint();
 }
 function flFlip(){
   const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
@@ -3939,83 +3984,84 @@ function n0qURL(bbox, layer, W, H){
 }
 function radarLoop(imgId, bbox, W, H, opts){
   opts=Object.assign({ n:10, step:4, ms:700, fade:0, dwell:0, atomic:false }, opts||{});
-  const el=$(imgId); let frames=[], frameTimes=[], idx=-1, curT=0, dwellLeft=0;
-  /* crossfade between frames: a twin layer fades in over the current
-     one (frames are preloaded by build(), so the swap never waits on
-     the network) — no jump cuts */
-  let twin=null, twinFront=false, swapToken=0, pending=0;
-  if(opts.fade) el.style.transition='opacity '+opts.fade+'ms ease';
+  const el=$(imgId); let stack=[], frameTimes=[], idx=-1, curT=0, dwellLeft=0;
+  /* ANIMATION STACK — every frame is a PRELOADED <img> element that
+     joins the scene only after it has fully loaded; the player then
+     does nothing but toggle opacity between loaded elements, and
+     CSS transitions blend consecutive frames. The design this
+     replaces reassigned src on two shared layers and gated the
+     fades on load events behind a token counter: under load the
+     fades stranded for seconds (loop froze / slideshow) or fired
+     onto a layer whose image had not arrived — the radar VANISHED
+     (front layer measured live at opacity 1 with naturalWidth 0,
+     Dec 9). With the stack, a swap onto an unloaded image is
+     impossible by construction, and no load event can ever be
+     "missed" — the elements are already there. */
   function install(list){
-    /* list: [{t, src}] sorted oldest→newest. Keep the playhead on the
-       frame nearest the one already on screen, so a 5-min rebuild
-       never scrambles the loop mid-play — the old code swapped the
-       frame array in progressively while the counter kept running,
-       which was one of the reasons the loop visibly jumped. */
+    /* list: [{t, img}] — keep the playhead on the frame nearest the
+       one already on screen, so a 5-min rebuild never restarts the
+       loop mid-play. */
     if(!list.length) return;
-    frames=list.map(o=>o.src); frameTimes=list.map(o=>o.t);
+    const sorted=list.slice().sort((a,b)=>a.t-b.t);
+    stack.forEach(o=>{ if(o.img.parentNode) o.img.parentNode.removeChild(o.img); });
+    stack=sorted; frameTimes=stack.map(o=>o.t);
     let best=0;
-    list.forEach((o,i)=>{ if(o.t<=curT) best=i; });
+    stack.forEach((o,i)=>{ if(o.t<=curT) best=i; });
     idx=best; dwellLeft=0;
+    for(let i=stack.length-1;i>=0;i--){
+      const o=stack[i];
+      o.img.classList.add('rframe');
+      if(opts.fade) o.img.style.transition='opacity '+opts.fade+'ms ease';
+      o.img.style.opacity=(i===idx)?'1':'0';
+      el.parentNode.insertBefore(o.img, el.nextSibling);
+    }
+    el.style.opacity='0';
   }
   setInterval(()=>{
-    if(frames.length<2) return;
+    if(stack.length<2) return;
     if(dwellLeft>0){ dwellLeft--; return; }
-    if(pending){ /* a fade is waiting on a slow-decoding frame: hold
-       this beat instead of retargeting the VISIBLE layer (retargeting
-       hard-cuts it mid-frame — the other half of the old jumpiness);
-       give up after 3 beats and move on */
-      if(++pending>3){ pending=0; swapToken++; } else return; }
-    const next=(idx+1)%frames.length, src=frames[next];
-    if(!twin){ twin=el.cloneNode(); twin.removeAttribute('id'); twin.style.opacity='0';
-      if(opts.fade) twin.style.transition='opacity '+opts.fade+'ms ease';
-      el.parentNode.insertBefore(twin, el.nextSibling); }
-    const showEl=twinFront?el:twin, hideEl=twinFront?twin:el;
-    const tok=++swapToken;
-    showEl.src=src;
-    const swap=()=>{ if(tok!==swapToken) return; pending=0;
-      showEl.style.opacity='1'; hideEl.style.opacity='0'; twinFront=!twinFront;
-      idx=next; curT=frameTimes[next]||curT;
-      /* pause briefly on the newest frame before wrapping — a radar
-         loop convention that keeps the restart from snapping back */
-      if(opts.dwell && next===frames.length-1) dwellLeft=opts.dwell; };
-    /* fade only once the incoming frame is actually decoded — fading
-       toward an undecoded layer flashes blank and reads as a jump */
-    if(showEl.complete && showEl.naturalWidth>0) swap();
-    else { pending=1; showEl.onload=swap; showEl.onerror=()=>{ if(tok===swapToken){ pending=0; idx=next; curT=frameTimes[next]||curT; } }; }
+    const next=(idx+1)%stack.length;
+    stack.forEach((o,i)=>{ o.img.style.opacity=(i===next)?'1':'0'; });
+    idx=next; curT=frameTimes[next]||curT;
+    /* pause briefly on the newest frame before wrapping — a radar
+       loop convention that keeps the restart from snapping back */
+    if(opts.dwell && next===stack.length-1) dwellLeft=opts.dwell;
   }, opts.ms);
   function useFallback(){
     const layers=['nexrad-n0q-m50m','nexrad-n0q-m45m','nexrad-n0q-m40m','nexrad-n0q-m35m','nexrad-n0q-m30m',
                   'nexrad-n0q-m25m','nexrad-n0q-m20m','nexrad-n0q-m15m','nexrad-n0q-m10m','nexrad-n0q-m05m','nexrad-n0q'];
     const loaded=[];
     layers.forEach((L,i)=>{ const im=new Image();
-      im.onload=()=>{ loaded.push({ t:i, src:im.src });
-        if(loaded.length>=3 && frames.length<3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
+      im.onload=()=>{ loaded.push({ t:i, img:im });
+        if(loaded.length>=3 && stack.length<3) install(loaded); };
       im.src=n0qURL(bbox, L, W, H); });
-    setTimeout(()=>{ if(frames.length<3 && loaded.length) install(loaded.slice().sort((a,b)=>a.t-b.t)); }, 9000);
+    setTimeout(()=>{ if(stack.length<3 && loaded.length) install(loaded); }, 9000);
   }
   function build(){
     const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
     base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%opts.step));
-    if(!frames.length){ el.src=mrmsURL(bbox, base, W, H); curT=base.getTime(); }
-    const loaded=[]; let settled=0, installed=false; const t0=Date.now();
-    const finish=()=>{ if(installed || loaded.length<3) return; installed=true;
-      install(loaded.slice().sort((a,b)=>a.t-b.t)); };
+    if(!stack.length){ curT=base.getTime();
+      if(!el.getAttribute('src')) el.src=mrmsURL(bbox, base, W, H); }
+    const loaded=[]; let settled=0, installed=false, installedCount=0; const t0=Date.now();
+    const finish=()=>{ if(installed || loaded.length<3) return; installed=true; installedCount=loaded.length; install(loaded); };
     for(let k=opts.n-1;k>=0;k--){ const t=new Date(base.getTime()-k*opts.step*60000); const im=new Image();
-      im.onload=()=>{ loaded.push({ t:t.getTime(), src:im.src }); settled++;
-        if(opts.atomic){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
-        else if(loaded.length>=3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
+      im.onload=()=>{ loaded.push({ t:t.getTime(), img:im }); settled++;
+        if(opts.atomic){ if(!installed){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
+          else if(loaded.length>installedCount){ installedCount=loaded.length; install(loaded); } }
+        else if(loaded.length>=3) install(loaded); };
       im.onerror=()=>{ settled++; if(opts.atomic && (settled>=opts.n || Date.now()-t0>12000)) finish(); };
       im.src=mrmsURL(bbox, t, W, H); }
     if(opts.atomic){ setTimeout(finish, 15000); setTimeout(finish, 30000); }
-    setTimeout(()=>{ if(frames.length<3) useFallback(); }, 12000);
+    setTimeout(()=>{ if(stack.length<3) useFallback(); }, 12000);
   }
   build(); setInterval(build, 300000);
 }
 /* LOCAL radar (Luke, Dec 9): the old loop stepped 4 min x 10 frames,
    so precip teleported between frames and the loop looked jumpy.
    Now 2 min x 20 frames (MRMS's native cadence, same ~40-min window)
-   at 420ms/frame with a 300ms crossfade, an atomic frame-set install,
-   decoded-frame gating, and a short dwell on the newest frame before
+   played from a stack of preloaded frame elements at 420ms/frame
+   with 300ms opacity crossfades between every pair, an atomic
+   frame-set install, and a short dwell on the newest frame before
    the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
   { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
