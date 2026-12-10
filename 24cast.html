@@ -267,7 +267,7 @@
   #mgmap3d { flex:1; min-height:168px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   #mgfeat.withmap .mgf-name { font-size:34px; }
-  .mgmark { font-size:12px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:2px 7px; border-radius:7px; white-space:normal; max-width:100px; text-align:center; line-height:1.2; pointer-events:none; }
+  .mgmark { font-size:10px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:1px 5px; border-radius:6px; white-space:normal; max-width:96px; text-align:center; line-height:1.12; pointer-events:none; }
   .mgrow { display:flex; flex-direction:column; justify-content:center; gap:3px; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; flex:1 1 auto; min-height:0; overflow:hidden; }
   .mgrowtop { display:flex; gap:16px; align-items:baseline; }
   .mgdet { font-size:19px; color:#cfe2f5; line-height:1.27; }
@@ -424,9 +424,22 @@
   #trwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
   #trmain { display:flex; gap:20px; flex:1; min-height:0; }
-  #trmain #trgrid { display:grid; grid-template-rows:repeat(2, 1fr); gap:14px; flex:1; min-height:0; }
+  /* board layout (Luke, Dec 9): LIVE trains get full-width cards stacked
+     in the right column — the old 2x2 grid squeezed cards to ~275px wide
+     and every line wrapped/clipped ("jumbled up real bad"). Trains not
+     yet running ride as compact schedule bars under the map. */
+  #trmapcol { flex:1.12; display:flex; flex-direction:column; gap:12px; min-width:0; min-height:0; }
+  #trmain #trgrid { display:grid; grid-template-columns:1fr; grid-auto-rows:1fr; gap:14px; flex:1; min-height:0; min-width:0; }
+  #trmain #trgrid.many { grid-template-columns:1fr 1fr; }
+  #trmain #trgrid.many .trcard.live .trstops { display:none; }
+  #trmain.nolive #trmapcol { flex:.78; }
+  #trmain.nolive #trgrid { grid-template-columns:1fr 1fr; }
   #trmain .trcard { min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start; }
-  #trmapwrap { flex:1.3; position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(159,194,232,.25); background:#0a1524; min-height:0; }
+  #trsoon { display:flex; flex-direction:column; gap:8px; }
+  .trbar { background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.22); border-left:6px solid #64748b; border-radius:10px; padding:9px 14px; font-size:18px; color:#cfe2f5; line-height:1.45; }
+  .trbar b { color:#f5b921; font-weight:700; white-space:nowrap; }
+  .trbar .tbnum { font-weight:800; color:#fff; white-space:nowrap; }
+  #trmapwrap { flex:1; position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(159,194,232,.25); background:#0a1524; min-height:0; }
   #trmap3d { position:absolute; inset:0; }
   #trmapstat { position:absolute; left:16px; bottom:14px; z-index:3; background:rgba(5,10,18,.88); border:1px solid rgba(159,194,232,.4); border-left:6px solid #38bdf8; border-radius:10px; padding:10px 16px; font-size:22px; font-weight:800; color:#fff; max-width:92%; }
   .trstn { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
@@ -1203,7 +1216,7 @@
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
         <div id="trwrap">
-          <div id="trmain"><div id="trmapwrap"><div id="trmap3d"></div><div id="trmapstat">Loading the Mardi Gras Service…</div><div id="trpop"></div></div><div id="trgrid"></div></div>
+          <div id="trmain"><div id="trmapcol"><div id="trmapwrap"><div id="trmap3d"></div><div id="trmapstat">Loading the Mardi Gras Service…</div><div id="trpop"></div></div><div id="trsoon"></div></div><div id="trgrid"></div></div>
           <div id="trfoot">Schedule: Amtrak Mardi Gras Service timetable — trains run daily between New Orleans and Mobile. Live status: Amtrak train data via Amtraker (amtraker.com).</div>
         </div>
       </div>
@@ -3435,7 +3448,7 @@ async function loadTrains(){
   try{
     const j=await (await fetch('trains.json?t='+Date.now())).json();
     trData=j;
-    $('trgrid').innerHTML=(j.trains||[]).map((t,i)=>{
+    const cardFor=(t,i)=>{
       const L=t.live;
       const stops=t.stops.map(s=>`<b>${escW(s.name)}</b> ${escW(s.time)}`).join(' • ');
       const dir = t.from==='Mobile' ? 'Westbound' : 'Eastbound';
@@ -3466,8 +3479,28 @@ async function loadTrains(){
         if(!done && L.nextStop) next=`<div class="trline">➡ Next stop: <b>${escW(L.nextStop.name)}</b> — est. <b>${escW(L.nextStop.eta)}</b>${(L.nextStop.sched && L.nextStop.lateMin!=null && Math.abs(L.nextStop.lateMin)>=2)?` <span style="color:#9fc2e8">(sched ${escW(L.nextStop.sched)})</span>`:''}</div>`;
         if(!done && L.dest && (!L.nextStop || L.dest.name!==L.nextStop.name)) dest=`<div class="trline">🏁 Arrives <b>${escW(L.dest.name)}</b> — est. <b>${escW(L.dest.eta)}</b></div>`;
       }
-      return `<div class="trcard" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)} • ${dir}</span></div><div class="trstatus ${scls}">${status}</div>${loc}${next}${dest}<div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
-    }).join('');
+      return `<div class="trcard${t.live?' live':''}" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)} • ${dir}</span></div><div class="trstatus ${scls}">${status}</div>${loc}${next}${dest}<div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
+    };
+    /* live trains -> full cards in the board column; trains not yet
+       running -> compact schedule bars under the map; if nothing is
+       live, all four schedule cards fill a 2x2 board (slimmer map) */
+    const allT=j.trains||[];
+    const liveT=allT.filter(t=>t.live), schedT=allT.filter(t=>!t.live);
+    const grid=$('trgrid'), soon=$('trsoon'), main=$('trmain');
+    if(liveT.length){
+      main.classList.remove('nolive');
+      grid.className=liveT.length>2?'many':'';
+      grid.innerHTML=liveT.map(cardFor).join('');
+      soon.innerHTML=schedT.map(t=>{
+        const st=t.stops.map(s=>`<b>${escW(s.code||s.name)}</b> ${escW(s.time)}`).join(' • ');
+        return `<div class="trbar"><span class="tbnum">🚆 Train ${escW(t.num)}</span> ${escW(t.from)} → ${escW(t.to)} • dep ${escW(t.departs)} • ${st} • arr ${escW(t.arrives)}</div>`;
+      }).join('');
+    } else {
+      main.classList.add('nolive');
+      grid.className='';
+      grid.innerHTML=allT.map(cardFor).join('');
+      soon.innerHTML='';
+    }
     if(trActive){ initTrMap(); updateTrainMarkers(); frameTrains(false); renderTrPop(); }
   }catch(e){}
 }
@@ -3668,8 +3701,8 @@ function mgZoomProfile(){
     const hx=Math.max(Math.abs(cx-bounds[0][0]), Math.abs(cx-bounds[1][0]))*111319.49*cosC;
     const hy=Math.max(Math.abs(cy-bounds[0][1]), Math.abs(cy-bounds[1][1]))*110540;
     const zx=Math.log2(Math.max(1, MPP0*cosC*(W-120)/(2*Math.max(hx,1))));
-    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-96))*pitchCos/(2*Math.max(hy,1))));
-    return Math.min(zx, zy)-0.15;
+    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-118))*pitchCos/(2*Math.max(hy,1))));
+    return Math.min(zx, zy)-0.18;
   };
   const NS=72, prof=[];
   for(let i=0;i<=NS;i++){ const p=mgPointAt(total*i/NS, 30, 1).pos; prof.push({ pos:p, z:zoomAt(p[0],p[1]) }); }
