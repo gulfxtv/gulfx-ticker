@@ -3,9 +3,9 @@
  "updated": "2026-12-10",
  "sources": {
   "MSDH": {
-   "status": "ok",
-   "note": "MSDH active list parsed (9 statewide), 1 in Coast counties",
-   "notices": 1
+   "status": "blocked",
+   "note": "Expecting value: line 1 column 1 (char 0)",
+   "notices": 0
   },
   "Gulfport": {
    "status": "ok",
@@ -23,8 +23,8 @@
    "notices": 0
   },
   "Ocean Springs": {
-   "status": "ok",
-   "note": "Alert Center fetched, 0 water notices in 45-day window",
+   "status": "blocked",
+   "note": "Remote end closed connection without response",
    "notices": 0
   },
   "Bay St. Louis": {
@@ -56,14 +56,6 @@
    "reason": null,
    "source_name": "City of Gulfport",
    "url": "https://www.gulfport-ms.gov/Boil Water Notice - Red Fox Drive 12.09.2026.pdf?t=202612091544450"
-  },
-  {
-   "system": "Bay Hide Away RV Park & Campground",
-   "area": "Entire water system \u2014 Hancock County",
-   "issued": "2026-11-09",
-   "reason": "The presence of E. coli in water samples from this system",
-   "source_name": "MSDH",
-   "url": "https://msdh.ms.gov/news-events-alerts/water-safety-notices/bay-hide-away-rv-park-campground"
   }
  ]
 }
