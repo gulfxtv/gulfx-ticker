@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T17:16:19.154005+00:00",
+ "updated": "2026-12-10T17:46:15.180051+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 9 in 6h window"
+   "note": "20 items in feed, 10 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,12 +25,12 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Mother charged with first-degree murder in death of 7-month-old infant, Gautier police say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T17:31:03+00:00",
+   "summary": "Gautier Police said 29-year-old Ladasia King was arrested Wednesday and charged with first-degree murder.",
+   "url": "https://www.wlox.com/2026/12/10/mother-charged-with-first-degree-murder-death-7-month-old-infant-gautier-police-say/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Judge rejects Luigi Mangione\u2019s double jeopardy claims, allowing state murder case to proceed",
    "source": "WXXV",
@@ -63,7 +73,7 @@
    "title": "Luigi Mangione's state murder trial will proceed as judge rejects double jeopardy argument",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T17:07:37+00:00",
+   "published": "2026-12-10T17:29:39+00:00",
    "summary": "A New York judge ruled Luigi Mangione's state murder case will continue and double jeopardy from his federal case does not apply.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
    "breaking": true,
@@ -77,6 +87,36 @@
    "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
    "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Thursday\u2019s Forecast",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T17:31:38+00:00",
+   "summary": "Thursday\u2019s Forecast",
+   "url": "https://www.wlox.com/2026/12/10/thursdays-forecast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi mother charged in death of 7-month-old infant",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T17:25:42+00:00",
+   "summary": "GAUTIER, Miss. (WJTV) - Gautier police announced a woman was arrested and charged in connection to the death of her seven-month-old infant. On December 5, 2026, just before 7:45 a.m., officers responded to Magnolia Oaks Apartments on Dubarry Drive after they received a report abo",
+   "url": "https://www.wjtv.com/news/state/mississippi-mother-charged-in-death-of-7-month-old-infant/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi helps take down more than 1,300 investment scam websites",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T17:12:33+00:00",
+   "summary": "\u201cWith the uptick of online scams, Mississippians must remain vigilant.\u201d",
+   "url": "https://www.wlox.com/2026/12/10/mississippi-helps-take-down-more-than-1300-investment-scam-websites/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -200,22 +240,32 @@
    "marked": false
   },
   {
-   "title": "Thursday\u2019s Forecast",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T11:57:07+00:00",
-   "summary": "Thursday\u2019s Forecast",
-   "url": "https://www.wlox.com/2026/12/10/thursdays-forecast/",
+   "title": "The once-unthinkable idea gaining traction in college sports: collective bargaining",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T17:26:38+00:00",
+   "summary": "The idea of unionizing college athletes has long been dismissed as impractical. But as Congress debates a reform bill, one men's basketball team has put collective bargaining in the spotlight.",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6071661/collective-bargaining-college-sports-ncaa",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "New details emerge about the night a deputy ran over and killed a 16-year-old girl",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T11:18:38+00:00",
-   "summary": "A newly-released crash report is providing more details about what happened the night a 16-year-old girl died after she was run over by a deputy.",
-   "url": "https://www.wlox.com/2026/12/10/new-details-emerge-about-night-deputy-ran-over-killed-16-year-old-girl/",
+   "title": "Putin touts nuclear arsenal during marathon year-end press conference",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T17:25:25+00:00",
+   "summary": "Critics say the event is highly choreographed, questions are vetted and interactions with callers are staged to portray Putin as in touch with the Russian people.",
+   "url": "https://www.cbsnews.com/news/putin-touts-nuclear-arsenal-success-in-ukraine-year-end-press-conference/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Stocks tumble as investors fret over inflation and interest rates",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T17:22:32+00:00",
+   "summary": "Dow dives more than 1,000 points and other stock indexes slide as new economic data shows inflation remains hot.",
+   "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
    "breaking": false,
    "marked": false
   },
@@ -283,7 +333,7 @@
    "title": "Here's how much interest a $50,000 CD account can earn in 2027",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T16:17:34+00:00",
+   "published": "2026-12-10T16:17:00+00:00",
    "summary": "Want to grow and protect your $50,000 in the new year? Here's how much interest you'd earn by moving it into a CD.",
    "url": "https://www.cbsnews.com/news/how-much-interest-50000-cd-account-earn-in-2027/",
    "breaking": false,
@@ -410,16 +460,6 @@
    "marked": false
   },
   {
-   "title": "Virgil Abloh's wife Shannon on preserving his legacy in new exhibit",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:31:50+00:00",
-   "summary": "Shannon Abloh spoke with Gayle King in her first television interview since her husband Virgil's death in 2021, detailing a new exhibit called \"Virgil Abloh: The Codes\" about carrying on the designer's legacy.",
-   "url": "https://www.cbsnews.com/video/virgil-ablohs-wife-shannon-on-preserving-his-legacy-new-exhibit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "How Nvidia has tried to influence congressional regulation",
    "source": "NPR News",
    "scope": "national",
@@ -446,16 +486,6 @@
    "published": "2026-12-10T14:05:42+00:00",
    "summary": "An early dose of the MMR vaccine may be appropriate for some infants, the American Academy of Pediatrics said Wednesday.",
    "url": "https://www.cbsnews.com/news/measles-vaccine-american-academy-pediatrics-new-guidelines-mmr/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What we know about Kash Patel's investment in a chip stock fund on same day Trump paused tariffs",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:00:00+00:00",
-   "summary": "FBI Director Kash Patel invested over $100,000 in a fund betting on the value of computer chip companies on the same day President Trump paused tariffs, documents show. It's unclear whether Patel invested before or after Mr. Trump's announcement caused the fund's price to soar. C",
-   "url": "https://www.cbsnews.com/video/kash-patel-ai-chip-fund-investment-trump/",
    "breaking": false,
    "marked": false
   },
