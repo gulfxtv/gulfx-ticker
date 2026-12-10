@@ -467,18 +467,25 @@
      overflowing its bounds). */
   #flwrap { padding:78px 40px 24px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:14px; }
   #flboard { background:#081120; border:1px solid rgba(159,194,232,.38); border-radius:16px; padding:8px 28px 4px; box-shadow:inset 0 0 60px rgba(0,0,0,.45); flex:none; }
-  .flb-head, .flb-row { display:grid; grid-template-columns:350px 280px 1fr; align-items:center; column-gap:26px; }
+  .flb-head, .flb-row { display:grid; grid-template-columns:430px 300px 1fr; align-items:center; column-gap:26px; }
   .flb-head { font-size:19px; letter-spacing:3px; color:#8fb8e8; font-weight:800; padding:8px 4px 10px; border-bottom:2px solid rgba(159,194,232,.35); }
-  .flb-row { padding:14px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
+  .flb-row { padding:17px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
   .flb-row:last-child { border-bottom:none; }
   .flb-apt { display:flex; align-items:baseline; gap:18px; min-width:0; }
-  .flb-code { font-size:56px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
-  .flb-city { font-size:23px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
-  .flb-pill { justify-self:start; font-size:27px; font-weight:800; letter-spacing:1.5px; padding:11px 26px; border-radius:999px; white-space:nowrap; }
-  .flb-pill.ok { color:#052e10; background:#4ade80; }
-  .flb-pill.delay { color:#330b0b; background:#f87171; }
-  .flb-pill.closed { color:#ffffff; background:#b91c1c; border:2px solid #f87171; }
-  .flb-det { font-size:22px; color:#cfe2f5; line-height:1.3; min-width:0; }
+  .flb-code { font-size:60px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
+  .flb-city { font-size:26px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+  /* status reads BY COLOR (Luke, Dec 9): a glowing level dot + short
+     label on a dark chip — green on time · yellow delay · red severe /
+     closed / ground stop · purple emergency (only when the FAA data
+     genuinely says emergency). The label letters still flip in
+     split-flap style, then sit crisp; the dot never scrambles. */
+  .flb-status { justify-self:start; display:flex; align-items:center; gap:14px; font-size:26px; font-weight:800; letter-spacing:1.5px; padding:10px 22px 10px 16px; border-radius:999px; white-space:nowrap; background:rgba(255,255,255,.05); border:2px solid; }
+  .flb-dot { width:30px; height:30px; border-radius:50%; flex:none; background:currentColor; box-shadow:0 0 18px currentColor, inset 0 0 6px rgba(255,255,255,.55); }
+  .flb-status.lv1 { color:#4ade80; border-color:rgba(74,222,128,.65); }
+  .flb-status.lv2 { color:#facc15; border-color:rgba(250,204,21,.65); }
+  .flb-status.lv3 { color:#f87171; border-color:rgba(248,113,113,.75); }
+  .flb-status.lv4 { color:#d8b4fe; border-color:rgba(216,180,254,.8); }
+  .flb-det { font-size:24px; color:#cfe2f5; line-height:1.3; min-width:0; }
   .flb-det .none { color:#8fb8e8; }
   #flbottom { display:flex; gap:18px; flex:1; min-height:0; }
   #flmap { flex:0 0 40%; background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:14px 18px; display:flex; flex-direction:column; }
@@ -585,7 +592,7 @@
   @keyframes flshimmer { 0%,100% { opacity:.82; } 50% { opacity:1; text-shadow:0 0 14px rgba(74,222,128,.65); } }
   @keyframes flfly { from { left:-90px; } to { left:103%; } }
   #scene-flights.play .flb-row { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
-  .flb-pill.delay, .flb-pill.closed { animation:flglow 2.4s ease-in-out infinite alternate; }
+  .flb-status.lv3 { animation:flglow 2.4s ease-in-out infinite alternate; }
   #flrows { transition:opacity .3s ease; }
   #flrows.flfade { opacity:0; }
   /* split-flap (Solari) tiles — Luke, Dec 9: the board should flip
@@ -1175,7 +1182,7 @@
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
-        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.” Typical drive times are from Gulfport and are planning estimates, not live traffic. <span id="flpageind"></span></div></div>
+        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>On time</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.” Typical drive times are from Gulfport and are planning estimates, not live traffic. <span id="flpageind"></span></div></div>
       </div>
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
@@ -3752,20 +3759,45 @@ function corridorFor(code){
   return { road, found };
 }
 /* Departures-board render (Luke, Dec 9): rows sorted home-first
-   (GPT, MOB, MSY, PNS, JAN); status pill from the FAA record only —
-   ON TIME / DELAYED / CLOSED (closure = the updater's "Airport
-   closed…" reason). The drive & leave-earlier strip below the board
-   carries one bounded row per airport; corridor text truncates
-   inside its own cell, never across the board. */
+   (GPT, MOB, MSY, PNS, JAN, then the added regional fields).
+   STATUS READS BY COLOR (Luke, Dec 9): four levels mapped HONESTLY
+   from the FAA NAS record only —
+     green  lv1 ON TIME     no delay program in the feed
+     yellow lv2 DELAYED     a delay program, worst avg delay < 60 min
+     red    lv3 SEVERE / CLOSED / GROUND STOP — closure, ground stop,
+                            or worst avg delay >= 60 min
+     purple lv4 EMERGENCY   ONLY when the FAA reason itself says
+                            emergency / evacuation — the feed exposes
+                            no other purple-level condition, so purple
+                            simply never appears until the data earns it.
+   The average-delay amount lives in the DETAILS column, never in the
+   status chip (a "DELAYED ~16 to 30 minutes" pill overflowed its
+   column and ran under the details text: unreadable). The drive &
+   leave-earlier strip below the board carries one bounded row per
+   airport; corridor text truncates inside its own cell. */
 const FL_ORDER={ GPT:0, MOB:1, MSY:2, PNS:3, JAN:4, PIB:5, MEI:6, VPS:7, BTR:8, LFT:9 };
-function flStatus(a){
-  if(!a.delayed) return { cls:'ok', label:'✓ ON TIME' };
-  if(/clos/i.test(a.reason||'')) return { cls:'closed', label:'CLOSED' };
-  /* pill carries the status WORD only — the average-delay amount
-     moves to the details column (a "DELAYED ~16 to 30 minutes" pill
-     overflowed its 260px column and ran under the details text:
-     unreadable. Luke, Dec 9.) */
-  return { cls:'delay', label:'DELAYED' };
+function flDelayMinutes(s){
+  if(!s) return 0;
+  let mx=0;
+  String(s).split(/\s*(?:to|–|—|-)\s*/i).forEach(part=>{
+    const h=/(\d+(?:\.\d+)?)\s*(?:hour|hr)/i.exec(part), m=/(\d+)\s*min/i.exec(part);
+    let v=0; if(h) v+=parseFloat(h[1])*60; if(m) v+=parseInt(m[1],10);
+    if(!h && !m){ const n=/(\d+)/.exec(part); if(n) v=parseInt(n[1],10); }
+    if(v>mx) mx=v; });
+  return mx;
+}
+const FL_LV={ 1:{ cls:'lv1', label:'ON TIME', color:'#22c55e' },
+              2:{ cls:'lv2', label:'DELAYED', color:'#f5b921' },
+              3:{ cls:'lv3', label:'SEVERE', color:'#ef4444' },
+              4:{ cls:'lv4', label:'EMERGENCY', color:'#a855f7' } };
+function flLevel(a){
+  if(!a.delayed) return { level:1, ...FL_LV[1] };
+  const r=a.reason||'';
+  if(/emergency|evacuat/i.test(r)) return { level:4, ...FL_LV[4] };
+  if(/clos/i.test(r)) return { level:3, cls:'lv3', label:'CLOSED', color:'#ef4444' };
+  if(/ground stop/i.test(r)) return { level:3, cls:'lv3', label:'GROUND STOP', color:'#ef4444' };
+  if(flDelayMinutes(a.avgDelay)>=60) return { level:3, ...FL_LV[3] };
+  return { level:2, ...FL_LV[2] };
 }
 function renderFlights(data){
   const raw=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
@@ -3828,23 +3860,28 @@ function paintFlights(){
   const slice=list.slice(flPageIdx*FL_PAGE_SIZE, flPageIdx*FL_PAGE_SIZE+FL_PAGE_SIZE);
   const paint=()=>{
     clearFlapTimers();
-    $('flrows').innerHTML=slice.map((a,i)=>{ const st=flStatus(a);
+    $('flrows').innerHTML=slice.map((a,i)=>{ const st=flLevel(a);
       return `<div class="flb-row" style="--i:${i}"><div class="flb-apt"><span class="flb-code">${escW(a.code)}</span><span class="flb-city">${escW(a.city||'')}</span></div>`+
-      `<span class="flb-pill ${st.cls}">${escW(st.label)}</span><div class="flb-det">${a.delayed?'':'<span class="none">No delays reported</span>'}</div></div>`;
+      `<span class="flb-status ${st.cls}"><span class="flb-dot"></span><span class="flb-slab">${escW(st.label)}</span></span><div class="flb-det"></div></div>`;
     }).join('');
     slice.forEach((a,i)=>{ const row=$('flrows').children[i]; if(!row) return;
       /* whole row flips in split-flap style: code tiles, then city,
-         status and details letters lock left-to-right — everything
-         settled and crisp within ~0.7s of the paint */
+         status label and details letters lock left-to-right — the
+         status DOT is solid color from the first frame, and
+         everything is settled and crisp within ~0.7s of the paint */
       flapify(row.querySelector('.flb-code'), a.code, i);
       flapifyPlain(row.querySelector('.flb-city'), a.city||'', i);
-      flapifyPlain(row.querySelector('.flb-pill'), flStatus(a).label, i);
+      flapifyPlain(row.querySelector('.flb-slab'), flLevel(a).label, i);
       const det=row.querySelector('.flb-det');
       if(a.delayed){ const parts=[];
         if(a.avgDelay) parts.push('Average delay '+a.avgDelay);
         if(a.reason) parts.push(a.reason);
-        flapifyPlain(det, parts.length?parts.join(' — '):'Delay program in effect (FAA)', i, 9);
-      } else { const nn=det.querySelector('.none'); if(nn) flapifyPlain(nn, 'No delays reported', i, 9); }
+        flapifyPlain(det, parts.length?parts.join(' — '):'Delay program in effect (FAA)', i, 8);
+      } else { /* fill the row's right side with the airport's real
+         drive-corridor status (same MDOT data as the strip below)
+         instead of leaving a void after "No delays reported" */
+        const cor=corridorFor(a.code);
+        flapifyPlain(det, 'No delays reported — '+cor.road+' from Gulfport: '+(cor.found?cor.found.title:'no incidents reported'), i, 8); }
     });
     $('flsrows').innerHTML=slice.map(a=>{
       const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
@@ -3900,7 +3937,7 @@ function updateFlPins(list){
   flMarkers=flMarkers.filter(m=>{ if(m._apt){ try{ m.remove(); }catch(e){} return false; } return true; });
   for(const a of (list||[])){
     const apt=APT[a.code]; if(!apt) continue;
-    const col=a.delayed ? (/clos/i.test(a.reason||'')?'#ef4444':'#f5b921') : '#22c55e';
+    const col=flLevel(a).color;
     const el=document.createElement('div'); el.className='flpin';
     el.innerHTML=`<div class="pdot" style="background:${col}"></div><div class="plab">${escW(a.code)}</div>`;
     const mk=new maplibregl.Marker({ element:el, anchor:'top', offset:[0,-4] }).setLngLat([apt.lon,apt.lat]).addTo(flMap);
