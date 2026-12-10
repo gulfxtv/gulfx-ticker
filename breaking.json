@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T16:46:34.195711+00:00",
+ "updated": "2026-12-10T17:16:19.154005+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 9 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Judge rejects Luigi Mangione\u2019s double jeopardy claims, allowing state murder case to proceed",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T17:00:36+00:00",
+   "summary": "By MICHAEL R. SISAK NEW YORK (AP) \u2014 Luigi Mangione \u2019s New York murder trial can move forward in the killing of UnitedHealthcare CEO Brian Thompson, a judge ruled Thursday, rejecting claims that the state is exposing him to double jeopardy after his guilty plea in federal court. J",
+   "url": "https://www.wxxv25.com/judge-rejects-luigi-mangiones-double-jeopardy-claims-allowing-state-murder-case-to-proceed/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "NTSB releases preliminary report on fatal plane crash at Hawkins Field",
    "source": "WJTV",
@@ -53,7 +63,7 @@
    "title": "Luigi Mangione's state murder trial will proceed as judge rejects double jeopardy argument",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T16:45:57+00:00",
+   "published": "2026-12-10T17:07:37+00:00",
    "summary": "A New York judge ruled Luigi Mangione's state murder case will continue and double jeopardy from his federal case does not apply.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
    "breaking": true,
@@ -67,6 +77,26 @@
    "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
    "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Congress abandons Trump\u2019s plan to rename Department of Defense to Department of War",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T17:02:10+00:00",
+   "summary": "Congress left provisions to rename the Department of Defense out of the final defense bill, ending Trump\u2019s Department of War proposal.",
+   "url": "https://www.wlox.com/2026/12/10/congress-abandons-trumps-plan-rename-department-defense-department-war/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Senator Hyde Smith celebrates passage of rural hospital bill",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T17:00:10+00:00",
+   "summary": "Senator Cindy Hyde-Smith is celebrating the final passage of the rural hospital bill. This legislation extends a Medicare payment program currently used by six Mississippi hospitals for another five years. One of those hospitals is Highland Community Hospital in Picayune. The Hou",
+   "url": "https://www.wxxv25.com/senator-hyde-smith-celebrates-passage-of-rural-hospital-bill/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -140,6 +170,16 @@
    "marked": false
   },
   {
+   "title": "Essence Festival moving to Atlanta in 2027 after years in New Orleans",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T13:31:25+00:00",
+   "summary": "The Essence Festival was birthed in New Orleans in 1995, when Marc Morial was mayor of the city.",
+   "url": "https://www.wlox.com/2026/12/10/essence-festival-moving-atlanta-2027-after-years-new-orleans/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Senate debate on legislative map delayed after Democrats push back",
    "source": "WLOX",
    "scope": "local",
@@ -183,9 +223,19 @@
    "title": "U.S. inflation eased in November, new CPI data shows",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T16:31:34+00:00",
+   "published": "2026-12-10T17:01:00+00:00",
    "summary": "Gasoline prices fell nearly 9% last month, while the cost of apparel, health care services and used vehicles also dipped.",
    "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Thune says Senate will vote on House bill to avoid shutdown",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:48:36+00:00",
+   "summary": "Senate Majority Leader John Thune said the chamber plans to move forward with a House-passed measure to keep the government funded.",
+   "url": "https://www.cbsnews.com/news/government-shutdown-thune-senate-house-bill/",
    "breaking": false,
    "marked": false
   },
@@ -410,16 +460,6 @@
    "marked": false
   },
   {
-   "title": "Israeli lawmakers poised to oust Prime Minister Netanyahu",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:50:41+00:00",
-   "summary": "Long-time Israeli leader and Trump ally Benjamin Netanyahu's government is widely expected to be replaced today by a new coalition helmed by centrist Gadi Eisenkot.",
-   "url": "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Suspected AI cyberattacks hit state unemployment websites",
    "source": "CBS News",
    "scope": "national",
@@ -476,16 +516,6 @@
    "published": "2026-12-10T12:19:15+00:00",
    "summary": "With a Friday deadline looming, Senate and House Republicans have vastly different strategies for how they want to fund the government. And, Israel's parliament is expected to approve a new government led by Gadi Eisenkot.",
    "url": "https://www.npr.org/2026/12/10/g-s1-158611/up-first-newsletter-government-funding-inflation-interest-rates-gadi-eisenkot-israel",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nvidia's Jensen Huang to face House panel in classified hearing today",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T11:00:15+00:00",
-   "summary": "The Nvidia executive returns to Capitol Hill on Thursday as lawmakers remain largely dissatisfied with answers about his conduct.",
-   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/",
    "breaking": false,
    "marked": false
   }

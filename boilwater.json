@@ -29,22 +29,22 @@
   },
   "Bay St. Louis": {
    "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "note": "Alert Center page did not render (bot wall / challenge page)",
    "notices": 0
   },
   "Long Beach": {
-   "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "status": "ok",
+   "note": "news page parsed, 0 water notices in 21-day window",
    "notices": 0
   },
   "D'Iberville": {
-   "status": "blocked",
-   "note": "<urlopen error [Errno 111] Connection refused>",
+   "status": "ok",
+   "note": "banner present (2026-09-25) but not a water notice or stale",
    "notices": 0
   },
   "Gautier": {
-   "status": "blocked",
-   "note": "<urlopen error [Errno 111] Connection refused>",
+   "status": "ok",
+   "note": "Alert Center fetched: no active alerts",
    "notices": 0
   }
  },
