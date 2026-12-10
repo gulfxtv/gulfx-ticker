@@ -55,6 +55,17 @@
   #radarmark { position:absolute; left:50%; top:50%; z-index:4; pointer-events:none; display:flex; align-items:center; gap:10px; transform:translate(-6px,-50%); }
   #radarmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
   #radarmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
+  /* futurecast: same center marker + a valid-time chip (bottom-left) */
+  #fcmark { position:absolute; left:50%; top:50%; z-index:4; pointer-events:none; display:flex; align-items:center; gap:10px; transform:translate(-6px,-50%); }
+  #fcmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
+  #fcmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
+  #fcvalid { position:absolute; left:0; bottom:0; z-index:6; padding:12px 20px 14px; background:rgba(4,12,24,.85); pointer-events:none; min-width:440px; }
+  #fcvalid .fvrow { display:flex; align-items:baseline; gap:16px; }
+  #fcvalidlab { font-size:30px; font-weight:800; letter-spacing:2px; color:#f5b921; }
+  #fccyc { font-size:17px; letter-spacing:1px; color:#9fc2e8; }
+  #fcvalidfull { font-size:19px; color:#fff; margin-top:2px; }
+  #fcbar { height:6px; background:rgba(255,255,255,.15); border-radius:3px; margin-top:9px; }
+  #fcfill { height:100%; width:0%; background:#f5b921; border-radius:3px; transition:width .3s linear; }
   /* (regional radar uses the same .rbase/.rframe/.rref stack as the
      local scene — its bbox spans the whole South) */
   /* satellite: the NESDIS Southeast sector loop does not exist, so the
@@ -1004,6 +1015,15 @@
           </div>
         </div>
       </div>
+      <div class="scene" id="scene-futurecast">
+        <div class="tag">FUTURECAST <b>&bull; GFS MODEL — NEXT 24 HOURS</b></div>
+        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
+        <img class="rframe" id="fcimg" alt="FutureCast — NOAA GFS simulated radar reflectivity, next 24 hours">
+        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
+        <div class="rcredit">Model: NOAA GFS via NOMADS &middot; Simulated reflectivity — a forecast, not observed radar &middot; Basemap &copy; Esri</div>
+        <div id="fcmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
+        <div id="fcvalid"><div class="fvrow"><span id="fcvalidlab">LOADING MODEL…</span><span id="fccyc"></span></div><div id="fcvalidfull"></div><div id="fcbar"><div id="fcfill"></div></div></div>
+      </div>
       <div class="scene" id="scene-happenings">
         <div class="tag">COAST HAPPENINGS <b>&bull; LOCAL EVENTS</b></div>
         <div id="hapwrap"><svg class="motif" id="haplights" style="left:30px;top:82px;width:calc(100% - 60px);height:64px;opacity:.95" viewBox="0 0 1340 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q340 58 670 14 Q1000 58 1336 6" fill="none" stroke="#e8f2ff" stroke-opacity=".5" stroke-width="2.5"/><circle cx="4" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><circle cx="1336" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><g class="hdrop" style="animation-delay:-0.00s"><path d="M80 19v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-r" cx="80" cy="39" r="7" fill="#ef4444" style="animation-delay:-0.00s"/></g><g class="hdrop" style="animation-delay:-0.35s"><path d="M214 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="214" cy="46" r="7" fill="#f5b921" style="animation-delay:-0.17s"/></g><g class="hdrop" style="animation-delay:-0.70s"><path d="M348 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="348" cy="49" r="7" fill="#4ade80" style="animation-delay:-0.34s"/></g><g class="hdrop" style="animation-delay:-1.05s"><path d="M482 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-b" cx="482" cy="46" r="7" fill="#38bdf8" style="animation-delay:-0.51s"/></g><g class="hdrop" style="animation-delay:-1.40s"><path d="M616 17v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-p" cx="616" cy="37" r="7" fill="#f472b6" style="animation-delay:-0.68s"/></g><g class="hdrop" style="animation-delay:-1.75s"><path d="M724 17v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-r" cx="724" cy="37" r="7" fill="#ef4444" style="animation-delay:-0.85s"/></g><g class="hdrop" style="animation-delay:-2.10s"><path d="M858 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="858" cy="46" r="7" fill="#f5b921" style="animation-delay:-1.02s"/></g><g class="hdrop" style="animation-delay:-2.45s"><path d="M992 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="992" cy="49" r="7" fill="#4ade80" style="animation-delay:-1.19s"/></g><g class="hdrop" style="animation-delay:-2.80s"><path d="M1126 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-b" cx="1126" cy="46" r="7" fill="#38bdf8" style="animation-delay:-1.36s"/></g><g class="hdrop" style="animation-delay:-3.15s"><path d="M1260 19v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-p" cx="1260" cy="39" r="7" fill="#f472b6" style="animation-delay:-1.53s"/></g></svg><div id="happages"><div class="happage on" id="happage1"></div><div class="happage" id="happage2"></div></div></div>
@@ -1203,9 +1223,9 @@ const SPONSORS_BUILTIN=[
   { name:"The Sound 228", tagline:"The Coast's rock & metal soundtrack",
     phone:"", site:"", social:"@thesound228 — Facebook • Instagram • TikTok", logo:"sponsor-sound228.jpg", bg:"linear-gradient(150deg,#26060a,#0b0b10)", text:"#ffffff", seconds:20 },
   { name:"The Burger Bar", tagline:"Official sponsor of Storm Viper Weather",
-    phone:"", site:"", logo:"sponsor-burgerbar.jpg", bg:"linear-gradient(150deg,#571f16,#2a0f0a)", text:"#ffffff", seconds:20 },
+    phone:"", site:"", social:"Follow The Burger Bar on Facebook • TikTok @theburgerbar228", logo:"sponsor-burgerbar.jpg", bg:"linear-gradient(150deg,#571f16,#2a0f0a)", text:"#ffffff", seconds:20 },
   { name:"Shirt Shack", tagline:"Official sponsor of Storm Viper Weather",
-    phone:"", site:"", logo:"sponsor-shirtshack.jpg", bg:"linear-gradient(150deg,#00695c,#00332e)", text:"#ffffff", seconds:20 },
+    phone:"", site:"", social:"Follow Shirt Shack on Facebook — @ShirtShackBiloxi", logo:"sponsor-shirtshack.jpg", bg:"linear-gradient(150deg,#00695c,#00332e)", text:"#ffffff", seconds:20 },
   { name:"GulfX TV", tagline:"Merry Christmas & Happy New Year from the Mississippi Gulf Coast",
     phone:"", site:"gulfxtv.com", social:"Follow GulfX TV on Facebook", images:["house-christmas.jpg","house-newyear.jpg"], bg:"#f7f3e8", text:"#12233c", seconds:20 }
 ];
@@ -1325,7 +1345,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1376,7 +1396,7 @@ let rotIdx=1, alertAlt=false, alertVisit=0;
    old 19.5s mid-scene swap simply never fires mid-visit. */
 const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-forecast':13, 'scene-marine':13, 'scene-beaches':13, 'scene-fishing':13,
-  'scene-seasons':13, 'scene-model':13, 'scene-skywatch':13, 'scene-almanac':18,
+  'scene-seasons':13, 'scene-model':13, 'scene-futurecast':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
@@ -1475,6 +1495,7 @@ function showScene(id){
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
   if(id==='scene-forecast') forecastEnter();
+  if(id==='scene-futurecast') fcEnter();
   if(id==='scene-flights') flightsEnter(); else flightsLeave();
   if(id==='scene-marine') marineEnter();
   if(id==='scene-beaches') playEnter('scene-beaches');
@@ -3965,6 +3986,66 @@ function radarLoop(imgId, bbox, W, H, opts){
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
   { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
+/* =====================================================================
+   FUTURECAST — NOAA GFS simulated composite reflectivity (REFC) for
+   the NEXT 24 HOURS. update_futurecast.py pulls the latest GFS cycle
+   from NOMADS as GRIB2 (AWS Open Data fallback), decodes REFC with
+   ecCodes and renders 24 hourly frames onto THIS scene's exact radar
+   bbox (1400x896 over the same Esri stack as the local radar), each
+   labeled with its valid time in CT. It is MODEL data — a forecast,
+   not observed radar — and the credit line says so on screen.
+   Playback mirrors the local radar fix: atomic preload of the whole
+   frame set, twin-layer crossfade (300ms), 460ms per frame, a short
+   dwell on the last frame before the wrap — the full 24h run plays
+   inside the 13s visit. fcEnter() restarts at frame 0 every visit.
+   ===================================================================== */
+let fcFrames=[], fcIdx=-1, fcTwin=null, fcTwinFront=false, fcSwapTok=0, fcDwellLeft=0;
+function fcSetLabel(i){
+  const f=fcFrames[i]; if(!f) return;
+  const lab=$('fcvalidlab'); if(lab) lab.textContent='VALID '+f.label;
+  const full=$('fcvalidfull'); if(full) full.textContent=f.full;
+  const fill=$('fcfill'); if(fill) fill.style.width=((i+1)/fcFrames.length*100)+'%';
+}
+function fcEnter(){ fcIdx=-1; fcDwellLeft=0; if(!fcFrames.length) loadFuturecast(); }
+async function loadFuturecast(){
+  try{
+    const j=await (await fetch('futurecast.json?t='+Date.now())).json();
+    if(!j || !Array.isArray(j.frames) || j.frames.length<6) throw new Error('no frames');
+    const v='?v='+encodeURIComponent(j.cycle||'');
+    const list=j.frames.map(f=>({ src:f.src+v, label:f.label_ct, full:f.label_ct_full }));
+    const cyc=$('fccyc'); if(cyc) cyc.textContent='GFS '+(j.cycle||'').slice(9)+' RUN · SIMULATED RADAR';
+    let settled=0;
+    list.forEach(o=>{ const im=new Image();
+      im.onload=im.onerror=()=>{ settled++;
+        if(settled>=list.length && !fcFrames.length){ fcFrames=list;
+          const el=$('fcimg'); if(el) el.src=list[0].src; fcSetLabel(0); } };
+      im.src=o.src; });
+    setTimeout(()=>{ if(!fcFrames.length && list.length){ fcFrames=list;
+      const el=$('fcimg'); if(el) el.src=list[0].src; fcSetLabel(0); } }, 12000);
+  }catch(e){
+    const lab=$('fcvalidlab'); if(lab && !fcFrames.length) lab.textContent='MODEL DATA UNAVAILABLE';
+  }
+}
+setInterval(()=>{
+  const sc=$('scene-futurecast'); if(!sc || !sc.classList.contains('on')) return;
+  if(fcFrames.length<2) return;
+  if(fcDwellLeft>0){ fcDwellLeft--; return; }
+  const el=$('fcimg'); if(!el) return;
+  const next=(fcIdx+1)%fcFrames.length, src=fcFrames[next].src;
+  if(!fcTwin){ fcTwin=el.cloneNode(); fcTwin.removeAttribute('id'); fcTwin.style.opacity='0';
+    fcTwin.style.transition='opacity 300ms ease'; el.style.transition='opacity 300ms ease';
+    el.parentNode.insertBefore(fcTwin, el.nextSibling); }
+  const showEl=fcTwinFront?el:fcTwin, hideEl=fcTwinFront?fcTwin:el;
+  const tok=++fcSwapTok;
+  showEl.src=src;
+  const swap=()=>{ if(tok!==fcSwapTok) return;
+    showEl.style.opacity='1'; hideEl.style.opacity='0'; fcTwinFront=!fcTwinFront;
+    fcIdx=next; fcSetLabel(next);
+    if(next===fcFrames.length-1) fcDwellLeft=4; };
+  if(showEl.complete && showEl.naturalWidth>0) swap();
+  else { showEl.onload=swap; showEl.onerror=()=>{ if(tok===fcSwapTok){ fcIdx=next; fcSetLabel(next); } }; }
+}, 460);
+loadFuturecast(); setInterval(loadFuturecast, 1800000);
 /* FRONTS — drawn ON the radar. fronts.json (built by
    update_fronts.py from the WPC CODSUS coded surface analysis,
    ASUS02 hi-res via tgftp) carries the front polylines + H/L
