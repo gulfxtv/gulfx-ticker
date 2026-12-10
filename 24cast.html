@@ -722,20 +722,25 @@
      ticker, which his TV nibbled); slightly smaller balls/type plus a
      wrapping meta line so nothing can clip on any renderer */
   #lotwrap { padding:100px 64px 52px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#101d33,#071426); display:flex; flex-direction:column; gap:14px; }
-  #lotgrid { flex:1; display:flex; flex-direction:column; gap:14px; min-height:0; }
-  .lotcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:18px 30px; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+  #lotgrid { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:14px; min-height:0; }
+  .lotcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:12px 22px; display:flex; flex-direction:column; justify-content:center; gap:6px; min-height:0; }
   .lotcard.pb { border-left:8px solid #e31837; } .lotcard.mm { border-left:8px solid #f5b921; } .lotcard.la { border-left:8px solid #3b82f6; }
+  .lotcard.m5 { border-left:8px solid #22c55e; } .lotcard.c3 { border-left:8px solid #f97316; } .lotcard.c4 { border-left:8px solid #a855f7; }
+  .lotdraw { font-size:19px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#0a1c30; background:#f5b921; border-radius:999px; padding:3px 13px 5px; }
   .lothead { display:flex; align-items:baseline; gap:22px; }
-  .lotname { font-size:37px; font-weight:800; color:#fff; letter-spacing:1px; }
-  .lotdate { font-size:22px; color:#9fc2e8; }
-  .lotballs { display:flex; align-items:center; gap:14px; }
-  .lball { width:72px; height:72px; flex:none; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff, #b9c9de); color:#12233c; font-size:34px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.45); }
-  .lball.sp { color:#fff; margin-left:12px; }
+  .lotname { font-size:30px; font-weight:800; color:#fff; letter-spacing:1px; }
+  .lotdate { font-size:19px; color:#9fc2e8; }
+  .lotballs { display:flex; align-items:center; gap:10px; }
+  .lball { width:60px; height:60px; flex:none; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff, #b9c9de); color:#12233c; font-size:29px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.45); }
+  .lball.sp { color:#fff; margin-left:8px; }
+  .lotcard.m5 .lball.sp { background:radial-gradient(circle at 35% 30%, #86efac, #15803d); }
+  .lotcard.c3 .lball.sp { background:radial-gradient(circle at 35% 30%, #fdba74, #ea580c); }
+  .lotcard.c4 .lball.sp { background:radial-gradient(circle at 35% 30%, #d8b4fe, #7e22ce); }
   .lotcard.pb .lball.sp { background:radial-gradient(circle at 35% 30%, #ff7a8a, #b3001b); }
   .lotcard.mm .lball.sp { background:radial-gradient(circle at 35% 30%, #ffe08a, #d99a06); color:#231a00; }
   .lotcard.la .lball.sp { background:radial-gradient(circle at 35% 30%, #7db4ff, #1d4ed8); }
-  .lotsp { font-size:20px; color:#9fc2e8; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-  .lotmeta { display:flex; flex-wrap:wrap; gap:6px 30px; font-size:23px; color:#cfe2f5; }
+  .lotsp { font-size:18px; color:#9fc2e8; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .lotmeta { display:flex; flex-wrap:wrap; gap:6px 24px; font-size:20px; color:#cfe2f5; }
   .lotmeta b { color:#f5b921; }
   #lotfoot { font-size:19px; color:#9fc2e8; }
   /* sports scene — followed teams from sports.json + Shuckers card;
@@ -775,9 +780,9 @@
      ball by ball — revealing the REAL drawn numbers from lottery.json
      (never random), then settle into the normal readable layout well
      inside the scene's 13s hold. --i = game index, --b = ball index. */
-  #scene-lottery.play .lball { animation:lotpop .62s cubic-bezier(.3,1.35,.4,1) both; animation-delay:calc(var(--i)*880ms + var(--b,0)*135ms); }
-  #scene-lottery.play .lotsp { animation:lotfade .5s ease both; animation-delay:calc(var(--i)*880ms + 830ms); }
-  #scene-lottery.play .lotmeta { animation:lotfade .6s ease both; animation-delay:calc(var(--i)*880ms + 950ms); }
+  #scene-lottery.play .lball { animation:lotpop .62s cubic-bezier(.3,1.35,.4,1) both; animation-delay:calc(var(--i)*520ms + var(--b,0)*95ms); }
+  #scene-lottery.play .lotsp { animation:lotfade .5s ease both; animation-delay:calc(var(--i)*520ms + 560ms); }
+  #scene-lottery.play .lotmeta { animation:lotfade .6s ease both; animation-delay:calc(var(--i)*520ms + 680ms); }
   @keyframes lotpop { 0% { opacity:0; transform:translateY(58px) scale(.5); } 55% { opacity:1; transform:translateY(-10px) scale(1.07); } 78% { transform:translateY(3px) scale(.98); } 100% { opacity:1; transform:translateY(0) scale(1); } }
   @keyframes lotfade { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
   #scene-stocks.play .stkcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
@@ -1263,6 +1268,132 @@
   .bssamp { font-size:16px; color:#8fb8e8; margin-top:10px; }
   #bsfoot { margin-top:14px; font-size:19px; color:#8fb8e8; line-height:1.4; }
   #scene-beachsafety.play .bscard { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*55ms); }
+  #scene-lunch #lunchwrap{padding:118px 64px 36px;height:100%;box-sizing:border-box;background:radial-gradient(900px 520px at 12% -10%, rgba(74,222,128,.13), transparent 55%),radial-gradient(760px 460px at 92% 108%, rgba(245,185,33,.10), transparent 55%),linear-gradient(165deg,#12260e,#071426 78%);display:flex;flex-direction:column;gap:14px}
+#scene-lunch #lunchdate{font-size:27px;font-weight:800;letter-spacing:2px;color:#f5b921;text-transform:uppercase}
+#scene-lunch #lunchdate span{color:#9fc2e8;font-weight:700;letter-spacing:1px}
+#scene-lunch #lunchpages{position:relative;flex:1;min-height:0}
+#scene-lunch .lunchpage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;opacity:0;transition:opacity 1.1s ease}
+#scene-lunch .lunchpage.on{opacity:1}
+#scene-lunch .lunchpage.single{grid-template-rows:1fr}
+#scene-lunch .lcard{background:rgba(255,255,255,.05);border:1px solid rgba(159,194,232,.28);border-left:8px solid #4ade80;border-radius:14px;padding:18px 24px 14px;overflow:hidden}
+#scene-lunch .lunchpage .lcard:nth-child(2){border-left-color:#f5b921}
+#scene-lunch .lunchpage .lcard:nth-child(3){border-left-color:#38bdf8}
+#scene-lunch .lunchpage .lcard:nth-child(4){border-left-color:#f472b6}
+#scene-lunch .lname{font-size:31px;font-weight:800;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene-lunch .litems{margin-top:10px;font-size:24px;color:#eaf2fb;line-height:1.34}
+#scene-lunch .litems div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene-lunch #lunchfoot{font-size:20px;color:#8fb8e8;text-align:center}
+#scene-lunch.play .lcard{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both}
+#scene-lunch.play .lunchpage.on .lcard:nth-child(2){animation-delay:.1s}
+#scene-lunch.play .lunchpage.on .lcard:nth-child(3){animation-delay:.2s}
+#scene-lunch.play .lunchpage.on .lcard:nth-child(4){animation-delay:.3s}
+#scene-movies #mvwrap{padding:118px 64px 36px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:radial-gradient(900px 520px at 85% -10%, rgba(224,35,26,.14), transparent 55%),radial-gradient(760px 460px at 8% 108%, rgba(245,185,33,.10), transparent 55%),linear-gradient(165deg,#160a20,#071426 78%)}
+#scene-movies #mvpages{position:relative;flex:1;min-height:0}
+#scene-movies .mvpage{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:flex;flex-direction:column;gap:10px}
+#scene-movies .mvpage.on{opacity:1}
+#scene-movies .mvpg{font-size:18px;letter-spacing:3px;color:#f5b921;font-weight:800}
+#scene-movies .mvthead{display:flex;align-items:baseline;gap:20px;margin-bottom:4px}
+#scene-movies .mvtname{font-size:46px;font-weight:800;color:#fff;line-height:1.05}
+#scene-movies .mvtcity{font-size:27px;font-weight:700;color:#f5b921;letter-spacing:2px;text-transform:uppercase}
+#scene-movies .mvrow{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.05);border:1px solid rgba(159,194,232,.22);border-left:8px solid #e0231a;border-radius:12px;padding:9px 22px}
+#scene-movies .mvrow:nth-child(even){border-left-color:#f5b921}
+#scene-movies .mvtitle{flex:1;min-width:0;font-size:30px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scene-movies .mvtimes{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:56%}
+#scene-movies .mvchip{font-size:24px;font-weight:800;color:#ffe9a8;border:2px solid rgba(245,185,33,.55);background:rgba(245,185,33,.08);border-radius:999px;padding:3px 14px 5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#scene-movies .mvmore{font-size:24px;color:#9fc2e8;padding:2px 6px}
+#scene-movies #mvfoot{margin-top:12px;font-size:21px;color:#8fb8e8;text-align:center}
+#scene-movies #mvfoot b{color:#f5b921}
+  /* birthday & anniversary shout-outs scene — submissions scene in the
+     viewer-photo pattern (celebration mode + CTA mode). Festive but
+     clean: channel navy/gold with warm celebration accents, confetti
+     glows kept behind the cards, TV-readable sizes throughout. */
+  #scene-shoutouts { background:linear-gradient(165deg,#0a1e38,#071426); }
+  #showrap-cele { position:absolute; inset:0; padding:110px 60px 40px; box-sizing:border-box; display:flex; flex-direction:column;
+                  background:radial-gradient(850px 500px at 10% -10%, rgba(244,114,182,.14), transparent 55%), radial-gradient(800px 480px at 92% -6%, rgba(245,185,33,.15), transparent 55%), radial-gradient(700px 420px at 50% 112%, rgba(56,189,248,.10), transparent 55%), linear-gradient(165deg,#141f38,#071426); }
+  #shokick { font-size:28px; font-weight:800; letter-spacing:6px; color:#f5b921; text-transform:uppercase; text-align:center; }
+  #sholist { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:20px; margin-top:28px; }
+  #sholist.multi { display:grid; grid-template-columns:1fr 1fr; align-content:center; }
+  .shocard { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.30); border-left:8px solid #f5b921; border-radius:16px; padding:26px 34px; text-align:center; }
+  .shocard.anniv { border-left-color:#f472b6; }
+  .shohead { font-size:34px; font-weight:800; letter-spacing:3px; color:#f5b921; text-transform:uppercase; line-height:1.2; }
+  .shocard.anniv .shohead { color:#f9a8d4; }
+  .shoname { font-size:56px; font-weight:800; color:#fff; line-height:1.12; margin-top:10px; }
+  #sholist.single .shoname { font-size:72px; }
+  .shomsg { font-size:28px; color:#eaf2fb; line-height:1.4; margin-top:12px; }
+  .shofrom { font-size:26px; color:#cfe2f5; line-height:1.35; margin-top:10px; }
+  .shofrom b { color:#f5b921; }
+  #shofoot { margin-top:28px; font-size:24px; letter-spacing:1px; color:#9fc2e8; text-align:center; }
+  #shofoot b { color:#fff; }
+  #showrap-cta { position:absolute; inset:0; padding:110px 70px 44px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center;
+                 background:radial-gradient(850px 520px at 12% -10%, rgba(244,114,182,.13), transparent 55%), radial-gradient(760px 460px at 95% 110%, rgba(245,185,33,.13), transparent 55%), linear-gradient(160deg,#141f38,#071426); }
+  #shoctakick { font-size:28px; font-weight:800; letter-spacing:6px; color:#f5b921; text-transform:uppercase; }
+  #shoctahead { font-size:84px; font-weight:800; color:#fff; line-height:1.05; margin-top:20px; letter-spacing:1px; }
+  #shoctahead span { color:#f5b921; }
+  #shoctasub { font-size:32px; color:#cfe2f5; line-height:1.45; margin-top:24px; max-width:1180px; }
+  #shoctasub b { color:#fff; }
+  #shosteps { display:flex; gap:22px; margin-top:38px; }
+  .shostep { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-left:7px solid #f5b921; border-radius:14px; padding:20px 24px; display:flex; gap:18px; align-items:flex-start; }
+  .shostepn { font-size:40px; line-height:1.1; flex:none; }
+  .shostept { font-size:24px; color:#eaf2fb; line-height:1.4; }
+  #shoctafoot { margin-top:36px; font-size:24px; letter-spacing:2px; color:#9fc2e8; text-transform:uppercase; }
+  #scene-shoutouts.play #showrap-cta, #scene-shoutouts.play #showrap-cele { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-shoutouts.play .shocard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
+#scene-openings #openwrap{padding:118px 64px 40px;display:flex;flex-direction:column;gap:12px;height:100%;box-sizing:border-box;background:radial-gradient(900px 520px at 85% -10%, rgba(74,222,128,.13), transparent 55%),linear-gradient(165deg,#0a2417,#071426)}
+#scene-openings .orow{display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.30);border-left:10px solid #4ade80;border-radius:14px;padding:14px 28px}
+#scene-openings .orow.cut{border-left-color:#f5b921}
+#scene-openings .odate{min-width:172px;text-align:center}
+#scene-openings .odow{font-size:24px;font-weight:700;letter-spacing:2px;color:#4ade80;text-transform:uppercase}
+#scene-openings .orow.cut .odow{color:#f5b921}
+#scene-openings .oday{font-size:31px;font-weight:800;color:#fff;white-space:nowrap}
+#scene-openings .omain{flex:1;min-width:0}
+#scene-openings .oname{font-size:36px;font-weight:800;color:#fff;line-height:1.15}
+#scene-openings .ometa{font-size:25px;color:#cfe2f5;margin-top:4px}
+#scene-openings .ochip{display:inline-block;font-size:21px;font-weight:800;letter-spacing:1px;padding:3px 13px;border-radius:999px;vertical-align:2px;margin-left:10px;white-space:nowrap}
+#scene-openings .ochip.open{color:#4ade80;border:1px solid rgba(74,222,128,.6);background:rgba(74,222,128,.10)}
+#scene-openings .ochip.cut{color:#f5b921;border:1px solid rgba(245,185,33,.6);background:rgba(245,185,33,.10)}
+#scene-openings .ochip.soon{color:#7fd0ff;border:1px solid rgba(127,208,255,.6);background:rgba(127,208,255,.10)}
+#scene-openings .odet{font-size:25px;color:#d9e7f5;margin-top:5px;line-height:1.35}
+#scene-openings #openfoot{margin-top:auto;text-align:center;font-size:22px;color:#9fc2e8}
+#scene-tournaments #tournwrap{padding:118px 64px 40px;display:flex;flex-direction:column;gap:18px}
+#scene-tournaments .trow{display:flex;gap:26px;align-items:center;background:rgba(4,38,54,.78);border:2px solid #0e6e8c;border-left:10px solid #f5c542;border-radius:14px;padding:20px 28px}
+#scene-tournaments .trow:nth-child(even){border-color:#127a4e;border-left-color:#35c4e8}
+#scene-tournaments .tdate{min-width:196px;text-align:center}
+#scene-tournaments .tdow{font-size:24px;font-weight:700;letter-spacing:2px;color:#f5c542;text-transform:uppercase}
+#scene-tournaments .tday{font-size:31px;font-weight:800;color:#fff;white-space:nowrap}
+#scene-tournaments .tmain{flex:1}
+#scene-tournaments .ttitle{font-size:36px;font-weight:800;color:#fff;line-height:1.15}
+#scene-tournaments .tmeta{font-size:25px;color:#bfe6f2;margin-top:4px}
+#scene-tournaments .tweigh{font-size:25px;color:#ffe9a8;margin-top:4px}
+#scene-tournaments .taway{flex-shrink:0;text-align:center;background:linear-gradient(180deg,#0b5a75,#083a4f);border:2px solid #f5c542;border-radius:12px;padding:14px 18px;min-width:150px}
+#scene-tournaments .taway .tnum{font-size:40px;font-weight:800;color:#fff;line-height:1}
+#scene-tournaments .taway .tlab{font-size:22px;font-weight:700;letter-spacing:1px;color:#f5c542;text-transform:uppercase;margin-top:4px}
+#scene-tournaments .taway.now{border-color:#35e08a}
+#scene-tournaments .taway.now .tlab{color:#35e08a}
+#scene-tournaments #tournfoot{text-align:center;font-size:27px;font-weight:700;color:#d9f2fa}
+#scene-tournaments .tnone{font-size:29px;color:#d9f2fa;text-align:center;line-height:1.4;padding:12px 20px}
+#scene-boilwater #bwwrap{padding:118px 64px 40px;display:flex;flex-direction:column;gap:16px}
+#scene-boilwater .bwrow{background:rgba(64,10,10,.78);border:2px solid #b91c1c;border-left:10px solid #ef4444;border-radius:14px;padding:18px 28px}
+#scene-boilwater .bwlabel{font-size:24px;font-weight:800;letter-spacing:3px;color:#fca5a5;text-transform:uppercase}
+#scene-boilwater .bwsys{font-size:37px;font-weight:800;color:#fff;line-height:1.15;margin-top:2px}
+#scene-boilwater .bwmeta{font-size:26px;color:#fecaca;margin-top:5px;line-height:1.3}
+#scene-boilwater .bwmeta .bwdate{color:#fde68a;font-weight:700}
+#scene-boilwater #bwguide{text-align:center;font-size:30px;font-weight:800;color:#fff;background:linear-gradient(90deg,#7f1d1d,#b91c1c);border:2px solid #ef4444;border-radius:14px;padding:18px 28px}
+#scene-boilwater #bwsrc{text-align:center;font-size:24px;color:#d6d3d1}
+  /* church service times scene — calm Sunday dawn card, navy + soft gold */
+  #scene-church { background:linear-gradient(165deg,#16283f,#0a1728 72%); }
+  #scene-church #churchwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:16px;
+    background:radial-gradient(900px 480px at 85% -5%, rgba(232,197,110,.14), transparent 60%)}
+  #scene-church #churchpg{font-size:22px;font-weight:800;letter-spacing:3px;color:#e8c56e;border-bottom:3px solid rgba(232,197,110,.55);padding-bottom:8px}
+  #scene-church #churchpages{position:relative;flex:1;min-height:0}
+  #scene-church .churchpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity 1.1s ease}
+  #scene-church .churchpage.on{opacity:1}
+  #scene-church .crow{display:flex;gap:26px;align-items:center;background:rgba(255,252,240,.06);border:2px solid rgba(232,197,110,.4);border-left:10px solid #e8c56e;border-radius:14px;padding:20px 28px}
+  #scene-church .cmain{flex:1;min-width:0}
+  #scene-church .cname{font-size:36px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-church .ccity{font-size:24px;font-weight:700;letter-spacing:2px;color:#e8c56e;text-transform:uppercase;white-space:nowrap}
+  #scene-church .ctimes{font-size:30px;color:#f2ecdc;line-height:1.35;margin-top:4px}
+  #scene-church #churchfoot{font-size:24px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
+  #scene-church.play .crow{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*70ms)}
   </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -1660,6 +1791,81 @@
           <div id="npfoot">A new Coast nonprofit takes the spotlight every week on CoastCast 24 &bull; GulfX TV</div>
         </div>
       </div>
+      <div class="scene" id="scene-lunch">
+        <div class="tag">SCHOOL LUNCH MENUS <b>• WHAT'S COOKING</b></div>
+        <div id="lunchwrap">
+          <div id="lunchdate"></div>
+          <div id="lunchpages">
+            <div class="lunchpage on" id="lunchpage1"></div>
+            <div class="lunchpage" id="lunchpage2"></div>
+          </div>
+          <div id="lunchfoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-movies">
+        <div class="tag">MOVIE SHOWTIMES <b>• TONIGHT ON THE COAST</b></div>
+        <div id="mvwrap">
+          <div id="mvpages"></div>
+          <div id="mvfoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-shoutouts">
+        <div class="tag">BIRTHDAY &amp; ANNIVERSARY SHOUT-OUTS <b>&bull; FROM YOUR COAST</b></div>
+        <!-- CELEBRATION MODE: shown only when shoutouts.json carries one
+             or more items matching TODAY (America/Chicago) — see GATE. -->
+        <div id="showrap-cele" style="display:none">
+          <div id="shokick">CELEBRATING TODAY ON THE COAST</div>
+          <div id="sholist"></div>
+          <div id="shofoot">Send yours in at <b>gulfxtv.com</b> &bull; Birthdays &amp; anniversaries, right here on CoastCast 24</div>
+        </div>
+        <!-- CTA MODE: the default and the fallback. This is real content,
+             not a placeholder — it is how the first real submission
+             gets in. -->
+        <div id="showrap-cta">
+          <div id="shoctakick">COASTCAST 24 SHOUT-OUTS</div>
+          <div id="shoctahead">BIRTHDAYS &amp; ANNIVERSARIES<br><span>ON COASTCAST 24</span></div>
+          <div id="shoctasub">Want to wish someone a happy birthday or anniversary on TV? Send it in at <b>gulfxtv.com</b> and we&rsquo;ll put it on the Coast.</div>
+          <div id="shosteps">
+            <div class="shostep"><div class="shostepn">&#127874;</div><div class="shostept">Birthdays &mdash; for family, friends, coworkers, and Coast neighbors</div></div>
+            <div class="shostep"><div class="shostepn">&#128141;</div><div class="shostept">Anniversaries &mdash; tell us the couple and how many years</div></div>
+            <div class="shostep"><div class="shostepn">&#128250;</div><div class="shostept">Watch CoastCast 24 &mdash; shout-outs air on the big day, right here</div></div>
+          </div>
+          <div id="shoctafoot">Send it in at gulfxtv.com &bull; One celebration board, every day</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-openings">
+        <div class="tag">NEW BUSINESS OPENINGS <b>• NOW OPEN ON THE COAST</b></div>
+        <div id="openwrap">
+          <div id="openrows"></div>
+          <div id="openfoot">Openings &amp; ribbon cuttings across Hancock, Harrison &amp; Jackson counties — as reported by Coast newsrooms</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-tournaments">
+        <div class="tag">FISHING TOURNAMENT CALENDAR <b>• MISSISSIPPI GULF COAST</b></div>
+        <div id="tournwrap">
+          <div id="tournrows"></div>
+          <div id="tournfoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-boilwater">
+        <div class="tag">BOIL WATER &amp; CITY NOTICES <b>• UTILITY ALERTS</b></div>
+        <div id="bwwrap">
+          <div id="bwrows"></div>
+          <div id="bwguide">Boil all drinking water for one minute before use.</div>
+          <div id="bwsrc"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-church">
+        <div class="tag">CHURCH SERVICE TIMES <b>• MISSISSIPPI GULF COAST</b></div>
+        <div id="churchwrap">
+          <div id="churchpg">COAST CHURCHES</div>
+          <div id="churchpages">
+            <div class="churchpage on" id="churchpage1"></div>
+            <div class="churchpage" id="churchpage2"></div>
+          </div>
+          <div id="churchfoot">Service times from each church's own website — please check with the church for holiday schedules</div>
+        </div>
+      </div>
     </div>
     <div id="rail">
       <div class="panel" id="nowpanel"><div id="nowsky"></div><h3 id="nowcity">Now — Gulfport</h3>
@@ -1871,7 +2077,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-jobs','scene-sports','scene-hsgame','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-jobs','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-openings','scene-tournaments','scene-boilwater','scene-church','scene-shoutouts','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -2009,10 +2215,12 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
-  'scene-lottery':13, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
+  'scene-lottery':16, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
   'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
-  'scene-weekend':13, 'scene-photo':13, 'scene-jobs':13, 'scene-hsgame':13, 'scene-nonprofit':13 };
+  'scene-weekend':13, 'scene-photo':13, 'scene-jobs':13, 'scene-hsgame':13, 'scene-nonprofit':13,
+  'scene-lunch':13, 'scene-movies':13, 'scene-shoutouts':13, 'scene-openings':13,
+  'scene-tournaments':13, 'scene-boilwater':13, 'scene-church':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -2151,6 +2359,9 @@ function showScene(id){
   if(id==='scene-hsgame') playEnter('scene-hsgame');
   if(id==='scene-nonprofit') playEnter('scene-nonprofit');
   if(id==='scene-beachsafety') playEnter('scene-beachsafety');
+  if(id==='scene-lunch') lunchEnter(); else lunchLeave();
+  if(id==='scene-shoutouts') playEnter('scene-shoutouts');
+  if(id==='scene-church') playEnter('scene-church');
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -2189,7 +2400,10 @@ function showScene(id){
 const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almStale,
   'scene-beachsafety':()=>beachsafetyOk, 'scene-eats':()=>eatsOk, 'scene-photo':()=>photoOk,
   'scene-historyday':()=>historydayOk, 'scene-jobs':()=>jobsOk, 'scene-weekend':()=>weekendOk,
-  'scene-hsgame':()=>hsgameOk, 'scene-nonprofit':()=>nonprofitOk, 'scene-krewe':()=>kreweOk };
+  'scene-hsgame':()=>hsgameOk, 'scene-nonprofit':()=>nonprofitOk, 'scene-krewe':()=>kreweOk,
+  'scene-lunch':()=>lunchOk, 'scene-movies':()=>moviesOk, 'scene-shoutouts':()=>shoutoutsOk,
+  'scene-openings':()=>openingsOk, 'scene-tournaments':()=>tournamentsOk,
+  'scene-boilwater':()=>boilwaterOk, 'scene-church':()=>churchOk };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
@@ -2415,14 +2629,20 @@ async function loadSports(){
   try{ renderSportsScene(); }catch(e){}
   loadWire();
 }
-/* LOTTERY scene — the three multi-state games only (MS Match 5
-   stays out: no verified numbers). Next-draw day/time comes from
+/* LOTTERY scene — all six Mississippi Lottery draw games from
+   lottery.json (Powerball, Mega Millions, Mississippi Match 5,
+   Lotto America, Cash 3, Cash 4). Cash 3/4 entries carry a "draw"
+   field (Midday/Evening) for the latest draw only, with the
+   Fireball as the special ball. Next-draw day/time comes from
    each game's published draw schedule applied to the last drawn
    date in lottery.json; the jackpot shows only when the updater
    captured one. */
 const LOT_SCHED={ 'Powerball':{ days:[1,3,6], time:'9:59 PM CT', cls:'pb' },
   'Mega Millions':{ days:[2,5], time:'10:00 PM CT', cls:'mm' },
-  'Lotto America':{ days:[1,3,6], time:'9:15 PM CT', cls:'la' } };
+  'Mississippi Match 5':{ days:[0,1,2,3,4,5,6], time:'9:30 PM CT', cls:'m5' },
+  'Lotto America':{ days:[1,3,6], time:'9:15 PM CT', cls:'la' },
+  'Cash 3':{ days:[0,1,2,3,4,5,6], time:'Midday 2:30 PM \u2022 Eve 9:30 PM CT', cls:'c3' },
+  'Cash 4':{ days:[0,1,2,3,4,5,6], time:'Midday 2:30 PM \u2022 Eve 9:30 PM CT', cls:'c4' } };
 function lotDate(ds){ const m=String(ds||'').split('/'); if(m.length!==3) return null;
   const d=new Date(+m[2], +m[0]-1, +m[1]); return isNaN(d)?null:d; }
 function renderLotteryScene(j){
@@ -2435,7 +2655,7 @@ function renderLotteryScene(j){
       next='Next draw: '+d.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})+' \u2022 '+s.time; }
     const balls=(g.numbers||[]).map((n,k)=>`<span class="lball" style="--b:${k}">${escW(n)}</span>`).join('')+
       (g.special!=null&&g.special!==''?`<span class="lball sp" style="--b:${(g.numbers||[]).length}">${escW(g.special)}</span><span class="lotsp">${escW(g.specialLabel||'Bonus')}</span>`:'');
-    return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span><span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
+    return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span>${g.draw?`<span class="lotdraw">${escW(g.draw)}</span>`:''}<span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
   }).join('')||'<div class="lotcard"><div class="lotname">Lottery numbers are updating</div></div>';
 }
 /* SPORTS scene — Shuckers card (off-season honest framing comes
@@ -2490,7 +2710,7 @@ async function loadLottery(){
       const nums=(g.numbers||[]).join(' · ');
       const sp=g.special?` + ${escW(g.specialLabel||'Bonus')} ${escW(g.special)}`:'';
       const jk=g.jackpot?` — next est. ${escW(g.jackpot)}`:'';
-      return `🎟 ${escW(g.name)} (${escW(g.date)}): ${nums}${sp}${jk}`;
+      return `🎟 ${escW(g.name)} (${escW(g.date)}${g.draw?' '+escW(g.draw):''}): ${nums}${sp}${jk}`;
     });
   }catch(e){}
   loadWire();
@@ -4319,11 +4539,12 @@ function mgLeave(){
   mgActive=false; mgFlyStop(); mgBeadsStop();
   if(mgBoardTimer){ clearInterval(mgBoardTimer); mgBoardTimer=null; }
 }
-/* MARDI GRAS BEAD THROWS (Luke, Dec 9): strands of green/purple/gold
-   beads arc through the BACKGROUND of the parade guide, like throws
-   coming over a barricade. The canvas sits at z-index 0 inside
+/* MARDI GRAS BEAD THROWS (Luke, Dec 9; ring form Dec 10): each throw
+   is a closed CIRCULAR strand — a bead necklace ring in green, purple
+   or gold — arcing through the BACKGROUND of the parade guide, like
+   throws coming over a barricade. The canvas sits at z-index 0 inside
    #mgwrap — behind the board panels, the light string and the 3D
-   route map (all z-index 1) — so a strand can never cover text.
+   route map (all z-index 1) — so a ring can never cover text.
    One throw every ~3–4.5s, ~2s of flight, never more than 2 aloft.
    Runs only while the scene is on air (mgEnter/mgLeave). */
 const MG_BEAD_COLS=['#22c55e','#a855f7','#f5b921'];
@@ -4410,7 +4631,8 @@ function mgBeadSpawn(now){
   const x0=fromLeft? 40+Math.random()*300 : W-40-Math.random()*300;
   const x1=fromLeft? W-120-Math.random()*380 : 120+Math.random()*380;
   mgBeadSet.push({ t0:now, T:2000+Math.random()*350, x0, x1,
-    y0:H+36, apex:70+Math.random()*130, off:Math.floor(Math.random()*3) });
+    y0:H+36, apex:70+Math.random()*130, off:Math.floor(Math.random()*3),
+    spin:(Math.random()<0.5?-1:1)*(1.6+Math.random()*1.6) });
 }
 function mgBeadPoint(s, u){
   return { x: s.x0+(s.x1-s.x0)*u, y: s.y0-(s.y0-s.apex)*Math.sin(Math.PI*u) };
@@ -4425,19 +4647,21 @@ function mgBeadsTick(now){
   mgBeadSet=mgBeadSet.filter(s=> now-s.t0 < s.T+250);
   for(const s of mgBeadSet){
     const u=Math.min(1, Math.max(0,(now-s.t0)/s.T));
-    const head=mgBeadPoint(s, u);
-    const tail=mgBeadPoint(s, Math.max(0, u-0.13)); tail.y+=30*Math.sin(Math.PI*u)+8;
-    const sag=26+44*Math.sin(Math.PI*u);
-    const cx=(head.x+tail.x)/2, cy=(head.y+tail.y)/2+sag;
-    const alpha=0.88*Math.pow(Math.sin(Math.PI*u), 0.65);
-    const N=24;
+    /* the throw is a closed circular strand (Luke, Dec 10): N beads
+       spaced evenly around a ring whose center rides the same arc;
+       the ring slowly rotates in flight like a tossed necklace.
+       One strand color per ring, as a real necklace throw is. */
+    const c=mgBeadPoint(s, u);
+    const R=38, rot=s.spin*u*Math.PI;
+    const alpha=0.9*Math.pow(Math.sin(Math.PI*u), 0.65);
+    const col=MG_BEAD_COLS[s.off%3];
+    const N=26;
     for(let i=0;i<N;i++){
-      const t=i/(N-1), mt=1-t;
-      const x=mt*mt*tail.x + 2*mt*t*cx + t*t*head.x;
-      const y=mt*mt*tail.y + 2*mt*t*cy + t*t*head.y;
+      const a=rot + i/N*6.2832;
+      const x=c.x + R*Math.cos(a), y=c.y + R*Math.sin(a);
       ctx.globalAlpha=alpha;
       ctx.beginPath(); ctx.arc(x,y,6.4,0,6.2832);
-      ctx.fillStyle=MG_BEAD_COLS[(i+s.off)%3]; ctx.fill();
+      ctx.fillStyle=col; ctx.fill();
       ctx.lineWidth=1.1; ctx.strokeStyle='rgba(0,0,0,.38)'; ctx.stroke();
       ctx.globalAlpha=alpha*0.85;
       ctx.beginPath(); ctx.arc(x-2.1,y-2.1,1.9,0,6.2832);
@@ -5499,6 +5723,291 @@ async function loadCasinos(){
   }catch(e){}
 }
 loadCasinos(); setInterval(loadCasinos, 1800000);
+/* =====================================================================
+   SCHOOL LUNCH MENUS — lunch.json (update_lunch.py: each district's
+   own published menu feed — Nutrislice for Biloxi & Long Beach,
+   MealViewer for St. Martin / Jackson County, the district Mosaic
+   spreadsheet PDF for Harrison County). Gulfport, Ocean Springs,
+   Pascagoula-Gautier and Hancock County publish no fetchable daily
+   feed (see update_lunch.py header) and are not shown.
+   Gate: lunchOk only when districts is non-empty and target_date is
+   not stale by more than 1 day (America/Chicago) — on weekends and
+   school holidays the updater targets the next school day, and a
+   day with no published menus gates the scene off by itself.
+   ===================================================================== */
+let lunchOk=false, lunchTimer=null, lunchPaged=false;
+function lunchCard(d){
+  const items=(d.menu||[]).slice(0,8).map(it=>`<div>${escW(it)}</div>`).join('');
+  return `<div class="lcard"><div class="lname">${escW(d.name||'')}</div><div class="litems">${items}</div></div>`;
+}
+async function loadLunch(){
+  try{
+    const j=await (await fetch('lunch.json?t='+Date.now())).json();
+    const ds=(j.districts||[]).filter(d=>d&&d.name&&(d.menu||[]).length);
+    const tgt=j.target_date?new Date(j.target_date+'T12:00:00'):null;
+    let fresh=false;
+    if(tgt){
+      const nowCT=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
+      nowCT.setHours(0,0,0,0);
+      const ageDays=Math.round((nowCT-new Date(tgt.getFullYear(),tgt.getMonth(),tgt.getDate()))/86400000);
+      fresh = ageDays<=1 && ageDays>=-7; /* stale >1 day (or far-future) gates off */
+    }
+    lunchOk = ds.length>0 && fresh;
+    if(!lunchOk) return;
+    const dstr=tgt.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
+    $('lunchdate').innerHTML=`${escW(dstr)} <span>• LUNCH AT COAST SCHOOLS</span>`;
+    const cards=ds.map(lunchCard);
+    const p1=$('lunchpage1'), p2=$('lunchpage2');
+    p1.innerHTML=cards.slice(0,4).join('');
+    p2.innerHTML=cards.slice(4,8).join('');
+    lunchPaged = cards.length>4;
+    p1.classList.toggle('single', cards.length<=2);
+    p1.classList.add('on'); p2.classList.remove('on');
+    $('lunchfoot').textContent = lunchPaged
+      ? 'Menus from each district\u2019s published menu feed \u2022 Subject to change by the district \u2022 Page 1 of 2'
+      : 'Menus from each district\u2019s published menu feed \u2022 Subject to change by the district';
+  }catch(e){}
+}
+function lunchFlip(){ const p1=$('lunchpage1'), p2=$('lunchpage2');
+  if(!p1||!p2||!lunchPaged) { if(lunchTimer){ clearInterval(lunchTimer); lunchTimer=null; } return; }
+  p1.classList.remove('on'); p2.classList.add('on');
+  const f=$('lunchfoot'); if(f) f.textContent='Menus from each district\u2019s published menu feed \u2022 Subject to change by the district \u2022 Page 2 of 2';
+  if(lunchTimer){ clearInterval(lunchTimer); lunchTimer=null; } }
+function lunchEnter(){ const sc=$('scene-lunch'); if(sc){ sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); }
+  const p1=$('lunchpage1'), p2=$('lunchpage2');
+  if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
+  if(lunchTimer) clearInterval(lunchTimer);
+  if(lunchPaged) lunchTimer=setInterval(()=>{ if($('scene-lunch').classList.contains('on')) lunchFlip(); }, 6500); }
+function lunchLeave(){ if(lunchTimer){ clearInterval(lunchTimer); lunchTimer=null; } }
+loadLunch(); setInterval(loadLunch, 1800000);
+/* =====================================================================
+   MOVIE SHOWTIMES — movies.json (update_movies.py: today's schedule
+   at Cinemark Gulfport 16 from cinemark.com first-party, and The
+   Grand 18 D'Iberville + Biloxi Premiere LUX from The BigScreen
+   Cinema Guide, date-validated). Gate: the JSON date must equal
+   today AND at least one showtime must still be upcoming, so stale
+   or finished slates never air.
+   ===================================================================== */
+let moviesOk=false, mvPageTimer=null, mvPageIdx=0;
+function mvTodayStr(){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function mvMinutes(label){
+  const m=/^(\d{1,2}):(\d{2})\s*([AP]M)$/i.exec(label||'');
+  if(!m) return null;
+  let h=parseInt(m[1],10)%12; if(/pm/i.test(m[3])) h+=12;
+  return h*60+parseInt(m[2],10);
+}
+async function loadMovies(){
+  try{
+    const j=await (await fetch('movies.json?t='+Date.now())).json();
+    if(j.date!==mvTodayStr()){ moviesOk=false; return; }
+    const now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+    const pages=[];
+    (j.theaters||[]).forEach(t=>{
+      const ms=(t.movies||[]).map(mv=>{
+        const times=(mv.times||[]).filter(x=>{ const v=mvMinutes(x); return v!==null && v>=nowMin-15; });
+        return times.length?{title:mv.title, times:times.slice(0,5), first:mvMinutes(times[0])}:null;
+      }).filter(Boolean).sort((a,b)=>a.first-b.first);
+      if(ms.length) pages.push({name:t.name, city:t.city, movies:ms.slice(0,7), extra:ms.length-7});
+    });
+    if(!pages.length){ moviesOk=false; return; }
+    $('mvpages').innerHTML=pages.map((t,pi)=>`<div class="mvpage${pi===0?' on':''}"><div class="mvpg">THEATER ${pi+1} OF ${pages.length}</div><div class="mvthead"><div class="mvtname">${escW(t.name)}</div><div class="mvtcity">${escW(t.city)}</div></div>${t.movies.map(mv=>`<div class="mvrow"><div class="mvtitle">${escW(mv.title)}</div><div class="mvtimes">${mv.times.map(x=>`<span class="mvchip">${escW(x)}</span>`).join('')}</div></div>`).join('')}${t.extra>0?`<div class="mvmore">+ ${t.extra} more movie${t.extra===1?'':'s'} today at ${escW(t.name)}</div>`:''}</div>`).join('');
+    const dstr=now.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
+    $('mvfoot').innerHTML=`Showtimes for <b>${escW(dstr)}</b> • All formats merged • Check the theater for tickets &amp; seating`;
+    moviesOk=true;
+    if(mvPageTimer) clearInterval(mvPageTimer);
+    mvPageIdx=0;
+    if(pages.length>1){
+      mvPageTimer=setInterval(()=>{
+        const els=document.querySelectorAll('#scene-movies .mvpage');
+        if(!els.length) return;
+        els[mvPageIdx%els.length].classList.remove('on');
+        mvPageIdx++;
+        els[mvPageIdx%els.length].classList.add('on');
+      }, 4300);
+    }
+  }catch(e){}
+}
+loadMovies(); setInterval(loadMovies, 1800000);
+/* =====================================================================
+   BIRTHDAY & ANNIVERSARY SHOUT-OUTS — shoutouts.json feed (hand-fed:
+   viewer submissions via gulfxtv.com, added to the file by hand and
+   published via the deploy FILES map; there is NO live form feed).
+   Items matching TODAY (America/Chicago) render celebration cards;
+   anything else renders the call-to-action card. The CTA is real
+   content — it is how submissions come in — so shoutoutsOk is true
+   in BOTH modes and the scene is always in rotation (see GATE).
+   ===================================================================== */
+let shoutoutsOk=false;
+async function loadShoutouts(){
+  const celeMode=()=>{ $('showrap-cele').style.display='flex'; $('showrap-cta').style.display='none'; shoutoutsOk=true; };
+  const ctaMode=()=>{ $('showrap-cele').style.display='none'; $('showrap-cta').style.display='flex'; shoutoutsOk=true; };
+  const ordinal=n=>{ const v=n%100; if(v>=11&&v<=13) return n+'TH'; switch(n%10){ case 1: return n+'ST'; case 2: return n+'ND'; case 3: return n+'RD'; default: return n+'TH'; } };
+  try{
+    const j=await (await fetch('shoutouts.json?t='+Date.now())).json();
+    /* today in America/Chicago, as parts — never the viewer's local date */
+    const parts={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(p=>{ parts[p.type]=p.value; });
+    const todayMD=parts.month+'-'+parts.day, todayYMD=parts.year+'-'+todayMD;
+    const matches=(Array.isArray(j.items)?j.items:[]).filter(it=>{
+      if(!it || !(it.name||'').trim()) return false;
+      if(it.type!=='birthday' && it.type!=='anniversary') return false;
+      const d=String(it.date||'').trim();
+      if(/^\d{2}-\d{2}$/.test(d)) return d===todayMD;          /* recurring yearly */
+      if(/^\d{4}-\d{2}-\d{2}$/.test(d)) return d===todayYMD;   /* one-time date */
+      return false;
+    }).slice(0,4);
+    if(matches.length){
+      const list=$('sholist');
+      list.className=matches.length>1?'multi':'single';
+      list.id='sholist';
+      list.innerHTML=matches.map((it,x)=>{
+        const isBday=it.type==='birthday';
+        const yrs=parseInt(it.years,10);
+        const head=isBday ? '&#127874; HAPPY BIRTHDAY'
+          : '&#128141; HAPPY'+((it.years!=null && isFinite(yrs) && yrs>0)?' '+ordinal(yrs):'')+' ANNIVERSARY';
+        const msg=(it.message||'').trim() ? `<div class="shomsg">${escW(it.message)}</div>` : '';
+        const from=(it.from||'').trim() ? `<div class="shofrom">From <b>${escW(it.from)}</b></div>` : '';
+        return `<div class="shocard${isBday?'':' anniv'}" style="--i:${x}"><div class="shohead">${head}</div><div class="shoname">${escW(it.name)}</div>${msg}${from}</div>`;
+      }).join('');
+      celeMode();
+    } else {
+      ctaMode();
+    }
+  }catch(e){ ctaMode(); }
+}
+loadShoutouts(); setInterval(loadShoutouts, 1800000);
+/* =====================================================================
+   NEW BUSINESS OPENINGS — openings.json (update_openings.py: recent +
+   upcoming Coast openings & ribbon cuttings from WLOX / Gulf Coast
+   Weekend / WXXV articles; chamber calendars are not machine-readable
+   and are never scraped or guessed). openingsOk is set ONLY when at
+   least 1 item passes the client-side window re-check (last 30 days
+   through next 45 days), so stale data ages off air on its own.
+   Sort: upcoming first, soonest first; then recent, newest first.
+   Cap: 4 rows — the frame fits 4 at TV-readable sizes.
+   ===================================================================== */
+let openingsOk=false;
+async function loadOpenings(){
+  try{
+    const j=await (await fetch('openings.json?t='+Date.now())).json();
+    const now=new Date(); now.setHours(0,0,0,0);
+    const lo=new Date(now); lo.setDate(lo.getDate()-30);
+    const hi=new Date(now); hi.setDate(hi.getDate()+45);
+    const items=(j.items||[]).filter(x=>{
+      if(!x.name||!x.city||!x.date) return false;
+      const d=new Date(x.date+'T12:00:00'); return d>=lo && d<=hi;
+    });
+    const up=items.filter(x=>new Date(x.date+'T12:00:00')>=now).sort((a,b)=>a.date<b.date?-1:1);
+    const rec=items.filter(x=>new Date(x.date+'T12:00:00')<now).sort((a,b)=>a.date>b.date?-1:1);
+    const rows=up.concat(rec).slice(0,4);
+    if(!rows.length){ openingsOk=false; return; }
+    $('openrows').innerHTML=rows.map(x=>{ const d=new Date(x.date+'T12:00:00');
+      const chipCls=x.kind==='Ribbon Cutting'?'cut':(x.kind==='Opening Soon'?'soon':'open');
+      return `<div class="orow ${chipCls==='cut'?'cut':''}"><div class="odate"><div class="odow">${d.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="oday">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</div></div><div class="omain"><div class="oname">${escW(x.name)}<span class="ochip ${chipCls}">${escW(x.kind||'')}</span></div><div class="ometa">${escW(x.city)}, MS</div>${x.detail?`<div class="odet">${escW(x.detail)}</div>`:''}</div></div>`; }).join('');
+    openingsOk=true;
+  }catch(e){ openingsOk=false; }
+}
+loadOpenings(); setInterval(loadOpenings, 1800000);
+/* =====================================================================
+   FISHING TOURNAMENT CALENDAR — tournaments.json (update_tournaments.py:
+   upcoming MS Gulf Coast tournaments from the organizers' own pages;
+   separate from the daily fishing report in scene-fishing).
+   Gate: tournamentsOk is set ONLY when at least one tournament is
+   still upcoming after the client-side re-filter below, so the scene
+   drops out of rotation on its own in a data gap.
+   ===================================================================== */
+let tournamentsOk=false;
+async function loadTournaments(){
+  try{
+    const j=await (await fetch('tournaments.json?t='+Date.now())).json();
+    const now=new Date(); now.setHours(0,0,0,0);
+    const list=(j.tournaments||[]).filter(t=>{
+      const last=new Date((t.end||t.start)+'T12:00:00'); return last>=now;
+    }).sort((a,b)=>a.start<b.start?-1:1).slice(0,4);
+    if(!list.length){ tournamentsOk=false; return; }
+    tournamentsOk=true;
+    const fmtD=s=>{ const d=new Date(s+'T12:00:00');
+      return d.toLocaleDateString('en-US',{month:'short', day:'numeric'}); };
+    $('tournrows').innerHTML=list.map(t=>{
+      const sd=new Date(t.start+'T12:00:00');
+      const ed=t.end?new Date(t.end+'T12:00:00'):null;
+      const days=Math.round((sd-now)/86400000);
+      let away;
+      if(ed && now>sd && now<=ed) away='<div class="taway now"><div class="tnum">●</div><div class="tlab">On Now</div></div>';
+      else if(days===0) away='<div class="taway now"><div class="tnum">●</div><div class="tlab">Starts Today</div></div>';
+      else if(days===1) away='<div class="taway"><div class="tnum">1</div><div class="tlab">Day Away</div></div>';
+      else away=`<div class="taway"><div class="tnum">${days}</div><div class="tlab">Days Away</div></div>`;
+      const range=ed?`${fmtD(t.start)} – ${ed.toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'})}`
+                     :`${fmtD(t.start)}, ${sd.getFullYear()}`;
+      return `<div class="trow"><div class="tdate"><div class="tdow">${sd.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="tday">${fmtD(t.start)}${ed?' – '+ed.getDate():''}</div></div><div class="tmain"><div class="ttitle">${escW(t.name)}</div><div class="tmeta">${escW(t.location)} • ${escW(range)}</div>${t.weighin?`<div class="tweigh">⚖ ${escW(t.weighin)}</div>`:''}</div>${away}</div>`;
+    }).join('');
+    $('tournfoot').innerHTML='Dates &amp; weigh-in times straight from the tournament organizers — check the organizer before you haul the boat.';
+  }catch(e){}
+}
+loadTournaments(); setInterval(loadTournaments, 1800000);
+/* =====================================================================
+   BOIL WATER & CITY NOTICES — boilwater.json (update_boilwater.py:
+   MSDH Water Safety Notices active list + Coast city utility pages,
+   six Coast counties only; a notice absent from the current MSDH
+   active list is lifted and never renders).
+   ===================================================================== */
+let boilwaterOk=false;
+async function loadBoilwater(){
+  try{
+    const j=await (await fetch('boilwater.json?t='+Date.now())).json();
+    const ns=(j.notices||[]).slice(0,4);
+    boilwaterOk = ns.length>0;
+    if(!ns.length) return;
+    $('bwrows').innerHTML=ns.map(n=>{
+      let when='';
+      if(n.issued){ const d=new Date(n.issued+'T12:00:00');
+        when=` • <span class="bwdate">Issued ${d.toLocaleDateString('en-US',{month:'long', day:'numeric', year:'numeric'})}</span>`; }
+      const meta=[n.area?escW(n.area):'', n.reason?escW(n.reason):''].filter(Boolean).join(' — ');
+      return `<div class="bwrow"><div class="bwlabel">⚠ Boil Water Notice</div><div class="bwsys">${escW(n.system)}</div><div class="bwmeta">${meta}${when}</div></div>`;
+    }).join('');
+    $('bwsrc').textContent='Source: Mississippi Dept. of Health & city utility notices • Updated '+(j.updated||'');
+  }catch(e){}
+}
+loadBoilwater(); setInterval(loadBoilwater, 1800000);
+/* =====================================================================
+   CHURCH SERVICE TIMES — church.json (STATIC verified seed, no updater:
+   every time hand-copied from that church's own website, Dec 9, 2026;
+   refresh by hand — re-verify on each church's site, edit, redeploy).
+   8 churches page 4 + 4 across two crossfading pages, stocks-watchlist
+   style; the flip only advances while the scene is on screen.
+   Rotator skips this scene while churchOk is false.
+   ===================================================================== */
+let churchOk=false;
+let churchPageIdx=0, churchFlipTimer=null;
+function churchRenderPage(){
+  const p1=$('churchpage1'), p2=$('churchpage2'); if(!p1||!p2) return;
+  p1.classList.toggle('on', churchPageIdx===0);
+  p2.classList.toggle('on', churchPageIdx===1);
+  const l=$('churchpg');
+  if(l) l.textContent = p2.children.length ? 'COAST CHURCHES — PAGE '+(churchPageIdx+1)+' OF 2' : 'COAST CHURCHES';
+}
+function churchFlip(){
+  if(!$('scene-church').classList.contains('on')) return;
+  const p2=$('churchpage2'); if(!p2||!p2.children.length) return;
+  churchPageIdx=1-churchPageIdx; churchRenderPage();
+}
+async function loadChurch(){
+  try{
+    const j=await (await fetch('church.json?t='+Date.now())).json();
+    const chs=(j && j.churches)||[];
+    if(chs.length){
+      churchOk=true;
+      const row=(c,x)=>`<div class="crow" style="--i:${x}"><div class="cmain"><div class="cname">${escW(c.name)}</div><div class="ctimes">${(c.times||[]).map(t=>escW(t)).join('<br>')}</div></div><div class="ccity">${escW(c.city||'')}</div></div>`;
+      $('churchpage1').innerHTML=chs.slice(0,4).map(row).join('');
+      $('churchpage2').innerHTML=chs.slice(4,8).map(row).join('');
+      churchPageIdx=0; churchRenderPage();
+      if(!churchFlipTimer) churchFlipTimer=setInterval(churchFlip, 6000);
+    }
+  }catch(e){}
+}
+loadChurch(); setInterval(loadChurch, 1800000);
 /* =====================================================================
    NEW SCENES (Dec 9 round) — loaders for eats / photo / historyday /
    jobs / weekend / hsgame / nonprofit / krewe / beachsafety. Each
