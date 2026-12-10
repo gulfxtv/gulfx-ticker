@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T22:16:31.662711+00:00",
+ "updated": "2026-12-10T22:46:53.439413+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 17 in 6h window"
+   "note": "20 items in feed, 18 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,20 +25,50 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 8 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Son charged with murder in deaths of adoptive parents, police say",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T22:45:53+00:00",
+   "summary": "MEMPHIS, Tenn. -- A couple's adoptive son has been charged with murder Thursday as Senatobia, Mississippi, police investigate a double homicide. Gregory Matthew Simmons, 40, has been charged with two counts of first-degree murder in connection with the deaths of Barbara Simmons a",
+   "url": "https://www.wjtv.com/news/state/son-charged-with-murder-in-deaths-of-adoptive-parents-police-say/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Woman convicted of shooting another in fight over ex-husband in Jackson",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T22:17:44+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The Hinds County District Attorney's Office announced a woman was convicted for shooting an unarmed woman during a confrontation over her ex-husband in Jackson. The shooting occurred on Tombigbee Street around 3:30 a.m. on July 13, 2024. According to the D",
+   "url": "https://www.wjtv.com/news/local-news/woman-convicted-of-shooting-another-in-fight-over-ex-husband-in-jackson/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Teenage parents, infant son killed in house fire that may have been caused by a Christmas tree, sheriff says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T22:16:58+00:00",
+   "summary": "A deadly house fire in Rockholds, Kentucky, killed two teenage parents and their 4-month-old son. Officials are investigating the cause.",
+   "url": "https://www.wlox.com/2026/12/10/teenage-parents-infant-son-killed-house-fire-that-may-have-been-caused-by-christmas-tree-sheriff-says/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Man seriously injured in Jackson shooting",
    "source": "WJTV",
@@ -50,16 +80,6 @@
    "marked": false
   },
   {
-   "title": "Mother of 5 who fled Ukraine with family to build a better life in the US dies in crash",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T21:03:31+00:00",
-   "summary": "An immigrant mother of five who fled Ukraine with her family died after a speeding car crashed into her SUV in Oregon.",
-   "url": "https://www.wlox.com/2026/12/10/mother-5-who-fled-ukraine-with-family-build-better-life-us-dies-crash/",
-   "breaking": true,
-   "marked": false
-  },
-  {
    "title": "Luigi Mangione's state murder trial will proceed, judge rules",
    "source": "CBS News",
    "scope": "national",
@@ -67,6 +87,26 @@
    "summary": "A New York judge ruled Luigi Mangione's state murder case will continue and double jeopardy from his federal case does not apply.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Hyde-Smith releases farewell address to US Senate",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T22:32:23+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - U.S. Senator Cindy Hyde-Smith (R-Miss.) has released a farewell message amid her final days in the U.S. Senate chambers. Hyde-Smith said serving as senator for Mississippi was one of the greatest honors of her life. She recounted her early life in rural Mi",
+   "url": "https://www.wjtv.com/washington/washington-dc/hyde-smith-releases-farewell-address-to-us-senate/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Gulfport native gives $2 million to Millsaps for scholarships for Harrison County students",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T22:23:47+00:00",
+   "summary": "Awards will give preference to Gulfport High School students",
+   "url": "https://www.wlox.com/2026/12/10/gulfport-native-gives-2-million-millsaps-scholarships-harrison-county-students/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -96,6 +136,16 @@
    "published": "2026-12-10T22:00:01+00:00",
    "summary": "By AAMER MADHANI WASHINGTON (AP) \u2014 President Donald Trump said on Thursday that the United States and China will extend a trade truce set to expire on Jan. 10 as he prepares to meet with Chinese President Xi Jinping next week. Trade has been one of the biggest flashpoints between",
    "url": "https://www.wxxv25.com/trump-says-us-and-china-will-extend-a-trade-truce-set-to-expire-jan-10-as-he-prepares-to-meet-xi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Frosty Friday morning, light freeze possible north of I-10",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T21:53:00+00:00",
+   "summary": "WLOX First Alert Forecast",
+   "url": "https://www.wlox.com/2024/02/05/clouds-clear-tonight-gorgeous-weather-tuesday/",
    "breaking": false,
    "marked": false
   },
@@ -176,6 +226,16 @@
    "published": "2026-12-10T21:04:02+00:00",
    "summary": "Millions of Nutribullet blenders are under recall due to a risk of burns and lacerations.",
    "url": "https://www.wlox.com/2026/12/10/more-than-31-million-nutribullet-blenders-under-recall/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mother of 5 who fled Ukraine with family to build a better life in the US dies in crash",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T21:03:31+00:00",
+   "summary": "An immigrant mother of five who fled Ukraine with her family died after a speeding car crashed into her SUV in Oregon.",
+   "url": "https://www.wlox.com/2026/12/10/mother-5-who-fled-ukraine-with-family-build-better-life-us-dies-crash/",
    "breaking": false,
    "marked": false
   },
@@ -320,6 +380,16 @@
    "marked": false
   },
   {
+   "title": "Mother charged with first-degree murder in death of seven-month-old infant in Gautier",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T18:52:09+00:00",
+   "summary": "GAUTIER, Miss. \u2014 On December 5, 2026, at 7:42 a.m., Gautier police officers responded to Magnolia Oaks Apartments, 2804 Dubarry Drive, after receiving a report of an unresponsive seven-month-old infant. Officers found the infant deceased. The circumstances raised concerns about p",
+   "url": "https://www.wxxv25.com/mother-charged-with-first-degree-murder-in-death-of-seven-month-old-infant-in-gautier/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "NWS confirms 14 tornadoes in Alabama following Sunday\u2019s severe weather",
    "source": "WLOX",
    "scope": "local",
@@ -420,42 +490,12 @@
    "marked": false
   },
   {
-   "title": "Thursday\u2019s Forecast",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T17:31:38+00:00",
-   "summary": "Thursday\u2019s Forecast",
-   "url": "https://www.wlox.com/2026/12/10/thursdays-forecast/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mother charged with first-degree murder in death of infant, Gautier police say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T17:31:03+00:00",
-   "summary": "Gautier Police said 29-year-old Ladasia King was arrested Wednesday and charged with first-degree murder.",
-   "url": "https://www.wlox.com/2026/12/10/mother-charged-with-first-degree-murder-death-infant-gautier-police-say/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Mississippi mother charged in death of 7-month-old infant",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-10T17:25:42+00:00",
    "summary": "GAUTIER, Miss. (WJTV) - Gautier police announced a woman was arrested and charged in connection to the death of her seven-month-old infant. On December 5, 2026, just before 7:45 a.m., officers responded to Magnolia Oaks Apartments on Dubarry Drive after they received a report abo",
    "url": "https://www.wjtv.com/news/state/mississippi-mother-charged-in-death-of-7-month-old-infant/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi helps take down more than 1,300 investment scam websites",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T17:12:33+00:00",
-   "summary": "\u201cWith the uptick of online scams, Mississippians must remain vigilant.\u201d",
-   "url": "https://www.wlox.com/2026/12/10/mississippi-helps-take-down-more-than-1300-investment-scam-websites/",
    "breaking": false,
    "marked": false
   },
@@ -480,12 +520,62 @@
    "marked": false
   },
   {
-   "title": "NTSB releases preliminary report on fatal plane crash at Hawkins Field",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T16:30:52+00:00",
-   "summary": "JACKSON, Miss. (WJTV) \u2013 The National Transportation Safety Board (NTSB) released a preliminary report on the plane crash that killed two men at Hawkins Field Airport (HKS) in Jackson. The plane crashed just after noon on November 21, 2026, killing Dr. Derek Culnan, the medical di",
-   "url": "https://www.wjtv.com/news/local-news/ntsb-releases-preliminary-report-on-fatal-plane-crash-at-hawkins-field/",
+   "title": "Jensen Huang faces House Intel Committee in classified hearing",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:40:44+00:00",
+   "summary": "The Nvidia executive returned to Capitol Hill as lawmakers remain dissatisfied with answers about his conduct. The House Intelligence Committee's top Democrat warned of a \"counterintelligence catastrophe.\"",
+   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New York City takes aim at how Amazon delivers your packages",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:35:13+00:00",
+   "summary": "The Delivery Protection Act would require Amazon to directly employ its New York City delivery drivers rather than rely on third-party delivery firms.",
+   "url": "https://www.cbsnews.com/news/delivery-protection-act-mamdani-nyc-amazon-drivers-teamsters/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jensen Huang testifies before House Intelligence Committee",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:31:00+00:00",
+   "summary": "Nvidia CEO Jensen Huang is testifying before lawmakers in a classified hearing Thursday. CBS News' Taurean Small and Sam Vinograd have more.",
+   "url": "https://www.cbsnews.com/video/jensen-huang-testifies-before-house-intelligence-committee/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Stocks tumble as investors fret over inflation and interest rates",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:25:43+00:00",
+   "summary": "Dow dives more than 1,500 points and other stock indexes slide as new economic data shows inflation remains hot.",
+   "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Details on congressional negotiations to avert a government shutdown",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:24:53+00:00",
+   "summary": "Senate Majority Leader John Thune said Thursday that the Senate plans to vote on the House-passed measure to keep the government funded. CBS News' Ed O'Keefe has more.",
+   "url": "https://www.cbsnews.com/video/details-on-congressional-negotiations-to-avert-a-government-shutdown/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Suspected AI cyberattacks hit state unemployment websites",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:22:45+00:00",
+   "summary": "Maryland officials say a cybersecurity incident that hit the state's unemployment insurance system is widespread, affecting \"multiple states across the country.\"",
+   "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
    "breaking": false,
    "marked": false
   },
@@ -493,9 +583,29 @@
    "title": "Don McLean, \"American Pie\" singer, dies at 81",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T22:15:39+00:00",
+   "published": "2026-12-10T22:22:00+00:00",
    "summary": "Don McLean's eulogy for the American dream, set on \"the day the music died\" in the song \"American Pie,\" became a nostalgic anthem for generations.",
    "url": "https://www.cbsnews.com/news/don-mclean-american-pie-singer-dies-age-81/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Notable Deaths in 2026",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:19:00+00:00",
+   "summary": "A look back at the esteemed personalities who've left us this year, who'd touched us with their innovation, creativity and humanity.",
+   "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Stocks plummet as concerns grow over inflation, rising interest rates",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T22:19:00+00:00",
+   "summary": "All three stock indexes plunged Thursday amid concerns about persistent inflation and higher interest rates. CBS News' Kelly O'Grady has more.",
+   "url": "https://www.cbsnews.com/video/stocks-plummet-as-concerns-grow-over-inflation-rising-interest-rates/",
    "breaking": false,
    "marked": false
   },
@@ -556,16 +666,6 @@
    "published": "2026-12-10T21:42:06+00:00",
    "summary": "The likely incoming Democratic chair of the House Judiciary Committee accused FBI Director Kash Patel this week of trying to \"cover up\" the details of a recent cyberattack.",
    "url": "https://www.cbsnews.com/news/rep-raskin-accuses-fbi-kash-patel-cover-up-cyberattack/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Stocks tumble as investors fret over inflation and interest rates",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T21:41:41+00:00",
-   "summary": "Dow dives more than 1,500 points and other stock indexes slide as new economic data shows inflation remains hot.",
-   "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
    "breaking": false,
    "marked": false
   },
@@ -690,16 +790,6 @@
    "marked": false
   },
   {
-   "title": "Trump comments on deadly NYC subway attack, signs executive order to crack down on violent crime",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T19:34:56+00:00",
-   "summary": "President Trump on Thursday spoke about the deadly New York City subway attack and signed an executive order aiming to crack down on violent crime. CBS News' Olivia Rinaldi has more.",
-   "url": "https://www.cbsnews.com/video/trump-comments-on-deadly-nyc-subway-attack-signs-executive-order-to-crack-down-on-violent-crime/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Do mosquitoes like beer drinkers? Shun sunscreen users? An offbeat study dives in",
    "source": "NPR News",
    "scope": "national",
@@ -710,62 +800,12 @@
    "marked": false
   },
   {
-   "title": "Nvidia's Jensen Huang returns to Capitol Hill for classified hearing",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T18:50:21+00:00",
-   "summary": "The Nvidia executive returned to Capitol Hill on Thursday as lawmakers remain largely dissatisfied with answers about his conduct.",
-   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Suspected AI cyberattacks shut down multiple state unemployment websites",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T18:48:05+00:00",
-   "summary": "Unemployment websites in several states experienced outages Wednesday, officials said, prompting concerns they had been targeted in artificial intelligence cyberattacks. Lauryn Williams, deputy director and senior fellow in the Strategic Technologies Program at the Center for Str",
-   "url": "https://www.cbsnews.com/video/suspected-ai-cyberattacks-shut-down-multiple-state-unemployment-websites/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Why U.S. resources to fight the worst wildfires could shrink even more",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-10T18:47:23+00:00",
    "summary": "Records show firefighting crews assigned to some of the year's largest or most destructive wildfires submitted requests for resources that were denied thousands of times.",
    "url": "https://www.cbsnews.com/news/crews-fighting-wildfires-denied-help-thousands-times-resources/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Millions of Nutribullet blenders recalled after hundreds of injuries",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T18:46:00+00:00",
-   "summary": "Product safety regulators said the blenders, which were sold at major retailers such as Amazon and Walmart, can overpressurize.",
-   "url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Missing motorcyclist found alive 7 days after crash in Montrose County",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T18:42:33+00:00",
-   "summary": "A man who crashed his motorcycle survived after he was found seven days later in Montrose County.",
-   "url": "https://www.cbsnews.com/news/missing-motorcyclist-found-alive-7-days-after-crash-montrose-county-western-colorado/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Netanyahu addresses parliament ahead of vote expected to oust him as prime minister",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T18:36:03+00:00",
-   "summary": "Israeli Prime Minister Benjamin Netanyahu addressed Israel's parliament, the Knesset, Thursday ahead of a vote where he's widely expected to be ousted from power. CBS News' Dov Lieber reports.",
-   "url": "https://www.cbsnews.com/video/netanyahu-addresses-parliament-ahead-of-vote-on-next-israeli-government/",
    "breaking": false,
    "marked": false
   },
@@ -786,16 +826,6 @@
    "published": "2026-12-10T17:26:38+00:00",
    "summary": "The idea of unionizing college athletes has long been dismissed as impractical. But as Congress debates a reform bill, one men's basketball team has put collective bargaining in the spotlight.",
    "url": "https://www.npr.org/2026/12/10/nx-s1-6071661/collective-bargaining-college-sports-ncaa",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump administration strips ABA's authority to accredit law schools",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T16:24:06+00:00",
-   "summary": "The U.S. Department of Education claims the American Bar Association lacks independence and has failed to comply with federal law.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6071683/trump-administration-strips-abas-authority-to-accredit-law-schools",
    "breaking": false,
    "marked": false
   }
