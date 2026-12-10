@@ -5264,10 +5264,14 @@ function flFlip(){
 let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false;
 function initFlMap(){
   if(flMap || !window.maplibregl) return;
+  /* Luke, Dec 10: same 3D map as the traffic scene — same Liberty
+     basemap, 45° tilt, 3D buildings, navy background */
   flMap=new maplibregl.Map({ container:'flmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
-    center:[-89.15,31.12], zoom:6.05, pitch:18, bearing:0,
+    center:[-89.15,31.12], zoom:6.05, pitch:45, bearing:0,
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   flMap.on('load', ()=>{ flMapReady=true;
+    if(flMap.getLayer('building-3d')) flMap.setLayoutProperty('building-3d','visibility','visible');
+    try{ if(flMap.getLayer('background')) flMap.setPaintProperty('background','background-color','#0a1e38'); }catch(e){}
     const g={ lon:-89.07, lat:30.41 };
     const feats=Object.keys(APT).filter(c=>c!=='GPT').map(c=>({ type:'Feature',
       geometry:{ type:'LineString', coordinates:[[g.lon,g.lat],[APT[c].lon,APT[c].lat]] }, properties:{ code:c } }));
@@ -5296,7 +5300,7 @@ function fitFlMap(){
   if(!flMap || !flMapReady) return;
   try{ flMap.resize();
     flMap.fitBounds([[-92.3,29.7],[-86.2,32.65]],
-      { padding:{top:36,bottom:34,left:36,right:36}, duration:0 });
+      { padding:{top:44,bottom:40,left:36,right:36}, pitch:45, bearing:0, duration:0 });
   }catch(e){}
 }
 const FL_LAB_OFF={ JAN:-38, MEI:38, PIB:-36, MSY:-12, MOB:12, PNS:-8, VPS:8, LFT:8 };
