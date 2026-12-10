@@ -1547,7 +1547,10 @@ function playEnter(id){
 const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82||c>=95) ? 'rain' : (c===71||c===73||c===75||c===77||c===85||c===86) ? 'snow' : 'cloud';
 function mapGateOpen(){
   if(window.maplibregl && mapReady && mapDataReady && map3d){
-    try{ if(map3d.loaded()){ mapGateSince=0; return true; } }catch(e){}
+    /* ready = data in AND the canvas has completed a full render
+       (latched on 'idle', or live-loaded right now). Latching keeps
+       the gate from flickering shut while tiles stream mid-glide. */
+    try{ if(mapRendered || map3d.loaded()){ mapGateSince=0; return true; } }catch(e){}
   }
   if(!mapGateSince) mapGateSince=Date.now();
   return Date.now()-mapGateSince > 9000; /* failsafe: never freeze the rotation */
@@ -2544,7 +2547,7 @@ const HOTSPOTS=[
   { name:'PICAYUNE', c:[-89.6793,30.5255], z:13.5, pitch:56 }
 ];
 let map3d=null, mapTimer=null, mapSpot=0, mapActive=false, mapReady=false;
-let mapDataReady=false, mapGateSince=0;
+let mapDataReady=false, mapGateSince=0, mapRendered=false;
 function initMap(){
   if(map3d || !window.maplibregl) return;
   map3d=new maplibregl.Map({ container:'map3d', style:'https://tiles.openfreemap.org/styles/liberty',
@@ -2553,6 +2556,7 @@ function initMap(){
   map3d.on('load', ()=>{ mapReady=true;
     if(map3d.getLayer('building-3d')) map3d.setLayoutProperty('building-3d','visibility','visible');
     try{ if(map3d.getLayer('background')) map3d.setPaintProperty('background','background-color','#0a1e38'); }catch(e){}
+    map3d.on('idle', ()=>{ if(mapDataReady) mapRendered=true; });
     map3d.on('move', ()=>{ try{ positionIncPops(); }catch(e){} });
     map3d.addSource('cams',{ type:'geojson', data:{ type:'FeatureCollection',
       features:CAMS_GEO.map(g=>({ type:'Feature', geometry:{ type:'Point', coordinates:[g.lon,g.lat] }, properties:{ title:g.title } })) } });
