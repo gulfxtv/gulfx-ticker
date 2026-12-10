@@ -364,6 +364,21 @@
   .trstn .sdot { width:15px; height:15px; border-radius:50%; background:#f5b921; border:3px solid #071426; box-shadow:0 0 0 2px rgba(255,255,255,.6); }
   .trstn .slab { margin-top:3px; font-size:14px; font-weight:800; letter-spacing:.5px; color:#fff; background:rgba(5,10,18,.8); padding:1px 7px; border-radius:6px; white-space:nowrap; }
   .trtrain { pointer-events:none; font-size:15px; font-weight:800; color:#071426; background:#38bdf8; border:2px solid #fff; border-radius:999px; padding:4px 11px; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.5); }
+  .trpulse { pointer-events:none; width:26px; height:26px; border-radius:50%; border:3px solid #38bdf8; background:rgba(56,189,248,.25); animation:trpulse 1.8s ease-out infinite; }
+  @keyframes trpulse { 0%{ transform:scale(.45); opacity:.95; } 100%{ transform:scale(1.55); opacity:0; } }
+  /* train status pop-up (Luke, Dec 9): notification card over the map with
+     departed / on-time-or-delayed / next-stop from the live feed */
+  #trpop { position:absolute; top:16px; right:16px; z-index:4; width:410px; max-width:46%; background:rgba(5,10,18,.94); border:1px solid rgba(159,194,232,.45); border-left:8px solid #4ade80; border-radius:14px; padding:16px 20px 14px; color:#fff; box-shadow:0 14px 40px rgba(0,0,0,.55); opacity:0; pointer-events:none; }
+  #trpop.show { animation:trpopin .5s cubic-bezier(.2,.9,.3,1.25) both; }
+  #trpop.late { border-left-color:#f87171; }
+  #trpop .tp-head { display:flex; align-items:center; gap:12px; }
+  #trpop .tp-num { font-size:27px; font-weight:800; letter-spacing:.5px; white-space:nowrap; }
+  #trpop .tp-pill { margin-left:auto; font-size:19px; font-weight:800; letter-spacing:1px; padding:5px 13px; border-radius:999px; background:rgba(34,197,94,.22); color:#4ade80; white-space:nowrap; }
+  #trpop.late .tp-pill { background:rgba(239,68,68,.25); color:#fca5a5; }
+  #trpop .tp-line { margin-top:9px; font-size:21px; color:#eaf2fb; line-height:1.3; }
+  #trpop .tp-line b { color:#f5b921; font-weight:700; }
+  #trpop .tp-sub { margin-top:5px; font-size:18px; color:#9fc2e8; }
+  @keyframes trpopin { 0%{ opacity:0; transform:translateY(-14px) scale(.96); } 100%{ opacity:1; transform:translateY(0) scale(1); } }
   .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:11px 22px; }
   .trhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
   .trnum { font-size:30px; font-weight:800; color:#fff; }
@@ -504,6 +519,22 @@
   .flb-pill.delay, .flb-pill.closed { animation:flglow 2.4s ease-in-out infinite alternate; }
   #flrows { transition:opacity .3s ease; }
   #flrows.flfade { opacity:0; }
+  /* split-flap (Solari) tiles — Luke, Dec 9: the board should flip
+     and SPELL OUT its text. Each character sits in a dark tile with
+     a centre seam; on paint the tile flips in (rotateX) with a
+     per-character stagger while the glyph scrambles through the
+     alphabet and locks in left-to-right (see flapify()). */
+  .flch { display:inline-block; position:relative; padding:0 .07em; margin:0 .018em;
+          background:linear-gradient(180deg,#1a2c46 0%,#0e1c30 49%,#04090f 50%,#122239 100%);
+          border-radius:4px; box-shadow:inset 0 0 0 1px rgba(159,194,232,.25), 0 2px 5px rgba(0,0,0,.45);
+          transform-origin:50% 50%; backface-visibility:hidden; }
+  .flch.flip { animation:flflip .42s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*30ms); }
+  @keyframes flflip { 0% { transform:rotateX(-92deg); filter:brightness(2.1); }
+                      55% { transform:rotateX(16deg); }
+                      78% { transform:rotateX(-6deg); }
+                      100% { transform:rotateX(0deg); filter:brightness(1); } }
+  .flch-sp { display:inline-block; width:.32em; }
+  #flpageind { color:#f5b921; font-weight:800; letter-spacing:1px; }
   #flplane { position:absolute; top:660px; left:-90px; font-size:44px; opacity:0; z-index:3; pointer-events:none; animation:fltakeoff 17s ease-in infinite; }
   @keyframes fltakeoff { 0% { left:-90px; top:660px; opacity:0; transform:rotate(-6deg); } 5% { opacity:.85; } 26% { left:104%; top:110px; opacity:.85; transform:rotate(-17deg); } 27%,100% { left:104%; top:110px; opacity:0; } }
 
@@ -804,8 +835,10 @@
         <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
         <img class="rframe" id="radarimg" alt="Live radar — NOAA MRMS">
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
+        <canvas class="rfronts" id="radarfronts" width="1400" height="896"></canvas>
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <div id="radarmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
+        <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="radarfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
       <div class="scene" id="scene-national">
         <div class="tag">NATIONAL RADAR <b>&bull; UNITED STATES</b></div>
@@ -978,12 +1011,12 @@
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
-        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.” Typical drive times are from Gulfport and are planning estimates, not live traffic.</div></div>
+        <div id="flwrap"><svg class="motif" style="right:-26px;bottom:16px;width:470px;opacity:.13" viewBox="0 0 400 400"><path d="M18 236 L150 218 L226 128 Q240 110 254 122 L262 134 L232 214 L330 234 Q346 238 342 250 Q340 261 324 260 L230 252 L198 312 Q190 326 179 316 L171 306 L184 250 L92 262 Q56 266 36 254 Q20 245 18 236 Z" fill="#9fc2e8"/><path d="M10 330 H390" stroke="#f5b921" stroke-width="8" stroke-dasharray="42 30"/></svg><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★ THE COAST</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No delays</span><span><i style="background:#f5b921"></i>Delayed</span><span><i style="background:#ef4444"></i>Closed</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status from the FAA National Airspace System — airports with no FAA delay program read “No delays reported.” Typical drive times are from Gulfport and are planning estimates, not live traffic. <span id="flpageind"></span></div></div>
       </div>
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
         <div id="trwrap">
-          <div id="trmain"><div id="trmapwrap"><div id="trmap3d"></div><div id="trmapstat">Loading the Mardi Gras Service…</div></div><div id="trgrid"></div></div>
+          <div id="trmain"><div id="trmapwrap"><div id="trmap3d"></div><div id="trmapstat">Loading the Mardi Gras Service…</div><div id="trpop"></div></div><div id="trgrid"></div></div>
           <div id="trfoot">Schedule: Amtrak Mardi Gras Service timetable — trains run daily between New Orleans and Mobile. Live status: Amtrak train data via Amtraker (amtraker.com).</div>
         </div>
       </div>
@@ -1092,7 +1125,8 @@ async function loadSponsors(){
   renderRailCard(true); renderSponsorScene();
   try{ loadWire(); }catch(e){} /* wire sponsor credits follow sponsors.json */
 }
-/* rail card rotation (every 15s, with fade) */
+/* rail card rotation (every 8s, with fade — Luke, Dec 9 evening:
+   matched to the sponsor scene's 8-second switch) */
 let railIdx=0;
 function flipHTML(s){
   if(s.images && s.images.length>1)
@@ -1111,8 +1145,9 @@ function renderRailCard(first){
   const paint=()=>{ card.style.background=s.bg||'#fff'; card.style.color=s.text||'#12233c'; card.innerHTML=railCardHTML(s); card.classList.remove('fade'); };
   if(first){ paint(); } else { card.classList.add('fade'); setTimeout(paint,600); }
 }
-setInterval(()=>{ railIdx++; renderRailCard(false); },15000);
-/* full-screen sponsor scene — advances one sponsor per visit */
+setInterval(()=>{ railIdx++; renderRailCard(false); },8000);
+/* full-screen sponsor scene — cycles ALL sponsors in order, switching
+   every 8 seconds while the scene is up (see sponsorEnter below) */
 let spotIdx=0;
 let goAdIdx=0;
 function renderSponsorScene(){
@@ -1135,8 +1170,9 @@ function renderSponsorScene(){
     const v=$('spvid');
     v.addEventListener('error', ()=>renderSponsorCard(s, wrap, contact), { once:true });
     if($('scene-sponsor').classList.contains('on')){
-      const set=()=>{ holdUntil=Date.now()+(v.duration||16)*1000+700; };
-      if(v.readyState>=1) set(); else v.addEventListener('loadedmetadata', set, { once:true });
+      /* scene timing is owned by the 8s sponsor cycle (sponsorEnter) —
+         the video no longer sets holdUntil; it plays during Green
+         Owl's 8-second slot like every other sponsor's card */
       /* WITH SOUND — same policy as the promo video: unmuted first,
          muted fallback only if the browser rejects the play. */
       v.muted=false; v.volume=1;
@@ -1154,6 +1190,22 @@ function renderSponsorCard(s, wrap, contact){
     (contact?`<div class="spcontact">${contact}</div>`:'')+
     (s.social?`<div class="spsocial">${s.social}</div>`:'');
 }
+/* Sponsor-cycle timer (Luke, Dec 9 evening — BUG FIX): the sponsor
+   scene used to render ONE sponsor per visit under showScene's blanket
+   150-second hold, so a static card (The Sound 228) sat on screen for
+   ~2.5 minutes and looked stuck. Now, while the scene is up, it
+   switches sponsor every 8 seconds through the whole list in order,
+   and showScene holds the scene for exactly one full cycle. */
+let spCycleTimer=null;
+function sponsorEnter(){
+  renderSponsorScene();
+  if(spCycleTimer) clearInterval(spCycleTimer);
+  spCycleTimer=setInterval(()=>{
+    if(!$('scene-sponsor').classList.contains('on')){ sponsorLeave(); return; }
+    renderSponsorScene();
+  },8000);
+}
+function sponsorLeave(){ if(spCycleTimer){ clearInterval(spCycleTimer); spCycleTimer=null; } }
 loadSponsors();
 /* fit stage to any screen */
 /* full-bleed: the stage stretches to fill 100% of the viewport at
@@ -1310,8 +1362,13 @@ function flightsEnter(){
   flActive=true; initFlMap();
   if(flMap){ try{ flMap.resize(); }catch(e){} }
   if(flMapReady) startFlDots();
+  flPageIdx=0; paintFlights();
+  if(flPageTimer) clearInterval(flPageTimer);
+  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 6500);
 }
-function flightsLeave(){ flActive=false; stopFlDots(); }
+function flightsLeave(){ flActive=false; stopFlDots();
+  if(flPageTimer){ clearInterval(flPageTimer); flPageTimer=null; }
+  clearFlapTimers(); }
 function playEnter(id){
   const sc=$(id); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
@@ -1353,16 +1410,18 @@ function showScene(id){
      scenes (Happenings / Stocks / Seasons / Mardi Gras) get full
      time per page; radar / video / map scenes keep their natural
      lengths (map + Mardi Gras holds come from their own plans;
-     sponsor + Coast Check videos set holdUntil from the video
-     itself, with a long cap here that their handlers refine). */
+     Coast Check videos set holdUntil from the video itself, with a
+     long cap here that their handlers refine; the sponsor scene
+     holds one full 8s-per-sponsor cycle — see sponsorEnter). */
   if(id==='scene-seasons') holdUntil=Date.now()+sznHoldSec*1000;
   else if(id==='scene-map') holdUntil=Date.now()+mapSceneMs;
   else if(id==='scene-mardigras') holdUntil=Date.now()+mgSceneMs;
-  else if(id==='scene-sponsor' || id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
+  else if(id==='scene-sponsor') holdUntil=Date.now()+(Math.max(1,SPONSORS.length)*8000)+600; /* one full 8s-per-sponsor cycle */
+  else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
   const _ri=rotScenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
-  if(id==='scene-sponsor') renderSponsorScene();
+  if(id==='scene-sponsor') sponsorEnter(); else sponsorLeave();
   if(id==='scene-history') renderHistory();
   if(id==='scene-countdown') tickCountdown();
 }
@@ -2903,31 +2962,68 @@ function nextDepartureText(){
   if(!best) return 'No more Coast departures today \u2014 service resumes tomorrow morning';
   return `NEXT DEPARTURE \u2014 Train ${best.t.num} \u2022 ${best.s.name} ${best.s.time}`;
 }
+function featuredTrain(live){
+  const g={ lat:30.3674, lon:-89.0928 };
+  return live.slice().sort((a,b)=> Math.hypot(a.live.lat-g.lat, a.live.lon-g.lon) - Math.hypot(b.live.lat-g.lat, b.live.lon-g.lon))[0];
+}
+function lateText(lm){
+  if(lm==null) return '';
+  if(lm>5) return `DELAYED ${lm} MIN`;
+  if(lm<-5) return `${-lm} MIN EARLY`;
+  return 'ON TIME';
+}
 function updateTrainMarkers(){
   trTrainMarkers.forEach(m=>{ try{ m.remove(); }catch(e){} }); trTrainMarkers=[];
   if(!trMap || !trMapReady || !window.maplibregl) return;
   const live=liveTrains();
   for(const t of live){
+    const p=document.createElement('div'); p.className='trpulse';
+    trTrainMarkers.push(new maplibregl.Marker({ element:p, anchor:'center' }).setLngLat([t.live.lon, t.live.lat]).addTo(trMap));
     const d=document.createElement('div'); d.className='trtrain';
     d.textContent=`\u{1F686} ${t.num}`;
     trTrainMarkers.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-10] }).setLngLat([t.live.lon, t.live.lat]).addTo(trMap));
   }
+  renderTrPop();
   const banner=$('trmapstat'); if(!banner) return;
   if(live.length){
-    const g={ lat:30.3674, lon:-89.0928 };
-    const near=live.slice().sort((a,b)=> Math.hypot(a.live.lat-g.lat, a.live.lon-g.lon) - Math.hypot(b.live.lat-g.lat, b.live.lon-g.lon))[0];
+    const near=featuredTrain(live);
     banner.textContent=trainStateText(near)+(live.length>1?' \u2022 both trains running':'');
   } else {
     banner.textContent='\u{1F686} '+nextDepartureText();
   }
 }
+/* Pop-up notification card (Luke, Dec 9): featured live train's status —
+   last departure, ON TIME / DELAYED by how much, next stop + expected time.
+   Every field comes from trains.json's live block; a field the feed didn't
+   report is simply left off the card. */
+function renderTrPop(){
+  const pop=$('trpop'); if(!pop) return;
+  const live=liveTrains();
+  if(!trActive || !live.length){ pop.className=''; pop.innerHTML=''; return; }
+  const t=featuredTrain(live), L=t.live;
+  const lt=lateText(L.lateMin);
+  let lines='';
+  if(L.stoppedAt) lines+=`<div class="tp-line">🚉 Stopped at <b>${escW(L.stoppedAt)}</b></div>`;
+  else if(L.lastDep){
+    const dl=(L.lastDep.lateMin!=null && Math.abs(L.lastDep.lateMin)>=2)
+      ? ` <span style="color:#9fc2e8">(${L.lastDep.lateMin>0 ? L.lastDep.lateMin+' min late' : (-L.lastDep.lateMin)+' min early'})</span>` : '';
+    lines+=`<div class="tp-line">🛤 Departed <b>${escW(L.lastDep.name)}</b> ${escW(L.lastDep.time)}${dl}</div>`;
+  }
+  if(L.nextStop) lines+=`<div class="tp-line">➡ Next stop: <b>${escW(L.nextStop.name)}</b> — est. <b>${escW(L.nextStop.eta)}</b></div>`;
+  let sub='';
+  if(L.nextStop && L.nextStop.sched && L.nextStop.lateMin!=null && Math.abs(L.nextStop.lateMin)>=2) sub+=`Scheduled ${escW(L.nextStop.sched)}`;
+  if(L.speed!=null && !L.stoppedAt) sub+=(sub?' • ':'')+(L.speed<1?'Not moving':`Moving ${Math.round(L.speed)} mph`);
+  if(sub) lines+=`<div class="tp-sub">${sub}</div>`;
+  pop.className='show'+((L.lateMin!=null && L.lateMin>5)?' late':'');
+  pop.innerHTML=`<div class="tp-head"><span class="tp-num">🚆 TRAIN ${escW(t.num)}</span>${lt?`<span class="tp-pill">${lt}</span>`:''}</div><div class="tp-sub" style="margin-top:2px">${escW(t.from)} → ${escW(t.to)}</div>${lines}`;
+}
 function frameTrains(first){
   if(!trMap || !trMapReady || !RAIL) return;
   const live=liveTrains();
   if(live.length){
-    const g={ lat:30.3674, lon:-89.0928 };
-    const near=live.slice().sort((a,b)=> Math.hypot(a.live.lat-g.lat, a.live.lon-g.lon) - Math.hypot(b.live.lat-g.lat, b.live.lon-g.lon))[0];
-    trMap.easeTo({ center:[near.live.lon, near.live.lat], zoom:9.6, pitch:38, duration:first?0:2400, essential:true });
+    const near=featuredTrain(live);
+    /* Luke, Dec 9: zoom right in on where the train actually is */
+    trMap.easeTo({ center:[near.live.lon, near.live.lat], zoom:11.6, pitch:45, duration:first?0:2600, essential:true });
   } else {
     try{ const cam=trMap.cameraForBounds([[ -90.25,29.80 ],[ -87.85,30.80 ]], { padding:26 });
       trMap.easeTo({ center:cam.center, zoom:cam.zoom, pitch:38, duration:first?0:2000, essential:true }); }catch(e){}
@@ -2944,6 +3040,7 @@ function trainsEnter(){
 function trainsLeave(){
   trActive=false;
   if(trRefreshTimer){ clearInterval(trRefreshTimer); trRefreshTimer=null; }
+  const pop=$('trpop'); if(pop){ pop.className=''; pop.innerHTML=''; }
 }
 async function loadTrains(){
   try{
@@ -2951,12 +3048,14 @@ async function loadTrains(){
     trData=j;
     $('trgrid').innerHTML=(j.trains||[]).map((t,i)=>{
       const stops=t.stops.map(s=>`<b>${escW(s.name)}</b> ${escW(s.time)}`).join(' • ');
+      const liveMsg=(t.live && ((t.live.msg||'').trim() || t.live.state)) || '';
+      const lt=t.live ? lateText(t.live.lateMin) : '';
       const live=t.live
-        ? `<span class="trlive">● LIVE — ${escW(t.live.msg||t.live.state||'En route')}</span>`
+        ? `<span class="trlive">● LIVE — ${escW(liveMsg||'En route')}${lt?' • '+lt:''}${t.live.nextStop?` • Next: ${escW(t.live.nextStop.name)} est. ${escW(t.live.nextStop.eta)}`:''}</span>`
         : `<span class="trlive sched">Scheduled</span>`;
       return `<div class="trcard" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)}</span>${live}</div><div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
     }).join('');
-    if(trActive){ initTrMap(); updateTrainMarkers(); frameTrains(false); }
+    if(trActive){ initTrMap(); updateTrainMarkers(); frameTrains(false); renderTrPop(); }
   }catch(e){}
 }
 loadTrains(); setInterval(loadTrains, 600000);
@@ -3279,13 +3378,21 @@ const FLIGHTS_BUILTIN={ airports:[
   { code:'GPT', city:'Gulfport–Biloxi', delayed:false, avgDelay:'', reason:'' },
   { code:'MOB', city:'Mobile', delayed:false, avgDelay:'', reason:'' },
   { code:'PNS', city:'Pensacola', delayed:false, avgDelay:'', reason:'' },
-  { code:'JAN', city:'Jackson, MS', delayed:false, avgDelay:'', reason:'' }
+  { code:'JAN', city:'Jackson, MS', delayed:false, avgDelay:'', reason:'' },
+  { code:'PIB', city:'Hattiesburg–Laurel', delayed:false, avgDelay:'', reason:'' },
+  { code:'MEI', city:'Meridian', delayed:false, avgDelay:'', reason:'' },
+  { code:'VPS', city:'Destin–Fort Walton', delayed:false, avgDelay:'', reason:'' },
+  { code:'BTR', city:'Baton Rouge', delayed:false, avgDelay:'', reason:'' },
+  { code:'LFT', city:'Lafayette, LA', delayed:false, avgDelay:'', reason:'' }
 ]};
 let flightCrawlItems=['✈ All regional airports on time'];
 let FL_DATA=null, TRAVEL_ALERTS=[];
 const APT={ MSY:{lon:-90.26,lat:29.99,drive:'~1 hr 15'}, GPT:{lon:-89.07,lat:30.41,drive:'~15 min'},
             MOB:{lon:-88.24,lat:30.69,drive:'~1 hr'}, PNS:{lon:-87.19,lat:30.47,drive:'~1 hr 45'},
-            JAN:{lon:-90.08,lat:32.31,drive:'~2 hr 30'} };
+            JAN:{lon:-90.08,lat:32.31,drive:'~2 hr 30'},
+            PIB:{lon:-89.34,lat:31.47,drive:'~1 hr 20'}, MEI:{lon:-88.75,lat:32.33,drive:'~2 hr 30'},
+            VPS:{lon:-86.53,lat:30.48,drive:'~2 hr 15'}, BTR:{lon:-91.15,lat:30.53,drive:'~2 hr 45'},
+            LFT:{lon:-91.99,lat:30.21,drive:'~3 hr'} };
 function corridorFor(code){
   /* active MDOT incidents on the airport's drive corridor, matched
      from traffic-data.json by road + geography — real text only */
@@ -3295,7 +3402,12 @@ function corridorFor(code){
   else if(code==='MSY'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon<=-89.35); }
   else if(code==='GPT'){ found=hits.find(a=>/I-10/.test(a.title) && Math.abs(a.lon+89.07)<=0.5); }
   else if(code==='MOB'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-89.0 && a.lon<=-87.95); }
-  else if(code==='PNS'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-87.95); }
+  else if(code==='PNS'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-87.95 && a.lon<=-87.2); }
+  else if(code==='PIB'){ road='US 49'; found=hits.find(a=>/US 49/.test(a.title) && a.lat>31.0); }
+  else if(code==='MEI'){ road='I-59'; found=hits.find(a=>/I-59/.test(a.title)) || hits.find(a=>/US 49/.test(a.title) && a.lat>31.8); }
+  else if(code==='VPS'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-87.2); }
+  else if(code==='BTR'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon<=-90.4 && a.lon>-91.6); }
+  else if(code==='LFT'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon<=-91.6); }
   return { road, found };
 }
 /* Departures-board render (Luke, Dec 9): rows sorted home-first
@@ -3304,7 +3416,7 @@ function corridorFor(code){
    closed…" reason). The drive & leave-earlier strip below the board
    carries one bounded row per airport; corridor text truncates
    inside its own cell, never across the board. */
-const FL_ORDER={ GPT:0, MOB:1, MSY:2, PNS:3, JAN:4 };
+const FL_ORDER={ GPT:0, MOB:1, MSY:2, PNS:3, JAN:4, PIB:5, MEI:6, VPS:7, BTR:8, LFT:9 };
 function flStatus(a){
   if(!a.delayed) return { cls:'ok', label:'✓ ON TIME' };
   if(/clos/i.test(a.reason||'')) return { cls:'closed', label:'CLOSED' };
@@ -3312,14 +3424,60 @@ function flStatus(a){
 }
 function renderFlights(data){
   const raw=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
-  const list=raw.slice().sort((a,b)=>((FL_ORDER[a.code]??9)-(FL_ORDER[b.code]??9)));
+  FL_LIST=raw.slice().sort((a,b)=>((FL_ORDER[a.code]??9)-(FL_ORDER[b.code]??9)));
+  const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
+  if(flPageIdx>=pages) flPageIdx=0;
+  paintFlights();
+  const delayed=FL_LIST.filter(a=>a.delayed);
+  flightCrawlItems = delayed.length
+    ? delayed.map(a=>`✈ ${a.code} delayed${a.avgDelay?' ~'+a.avgDelay:''}${a.reason?' — '+a.reason:''}`)
+    : ['✈ All regional airports on time'];
+}
+/* The board PAGES 5 airports at a time (two pages of five) so ten
+   regional fields stay at the full readable row size; the page
+   flips mid-visit (flFlip, on the flightsEnter timer) and every
+   paint runs the split-flap spell-out on code / city / status. */
+let FL_LIST=[], flPageIdx=0, flPageTimer=null; const FL_PAGE_SIZE=5;
+let flFlapTimers=[];
+function clearFlapTimers(){ flFlapTimers.forEach(t=>clearInterval(t)); flFlapTimers=[]; }
+const FLAP_GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function flapify(el, text, rowIdx){
+  if(!el) return;
+  const final=String(text||'');
+  const chars=final.split('').filter(c=>c!==' ');
+  el.innerHTML=final.split('').map((c,i)=> c===' '
+    ? '<span class="flch-sp">&nbsp;</span>'
+    : `<span class="flch flip" style="--d:${(rowIdx||0)*4+i}">${escW(c)}</span>`).join('');
+  const spans=el.querySelectorAll('.flch');
+  if(!spans.length) return;
+  const t0=Date.now()+(rowIdx||0)*110;
+  const iv=setInterval(()=>{
+    const elap=Date.now()-t0; let all=true;
+    spans.forEach((sp,i)=>{ const lock=i*38+240;
+      if(elap>=lock){ if(sp.textContent!==chars[i]) sp.textContent=chars[i]; }
+      else { all=false; sp.textContent=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } });
+    if(all){ clearInterval(iv); }
+  },40);
+  flFlapTimers.push(iv);
+}
+function paintFlights(){
+  const list=FL_LIST; if(!list.length) return;
+  const pages=Math.max(1, Math.ceil(list.length/FL_PAGE_SIZE));
+  if(flPageIdx>=pages) flPageIdx=0;
+  const slice=list.slice(flPageIdx*FL_PAGE_SIZE, flPageIdx*FL_PAGE_SIZE+FL_PAGE_SIZE);
   const paint=()=>{
-    $('flrows').innerHTML=list.map((a,i)=>{ const st=flStatus(a);
+    clearFlapTimers();
+    $('flrows').innerHTML=slice.map((a,i)=>{ const st=flStatus(a);
       const det=a.delayed ? escW(a.reason||'Delay program in effect (FAA)') : '<span class="none">No delays reported</span>';
       return `<div class="flb-row" style="--i:${i}"><div class="flb-apt"><span class="flb-code">${escW(a.code)}</span><span class="flb-city">${escW(a.city||'')}</span></div>`+
       `<span class="flb-pill ${st.cls}">${escW(st.label)}</span><div class="flb-det">${det}</div></div>`;
     }).join('');
-    $('flsrows').innerHTML=list.map(a=>{
+    slice.forEach((a,i)=>{ const row=$('flrows').children[i]; if(!row) return;
+      flapify(row.querySelector('.flb-code'), a.code, i);
+      flapify(row.querySelector('.flb-city'), a.city||'', i);
+      flapify(row.querySelector('.flb-pill'), flStatus(a).label, i);
+    });
+    $('flsrows').innerHTML=slice.map(a=>{
       const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
       const warn=a.delayed || !!cor.found;
       return `<div class="fls-row"><span class="fls-code">${escW(a.code)}</span>`+
@@ -3327,21 +3485,24 @@ function renderFlights(data){
       `<span class="fls-corr">${escW(cor.road)}: ${cor.found?escW(cor.found.title):'no incidents reported'}</span>`+
       `<span class="fls-flag ${warn?'warn':'ok'}">${warn?'⚠ Leave earlier':'✓ Normal travel'}</span></div>`;
     }).join('');
+    const ind=$('flpageind'); if(ind) ind.textContent=pages>1?`• AIRPORTS PAGE ${flPageIdx+1} OF ${pages}`:'';
     renderFlMap(list); };
   const rows=$('flrows');
   if(rows.children.length && !rows.classList.contains('flfade')){
     rows.classList.add('flfade'); setTimeout(()=>{ paint(); rows.classList.remove('flfade'); }, 310);
   } else paint();
-  const delayed=list.filter(a=>a.delayed);
-  flightCrawlItems = delayed.length
-    ? delayed.map(a=>`✈ ${a.code} delayed${a.avgDelay?' ~'+a.avgDelay:''}${a.reason?' — '+a.reason:''}`)
-    : ['✈ All regional airports on time'];
+}
+function flFlip(){
+  const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
+  if(pages<=1) return;
+  flPageIdx=(flPageIdx+1)%pages;
+  paintFlights();
 }
 let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false;
 function initFlMap(){
   if(flMap || !window.maplibregl) return;
   flMap=new maplibregl.Map({ container:'flmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
-    center:[-88.75,31.02], zoom:6.55, pitch:28, bearing:0,
+    center:[-89.15,31.12], zoom:6.05, pitch:28, bearing:0,
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   flMap.on('load', ()=>{ flMapReady=true;
     const g={ lon:-89.07, lat:30.41 };
@@ -3446,8 +3607,9 @@ function ccEnter(ed){
 }
 /* =====================================================================
    RADAR — NOAA MRMS merged reflectivity (SeamlessHSR "lcref") via
-   Iowa State IEM's WMS archive (frames every 2 min; we step 4 min x
-   10 frames), stacked over an Esri dark basemap + reference labels
+   Iowa State IEM's WMS archive (frames every 2 min; national steps
+   4 min x 10 frames, local steps 2 min x 20 frames for smoothness),
+   stacked over an Esri dark basemap + reference labels
    rendered with the SAME EPSG:4326 bbox at the scene's native
    1400x896 — pixel registration, no zoom-crop, no upscale mush.
    Local bbox is centered on Gulfport (the gold marker at frame
@@ -3466,42 +3628,83 @@ function n0qURL(bbox, layer, W, H){
   return 'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap'+
     '&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX='+bbox+'&WIDTH='+(W||1400)+'&HEIGHT='+(H||896)+'&LAYERS='+layer;
 }
-function radarLoop(imgId, bbox, W, H){
-  const el=$(imgId); let frames=[], idx=0;
+function radarLoop(imgId, bbox, W, H, opts){
+  opts=Object.assign({ n:10, step:4, ms:700, fade:0, dwell:0, atomic:false }, opts||{});
+  const el=$(imgId); let frames=[], frameTimes=[], idx=-1, curT=0, dwellLeft=0;
   /* crossfade between frames: a twin layer fades in over the current
      one (frames are preloaded by build(), so the swap never waits on
-     the network) — no jump cuts, even 700ms cadence */
-  let twin=null, twinFront=false;
-  setInterval(()=>{ if(!frames.length) return;
-    const src=frames[idx%frames.length]; idx++;
-    if(!twin){ twin=el.cloneNode(); twin.removeAttribute('id'); twin.style.opacity='0'; el.parentNode.insertBefore(twin, el.nextSibling); }
+     the network) — no jump cuts */
+  let twin=null, twinFront=false, swapToken=0;
+  if(opts.fade) el.style.transition='opacity '+opts.fade+'ms ease';
+  function install(list){
+    /* list: [{t, src}] sorted oldest→newest. Keep the playhead on the
+       frame nearest the one already on screen, so a 5-min rebuild
+       never scrambles the loop mid-play — the old code swapped the
+       frame array in progressively while the counter kept running,
+       which was one of the reasons the loop visibly jumped. */
+    if(!list.length) return;
+    frames=list.map(o=>o.src); frameTimes=list.map(o=>o.t);
+    let best=0;
+    list.forEach((o,i)=>{ if(o.t<=curT) best=i; });
+    idx=best; dwellLeft=0;
+  }
+  setInterval(()=>{
+    if(frames.length<2) return;
+    if(dwellLeft>0){ dwellLeft--; return; }
+    const next=(idx+1)%frames.length, src=frames[next];
+    if(!twin){ twin=el.cloneNode(); twin.removeAttribute('id'); twin.style.opacity='0';
+      if(opts.fade) twin.style.transition='opacity '+opts.fade+'ms ease';
+      el.parentNode.insertBefore(twin, el.nextSibling); }
     const showEl=twinFront?el:twin, hideEl=twinFront?twin:el;
-    showEl.src=src; showEl.style.opacity='1'; hideEl.style.opacity='0'; twinFront=!twinFront;
-  }, 700);
+    const tok=++swapToken;
+    showEl.src=src;
+    const swap=()=>{ if(tok!==swapToken) return;
+      showEl.style.opacity='1'; hideEl.style.opacity='0'; twinFront=!twinFront;
+      idx=next; curT=frameTimes[next]||curT;
+      /* pause briefly on the newest frame before wrapping — a radar
+         loop convention that keeps the restart from snapping back */
+      if(opts.dwell && next===frames.length-1) dwellLeft=opts.dwell; };
+    /* fade only once the incoming frame is actually decoded — fading
+       toward an undecoded layer flashes blank and reads as a jump */
+    if(showEl.complete && showEl.naturalWidth>0) swap();
+    else { showEl.onload=swap; showEl.onerror=()=>{ if(tok===swapToken){ idx=next; curT=frameTimes[next]||curT; } }; }
+  }, opts.ms);
   function useFallback(){
     const layers=['nexrad-n0q-m50m','nexrad-n0q-m45m','nexrad-n0q-m40m','nexrad-n0q-m35m','nexrad-n0q-m30m',
                   'nexrad-n0q-m25m','nexrad-n0q-m20m','nexrad-n0q-m15m','nexrad-n0q-m10m','nexrad-n0q-m05m','nexrad-n0q'];
     const loaded=[];
-    layers.forEach(L=>{ const im=new Image();
-      im.onload=()=>{ loaded.push(im.src); if(loaded.length>=3 && frames.length<3) frames=loaded.slice(); };
+    layers.forEach((L,i)=>{ const im=new Image();
+      im.onload=()=>{ loaded.push({ t:i, src:im.src });
+        if(loaded.length>=3 && frames.length<3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
       im.src=n0qURL(bbox, L, W, H); });
-    setTimeout(()=>{ if(frames.length<3 && loaded.length) frames=loaded; }, 9000);
+    setTimeout(()=>{ if(frames.length<3 && loaded.length) install(loaded.slice().sort((a,b)=>a.t-b.t)); }, 9000);
   }
   function build(){
     const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
-    base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%4));
-    if(!frames.length) el.src=mrmsURL(bbox, base, W, H);
-    const loaded=[];
-    for(let k=9;k>=0;k--){ const t=new Date(base.getTime()-k*4*60000); const im=new Image();
-      im.onload=()=>{ loaded.push({ t:t.getTime(), src:im.src }); loaded.sort((a,b)=>a.t-b.t);
-        if(loaded.length>=3) frames=loaded.map(o=>o.src); };
-      im.onerror=()=>{};
+    base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%opts.step));
+    if(!frames.length){ el.src=mrmsURL(bbox, base, W, H); curT=base.getTime(); }
+    const loaded=[]; let settled=0, done=false;
+    const finish=()=>{ if(done) return; done=true;
+      if(loaded.length>=3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
+    for(let k=opts.n-1;k>=0;k--){ const t=new Date(base.getTime()-k*opts.step*60000); const im=new Image();
+      im.onload=()=>{ loaded.push({ t:t.getTime(), src:im.src }); settled++;
+        if(opts.atomic){ if(settled>=opts.n) finish(); }
+        else if(loaded.length>=3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
+      im.onerror=()=>{ settled++; if(opts.atomic && settled>=opts.n) finish(); };
       im.src=mrmsURL(bbox, t, W, H); }
+    if(opts.atomic) setTimeout(finish, 15000);
     setTimeout(()=>{ if(frames.length<3) useFallback(); }, 12000);
   }
   build(); setInterval(build, 300000);
 }
-radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842');
+/* LOCAL radar (Luke, Dec 9): the old loop stepped 4 min x 10 frames,
+   so precip teleported between frames and the loop looked jumpy.
+   Now 2 min x 20 frames (MRMS's native cadence, same ~40-min window)
+   at 420ms/frame with a 300ms crossfade, an atomic frame-set install,
+   decoded-frame gating, and a short dwell on the newest frame before
+   the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
+radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
 /* FRONTS — drawn ON the radar. fronts.json (built by
    update_fronts.py from the WPC CODSUS coded surface analysis,
@@ -3516,6 +3719,7 @@ radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
    against the WPC 06Z chart, 2026-12-09: the Gulf stationary
    front's triangles point south into the warm sector.) */
 const FRONT_SCENES=[
+  { cv:'radarfronts', valid:'radarfvalid', bbox:[-91.3928,28.8928,-86.7928,31.842] },
   { cv:'natfronts', valid:'natfvalid', bbox:[-117.5,19.4,-68.5,50.8] },
 ];
 const FCOL={ cold:'#2f7df6', warm:'#f0433a', stationary:'#d7dee9', occluded:'#b26be8', trough:'#e8a33d' };
