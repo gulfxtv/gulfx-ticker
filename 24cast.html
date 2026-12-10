@@ -467,12 +467,12 @@
      overflowing its bounds). */
   #flwrap { padding:78px 40px 24px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:14px; }
   #flboard { background:#081120; border:1px solid rgba(159,194,232,.38); border-radius:16px; padding:8px 28px 4px; box-shadow:inset 0 0 60px rgba(0,0,0,.45); flex:none; }
-  .flb-head, .flb-row { display:grid; grid-template-columns:430px 300px 1fr; align-items:center; column-gap:26px; }
+  .flb-head, .flb-row { display:grid; grid-template-columns:460px 300px 1fr; align-items:center; column-gap:26px; }
   .flb-head { font-size:19px; letter-spacing:3px; color:#8fb8e8; font-weight:800; padding:8px 4px 10px; border-bottom:2px solid rgba(159,194,232,.35); }
   .flb-row { padding:17px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
   .flb-row:last-child { border-bottom:none; }
   .flb-apt { display:flex; align-items:baseline; gap:18px; min-width:0; }
-  .flb-code { font-size:60px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
+  .flb-code { font-size:52px; font-weight:800; color:#fff; letter-spacing:1px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
   .flb-city { font-size:26px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
   /* status reads BY COLOR (Luke, Dec 9): a glowing level dot + short
      label on a dark chip — green on time · yellow delay · red severe /
@@ -1391,15 +1391,17 @@ let spSlotTimer=null, spPassLeft=0;
 function spScheduleNext(ms){
   if(spSlotTimer) clearTimeout(spSlotTimer);
   spSlotTimer=setTimeout(spAdvance, ms);
+  /* the pass owns the hold: every slot extends holdUntil past its own
+     end, so the rotator can NEVER cut a sponsor mid-slot (a fixed
+     precomputed hold did exactly that when a video ran long); the
+     pass releases holdUntil itself the moment it completes */
+  holdUntil=Math.max(holdUntil, Date.now()+ms+2500);
 }
 function sponsorEnter(){
   sponsorLeave();
   if(!SPONSORS.length) return;
   spPassLeft=SPONSORS.length;
-  /* planned hold: 8s per static card + room for the longest Green Owl
-     ad (19.2s) and its slot safety net; spAdvance pulls holdUntil in
-     the moment the single pass actually completes */
-  holdUntil=Date.now()+((SPONSORS.length-1)*8000)+32000;
+  holdUntil=Date.now()+15000; /* floor only — each slot extends it via spScheduleNext */
   spAdvance();
 }
 function spAdvance(){
@@ -3866,7 +3868,8 @@ function renderFlights(data){
 /* The board PAGES 5 airports at a time (two pages of five) so ten
    regional fields stay at the full readable row size; the page
    flips mid-visit (flFlip, on the flightsEnter timer) and every
-   paint runs the split-flap spell-out on code / city / status. */
+   paint runs the split-flap spell-out on code / status / details
+   (the city name is exempt — it must never read as misspelled). */
 let FL_LIST=[], flPageIdx=0, flPageTimer=null; const FL_PAGE_SIZE=5;
 let flFlapTimers=[];
 function clearFlapTimers(){ flFlapTimers.forEach(t=>clearInterval(t)); flFlapTimers=[]; }
@@ -3918,12 +3921,17 @@ function paintFlights(){
       `<span class="flb-status ${st.cls}"><span class="flb-dot"></span><span class="flb-slab">${escW(st.label)}</span></span><div class="flb-det"></div></div>`;
     }).join('');
     slice.forEach((a,i)=>{ const row=$('flrows').children[i]; if(!row) return;
-      /* whole row flips in split-flap style: code tiles, then city,
+      /* whole row flips in split-flap style: code tiles, then the
          status label and details letters lock left-to-right — the
          status DOT is solid color from the first frame, and
-         everything is settled and crisp within ~0.7s of the paint */
+         everything is settled and crisp within ~0.7s of the paint.
+         The CITY NAME is never scrambled (Luke, Dec 9): the glyph
+         scramble spelled "Gulfport–Biloxi" as random letters for
+         ~half a second on every paint, and the wider random glyphs
+         overflowed the column so the name also read as cut off —
+         the city prints clean and complete from the first frame. */
       flapify(row.querySelector('.flb-code'), a.code, i);
-      flapifyPlain(row.querySelector('.flb-city'), a.city||'', i);
+      const cityEl=row.querySelector('.flb-city'); if(cityEl) cityEl.textContent=a.city||'';
       flapifyPlain(row.querySelector('.flb-slab'), flLevel(a).label, i);
       const det=row.querySelector('.flb-det');
       if(a.delayed){ const parts=[];
