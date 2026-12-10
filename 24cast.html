@@ -1201,18 +1201,23 @@ async function loadCoastCheck(){
 }
 loadCoastCheck(); setInterval(loadCoastCheck, 1800000);
 let rotIdx=1, alertAlt=false, alertVisit=0;
-/* per-scene hold seconds (see showScene) — TRIMMED Dec 9 evening (Luke:
-   boards sat 20–40s and felt stuck; long holds pulled toward the teens.
-   Video scenes (sponsor / Coast Check) and the map + Mardi Gras plans
-   keep their own lengths; scene-national is set by the radar fix. */
-const SCENE_HOLD={ 'scene-radar':16, 'scene-national':10, 'scene-satellite':16,
-  'scene-forecast':28, 'scene-marine':18, 'scene-beaches':18, 'scene-fishing':18,
-  'scene-seasons':20, 'scene-model':20, 'scene-skywatch':18, 'scene-almanac':18,
-  'scene-happenings':22, 'scene-casinos':18, 'scene-poll':16, 'scene-beacon':16,
-  'scene-history':18, 'scene-countdown':16, 'scene-traffic':16, 'scene-cams':20,
-  'scene-evac':18, 'scene-flights':18, 'scene-stocks':22, 'scene-sports':18,
-  'scene-lottery':18, 'scene-trains':18, 'scene-safety':18, 'scene-shelter':18,
-  'scene-alert':16 };
+/* per-scene hold seconds (see showScene) — RETIMED Dec 9 evening, round 3
+   (Luke's final numbers: shorter slides 10s, longer slides 13s; he first
+   said 15–17s for everything, then corrected to 10 / 13). Weather Almanac
+   stays 18 — Luke said it looks good, no complaints, DO NOT retime it.
+   National radar already 10 (radar fix). SOTC countdown cut to 13 (Luke:
+   it stayed up too long). Video scenes (sponsor / Coast Check) and the
+   map + Mardi Gras plans keep their own lengths. The forecast's per-visit
+   persisted city advance (cc24_fc_city_idx) is unaffected — at 13s the
+   old 19.5s mid-scene swap simply never fires mid-visit. */
+const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
+  'scene-forecast':13, 'scene-marine':13, 'scene-beaches':13, 'scene-fishing':13,
+  'scene-seasons':13, 'scene-model':13, 'scene-skywatch':13, 'scene-almanac':18,
+  'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
+  'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
+  'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
+  'scene-lottery':13, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
+  'scene-alert':10 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -2055,7 +2060,7 @@ function sznPaginate(rows, emptyHtml){
   if(pages.length===1) return pages[0].join('');
   return pages.map((pg,i)=>`<div class="sznpage${i===0?' on':''}"><div class="sznpg">PAGE ${i+1} OF ${pages.length}</div>${pg.join('')}</div>`).join('');
 }
-let sznTimer=null, sznHoldSec=20;
+let sznTimer=null, sznHoldSec=13;
 /* each column pages ONCE through and STOPS on its last page (Luke, Dec 9
    evening: the seasons board was repeating itself — the old shared index
    wrapped modulo the page count, so page 1 came back around mid-visit).
@@ -2077,7 +2082,10 @@ function sznPageReset(){
 function seasonsEnter(){ playEnter('scene-seasons'); sznPageReset();
   let maxPages=1;
   for(const id of ['sznopen','sznnext']){ const box=$(id); if(box) maxPages=Math.max(maxPages, box.querySelectorAll('.sznpage').length); }
-  sznHoldSec=Math.min(32, Math.max(16, maxPages*8+4));
+  /* round-3 retime: seasons takes Luke's 13s long-group hold
+     (was maxPages*8+4, 20s at 2 pages); the 8s flip still lands
+     page 2 inside the hold at the current page count */
+  sznHoldSec=13;
   if(sznTimer) clearInterval(sznTimer);
   sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, 8000); }
 function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; } }
