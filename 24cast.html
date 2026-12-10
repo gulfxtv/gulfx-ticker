@@ -60,6 +60,9 @@
   #fcmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
   #fcmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
   #fcvalid { position:absolute; left:0; bottom:0; z-index:6; padding:12px 20px 14px; background:rgba(4,12,24,.85); pointer-events:none; min-width:440px; }
+  /* dry-hour chip: shown when the GFS frame carries no precip >= 5 dBZ,
+     so a genuinely clear hour reads as DRY, never as a broken/blank map */
+  #fcdry { position:absolute; top:96px; left:50%; transform:translateX(-50%); z-index:6; display:none; font-size:24px; font-weight:800; letter-spacing:3px; color:#eaf4ff; background:rgba(4,12,24,.78); border:1.5px solid rgba(245,185,33,.65); border-radius:999px; padding:10px 26px; pointer-events:none; white-space:nowrap; }
   #fcvalid .fvrow { display:flex; align-items:baseline; gap:16px; }
   #fcvalidlab { font-size:30px; font-weight:800; letter-spacing:2px; color:#f5b921; }
   #fccyc { font-size:17px; letter-spacing:1px; color:#9fc2e8; }
@@ -246,7 +249,10 @@
   .hb-v { filter:drop-shadow(0 0 6px rgba(168,85,247,.95)); }
   /* mardi gras scene */
   #mgwrap { padding:90px 40px 24px; height:100%; background:radial-gradient(820px 500px at 12% -5%, rgba(124,58,237,.30), transparent 60%), radial-gradient(720px 430px at 92% 105%, rgba(245,185,33,.13), transparent 55%), linear-gradient(165deg,#170b2e,#0a0f24 75%); display:flex; flex-direction:column; gap:14px; position:relative; }
-  #mgwrap > *:not(.motif) { position:relative; z-index:1; }
+  #mgwrap > *:not(.motif):not(#mgbeads) { position:relative; z-index:1; }
+  /* bead-throw canvas: z-index 0 inside #mgwrap — behind the board
+     panels, light string and 3D map (all z-index 1) by construction */
+  #mgbeads { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
   #mgtitle { font-size:48px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1; }
   #mgsub { font-size:25px; color:#d8b4fe; margin-top:6px; }
   #mgcols { display:flex; gap:22px; flex:1; min-height:0; }
@@ -1360,6 +1366,7 @@
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
         <div class="rcredit">NOAA GFS via NOMADS &middot; Simulated reflectivity — a forecast, not observed radar</div>
         <div id="fcmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
+        <div id="fcdry">NO PRECIPITATION EXPECTED THIS HOUR</div>
         <div id="fcvalid"><div class="fvrow"><span id="fcvalidlab">LOADING MODEL…</span><span id="fccyc"></span></div><div id="fcvalidfull"></div><div id="fcbar"><div id="fcfill"></div></div></div>
       </div>
       <div class="scene" id="scene-happenings">
@@ -1368,7 +1375,7 @@
       </div>
       <div class="scene" id="scene-mardigras">
         <div class="tag">MARDI GRAS 2027 <b>&bull; COAST PARADE GUIDE</b></div>
-        <div id="mgwrap"><svg class="motif" style="right:6px;top:56px;width:340px;opacity:.15" viewBox="0 0 400 400"><circle cx="120" cy="120" r="34" fill="#a855f7"/><circle cx="200" cy="90" r="34" fill="#22c55e"/><circle cx="280" cy="120" r="34" fill="#f5b921"/><path d="M60 200 q140 90 280 0" fill="none" stroke="#d8b4fe" stroke-width="7"/><circle cx="90" cy="222" r="15" fill="#f5b921"/><circle cx="150" cy="248" r="15" fill="#a855f7"/><circle cx="210" cy="252" r="15" fill="#22c55e"/><circle cx="270" cy="240" r="15" fill="#f5b921"/><circle cx="325" cy="216" r="15" fill="#a855f7"/></svg>
+        <div id="mgwrap"><canvas id="mgbeads" width="1400" height="896" aria-hidden="true"></canvas><svg class="motif" style="right:6px;top:56px;width:340px;opacity:.15" viewBox="0 0 400 400"><circle cx="120" cy="120" r="34" fill="#a855f7"/><circle cx="200" cy="90" r="34" fill="#22c55e"/><circle cx="280" cy="120" r="34" fill="#f5b921"/><path d="M60 200 q140 90 280 0" fill="none" stroke="#d8b4fe" stroke-width="7"/><circle cx="90" cy="222" r="15" fill="#f5b921"/><circle cx="150" cy="248" r="15" fill="#a855f7"/><circle cx="210" cy="252" r="15" fill="#22c55e"/><circle cx="270" cy="240" r="15" fill="#f5b921"/><circle cx="325" cy="216" r="15" fill="#a855f7"/></svg>
           <svg class="motif" id="mglights" style="left:40px;top:10px;width:calc(100% - 80px);height:62px;opacity:.97" viewBox="0 0 1340 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q340 58 670 14 Q1000 58 1336 6" fill="none" stroke="#e8f2ff" stroke-opacity=".5" stroke-width="2.5"/><circle cx="4" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><circle cx="1336" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><g class="hdrop" style="animation-delay:-0.00s"><path d="M80 19v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="80" cy="39" r="7" fill="#22c55e" style="animation-delay:-0.00s"/></g><g class="hdrop" style="animation-delay:-0.30s"><path d="M170 25v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="170" cy="45" r="7" fill="#a855f7" style="animation-delay:-0.17s"/></g><g class="hdrop" style="animation-delay:-0.60s"><path d="M262 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="262" cy="49" r="7" fill="#f5b921" style="animation-delay:-0.34s"/></g><g class="hdrop" style="animation-delay:-0.90s"><path d="M352 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="352" cy="46" r="7" fill="#22c55e" style="animation-delay:-0.51s"/></g><g class="hdrop" style="animation-delay:-1.20s"><path d="M444 20v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="444" cy="40" r="7" fill="#a855f7" style="animation-delay:-0.68s"/></g><g class="hdrop" style="animation-delay:-1.50s"><path d="M536 16v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="536" cy="36" r="7" fill="#f5b921" style="animation-delay:-0.85s"/></g><g class="hdrop" style="animation-delay:-1.80s"><path d="M628 15v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="628" cy="35" r="7" fill="#22c55e" style="animation-delay:-1.02s"/></g><g class="hdrop" style="animation-delay:-2.10s"><path d="M720 16v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="720" cy="36" r="7" fill="#a855f7" style="animation-delay:-1.19s"/></g><g class="hdrop" style="animation-delay:-2.40s"><path d="M812 20v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="812" cy="40" r="7" fill="#f5b921" style="animation-delay:-1.36s"/></g><g class="hdrop" style="animation-delay:-2.70s"><path d="M904 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="904" cy="46" r="7" fill="#22c55e" style="animation-delay:-1.53s"/></g><g class="hdrop" style="animation-delay:-3.00s"><path d="M996 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="996" cy="49" r="7" fill="#a855f7" style="animation-delay:-1.70s"/></g><g class="hdrop" style="animation-delay:-3.30s"><path d="M1088 25v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="1088" cy="45" r="7" fill="#f5b921" style="animation-delay:-1.87s"/></g><g class="hdrop" style="animation-delay:-3.60s"><path d="M1180 20v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="1180" cy="40" r="7" fill="#22c55e" style="animation-delay:-2.04s"/></g><g class="hdrop" style="animation-delay:-3.90s"><path d="M1268 17v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="1268" cy="37" r="7" fill="#a855f7" style="animation-delay:-2.21s"/></g></svg><div id="mghead"><div id="mgtitle">🎭 MARDI GRAS 2027</div><div id="mgsub">Fat Tuesday — February 9, 2027 • Mississippi Gulf Coast</div></div>
           <div id="mgcols"><div id="mgfeat"></div><div id="mglistwrap"></div></div>
           <div id="mgmaprow"><div id="mgmaplab"></div><div id="mgmap3d"></div><div id="mgmapcap"></div></div><div id="mgfoot">Dates &amp; routes as published by Coastal Mississippi, the City of Pascagoula &amp; the North Bay Area Mardi Gras Association &bull; Closures &amp; detours as published by the Cities of Biloxi, Ocean Springs &amp; Pascagoula</div>
@@ -4265,6 +4272,7 @@ function mgFlyStart(){
 function mgFlyStop(){ if(mgRAF){ cancelAnimationFrame(mgRAF); mgRAF=null; } }
 function mgEnter(){
   mgActive=true;
+  mgBeadsStart();
   /* feature the next route parade + the next camera treatment */
   const routes=MG_PARADES.filter(x=>x.routeGeo && x.routeGeo.length>2);
   if(routes.length){
@@ -4285,8 +4293,68 @@ function mgEnter(){
   if(mgMapReady) mgFlyStart();
 }
 function mgLeave(){
-  mgActive=false; mgFlyStop();
+  mgActive=false; mgFlyStop(); mgBeadsStop();
   if(mgBoardTimer){ clearInterval(mgBoardTimer); mgBoardTimer=null; }
+}
+/* MARDI GRAS BEAD THROWS (Luke, Dec 9): strands of green/purple/gold
+   beads arc through the BACKGROUND of the parade guide, like throws
+   coming over a barricade. The canvas sits at z-index 0 inside
+   #mgwrap — behind the board panels, the light string and the 3D
+   route map (all z-index 1) — so a strand can never cover text.
+   One throw every ~3–4.5s, ~2s of flight, never more than 2 aloft.
+   Runs only while the scene is on air (mgEnter/mgLeave). */
+const MG_BEAD_COLS=['#22c55e','#a855f7','#f5b921'];
+let mgBeadRaf=0, mgBeadSet=[], mgBeadNext=0;
+function mgBeadSpawn(now){
+  const W=1400, H=896, fromLeft=Math.random()<0.5;
+  const x0=fromLeft? 40+Math.random()*300 : W-40-Math.random()*300;
+  const x1=fromLeft? W-120-Math.random()*380 : 120+Math.random()*380;
+  mgBeadSet.push({ t0:now, T:2000+Math.random()*350, x0, x1,
+    y0:H+36, apex:70+Math.random()*130, off:Math.floor(Math.random()*3) });
+}
+function mgBeadPoint(s, u){
+  return { x: s.x0+(s.x1-s.x0)*u, y: s.y0-(s.y0-s.apex)*Math.sin(Math.PI*u) };
+}
+function mgBeadsTick(now){
+  mgBeadRaf=requestAnimationFrame(mgBeadsTick);
+  const cv=$('mgbeads'); if(!cv) return;
+  const ctx=cv.getContext('2d'); if(!ctx) return;
+  const W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  if(now>=mgBeadNext && mgBeadSet.length<2){ mgBeadSpawn(now); mgBeadNext=now+2900+Math.random()*1700; }
+  mgBeadSet=mgBeadSet.filter(s=> now-s.t0 < s.T+250);
+  for(const s of mgBeadSet){
+    const u=Math.min(1, Math.max(0,(now-s.t0)/s.T));
+    const head=mgBeadPoint(s, u);
+    const tail=mgBeadPoint(s, Math.max(0, u-0.13)); tail.y+=30*Math.sin(Math.PI*u)+8;
+    const sag=26+44*Math.sin(Math.PI*u);
+    const cx=(head.x+tail.x)/2, cy=(head.y+tail.y)/2+sag;
+    const alpha=0.88*Math.pow(Math.sin(Math.PI*u), 0.65);
+    const N=24;
+    for(let i=0;i<N;i++){
+      const t=i/(N-1), mt=1-t;
+      const x=mt*mt*tail.x + 2*mt*t*cx + t*t*head.x;
+      const y=mt*mt*tail.y + 2*mt*t*cy + t*t*head.y;
+      ctx.globalAlpha=alpha;
+      ctx.beginPath(); ctx.arc(x,y,6.4,0,6.2832);
+      ctx.fillStyle=MG_BEAD_COLS[(i+s.off)%3]; ctx.fill();
+      ctx.lineWidth=1.1; ctx.strokeStyle='rgba(0,0,0,.38)'; ctx.stroke();
+      ctx.globalAlpha=alpha*0.85;
+      ctx.beginPath(); ctx.arc(x-2.1,y-2.1,1.9,0,6.2832);
+      ctx.fillStyle='#ffffff'; ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function mgBeadsStart(){
+  if(mgBeadRaf) return;
+  mgBeadSet=[]; mgBeadNext=performance.now()+650;
+  mgBeadRaf=requestAnimationFrame(mgBeadsTick);
+}
+function mgBeadsStop(){
+  if(mgBeadRaf) cancelAnimationFrame(mgBeadRaf);
+  mgBeadRaf=0; mgBeadSet=[];
+  const cv=$('mgbeads'); if(cv){ const ctx=cv.getContext('2d'); if(ctx) ctx.clearRect(0,0,cv.width,cv.height); }
 }
 async function loadMardiGras(){
   try{ const j=await (await fetch('mardigras.json?t='+Date.now())).json();
@@ -4812,6 +4880,7 @@ function fcSetLabel(i){
   const lab=$('fcvalidlab'); if(lab) lab.textContent='VALID '+f.label;
   const full=$('fcvalidfull'); if(full) full.textContent=f.full;
   const fill=$('fcfill'); if(fill) fill.style.width=((i+1)/fcFrames.length*100)+'%';
+  const dry=$('fcdry'); if(dry) dry.style.display=(f.peak!==null && f.peak!==undefined && f.peak<5)?'block':'none';
 }
 function fcEnter(){ fcIdx=-1; fcDwellLeft=0; if(!fcFrames.length) loadFuturecast(); }
 async function loadFuturecast(){
@@ -4819,7 +4888,7 @@ async function loadFuturecast(){
     const j=await (await fetch('futurecast.json?t='+Date.now())).json();
     if(!j || !Array.isArray(j.frames) || j.frames.length<6) throw new Error('no frames');
     const v='?v='+encodeURIComponent(j.cycle||'');
-    const list=j.frames.map(f=>({ src:f.src+v, label:f.label_ct, full:f.label_ct_full }));
+    const list=j.frames.map(f=>({ src:f.src+v, label:f.label_ct, full:f.label_ct_full, peak:(typeof f.peak_dbz==='number'? f.peak_dbz : null) }));
     const cyc=$('fccyc'); if(cyc) cyc.textContent='GFS '+(j.cycle||'').slice(9)+' RUN · SIMULATED RADAR';
     let settled=0;
     list.forEach(o=>{ const im=new Image();
