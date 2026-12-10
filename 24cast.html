@@ -267,8 +267,8 @@
   #mgmap3d { flex:1; min-height:168px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   #mgfeat.withmap .mgf-name { font-size:34px; }
-  .mgmark { font-size:14px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:3px 9px; border-radius:8px; white-space:nowrap; pointer-events:none; }
-  .mgrow { display:flex; flex-direction:column; justify-content:center; gap:3px; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; flex:1 1 0; min-height:0; overflow:hidden; }
+  .mgmark { font-size:14px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:3px 9px; border-radius:8px; white-space:normal; max-width:132px; text-align:center; line-height:1.25; pointer-events:none; }
+  .mgrow { display:flex; flex-direction:column; justify-content:center; gap:3px; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; flex:1 1 auto; min-height:0; overflow:hidden; }
   .mgrowtop { display:flex; gap:16px; align-items:baseline; }
   .mgdet { font-size:19px; color:#cfe2f5; line-height:1.27; }
   .mgdet b { color:#f5b921; font-weight:800; letter-spacing:.5px; }
@@ -706,6 +706,14 @@
   .almcell .al { font-size:24px; letter-spacing:2px; color:#9fc2e8; font-weight:800; }
   .almcell .av { font-size:58px; font-weight:800; color:#fff; line-height:1.12; }
   .almcell .as { font-size:23px; color:#cfe2f5; }
+  /* almanac condition graphics (Luke, Dec 9): an icon + plain label for
+     each fact that carries REAL condition data — the record days' own
+     measured ACIS precipitation, the sun times, the computed moon phase.
+     Normals are 30-year averages with no condition: no icon, by design. */
+  .almcell .aic { display:flex; align-items:center; gap:12px; margin-top:10px; }
+  .almcell .aic .wxi { width:44px; height:44px; margin:0; flex:none; }
+  .almcell .aic .ail { font-size:22px; font-weight:700; color:#ffe9a8; letter-spacing:.4px; }
+  .almcell .aic .almoon { width:44px; height:44px; flex:none; display:block; }
   #almtitle { font-size:40px; font-weight:800; color:#fff; }
   #almtitle b { color:#f5b921; }
   #almfoot, #skyfoot { font-size:21px; color:#9fc2e8; }
@@ -3474,11 +3482,7 @@ function initMgMap(){
       paint:{ 'line-color':'#a855f7', 'line-width':5.5 } });
     for(const m of (MG_ROUTE.routeMarks||[])){
       const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
-      const span=(mgCalc.bounds[1][0]-mgCalc.bounds[0][0])||1;
-      const rx=(m.at[0]-mgCalc.bounds[0][0])/span;
-      const anchor= rx<0.30 ? 'bottom-left' : rx>0.70 ? 'bottom-right' : 'bottom';
-      const off= rx<0.30 ? [10,-8] : rx>0.70 ? [-10,-8] : [0,-8];
-      mgMarks.push(new maplibregl.Marker({ element:d, anchor, offset:off }).setLngLat(m.at).addTo(mgMap));
+      mgMarks.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-8] }).setLngLat(m.at).addTo(mgMap));
     }
     mgProfile=mgZoomProfile();
     if(mgProfile){ const f=mgProfile.prof[0];
