@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T11:46:06.942990+00:00",
+ "updated": "2026-12-10T12:15:32.663115+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
@@ -53,9 +53,19 @@
    "title": "Thursday\u2019s Forecast",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-10T11:29:15+00:00",
+   "published": "2026-12-10T11:57:07+00:00",
    "summary": "Thursday\u2019s Forecast",
    "url": "https://www.wlox.com/2026/12/10/thursdays-forecast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T11:56:08+00:00",
+   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
+   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
    "breaking": false,
    "marked": false
   },
@@ -66,6 +76,36 @@
    "published": "2026-12-10T10:22:27+00:00",
    "summary": "Authorities say an infant was found alive and unharmed in a bouncy chair near her parents\u2019 bodies at the scene of an alleged murder-suicide.",
    "url": "https://www.wlox.com/2026/12/10/infant-found-alive-bouncy-chair-near-parents-bodies-gruesome-scene-sheriff-says/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sneak peek: The Missing Fianc\u00e9e",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T12:00:00+00:00",
+   "summary": "ALL NEW: A newly engaged woman disappears on vacation. A shadowy figure dragging a suitcase becomes key to the case. \"48 Hours\" correspondent Natalie Morales reports Saturday, Dec. 12 at 10/9c on CBS and streaming on Paramount+.",
+   "url": "https://www.cbsnews.com/video/sneak-peek-the-missing-fiancee/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Wilmington library pushes back on Biden Presidential Center plan",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T11:55:27+00:00",
+   "summary": "The Wilmington Institute Free Library says it has not agreed to vacate its historic building, one day after Mayor John Carney announced that the site had been chosen for former President Joe Biden's presidential center.",
+   "url": "https://www.cbsnews.com/news/wilmington-institute-free-library-biden-center-pushback/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Crocodiles used to disappear gang victims found in \"torture center\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T11:44:54+00:00",
+   "summary": "Ecuador's defense ministry announced Wednesday that it had found about a dozen crocodiles believed to be used by a criminal gang to \"disappear\" their victims.",
+   "url": "https://www.cbsnews.com/news/crocodiles-used-disappear-victims-gang-ecuador-torture-center/",
    "breaking": false,
    "marked": false
   },
