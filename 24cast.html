@@ -77,9 +77,23 @@
   #scene-map { background:#071426; }
   #map3d { position:absolute; inset:0; background:#0a1e38; }
   /* always-on incident popup cards (TV: nobody clicks) */
+  /* traffic board — one city per visit, west to east (Luke, Dec 9) */
+  #tfbwrap { position:absolute; left:60px; right:60px; top:104px; bottom:64px; display:flex; flex-direction:column; }
+  #tfbcity { font-size:52px; font-weight:900; letter-spacing:2px; color:#fff; margin-bottom:16px; }
+  #tfbcity b { color:#f5b921; }
+  .tfbrow { background:rgba(5,12,22,.72); border-left:7px solid #f5b921; border-radius:10px; padding:13px 18px; margin-bottom:11px; }
+  .tfbrow .tfbh { font-size:26px; font-weight:800; color:#fff; }
+  .tfbrow .tfbw { font-size:22px; color:#cfe2f5; margin-top:3px; line-height:1.35; }
+  #tfbfoot { margin-top:auto; font-size:19px; color:#8fb8e8; }
   #incpops { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
   .incpop { position:absolute; left:0; top:0; width:302px; pointer-events:none; background:rgba(5,12,22,.88); border-radius:10px; padding:8px 12px 9px;
             box-shadow:0 6px 22px rgba(0,0,0,.55); will-change:transform; }
+  /* pointer tail (Luke, Dec 9): callout tail on the card, its tip
+     landing on the incident point (left offset via --tx); cards that
+     flip below their point carry .below and the tail sits on top */
+  .incpop::after { content:''; position:absolute; left:var(--tx,50%); bottom:-11px; transform:translateX(-50%);
+    width:0; height:0; border:11px solid transparent; border-top:12px solid rgba(5,12,22,.88); border-bottom:0; }
+  .incpop.below::after { bottom:auto; top:-11px; border-top:0; border-bottom:12px solid rgba(5,12,22,.88); }
   .incpop .ip-head { font-size:19px; font-weight:800; letter-spacing:1px; color:#fff; white-space:normal; line-height:1.15;
                      border-left:5px solid #f5b921; padding-left:9px; }
   .incpop .ip-what { font-size:17px; color:#cfe2f5; margin-top:4px; padding-left:14px; line-height:1.3; }
@@ -188,7 +202,7 @@
   .camcell .camlab small { display:block; font-size:19px; font-weight:600; color:#9fc2e8; }
   #camfoot { font-size:20px; color:#9fc2e8; text-align:center; }
   /* happenings scene */
-  #hapwrap { padding:96px 40px 32px; height:100%; background:radial-gradient(900px 520px at 85% -5%, rgba(168,85,247,.20), transparent 60%), radial-gradient(700px 420px at 5% 110%, rgba(245,185,33,.10), transparent 55%), linear-gradient(165deg,#1b1035,#0a0f24 72%); display:flex; flex-direction:column; gap:14px; }
+  #hapwrap { padding:150px 40px 32px; height:100%; background:radial-gradient(900px 520px at 85% -5%, rgba(168,85,247,.20), transparent 60%), radial-gradient(700px 420px at 5% 110%, rgba(245,185,33,.10), transparent 55%), linear-gradient(165deg,#1b1035,#0a0f24 72%); display:flex; flex-direction:column; gap:14px; }
   .hap { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-left:6px solid #7fe2a0; border-radius:12px;
          padding:16px 24px; display:flex; gap:24px; align-items:center; }
   .hap .hd { min-width:170px; }
@@ -203,6 +217,21 @@
   .happage.on { opacity:1; }
   .happage .hap { flex:1 1 0; }
   .hapg { font-size:18px; letter-spacing:3px; color:#d8b4fe; font-weight:800; }
+  /* happenings Christmas light string (Luke, Dec 9): the fixture gets
+     its own band below the scene tag and above the cards, inset from
+     both frame edges, so the WHOLE string is inside the frame (the old
+     motif ran edge-to-edge across the top and clipped). Bulbs twinkle
+     in a staggered chase and sway from their drops — dancing lights. */
+  #haplights { overflow:visible; }
+  .hdrop { transform-box:fill-box; transform-origin:50% 0; animation:hswing 2.8s ease-in-out infinite alternate; }
+  @keyframes hswing { from { transform:rotate(-2.4deg); } to { transform:rotate(2.4deg); } }
+  .hbulb { animation:htwk 1.5s ease-in-out infinite; }
+  @keyframes htwk { 0%,100% { opacity:.35; } 50% { opacity:1; } }
+  .hb-r { filter:drop-shadow(0 0 6px rgba(239,68,68,.95)); }
+  .hb-y { filter:drop-shadow(0 0 6px rgba(245,185,33,.95)); }
+  .hb-g { filter:drop-shadow(0 0 6px rgba(74,222,128,.95)); }
+  .hb-b { filter:drop-shadow(0 0 6px rgba(56,189,248,.95)); }
+  .hb-p { filter:drop-shadow(0 0 6px rgba(244,114,182,.95)); }
   /* mardi gras scene */
   #mgwrap { padding:90px 40px 24px; height:100%; background:radial-gradient(820px 500px at 12% -5%, rgba(124,58,237,.30), transparent 60%), radial-gradient(720px 430px at 92% 105%, rgba(245,185,33,.13), transparent 55%), linear-gradient(165deg,#170b2e,#0a0f24 75%); display:flex; flex-direction:column; gap:14px; position:relative; }
   #mgwrap > *:not(.motif) { position:relative; z-index:1; }
@@ -288,7 +317,7 @@
      up the sides. Warm stage colors chase around the frame while the
      top bulbs sway on their drops. Goofy, but tidy: one bulb size,
      even spacing, frame inset 34px so nothing clips at the edges. */
-  #cdstage { position:absolute; inset:34px 38px; z-index:1; pointer-events:none; }
+  #cdstage { position:absolute; inset:34px 38px; z-index:3; pointer-events:none; }
   #cdstage::before, #cdstage::after { content:""; position:absolute; top:0; bottom:0; width:3px; border-radius:2px;
     background:linear-gradient(180deg, rgba(245,185,33,0), rgba(245,185,33,.45) 10%, rgba(245,185,33,.45) 90%, rgba(245,185,33,0)); }
   #cdstage::before { left:0; } #cdstage::after { right:0; }
@@ -432,8 +461,8 @@
   .flb-row { padding:14px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
   .flb-row:last-child { border-bottom:none; }
   .flb-apt { display:flex; align-items:baseline; gap:18px; min-width:0; }
-  .flb-code { font-size:56px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; }
-  .flb-city { font-size:23px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .flb-code { font-size:56px; font-weight:800; color:#fff; letter-spacing:3px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
+  .flb-city { font-size:23px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
   .flb-pill { justify-self:start; font-size:23px; font-weight:800; letter-spacing:1.5px; padding:9px 20px; border-radius:999px; white-space:nowrap; }
   .flb-pill.ok { color:#052e10; background:#4ade80; }
   .flb-pill.delay { color:#330b0b; background:#f87171; }
@@ -553,7 +582,7 @@
      a centre seam; on paint the tile flips in (rotateX) with a
      per-character stagger while the glyph scrambles through the
      alphabet and locks in left-to-right (see flapify()). */
-  .flch { display:inline-block; position:relative; padding:0 .07em; margin:0 .018em;
+  .flch { display:inline-block; position:relative; padding:0 .045em; margin:0 .012em;
           background:linear-gradient(180deg,#1a2c46 0%,#0e1c30 49%,#04090f 50%,#122239 100%);
           border-radius:4px; box-shadow:inset 0 0 0 1px rgba(159,194,232,.25), 0 2px 5px rgba(0,0,0,.45);
           transform-origin:50% 50%; backface-visibility:hidden; }
@@ -563,6 +592,8 @@
                       78% { transform:rotateX(-6deg); }
                       100% { transform:rotateX(0deg); filter:brightness(1); } }
   .flch-sp { display:inline-block; width:.32em; }
+  .flb-pill.flipping { animation:flpillflip .55s cubic-bezier(.3,.7,.4,1) both; transform-origin:50% 50%; }
+  @keyframes flpillflip { 0% { transform:rotateX(-88deg); } 60% { transform:rotateX(14deg); } 100% { transform:rotateX(0deg); } }
   #flpageind { color:#f5b921; font-weight:800; letter-spacing:1px; }
   #flplane { position:absolute; top:660px; left:-90px; font-size:44px; opacity:0; z-index:3; pointer-events:none; animation:fltakeoff 17s ease-in infinite; }
   @keyframes fltakeoff { 0% { left:-90px; top:660px; opacity:0; transform:rotate(-6deg); } 5% { opacity:.85; } 26% { left:104%; top:110px; opacity:.85; transform:rotate(-17deg); } 27%,100% { left:104%; top:110px; opacity:0; } }
@@ -975,7 +1006,7 @@
       </div>
       <div class="scene" id="scene-happenings">
         <div class="tag">COAST HAPPENINGS <b>&bull; LOCAL EVENTS</b></div>
-        <div id="hapwrap"><svg class="motif" style="left:0;top:60px;width:100%;height:130px;opacity:.38" viewBox="0 0 1400 130" preserveAspectRatio="none"><path d="M0 18 Q350 84 700 26 T1400 20" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/><g stroke="#ffffff" stroke-opacity=".3" stroke-width="2"><path d="M120 34v20M300 52v20M480 44v20M660 34v20M840 36v20M1020 44v20M1200 34v20"/></g><g><circle cx="120" cy="66" r="11" fill="#f5b921"/><circle cx="300" cy="84" r="11" fill="#f472b6"/><circle cx="480" cy="76" r="11" fill="#38bdf8"/><circle cx="660" cy="66" r="11" fill="#4ade80"/><circle cx="840" cy="68" r="11" fill="#f5b921"/><circle cx="1020" cy="76" r="11" fill="#f472b6"/><circle cx="1200" cy="66" r="11" fill="#38bdf8"/></g></svg><div id="happages"><div class="happage on" id="happage1"></div><div class="happage" id="happage2"></div></div></div>
+        <div id="hapwrap"><svg class="motif" id="haplights" style="left:30px;top:82px;width:calc(100% - 60px);height:64px;opacity:.95" viewBox="0 0 1340 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q340 58 670 14 Q1000 58 1336 6" fill="none" stroke="#e8f2ff" stroke-opacity=".5" stroke-width="2.5"/><circle cx="4" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><circle cx="1336" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><g class="hdrop" style="animation-delay:-0.00s"><path d="M80 19v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-r" cx="80" cy="39" r="7" fill="#ef4444" style="animation-delay:-0.00s"/></g><g class="hdrop" style="animation-delay:-0.35s"><path d="M214 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="214" cy="46" r="7" fill="#f5b921" style="animation-delay:-0.17s"/></g><g class="hdrop" style="animation-delay:-0.70s"><path d="M348 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="348" cy="49" r="7" fill="#4ade80" style="animation-delay:-0.34s"/></g><g class="hdrop" style="animation-delay:-1.05s"><path d="M482 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-b" cx="482" cy="46" r="7" fill="#38bdf8" style="animation-delay:-0.51s"/></g><g class="hdrop" style="animation-delay:-1.40s"><path d="M616 17v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-p" cx="616" cy="37" r="7" fill="#f472b6" style="animation-delay:-0.68s"/></g><g class="hdrop" style="animation-delay:-1.75s"><path d="M724 17v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-r" cx="724" cy="37" r="7" fill="#ef4444" style="animation-delay:-0.85s"/></g><g class="hdrop" style="animation-delay:-2.10s"><path d="M858 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="858" cy="46" r="7" fill="#f5b921" style="animation-delay:-1.02s"/></g><g class="hdrop" style="animation-delay:-2.45s"><path d="M992 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="992" cy="49" r="7" fill="#4ade80" style="animation-delay:-1.19s"/></g><g class="hdrop" style="animation-delay:-2.80s"><path d="M1126 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-b" cx="1126" cy="46" r="7" fill="#38bdf8" style="animation-delay:-1.36s"/></g><g class="hdrop" style="animation-delay:-3.15s"><path d="M1260 19v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-p" cx="1260" cy="39" r="7" fill="#f472b6" style="animation-delay:-1.53s"/></g></svg><div id="happages"><div class="happage on" id="happage1"></div><div class="happage" id="happage2"></div></div></div>
       </div>
       <div class="scene" id="scene-mardigras">
         <div class="tag">MARDI GRAS 2027 <b>&bull; COAST PARADE GUIDE</b></div>
@@ -1056,6 +1087,11 @@
         <div id="morechip"></div>
         <div id="incbig"></div>
         <div id="flowchip"><b>TRAFFIC — INCIDENT IMPACT</b><span><span class="fdot" style="background:#22c55e"></span> Clear</span><span><span class="fdot" style="background:#f5b921"></span> Incident</span><span><span class="fdot" style="background:#ef4444"></span> Closure / Major</span></div>
+      </div>
+      <div class="scene" id="scene-tfboard">
+        <div class="tag">TRAFFIC BOARD <b>&bull; ONE CITY AT A TIME &mdash; WEST TO EAST</b></div>
+        <div id="tfbwrap"><div id="tfbcity">&mdash;</div><div id="tfbrows"></div>
+        <div id="tfbfoot">Live MDOT traffic &mdash; refreshed every 15 minutes. The board rotates city by city across visits; a city with no incidents is skipped.</div></div>
       </div>
       <div class="scene" id="scene-alert">
         <div id="alertwrap">
@@ -1289,7 +1325,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1345,7 +1381,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':13, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10 };
+  'scene-alert':10, 'scene-tfboard':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -1457,7 +1493,9 @@ function showScene(id){
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
+  if(id==='scene-cams'){ try{ initMap(); }catch(e){} } /* scene right before the map: keep it warm */
   if(id==='scene-map') mapEnter(); else mapLeave();
+  if(id==='scene-tfboard') tfbEnter();
   if(id==='scene-cams') camsEnter(); else camsLeave();
   if(id==='scene-mardigras') mgEnter(); else mgLeave();
   /* flexible scene lengths: the 3D map tour and the Mardi Gras route
@@ -2438,6 +2476,16 @@ function initMap(){
       layout:{ 'text-field':'⚠', 'text-size':14, 'text-allow-overlap':true }, paint:{ 'text-color':'#ffffff' } });
     refreshMapIncidents();
     if(mapActive) mapFly();
+    /* PREWARM (Luke, Dec 9): park the still-invisible map on this
+       rotation's first tour stop for a few seconds so its close-zoom
+       tiles cache, then back to the regional view. When the scene
+       airs, the map is already rendered \u2014 no blank/loading frame. */
+    setTimeout(()=>{ if(!mapActive && map3d && mapReady){ try{
+      const cs=tourCities();
+      const c=cs[(Math.max(0,tourPageCur)*MAP_TOUR_PAGE_SIZE) % cs.length] || cs[0];
+      if(c) map3d.jumpTo({ center:c.c, zoom:14.6, pitch:44 });
+      setTimeout(()=>{ if(!mapActive && map3d) map3d.jumpTo({ center:[-89.15,30.72], zoom:8.4, pitch:30 }); }, 2800);
+    }catch(e){} } }, 4000);
   });
 }
 let mapIncCount=0;
@@ -2540,17 +2588,24 @@ function positionIncPops(){
     const el=p.el, cw=el.offsetWidth||302, ch=el.offsetHeight||92;
     if(pt.x<-30 || pt.x>W+30 || pt.y<-30 || pt.y>H+30){ el.style.display='none'; continue; }
     el.style.display='block';
-    let x = pt.x > W-360 ? pt.x-16-cw : pt.x+16;
-    x=Math.max(8, Math.min(W-cw-8, x));
-    let y=Math.max(70, Math.min(H-ch-96, pt.y-ch/2));
+    /* callout anchoring: card centered ABOVE its point, tail tip on
+       the point; near the top edge the card flips below the point */
+    let below=false;
+    let x=Math.max(8, Math.min(W-cw-8, pt.x-cw/2));
+    let y=pt.y-ch-16;
+    if(y<70){ below=true; y=pt.y+16; }
+    y=Math.max(70, Math.min(H-ch-96, y));
+    const py=y;
     /* de-collision: nudge down (then right) until clear of placed cards */
     for(let tries=0; tries<10; tries++){
       const hit=placed.find(r=> x<r.x+r.w+6 && x+cw+6>r.x && y<r.y+r.h+6 && y+ch+6>r.y);
       if(!hit) break;
       const ny=hit.y+hit.h+8;
       if(ny+ch <= H-96){ y=ny; }
-      else { const nx=hit.x+hit.w+10; if(nx+cw <= W-8){ x=nx; y=Math.max(70, Math.min(H-ch-96, pt.y-ch/2)); } else break; }
+      else { const nx=hit.x+hit.w+10; if(nx+cw <= W-8){ x=nx; y=py; } else break; }
     }
+    el.classList.toggle('below', below);
+    el.style.setProperty('--tx', Math.max(16, Math.min(cw-16, pt.x-x))+'px');
     el.style.transform=`translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     placed.push({ x, y, w:cw, h:ch });
   }
@@ -2594,7 +2649,8 @@ async function corridorGeo(name, pts){
   let geo=pts;
   try{
     const u='https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p.join(',')).join(';')+'?overview=full&geometries=geojson&steps=false';
-    const r=await (await fetch(u)).json();
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(), 7000);
+    const r=await (await fetch(u, { signal:ctl.signal })).json(); clearTimeout(to);
     if(r && r.code==='Ok' && r.routes && r.routes[0]) geo=r.routes[0].geometry.coordinates;
   }catch(e){}
   FLOW_CACHE[key]=geo; return geo;
@@ -2612,7 +2668,13 @@ async function buildFlow(alerts){
   const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon, road:(((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||''),
     sev:(a.impact==='Closed'||a.impact==='High'||/clos|blocked|shut/i.test((a.title||'')+' '+(a.detail||''))) ? 'red' : 'yellow' }));
   const feats=[];
-  for(const hw of HIGHWAYS){
+  const src=map3d.getSource('flow'); if(!src) return;
+  /* PROGRESSIVE (Luke, Dec 9): each corridor is drawn the moment its
+     own route lands, and routes build in parallel with a 7s timeout
+     apiece. The old build waited for ALL 19 routes before drawing
+     anything, so one stalled OSRM request blanked the ENTIRE
+     corridor overlay \u2014 I-10 included \u2014 for the whole visit. */
+  await Promise.all(HIGHWAYS.map(async hw=>{
     const geo=await corridorGeo(hw.name, hw.via);
     for(let i=0;i<hw.via.length-1;i++){
       const mx=(hw.via[i][0]+hw.via[i+1][0])/2, my=(hw.via[i][1]+hw.via[i+1][1])/2;
@@ -2620,8 +2682,8 @@ async function buildFlow(alerts){
       for(const a of incs){ if(a.road===hw.name && Math.abs(a.lon-mx)<0.10 && Math.abs(a.lat-my)<0.10){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
       feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, hw.via[i], hw.via[i+1]) }, properties:{ sev, name:hw.name } });
     }
-  }
-  const src=map3d.getSource('flow'); if(src) src.setData({ type:'FeatureCollection', features:feats });
+    try{ src.setData({ type:'FeatureCollection', features:feats }); }catch(e){}
+  }));
 }
 /* wide regional leg — every 4th leg zooms out to all of south
    Mississippi with incident pins pulsing; held ~12s, then the tour
@@ -2779,8 +2841,9 @@ function mapFly(){
   tourPageCur=p % tourPageCount();
   try{ localStorage.setItem('cc24_map_tour_page', String((tourPageCur+1) % tourPageCount())); }catch(e){}
   tourIdx=0; tourCurrentKey=''; buildTourPlan();
-  const l0=tourPlan[0];
-  if(l0 && l0.type==='incident' && map3d) map3d.jumpTo({ center:[l0.a.lon, l0.a.lat], zoom:14.8, pitch:46, bearing:0 });
+  /* NO jumpTo (Luke, Dec 9): the first leg glides in from wherever
+     the warm map is parked. The whole tour is one continuous eased
+     motion \u2014 stop-to-stop teleports \u201Cwill make people seasick.\u201D */
   runTourLeg(); }
 function runTourLeg(){
   if(!mapActive || !map3d || !mapReady) return;
@@ -2790,8 +2853,8 @@ function runTourLeg(){
   hideIncBig();
   if(leg.type==='regional'){
     mapRegional=true; mapCenter=[-89.15,30.72];
-    map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:6500, essential:true });
-    scheduleSwing(6800, 3800); startPulse();
+    map3d.flyTo({ center:[-89.15,30.72], zoom:8.4, pitch:30, bearing:0, duration:6800, essential:true });
+    startPulse();
     const n=(MAP_ALERTS||[]).length;
     $('maplabel').innerHTML = n>0
       ? `REGIONAL TRAFFIC <b>\u2022 ${n} ACTIVE INCIDENT${n===1?'':'S'} \u2022 THE TOUR STOPS AT EACH ONE</b>`
@@ -2803,22 +2866,21 @@ function runTourLeg(){
     $('maplabel').innerHTML=leg.h.name + (leg.n
       ? ` <b>\u2022 ${leg.n} ACTIVE INCIDENT${leg.n===1?'':'S'} NEARBY</b>`
       : ' <b>\u2022 NO ACTIVE INCIDENTS \u2014 ROADS CLEAR</b>');
-    map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:Math.min(leg.h.pitch, 44), bearing:0, duration:5200, essential:true });
-    scheduleSwing(5400, 2400);
+    map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:Math.min(leg.h.pitch, 44), bearing:0, duration:6600, essential:true });
   } else {
     stopPulse(); mapRegional=false; mapCenter=[leg.a.lon, leg.a.lat];
     try{ updateIncPopups(); }catch(e){}
     const L=incidentLabel(leg.a);
     $('maplabel').innerHTML='\u26A0 '+escW(expandText(L.head));
-    map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:46, bearing:0, duration:4600, essential:true });
-    scheduleSwing(4900, 1100);
+    const flyMs=Math.min(8400, Math.max(5200, Math.round(leg.ms*0.55)));
+    map3d.flyTo({ center:[leg.a.lon, leg.a.lat], zoom:14.8, pitch:46, bearing:0, duration:flyMs, essential:true });
     const upto=tourPlan.slice(0, tourPlan.indexOf(leg)+1).filter(x=>x.type==='incident').length;
     const tot=tourPlan.filter(x=>x.type==='incident').length;
-    incBigTimer=setTimeout(()=>{ if(mapActive) showIncBig(leg.a, upto, tot); }, 4300);
+    incBigTimer=setTimeout(()=>{ if(mapActive) showIncBig(leg.a, upto, tot); }, Math.max(600, flyMs-500));
   }
   mapTimer=setTimeout(runTourLeg, leg.ms);
 }
-setTimeout(()=>{ try{ initMap(); }catch(e){} }, 4000);
+setTimeout(()=>{ try{ initMap(); }catch(e){} }, 1500);
 function mapEnter(){
   mapActive=true; initMap();
   if(!map3d) return;
@@ -2835,6 +2897,70 @@ function mapLeave(){
    STORM VIPER MODEL scene — viper-model.json (Gulfport location,
    today's entry; only fields the JSON actually carries are shown)
    ===================================================================== */
+/* =====================================================================
+   TRAFFIC BOARD \u2014 one city per visit (Luke, Dec 9, 7:39 PM): the
+   board used to read through every incident in a single visit. Now
+   each visit shows ONE city's incidents, walking WEST \u2192 EAST
+   (Bay St. Louis / Hancock first, then Long Beach, Pass Christian,
+   Gulfport, Biloxi, Ocean Springs, Pascagoula, then the northern
+   cities). The next-city pointer persists in localStorage
+   (cc24_tfb_city, same pattern as cc24_fc_city_idx) across visits
+   and reloads. A city with no current incidents is SKIPPED \u2014 the
+   board never burns a visit on an empty city while others have
+   incidents; if NO city has incidents, one all-clear board shows.
+   Incident text is the full incidentStory() \u2014 complete detail,
+   no caps (the Wire truncation-fix standard).
+   ===================================================================== */
+const TFB_CITIES=[
+  { name:'BAY ST. LOUIS', sub:'HANCOCK COUNTY', lat:30.31, lon:-89.33 },
+  { name:'LONG BEACH', sub:'HARRISON COUNTY', lat:30.3503, lon:-89.1524 },
+  { name:'PASS CHRISTIAN', sub:'HARRISON COUNTY', lat:30.3150, lon:-89.2475 },
+  { name:'GULFPORT', sub:'HARRISON COUNTY', lat:30.3674, lon:-89.0928 },
+  { name:'BILOXI', sub:'HARRISON COUNTY', lat:30.3960, lon:-88.8853 },
+  { name:'OCEAN SPRINGS', sub:'JACKSON COUNTY', lat:30.4113, lon:-88.8279 },
+  { name:'PASCAGOULA', sub:'JACKSON COUNTY', lat:30.3509, lon:-88.5565 },
+  { name:'POPLARVILLE', sub:'PEARL RIVER COUNTY', lat:30.8401, lon:-89.5342 },
+  { name:'PICAYUNE', sub:'PEARL RIVER COUNTY', lat:30.5255, lon:-89.6793 },
+  { name:'WIGGINS', sub:'STONE COUNTY', lat:30.8585, lon:-89.1359 },
+  { name:'HATTIESBURG', sub:'FORREST / LAMAR', lat:31.3271, lon:-89.2903 },
+  { name:'LUCEDALE', sub:'GEORGE COUNTY', lat:30.9252, lon:-88.8903 }
+];
+let tfbAlerts=null;
+async function tfbLoad(){
+  try{ const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
+    tfbAlerts=j.alerts||[]; }catch(e){ if(!tfbAlerts) tfbAlerts=[]; }
+}
+function tfbCityOf(a){ let bc=TFB_CITIES[0], bd=1e18;
+  for(const c of TFB_CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; bc=c; } } return bc; }
+function tfbEnter(){
+  playEnter('scene-tfboard');
+  const render=()=>{
+    const cityEl=$('tfbcity'), rowsEl=$('tfbrows'); if(!cityEl||!rowsEl) return;
+    const alerts=(tfbAlerts||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon));
+    const byCity=new Map(TFB_CITIES.map(c=>[c,[]]));
+    for(const a of alerts) byCity.get(tfbCityOf(a)).push(a);
+    if(!TFB_CITIES.some(c=>byCity.get(c).length)){
+      cityEl.innerHTML='ALL CLEAR <b>\u2022 NO ACTIVE INCIDENTS ON THE COAST</b>';
+      rowsEl.innerHTML='';
+      return;
+    }
+    let start=0;
+    try{ start=parseInt(localStorage.getItem('cc24_tfb_city')||'0',10); }catch(e){}
+    if(!isFinite(start)||start<0) start=0;
+    let chosen=null;
+    for(let k=0;k<TFB_CITIES.length;k++){
+      const c=TFB_CITIES[(start+k)%TFB_CITIES.length];
+      if(byCity.get(c).length){ chosen=c; break; }
+    }
+    try{ localStorage.setItem('cc24_tfb_city', String((TFB_CITIES.indexOf(chosen)+1)%TFB_CITIES.length)); }catch(e){}
+    const mine=byCity.get(chosen).slice().sort((x,y)=> sevRankOf(x)-sevRankOf(y) || x.lon-y.lon);
+    cityEl.innerHTML=escW(chosen.name)+' <b>\u2022 '+escW(chosen.sub)+'</b>';
+    rowsEl.innerHTML=mine.map(a=>{ const L=incidentLabel(a);
+      return `<div class="tfbrow" style="border-left-color:${L.sev}"><div class="tfbh">${escW(expandText(L.head))}</div><div class="tfbw">${escW(incidentStory(a))}</div></div>`; }).join('');
+  };
+  if(tfbAlerts===null){ tfbLoad().then(render); } else { render(); tfbLoad(); }
+}
+tfbLoad(); setInterval(tfbLoad, 900000);
 async function loadModel(){
   try{
     const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/viper-model.json?t='+Date.now())).json();
@@ -3571,6 +3697,21 @@ function flapify(el, text, rowIdx){
   },40);
   flFlapTimers.push(iv);
 }
+function flapifyPlain(el, text, rowIdx){
+  if(!el) return;
+  const final=String(text||'');
+  const t0=Date.now()+(rowIdx||0)*110;
+  const iv=setInterval(()=>{
+    const elap=Date.now()-t0; let all=true; let out='';
+    for(let i=0;i<final.length;i++){
+      if(final[i]===' '){ out+=' '; continue; }
+      if(elap>=i*38+240) out+=final[i];
+      else { all=false; out+=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } }
+    el.textContent=out;
+    if(all){ clearInterval(iv); el.textContent=final; }
+  },40);
+  flFlapTimers.push(iv);
+}
 function paintFlights(){
   const list=FL_LIST; if(!list.length) return;
   const pages=Math.max(1, Math.ceil(list.length/FL_PAGE_SIZE));
@@ -3585,8 +3726,10 @@ function paintFlights(){
     }).join('');
     slice.forEach((a,i)=>{ const row=$('flrows').children[i]; if(!row) return;
       flapify(row.querySelector('.flb-code'), a.code, i);
-      flapify(row.querySelector('.flb-city'), a.city||'', i);
-      flapify(row.querySelector('.flb-pill'), flStatus(a).label, i);
+      flapifyPlain(row.querySelector('.flb-city'), a.city||'', i);
+      const pill=row.querySelector('.flb-pill');
+      flapifyPlain(pill, flStatus(a).label, i);
+      if(pill){ pill.classList.remove('flipping'); void pill.offsetWidth; pill.classList.add('flipping'); }
     });
     $('flsrows').innerHTML=slice.map(a=>{
       const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
@@ -3745,7 +3888,7 @@ function radarLoop(imgId, bbox, W, H, opts){
   /* crossfade between frames: a twin layer fades in over the current
      one (frames are preloaded by build(), so the swap never waits on
      the network) — no jump cuts */
-  let twin=null, twinFront=false, swapToken=0;
+  let twin=null, twinFront=false, swapToken=0, pending=0;
   if(opts.fade) el.style.transition='opacity '+opts.fade+'ms ease';
   function install(list){
     /* list: [{t, src}] sorted oldest→newest. Keep the playhead on the
@@ -3762,6 +3905,11 @@ function radarLoop(imgId, bbox, W, H, opts){
   setInterval(()=>{
     if(frames.length<2) return;
     if(dwellLeft>0){ dwellLeft--; return; }
+    if(pending){ /* a fade is waiting on a slow-decoding frame: hold
+       this beat instead of retargeting the VISIBLE layer (retargeting
+       hard-cuts it mid-frame — the other half of the old jumpiness);
+       give up after 3 beats and move on */
+      if(++pending>3){ pending=0; swapToken++; } else return; }
     const next=(idx+1)%frames.length, src=frames[next];
     if(!twin){ twin=el.cloneNode(); twin.removeAttribute('id'); twin.style.opacity='0';
       if(opts.fade) twin.style.transition='opacity '+opts.fade+'ms ease';
@@ -3769,7 +3917,7 @@ function radarLoop(imgId, bbox, W, H, opts){
     const showEl=twinFront?el:twin, hideEl=twinFront?twin:el;
     const tok=++swapToken;
     showEl.src=src;
-    const swap=()=>{ if(tok!==swapToken) return;
+    const swap=()=>{ if(tok!==swapToken) return; pending=0;
       showEl.style.opacity='1'; hideEl.style.opacity='0'; twinFront=!twinFront;
       idx=next; curT=frameTimes[next]||curT;
       /* pause briefly on the newest frame before wrapping — a radar
@@ -3778,7 +3926,7 @@ function radarLoop(imgId, bbox, W, H, opts){
     /* fade only once the incoming frame is actually decoded — fading
        toward an undecoded layer flashes blank and reads as a jump */
     if(showEl.complete && showEl.naturalWidth>0) swap();
-    else { showEl.onload=swap; showEl.onerror=()=>{ if(tok===swapToken){ idx=next; curT=frameTimes[next]||curT; } }; }
+    else { pending=1; showEl.onload=swap; showEl.onerror=()=>{ if(tok===swapToken){ pending=0; idx=next; curT=frameTimes[next]||curT; } }; }
   }, opts.ms);
   function useFallback(){
     const layers=['nexrad-n0q-m50m','nexrad-n0q-m45m','nexrad-n0q-m40m','nexrad-n0q-m35m','nexrad-n0q-m30m',
@@ -3794,16 +3942,16 @@ function radarLoop(imgId, bbox, W, H, opts){
     const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
     base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%opts.step));
     if(!frames.length){ el.src=mrmsURL(bbox, base, W, H); curT=base.getTime(); }
-    const loaded=[]; let settled=0, done=false;
-    const finish=()=>{ if(done) return; done=true;
-      if(loaded.length>=3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
+    const loaded=[]; let settled=0, installed=false; const t0=Date.now();
+    const finish=()=>{ if(installed || loaded.length<3) return; installed=true;
+      install(loaded.slice().sort((a,b)=>a.t-b.t)); };
     for(let k=opts.n-1;k>=0;k--){ const t=new Date(base.getTime()-k*opts.step*60000); const im=new Image();
       im.onload=()=>{ loaded.push({ t:t.getTime(), src:im.src }); settled++;
-        if(opts.atomic){ if(settled>=opts.n) finish(); }
+        if(opts.atomic){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
         else if(loaded.length>=3) install(loaded.slice().sort((a,b)=>a.t-b.t)); };
-      im.onerror=()=>{ settled++; if(opts.atomic && settled>=opts.n) finish(); };
+      im.onerror=()=>{ settled++; if(opts.atomic && (settled>=opts.n || Date.now()-t0>12000)) finish(); };
       im.src=mrmsURL(bbox, t, W, H); }
-    if(opts.atomic) setTimeout(finish, 15000);
+    if(opts.atomic){ setTimeout(finish, 15000); setTimeout(finish, 30000); }
     setTimeout(()=>{ if(frames.length<3) useFallback(); }, 12000);
   }
   build(); setInterval(build, 300000);
