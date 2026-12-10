@@ -364,6 +364,29 @@
   #alertarea { font-size:38px; color:#ffd9d4; }
   #alerthead { font-size:33px; color:#fff; line-height:1.45; max-width:1180px; margin-top:26px; }
   #alertuntil { margin-top:30px; font-size:25px; letter-spacing:2px; color:#ffb3ab; text-transform:uppercase; }
+  /* breaking news scene — joins the rotation ONLY while a fresh
+     (<3h) breaking item exists in breaking.json (update_breaking.py).
+     Red banner treatment, deliberately louder than the weather alert
+     scene: full-width flashing band + oversized headline. */
+  #scene-breaking { background:linear-gradient(170deg,#7a0d08,#3d0503 70%); }
+  #bkwrap { height:100%; display:flex; flex-direction:column; padding:64px 84px 54px; }
+  #bkband { background:#e0231a; color:#fff; font-size:44px; font-weight:900; letter-spacing:8px;
+            text-align:center; padding:16px 10px 19px; border-radius:10px; text-transform:uppercase;
+            box-shadow:0 0 34px rgba(224,35,26,.55); animation:bkpulse 1.15s ease-in-out infinite; }
+  @keyframes bkpulse { 0%,100% { filter:brightness(1); } 50% { filter:brightness(1.45); } }
+  #bkbody { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #bkmeta { display:flex; align-items:center; gap:18px; margin-bottom:26px; }
+  #bkscope { background:#f5b921; color:#231a02; font-size:24px; font-weight:900; letter-spacing:3px;
+             padding:6px 18px 8px; border-radius:999px; text-transform:uppercase; }
+  #bksrc { font-size:27px; font-weight:700; letter-spacing:2px; color:#ffd9d4; text-transform:uppercase; }
+  #bkhead { font-size:64px; font-weight:800; color:#fff; line-height:1.14; }
+  #bksum { font-size:31px; color:#ffe3df; line-height:1.5; margin-top:28px; max-width:1240px; }
+  #bkfoot { display:flex; align-items:center; justify-content:space-between; margin-top:34px; }
+  #bktime { font-size:24px; letter-spacing:2px; color:#ffb3ab; text-transform:uppercase; }
+  #bkdots { display:flex; gap:10px; }
+  #bkdots i { width:15px; height:15px; border-radius:50%; background:rgba(255,255,255,.28); }
+  #bkdots i.on { background:#f5b921; }
+  #scene-breaking.play #bkbody { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
   /* forecast scene — ONE unified panel: grid + footer strip share a
      single background/border; the strip is the panel's footer,
      divided by a thin line only */
@@ -1225,6 +1248,17 @@
           <div id="alertuntil">—</div>
         </div>
       </div>
+      <div class="scene" id="scene-breaking">
+        <div id="bkwrap">
+          <div id="bkband">🔴 Breaking News</div>
+          <div id="bkbody">
+            <div id="bkmeta"><span id="bkscope">Local</span><span id="bksrc">—</span></div>
+            <div id="bkhead">—</div>
+            <div id="bksum"></div>
+          </div>
+          <div id="bkfoot"><span id="bktime"></span><span id="bkdots"></span></div>
+        </div>
+      </div>
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
@@ -1519,6 +1553,11 @@ function refreshRotScenes(){
      data stay in the page, dormant. TO RESTORE for hurricane
      season (June 1, 2027): delete the next line. */
   const _ev=list.indexOf('scene-evac'); if(_ev>=0) list.splice(_ev,1);
+  /* BREAKING NEWS gate: the scene joins the rotation (right after
+     the local radar) ONLY while breaking.json holds a breaking item
+     published within the last 3 hours — no fresh item, no scene,
+     so the channel never cries wolf with stale "breaking" news. */
+  if(freshBreaking().length) list.splice(list.indexOf('scene-radar')+1, 0, 'scene-breaking');
   if(ccGateOpen()){
     const add=[];
     if(ccFresh('morning')) add.push('scene-ccmorning');
@@ -1532,6 +1571,84 @@ async function loadCoastCheck(){
   refreshRotScenes();
 }
 loadCoastCheck(); setInterval(loadCoastCheck, 1800000);
+/* =====================================================================
+   BREAKING NEWS — fed by breaking.json (~/workspace/update_breaking.py,
+   local WLOX/WXXV/Mississippi Today/WJTV + national NPR/CBS RSS).
+   An item airs only while it is flagged breaking by the updater AND
+   published within the last 3 hours; the check runs client-side on
+   every gate pass, so an item ages out mid-rotation on its own.
+   Pages: local first, then national, newest first inside each scope,
+   max 3 — national volume can never push a local story off the scene.
+   ===================================================================== */
+let breakingData=null, breakingCrawlItems=[];
+const BK_MAX_AGE=3*3600000, BK_PAGE_MS=7000;
+function freshBreaking(){
+  if(!breakingData || !Array.isArray(breakingData.items)) return [];
+  const now=Date.now();
+  const fresh=breakingData.items.filter(a=>{
+    if(!a || !a.breaking) return false;
+    const t=Date.parse(a.published||'');
+    if(isNaN(t)) return false;
+    const age=now-t;
+    return age>-600000 && age<BK_MAX_AGE;
+  });
+  fresh.sort((x,y)=>{
+    const sx=x.scope==='local'?0:1, sy=y.scope==='local'?0:1;
+    if(sx!==sy) return sx-sy;
+    return Date.parse(y.published)-Date.parse(x.published);
+  });
+  return fresh.slice(0,3);
+}
+async function loadBreaking(){
+  try{
+    const j=await (await fetch('breaking.json?t='+Date.now())).json();
+    if(j && typeof j==='object') breakingData=j;
+  }catch(e){}
+  breakingCrawlItems=freshBreaking().map(a=>
+    '🔴 <b>BREAKING</b> — '+escW(a.title)+' ('+escW(a.source)+')');
+  refreshRotScenes();
+  loadWire();
+}
+loadBreaking(); setInterval(loadBreaking, 300000);
+let bkTimer=null, bkPage=0;
+function bkTimeStr(iso){
+  try{
+    const d=new Date(iso);
+    return d.toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'2-digit'})+' CT';
+  }catch(e){ return ''; }
+}
+function renderBreakingPage(){
+  const items=freshBreaking();
+  const sc=$('scene-breaking'); if(!sc) return;
+  if(!items.length){ breakingLeave(); return; }
+  const a=items[bkPage%items.length];
+  $('bkscope').textContent=a.scope==='national'?'National':'Local';
+  $('bksrc').textContent=a.source||'';
+  $('bkhead').textContent=a.title||'';
+  $('bksum').textContent=a.summary||'';
+  $('bktime').textContent='Published '+bkTimeStr(a.published);
+  $('bkdots').innerHTML=items.map((_,i)=>`<i class="${i===bkPage%items.length?'on':''}"></i>`).join('');
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+}
+function breakingEnter(){
+  breakingLeave();
+  const items=freshBreaking();
+  if(!items.length) return;
+  bkPage=0;
+  renderBreakingPage();
+  /* hold the scene for one full pass through its pages */
+  holdUntil=Date.now()+Math.max(13000, items.length*BK_PAGE_MS+1500);
+  if(items.length>1){
+    bkTimer=setInterval(()=>{
+      if(!$('scene-breaking').classList.contains('on')){ breakingLeave(); return; }
+      bkPage=(bkPage+1)%items.length;
+      renderBreakingPage();
+    }, BK_PAGE_MS);
+  }
+}
+function breakingLeave(){
+  if(bkTimer){ clearInterval(bkTimer); bkTimer=null; }
+}
 let rotIdx=1, alertAlt=false, alertVisit=0;
 /* per-scene hold seconds (see showScene) — RETIMED Dec 9 evening, round 3
    (Luke's final numbers: shorter slides 10s, longer slides 13s; he first
@@ -1549,7 +1666,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':13, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10, 'scene-tfboard':13 };
+  'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -1657,7 +1774,7 @@ function showScene(id){
     holdUntil=Date.now()+700;
     return;
   }
-  scenes.concat(CC_SCENES).concat(['scene-alert']).forEach(s=>$(s).classList.toggle('on', s===id));
+  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking']).forEach(s=>$(s).classList.toggle('on', s===id));
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
@@ -1707,6 +1824,7 @@ function showScene(id){
   else holdUntil=0;
   const _ri=rotScenes.indexOf(id); if(_ri>=0) rotIdx=_ri+1;
   if(id==='scene-sponsor') sponsorEnter(); else sponsorLeave();
+  if(id==='scene-breaking') breakingEnter(); else breakingLeave();
   if(id==='scene-history') renderHistory();
   if(id==='scene-countdown') tickCountdown();
 }
@@ -2264,7 +2382,7 @@ async function loadWire(){
   flightCrawlItems.forEach(t=>coast.push(escW(t)));
   (WIRE.messages||[]).filter(Boolean).forEach(m=>coast.push(escW(m)));
   blocks.push(...coast);
-  const items=[...alertItems, ...blocks];
+  const items=[...alertItems, ...breakingCrawlItems, ...blocks];
   if(items.length) crawlItems=items;
   if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
   else { $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
@@ -4204,8 +4322,10 @@ function ccEnter(ed){
 }
 /* =====================================================================
    RADAR — NOAA MRMS merged reflectivity (SeamlessHSR "lcref") via
-   Iowa State IEM's WMS archive (frames every 2 min; national steps
-   4 min x 10 frames, local steps 2 min x 20 frames for smoothness),
+   Iowa State IEM's WMS archive (frames every 2 min; both scenes
+   step 2 min x 20 frames for smoothness — national switched to the
+   local recipe Dec 9 after its progressive install scrambled the
+   frame order on air),
    stacked over an Esri dark basemap + reference labels
    rendered with the SAME EPSG:4326 bbox at the scene's native
    1400x896 — pixel registration, no zoom-crop, no upscale mush.
@@ -4228,6 +4348,12 @@ function n0qURL(bbox, layer, W, H){
 function radarLoop(imgId, bbox, W, H, opts){
   opts=Object.assign({ n:10, step:4, ms:700, fade:0, dwell:0, atomic:false }, opts||{});
   const el=$(imgId); let stack=[], frameTimes=[], idx=-1, curT=0, dwellLeft=0;
+  /* mrmsOK counts MRMS frames that have EVER loaded in this loop.
+     The NEXRAD fallback may only install when MRMS has produced
+     nothing at all — otherwise a slow MRMS build (big CONUS frames)
+     trips the 12s fallback check and n0q frames race the MRMS
+     stack for the scene (seen live Dec 9 on the national scene). */
+  let mrmsOK=0;
   /* ANIMATION STACK — every frame is a PRELOADED <img> element that
      joins the scene only after it has fully loaded; the player then
      does nothing but toggle opacity between loaded elements, and
@@ -4276,9 +4402,9 @@ function radarLoop(imgId, bbox, W, H, opts){
     const loaded=[];
     layers.forEach((L,i)=>{ const im=new Image();
       im.onload=()=>{ loaded.push({ t:i, img:im });
-        if(loaded.length>=3 && stack.length<3) install(loaded); };
+        if(loaded.length>=3 && stack.length<3 && !mrmsOK) install(loaded); };
       im.src=n0qURL(bbox, L, W, H); });
-    setTimeout(()=>{ if(stack.length<3 && loaded.length) install(loaded); }, 9000);
+    setTimeout(()=>{ if(stack.length<3 && loaded.length && !mrmsOK) install(loaded); }, 9000);
   }
   function build(){
     const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
@@ -4288,7 +4414,7 @@ function radarLoop(imgId, bbox, W, H, opts){
     const loaded=[]; let settled=0, installed=false, installedCount=0; const t0=Date.now();
     const finish=()=>{ if(installed || loaded.length<3) return; installed=true; installedCount=loaded.length; install(loaded); };
     for(let k=opts.n-1;k>=0;k--){ const t=new Date(base.getTime()-k*opts.step*60000); const im=new Image();
-      im.onload=()=>{ loaded.push({ t:t.getTime(), img:im }); settled++;
+      im.onload=()=>{ loaded.push({ t:t.getTime(), img:im }); settled++; mrmsOK++;
         if(opts.atomic){ if(!installed){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
           else if(loaded.length>installedCount){ installedCount=loaded.length; install(loaded); } }
         else if(loaded.length>=3) install(loaded); };
@@ -4308,7 +4434,16 @@ function radarLoop(imgId, bbox, W, H, opts){
    the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
   { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
-radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120);
+/* NATIONAL radar (Luke, Dec 9): same MRMS stack, same treatment as
+   the local fix — 2 min x 20 frames, atomic preload, 420ms steps
+   with 300ms crossfades and a dwell on the newest frame. The old
+   national call used the defaults (4 min x 10, progressive install):
+   every partial install reset the playhead, so frames played out of
+   order with repeats, and the 12s fallback check fired while the
+   big CONUS frames were still loading, racing NEXRAD n0q requests
+   against the MRMS stack. */
+radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
 /* =====================================================================
    FUTURECAST — NOAA GFS simulated composite reflectivity (REFC) for
    the NEXT 24 HOURS. update_futurecast.py pulls the latest GFS cycle
