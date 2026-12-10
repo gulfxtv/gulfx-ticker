@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T10:16:42.074551+00:00",
+ "updated": "2026-12-10T10:47:25.505152+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Infant found alive in bouncy chair near parents\u2019 bodies at \u2018gruesome\u2019 scene, sheriff says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T10:22:27+00:00",
+   "summary": "Authorities say an infant was found alive and unharmed in a bouncy chair near her parents\u2019 bodies at the scene of an alleged murder-suicide.",
+   "url": "https://www.wlox.com/2026/12/10/infant-found-alive-bouncy-chair-near-parents-bodies-gruesome-scene-sheriff-says/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Wall Street swings sharply on worries about interest rates but ends nearly exactly where it began",
    "source": "WXXV",
@@ -46,46 +56,6 @@
    "published": "2026-12-10T05:00:46+00:00",
    "summary": "By STAN CHOE NEW YORK (AP) \u2014 Wall Street swung through unsettled trading Wednesday after the Federal Reserve hiked its main interest rate to get inflation under control and indicated more increases are on the way. After meandering through the morning, the S&P 500 fell as much as ",
    "url": "https://www.wxxv25.com/wall-street-swings-sharply-on-worries-about-interest-rates-but-ends-nearly-exactly-where-it-began/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Briarwood Arts Center mentors youth through Kuumba program",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T04:26:14+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Briarwood Arts Center held its weekly Kuumba Youth Mentorship Night on Wednesday evening, offering children games, food and open conversations aimed at helping them learn and grow outside of school. A project that started just over four years ago conti",
-   "url": "https://www.wjtv.com/news/local-news/briarwood-arts-center-mentors-youth-through-kuumba-program/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Police investigate fatal shooting of 23-year-old in Yazoo City",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T04:25:25+00:00",
-   "summary": "YAZOO CITY, Miss. (WJTV) - Police are investigating a fatal shooting that killed a 23-year-old man Tuesday evening in Yazoo City, according to Yazoo City Police Chief Joseph Daughtry. Officers responded just before 7 p.m. on December 9, 2026, to the 300 block of White Street afte",
-   "url": "https://www.wjtv.com/news/local-news/police-investigate-fatal-shooting-of-23-year-old-in-yazoo-city/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A Latte Opportunities opens Sunshine Sips caf\u00e9 at Mississippi Antique Galleria",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T04:22:07+00:00",
-   "summary": "Nonprofit that employs people with special abilities moves into new space after D\u2019Iberville shop closed",
-   "url": "https://www.wlox.com/2026/12/10/latte-opportunities-opens-sunshine-sips-caf-mississippi-antique-galleria/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "North Gulfport conservancy to rededicate resource center for founder Rose Johnson",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T04:20:46+00:00",
-   "summary": "\u201cIt\u2019s very close to being reopened. We\u2019ve recently got all that hurricane damage fixed,\u201d conservancy President Howard Page said.",
-   "url": "https://www.wlox.com/2026/12/10/north-gulfport-conservancy-rededicate-resource-center-founder-rose-johnson/",
    "breaking": false,
    "marked": false
   },
@@ -146,16 +116,6 @@
    "published": "2026-12-10T05:45:35+00:00",
    "summary": "The Senate is pursuing a broader package ahead of the Friday shutdown deadline.",
    "url": "https://www.cbsnews.com/news/government-shutdown-house-vote-continuing-resolution-march-19/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "New 401(k) rule opens door to investing in riskier assets",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T04:23:52+00:00",
-   "summary": "A new federal rule gives 401(k) plans more room to offer riskier investment options. Here are the pros and cons for employees.",
-   "url": "https://www.cbsnews.com/news/401k-rule-change-retirement-savings-alternative-investment/",
    "breaking": false,
    "marked": false
   }
