@@ -1362,22 +1362,59 @@ function renderSponsorCard(s, wrap, contact){
     (contact?`<div class="spcontact">${contact}</div>`:'')+
     (s.social?`<div class="spsocial">${s.social}</div>`:'');
 }
-/* Sponsor-cycle timer (Luke, Dec 9 evening — BUG FIX): the sponsor
-   scene used to render ONE sponsor per visit under showScene's blanket
-   150-second hold, so a static card (The Sound 228) sat on screen for
-   ~2.5 minutes and looked stuck. Now, while the scene is up, it
-   switches sponsor every 8 seconds through the whole list in order,
-   and showScene holds the scene for exactly one full cycle. */
-let spCycleTimer=null;
-function sponsorEnter(){
-  renderSponsorScene();
-  if(spCycleTimer) clearInterval(spCycleTimer);
-  spCycleTimer=setInterval(()=>{
-    if(!$('scene-sponsor').classList.contains('on')){ sponsorLeave(); return; }
-    renderSponsorScene();
-  },8000);
+/* Sponsor pass driver (Luke, Dec 9 evening, round 22 — TWO fixes):
+   (1) Green Owl's commercial was CHOPPED at 8s by the old fixed
+   interval — the ads run 15–19s. Now each sponsor's slot is its own
+   full length: static cards 8s, Green Owl's slot ends when the video
+   itself ends ('ended' event; metadata-duration and 30s safety
+   fallbacks), so the commercial always plays start to finish.
+   (2) The rotation ran TWICE per visit — the old 8s interval fired a
+   6th time at 40s, re-rendering the first sponsor just as the 40.6s
+   hold expired, so the set visibly started over. Now a visit is
+   exactly ONE pass: SPONSORS.length renders, then the pass releases
+   holdUntil and the rotator moves on. The rail card keeps its own
+   independent 8s logo rotation — it does not drive this scene and
+   cannot restart the pass. */
+let spCycleTimer=null; /* legacy handle, kept clear by sponsorLeave */
+let spSlotTimer=null, spPassLeft=0;
+function spScheduleNext(ms){
+  if(spSlotTimer) clearTimeout(spSlotTimer);
+  spSlotTimer=setTimeout(spAdvance, ms);
 }
-function sponsorLeave(){ if(spCycleTimer){ clearInterval(spCycleTimer); spCycleTimer=null; } }
+function sponsorEnter(){
+  sponsorLeave();
+  if(!SPONSORS.length) return;
+  spPassLeft=SPONSORS.length;
+  /* planned hold: 8s per static card + room for the longest Green Owl
+     ad (19.2s) and its slot safety net; spAdvance pulls holdUntil in
+     the moment the single pass actually completes */
+  holdUntil=Date.now()+((SPONSORS.length-1)*8000)+32000;
+  spAdvance();
+}
+function spAdvance(){
+  if(!$('scene-sponsor').classList.contains('on')){ sponsorLeave(); return; }
+  if(spPassLeft<=0){ holdUntil=Date.now(); return; } /* one full pass done — scene moves on */
+  spPassLeft--;
+  const sIdx=spotIdx;
+  renderSponsorScene();
+  const s=SPONSORS[sIdx%SPONSORS.length];
+  const v=$('spvid');
+  if(s && /green owl/i.test(s.name||'') && v){
+    let settled=false;
+    const go=ms=>{ if(settled) return; settled=true; spScheduleNext(ms); };
+    v.addEventListener('ended', ()=>go(400), { once:true });       /* full commercial, then a beat on the end card */
+    v.addEventListener('error', ()=>go(8000), { once:true });      /* fell back to the static card — card-length slot */
+    v.addEventListener('loadedmetadata', ()=>{ if(isFinite(v.duration)&&v.duration>0) go(v.duration*1000+1500); }, { once:true });
+    spScheduleNext(30000); /* absolute safety net until an event above refines it */
+  } else {
+    spScheduleNext(8000); /* static card slot */
+  }
+}
+function sponsorLeave(){
+  if(spCycleTimer){ clearInterval(spCycleTimer); spCycleTimer=null; }
+  if(spSlotTimer){ clearTimeout(spSlotTimer); spSlotTimer=null; }
+  spPassLeft=0;
+}
 loadSponsors();
 /* fit stage to any screen */
 /* full-bleed: the stage stretches to fill 100% of the viewport at
@@ -1607,11 +1644,11 @@ function showScene(id){
      lengths (map + Mardi Gras holds come from their own plans;
      Coast Check videos set holdUntil from the video itself, with a
      long cap here that their handlers refine; the sponsor scene
-     holds one full 8s-per-sponsor cycle — see sponsorEnter). */
+     holds exactly one sponsor pass — see sponsorEnter). */
   if(id==='scene-seasons') holdUntil=Date.now()+sznHoldSec*1000;
   else if(id==='scene-map') holdUntil=Date.now()+mapSceneMs;
   else if(id==='scene-mardigras') holdUntil=Date.now()+mgSceneMs;
-  else if(id==='scene-sponsor') holdUntil=Date.now()+(Math.max(1,SPONSORS.length)*8000)+600; /* one full 8s-per-sponsor cycle */
+  else if(id==='scene-sponsor') holdUntil=Date.now()+15000; /* placeholder — sponsorEnter (called below) sets the exact one-pass hold */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
