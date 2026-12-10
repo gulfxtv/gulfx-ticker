@@ -467,9 +467,9 @@
      overflowing its bounds). */
   #flwrap { padding:78px 40px 24px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; gap:14px; }
   #flboard { background:#081120; border:1px solid rgba(159,194,232,.38); border-radius:16px; padding:8px 28px 4px; box-shadow:inset 0 0 60px rgba(0,0,0,.45); flex:none; }
-  .flb-head, .flb-row { display:grid; grid-template-columns:460px 300px 1fr; align-items:center; column-gap:26px; }
+  .flb-head, .flb-row { display:grid; grid-template-columns:460px 280px 1fr; align-items:center; column-gap:26px; }
   .flb-head { font-size:19px; letter-spacing:3px; color:#8fb8e8; font-weight:800; padding:8px 4px 10px; border-bottom:2px solid rgba(159,194,232,.35); }
-  .flb-row { padding:17px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
+  .flb-row { padding:15px 4px; border-bottom:1px solid rgba(159,194,232,.16); }
   .flb-row:last-child { border-bottom:none; }
   .flb-apt { display:flex; align-items:baseline; gap:18px; min-width:0; }
   .flb-code { font-size:52px; font-weight:800; color:#fff; letter-spacing:1px; line-height:1; font-variant-numeric:tabular-nums; flex:none; white-space:nowrap; }
@@ -485,7 +485,7 @@
   .flb-status.lv2 { color:#facc15; border-color:rgba(250,204,21,.65); }
   .flb-status.lv3 { color:#f87171; border-color:rgba(248,113,113,.75); }
   .flb-status.lv4 { color:#d8b4fe; border-color:rgba(216,180,254,.8); }
-  .flb-det { font-size:24px; color:#cfe2f5; line-height:1.3; min-width:0; }
+  .flb-det { font-size:22px; color:#cfe2f5; line-height:1.28; min-width:0; }
   .flb-det .none { color:#8fb8e8; }
   #flbottom { display:flex; gap:18px; flex:1; min-height:0; }
   #flmap { flex:0 0 40%; background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:14px 18px; display:flex; flex-direction:column; }
@@ -1391,11 +1391,14 @@ let spSlotTimer=null, spPassLeft=0;
 function spScheduleNext(ms){
   if(spSlotTimer) clearTimeout(spSlotTimer);
   spSlotTimer=setTimeout(spAdvance, ms);
-  /* the pass owns the hold: every slot extends holdUntil past its own
-     end, so the rotator can NEVER cut a sponsor mid-slot (a fixed
-     precomputed hold did exactly that when a video ran long); the
-     pass releases holdUntil itself the moment it completes */
-  holdUntil=Math.max(holdUntil, Date.now()+ms+2500);
+  /* the pass owns the hold: every slot extends holdUntil well past
+     its own end, so the rotator can NEVER cut a sponsor mid-slot (a
+     fixed precomputed hold did exactly that when a video ran long);
+     the pass releases holdUntil itself the moment it completes. The
+     +8s margin absorbs timer lag on loaded machines — if the pass
+     driver ever truly died, the scene would linger at most one slot
+     plus this margin, never park. */
+  holdUntil=Math.max(holdUntil, Date.now()+ms+8000);
 }
 function sponsorEnter(){
   sponsorLeave();
