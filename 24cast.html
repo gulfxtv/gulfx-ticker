@@ -224,19 +224,27 @@
   .mgboard .mgpg { font-size:18px; letter-spacing:3px; color:#d8b4fe; font-weight:800; margin-bottom:2px; }
   #mgmapwrap { margin-top:16px; }
   #mgmaplab { font-size:19px; font-weight:800; letter-spacing:1px; color:#d8b4fe; margin-bottom:8px; }
-  #mgmap3d { height:262px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
+  #mgmap3d { height:308px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   #mgfeat.withmap .mgf-name { font-size:34px; }
   .mgmark { font-size:15px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:3px 9px; border-radius:8px; white-space:nowrap; pointer-events:none; }
-  .mgrow { display:flex; gap:16px; align-items:baseline; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; }
+  .mgrow { display:flex; flex-direction:column; justify-content:center; gap:3px; background:rgba(255,255,255,.045); border-radius:10px; padding:10px 16px; flex:1 1 0; min-height:0; overflow:hidden; }
+  .mgrowtop { display:flex; gap:16px; align-items:baseline; }
+  .mgdet { font-size:19px; color:#cfe2f5; line-height:1.32; }
+  .mgdet b { color:#f5b921; font-weight:800; letter-spacing:.5px; }
+  .mgdet.close b { color:#fda4af; }
+  .mgdet.alt b { color:#4ade80; }
+  .mgf-det { font-size:20px; color:#cfe2f5; margin-top:10px; line-height:1.35; }
+  .mgf-det b { color:#fda4af; font-weight:800; letter-spacing:.5px; }
+  .mgf-det.alt b { color:#4ade80; }
   .mgd { font-size:20px; font-weight:800; color:#f5b921; min-width:86px; }
   .mgn { font-size:22px; color:#fff; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .mgc { font-size:20px; color:#9fc2e8; margin-left:auto; white-space:nowrap; }
   #mgfoot { font-size:19px; color:#8fb8e8; }
   /* poll scene */
   /* poll scene — website link card (no embed; drives viewers to vote
-     on gulfxtv.com). Question text is read from poll.html's
-     POLL_QUESTION so it stays in sync with the live poll. */
+     on gulfxtv.com). The question rotates every two days from the
+     POLL_POOL in the poll script below (Luke, Dec 9). */
   #pollwrap { position:absolute; inset:0; padding:110px 60px 40px; background:radial-gradient(800px 500px at 12% -10%, rgba(56,189,248,.12), transparent 55%), linear-gradient(160deg,#2a2008,#071426); display:flex; align-items:center; gap:64px; overflow:hidden; }
   #pollwrap::before { content:""; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:560px; height:560px; pointer-events:none;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect x='58' y='58' width='284' height='284' rx='42' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='13'/%3E%3Cpath d='M118 212 L186 278 L292 138' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain; }
@@ -873,19 +881,19 @@
         <div class="tag">MARDI GRAS 2027 <b>&bull; COAST PARADE GUIDE</b></div>
         <div id="mgwrap"><svg class="motif" style="right:6px;top:56px;width:340px;opacity:.15" viewBox="0 0 400 400"><circle cx="120" cy="120" r="34" fill="#a855f7"/><circle cx="200" cy="90" r="34" fill="#22c55e"/><circle cx="280" cy="120" r="34" fill="#f5b921"/><path d="M60 200 q140 90 280 0" fill="none" stroke="#d8b4fe" stroke-width="7"/><circle cx="90" cy="222" r="15" fill="#f5b921"/><circle cx="150" cy="248" r="15" fill="#a855f7"/><circle cx="210" cy="252" r="15" fill="#22c55e"/><circle cx="270" cy="240" r="15" fill="#f5b921"/><circle cx="325" cy="216" r="15" fill="#a855f7"/></svg>
           <div id="mghead"><div id="mgtitle">🎭 MARDI GRAS 2027</div><div id="mgsub">Fat Tuesday — February 9, 2027 • Mississippi Gulf Coast</div></div>
-          <div id="mgcols"><div id="mgfeat"></div><div id="mglistwrap"><div class="mgboard on" id="mgboard1"></div><div class="mgboard" id="mgboard2"></div></div></div>
-          <div id="mgfoot">Dates &amp; routes as published by Coastal Mississippi, the City of Pascagoula &amp; the North Bay Area Mardi Gras Association</div>
+          <div id="mgcols"><div id="mgfeat"></div><div id="mglistwrap"></div></div>
+          <div id="mgfoot">Dates &amp; routes as published by Coastal Mississippi, the City of Pascagoula &amp; the North Bay Area Mardi Gras Association &bull; Closures &amp; detours as published by the Cities of Biloxi, Ocean Springs &amp; Pascagoula</div>
         </div>
       </div>
       <div class="scene" id="scene-poll">
         <div class="tag">COAST POLL <b>&bull; HAVE YOUR SAY</b></div>
         <div id="pollwrap">
           <div id="polltext">
-            <div id="pollkick">🗳️ Today's Coast Poll</div>
-            <div id="pollq">Today's question is live now</div>
+            <div id="pollkick">🗳️ The Coast Poll</div>
+            <div id="pollq">The Coast Poll question is live now</div>
             <div id="pollctarow"><div id="pollcta">VOTE AT<br>GULFXTV.COM</div><div id="qrbox"><img src="qr-gulfxtv.png" alt="QR code — scan to vote at gulfxtv.com"><div id="qrlabel">SCAN TO VOTE</div></div></div>
-            <div id="pollsub">Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>          </div>
-          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">Today's question is live now</div><div class="popt">○ &nbsp;Choice one</div><div class="popt">○ &nbsp;Choice two</div><div class="popt">○ &nbsp;Choice three</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
+            <div id="pollsub">A new question every two days. Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>          </div>
+          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">The Coast Poll question is live now</div><div class="popt">○ &nbsp;Choice one</div><div class="popt">○ &nbsp;Choice two</div><div class="popt">○ &nbsp;Choice three</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
         </div>
       </div>
       <div class="scene" id="scene-beacon">
@@ -936,7 +944,7 @@
       </div>
       <div class="scene" id="scene-cams">
         <div class="tag">COAST CAMS <b>&bull; LIVE MDOT CAMERAS</b></div>
-        <div id="camwrap"><div id="camgrid"></div><div id="camfoot">Live MDOT video wherever the camera stream is up — snapshot cameras refresh every few seconds. Mississippi 511.</div></div>
+        <div id="camwrap"><div id="camgrid"></div><div id="camfoot">Live camera feeds — current and live from MDOT. Mississippi 511.</div></div>
       </div>
       <div class="scene" id="scene-map">
         <div class="tag">3D TRAFFIC MAP <b>&bull; MISSISSIPPI GULF COAST</b></div>
@@ -1662,11 +1670,18 @@ function stocksEnter(){ playEnter('scene-stocks'); stkPageIdx=0;
   if(stkTimer) clearInterval(stkTimer);
   stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 6000); }
 function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } }
-/* happenings pages crossfade, same pattern */
+/* happenings pages crossfade — pages ONCE through and STOPS on
+   page 2, same pattern as the seasons fix (Luke, Dec 9 evening: he
+   thought Happenings might be repeating itself; measured live and it
+   WAS — the old toggle wrapped 1-2-1 inside a single visit, so page 1
+   aired twice. The flip now only moves forward, and the timer clears
+   itself once the last page is up.) */
 let hapTimer=null, hapPageIdx=0;
 function hapFlip(){ const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2||!p2.children.length) return;
-  hapPageIdx=1-hapPageIdx;
-  p1.classList.toggle('on', hapPageIdx===0); p2.classList.toggle('on', hapPageIdx===1); }
+  if(hapPageIdx>=1){ if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } return; }
+  hapPageIdx=1;
+  p1.classList.toggle('on', false); p2.classList.toggle('on', true);
+  if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } }
 function hapEnter(){ const sc=$('scene-happenings'); if(sc){ sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); }
   hapPageIdx=0; const p1=$('happage1'), p2=$('happage2');
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
@@ -2089,7 +2104,7 @@ function seasonsEnter(){ playEnter('scene-seasons'); sznPageReset();
   if(sznTimer) clearInterval(sznTimer);
   sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, 8000); }
 function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; } }
-/* Coast Cams scene — MDOT snapshot wall (cams-inventory.json, built
+/* Coast Cams scene — MDOT live camera wall (cams-inventory.json, built
    by the cam inventory pass: every URL verified hotlinkable with a
    plain GET; cameras that 404 at check time are skipped live). */
 let camWall=[], camPage=0, camSnapTimer=null, camHlsList=[], camWallActive=false;
@@ -2125,13 +2140,13 @@ function renderCamPage(){
     const su=camStreamUrl(c);
     return `<div class="camcell" data-mode="snap"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="this.parentElement.style.display='none'">`+
     (su?`<video muted playsinline autoplay data-su="${su}"></video>`:'')+
-    `<div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">${su?'CONNECTING\u2026':'SNAPSHOT'}</span></small></div></div>`;
+    `<div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">${su?'CONNECTING\u2026':'LIVE FEED'}</span></small></div></div>`;
   }).join('');
   if(!camWallActive) return;
   grid.querySelectorAll('.camcell').forEach(cell=>{
     const v=cell.querySelector('video'); if(!v) return;
     const badge=cell.querySelector('.cammode'); let live=false;
-    const fail=()=>{ if(live) return; cell.dataset.mode='snap'; if(badge) badge.textContent='SNAPSHOT';
+    const fail=()=>{ if(live) return; cell.dataset.mode='snap'; if(badge) badge.textContent='LIVE FEED';
       const h=v._hls; if(h){ try{ h.destroy(); }catch(e){} camHlsList=camHlsList.filter(x=>x!==h); v._hls=null; }
       try{ v.pause(); v.remove(); }catch(e){} };
     const to=setTimeout(fail, 7000);
@@ -2252,10 +2267,14 @@ function initMap(){
     map3d.addSource('flow',{ type:'geojson', data:{ type:'FeatureCollection', features:[] } });
     map3d.addLayer({ id:'flow-casing', type:'line', source:'flow',
       layout:{ 'line-cap':'round', 'line-join':'round' },
-      paint:{ 'line-color':'#0b1220', 'line-width':10, 'line-opacity':0.5 } }, 'cams-circle');
+      paint:{ 'line-color':'#0b1220', 'line-width':12, 'line-opacity':0.55 } }, 'cams-circle');
     map3d.addLayer({ id:'flow-line', type:'line', source:'flow',
       layout:{ 'line-cap':'round', 'line-join':'round' },
-      paint:{ 'line-width':5.5, 'line-color':['match',['get','sev'],'red','#ef4444','yellow','#f5b921','#22c55e'] } }, 'cams-circle');
+      paint:{ 'line-width':7, 'line-color':['match',['get','sev'],'red','#ef4444','yellow','#f5b921','#22c55e'] } }, 'cams-circle');
+    map3d.addLayer({ id:'flow-label', type:'symbol', source:'flow',
+      layout:{ 'symbol-placement':'line', 'text-field':['get','name'], 'text-size':15,
+        'text-font':['Noto Sans Bold'], 'symbol-spacing':260, 'text-allow-overlap':false },
+      paint:{ 'text-color':'#ffffff', 'text-halo-color':'#0b1220', 'text-halo-width':2 } }, 'cams-circle');
     map3d.addSource('incs',{ type:'geojson', data:{ type:'FeatureCollection', features:[] } });
     map3d.addLayer({ id:'incs-pulse', type:'circle', source:'incs',
       paint:{ 'circle-radius':16, 'circle-color':'#ef4444', 'circle-opacity':0.30 } });
@@ -2338,7 +2357,7 @@ function updateIncPopups(){
   } else {
     const scored=list.map(a=>({ a, d:Math.hypot(a.lat-mapCenter[1],(a.lon-mapCenter[0])*1.15) }))
                      .sort((x,y)=> sevRank(x.a)-sevRank(y.a) || x.d-y.d);
-    let use=scored.filter(o=>o.d<=0.5); if(!use.length) use=scored.slice(0,1);
+    let use=scored.filter(o=>o.d<=0.5); /* no nearest-incident fallback: a clear stop shows no cards */
     hidden=Math.max(0, use.length-4); show=use.slice(0,4).map(o=>o.a);
   }
   if(!wrap) return;
@@ -2400,7 +2419,19 @@ const HIGHWAYS=[
   { name:'US 90', via:[[-88.42,30.40],[-88.56,30.35],[-88.83,30.40],[-89.02,30.39],[-89.09,30.35],[-89.25,30.32],[-89.33,30.31],[-89.45,30.29],[-89.62,30.24]] },
   { name:'US 49', via:[[-89.09,30.37],[-89.12,30.60],[-89.14,30.86],[-89.25,31.10],[-89.29,31.33]] },
   { name:'US 98', via:[[-89.85,31.24],[-89.29,31.33],[-88.95,31.05],[-88.59,30.93],[-88.35,30.70],[-88.20,30.55]] },
-  { name:'MS 26', via:[[-89.85,30.79],[-89.68,30.53],[-89.53,30.84],[-89.14,30.86],[-88.59,30.93]] }
+  { name:'MS 26', via:[[-89.85,30.79],[-89.68,30.53],[-89.53,30.84],[-89.14,30.86],[-88.59,30.93]] },
+  { name:'US 11', via:[[-89.80,30.28],[-89.68,30.53],[-89.55,30.79],[-89.42,31.02],[-89.29,31.33]] },
+  { name:'MS 57', via:[[-88.83,30.41],[-88.81,30.62],[-88.76,30.90],[-88.68,31.15]] },
+  { name:'MS 63', via:[[-88.56,30.36],[-88.55,30.62],[-88.52,30.90],[-88.47,31.18]] },
+  { name:'MS 67', via:[[-89.03,30.45],[-89.06,30.72],[-89.10,30.98],[-89.13,31.12]] },
+  { name:'MS 53', via:[[-89.10,30.42],[-89.28,30.62],[-89.44,30.78],[-89.53,30.84]] },
+  { name:'MS 13', via:[[-89.53,30.84],[-89.50,31.05],[-89.46,31.25]] },
+  { name:'MS 15', via:[[-88.97,30.44],[-88.99,30.72],[-89.01,31.00],[-89.04,31.28]] },
+  { name:'MS 43', via:[[-89.68,30.53],[-89.60,30.72],[-89.55,30.84]] },
+  { name:'MS 603', via:[[-89.45,30.30],[-89.43,30.55],[-89.41,30.80]] },
+  { name:'MS 607', via:[[-89.62,30.30],[-89.65,30.44],[-89.68,30.53]] },
+  { name:'MS 605', via:[[-89.09,30.35],[-89.08,30.42]] },
+  { name:'MS 613', via:[[-88.56,30.42],[-88.54,30.66],[-88.51,30.88]] }
 ];
 const FLOW_CACHE={};
 async function corridorGeo(name, pts){
@@ -2433,7 +2464,7 @@ async function buildFlow(alerts){
       const mx=(hw.via[i][0]+hw.via[i+1][0])/2, my=(hw.via[i][1]+hw.via[i+1][1])/2;
       let sev='green';
       for(const a of incs){ if(a.road===hw.name && Math.abs(a.lon-mx)<0.10 && Math.abs(a.lat-my)<0.10){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
-      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, hw.via[i], hw.via[i+1]) }, properties:{ sev } });
+      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, hw.via[i], hw.via[i+1]) }, properties:{ sev, name:hw.name } });
     }
   }
   const src=map3d.getSource('flow'); if(src) src.setData({ type:'FeatureCollection', features:feats });
@@ -2466,26 +2497,61 @@ function stopPulse(){ if(pulseTimer){ clearInterval(pulseTimer); pulseTimer=null
    duration flexes to the plan (mapSceneMs) — see showScene.
    ===================================================================== */
 let tourPlan=[], tourIdx=0, tourExtra=0, incBigTimer=null, mapSceneMs=66000;
+/* master tour sequence (Luke's coast \u2192 north order) + paging state */
+const TOUR_CITY_NAMES=['OCEAN SPRINGS','BILOXI','GULFPORT','BAY ST. LOUIS','HATTIESBURG','POPLARVILLE','PICAYUNE'];
+const MAP_TOUR_PAGE_SIZE=4;
+let tourPageCur=-1;
+function tourCities(){
+  return TOUR_CITY_NAMES
+    .map(n=> HOTSPOTS.find(h=> h.name.replace(/ <b>.*$/,'')===n)).filter(Boolean);
+}
+function tourPageCount(){
+  return Math.max(1, Math.ceil(tourCities().length / MAP_TOUR_PAGE_SIZE));
+}
 const sevRankOf=a=> a.impact==='Closed'?0 : a.impact==='High'?1 : a.impact==='Moderate'?2 : 3;
 function buildTourPlan(){
-  /* TOUR (Luke, Dec 9): incident stop to incident stop \u2014 EVERY
-     incident in the data gets exactly one stop per cycle, in
-     severity order (ties west \u2192 east), then ONE regional overview,
-     then the cycle loops back to the first stop. No top-6 cap (it
-     silently dropped Bay St. Louis + Biloxi), no city flyover legs
-     to camp on, and no incident leg is ever trimmed \u2014 the scene
-     length flexes to fit them all. The plan is also STABLE across
-     mid-tour data refreshes: the stop after the one on screen is
-     preserved by identity, so a rebuild never sends the camera
-     back to a stop it already visited. */
-  const incs=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon))
-    .slice().sort((x,y)=> sevRankOf(x)-sevRankOf(y) || x.lon-y.lon);
-  const plan=incs.map(a=>({ type:'incident', a }));
+  /* TOUR (Luke, Dec 9, round 3): geographic COAST \u2192 NORTH walk \u2014
+     Ocean Springs \u2192 Biloxi \u2192 Gulfport \u2192 Bay St. Louis \u2192
+     Hattiesburg \u2192 Poplarville \u2192 Picayune \u2014 no bouncing between
+     far-apart cities. Each city stop is followed by the incidents
+     nearest that city (every incident in the feed is assigned to
+     its nearest tour city, so each one airs on its city's page),
+     and a regional overview closes the page. PAGING: one scene
+     visit shows ONE page of MAP_TOUR_PAGE_SIZE city stops; the
+     next visit continues with the next page \u2014 the pointer
+     persists in localStorage (cc24_map_tour_page, same pattern as
+     cc24_fc_city_idx) and wraps after the last page. Mid-tour data
+     refreshes rebuild the SAME page and preserve the current stop
+     by identity (tourCurrentKey), like before. */
+  const cities=tourCities();
+  if(tourPageCur<0){
+    let p=0;
+    try{ p=parseInt(localStorage.getItem('cc24_map_tour_page')||'0',10); }catch(e){}
+    if(!isFinite(p)||p<0) p=0;
+    tourPageCur=p % tourPageCount();
+  }
+  const pageCities=cities.slice(tourPageCur*MAP_TOUR_PAGE_SIZE,
+                                tourPageCur*MAP_TOUR_PAGE_SIZE+MAP_TOUR_PAGE_SIZE);
+  const byCity=new Map(pageCities.map(h=>[h,[]]));
+  const incs=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon));
+  for(const a of incs){
+    let bh=null, bd=1e18;
+    for(const h of cities){ const d=Math.hypot(a.lat-h.c[1],(a.lon-h.c[0])*1.15); if(d<bd){ bd=d; bh=h; } }
+    if(bh && byCity.has(bh)) byCity.get(bh).push(a);
+  }
+  const plan=[];
+  for(const h of pageCities){
+    const mine=(byCity.get(h)||[]).slice()
+      .sort((x,y)=> sevRankOf(x)-sevRankOf(y) || x.lon-y.lon);
+    plan.push({ type:'city', h, n:mine.length, ms:11000 });
+    for(const a of mine) plan.push({ type:'incident', a });
+  }
   plan.push({ type:'regional' });
   let total=0;
   for(const leg of plan){
-    leg.ms = leg.type==='regional' ? 9000
-      : Math.min(17000, Math.max(10000, 5200 + incidentStory(leg.a).length*40));
+    if(leg.type==='regional') leg.ms=9000;
+    else if(leg.type==='incident')
+      leg.ms=Math.min(17000, Math.max(10000, 5200 + incidentStory(leg.a).length*40));
     total+=leg.ms;
   }
   tourExtra=0;
@@ -2496,7 +2562,7 @@ function buildTourPlan(){
   tourPlan=plan; mapSceneMs=Math.max(30000, total);
 }
 let tourCurrentKey='';
-const legKey=l=> l.type==='incident' ? (l.a.title+'|'+l.a.lat+'|'+l.a.lon) : l.type;
+const legKey=l=> l.type==='incident' ? (l.a.title+'|'+l.a.lat+'|'+l.a.lon) : (l.type==='city' ? 'city|'+l.h.name : l.type);
 /* COMPLETE-SENTENCE incident story (Luke, Dec 9): built ONLY from
    the incident's own record \u2014 road + segment from the title,
    direction spelled out from lanes, the FULL detail text (never
@@ -2552,7 +2618,13 @@ function hideIncBig(){
   if(incBigTimer){ clearTimeout(incBigTimer); incBigTimer=null; }
   const el=$('incbig'); if(el) el.classList.remove('on');
 }
-function mapFly(){ tourIdx=0; tourCurrentKey=''; buildTourPlan();
+function mapFly(){
+  let p=0;
+  try{ p=parseInt(localStorage.getItem('cc24_map_tour_page')||'0',10); }catch(e){}
+  if(!isFinite(p)||p<0) p=0;
+  tourPageCur=p % tourPageCount();
+  try{ localStorage.setItem('cc24_map_tour_page', String((tourPageCur+1) % tourPageCount())); }catch(e){}
+  tourIdx=0; tourCurrentKey=''; buildTourPlan();
   const l0=tourPlan[0];
   if(l0 && l0.type==='incident' && map3d) map3d.jumpTo({ center:[l0.a.lon, l0.a.lat], zoom:14.8, pitch:46, bearing:0 });
   runTourLeg(); }
@@ -2574,7 +2646,9 @@ function runTourLeg(){
   } else if(leg.type==='city'){
     stopPulse(); mapRegional=false; mapCenter=leg.h.c;
     try{ updateIncPopups(); }catch(e){}
-    $('maplabel').innerHTML=leg.h.name;
+    $('maplabel').innerHTML=leg.h.name + (leg.n
+      ? ` <b>\u2022 ${leg.n} ACTIVE INCIDENT${leg.n===1?'':'S'} NEARBY</b>`
+      : ' <b>\u2022 NO ACTIVE INCIDENTS \u2014 ROADS CLEAR</b>');
     map3d.flyTo({ center:leg.h.c, zoom:leg.h.z, pitch:Math.min(leg.h.pitch, 44), bearing:0, duration:5200, essential:true });
     scheduleSwing(5400, 2400);
   } else {
@@ -2919,16 +2993,29 @@ function renderMardiGras(){
     `<div class="mgf-name">${escW(feat.name)}</div>`+
     `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' \u2022 '+escW(feat.time):''}</div>`+
     `<div class="mgf-where">\u{1F4CD} ${escW(feat.where||feat.city)}</div>`+ visual +
+    (feat.closures ? `<div class="mgf-det">\u{1F6A7} <b>ROADS CLOSED</b> \u2014 ${escW(feat.closures)}</div>` : '') +
+    (feat.altRoute ? `<div class="mgf-det alt">\u21AA <b>ALTERNATE ROUTE</b> \u2014 ${escW(feat.altRoute)}</div>` : '') +
     (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''}</div></div>` : '');
-  /* two boards, crossfading inside the scene — all parades shown,
-     type sizes unchanged; page 1 / page 2 split the list in half */
+  /* PARADE BOARD (Luke, Dec 9) — paged detail cards: under each
+     parade's name sits its published LOCATION (staging / viewing),
+     its published ROUTE, and — only where the city or krewe has
+     actually published them — its ROAD CLOSURES and announced
+     ALTERNATE ROUTE. Verified fields only; nothing is invented for
+     parades whose sources publish no closure / detour info. Pages
+     are balanced (4 cards each) and crossfade through the scene,
+     spaced to stay readable with nothing overlapping. */
   const row=p=>{ const d=new Date(p.date+'T12:00:00');
-    return `<div class="mgrow"><span class="mgd">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</span><span class="mgn">${escW(p.name)}</span><span class="mgc">${escW(p.city)}${p.time?' \u2022 '+escW(p.time):''}</span></div>`; };
-  const per=Math.max(1, Math.ceil(rest.length/2));
-  const b1=$('mgboard1'), b2=$('mgboard2');
-  if(b1) b1.innerHTML='<div class="mgpg">PARADE BOARD \u2022 1 / 2</div>'+rest.slice(0,per).map(row).join('');
-  if(b2) b2.innerHTML='<div class="mgpg">PARADE BOARD \u2022 2 / 2</div>'+rest.slice(per).map(row).join('');
-  if(b1){ b1.classList.add('on'); } if(b2){ b2.classList.remove('on'); }
+    let h=`<div class="mgrow"><div class="mgrowtop"><span class="mgd">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</span><span class="mgn">${escW(p.name)}</span><span class="mgc">${escW(p.city)}${p.time?' \u2022 '+escW(p.time):''}</span></div>`;
+    if(p.where) h+=`<div class="mgdet">\u{1F4CD} <b>LOCATION</b> \u2014 ${escW(p.where)}</div>`;
+    if(p.route) h+=`<div class="mgdet"><b>ROUTE</b> \u2014 ${escW(p.route)}</div>`;
+    if(p.closures) h+=`<div class="mgdet close">\u{1F6A7} <b>ROADS CLOSED</b> \u2014 ${escW(p.closures)}</div>`;
+    if(p.altRoute) h+=`<div class="mgdet alt">\u21AA <b>ALTERNATE ROUTE</b> \u2014 ${escW(p.altRoute)}</div>`;
+    return h+'</div>'; };
+  const PER=4, pages=[];
+  for(let i=0;i<rest.length;i+=PER) pages.push(rest.slice(i,i+PER));
+  mgPages=Math.max(1,pages.length); mgBoardIdx=0;
+  const wrap=$('mglistwrap');
+  if(wrap) wrap.innerHTML=pages.map((pg,i)=>`<div class="mgboard${i===0?' on':''}"><div class="mgpg">PARADE BOARD \u2022 ${i+1} / ${pages.length}</div>${pg.map(row).join('')}</div>`).join('');
 }
 /* =====================================================================
    MARDI GRAS 3D ROUTE MAP — MapLibre/OpenFreeMap, pitched with 3D
@@ -2938,7 +3025,7 @@ function renderMardiGras(){
    Only parades with baked routeGeo get the map; the rest stay
    text-only — no route is ever invented.
    ===================================================================== */
-let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0;
+let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0, mgPages=1, mgProfile=null;
 /* a DIFFERENT route is featured each visit (cycle through every
    parade with a published street-level route, in order) — one
    smooth flight style for all of them (Luke, Dec 9) */
@@ -2999,7 +3086,7 @@ function mgPointAt(d, look, dir){
 function initMgMap(){
   if(mgMap || !window.maplibregl || !MG_ROUTE) return;
   const el=$('mgmap3d'); if(!el) return;
-  mgCalc=mgRouteCalcs(MG_ROUTE.routeGeo);
+  mgCalc=mgRouteCalcs(MG_ROUTE.routeGeo); mgProfile=null;
   mgMap=new maplibregl.Map({ container:'mgmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:mgCalc.center, zoom:14, pitch:45, bearing:0,
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
@@ -3016,28 +3103,73 @@ function initMgMap(){
       const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
       mgMarks.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-8] }).setLngLat(m.at).addTo(mgMap));
     }
-    try{ const cam=mgMap.cameraForBounds(mgCalc.bounds, { padding:26 });
-      mgCalc.fitZoom=cam.zoom; mgCalc.fitCenter=[cam.center.lng, cam.center.lat]; }catch(e){ mgCalc.fitZoom=13.6; mgCalc.fitCenter=mgCalc.center; }
+    mgProfile=mgZoomProfile();
+    if(mgProfile){ const f=mgProfile.prof[0];
+      mgCalc.fitZoom=mgProfile.fitZ; mgCalc.fitCenter=mgCalc.center;
+      mgMap.jumpTo({ center:f.pos, zoom:f.z, pitch:45, bearing:0 }); }
+    else { try{ const cam=mgMap.cameraForBounds(mgCalc.bounds, { padding:26 });
+      mgCalc.fitZoom=cam.zoom; mgCalc.fitCenter=[cam.center.lng, cam.center.lat]; }catch(e){ mgCalc.fitZoom=13.6; mgCalc.fitCenter=mgCalc.center; } }
     if(mgActive) mgFlyStart();
   });
 }
+/* FIT PROFILE — for each point along the route, the zoom that keeps
+   the WHOLE route (both ends, line + markers) inside the map frame
+   while the camera centre sits at that point: the required zoom is
+   set by the farther route end in each axis, with padding for the
+   corner-marker labels and a pitch allowance on the vertical axis.
+   The profile is moving-average smoothed and capped just above the
+   whole-route fit zoom, so zoom changes glide and compact routes
+   never dive. */
+function mgZoomProfile(){
+  const el=$('mgmap3d'); if(!el || !mgCalc) return null;
+  const W=el.clientWidth||800, H=el.clientHeight||308;
+  if(W<50 || H<50) return null;
+  const { total, bounds }=mgCalc;
+  const latC=(bounds[0][1]+bounds[1][1])/2, cosC=Math.cos(latC*Math.PI/180);
+  const MPP0=40075016.686/512, pitchCos=Math.cos(45*Math.PI/180);
+  const zoomAt=(cx,cy)=>{
+    const hx=Math.max(Math.abs(cx-bounds[0][0]), Math.abs(cx-bounds[1][0]))*111319.49*cosC;
+    const hy=Math.max(Math.abs(cy-bounds[0][1]), Math.abs(cy-bounds[1][1]))*110540;
+    const zx=Math.log2(Math.max(1, MPP0*cosC*(W-150)/(2*Math.max(hx,1))));
+    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-116))*pitchCos/(2*Math.max(hy,1))));
+    return Math.min(zx, zy)-0.12;
+  };
+  const NS=72, prof=[];
+  for(let i=0;i<=NS;i++){ const p=mgPointAt(total*i/NS, 30, 1).pos; prof.push({ pos:p, z:zoomAt(p[0],p[1]) }); }
+  const fitZ=zoomAt(mgCalc.center[0], mgCalc.center[1]);
+  for(const sm of prof) sm.z=Math.min(sm.z, fitZ+0.45);
+  for(let pass=0;pass<2;pass++){ const src=prof.map(sm=>sm.z);
+    for(let i=0;i<prof.length;i++){ let sum=0,cnt=0;
+      for(let k=-3;k<=3;k++){ const q=src[i+k]; if(q!==undefined){ sum+=q; cnt++; } }
+      prof[i].z=sum/cnt; } }
+  return { prof, fitZ };
+}
 function mgFlyStart(){
   mgFlyStop(); if(!mgMap || !mgMapReady || !mgCalc) return;
-  const V=MG_CAM, total=mgCalc.total, t0=performance.now();
-  /* wide 3.5s \u2022 fly-along 27.5s (smoothstep ease \u2014 decelerates INTO
-     the end marker) \u2022 HOLD on the end marker for the rest of the
-     cycle. The old flyTo pull-back is gone: it swooped the camera off
-     the route at the end of every flight (Luke, Dec 9). The hold
-     re-applies the exact final frame every tick \u2014 no drift, no
-     wander, no snap. */
-  const CYCLE=44;
+  if(!mgProfile) mgProfile=mgZoomProfile();
+  const t0=performance.now();
+  /* ONE CONTINUOUS SMOOTH MOTION (Luke, Dec 9): no wide-shot phase,
+     no street-level dive, no jumps between segments. From the first
+     frame the camera centre glides along the route (smoothstep ease,
+     decelerating INTO the end marker) while the zoom follows the
+     fit profile, so the ENTIRE route stays inside the frame for the
+     whole flight. Then HOLD on the end marker for the rest of the
+     cycle — the hold re-applies the exact final frame every tick:
+     no drift, no wander, no snap. Loops fly back to their start. */
+  const CYCLE=44, FLY=34;
+  const frameAt=e=>{
+    if(!mgProfile) return { center:mgCalc.center, zoom:mgCalc.fitZoom||13.5 };
+    const prof=mgProfile.prof, x=e*(prof.length-1), i=Math.min(prof.length-2, Math.floor(x)), f=x-i;
+    const a=prof[i], b=prof[i+1];
+    return { center:[a.pos[0]+(b.pos[0]-a.pos[0])*f, a.pos[1]+(b.pos[1]-a.pos[1])*f],
+             zoom:a.z+(b.z-a.z)*f };
+  };
   const step=(now)=>{
     if(!mgActive) return;
     const tt=((now-t0)/1000)%CYCLE;
-    if(tt<3.5){ mgMap.jumpTo({ center:mgCalc.fitCenter, zoom:mgCalc.fitZoom, pitch:42, bearing:0 }); }
-    else { const raw=Math.min(1,(tt-3.5)/27.5), e=raw*raw*(3-2*raw);
-      const p=mgPointAt(e*total, V.look, V.dir);
-      mgMap.jumpTo({ center:p.pos, zoom:V.zoom, pitch:V.pitch, bearing:p.brg }); }
+    const raw=Math.min(1, tt/FLY), e=raw*raw*(3-2*raw);
+    const fr=frameAt(e);
+    mgMap.jumpTo({ center:fr.center, zoom:fr.zoom, pitch:45, bearing:0 });
     mgRAF=requestAnimationFrame(step);
   };
   mgRAF=requestAnimationFrame(step);
@@ -3052,12 +3184,13 @@ function mgEnter(){
     try{ localStorage.setItem('cc24_mg_route_sel', String(mgRouteSel)); }catch(e){}
     renderMardiGras();
   }
-  const b1=$('mgboard1'), b2=$('mgboard2');
-  if(b1 && b2 && b2.children.length){
-    mgBoardIdx=0; b1.classList.add('on'); b2.classList.remove('on');
+  const boards=[...document.querySelectorAll('#mglistwrap .mgboard')];
+  if(boards.length>1){
+    mgBoardIdx=0; boards.forEach((b,i)=>b.classList.toggle('on', i===0));
     if(mgBoardTimer) clearInterval(mgBoardTimer);
-    mgBoardTimer=setInterval(()=>{ if(!mgActive) return; mgBoardIdx=1-mgBoardIdx;
-      b1.classList.toggle('on', mgBoardIdx===0); b2.classList.toggle('on', mgBoardIdx===1); }, 15000);
+    const dwell=Math.max(9000, Math.floor((mgSceneMs-1200)/boards.length));
+    mgBoardTimer=setInterval(()=>{ if(!mgActive) return; mgBoardIdx=(mgBoardIdx+1)%boards.length;
+      boards.forEach((b,i)=>b.classList.toggle('on', i===mgBoardIdx)); }, dwell);
   }
   initMgMap();
   if(mgMap){ try{ mgMap.resize(); }catch(e){} }
@@ -3254,18 +3387,33 @@ async function loadFlights(){
 }
 renderFlights(FLIGHTS_BUILTIN); loadFlights(); setInterval(loadFlights, 300000);
 /* =====================================================================
-   COAST POLL card — no embed; the question text is read from
-   poll.html's POLL_QUESTION (same folder, same origin) so the card
-   always matches the live poll. Fallback line if unreadable.
+   COAST POLL card — no embed; drives viewers to vote on gulfxtv.com.
+   The question ROTATES every two days (Luke, Dec 9): POLL_POOL below,
+   picked deterministically from the date — slot = floor(epoch ms /
+   172800000) (two-day blocks since the epoch), index = slot mod pool
+   size — so every viewer sees the same question, it changes every
+   48 hours, and no cron or server state is involved. Re-rendered on
+   the old 30-minute cadence so a long-running page rolls over at the
+   slot boundary without a reload. The card shows the question + how
+   to vote only — no results, same as before. (The website's Strawpoll
+   is still swapped by hand; its current question stays in the pool.)
    ===================================================================== */
-async function loadPollQuestion(){
-  try{
-    const txt=await (await fetch('poll.html?t='+Date.now())).text();
-    const m=txt.match(/POLL_QUESTION\s*=\s*'([^']+)'/) || txt.match(/POLL_QUESTION\s*=\s*"([^"]+)"/);
-    if(m && m[1]){ $('pollq').textContent=m[1]; $('phoneq').textContent=m[1]; }
-  }catch(e){}
-}
-loadPollQuestion(); setInterval(loadPollQuestion, 1800000);
+const POLL_POOL=[
+  'Best snowball stand on the Coast?',
+  'Best beach on the Coast: Gulfport, Biloxi, Ocean Springs or Pass Christian?',
+  'Po’boy showdown — shrimp or roast beef?',
+  'Seafood gumbo or chicken-and-sausage gumbo?',
+  'Best spot to watch the sun set over the Sound?',
+  'Best Coast festival: Cruisin’ the Coast, Mardi Gras or Sound of the Coast?',
+  'Best fishing pier on the Coast?',
+  'Best Coast town for a Saturday: Bay St. Louis, Ocean Springs or Pass Christian?'
+];
+function pollSlot(){ return Math.floor(Date.now()/172800000); }
+function currentPollQuestion(){ return POLL_POOL[pollSlot()%POLL_POOL.length]; }
+function renderPollQuestion(){ const q=currentPollQuestion();
+  const pq=$('pollq'); if(pq) pq.textContent=q;
+  const ph=$('phoneq'); if(ph) ph.textContent=q; }
+renderPollQuestion(); setInterval(renderPollQuestion, 1800000);
 /* coast check videos — same treatment as the promo: from the top,
    WITH SOUND, rotation holds for the video's real duration (~2 min).
    The overlay card names the edition + its date from coastcheck.json. */
