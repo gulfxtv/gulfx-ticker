@@ -2984,10 +2984,20 @@ function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; }
    by the cam inventory pass: every URL verified hotlinkable with a
    plain GET; cameras that 404 at check time are skipped live). */
 let camWall=[], camPage=0, camSnapTimer=null, camHlsList=[], camWallActive=false;
+/* COAST-WIDE CAMERA ROTATION (Luke, Dec 9): both camera scenes share
+   one persisted cursor (localStorage, so it survives OBS reloads).
+   The wall page is STRIDE-SAMPLED across the full 182-camera
+   inventory — one page spans Bay St. Louis to Pascagoula to the
+   north corridors instead of 6 neighbors — and the cursor advances
+   every visit, so consecutive airings never show the same set. */
+let camWallOffset=0;
+function camCursorGet(){ try{ return parseInt(localStorage.getItem('cc24_cam_cursor')||'0',10)||0; }catch(e){ return 0; } }
+function camCursorSet(v){ try{ localStorage.setItem('cc24_cam_cursor', String(v)); }catch(e){} }
 async function loadCamWall(){
   try{
     const j=await (await fetch('cams-inventory.json?t='+Date.now())).json();
     camWall=j.cams||[];
+    camWallOffset=camCursorGet();
     if(!camWallActive) renderCamPage();
   }catch(e){}
 }
@@ -3009,9 +3019,10 @@ function teardownCamWall(){
 function renderCamPage(){
   const grid=$('camgrid'); if(!grid || !camWall.length) return;
   teardownCamWall();
-  const per=6, pages=Math.max(1, Math.ceil(camWall.length/per));
-  camPage=((camPage%pages)+pages)%pages;
-  const slice=camWall.slice(camPage*per, camPage*per+per);
+  const per=6, N=camWall.length;
+  const stride=Math.max(1, Math.floor(N/per));
+  const off=((camWallOffset%N)+N)%N;
+  const slice=[]; for(let i=0;i<per;i++) slice.push(camWall[(off+i*stride)%N]);
   grid.innerHTML=slice.map(c=>{
     const su=camStreamUrl(c);
     return `<div class="camcell" data-mode="snap"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="this.parentElement.style.display='none'">`+
@@ -3040,7 +3051,7 @@ function renderCamPage(){
     grid.querySelectorAll('.camcell[data-mode="snap"] img').forEach(img=>{ img.src=img.src.replace(/&t=\d+$/,'')+'&t='+Date.now(); });
   }, 2500);
 }
-function camsEnter(){ camWallActive=true; renderCamPage(); camPage++; }
+function camsEnter(){ camWallActive=true; camWallOffset=camCursorGet(); renderCamPage(); camCursorSet(camWallOffset+6); }
 function camsLeave(){ camWallActive=false; teardownCamWall(); }
 loadRivers(); loadCityAlerts(); loadClosings(); loadBurnBans(); loadCruise();
 loadShuckers(); loadRoadProjects(); loadAir(); loadBuoys(); loadFishingReport(); loadSeasons(); loadCamWall();
@@ -3084,6 +3095,7 @@ function showCam(){
   const gen=camGen;
   const i=camNext % CAMS.length; camNext++;
   const c=CAMS[i];
+  camCursorSet(camNext);
   $('camname').textContent=c.title;
   $('camcount').textContent='CAM '+(i+1)+' OF '+CAMS.length;
   camStatus('CONNECTING…', false);
@@ -3106,7 +3118,11 @@ function showCam(){
     v.play().catch(()=>{});
   } else { camFail(gen); }
 }
-function trafficEnter(){ camActive=true; camFails=0; showCam(); }
+function trafficEnter(){ camActive=true; camFails=0;
+  /* hop the shared coast cursor so each airing starts on a different
+     stretch of the coast instead of crawling from camera 1 */
+  if(CAMS.length) camNext=(camCursorGet()+17)%CAMS.length;
+  showCam(); }
 function trafficLeave(){ if(!camActive) return; camActive=false; camTeardown(); }
 /* =====================================================================
    3D TRAFFIC MAP — MapLibre GL + OpenFreeMap vector tiles (free, no
