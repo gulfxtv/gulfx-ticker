@@ -2378,7 +2378,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-jobs','scene-markets','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -2519,7 +2519,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-lottery':16, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
   'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
-  'scene-weekend':13, 'scene-photo':13, 'scene-jobs':13, 'scene-hsgame':13, 'scene-nonprofit':13,
+  'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
   'scene-lunch':13, 'scene-movies':13, 'scene-shoutouts':13, 'scene-openings':13,
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-church':13,
   'scene-music':13, 'scene-gpt':13, 'scene-outages':13, 'scene-hourly':13,
@@ -2728,7 +2728,7 @@ function showScene(id){
    their feed is empty/stale (flags set by each scene's loader) */
 const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almStale,
   'scene-beachsafety':()=>beachsafetyOk, 'scene-eats':()=>eatsOk, 'scene-photo':()=>photoOk,
-  'scene-historyday':()=>historydayOk, 'scene-jobs':()=>jobsOk, 'scene-weekend':()=>weekendOk,
+  'scene-historyday':()=>historydayOk, 'scene-weekend':()=>weekendOk,
   'scene-hsgame':()=>hsgameOk, 'scene-nonprofit':()=>nonprofitOk, 'scene-krewe':()=>kreweOk,
   'scene-lunch':()=>lunchOk, 'scene-movies':()=>moviesOk, 'scene-shoutouts':()=>shoutoutsOk,
   'scene-openings':()=>openingsOk, 'scene-tournaments':()=>tournamentsOk,
@@ -6984,7 +6984,8 @@ async function loadHistoryDay(){
   }catch(e){}
 }
 loadHistoryDay(); setInterval(loadHistoryDay, 1800000);
-/* LOCAL JOBS BOARD — jobs.json (update_jobs.py, LinkedIn guest API).
+/* LOCAL JOBS BOARD — OFF AIR per Luke Dec 10, 2026 (scene removed from rotation; loader kept so it can return when listings are back).
+   jobs.json (update_jobs.py, LinkedIn guest API).
    Freshness enforced twice: the updater writes only listings posted
    within 45 days; loadJobs re-checks before rendering. jobsOk only
    when at least 3 current listings render. */
