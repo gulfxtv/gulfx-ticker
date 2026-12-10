@@ -1069,7 +1069,191 @@
   #crawltrack .spchip { display:inline-block; background:#f5b921; color:#0b2447; font-size:35px; font-weight:800;
     letter-spacing:.5px; padding:9px 30px; margin:0 12px; border-radius:12px; vertical-align:middle;
     box-shadow:0 0 0 3px rgba(245,185,33,.35), 0 3px 0 rgba(0,0,0,.45); }
-</style>
+  /* ===== NEW SCENES (Dec 9 round: eats/photo/historyday/jobs/weekend/hsgame/nonprofit/krewe/beachsafety) ===== */
+  /* eats scene — Coast Eats featured restaurant */
+  #scene-eats { background:radial-gradient(900px 520px at 85% -5%, rgba(245,185,33,.14), transparent 60%), radial-gradient(760px 460px at 8% 108%, rgba(74,222,128,.10), transparent 55%), linear-gradient(165deg,#231806,#071426 78%); }
+  #eatwrap { position:absolute; inset:0; padding:110px 60px 44px; display:flex; flex-direction:column; }
+  #eatkick { font-size:27px; font-weight:800; letter-spacing:4px; color:#f5b921; text-transform:uppercase; }
+  #eatkick .eatspon { margin-left:18px; font-size:21px; letter-spacing:2px; color:#231a02; background:#f5b921; border-radius:999px; padding:5px 16px 7px; vertical-align:4px; }
+  #eatname { font-size:92px; font-weight:800; color:#fff; line-height:1.04; margin-top:16px; }
+  #eatmeta { display:flex; align-items:center; gap:16px; margin-top:20px; flex-wrap:wrap; }
+  #eatmeta .eatchip { font-size:25px; font-weight:800; letter-spacing:1px; color:#f5b921; border:1px solid rgba(245,185,33,.6); background:rgba(245,185,33,.10); border-radius:999px; padding:7px 20px 9px; white-space:nowrap; }
+  #eatmeta .eatcity { font-size:29px; font-weight:700; color:#eaf2fb; letter-spacing:1px; }
+  #eatknown { font-size:34px; color:#eaf2fb; line-height:1.45; margin-top:28px; max-width:1280px; }
+  #eatspecial { display:none; margin-top:26px; background:rgba(245,185,33,.12); border:1px solid rgba(245,185,33,.55); border-left:8px solid #f5b921; border-radius:14px; padding:18px 26px; font-size:32px; color:#fff; line-height:1.35; max-width:1280px; }
+  #eatspecial b { color:#f5b921; letter-spacing:1px; }
+  #eatfoot { margin-top:auto; border-top:1px solid rgba(159,194,232,.30); padding-top:18px; display:flex; align-items:baseline; gap:34px; flex-wrap:wrap; }
+  #eatfoot .eataddr { font-size:29px; font-weight:700; color:#fff; }
+  #eatfoot .eatweb { font-size:29px; font-weight:800; color:#f5b921; letter-spacing:1px; }
+  #eatfoot .eatnote { font-size:21px; color:#9fc2e8; }
+  #scene-eats.play #eatwrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  /* viewer photo scene */
+  #scene-photo { background:linear-gradient(165deg,#0a1e38,#071426); }
+  #phowrap-photo { padding:92px 44px 30px; height:100%; box-sizing:border-box; display:flex; gap:30px; align-items:stretch;
+                   background:radial-gradient(900px 520px at 85% -10%, rgba(245,185,33,.12), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); }
+  #phoimg { flex:1; min-width:0; border-radius:18px; object-fit:cover; background:rgba(255,255,255,.06); border:1px solid rgba(159,194,232,.30); }
+  #phoinfo { flex:0 0 460px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+  #phokick { font-size:24px; font-weight:800; letter-spacing:4px; color:#f5b921; }
+  #phocaption { font-size:40px; font-weight:800; color:#fff; line-height:1.2; }
+  #phocredit { font-size:30px; color:#cfe2f5; line-height:1.35; }
+  #phocredit b { color:#f5b921; }
+  #phodate { font-size:23px; color:#9fc2e8; }
+  #phofoot { font-size:21px; color:#8fb8e8; line-height:1.4; border-top:1px solid rgba(159,194,232,.30); padding-top:14px; }
+  #phowrap-cta { position:absolute; inset:0; padding:110px 70px 44px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center;
+                 background:radial-gradient(850px 520px at 12% -10%, rgba(245,185,33,.14), transparent 55%), radial-gradient(760px 460px at 95% 110%, rgba(56,189,248,.12), transparent 55%), linear-gradient(160deg,#141f38,#071426); }
+  #phoctakick { font-size:28px; font-weight:800; letter-spacing:6px; color:#f5b921; text-transform:uppercase; }
+  #phoctahead { font-size:96px; font-weight:800; color:#fff; line-height:1.04; margin-top:20px; letter-spacing:1px; }
+  #phoctahead span { color:#f5b921; }
+  #phoctasub { font-size:32px; color:#cfe2f5; line-height:1.45; margin-top:24px; max-width:1180px; }
+  #phoctasub b { color:#fff; }
+  #phosteps { display:flex; gap:22px; margin-top:38px; }
+  .phostep { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-left:7px solid #f5b921; border-radius:14px; padding:20px 24px; display:flex; gap:18px; align-items:flex-start; }
+  .phostepn { font-size:44px; font-weight:800; color:#f5b921; line-height:1; flex:none; }
+  .phostept { font-size:24px; color:#eaf2fb; line-height:1.4; }
+  #phoctafoot { margin-top:36px; font-size:22px; letter-spacing:2px; color:#9fc2e8; text-transform:uppercase; }
+  #scene-photo.play #phowrap-cta, #scene-photo.play #phowrap-photo { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  /* this day in coast history scene */
+  #scene-historyday { background:linear-gradient(165deg,#12294d,#071426 72%); }
+  #hdwrap { padding:96px 56px 34px; height:100%; display:flex; flex-direction:column; justify-content:center; gap:18px;
+    background:radial-gradient(900px 520px at 85% -5%, rgba(245,185,33,.16), transparent 60%); }
+  #hddate { font-size:30px; font-weight:800; letter-spacing:3px; color:#f5b921; text-transform:uppercase; }
+  #hdtitle { font-size:60px; font-weight:800; color:#fff; line-height:1.08; max-width:1180px; }
+  #hdfact { font-size:34px; color:#eef4fb; line-height:1.45; max-width:1150px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(245,185,33,.45); border-left:8px solid #f5b921;
+    border-radius:16px; padding:24px 30px; }
+  #hdfoot { font-size:21px; color:#9fc2e8; }
+  #scene-historyday.play #hdwrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  /* local jobs board */
+  #scene-jobs { background:linear-gradient(165deg,#0a1e38,#071426); }
+  #jobwrap { padding:92px 56px 30px; height:100%; box-sizing:border-box; display:flex; flex-direction:column;
+             background:radial-gradient(900px 520px at 88% -10%, rgba(245,185,33,.12), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); }
+  #jobhead { margin-bottom:20px; }
+  #jobkick { font-size:27px; font-weight:800; letter-spacing:4px; color:#f5b921; }
+  #jobsub { font-size:24px; color:#cfe2f5; line-height:1.4; margin-top:8px; max-width:1500px; }
+  #joblist { flex:1; display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .jobrow { flex:1; display:flex; flex-direction:column; justify-content:center; background:rgba(255,255,255,.05);
+            border:1px solid rgba(159,194,232,.28); border-left:7px solid #f5b921; border-radius:14px; padding:10px 26px; min-height:0; }
+  .jobtitle { font-size:31px; font-weight:800; color:#fff; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .jobmeta { font-size:24px; color:#cfe2f5; line-height:1.3; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .jobmeta b { color:#9fc2e8; font-weight:700; }
+  .jobapply { font-size:22px; font-weight:700; color:#f5b921; line-height:1.3; margin-top:2px; }
+  .jobapply span { color:#8fb8e8; font-weight:400; }
+  #jobfoot { margin-top:18px; font-size:21px; letter-spacing:1.5px; color:#9fc2e8; text-transform:uppercase; }
+  #scene-jobs.play #jobwrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  /* weekend planner */
+  #wkndwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 85% -5%, rgba(245,185,33,.12), transparent 55%), linear-gradient(165deg,#082238,#071426 78%); display:flex; flex-direction:column; gap:20px; position:relative; }
+  #wkndcols { display:grid; grid-template-columns:1.28fr 1fr 1fr; gap:26px; flex:1; min-height:0; }
+  #scene-weekend .wkndcol { min-width:0; overflow:hidden; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:22px 28px; display:flex; flex-direction:column; }
+  #scene-weekend .wkndcol h3 { font-size:22px; color:#f5b921; letter-spacing:1px; margin-bottom:14px; text-transform:uppercase; white-space:nowrap; }
+  #scene-weekend .wknd-ev { background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.18); border-left:6px solid #7fe2a0; border-radius:12px; padding:11px 18px; margin-bottom:10px; }
+  #scene-weekend .wknd-ev .wknd-evwhen { display:flex; justify-content:space-between; align-items:baseline; gap:14px; }
+  #scene-weekend .wknd-ev .wknd-evdate { font-size:24px; font-weight:800; color:#f5b921; white-space:nowrap; }
+  #scene-weekend .wknd-ev .wknd-evtime { font-size:20px; color:#9fc2e8; white-space:nowrap; }
+  #scene-weekend .wknd-ev .wknd-evtitle { font-size:26px; font-weight:700; color:#fff; line-height:1.15; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #scene-weekend .wknd-ev .wknd-evloc { font-size:20px; color:#cfe2f5; margin-top:2px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+  #scene-weekend .wknd-more { font-size:21px; color:#9fc2e8; padding:2px 4px 0; }
+  #scene-weekend .wknd-more b { color:#f5b921; }
+  #scene-weekend .wknd-day { background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.18); border-radius:12px; padding:15px 20px; margin-bottom:14px; }
+  #scene-weekend .wknd-day .wknd-dn { font-size:25px; font-weight:800; letter-spacing:1px; color:#fff; text-transform:uppercase; }
+  #scene-weekend .wknd-day .wknd-dn span { color:#9fc2e8; font-weight:700; font-size:21px; letter-spacing:0; text-transform:none; }
+  #scene-weekend .wknd-wxmain { display:flex; align-items:center; gap:16px; margin-top:6px; }
+  #scene-weekend .wknd-wxmain .ic { font-size:52px; line-height:1; }
+  #scene-weekend .wknd-wxmain .wknd-cond { font-size:25px; font-weight:700; color:#eaf2fb; line-height:1.15; }
+  #scene-weekend .wknd-hilo { display:flex; gap:22px; margin-top:8px; font-size:24px; color:#9fc2e8; }
+  #scene-weekend .wknd-hilo b { color:#fff; font-size:30px; }
+  #scene-weekend .wknd-rain { font-size:22px; color:#7fd0ff; margin-top:5px; }
+  #scene-weekend .wknd-trow { display:flex; justify-content:space-between; align-items:baseline; font-size:25px; padding:8px 0 2px; color:#cfe2f5; }
+  #scene-weekend .wknd-trow span:last-child { font-weight:700; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #scene-weekend .wknd-trow .wknd-thi { color:#4ade80; }
+  #scene-weekend .wknd-trow .wknd-tlo { color:#7fd0ff; }
+  #scene-weekend .wknd-none { font-size:24px; color:#9fc2e8; line-height:1.4; padding:8px 2px; }
+  #scene-weekend .wknd-src { margin-top:auto; font-size:18px; color:#8fb8e8; line-height:1.35; }
+  #wkndfoot { display:flex; justify-content:space-between; gap:30px; font-size:21px; color:#9fc2e8; }
+  #wkndfoot b { color:#f5b921; }
+  #wknd-dates { color:#fff; font-weight:700; }
+  #scene-weekend.play .wkndcol { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-weekend.play .wkndcol:nth-child(2) { animation-delay:.13s; }
+  #scene-weekend.play .wkndcol:nth-child(3) { animation-delay:.26s; }
+  /* high school game of the week */
+  #scene-hsgame { background:linear-gradient(165deg,#0b2447,#071426); }
+  #hsgwrap { padding:96px 44px 30px; height:100%; display:flex; flex-direction:column; gap:16px; }
+  #hsgcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-top:8px solid #f5b921; border-radius:18px; padding:26px 36px; display:flex; flex-direction:column; justify-content:center; }
+  #hsgkick { font-size:24px; font-weight:800; letter-spacing:3px; color:#f5b921; text-align:center; }
+  #hsgmatch { display:flex; align-items:center; justify-content:center; gap:30px; margin-top:16px; }
+  .hsgteam { flex:1; font-size:64px; font-weight:800; color:#fff; line-height:1.08; text-align:center; }
+  #hsgvs { flex:0 0 auto; width:104px; height:104px; border-radius:50%; background:#f5b921; color:#0b2447; font-size:44px; font-weight:900; display:flex; align-items:center; justify-content:center; letter-spacing:1px; }
+  #hsgmeta { margin-top:22px; text-align:center; font-size:32px; font-weight:700; color:#cfe2f5; line-height:1.35; }
+  #hsgmeta b { color:#fff; }
+  #hsgmeta .hsgvenue { color:#9fc2e8; font-size:27px; font-weight:600; }
+  #hsgalso { display:flex; flex-direction:column; gap:9px; }
+  #hsgalsotitle { font-size:22px; font-weight:800; letter-spacing:2px; color:#f5b921; }
+  .hsgrow { background:rgba(255,255,255,.045); border-left:7px solid #f5b921; border-radius:10px; padding:12px 22px; font-size:27px; color:#e6f0fa; display:flex; gap:18px; align-items:baseline; }
+  .hsgrow .hsgwhen { flex:0 0 auto; font-weight:800; color:#fff; }
+  .hsgrow .hsgwhere { margin-left:auto; flex:0 0 auto; font-size:23px; color:#9fc2e8; }
+  #hsgfoot { font-size:21px; color:#9fc2e8; }
+  #scene-hsgame.play #hsgcard, #scene-hsgame.play .hsgrow { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i,0)*120ms); }
+  /* nonprofit spotlight */
+  #scene-nonprofit { background:linear-gradient(165deg,#12294d,#071426 72%); }
+  #npwrap { padding:96px 56px 34px; height:100%; display:flex; flex-direction:column; justify-content:center; gap:16px;
+    background:radial-gradient(900px 520px at 85% -5%, rgba(245,185,33,.16), transparent 60%); }
+  #npkick { font-size:24px; font-weight:800; letter-spacing:3px; color:#f5b921; }
+  #npname { font-size:64px; font-weight:800; color:#fff; line-height:1.05; max-width:1180px; }
+  #npcity { font-size:30px; font-weight:800; letter-spacing:2px; color:#ffe9a8; text-transform:uppercase; }
+  #npmiss { font-size:34px; color:#eef4fb; line-height:1.4; max-width:1150px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(245,185,33,.45); border-left:8px solid #f5b921;
+    border-radius:16px; padding:22px 28px; }
+  #scene-nonprofit .nprow { font-size:27px; color:#cfe2f5; line-height:1.35; max-width:1150px; }
+  #scene-nonprofit .nplabel { display:inline-block; font-size:21px; font-weight:800; letter-spacing:2px; color:#0a1c33;
+    background:#f5b921; border-radius:6px; padding:3px 12px 5px; margin-right:14px; vertical-align:middle; }
+  #npcta { font-size:29px; font-weight:800; color:#fff; letter-spacing:.5px; }
+  #npcta #npweb { color:#f5b921; }
+  #npfoot { font-size:21px; color:#9fc2e8; }
+  #scene-nonprofit.play #npwrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  /* krewe corner */
+  #scene-krewe #krewewrap{padding:118px 64px 40px;display:flex;flex-direction:column;gap:18px}
+  #scene-krewe .krow{display:flex;gap:26px;align-items:center;background:rgba(38,16,64,.72);border:2px solid #6d28a8;border-left:10px solid #f5c542;border-radius:14px;padding:20px 28px}
+  #scene-krewe .krow:nth-child(even){border-color:#1e7a46;border-left-color:#7b2dba}
+  #scene-krewe .kdate{min-width:172px;text-align:center}
+  #scene-krewe .kdow{font-size:24px;font-weight:700;letter-spacing:2px;color:#f5c542;text-transform:uppercase}
+  #scene-krewe .kday{font-size:31px;font-weight:800;color:#fff;white-space:nowrap}
+  #scene-krewe .kmain{flex:1}
+  #scene-krewe .ktitle{font-size:36px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-krewe .kmeta{font-size:25px;color:#d9c7f2;margin-top:4px}
+  #scene-krewe .kmeta .kgold{color:#f5c542}
+  #scene-krewe #krewecount{margin-top:6px;text-align:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(90deg,#4b1470,#1e7a46);border:2px solid #f5c542;border-radius:14px;padding:20px 28px}
+  #scene-krewe #krewecount .kgold{color:#f5c542}
+  #scene-krewe .knone{font-size:29px;color:#e8ddf7;text-align:center;line-height:1.4;padding:12px 20px}
+  /* beach safety scene — per-beach daily safety board */
+  #scene-beachsafety { background:linear-gradient(165deg,#0a2e35,#071426); }
+  #bswrap { padding:96px 40px 30px; height:100%; box-sizing:border-box; display:flex; flex-direction:column;
+            background:radial-gradient(900px 520px at 12% -10%, rgba(45,212,191,.16), transparent 55%), linear-gradient(165deg,#0a2e35,#071426); }
+  #bssum { font-size:31px; font-weight:800; color:#fff; margin-bottom:16px; }
+  #bssum .bad { color:#fbbf24; } #bssum .closed { color:#f87171; }
+  #bsgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; flex:1; align-content:start; }
+  .bscard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:14px; padding:18px 20px; }
+  .bsname { font-size:30px; font-weight:800; color:#fff; line-height:1.15; }
+  .bscounty { font-size:19px; color:#9fc2e8; margin:2px 0 12px; }
+  .bsrow { display:flex; align-items:center; gap:10px; margin-top:9px; }
+  .bslab { font-size:19px; font-weight:700; letter-spacing:1px; color:#9fc2e8; flex:0 0 86px; }
+  .bschip { font-size:20px; font-weight:800; letter-spacing:.5px; padding:5px 13px; border-radius:999px; }
+  .bschip.open    { background:#15803d; color:#ffffff; }
+  .bschip.adv     { background:#f5b921; color:#1a1200; }
+  .bschip.closed  { background:#b91c1c; color:#ffffff; }
+  .bschip.riplow  { background:#15803d; color:#ffffff; }
+  .bschip.ripmod  { background:#f5b921; color:#1a1200; }
+  .bschip.riphigh { background:#b91c1c; color:#ffffff; }
+  .bschip.uvlow   { background:#15803d; color:#ffffff; }
+  .bschip.uvmod   { background:#f5b921; color:#1a1200; }
+  .bschip.uvhigh  { background:#ea580c; color:#ffffff; }
+  .bschip.uvvhigh { background:#b91c1c; color:#ffffff; }
+  .bschip.uvext   { background:#7e22ce; color:#ffffff; }
+  .bschip.na      { background:rgba(255,255,255,.10); color:#cfe2f5; border:1px solid rgba(159,194,232,.35); }
+  .bsna { font-size:20px; color:#cfe2f5; line-height:1.3; }
+  .bsstmt { font-size:19px; color:#fbbf24; margin-top:10px; line-height:1.35; }
+  .bssamp { font-size:16px; color:#8fb8e8; margin-top:10px; }
+  #bsfoot { margin-top:14px; font-size:19px; color:#8fb8e8; line-height:1.4; }
+  #scene-beachsafety.play .bscard { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*55ms); }
+  </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -1357,6 +1541,113 @@
           <div id="spctaqrbox"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com"><div id="spctaqrlabel">SCAN TO GET STARTED</div></div>
         </div>
       </div>
+      <div class="scene" id="scene-beachsafety">
+        <div class="tag">BEACH SAFETY <b>&bull; KNOW BEFORE YOU GO</b></div>
+        <div id="bswrap">
+          <div id="bssum">Loading beach safety&hellip;</div>
+          <div id="bsgrid"></div>
+          <div id="bsfoot">Water quality: Mississippi Beach Monitoring Program (MDEQ) &mdash; beaches.mdeq.ms.gov. Rip risk: National Weather Service surf zone forecast, in season. UV: Open-Meteo. No beach flags are published for the Mississippi Coast, so none are shown &mdash; always check posted signs at the beach.</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-eats">
+        <div class="tag">COAST EATS <b>&bull; TODAY'S FEATURE</b></div>
+        <div id="eatwrap">
+          <div id="eatkick">TODAY'S FEATURED RESTAURANT</div>
+          <div id="eatname">Good eats on the Coast</div>
+          <div id="eatmeta"></div>
+          <div id="eatknown">Today's featured Coast restaurant is loading…</div>
+          <div id="eatspecial"></div>
+          <div id="eatfoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-krewe">
+        <div class="tag">KREWE CORNER <b>&bull; MARDI GRAS ALL YEAR</b></div>
+        <div id="krewewrap">
+          <div id="kreweevents"></div>
+          <div id="krewecount"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-historyday">
+        <div class="tag">THIS DAY IN COAST HISTORY <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div id="hdwrap">
+          <div id="hddate">&mdash;</div>
+          <div id="hdtitle">&mdash;</div>
+          <div id="hdfact">&mdash;</div>
+          <div id="hdfoot">A true Coast story for every day of the year &bull; CoastCast 24 &bull; GulfX TV</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-weekend">
+        <div class="tag">WEEKEND PLANNER <b>&bull; YOUR COAST WEEKEND</b></div>
+        <div id="wkndwrap">
+          <div id="wkndcols">
+            <div class="wkndcol wknd-events">
+              <h3>Weekend Events</h3>
+              <div id="wknd-events"><div class="wknd-none">Loading the weekend calendar&hellip;</div></div>
+            </div>
+            <div class="wkndcol">
+              <h3>Gulfport Weather</h3>
+              <div id="wknd-weather"><div class="wknd-none">Loading the weekend forecast&hellip;</div></div>
+            </div>
+            <div class="wkndcol">
+              <h3>Tides &mdash; Gulfport</h3>
+              <div id="wknd-tides"><div class="wknd-none">Loading weekend tides&hellip;</div></div>
+              <div class="wknd-src">NOAA predictions &bull; Gulfport Harbor (8745557) &bull; MLLW</div>
+            </div>
+          </div>
+          <div id="wkndfoot"><span id="wknd-dates">Your Coast weekend, Friday through Sunday</span><span>Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</span></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-photo">
+        <div class="tag">VIEWER PHOTO OF THE DAY <b>&bull; FROM YOUR COAST</b></div>
+        <div id="phowrap-photo" style="display:none">
+          <img id="phoimg" alt="Viewer photo of the day">
+          <div id="phoinfo">
+            <div id="phokick">PHOTO OF THE DAY</div>
+            <div id="phocaption"></div>
+            <div id="phocredit"></div>
+            <div id="phodate"></div>
+            <div id="phofoot">Shot by a Coast viewer, shared on Facebook &mdash; and featured here on CoastCast 24.</div>
+          </div>
+        </div>
+        <div id="phowrap-cta">
+          <div id="phoctakick">VIEWER PHOTO OF THE DAY</div>
+          <div id="phoctahead">YOUR COAST PHOTO<br><span>HERE</span></div>
+          <div id="phoctasub">Post your coast &amp; weather photos on the <b>GulfX TV</b> or <b>Storm Viper Weather</b> Facebook pages &mdash; we feature one every day, right here on CoastCast 24.</div>
+          <div id="phosteps">
+            <div class="phostep"><div class="phostepn">1</div><div class="phostept">Shoot the Coast &mdash; sunrises, storms, surf, boats, backyard skies</div></div>
+            <div class="phostep"><div class="phostepn">2</div><div class="phostept">Post it on the GulfX TV or Storm Viper Weather Facebook page</div></div>
+            <div class="phostep"><div class="phostepn">3</div><div class="phostept">Watch CoastCast 24 &mdash; your shot could be tomorrow&rsquo;s Photo of the Day, with your name on it</div></div>
+          </div>
+          <div id="phoctafoot">One viewer photo featured every day &bull; Credit always goes to the photographer</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-jobs">
+        <div class="tag">COAST JOBS BOARD <b>&bull; NOW HIRING</b></div>
+        <div id="jobwrap">
+          <div id="jobhead">
+            <div id="jobkick">REAL OPENINGS, RIGHT HERE ON THE COAST</div>
+            <div id="jobsub">Fresh listings from employers across Hancock, Harrison &amp; Jackson counties &mdash; pulled from live job postings, checked every day.</div>
+          </div>
+          <div id="joblist"></div>
+          <div id="jobfoot">Listings refresh daily &bull; CoastCast 24 never charges job seekers &mdash; applying is always free at the employer&rsquo;s site</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-hsgame">
+        <div class="tag">GAME OF THE WEEK <b>&bull; COAST HIGH SCHOOL SPORTS</b></div>
+        <div id="hsgwrap"></div>
+      </div>
+      <div class="scene" id="scene-nonprofit">
+        <div class="tag">NONPROFIT SPOTLIGHT <b>&bull; COAST CARES</b></div>
+        <div id="npwrap">
+          <div id="npkick">&#10084; ONE COAST NONPROFIT, IN THE SPOTLIGHT ALL WEEK</div>
+          <div id="npname">—</div>
+          <div id="npcity">—</div>
+          <div id="npmiss">—</div>
+          <div class="nprow" id="npservesrow"><span class="nplabel">WHO THEY SERVE</span><span id="npserves">—</span></div>
+          <div id="npcta">LEARN MORE, VOLUNTEER OR GIVE AT <span id="npweb">—</span></div>
+          <div id="npfoot">A new Coast nonprofit takes the spotlight every week on CoastCast 24 &bull; GulfX TV</div>
+        </div>
+      </div>
     </div>
     <div id="rail">
       <div class="panel" id="nowpanel"><div id="nowsky"></div><h3 id="nowcity">Now — Gulfport</h3>
@@ -1568,7 +1859,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-jobs','scene-sports','scene-hsgame','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1707,7 +1998,9 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':13, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13 };
+  'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
+  'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
+  'scene-weekend':13, 'scene-photo':13, 'scene-jobs':13, 'scene-hsgame':13, 'scene-nonprofit':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -1838,6 +2131,14 @@ function showScene(id){
   if(id==='scene-evac') drawEvac();
   if(id==='scene-beacon') playEnter('scene-beacon');
   if(id==='scene-sponsorcta') playEnter('scene-sponsorcta');
+  if(id==='scene-eats') playEnter('scene-eats');
+  if(id==='scene-photo') playEnter('scene-photo');
+  if(id==='scene-historyday') playEnter('scene-historyday');
+  if(id==='scene-jobs') playEnter('scene-jobs');
+  if(id==='scene-weekend') playEnter('scene-weekend');
+  if(id==='scene-hsgame') playEnter('scene-hsgame');
+  if(id==='scene-nonprofit') playEnter('scene-nonprofit');
+  if(id==='scene-beachsafety') playEnter('scene-beachsafety');
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -1870,15 +2171,21 @@ function showScene(id){
   if(id==='scene-history') renderHistory();
   if(id==='scene-countdown') tickCountdown();
 }
+/* data gates for scenes that must stay out of the rotation while
+   their feed is empty/stale (flags set by each scene's loader) */
+const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almStale,
+  'scene-beachsafety':()=>beachsafetyOk, 'scene-eats':()=>eatsOk, 'scene-photo':()=>photoOk,
+  'scene-historyday':()=>historydayOk, 'scene-jobs':()=>jobsOk, 'scene-weekend':()=>weekendOk,
+  'scene-hsgame':()=>hsgameOk, 'scene-nonprofit':()=>nonprofitOk, 'scene-krewe':()=>kreweOk };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
   alertAlt=false;
   if(Date.now()<holdUntil) return; /* a video scene is still playing */
   let _nxt=rotScenes[rotIdx % rotScenes.length];
-  for(let _g=0; _g<4; _g++){
-    if(_nxt==='scene-shelter' && !shelterHasPet){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; continue; }
-    if(_nxt==='scene-almanac' && almStale){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; continue; }
+  for(let _g=0; _g<rotScenes.length; _g++){
+    const _gate=SCENE_GATES[_nxt];
+    if(_gate && !_gate()){ rotIdx++; _nxt=rotScenes[rotIdx % rotScenes.length]; continue; }
     break;
   }
   showScene(_nxt);
@@ -4993,6 +5300,371 @@ async function loadCasinos(){
   }catch(e){}
 }
 loadCasinos(); setInterval(loadCasinos, 1800000);
+/* =====================================================================
+   NEW SCENES (Dec 9 round) — loaders for eats / photo / historyday /
+   jobs / weekend / hsgame / nonprofit / krewe / beachsafety. Each
+   loader renders its scene from its JSON feed and sets its gate flag
+   (eatsOk, photoOk, ...); the rotator's SCENE_GATES map skips any
+   scene whose flag is false.
+   ===================================================================== */
+/* COAST EATS — eats.json (update_eats.py): featured Coast restaurant
+   of the day (verified facts only; special renders only if sourced). */
+let eatsOk=false;
+async function loadEats(){
+  try{
+    const j=await (await fetch('eats.json?t='+Date.now())).json();
+    const items=(j.items||[]).filter(x=>x && x.name);
+    if(!items.length){ eatsOk=false; return; }
+    let idx=(typeof j.featured_index==='number') ? j.featured_index : 0;
+    const a=items[((idx%items.length)+items.length)%items.length];
+    $('eatkick').innerHTML=(j.mode==='specials' ? "TODAY'S SPECIAL" : "TODAY'S FEATURED RESTAURANT")+
+      (a.sponsor ? '<span class="eatspon">COASTCAST 24 SPONSOR</span>' : '');
+    $('eatname').textContent=a.name;
+    $('eatmeta').innerHTML=
+      (a.cuisine ? `<span class="eatchip">${camEsc(a.cuisine)}</span>` : '')+
+      (a.city ? `<span class="eatcity">${camEsc(a.city).toUpperCase()}, MISSISSIPPI</span>` : '');
+    $('eatknown').textContent=a.known_for||'';
+    const sp=$('eatspecial');
+    if(a.special){ sp.style.display='block'; sp.innerHTML='<b>TODAY\'S SPECIAL —</b> '+camEsc(a.special); }
+    else { sp.style.display='none'; sp.innerHTML=''; }
+    $('eatfoot').innerHTML=
+      (a.address ? `<span class="eataddr">${camEsc(a.address)}</span>` : '')+
+      (a.website ? `<span class="eatweb">${camEsc(String(a.website).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</span>` : '')+
+      '<span class="eatnote">A different Coast restaurant featured every day — menus change, so check with the restaurant for today\'s offerings.</span>';
+    eatsOk=true;
+  }catch(e){}
+}
+loadEats(); setInterval(loadEats, 1800000);
+/* VIEWER PHOTO OF THE DAY — viewerphoto.json. mode:"photo" (with
+   photo_url + credit) renders the featured viewer photo; anything
+   else renders the call-to-action card, which is real content, so
+   photoOk is true in both modes. A photo NEVER airs without credit. */
+let photoOk=false;
+async function loadViewerPhoto(){
+  const photoMode=()=>{ $('phowrap-photo').style.display='flex'; $('phowrap-cta').style.display='none'; };
+  const ctaMode=()=>{ $('phowrap-photo').style.display='none'; $('phowrap-cta').style.display='flex'; photoOk=true; };
+  try{
+    const j=await (await fetch('viewerphoto.json?t='+Date.now())).json();
+    const credit=(j.credit||'').trim();
+    if(j.mode==='photo' && j.photo_url && credit){
+      $('phoimg').src=j.photo_url;
+      $('phocaption').textContent=j.caption||'From your Coast';
+      $('phocredit').innerHTML='Photo by <b>'+escW(credit)+'</b>';
+      $('phodate').textContent=j.post_date?('Posted '+j.post_date):'';
+      photoMode();
+      photoOk=true;
+    } else {
+      ctaMode();
+    }
+  }catch(e){ ctaMode(); }
+}
+loadViewerPhoto(); setInterval(loadViewerPhoto, 1800000);
+/* THIS DAY IN COAST HISTORY — historyday.json (static verified bank
+   of GENERAL Coast history; scene-history covers weather history).
+   Picks today's entry (America/Chicago), else nearest prior date.
+   Bank covers Dec 10 – Jan 8; extend before Jan 8. */
+let historydayOk=false;
+const HD_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function hdTodayChicago(){
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  let m='',d='';
+  for(const p of parts){ if(p.type==='month') m=p.value; if(p.type==='day') d=p.value; }
+  return m+'-'+d;
+}
+function hdKey(mmdd){ const a=mmdd.split('-'); return (parseInt(a[0],10)||0)*100+(parseInt(a[1],10)||0); }
+const HD_DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+function hdDoy(mmdd){ const a=mmdd.split('-'); const m=parseInt(a[0],10)||1, d=parseInt(a[1],10)||1;
+  let s=d; for(let i=0;i<m-1;i++) s+=HD_DIM[i]; return s; }
+async function loadHistoryDay(){
+  try{
+    const j=await (await fetch('historyday.json?t='+Date.now())).json();
+    const bank=((j && j.bank)||[]).filter(e=>e && e.mmdd && e.fact);
+    if(bank.length){
+      const today=hdTodayChicago(), tk=hdKey(today);
+      let pick=bank.find(e=>e.mmdd===today)||null;
+      if(!pick){
+        /* nearest prior entry by true day-of-year distance (handles
+           the Dec -> Jan wrap); more than 31 days back = no pick, so
+           the scene stays gated off rather than airing a stale date */
+        let best=32;
+        for(const e of bank){
+          const dist=(hdDoy(today)-hdDoy(e.mmdd)+365)%365;
+          if(dist<best){ best=dist; pick=e; }
+        }
+        if(best>31) pick=null;
+      }
+      if(pick){
+        historydayOk=true;
+        const a=pick.mmdd.split('-');
+        const mi=Math.min(11,Math.max(0,(parseInt(a[0],10)||1)-1));
+        $('hddate').textContent=HD_MONTHS[mi]+' '+(parseInt(a[1],10)||'')+(pick.year?('  \u2022  '+pick.year):'');
+        $('hdtitle').textContent=pick.title||'This Day in Coast History';
+        $('hdfact').textContent=pick.fact;
+      }
+    }
+  }catch(e){}
+}
+loadHistoryDay(); setInterval(loadHistoryDay, 1800000);
+/* LOCAL JOBS BOARD — jobs.json (update_jobs.py, LinkedIn guest API).
+   Freshness enforced twice: the updater writes only listings posted
+   within 45 days; loadJobs re-checks before rendering. jobsOk only
+   when at least 3 current listings render. */
+let jobsOk=false;
+async function loadJobs(){
+  try{
+    const j=await (await fetch('jobs.json?t='+Date.now())).json();
+    const cutoff=Date.now()-45*86400000;
+    const items=(j.items||[]).filter(it=>{
+      const t=Date.parse(it.posted||'');
+      return it.title && it.employer && it.city && !isNaN(t) && t<=Date.now() && t>=cutoff;
+    }).slice(0,8);
+    if(items.length>=3){
+      $('joblist').innerHTML=items.map(it=>{
+        const d=new Date(it.posted+'T12:00:00');
+        const when=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+        return '<div class="jobrow">'
+          +'<div class="jobtitle">'+escW(it.title)+'</div>'
+          +'<div class="jobmeta"><b>'+escW(it.employer)+'</b> &bull; '+escW(it.city)+', MS <span>&mdash; posted '+when+'</span></div>'
+          +'<div class="jobapply">'+escW(it.apply||'Apply at linkedin.com/jobs')+'</div>'
+          +'</div>';
+      }).join('');
+      jobsOk=true;
+    } else {
+      jobsOk=false;
+    }
+  }catch(e){ jobsOk=false; }
+}
+loadJobs(); setInterval(loadJobs, 1800000);
+/* WEEKEND PLANNER — aggregates feeds the page already loads:
+   events.json (Coast Happenings feed), the Gulfport Open-Meteo
+   7-day (reuses GPT_DAILY when loadWx has it), and NOAA CO-OPS
+   hi/lo predictions for Gulfport Harbor 8745557 (same endpoint +
+   parameters as the marine scene). GATE: weekendOk only on
+   Fri/Sat/Sun (America/Chicago) with events or weather rendered. */
+let weekendOk=false;
+function wkndChicagoBase(){
+  try{
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const p={}; parts.forEach(x=>p[x.type]=x.value);
+    return new Date(Date.UTC(+p.year, +p.month-1, +p.day, 12));
+  }catch(e){ const d=new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12)); }
+}
+function wkndWeekend(){
+  const base=wkndChicagoBase(), dow=base.getUTCDay();
+  const DAY=864e5;
+  let fri;
+  if(dow===5) fri=base;
+  else if(dow===6) fri=new Date(base.getTime()-DAY);
+  else if(dow===0) fri=new Date(base.getTime()-2*DAY);
+  else fri=new Date(base.getTime()+(5-dow)*DAY);
+  const sat=new Date(fri.getTime()+DAY), sun=new Date(fri.getTime()+2*DAY);
+  const iso=d=>d.toISOString().slice(0,10);
+  return { fri, sat, sun, friIso:iso(fri), satIso:iso(sat), sunIso:iso(sun),
+           isWeekendDay:(dow===5||dow===6||dow===0) };
+}
+async function wkndFetchHilo(beginIso, endIso){
+  const b=beginIso.replace(/-/g,''), e=endIso.replace(/-/g,'');
+  const u=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GulfXTV&begin_date=${b}&end_date=${e}&datum=MLLW&station=8745557&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
+  const j=await (await fetch(u)).json();
+  return (j.predictions||[]).map(pr=>{ const [dpart,tpart]=pr.t.split(' ');
+    const [Y,M,D]=dpart.split('-').map(Number), [hh,mm]=tpart.split(':').map(Number);
+    return { date:dpart, t:new Date(Y,M-1,D,hh,mm), v:parseFloat(pr.v), type:pr.type }; });
+}
+async function loadWeekend(){
+  const wk=wkndWeekend();
+  const days=[{d:wk.fri, iso:wk.friIso}, {d:wk.sat, iso:wk.satIso}, {d:wk.sun, iso:wk.sunIso}];
+  const dayLab=d=>d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long'});
+  const dayShort=d=>d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short', month:'short', day:'numeric'});
+  let eventsRendered=false, weatherRendered=false;
+  try{
+    const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
+    const evs=(Array.isArray(ej)?ej:[])
+      .filter(e=>e && e.date>=wk.friIso && e.date<=wk.sunIso)
+      .sort((a,b)=>a.date<b.date?-1:(a.date>b.date?1:0));
+    if(evs.length){
+      eventsRendered=true;
+      const shown=evs.slice(0,4);
+      let html=shown.map(e=>{ const d=new Date(e.date+'T12:00:00');
+        return `<div class="wknd-ev"><div class="wknd-evwhen"><span class="wknd-evdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</span><span class="wknd-evtime">${camEsc(e.time||'')}</span></div><div class="wknd-evtitle">${camEsc(e.title||'')}</div>${e.location?`<div class="wknd-evloc">${camEsc(e.location)}</div>`:''}</div>`; }).join('');
+      if(evs.length>shown.length) html+=`<div class="wknd-more">Plus <b>${evs.length-shown.length} more</b> out on the Coast this weekend</div>`;
+      $('wknd-events').innerHTML=html;
+    } else {
+      $('wknd-events').innerHTML=`<div class="wknd-none">No events on the calendar for this weekend yet.<br><br>Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div>`;
+    }
+  }catch(e){}
+  try{
+    let D=(typeof GPT_DAILY!=='undefined' && GPT_DAILY && Array.isArray(GPT_DAILY.time) && GPT_DAILY.time.includes(wk.friIso)) ? GPT_DAILY : null;
+    if(!D){
+      const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
+      const j=await (await fetch(u, {cache:'no-store'})).json();
+      D=j.daily;
+    }
+    if(D && Array.isArray(D.time)){
+      const blocks=[];
+      for(const day of days){
+        const i=D.time.indexOf(day.iso); if(i<0) continue;
+        const code=D.weather_code[i];
+        blocks.push(`<div class="wknd-day"><div class="wknd-dn">${dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div><div class="wknd-wxmain"><span class="ic ${icoClass(code)}">${ico(code)}</span><span class="wknd-cond">${escW(WMO[code]||'')}</span></div><div class="wknd-hilo"><span>HI <b>${Math.round(D.temperature_2m_max[i])}&deg;</b></span><span>LO <b>${Math.round(D.temperature_2m_min[i])}&deg;</b></span></div><div class="wknd-rain">\u{1F4A7} Rain chance ${D.precipitation_probability_max[i]??0}%</div></div>`);
+      }
+      if(blocks.length){ weatherRendered=true; $('wknd-weather').innerHTML=blocks.join(''); }
+    }
+  }catch(e){}
+  try{
+    const evs=await wkndFetchHilo(wk.friIso, wk.sunIso);
+    if(evs.length){
+      $('wknd-tides').innerHTML=days.map(day=>{
+        const rows=evs.filter(e=>e.date===day.iso).map(e=>
+          `<div class="wknd-trow"><span class="${e.type==='H'?'wknd-thi':'wknd-tlo'}">${e.type==='H'?'\u25B2 High tide':'\u25BC Low tide'}</span><span>${fmtClock(e.t)} &middot; ${e.v.toFixed(1)} ft</span></div>`).join('');
+        return `<div class="wknd-day"><div class="wknd-dn">${dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div>${rows||'<div class="wknd-trow"><span>No prediction in window</span><span>&mdash;</span></div>'}</div>`;
+      }).join('');
+    }
+  }catch(e){}
+  const fd=$('wknd-dates');
+  if(fd) fd.textContent=`${dayShort(wk.fri)} \u2013 ${dayShort(wk.sun)} \u2022 Your Coast weekend, Friday through Sunday`;
+  weekendOk = wk.isWeekendDay && (eventsRendered || weatherRendered);
+}
+loadWeekend(); setInterval(loadWeekend, 1800000);
+/* HIGH SCHOOL GAME OF THE WEEK — hsgame.json (update_hsgame.py:
+   MaxPreps schedules; matchup + date/time + venue ONLY). Gated on
+   hsgameOk: a featured game exists and tips within 8 days. */
+let hsgameOk=false;
+function hsgEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hsgWhen(iso){ const d=new Date(iso+'T12:00:00'); return d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}); }
+function hsgWhenShort(iso){ const d=new Date(iso+'T12:00:00'); return d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'}); }
+async function loadHsGame(){
+  try{
+    const j=await (await fetch('hsgame.json?t='+Date.now())).json();
+    const g=j.game||null;
+    hsgameOk=false;
+    if(g && g.date){
+      const gd=new Date(g.date+'T12:00:00'); const now=new Date(); now.setHours(12,0,0,0);
+      const days=Math.round((gd-now)/86400000);
+      if(days>=0 && days<=8) hsgameOk=true;
+    }
+    if(g){
+      const also=(j.also||[]).slice(0,3);
+      $('hsgwrap').innerHTML=
+        `<div id="hsgcard" style="--i:0"><div id="hsgkick">${hsgEsc(g.sport||'Basketball')} &bull; GAME OF THE WEEK</div>`+
+        `<div id="hsgmatch"><div class="hsgteam">${hsgEsc(g.away)}</div><div id="hsgvs">VS</div><div class="hsgteam">${hsgEsc(g.home)}</div></div>`+
+        `<div id="hsgmeta"><b>${hsgWhen(g.date)}</b> &bull; ${hsgEsc(g.time||'')}<div class="hsgvenue">${hsgEsc(g.venue||'')}</div></div></div>`+
+        (also.length ? `<div id="hsgalso"><div id="hsgalsotitle">ALSO THIS WEEK ON THE COAST</div>`+
+          also.map((x,i)=>`<div class="hsgrow" style="--i:${i+1}"><span class="hsgwhen">${hsgWhenShort(x.date)} &bull; ${hsgEsc(x.time||'')}</span><span>${hsgEsc(x.away)} at ${hsgEsc(x.home)}</span><span class="hsgwhere">${hsgEsc(x.venue||'')}</span></div>`).join('')+`</div>` : '')+
+        `<div id="hsgfoot">Coast high school schedules from MaxPreps — get out and support your school. Coverage on GulfX TV.</div>`;
+    }
+  }catch(e){}
+}
+loadHsGame(); setInterval(loadHsGame, 1800000);
+/* NONPROFIT SPOTLIGHT — nonprofit.json (static verified bank). One
+   org per ISO week, stable all week, rotates weekly, no cron. */
+let nonprofitOk=false;
+function npIsoWeek(d){
+  const t=new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day=(t.getUTCDay()+6)%7;
+  t.setUTCDate(t.getUTCDate()-day+3);
+  const firstThu=new Date(Date.UTC(t.getUTCFullYear(),0,4));
+  const fday=(firstThu.getUTCDay()+6)%7;
+  firstThu.setUTCDate(firstThu.getUTCDate()-fday+3);
+  return 1+Math.round((t-firstThu)/(7*864e5));
+}
+async function loadNonprofit(){
+  try{
+    const j=await (await fetch('nonprofit.json?t='+Date.now())).json();
+    const orgs=(j && j.orgs)||[];
+    if(orgs.length){
+      const o=orgs[npIsoWeek(new Date()) % orgs.length];
+      if(o && o.name){
+        nonprofitOk=true;
+        $('npname').textContent=o.name;
+        $('npcity').textContent=o.city||'';
+        $('npmiss').textContent=o.mission||'';
+        $('npserves').textContent=o.serves||'';
+        $('npweb').textContent=(o.website||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+      }
+    }
+  }catch(e){}
+}
+loadNonprofit(); setInterval(loadNonprofit, 1800000);
+/* KREWE CORNER — krewe.json (update_krewe.py: krewe life — balls,
+   coronations, receptions, open houses — from the krewes' own
+   pages; parades live in mardigras.json, never repeated here).
+   kreweOk once the JSON loads: the Fat Tuesday countdown is
+   computed client-side from the fixed date, so the scene is
+   truthful even with an empty events list. */
+let kreweOk=false;
+async function loadKrewe(){
+  try{
+    const j=await (await fetch('krewe.json?t='+Date.now())).json();
+    kreweOk=true;
+    const now=new Date(); now.setHours(0,0,0,0);
+    const horizon=new Date(now); horizon.setDate(horizon.getDate()+45);
+    const evs=(j.events||[]).filter(x=>{
+      const d=new Date(x.date+'T12:00:00'); return d>=now && d<=horizon;
+    }).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+    if(evs.length){
+      $('kreweevents').innerHTML=evs.map(x=>{ const d=new Date(x.date+'T12:00:00');
+        const meta=[x.krewe, x.venue, x.city].filter(Boolean).map(camEsc).join(' • ');
+        return `<div class="krow"><div class="kdate"><div class="kdow">${d.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="kday">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</div></div><div class="kmain"><div class="ktitle">${camEsc(x.event)}</div><div class="kmeta">${meta}${x.time?` <span class="kgold">• ${camEsc(x.time)}</span>`:''}</div></div></div>`; }).join('');
+    } else {
+      $('kreweevents').innerHTML='<div class="knone">Krewe balls &amp; events post here as krewes announce them.</div>';
+    }
+    const ft=new Date('2027-02-09T00:00:00');
+    const days=Math.round((ft-now)/86400000);
+    $('krewecount').innerHTML = days>1 ? `<span class="kgold">${days} days</span> to Fat Tuesday — February 9, 2027`
+      : days===1 ? `<span class="kgold">1 day</span> to Fat Tuesday — February 9, 2027`
+      : days===0 ? `Fat Tuesday is <span class="kgold">TODAY</span> — February 9, 2027`
+      : `Fat Tuesday was February 9, 2027 — the krewes roll again next Carnival season`;
+  }catch(e){}
+}
+loadKrewe(); setInterval(loadKrewe, 1800000);
+/* BEACH SAFETY — beachsafety.json (update_beachsafety.py).
+   Per-beach: MDEQ water status as published, NWS SRF rip risk IN
+   SEASON ONLY (null renders the honest off-season line), Open-Meteo
+   daily UV max. Flags: no published source exists for the MS Coast,
+   so no flag element is rendered at all. */
+let beachsafetyOk=false;
+async function loadBeachSafety(){
+  try{
+    const j=await (await fetch('beachsafety.json?t='+Date.now())).json();
+    const bs=j.beaches||[];
+    const gen=j.generated?new Date(j.generated):null;
+    const fresh=gen && (Date.now()-gen.getTime())<12*3600*1000;
+    beachsafetyOk=!!(fresh && bs.length>=3);
+    const closed=bs.filter(b=>b.water&&b.water.status==='Closed').length;
+    const adv=bs.filter(b=>b.water&&b.water.status==='Advisory').length;
+    $('bssum').innerHTML = closed
+      ? `<span class="closed">${closed} beach${closed>1?'es':''} CLOSED</span> &bull; check your beach before you go`
+      : adv
+        ? `<span class="bad">${adv} beach${adv>1?'es':''} under a water-contact advisory</span> &bull; the rest are clear`
+        : `&#10003; All ${bs.length} Coast beaches clear on water quality &mdash; here&rsquo;s today&rsquo;s safety board`;
+    const ripChip=r=>{
+      if(!r) return `<span class="bsna">Rip current risk: not issued (off-season)</span>`;
+      const cls=r==='High'?'riphigh':(r==='Moderate'?'ripmod':'riplow');
+      return `<span class="bschip ${cls}">${escW(r).toUpperCase()} RIP RISK</span>`;
+    };
+    const uvChip=b=>{
+      if(b.uv_index==null) return `<span class="bschip na">UV &mdash;</span>`;
+      const lab=(b.uv_label||'').toLowerCase().replace(/\s+/g,'');
+      const cls=lab==='veryhigh'?'uvvhigh':(lab==='moderate'?'uvmod':(lab==='high'?'uvhigh':(lab==='extreme'?'uvext':'uvlow')));
+      return `<span class="bschip ${cls}">UV ${escW(String(b.uv_index))} &middot; ${escW((b.uv_label||'').toUpperCase())}</span>`;
+    };
+    const wChip=w=>{
+      if(!w||!w.status) return `<span class="bschip na">WATER &mdash;</span>`;
+      const cls=w.status==='Closed'?'closed':(w.status==='Advisory'?'adv':'open');
+      const txt=w.status==='Closed'?'WATER CLOSED':(w.status==='Advisory'?'ADVISORY':'OPEN');
+      return `<span class="bschip ${cls}">${txt}</span>`;
+    };
+    $('bsgrid').innerHTML=bs.map((b,i)=>`<div class="bscard" style="--i:${i}">
+      <div class="bsname">${escW(b.name)}</div>
+      <div class="bscounty">${escW(b.county||'')} County</div>
+      <div class="bsrow"><span class="bslab">WATER</span>${wChip(b.water)}</div>
+      <div class="bsrow"><span class="bslab">RIP</span>${ripChip(b.rip_risk)}</div>
+      <div class="bsrow"><span class="bslab">UV</span>${uvChip(b)}</div>
+      ${b.rip_statement?`<div class="bsstmt">${escW(b.rip_statement)}</div>`:''}
+      ${b.water&&b.water.sampled?`<div class="bssamp">Water last sampled ${escW(b.water.sampled)} &middot; MDEQ</div>`:''}
+    </div>`).join('');
+  }catch(e){ beachsafetyOk=false; }
+}
+loadBeachSafety(); setInterval(loadBeachSafety, 1800000);
 
 /* boot retries for the round-3 loaders (idempotent renders) */
 setTimeout(()=>{ loadSky(); loadAlmanac(); loadCasinos(); loadShelter(); loadEvac(); loadGas(); loadNeeds(); loadRip(); }, 25000);
