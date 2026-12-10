@@ -243,6 +243,7 @@
   .hb-g { filter:drop-shadow(0 0 6px rgba(74,222,128,.95)); }
   .hb-b { filter:drop-shadow(0 0 6px rgba(56,189,248,.95)); }
   .hb-p { filter:drop-shadow(0 0 6px rgba(244,114,182,.95)); }
+  .hb-v { filter:drop-shadow(0 0 6px rgba(168,85,247,.95)); }
   /* mardi gras scene */
   #mgwrap { padding:90px 40px 24px; height:100%; background:radial-gradient(820px 500px at 12% -5%, rgba(124,58,237,.30), transparent 60%), radial-gradient(720px 430px at 92% 105%, rgba(245,185,33,.13), transparent 55%), linear-gradient(165deg,#170b2e,#0a0f24 75%); display:flex; flex-direction:column; gap:14px; position:relative; }
   #mgwrap > *:not(.motif) { position:relative; z-index:1; }
@@ -262,9 +263,13 @@
   .mgboard { position:absolute; inset:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; opacity:0; transition:opacity 1.1s ease; }
   .mgboard.on { opacity:1; }
   .mgboard .mgpg { font-size:18px; letter-spacing:3px; color:#d8b4fe; font-weight:800; margin-bottom:2px; }
-  #mgmapwrap { margin-top:12px; flex:1; min-height:0; display:flex; flex-direction:column; }
+  /* 3D route map lives in its OWN full-width row UNDER the parade
+     board columns (Luke, Dec 9): a fixed flex slot, so featured-panel
+     text can never push it off-frame or clip its bottom half the way
+     the in-panel map was clipped. Board on top, map underneath. */
+  #mgmaprow { flex:0 0 216px; display:flex; flex-direction:column; }
   #mgmaplab { font-size:19px; font-weight:800; letter-spacing:1px; color:#d8b4fe; margin-bottom:8px; }
-  #mgmap3d { flex:1; min-height:168px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
+  #mgmap3d { flex:1; min-height:0; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   #mgfeat.withmap .mgf-name { font-size:34px; }
   .mgmark { font-size:10px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:1px 5px; border-radius:6px; white-space:normal; max-width:96px; text-align:center; line-height:1.12; pointer-events:none; }
@@ -1117,9 +1122,9 @@
       <div class="scene" id="scene-mardigras">
         <div class="tag">MARDI GRAS 2027 <b>&bull; COAST PARADE GUIDE</b></div>
         <div id="mgwrap"><svg class="motif" style="right:6px;top:56px;width:340px;opacity:.15" viewBox="0 0 400 400"><circle cx="120" cy="120" r="34" fill="#a855f7"/><circle cx="200" cy="90" r="34" fill="#22c55e"/><circle cx="280" cy="120" r="34" fill="#f5b921"/><path d="M60 200 q140 90 280 0" fill="none" stroke="#d8b4fe" stroke-width="7"/><circle cx="90" cy="222" r="15" fill="#f5b921"/><circle cx="150" cy="248" r="15" fill="#a855f7"/><circle cx="210" cy="252" r="15" fill="#22c55e"/><circle cx="270" cy="240" r="15" fill="#f5b921"/><circle cx="325" cy="216" r="15" fill="#a855f7"/></svg>
-          <div id="mghead"><div id="mgtitle">🎭 MARDI GRAS 2027</div><div id="mgsub">Fat Tuesday — February 9, 2027 • Mississippi Gulf Coast</div></div>
+          <svg class="motif" id="mglights" style="left:40px;top:10px;width:calc(100% - 80px);height:62px;opacity:.97" viewBox="0 0 1340 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q340 58 670 14 Q1000 58 1336 6" fill="none" stroke="#e8f2ff" stroke-opacity=".5" stroke-width="2.5"/><circle cx="4" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><circle cx="1336" cy="6" r="3.5" fill="#e8f2ff" fill-opacity=".6"/><g class="hdrop" style="animation-delay:-0.00s"><path d="M80 19v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="80" cy="39" r="7" fill="#22c55e" style="animation-delay:-0.00s"/></g><g class="hdrop" style="animation-delay:-0.30s"><path d="M170 25v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="170" cy="45" r="7" fill="#a855f7" style="animation-delay:-0.17s"/></g><g class="hdrop" style="animation-delay:-0.60s"><path d="M262 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="262" cy="49" r="7" fill="#f5b921" style="animation-delay:-0.34s"/></g><g class="hdrop" style="animation-delay:-0.90s"><path d="M352 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="352" cy="46" r="7" fill="#22c55e" style="animation-delay:-0.51s"/></g><g class="hdrop" style="animation-delay:-1.20s"><path d="M444 20v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="444" cy="40" r="7" fill="#a855f7" style="animation-delay:-0.68s"/></g><g class="hdrop" style="animation-delay:-1.50s"><path d="M536 16v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="536" cy="36" r="7" fill="#f5b921" style="animation-delay:-0.85s"/></g><g class="hdrop" style="animation-delay:-1.80s"><path d="M628 15v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="628" cy="35" r="7" fill="#22c55e" style="animation-delay:-1.02s"/></g><g class="hdrop" style="animation-delay:-2.10s"><path d="M720 16v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="720" cy="36" r="7" fill="#a855f7" style="animation-delay:-1.19s"/></g><g class="hdrop" style="animation-delay:-2.40s"><path d="M812 20v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="812" cy="40" r="7" fill="#f5b921" style="animation-delay:-1.36s"/></g><g class="hdrop" style="animation-delay:-2.70s"><path d="M904 26v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="904" cy="46" r="7" fill="#22c55e" style="animation-delay:-1.53s"/></g><g class="hdrop" style="animation-delay:-3.00s"><path d="M996 29v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="996" cy="49" r="7" fill="#a855f7" style="animation-delay:-1.70s"/></g><g class="hdrop" style="animation-delay:-3.30s"><path d="M1088 25v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-y" cx="1088" cy="45" r="7" fill="#f5b921" style="animation-delay:-1.87s"/></g><g class="hdrop" style="animation-delay:-3.60s"><path d="M1180 20v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-g" cx="1180" cy="40" r="7" fill="#22c55e" style="animation-delay:-2.04s"/></g><g class="hdrop" style="animation-delay:-3.90s"><path d="M1268 17v13" stroke="#e8f2ff" stroke-opacity=".45" stroke-width="2"/><circle class="hbulb hb-v" cx="1268" cy="37" r="7" fill="#a855f7" style="animation-delay:-2.21s"/></g></svg><div id="mghead"><div id="mgtitle">🎭 MARDI GRAS 2027</div><div id="mgsub">Fat Tuesday — February 9, 2027 • Mississippi Gulf Coast</div></div>
           <div id="mgcols"><div id="mgfeat"></div><div id="mglistwrap"></div></div>
-          <div id="mgfoot">Dates &amp; routes as published by Coastal Mississippi, the City of Pascagoula &amp; the North Bay Area Mardi Gras Association &bull; Closures &amp; detours as published by the Cities of Biloxi, Ocean Springs &amp; Pascagoula</div>
+          <div id="mgmaprow"><div id="mgmaplab"></div><div id="mgmap3d"></div><div id="mgmapcap"></div></div><div id="mgfoot">Dates &amp; routes as published by Coastal Mississippi, the City of Pascagoula &amp; the North Bay Area Mardi Gras Association &bull; Closures &amp; detours as published by the Cities of Biloxi, Ocean Springs &amp; Pascagoula</div>
         </div>
       </div>
       <div class="scene" id="scene-poll">
@@ -3539,18 +3544,30 @@ function renderMardiGras(){
   const fd=new Date(feat.date+'T12:00:00');
   const rp=(MG_ROUTE && MG_ROUTE.routeGeo) ? MG_ROUTE : (MG_PARADES.find(x=>x.routeGeo && x.routeGeo.length>2) || null);
   MG_ROUTE=rp; mgSceneMs = rp ? 44000 : 20000;
-  if(mgMap){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; }
+  /* The 3D map lives in a persistent full-width row under the board
+     (see #mgmaprow): label it here, and only tear the live map down
+     when the routed parade actually changes — a data refresh for the
+     same route leaves the running map alone. */
+  const mrow=$('mgmaprow');
+  if(rp){
+    if(mrow) mrow.style.display='';
+    const mlab=$('mgmaplab'); if(mlab) mlab.innerHTML=`\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}`;
+    const mcap=$('mgmapcap'); if(mcap) mcap.textContent=`Route per published parade route${rp.routeNote?' \u2014 '+rp.routeNote:''}`;
+    if(mgMap && mgMapRoute!==rp){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; mgProfile=null; mgMapRoute=null; }
+  } else {
+    if(mrow) mrow.style.display='none';
+    if(mgMap){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; mgProfile=null; mgMapRoute=null; }
+  }
   const visual = rp
     ? (feat===rp ? `<div class="mgf-routelab">PARADE ROUTE</div><div class="mgf-route">${escW(feat.route||'')}</div>` : '')
     : (feat.route ? `<div class="mgf-routelab">PARADE ROUTE</div>${mgRouteSVG(feat.route)}<div class="mgf-route">${escW(feat.route)}</div>` : mgBeadsSVG());
-  $('mgfeat').className = rp ? 'withmap' : '';
+  $('mgfeat').className = '';
   $('mgfeat').innerHTML=`<div class="mgf-kick">${(MG_ROUTE && feat===MG_ROUTE)?'FEATURED PARADE':(up.length?'NEXT PARADE':'SEASON RECAP')}</div>`+
     `<div class="mgf-name">${escW(feat.name)}</div>`+
     `<div class="mgf-meta">${fd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}${feat.time?' \u2022 '+escW(feat.time):''}</div>`+
     `<div class="mgf-where">\u{1F4CD} ${escW(feat.where||feat.city)}</div>`+ visual +
     (feat.closures ? `<div class="mgf-det">\u{1F6A7} <b>ROADS CLOSED</b> \u2014 ${escW(feat.closures)}</div>` : '') +
-    (feat.altRoute ? `<div class="mgf-det alt">\u21AA <b>ALTERNATE ROUTE</b> \u2014 ${escW(feat.altRoute)}</div>` : '') +
-    (rp ? `<div id="mgmapwrap"><div id="mgmaplab">\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}</div><div id="mgmap3d"></div><div id="mgmapcap">Route per published parade route${rp.routeNote?' \u2014 '+escW(rp.routeNote):''}</div></div>` : '');
+    (feat.altRoute ? `<div class="mgf-det alt">\u21AA <b>ALTERNATE ROUTE</b> \u2014 ${escW(feat.altRoute)}</div>` : '');
   /* PARADE BOARD (Luke, Dec 9) — paged detail cards: under each
      parade's name sits its published LOCATION (staging / viewing),
      its published ROUTE, and — only where the city or krewe has
@@ -3582,7 +3599,7 @@ function renderMardiGras(){
    Only parades with baked routeGeo get the map; the rest stay
    text-only — no route is ever invented.
    ===================================================================== */
-let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0, mgPages=1, mgProfile=null;
+let mgMap=null, mgMapReady=false, mgMarks=[], mgCalc=null, mgRAF=null, mgActive=false, mgBoardTimer=null, mgBoardIdx=0, mgPages=1, mgProfile=null, mgMapRoute=null;
 /* a DIFFERENT route is featured each visit (cycle through every
    parade with a published street-level route, in order) — one
    smooth flight style for all of them (Luke, Dec 9) */
@@ -3647,6 +3664,7 @@ function initMgMap(){
   mgMap=new maplibregl.Map({ container:'mgmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:mgCalc.center, zoom:14, pitch:45, bearing:0,
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
+  mgMapRoute=MG_ROUTE;
   mgMap.on('load', ()=>{ mgMapReady=true;
     if(mgMap.getLayer('building-3d')) mgMap.setLayoutProperty('building-3d','visibility','visible');
     mgMap.addSource('mgroute',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:MG_ROUTE.routeGeo } } });
@@ -3656,18 +3674,22 @@ function initMgMap(){
     mgMap.addLayer({ id:'mgroute-core', type:'line', source:'mgroute',
       layout:{ 'line-cap':'round', 'line-join':'round' },
       paint:{ 'line-color':'#a855f7', 'line-width':5.5 } });
+    /* START and STOP pins ONLY (Luke, Dec 9): the old build put a big
+       dark text chip on EVERY published corner; on short routes the
+       chips piled into a solid black mass that buried the route line
+       itself (the Bay St. Louis "black tiles"). Two pins, clean map —
+       the corner-by-corner streets stay in the featured panel's
+       published route text. The STOP pin rides above its point
+       unless it sits close to START (loops / compact routes), where
+       it takes the opposite side so the two pins never stack. */
     (MG_ROUTE.routeMarks||[]).forEach((m,mi,arr)=>{
+      if(arr.length>2 && mi!==0 && mi!==arr.length-1) return;
       const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
-      /* Labels alternate above / below their corner so neighbouring
-         corners never stack their chips on top of each other. The END
-         label goes above its marker (below-point chips grazed the
-         frame's bottom edge) — except on loop routes, where END sits
-         on the START point and takes the opposite side instead. */
-      let above = mi%2===0;
+      let above = true;
       if(mi===arr.length-1 && arr.length>1){
         const a=arr[0].at;
         const dm=Math.hypot((m.at[0]-a[0])*111319.49*Math.cos(a[1]*Math.PI/180),(m.at[1]-a[1])*110540);
-        above = dm>=60;
+        above = dm>=400;
       }
       mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[0, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
     });
@@ -3699,8 +3721,14 @@ function mgZoomProfile(){
     const hx=Math.max(Math.abs(cx-bounds[0][0]), Math.abs(cx-bounds[1][0]))*111319.49*cosC;
     const hy=Math.max(Math.abs(cy-bounds[0][1]), Math.abs(cy-bounds[1][1]))*110540;
     const zx=Math.log2(Math.max(1, MPP0*cosC*(W-120)/(2*Math.max(hx,1))));
-    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-118))*pitchCos/(2*Math.max(hy,1))));
-    return Math.min(zx, zy)-0.18;
+    /* In the full-width map row the old vertical term ((H-118) with a
+       pitch cosine on top) double-counted the pitch and crushed the
+       zoom until the route shrank to a speck between its pins. The
+       vertical allowance is now a plain headroom over the strip
+       height; the fit is verified against map.project() for every
+       flight frame, so the whole route + both pins stay in frame. */
+    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-84))/(2*Math.max(hy,1))));
+    return Math.min(zx, zy)-0.22;
   };
   const NS=72, prof=[];
   for(let i=0;i<=NS;i++){ const p=mgPointAt(total*i/NS, 30, 1).pos; prof.push({ pos:p, z:zoomAt(p[0],p[1]) }); }
