@@ -1238,7 +1238,7 @@
         </div>
       </div>
       <div class="scene" id="scene-stocks">
-        <div class="tag">STOCKS <b>&bull; WALL STREET CLOSE</b></div>
+        <div class="tag">STOCKS <b id="stktag">&bull; WALL STREET</b></div>
         <div id="stkwrap"><div id="stkidx"></div><div id="stkpg">WATCHLIST</div><div id="stkpages"><div class="stkpage on" id="stkpage1"></div><div class="stkpage" id="stkpage2"></div></div><div id="stkfoot">Loading the closing numbers…</div></div>
       </div>
       <div class="scene" id="scene-lottery">
@@ -2040,7 +2040,18 @@ function renderStocks(j){
   $('stkpage2').innerHTML=_wl.slice(13).map(_cell).join('');
   const _pgl=$('stkpg'); if(_pgl) _pgl.textContent=_wl.length>13?'WATCHLIST — PAGE 1 OF 2':'WATCHLIST';
   const d=j.date?new Date(j.date+'T12:00:00'):null;
-  $('stkfoot').textContent='Closing prices as of '+(d?d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}):(j.date||''))+' — '+(j.source||'Yahoo Finance');
+  const dStr=d?d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}):(j.date||'');
+  const st=String(j.status||'').trim();
+  const tg=$('stktag'); if(tg) tg.textContent='\u2022 '+(st||'WALL STREET');
+  /* honest feed label: LIVE only when the updater measured a fresh
+     intraday feed; DELAYED N MIN carries the measured lag; after
+     hours the updater stamps CLOSED — FINAL with the close date */
+  if(st==='CLOSED \u2014 FINAL')
+    $('stkfoot').textContent='CLOSED \u2014 FINAL \u2022 Closing prices as of '+dStr+' \u2014 '+(j.source||'Yahoo Finance');
+  else if(st)
+    $('stkfoot').textContent=st+' \u2022 Quotes as of '+(j.quote_time||dStr)+' \u2014 '+(j.source||'Yahoo Finance');
+  else
+    $('stkfoot').textContent='Closing prices as of '+dStr+' \u2014 '+(j.source||'Yahoo Finance');
 }
 const escW=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 /* stocks pages crossfade (page 1 \u2192 page 2 \u2192 back) while the scene is up */
@@ -2284,7 +2295,7 @@ function startCrawl(){
 loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadSports(); loadLottery(); loadWire(); });
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
 setInterval(loadCities, 600000);
-setInterval(loadStocks, 600000);
+setInterval(loadStocks, 300000);
 setInterval(loadSports, 600000);
 setInterval(loadLottery, 600000);
 
