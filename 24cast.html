@@ -1317,8 +1317,9 @@ function renderRailCard(first){
   if(first){ paint(); } else { card.classList.add('fade'); setTimeout(paint,600); }
 }
 setInterval(()=>{ railIdx++; renderRailCard(false); },8000);
-/* full-screen sponsor scene — cycles ALL sponsors in order, switching
-   every 8 seconds while the scene is up (see sponsorEnter below) */
+/* full-screen sponsor scene — ONE pass through ALL sponsors per
+   visit, each sponsor shown exactly once: static cards get 8s, Green
+   Owl's commercial plays its FULL length (see sponsorEnter below) */
 let spotIdx=0;
 let goAdIdx=0;
 function renderSponsorScene(){
@@ -1341,9 +1342,9 @@ function renderSponsorScene(){
     const v=$('spvid');
     v.addEventListener('error', ()=>renderSponsorCard(s, wrap, contact), { once:true });
     if($('scene-sponsor').classList.contains('on')){
-      /* scene timing is owned by the 8s sponsor cycle (sponsorEnter) —
-         the video no longer sets holdUntil; it plays during Green
-         Owl's 8-second slot like every other sponsor's card */
+      /* scene timing is owned by the sponsor pass driver
+         (sponsorEnter/spAdvance): Green Owl's slot lasts until this
+         video ENDS, so the commercial always plays complete */
       /* WITH SOUND — same policy as the promo video: unmuted first,
          muted fallback only if the browser rejects the play. */
       v.muted=false; v.volume=1;
