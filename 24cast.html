@@ -2502,7 +2502,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-seasons':13, 'scene-model':13, 'scene-futurecast':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
-  'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
+  'scene-evac':13, 'scene-flights':18, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':16, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
   'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
@@ -2590,7 +2590,13 @@ function flightsEnter(){
   if(flMapReady) startFlDots();
   flPageIdx=0; paintFlights();
   if(flPageTimer) clearInterval(flPageTimer);
-  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 6500);
+  /* Luke, Dec 10: slow the Vista board down — the split-flap was
+     being cut off. Flap settles in ~0.8s (long delay text ~1.2s),
+     so each page now holds 9s: animation completes, then ~8s of
+     still board to read. Scene hold is 18s (2 pages x 9s) and
+     flFlip never wraps back to page 1 mid-visit, so no fresh flap
+     animation starts right as the scene leaves. */
+  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 9000);
 }
 function flightsLeave(){ flActive=false; stopFlDots();
   if(flPageTimer){ clearInterval(flPageTimer); flPageTimer=null; }
@@ -5257,8 +5263,8 @@ function paintFlights(){
 }
 function flFlip(){
   const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
-  if(pages<=1) return;
-  flPageIdx=(flPageIdx+1)%pages;
+  if(pages<=1 || flPageIdx>=pages-1) return; /* never wrap mid-visit: a page-1 repaint at scene end cut the flap off (Luke, Dec 10) */
+  flPageIdx++;
   paintFlights();
 }
 let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false;
