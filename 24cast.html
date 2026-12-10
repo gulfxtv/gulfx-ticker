@@ -1360,7 +1360,7 @@ setInterval(()=>{
     break;
   }
   showScene(_nxt);
-},10000);
+},1000);
 function renderAlertScene(){
   if(!severeAlerts.length) return;
   const f=severeAlerts[alertVisit % severeAlerts.length]; alertVisit++;
@@ -1660,7 +1660,7 @@ function stocksEnter(){ playEnter('scene-stocks'); stkPageIdx=0;
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   const l=$('stkpg'); if(l) l.textContent=(p2&&p2.children.length)?'WATCHLIST \u2014 PAGE 1 OF 2':'WATCHLIST';
   if(stkTimer) clearInterval(stkTimer);
-  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 11000); }
+  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 6000); }
 function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } }
 /* happenings pages crossfade, same pattern */
 let hapTimer=null, hapPageIdx=0;
@@ -1671,7 +1671,7 @@ function hapEnter(){ const sc=$('scene-happenings'); if(sc){ sc.classList.remove
   hapPageIdx=0; const p1=$('happage1'), p2=$('happage2');
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   if(hapTimer) clearInterval(hapTimer);
-  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 11000); }
+  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 6000); }
 function hapLeave(){ if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } }
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
 function matchCity(text){ const t=String(text||'').toLowerCase();
