@@ -267,7 +267,7 @@
   #mgmap3d { flex:1; min-height:168px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   #mgfeat.withmap .mgf-name { font-size:34px; }
-  .mgmark { font-size:12px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:2px 7px; border-radius:7px; white-space:normal; max-width:108px; text-align:center; line-height:1.2; pointer-events:none; }
+  .mgmark { font-size:12px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:2px 7px; border-radius:7px; white-space:normal; max-width:100px; text-align:center; line-height:1.2; pointer-events:none; }
   .mgrow { display:flex; flex-direction:column; justify-content:center; gap:3px; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; flex:1 1 auto; min-height:0; overflow:hidden; }
   .mgrowtop { display:flex; gap:16px; align-items:baseline; }
   .mgdet { font-size:19px; color:#cfe2f5; line-height:1.27; }
@@ -3623,12 +3623,22 @@ function initMgMap(){
     mgMap.addLayer({ id:'mgroute-core', type:'line', source:'mgroute',
       layout:{ 'line-cap':'round', 'line-join':'round' },
       paint:{ 'line-color':'#a855f7', 'line-width':5.5 } });
-    (MG_ROUTE.routeMarks||[]).forEach((m,mi)=>{
+    let aN=0, bN=0;
+    (MG_ROUTE.routeMarks||[]).forEach((m,mi,arr)=>{
       const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
-      /* alternate labels above / below their corner so neighbouring
-         corners never stack their chips on top of each other */
-      const above = mi%2===0;
-      mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[0, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
+      /* Labels alternate above / below their corner AND spread left /
+         right within each side, so neighbouring corners never stack
+         their chips on top of each other. The END label goes above
+         its marker (below-point chips grazed the frame's bottom
+         edge) unless the route loops back onto its start. */
+      let above = mi%2===0;
+      if(mi===arr.length-1 && arr.length>1){
+        const a=arr[0].at;
+        const dm=Math.hypot((m.at[0]-a[0])*111319.49*Math.cos(a[1]*Math.PI/180),(m.at[1]-a[1])*110540);
+        if(dm>=60) above=true;
+      }
+      const dx = above ? ((aN++%2===0) ? -24 : 24) : ((bN++%2===0) ? 24 : -24);
+      mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[dx, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
     });
     mgProfile=mgZoomProfile();
     if(mgProfile){ const f=mgProfile.prof[0];
