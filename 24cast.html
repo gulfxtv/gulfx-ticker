@@ -712,6 +712,16 @@
   /* fishing: two stacked panels replace the combined Water & Surf column */
   .mrcolstack { flex:1; display:flex; flex-direction:column; gap:26px; min-height:0; }
   .mrcolstack .mrcol { flex:1; }
+  /* solunar panel refit — the Moon & Best Fishing column is narrow: its
+     nowrap header overflowed the card and clipped ("TIMES" cut off), and
+     the feeding rows wrapped label/value into each other and ran long.
+     Header wraps cleanly, rows stack label-over-value, sub text drops a
+     notch — the whole panel fits its card with clear air top and bottom. */
+  #mooncol h3 { white-space:normal; line-height:1.3; }
+  #mooncol .mrsub { font-size:22px; }
+  #mooncol .mrrow { flex-direction:column; gap:1px; font-size:20px; padding:9px 0; }
+  #mooncol .mrrow span:first-child { color:#9fc2e8; }
+  #mooncol .mrrow span:last-child { font-size:23px; white-space:nowrap; }
   #tidearrow.up { animation:tidearrup 1.7s ease-in-out infinite; }
   #tidearrow.dn { animation:tidearrdn 1.7s ease-in-out infinite; }
   /* marine entrance — staggered rise, forecast/flights language */
@@ -903,7 +913,7 @@
         <div id="fishwrap">
           <svg class="motif" style="left:-16px;bottom:2px;width:400px;opacity:.14" viewBox="0 0 400 400"><g fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"><circle cx="200" cy="66" r="26"/><path d="M200 92v190M126 148h148M118 236 a82 66 0 0 0 164 0"/><path d="M118 236l-14-30M118 236l30-8M282 236l14-30M282 236l-30-8"/></g><path d="M16 348 q32-20 64 0 t64 0 t64 0 t64 0 t64 0" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/></svg>
           <div class="mrcolstack"><div class="mrcol"><h3>Water Temperature</h3><div class="mrbig" id="watertemp">—</div><div class="mrsub">Mississippi Sound — surface temperature</div></div><div class="mrcol"><h3>Surf &amp; Waves</h3><div class="mrbig" id="surfht">—</div><div class="mrsub" id="surfsub">wave height, Mississippi Sound</div><div id="fishrows" style="margin-top:14px"></div><div id="fishbuoy"></div></div></div>
-          <div class="mrcol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:64px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
+          <div class="mrcol" id="mooncol"><h3>Moon &amp; Best Fishing Times</h3><div class="mrbig" id="moonphase" style="font-size:50px">—</div><div class="mrsub" id="moonsub">moon illumination</div><div id="solunarrows" style="margin-top:16px"></div></div>
           <div class="mrcol"><h3>Tides — Gulfport</h3><div id="fishtides"></div></div>
           <div class="mrcol"><h3>MS DMR Fishing Report</h3><div id="fishrep"><div class="frnote">Loading DMR notices…</div></div></div>
         </div>
