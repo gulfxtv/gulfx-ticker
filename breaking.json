@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T14:46:36.776947+00:00",
+ "updated": "2026-12-10T15:17:11.203590+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 9 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -43,9 +43,19 @@
    "title": "Luigi Mangione's state murder trial will proceed as judge rejects double jeopardy argument",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T14:44:47+00:00",
+   "published": "2026-12-10T15:16:56+00:00",
    "summary": "A New York judge ruled Luigi Mangione's state murder case will continue and double jeopardy from his federal case does not apply.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Judge rules Luigi Mangione can face state murder trial despite federal guilty plea",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T15:05:35+00:00",
+   "summary": "A New York judge has ruled that Luigi Mangione's state murder trial can proceed. CBS News legal contributor Rebecca Roiphe shares her analysis.",
+   "url": "https://www.cbsnews.com/video/judge-rules-luigi-mangione-can-face-state-murder-trial-despite-federal-guilty-plea/",
    "breaking": true,
    "marked": false
   },
@@ -140,6 +150,36 @@
    "marked": false
   },
   {
+   "title": "Lamorne Morris on why he wanted to be the voice of Garfield",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T15:05:24+00:00",
+   "summary": "Lamorne Morris joins \"CBS Mornings\" to discuss his latest role as the voice of Garfield in the new Paramount+ series, \"Garfield.\"",
+   "url": "https://www.cbsnews.com/video/lamorne-morris-on-why-he-wanted-to-be-the-voice-of-garfield/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Greetings from a Nairobi market, where the West's unwanted clothes begin a second life",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T14:58:59+00:00",
+   "summary": "Ever wondered where the clothes you drop in a charity bin end up? Some of them \u2014 jeans, hoodies, wedding dresses, even winter gloves \u2014 come to Nairobi's Gikomba market and are sold as \"brand-new secondhand.\"",
+   "url": "https://www.npr.org/2026/12/10/g-s1-158199/nairobi-gikomba-secondhand-clothing-market-kenya",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump blasts Fed interest rate hike, gives AOC \"a lot of credit\" for Senate ambitions",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T14:54:52+00:00",
+   "summary": "President Trump spoke to the press before heading to a graduation event at the FBI Academy in Virginia. Mr. Trump slammed the Federal Reserve's decision to raise interest rates and weighed in on New York Democratic Rep. Alexandria Ocasio-Cortez's Senate bid.",
+   "url": "https://www.cbsnews.com/video/trump-says-fed-hurt-the-country-by-increasing-interest-rate/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Rubio calls Ukraine's Zelenskyy \"ungrateful\"; Putin boasts about Russia's nuclear arsenal",
    "source": "CBS News",
    "scope": "national",
@@ -153,7 +193,7 @@
    "title": "ICE failed to track use-of-force complaints, top DHS watchdog finds",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T14:36:38+00:00",
+   "published": "2026-12-10T14:36:00+00:00",
    "summary": "One ICE official described the email system used to manage misconduct allegations as a \"1980s approach to a 2026 problem.\"",
    "url": "https://www.cbsnews.com/news/ice-failed-track-thousands-use-of-force-complaints-top-dhs-watchdog-finds/",
    "breaking": false,
@@ -390,42 +430,12 @@
    "marked": false
   },
   {
-   "title": "Wilmington library pushes back on Biden Presidential Center plan",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T13:12:13+00:00",
-   "summary": "The Wilmington Institute Free Library says it has not agreed to vacate its historic building, one day after Mayor John Carney announced that the site had been chosen for former President Joe Biden's presidential center.",
-   "url": "https://www.cbsnews.com/news/wilmington-institute-free-library-biden-center-pushback/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Colombian president says his chopper was targeted by drone strike",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T12:39:22+00:00",
-   "summary": "Colombia's President Abelardo de la Espriella said attackers targeted his helicopter with a drone, but it missed and crashed into a house where officials reported two people were killed.",
-   "url": "https://www.cbsnews.com/news/colombian-president-chopper-targeted-drone-strike-abelardo-de-la-espriella/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "GOP leaders at odds on how to fund government. And, Israel to swear in a new government",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-10T12:19:15+00:00",
    "summary": "With a Friday deadline looming, Senate and House Republicans have vastly different strategies for how they want to fund the government. And, Israel's parliament is expected to approve a new government led by Gadi Eisenkot.",
    "url": "https://www.npr.org/2026/12/10/g-s1-158611/up-first-newsletter-government-funding-inflation-interest-rates-gadi-eisenkot-israel",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Sneak peek: The Missing Fianc\u00e9e",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T12:00:00+00:00",
-   "summary": "ALL NEW: A newly engaged woman disappears on vacation. A shadowy figure dragging a suitcase becomes key to the case. \"48 Hours\" correspondent Natalie Morales reports Saturday, Dec. 12 at 10/9c on CBS and streaming on Paramount+.",
-   "url": "https://www.cbsnews.com/video/sneak-peek-the-missing-fiancee/",
    "breaking": false,
    "marked": false
   },
