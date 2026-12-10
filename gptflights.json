@@ -1,6 +1,6 @@
 {
  "source": "FlightAware (managed connector CLI: airport-flights KGPT all) \u2014 gate times, America/Chicago",
- "generated": "2026-12-10T16:18:03-06:00",
+ "generated": "2026-12-10T17:49:08-06:00",
  "date": "2026-12-10",
  "airport": "Gulfport-Biloxi International (GPT)",
  "flights": [
@@ -132,11 +132,11 @@
    "code": "CLT",
    "sched": "5:00 PM",
    "sched_raw": "2026-12-10T17:00-06:00",
-   "est": "5:43 PM",
-   "est_raw": "2026-12-10T17:43-06:00",
-   "act": null,
-   "act_raw": null,
-   "status": "En Route",
+   "est": "5:45 PM",
+   "est_raw": "2026-12-10T17:45-06:00",
+   "act": "5:44 PM",
+   "act_raw": "2026-12-10T17:44-06:00",
+   "status": "Arrived",
    "cancelled": false
   },
   {
@@ -147,26 +147,11 @@
    "code": "ATL",
    "sched": "5:24 PM",
    "sched_raw": "2026-12-10T17:24-06:00",
-   "est": "5:08 PM",
-   "est_raw": "2026-12-10T17:08-06:00",
-   "act": null,
-   "act_raw": null,
-   "status": "En Route",
-   "cancelled": false
-  },
-  {
-   "dir": "ARR",
-   "flight": "AA 5397",
-   "airline": "American",
-   "city": "Dallas-Fort Worth",
-   "code": "DFW",
-   "sched": "5:53 PM",
-   "sched_raw": "2026-12-10T17:53-06:00",
-   "est": "6:19 PM",
-   "est_raw": "2026-12-10T18:19-06:00",
-   "act": null,
-   "act_raw": null,
-   "status": "Delayed",
+   "est": "5:14 PM",
+   "est_raw": "2026-12-10T17:14-06:00",
+   "act": "5:14 PM",
+   "act_raw": "2026-12-10T17:14-06:00",
+   "status": "Arrived",
    "cancelled": false
   },
   {
@@ -177,11 +162,11 @@
    "code": "MCO",
    "sched": "7:05 PM",
    "sched_raw": "2026-12-10T19:05-06:00",
-   "est": "6:56 PM",
-   "est_raw": "2026-12-10T18:56-06:00",
+   "est": "7:20 PM",
+   "est_raw": "2026-12-10T19:20-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Scheduled",
+   "status": "En Route",
    "cancelled": false
   },
   {
@@ -192,8 +177,8 @@
    "code": "IAH",
    "sched": "7:34 PM",
    "sched_raw": "2026-12-10T19:34-06:00",
-   "est": null,
-   "est_raw": null,
+   "est": "7:27 PM",
+   "est_raw": "2026-12-10T19:27-06:00",
    "act": null,
    "act_raw": null,
    "status": "Scheduled",
@@ -211,7 +196,7 @@
    "est_raw": null,
    "act": null,
    "act_raw": null,
-   "status": "Scheduled",
+   "status": "En Route",
    "cancelled": false
   },
   {
@@ -447,11 +432,11 @@
    "code": "IAH",
    "sched": "5:05 PM",
    "sched_raw": "2026-12-10T17:05-06:00",
-   "est": null,
-   "est_raw": null,
-   "act": null,
-   "act_raw": null,
-   "status": "Scheduled",
+   "est": "5:04 PM",
+   "est_raw": "2026-12-10T17:04-06:00",
+   "act": "4:55 PM",
+   "act_raw": "2026-12-10T16:55-06:00",
+   "status": "Departed",
    "cancelled": false
   },
   {
@@ -466,7 +451,7 @@
    "est_raw": "2026-12-10T17:51-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Scheduled",
+   "status": "Delayed",
    "cancelled": false
   },
   {
@@ -492,8 +477,8 @@
    "code": "DFW",
    "sched": "6:23 PM",
    "sched_raw": "2026-12-10T18:23-06:00",
-   "est": null,
-   "est_raw": null,
+   "est": "6:38 PM",
+   "est_raw": "2026-12-10T18:38-06:00",
    "act": null,
    "act_raw": null,
    "status": "Scheduled",
