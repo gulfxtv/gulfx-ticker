@@ -647,7 +647,7 @@
   @keyframes flglow { from { box-shadow:0 0 0 rgba(239,68,68,0); } to { box-shadow:0 0 34px rgba(239,68,68,.45); } }
   @keyframes flshimmer { 0%,100% { opacity:.82; } 50% { opacity:1; text-shadow:0 0 14px rgba(74,222,128,.65); } }
   @keyframes flfly { from { left:-90px; } to { left:103%; } }
-  #scene-flights.play .flb-row { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+  #scene-flights.play .flb-row { animation:fcrise .85s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*260ms); }
   .flb-status.lv3 { animation:flglow 2.4s ease-in-out infinite alternate; }
   #flrows { transition:opacity .3s ease; }
   #flrows.flfade { opacity:0; }
@@ -660,7 +660,13 @@
           background:linear-gradient(180deg,#1a2c46 0%,#0e1c30 49%,#04090f 50%,#122239 100%);
           border-radius:4px; box-shadow:inset 0 0 0 1px rgba(159,194,232,.25), 0 2px 5px rgba(0,0,0,.45);
           transform-origin:50% 50%; backface-visibility:hidden; }
-  .flch.flip { animation:flflip .42s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*22ms); }
+  /* Luke, Dec 10 (2nd pass): slow the flap ANIMATION itself — the
+     page-hold change alone read as "no difference". Tile flip
+     .42s -> 1.1s, stagger 22ms -> 90ms per tile (rows cascade),
+     so the code tiles take ~2.7s to settle like a real Solari
+     board cycling. Glyph lock timing in flapify/flapifyPlain
+     matches (see below). */
+  .flch.flip { animation:flflip 1.1s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*90ms); }
   @keyframes flflip { 0% { transform:rotateX(-92deg); filter:brightness(2.1); }
                       55% { transform:rotateX(16deg); }
                       78% { transform:rotateX(-6deg); }
@@ -2591,8 +2597,8 @@ function flightsEnter(){
   flPageIdx=0; paintFlights();
   if(flPageTimer) clearInterval(flPageTimer);
   /* Luke, Dec 10: slow the Vista board down — the split-flap was
-     being cut off. Flap settles in ~0.8s (long delay text ~1.2s),
-     so each page now holds 9s: animation completes, then ~8s of
+     being cut off. Flap now settles in ~2.5-3.3s (slowed Dec 10
+     2nd pass), so each page holds 9s: animation completes, then ~6s of
      still board to read. Scene hold is 18s (2 pages x 9s) and
      flFlip never wraps back to page 1 mid-visit, so no fresh flap
      animation starts right as the scene leaves. */
@@ -5184,21 +5190,30 @@ function flapify(el, text, rowIdx){
     : `<span class="flch flip" style="--d:${(rowIdx||0)*4+i}">${escW(c)}</span>`).join('');
   const spans=el.querySelectorAll('.flch');
   if(!spans.length) return;
-  const t0=Date.now()+(rowIdx||0)*70;
+  /* slow flap (Luke, Dec 10): glyphs cycle at 90ms ticks and lock
+     late in each tile's 1.1s flip; rows start 360ms apart to match
+     the CSS --d stagger (row*4 tiles x 90ms). Last tile (row 5)
+     locks ~2.6s after paint. */
+  const t0=Date.now()+(rowIdx||0)*360;
   const iv=setInterval(()=>{
     const elap=Date.now()-t0; let all=true;
-    spans.forEach((sp,i)=>{ const lock=i*24+130;
+    spans.forEach((sp,i)=>{ const lock=i*90+1000;
       if(elap>=lock){ if(sp.textContent!==chars[i]) sp.textContent=chars[i]; }
       else { all=false; sp.textContent=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } });
     if(all){ clearInterval(iv); }
-  },40);
+  },90);
   flFlapTimers.push(iv);
 }
 function flapifyPlain(el, text, rowIdx, step){
   if(!el) return;
   const final=String(text||'');
-  const stp=step||24, base=130;
-  const t0=Date.now()+(rowIdx||0)*70;
+  /* slow flap (Luke, Dec 10): letters lock left-to-right over
+     ~1.6s starting 500ms in, rows 300ms apart, glyphs cycling at
+     90ms ticks. Long delay-reason text scales its step down so
+     even a 60-char line settles by ~3.3s on the last row. */
+  let stp=step||85; const base=500;
+  if(final.length>1) stp=Math.min(stp, Math.max(14, 1600/(final.length-1)));
+  const t0=Date.now()+(rowIdx||0)*300;
   const iv=setInterval(()=>{
     const elap=Date.now()-t0; let all=true; let out='';
     for(let i=0;i<final.length;i++){
@@ -5207,7 +5222,7 @@ function flapifyPlain(el, text, rowIdx, step){
       else { all=false; out+=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } }
     el.textContent=out;
     if(all){ clearInterval(iv); el.textContent=final; }
-  },40);
+  },90);
   flFlapTimers.push(iv);
 }
 function paintFlights(){
@@ -5225,7 +5240,8 @@ function paintFlights(){
       /* whole row flips in split-flap style: code tiles, then the
          status label and details letters lock left-to-right — the
          status DOT is solid color from the first frame, and
-         everything is settled and crisp within ~0.7s of the paint.
+         everything settles over ~2.5-3.3s like a real Solari board
+         (Luke, Dec 10: slow flap), then sits crisp.
          The CITY NAME is never scrambled (Luke, Dec 9): the glyph
          scramble spelled "Gulfport–Biloxi" as random letters for
          ~half a second on every paint, and the wider random glyphs
@@ -5238,12 +5254,12 @@ function paintFlights(){
       if(a.delayed){ const parts=[];
         if(a.avgDelay) parts.push('Average delay '+a.avgDelay);
         if(a.reason) parts.push(a.reason);
-        flapifyPlain(det, parts.length?parts.join(' — '):'Delay program in effect (FAA)', i, 8);
+        flapifyPlain(det, parts.length?parts.join(' — '):'Delay program in effect (FAA)', i, 42);
       } else { /* FAA details only — the drive-corridor status lives
          in the strip below; repeating the full MDOT incident title
          here wrapped to 3 lines, inflated every row, and crushed
          the map + drive strip (Luke, Dec 10: overlapping) */
-        flapifyPlain(det, 'No delays reported', i, 8); }
+        flapifyPlain(det, 'No delays reported', i, 42); }
     });
     $('flsrows').innerHTML=slice.map(a=>{
       const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
