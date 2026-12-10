@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T19:45:38.358556+00:00",
+ "updated": "2026-12-10T20:15:53.321091+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 17 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 9 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,20 +25,30 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 24 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "13-year-old, father found dead in home with woman who died days later",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T20:00:46+00:00",
+   "summary": "Three people were found dead inside a South Carolina home, according to authorities.",
+   "url": "https://www.wlox.com/2026/12/10/father-may-have-sent-911-text-before-deputies-found-3-people-dead-including-him-his-daughter/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Woman found dead in vehicle on Alcorn State campus",
    "source": "WJTV",
@@ -60,23 +70,53 @@
    "marked": false
   },
   {
-   "title": "Nurse reportedly killed by prison inmate identified as 31-year-old mother of 2",
+   "title": "HEADS UP: Marathon weekend brings traffic changes to the Coast",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-10T18:40:05+00:00",
-   "summary": "Elizabeth Robinson, a 31-year-old mother of two from Savannah, died after an alleged assault at South Central Correctional Facility in Clifton, Tennessee.",
-   "url": "https://www.wlox.com/2026/12/10/nurse-reportedly-killed-by-prison-inmate-identified-31-year-old-mother-2/",
-   "breaking": true,
+   "published": "2026-12-10T20:02:11+00:00",
+   "summary": "The Keesler Federal Mississippi Gulf Coast Marathon is this weekend, with approximately 5,500 runners expected to participate.",
+   "url": "https://www.wlox.com/2026/12/10/heads-up-marathon-weekend-brings-traffic-changes-coast/",
+   "breaking": false,
    "marked": false
   },
   {
-   "title": "Woman found dead in vehicle on Alcorn State\u2019s campus",
+   "title": "Mississippi Senate approves new redistricting map",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T20:01:57+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The Mississippi Senate approved their proposed electoral map for redistricting during a special session on December 10, 2026. Twenty-eight state senators voted in favor of the new map, while 18 voted against it. The bill was held on a motion to reconsider.",
+   "url": "https://www.wjtv.com/news/politics/mississippi-politics/mississippi-senate-advances-new-redistricting-map/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Traintastic hosting first ever Conductor\u2019s Ball this weekend",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T20:00:34+00:00",
+   "summary": "Get ready to jingle and jam for a cause! The Traintastic Conductor\u2019s Ball, presented by the Mueller Family, is bringing the community together for an unforgettable evening of fun, festivities, and giving back. Traintastic Executive Director Meredith Horn joins us in studio with m",
+   "url": "https://www.wxxv25.com/traintastic-hosting-first-ever-conductors-ball-this-weekend/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump administration strips American Bar Association\u2019s authority to accredit law schools",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T20:00:15+00:00",
+   "summary": "WASHINGTON (AP) \u2014 The U.S. Department of Education on Wednesday stripped the American Bar Association\u2019s authority to accredit law schools, claiming the organization lacked independence and failed to comply with federal law. Undersecretary of Education Nicholas Kent informed the a",
+   "url": "https://www.wxxv25.com/trump-administration-strips-american-bar-associations-authority-to-accredit-law-schools/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\u2018I\u2019m just going to do me\u2019: Wrestler on showing her alopecia",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-10T18:28:07+00:00",
-   "summary": "According to the university, there is no ongoing threat.",
-   "url": "https://www.wlox.com/2026/12/10/person-found-dead-vehicle-alcorn-states-campus/",
-   "breaking": true,
+   "published": "2026-12-10T19:44:51+00:00",
+   "summary": "Sobina Clendaniel, 16, won a state wrestling title going 20-0. She says showing her alopecia has \"grown me so much of a person,\" and she wants to wrestle in the Olympics.",
+   "url": "https://www.wlox.com/2026/12/10/im-just-going-do-me-wrestler-showing-her-alopecia/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -126,6 +166,36 @@
    "published": "2026-12-10T18:50:16+00:00",
    "summary": "For over 20 years, Chevron has brought the spirit of giving to life through its annual Operation Candy Cane event. News 25\u2019s Asia Ellis shows us how employees are helping make the holidays a little brighter for children across the Coast. Chevron is giving Santa\u2019s Workshop a littl",
    "url": "https://www.wxxv25.com/chevron-spreads-holiday-cheer-through-operation-candy-cane/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Nurse reportedly killed by prison inmate identified as 31-year-old mother of 2",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T18:40:05+00:00",
+   "summary": "Elizabeth Robinson, a 31-year-old mother of two from Savannah, died after an alleged assault at South Central Correctional Facility in Clifton, Tennessee.",
+   "url": "https://www.wlox.com/2026/12/10/nurse-reportedly-killed-by-prison-inmate-identified-31-year-old-mother-2/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eagle One mega site shifts focus from manufacturing to potential data center",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T18:29:33+00:00",
+   "summary": "City of Hattiesburg Mayor Toby Barker announced on Thursday that he received confirmation that the future of the Eagle One mega site is no longer manufacturing economic development.",
+   "url": "https://www.wlox.com/2026/12/10/eagle-one-mega-site-shifts-focus-manufacturing-potential-data-center/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Woman found dead in vehicle on Alcorn State\u2019s campus",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T18:28:07+00:00",
+   "summary": "According to the university, there is no ongoing threat.",
+   "url": "https://www.wlox.com/2026/12/10/person-found-dead-vehicle-alcorn-states-campus/",
    "breaking": false,
    "marked": false
   },
@@ -310,12 +380,42 @@
    "marked": false
   },
   {
-   "title": "Ocean Springs holiday open house combines festive fun with education savings",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T14:12:33+00:00",
-   "summary": "Southern Securities Group hosted a Holiday Open House Wednesday night.",
-   "url": "https://www.wlox.com/2026/12/10/ocean-springs-holiday-open-house-combines-festive-fun-with-education-savings/",
+   "title": "Israeli lawmakers poised to oust Prime Minister Netanyahu",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T20:10:07+00:00",
+   "summary": "Long-time Israeli leader and Trump ally Benjamin Netanyahu's government is widely expected to be replaced today by a new coalition helmed by centrist Gadi Eisenkot.",
+   "url": "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Judge won't disqualify himself in Kohberger's bid to withdraw guilty plea",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T20:05:03+00:00",
+   "summary": "Bryan Kohberger is serving four consecutive life sentences for the murders of Ethan Chapin, Kaylee Goncalves, Xana Kernodle and Madison Mogen",
+   "url": "https://www.cbsnews.com/news/bryan-kohberger-judge-wont-disqualify-himself-bid-withdraw-guilty-plea-idaho-murders/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jensen Huang testifies behind closed doors again on Capitol Hill",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T19:55:05+00:00",
+   "summary": "Nvidia CEO Jensen Huang is back on Capitol Hill Thursday for more closed door testimony in a classified hearing before the House Intelligence Committee. CBS News' Caitlin Huey-Burns has more.",
+   "url": "https://www.cbsnews.com/video/jensen-huang-testifies-behind-closed-doors-again-on-capitol-hill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump named honorary FBI special agent at graduation ceremony",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T19:54:23+00:00",
+   "summary": "President Trump was named an honorary special agent at a ceremony for new graduates of the FBI Academy in Quantico, Virginia.",
+   "url": "https://www.cbsnews.com/news/trump-honorary-fbi-special-agent-kash-patel/",
    "breaking": false,
    "marked": false
   },
@@ -336,6 +436,16 @@
    "published": "2026-12-10T19:36:28+00:00",
    "summary": "Dow dives more than 1,300 points and other stock indexes slide as new economic data shows inflation remains hot.",
    "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump comments on deadly NYC subway attack, signs executive order to crack down on violent crime",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T19:34:56+00:00",
+   "summary": "President Trump on Thursday spoke about the deadly New York City subway attack and signed an executive order aiming to crack down on violent crime. CBS News' Olivia Rinaldi has more.",
+   "url": "https://www.cbsnews.com/video/trump-comments-on-deadly-nyc-subway-attack-signs-executive-order-to-crack-down-on-violent-crime/",
    "breaking": false,
    "marked": false
   },
@@ -530,16 +640,6 @@
    "marked": false
   },
   {
-   "title": "Trump named honorary FBI special agent at graduation ceremony",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T16:21:31+00:00",
-   "summary": "President Trump was named an honorary special agent at a ceremony for new graduates of the FBI Academy in Quantico, Virginia.",
-   "url": "https://www.cbsnews.com/news/trump-honorary-fbi-special-agent-kash-patel/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Here's how much interest a $50,000 CD account can earn in 2027",
    "source": "CBS News",
    "scope": "national",
@@ -586,36 +686,6 @@
    "published": "2026-12-10T14:36:00+00:00",
    "summary": "One ICE official described the email system used to manage misconduct allegations as a \"1980s approach to a 2026 problem.\"",
    "url": "https://www.cbsnews.com/news/ice-failed-track-thousands-use-of-force-complaints-top-dhs-watchdog-finds/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "How Nvidia has tried to influence congressional regulation",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T14:13:46+00:00",
-   "summary": "Nvidia's embattled CEO Jensen Huang is back in Congress Thursday, testifying in a classified, closed-door hearing in front of the House intelligence committee.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6071580/nvidia-lobbying-congressional-regulation",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Iran grapples with a wave of alcohol-related deaths",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:12:54+00:00",
-   "summary": "Government data show almost 90 people died of alcohol poisoning in Iran in just a week, as the war with the U.S. curbs smuggling of imports and fuels stress.",
-   "url": "https://www.cbsnews.com/news/iran-alcohol-deaths-hospitalizations-amid-us-war/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pediatric group recommends earlier measles vaccine for some babies",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:05:42+00:00",
-   "summary": "An early dose of the MMR vaccine may be appropriate for some infants, the American Academy of Pediatrics said Wednesday.",
-   "url": "https://www.cbsnews.com/news/measles-vaccine-american-academy-pediatrics-new-guidelines-mmr/",
    "breaking": false,
    "marked": false
   }
