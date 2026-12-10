@@ -994,6 +994,21 @@
   .al b { color:#ffb3ab; }
   /* sponsor scene (full-screen spot) */
   #scene-sponsor { background:linear-gradient(160deg,#0b2447,#071426); }
+  /* sponsor RECRUITMENT scene — "want to sponsor?" QR card (Luke, Dec 9):
+     a separate scene AFTER the sponsor spot; it does not touch the
+     sponsor pass driver. QR points to gulfxtv.com/#advertise (the
+     site's Advertise with GulfX TV view). */
+  #spctawrap { position:absolute; inset:0; padding:110px 64px 40px; background:radial-gradient(900px 520px at 88% -10%, rgba(245,185,33,.15), transparent 55%), linear-gradient(160deg,#0b2447,#071426); display:flex; align-items:center; gap:64px; overflow:hidden; }
+  #spctakick { font-size:26px; letter-spacing:3px; color:#f5b921; font-weight:800; }
+  #spctahead { font-size:70px; font-weight:800; color:#fff; line-height:1.1; margin-top:14px; }
+  #spctahead .gold { color:#f5b921; }
+  #spctascan { font-size:34px; color:#cfe2f5; line-height:1.45; margin-top:20px; max-width:700px; }
+  #spctaemail { font-size:44px; font-weight:800; color:#f5b921; margin-top:22px; }
+  #spctasite { font-size:23px; color:#9fc2e8; margin-top:12px; letter-spacing:2px; font-weight:700; }
+  #spctaqrbox { background:#fff; border-radius:22px; padding:22px 22px 14px; text-align:center; flex:none; box-shadow:0 18px 54px rgba(0,0,0,.5); }
+  #spctaqrbox img { width:400px; height:400px; display:block; }
+  #spctaqrlabel { font-size:21px; letter-spacing:2px; color:#12233c; margin-top:10px; font-weight:800; }
+  #scene-sponsorcta.play #spctawrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
   #spwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:60px; text-align:center; }
   /* sponsor credit — big, bold white on a solid dark chip, so it reads
      from across the room over EVERY sponsor background (Luke, Dec 9) */
@@ -1329,6 +1344,19 @@
           <div id="spbody"></div>
         </div>
       </div>
+      <div class="scene" id="scene-sponsorcta">
+        <div class="tag">SPONSOR COASTCAST 24 <b>&bull; GULFX TV</b></div>
+        <div id="spctawrap">
+          <div id="spctatext">
+            <div id="spctakick">COASTCAST 24 &bull; GULFX TV</div>
+            <div id="spctahead">WANT TO <span class="gold">SPONSOR</span><br>COASTCAST 24?</div>
+            <div id="spctascan">Scan the QR code or email us to get started — put your business in front of the Coast, around the clock.</div>
+            <div id="spctaemail">info@gulfxtv.com</div>
+            <div id="spctasite">GULFXTV.COM</div>
+          </div>
+          <div id="spctaqrbox"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com"><div id="spctaqrlabel">SCAN TO GET STARTED</div></div>
+        </div>
+      </div>
     </div>
     <div id="rail">
       <div class="panel" id="nowpanel"><div id="nowsky"></div><h3 id="nowcity">Now — Gulfport</h3>
@@ -1540,7 +1568,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-marine','scene-beaches','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-casinos','scene-mardigras','scene-poll','scene-beacon','scene-history','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-stocks','scene-sports','scene-lottery','scene-trains','scene-safety','scene-shelter','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -1679,7 +1707,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':13, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':13, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13 };
+  'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -1809,6 +1837,7 @@ function showScene(id){
   if(id==='scene-safety') safetyEnter();
   if(id==='scene-evac') drawEvac();
   if(id==='scene-beacon') playEnter('scene-beacon');
+  if(id==='scene-sponsorcta') playEnter('scene-sponsorcta');
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
