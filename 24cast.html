@@ -4453,6 +4453,20 @@ loadEvac(); setInterval(loadEvac, 1800000);
    skips the scene; if a stale file is ever forced on screen, it shows
    its true date + an updating notice instead of the old records. */
 let almStale=true;
+/* Moon disc drawn at the phase's TRUE illuminated fraction: a lit
+   half-disc on the waxing (right) or waning (left) side, corrected by
+   a centre ellipse whose width follows |1 − 2f|. f comes from the
+   updater's computed illumination — the drawing is the data. */
+function almMoonSVG(phase, illumPct){
+  const f=Math.max(0, Math.min(1, (illumPct||0)/100));
+  const waning=/waning|last quarter/i.test(phase||'');
+  const rx=(16*Math.abs(1-2*f)).toFixed(1);
+  const litHalf=waning? 'M20 4 A16 16 0 0 0 20 36 Z' : 'M20 4 A16 16 0 0 1 20 36 Z';
+  const ell=(f<0.5)
+    ? `<ellipse cx="20" cy="20" rx="${rx}" ry="16" fill="#232c47"/>`
+    : `<ellipse cx="20" cy="20" rx="${rx}" ry="16" fill="#f3e9c8"/>`;
+  return `<svg class="almoon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#232c47" stroke="#9fc2e8" stroke-width="1.6"/><path d="${litHalf}" fill="#f3e9c8"/>${ell}</svg>`;
+}
 async function loadAlmanac(){
   try{
     const j=await (await fetch('almanac.json?t='+Date.now())).json();
@@ -4467,14 +4481,22 @@ async function loadAlmanac(){
     almStale=false;
     const d=new Date(j.date+'T12:00:00');
     $('almtitle').innerHTML='GULFPORT — <b>'+d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})+'</b>';
-    const cell=(i,l,v,sub)=>`<div class="almcell" style="--i:${i}"><div class="al">${l}</div><div class="av">${v}</div><div class="as">${sub}</div></div>`;
+    const cell=(i,l,v,sub,ic)=>`<div class="almcell" style="--i:${i}"><div class="al">${l}</div><div class="av">${v}</div><div class="as">${sub}</div>${ic||''}</div>`;
+    /* Condition graphics (Luke, Dec 9): icons ONLY where real condition
+       data exists — the record days' own measured ACIS precipitation
+       (updater's conditions block: dry / light rain / rain), the sun
+       times, and the computed moon phase drawn at its true illuminated
+       fraction. Normals are 30-year averages — no condition, no icon. */
+    const condIc=c=>c?`<div class="aic">${wxIcon(c.kind==='dry'?'sun':c.kind==='rain'?'rain':'cloud')}<span class="ail">${escW(c.label)}</span></div>`:'';
+    const C=j.conditions||{};
+    const moonIc=almMoonSVG(j.moon.phase, j.moon.illumination_pct);
     $('almgrid').innerHTML=
-      cell(0,'RECORD HIGH', j.record_high.value+'°', 'set in '+j.record_high.year)+
-      cell(1,'RECORD LOW', j.record_low.value+'°', 'set in '+j.record_low.year)+
-      cell(2,'RECORD RAIN FOR THIS DATE', j.record_rain.value.toFixed(2)+' in', 'fell in '+j.record_rain.year)+
+      cell(0,'RECORD HIGH', j.record_high.value+'°', 'set in '+j.record_high.year, condIc(C.record_high_day))+
+      cell(1,'RECORD LOW', j.record_low.value+'°', 'set in '+j.record_low.year, condIc(C.record_low_day))+
+      cell(2,'RECORD RAIN FOR THIS DATE', j.record_rain.value.toFixed(2)+' in', 'fell in '+j.record_rain.year, condIc(C.record_rain_day))+
       cell(3,'NORMAL HIGH / LOW', j.normal_high+'° / '+j.normal_low+'°', '1991–2020 climate normals')+
-      cell(4,'SUNRISE / SUNSET', j.sunrise+' / '+j.sunset, 'daylight on the Coast today')+
-      cell(5,'MOON', escW(j.moon.phase), 'illumination '+j.moon.illumination_pct+'%');
+      cell(4,'SUNRISE / SUNSET', j.sunrise+' / '+j.sunset, 'daylight on the Coast today', `<div class="aic">${wxIcon('sun')}<span class="ail">Daylight today</span></div>`)+
+      cell(5,'MOON', escW(j.moon.phase), 'illumination '+j.moon.illumination_pct+'%', `<div class="aic">${moonIc}<span class="ail">${escW(j.moon.phase)} — ${j.moon.illumination_pct}% lit</span></div>`);
     if(j.history && j.history.text){
       $('almfoot').innerHTML='\u{1F4DC} On this day in Coast weather history — '+escW(j.history.year)+': '+escW(j.history.text)+' &nbsp;·&nbsp; Records: NOAA ACIS';
     }

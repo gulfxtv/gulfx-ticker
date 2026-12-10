@@ -21,5 +21,22 @@
   "phase": "New Moon",
   "illumination_pct": 0
  },
+ "conditions": {
+  "record_high_day": {
+   "kind": "dry",
+   "label": "Dry day — no rain fell",
+   "pcpn_in": 0.0
+  },
+  "record_low_day": {
+   "kind": "dry",
+   "label": "Dry day — no rain fell",
+   "pcpn_in": 0.0
+  },
+  "record_rain_day": {
+   "kind": "rain",
+   "label": "Rainy day",
+   "pcpn_in": 1.79
+  }
+ },
  "source": "NOAA ACIS (data.rcc-acis.org) + computed sun/moon"
 }
