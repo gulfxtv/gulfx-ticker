@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T17:46:15.180051+00:00",
+ "updated": "2026-12-10T18:16:10.139926+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 8 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,12 +40,12 @@
  },
  "items": [
   {
-   "title": "Mother charged with first-degree murder in death of 7-month-old infant, Gautier police say",
+   "title": "Mother charged with first-degree murder in death of infant, Gautier police say",
    "source": "WLOX",
    "scope": "local",
    "published": "2026-12-10T17:31:03+00:00",
    "summary": "Gautier Police said 29-year-old Ladasia King was arrested Wednesday and charged with first-degree murder.",
-   "url": "https://www.wlox.com/2026/12/10/mother-charged-with-first-degree-murder-death-7-month-old-infant-gautier-police-say/",
+   "url": "https://www.wlox.com/2026/12/10/mother-charged-with-first-degree-murder-death-infant-gautier-police-say/",
    "breaking": true,
    "marked": false
   },
@@ -60,16 +60,6 @@
    "marked": false
   },
   {
-   "title": "NTSB releases preliminary report on fatal plane crash at Hawkins Field",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T16:30:52+00:00",
-   "summary": "JACKSON, Miss. (WJTV) \u2013 The National Transportation Safety Board (NTSB) released a preliminary report on the plane crash that killed two men at Hawkins Field Airport (HKS) in Jackson. The plane crashed just after noon on November 21, 2026, killing Dr. Derek Culnan, the medical di",
-   "url": "https://www.wjtv.com/news/local-news/ntsb-releases-preliminary-report-on-fatal-plane-crash-at-hawkins-field/",
-   "breaking": true,
-   "marked": false
-  },
-  {
    "title": "Luigi Mangione's state murder trial will proceed as judge rejects double jeopardy argument",
    "source": "CBS News",
    "scope": "national",
@@ -80,13 +70,13 @@
    "marked": false
   },
   {
-   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T16:39:35+00:00",
-   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
-   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
-   "breaking": true,
+   "title": "US Labor Department says it\u2019s investigating AI-assisted attacks that hit state unemployment systems",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-10T18:00:08+00:00",
+   "summary": "By GEOFF MULVIHILL An artificial intelligence -assisted cyberattack that hit unemployment insurance websites in at least 17 states over the past week is being investigated with a \u201cwhole-of-government response,\u201d the U.S. Department of Labor\u2019s Office of the Inspector General said. ",
+   "url": "https://www.wxxv25.com/us-labor-department-says-its-investigating-ai-assisted-attacks-that-hit-state-unemployment-systems/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -136,6 +126,16 @@
    "published": "2026-12-10T17:00:10+00:00",
    "summary": "Senator Cindy Hyde-Smith is celebrating the final passage of the rural hospital bill. This legislation extends a Medicare payment program currently used by six Mississippi hospitals for another five years. One of those hospitals is Highland Community Hospital in Picayune. The Hou",
    "url": "https://www.wxxv25.com/senator-hyde-smith-celebrates-passage-of-rural-hospital-bill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "NTSB releases preliminary report on fatal plane crash at Hawkins Field",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T16:30:52+00:00",
+   "summary": "JACKSON, Miss. (WJTV) \u2013 The National Transportation Safety Board (NTSB) released a preliminary report on the plane crash that killed two men at Hawkins Field Airport (HKS) in Jackson. The plane crashed just after noon on November 21, 2026, killing Dr. Derek Culnan, the medical di",
+   "url": "https://www.wjtv.com/news/local-news/ntsb-releases-preliminary-report-on-fatal-plane-crash-at-hawkins-field/",
    "breaking": false,
    "marked": false
   },
@@ -240,6 +240,36 @@
    "marked": false
   },
   {
+   "title": "Million of Nutribullet blenders recalled after hundreds of injuries",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T18:11:17+00:00",
+   "summary": "Product safety regulators said the blenders, which were sold at major retailers such as Amazon and Walmart, can overpressurize.",
+   "url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Census Bureau report undercuts Trump's bid to limit data for protecting LGBTQ+ rights",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T18:00:11+00:00",
+   "summary": "Trump officials proposed banning a census question on sexual orientation because of its \"sensitive nature.\" Newly released research shows it may not be harder to answer than common survey questions.",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6070909/lgbtq-statistics-sexual-orientation-gender-identity",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hertz must explain how it uses AI car scanning tech, lawmaker says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T17:55:58+00:00",
+   "summary": "Hertz customers report being hit with big repair bills and other charges for minor damage detected by an AI scanning system. Sen. Richard Blumenthal wants answers.",
+   "url": "https://www.cbsnews.com/news/blumenthal-hertz-ai-damage-scans-surprise-bills/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "The once-unthinkable idea gaining traction in college sports: collective bargaining",
    "source": "NPR News",
    "scope": "national",
@@ -286,6 +316,16 @@
    "published": "2026-12-10T16:48:36+00:00",
    "summary": "Senate Majority Leader John Thune said the chamber plans to move forward with a House-passed measure to keep the government funded.",
    "url": "https://www.cbsnews.com/news/government-shutdown-thune-senate-house-bill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T16:39:35+00:00",
+   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
+   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
    "breaking": false,
    "marked": false
   },
@@ -373,7 +413,7 @@
    "title": "Bad Bunny says he's \"been blessed his whole life\" after winning Time's \"Icon of the Year\"",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-10T15:40:20+00:00",
+   "published": "2026-12-10T15:40:00+00:00",
    "summary": "Bad Bunny, who was named Time magazine's \"Icon of the Year,\" sat down with Gayle King at an event in New York City on Wednesday to reflect on his career and success.",
    "url": "https://www.cbsnews.com/video/bad-bunny-says-hes-been-blessed-his-whole-life-after-winning-times-icon-of-the-year/",
    "breaking": false,
@@ -410,32 +450,12 @@
    "marked": false
   },
   {
-   "title": "Lamorne Morris on why he wanted to be the voice of Garfield",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T15:05:24+00:00",
-   "summary": "Lamorne Morris joins \"CBS Mornings\" to discuss his latest role as the voice of Garfield in the new Paramount+ series, \"Garfield.\"",
-   "url": "https://www.cbsnews.com/video/lamorne-morris-on-why-he-wanted-to-be-the-voice-of-garfield/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Greetings from a Nairobi market, where the West's unwanted clothes begin a second life",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-10T14:58:59+00:00",
    "summary": "Ever wondered where the clothes you drop in a charity bin end up? Some of them \u2014 jeans, hoodies, wedding dresses, even winter gloves \u2014 come to Nairobi's Gikomba market and are sold as \"brand-new secondhand.\"",
    "url": "https://www.npr.org/2026/12/10/g-s1-158199/nairobi-gikomba-secondhand-clothing-market-kenya",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump blasts Fed interest rate hike, gives AOC \"a lot of credit\" for Senate ambitions",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T14:54:52+00:00",
-   "summary": "President Trump spoke to the press before heading to a graduation event at the FBI Academy in Virginia. Mr. Trump slammed the Federal Reserve's decision to raise interest rates and weighed in on New York Democratic Rep. Alexandria Ocasio-Cortez's Senate bid.",
-   "url": "https://www.cbsnews.com/video/trump-says-fed-hurt-the-country-by-increasing-interest-rate/",
    "breaking": false,
    "marked": false
   },
