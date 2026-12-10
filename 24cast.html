@@ -1461,11 +1461,15 @@
   #scene-outages.play .outcard{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*70ms)}
   /* hour by hour scene — rest-of-today strip, house navy/gold */
   #scene-hourly { background:linear-gradient(165deg,#0a1e38,#071426); }
-  #scene-hourly #hourlywrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:22px}
+  #scene-hourly #hourlywrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:18px}
+  #scene-hourly #hourlysum{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:24px;font-weight:700;color:#e8f1fc;
+    background:rgba(245,185,33,.10);border:2px solid rgba(245,185,33,.45);border-radius:12px;padding:9px 16px;text-align:center}
+  #scene-hourly #hourlysum b{color:#f5b921}
+  #scene-hourly #hourlysum .sep{color:rgba(245,185,33,.6)}
   #scene-hourly #hourlystrip{flex:1;min-height:0;display:flex;gap:12px;align-items:stretch}
   #scene-hourly #hourlystrip.rows2{display:grid;grid-template-columns:repeat(var(--cols,12),1fr);grid-auto-rows:1fr}
-  #scene-hourly .hrcell{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.22);border-radius:14px;padding:18px 6px}
+  #scene-hourly .hrcell{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+    background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.22);border-radius:14px;padding:14px 6px;overflow:hidden}
   #scene-hourly .hrcell.now{border-color:#f5b921;box-shadow:0 0 24px rgba(245,185,33,.25)}
   #scene-hourly .hrlab{font-size:26px;font-weight:700;letter-spacing:1px;color:#9fc2e8;white-space:nowrap}
   #scene-hourly .hrcell.now .hrlab{color:#f5b921;font-weight:800}
@@ -1475,8 +1479,29 @@
   #scene-hourly .hric-fallback{font-size:64px;line-height:1}
   #scene-hourly .hrtemp{font-size:48px;font-weight:800;color:#fff;line-height:1}
   #scene-hourly .hrcond{font-size:22px;color:#cfe0f2;text-align:center;line-height:1.2;min-height:26px}
-  #scene-hourly .hrrain{font-size:24px;color:#7d94b0}
+  #scene-hourly .hrrain{font-size:24px;color:#7d94b0;white-space:nowrap}
   #scene-hourly .hrrain.wet{color:#7fd0ff;font-weight:700}
+  #scene-hourly .hrdet{font-size:19px;color:#a9c3de;white-space:nowrap;line-height:1.25}
+  #scene-hourly .hrdet b{color:#e8f1fc;font-weight:700}
+  /* single row (afternoon/evening, <=12 cells): scale everything up */
+  #scene-hourly #hourlystrip:not(.rows2) .hrcell{gap:12px}
+  #scene-hourly #hourlystrip:not(.rows2) .hrlab{font-size:30px}
+  #scene-hourly #hourlystrip:not(.rows2) .hric .wxi{width:96px;height:96px}
+  #scene-hourly #hourlystrip:not(.rows2) .hrtemp{font-size:64px}
+  #scene-hourly #hourlystrip:not(.rows2) .hrcond{font-size:25px;min-height:30px}
+  #scene-hourly #hourlystrip:not(.rows2) .hrrain{font-size:28px}
+  #scene-hourly #hourlystrip:not(.rows2) .hrdet{font-size:22px}
+  #scene-hourly #hourlystrip.rows2 .hrcell{gap:4px;padding:8px 4px}
+  #scene-hourly #hourlystrip.rows2 .hrlab{font-size:22px}
+  #scene-hourly #hourlystrip.rows2 .hric .wxi{width:44px;height:44px}
+  #scene-hourly #hourlystrip.rows2 .hrtemp{font-size:38px}
+  #scene-hourly #hourlystrip.rows2 .hrcond{font-size:18px;min-height:0}
+  #scene-hourly #hourlystrip.rows2 .hrrain{font-size:20px}
+  #scene-hourly #hourlystrip.rows2 .hrdet{font-size:17px}
+  #scene-hourly .hrwind{font-size:17px;text-align:center}
+  #scene-hourly .hrgust{display:block;color:#7d94b0}
+  #scene-hourly #hourlystrip:not(.rows2) .hrwind{font-size:21px}
+  #scene-hourly #hourlystrip.rows2 .hrwind{font-size:17px}
   #scene-hourly #hourlyfoot{font-size:24px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
   #scene-hourly.play .hrcell{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*60ms)}
   /* blood drives scene — house navy, restrained deep-red accent + gold */
@@ -2064,6 +2089,7 @@
       <div class="scene" id="scene-hourly">
         <div class="tag">HOUR BY HOUR <b id="hourlytagb">• GULFPORT • REST OF TODAY</b></div>
         <div id="hourlywrap">
+          <div id="hourlysum"></div>
           <div id="hourlystrip"></div>
           <div id="hourlyfoot">Hourly forecast for Gulfport, Mississippi • Updates every 10 minutes</div>
         </div>
@@ -6465,7 +6491,7 @@ function hourlyHourLabel(iso){
 }
 async function loadHourly(){
   try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,weather_code,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=2`;
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,weather_code,precipitation_probability,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,precipitation&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=2`;
     const j=await (await fetch(u, {cache:'no-store'})).json();
     const H=j && j.hourly;
     if(!H || !Array.isArray(H.time) || !H.time.length || !Array.isArray(H.temperature_2m)) throw new Error('no hourly data');
@@ -6495,13 +6521,58 @@ async function loadHourly(){
       if(typeof wxIcon==='function' && typeof icoClass==='function') return wxIcon(icoClass(code));
       return `<span class="hric-fallback">${(typeof ico==='function')?ico(code):''}</span>`;
     };
+    const COMPASS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+    const num=(arr,i)=>(Array.isArray(arr)&&arr[i]!=null&&isFinite(arr[i]))?arr[i]:null;
     let html='';
     idxs.forEach((i,k)=>{
       const code=(H.weather_code!=null)?H.weather_code[i]:null;
       const pop=(H.precipitation_probability!=null)?(H.precipitation_probability[i]??0):0;
       const cond=(typeof WMO!=='undefined' && code!=null)?(WMO[code]||''):'';
-      html+=`<div class="hrcell${k===0?' now':''}" style="--i:${k}"><div class="hrlab">${hourlyHourLabel(H.time[i])}</div><div class="hric">${iconFor(code)}</div><div class="hrtemp">${Math.round(H.temperature_2m[i])}°</div><div class="hrcond">${cond}</div><div class="hrrain${pop>0?' wet':''}">💧 ${pop}%</div></div>`;
+      const feels=num(H.apparent_temperature,i);
+      const wspd=num(H.wind_speed_10m,i), wdir=num(H.wind_direction_10m,i), gust=num(H.wind_gusts_10m,i);
+      const rh=num(H.relative_humidity_2m,i);
+      const precip=num(H.precipitation,i);
+      const rainTxt=`💧 ${pop}%`+((precip!=null&&precip>0)?` · ${precip.toFixed(2)} in`:'');
+      const feelsTxt=(feels!=null)?`Feels <b>${Math.round(feels)}°</b>`:'Feels —';
+      const windTxt=(wspd!=null)
+        ?`<b>${(wdir!=null)?COMPASS[Math.round(wdir/22.5)%16]+' ':''}${Math.round(wspd)}</b>`+((gust!=null&&Math.round(gust)>Math.round(wspd))?`<span class="hrgust">Gust ${Math.round(gust)}</span>`:'')
+        :'Wind —';
+      const rhTxt=(rh!=null)?`RH <b>${Math.round(rh)}%</b>`:'RH —';
+      html+=`<div class="hrcell${k===0?' now':''}" style="--i:${k}"><div class="hrlab">${hourlyHourLabel(H.time[i])}</div><div class="hric">${iconFor(code)}</div><div class="hrtemp">${Math.round(H.temperature_2m[i])}°</div><div class="hrcond">${cond}</div><div class="hrrain${pop>0?' wet':''}">${rainTxt}</div><div class="hrdet">${feelsTxt}</div><div class="hrdet hrwind">${windTxt}</div><div class="hrdet">${rhTxt}</div></div>`;
     });
+    /* summary bar: today's hi/lo + sunrise/sunset (daily), warmest and
+       wettest of the hours still on the strip */
+    const sumEl=$('hourlysum');
+    if(sumEl){
+      const D=j.daily||{};
+      const dIdx=Array.isArray(D.time)?D.time.indexOf(todayKey):-1;
+      const parts=[];
+      if(dIdx>=0){
+        const hi=num(D.temperature_2m_max,dIdx), lo=num(D.temperature_2m_min,dIdx);
+        if(hi!=null&&lo!=null) parts.push(`Today <b>${Math.round(hi)}°</b> / <b>${Math.round(lo)}°</b>`);
+        const sunT=(arr)=>{ const v=Array.isArray(arr)?arr[dIdx]:null;
+          if(!v) return null;
+          const hh=parseInt(v.slice(11,13),10), mm=v.slice(14,16);
+          return (hh%12||12)+':'+mm+' '+(hh>=12?'PM':'AM'); };
+        const sr=sunT(D.sunrise), ss=sunT(D.sunset);
+        if(sr) parts.push(`Sunrise <b>${sr}</b>`);
+        if(ss) parts.push(`Sunset <b>${ss}</b>`);
+      }
+      let warmI=idxs[0], wetI=idxs[0];
+      idxs.forEach(i=>{
+        if(H.temperature_2m[i]>H.temperature_2m[warmI]) warmI=i;
+        const p=(H.precipitation_probability!=null)?(H.precipitation_probability[i]??0):0;
+        const pw=(H.precipitation_probability!=null)?(H.precipitation_probability[wetI]??0):0;
+        if(p>pw) wetI=i;
+      });
+      parts.push(`Warmest <b>${hourlyHourLabel(H.time[warmI])} · ${Math.round(H.temperature_2m[warmI])}°</b>`);
+      const wetPop=(H.precipitation_probability!=null)?(H.precipitation_probability[wetI]??0):0;
+      parts.push(wetPop>0
+        ?`Wettest <b>${hourlyHourLabel(H.time[wetI])} · ${wetPop}%</b>`
+        :`Rain chance <b>0% all ${extended?'night':'day'}</b>`);
+      sumEl.innerHTML=parts.join('<span class="sep">•</span>');
+      sumEl.style.display=parts.length?'':'none';
+    }
     const strip=$('hourlystrip'); if(!strip) return;
     strip.innerHTML=html;
     strip.classList.toggle('rows2', idxs.length>12);
@@ -6510,8 +6581,8 @@ async function loadHourly(){
     if(tb) tb.textContent = extended ? '• GULFPORT • TONIGHT & EARLY TOMORROW' : '• GULFPORT • REST OF TODAY';
     const ft=$('hourlyfoot');
     if(ft) ft.textContent = extended
-      ? 'Hourly forecast for Gulfport, Mississippi • Tonight into early tomorrow • Updates every 10 minutes'
-      : 'Hourly forecast for Gulfport, Mississippi • Updates every 10 minutes';
+      ? 'Hourly forecast for Gulfport, Mississippi • Tonight into early tomorrow • Wind in mph • Updates every 10 minutes'
+      : 'Hourly forecast for Gulfport, Mississippi • Wind in mph • Updates every 10 minutes';
     hourlyRendered=true;
     hourlyOk=true;
   }catch(e){
