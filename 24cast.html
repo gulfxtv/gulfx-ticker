@@ -282,6 +282,35 @@
   .cdcell { background:rgba(255,255,255,.06); border:1px solid rgba(245,185,33,.4); border-radius:16px; width:230px; padding:26px 0 20px; }
   .cdcell .cv { font-size:96px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
   .cdcell .cl { font-size:22px; letter-spacing:4px; color:#9fc2e8; margin-top:8px; }
+  /* countdown stage lights (Luke, Dec 9): the countdown gets its own
+     little stage — a marquee bulb frame: a swagged string of hanging
+     bulbs across the top, footlights along the bottom, chase columns
+     up the sides. Warm stage colors chase around the frame while the
+     top bulbs sway on their drops. Goofy, but tidy: one bulb size,
+     even spacing, frame inset 34px so nothing clips at the edges. */
+  #cdstage { position:absolute; inset:34px 38px; z-index:1; pointer-events:none; }
+  #cdstage::before, #cdstage::after { content:""; position:absolute; top:0; bottom:0; width:3px; border-radius:2px;
+    background:linear-gradient(180deg, rgba(245,185,33,0), rgba(245,185,33,.45) 10%, rgba(245,185,33,.45) 90%, rgba(245,185,33,0)); }
+  #cdstage::before { left:0; } #cdstage::after { right:0; }
+  #cdstage .cdbar { position:absolute; left:0; right:0; height:3px; border-radius:2px;
+    background:linear-gradient(90deg, rgba(245,185,33,0), rgba(245,185,33,.55) 10%, rgba(245,185,33,.55) 90%, rgba(245,185,33,0)); }
+  #cdstage .cdbar.top { top:0; } #cdstage .cdbar.bot { bottom:0; }
+  .cdhang { position:absolute; top:0; width:21px; margin-left:-11px; transform-origin:50% 0;
+    animation:cdsway 2.8s ease-in-out infinite alternate; }
+  .cdhang .cddrop { width:2px; margin:0 auto; background:rgba(220,200,160,.55); }
+  .cdhang .cdsock { width:10px; height:7px; margin:0 auto; border-radius:2px; background:#171410; border:1px solid rgba(245,185,33,.4); }
+  .cdhang .cdbulb { margin:0 auto; }
+  .cdslot { position:absolute; width:21px; height:21px; }
+  .cdbulb { width:21px; height:21px; border-radius:50%;
+    background:radial-gradient(circle at 35% 32%, #fff8ea 0%, var(--bc) 46%, var(--bd) 100%);
+    box-shadow:0 0 18px 4px var(--bg2), 0 0 4px 1px var(--bg2);
+    animation:cdchase 1.9s ease-in-out infinite; animation-delay:calc(var(--i) * -0.16s); }
+  .cdbulb.c0 { --bc:#f5b921; --bd:#9a6a05; --bg2:rgba(245,185,33,.55); }
+  .cdbulb.c1 { --bc:#ffe9c4; --bd:#c8a05e; --bg2:rgba(255,233,196,.5); }
+  .cdbulb.c2 { --bc:#ff7a59; --bd:#a83c1e; --bg2:rgba(255,122,89,.5); }
+  .cdbulb.c3 { --bc:#ff5d8f; --bd:#a12550; --bg2:rgba(255,93,143,.5); }
+  @keyframes cdchase { 0%,100% { filter:brightness(.5); transform:scale(.92); } 50% { filter:brightness(1.3); transform:scale(1.09); } }
+  @keyframes cdsway { from { transform:rotate(-2.4deg); } to { transform:rotate(2.4deg); } }
   /* severe alert takeover scene */
   #scene-alert { background:linear-gradient(165deg,#5c0d08,#2a0503); }
   #alertwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:70px 100px; }
@@ -672,7 +701,7 @@
   /* countdown — festival poster backdrop */
   #scene-countdown { background:radial-gradient(900px 620px at 50% 30%, #1c1030, #06060f); }
   #cdbg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); height:96%; border-radius:14px; opacity:.5; box-shadow:0 24px 80px rgba(0,0,0,.65); }
-  #cdwrap { position:relative; z-index:1; }
+  #cdwrap { position:relative; z-index:2; }
   #cdname, #cdsub { text-shadow:0 2px 20px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9); }
   .cdcell { background:rgba(8,10,20,.55); }
   /* map flow legend chip */
@@ -986,6 +1015,7 @@
       </div>
       <div class="scene" id="scene-countdown">
         <img id="cdbg" src="sotc-poster.jpg" alt="">
+        <div id="cdstage" aria-hidden="true"><div class="cdbar top"></div><div class="cdbar bot"></div></div>
         <div id="cdwrap">
           <div id="cdname">SOUND OF THE COAST</div>
           <div id="cdsub">Live Music Festival &bull; May 15–16, 2027 &bull; Mississippi Gulf Coast</div>
@@ -3425,6 +3455,26 @@ function tickCountdown(){
   set('cdm', Math.floor(diff/6e4)%60); set('cds', Math.floor(diff/1e3)%60);
 }
 tickCountdown(); setInterval(tickCountdown, 1000);
+/* stage-light frame (Luke, Dec 9): bulbs generated once; the chase
+   index --i runs continuously around the perimeter (top L->R, right
+   side T->B, bottom R->L, left side B->T) so the light dances around
+   the whole frame like a festival stage marquee. Top bulbs hang on
+   swagged drops (scallop period 6) and sway; footlights sit on the
+   bottom bar; side bulbs ride the frame's edge lines. */
+(function buildCdStage(){
+  const st=$('cdstage'); if(!st) return;
+  let html='', gi=0;
+  const bulb=()=>`<div class="cdbulb c${gi%4}" style="--i:${gi++}"></div>`;
+  const NT=30, NB=30, NS=12;
+  for(let i=0;i<NT;i++){ const drop=Math.round(13+9*(0.5-0.5*Math.cos(i*(Math.PI*2/6))));
+    html+=`<div class="cdhang" style="left:${((i+0.5)/NT*100).toFixed(2)}%;animation-delay:${(-(i%7)*0.4).toFixed(1)}s"><div class="cddrop" style="height:${drop}px"></div><div class="cdsock"></div>${bulb()}</div>`; }
+  for(let j=0;j<NS;j++){ const top=(8+84*(j/(NS-1))).toFixed(2);
+    html+=`<div class="cdslot" style="right:-11px;top:${top}%">${bulb()}</div>`; }
+  for(let i=NB-1;i>=0;i--){ html+=`<div class="cdslot" style="left:${((i+0.5)/NB*100).toFixed(2)}%;bottom:-11px;margin-left:-11px">${bulb()}</div>`; }
+  for(let j=NS-1;j>=0;j--){ const top=(8+84*(j/(NS-1))).toFixed(2);
+    html+=`<div class="cdslot" style="left:-11px;top:${top}%">${bulb()}</div>`; }
+  st.insertAdjacentHTML('beforeend', html);
+})();
 /* =====================================================================
    FLIGHT DELAYS — reads flights.json from this page's own folder.
    The FAA NAS status API (nasstatus.faa.gov) returns NO CORS header,
