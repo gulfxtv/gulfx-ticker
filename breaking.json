@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T11:16:28.780760+00:00",
+ "updated": "2026-12-10T11:46:06.942990+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,15 +35,25 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
   {
+   "title": "New details emerge about the night a deputy ran over and killed a 16-year-old girl",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T11:18:38+00:00",
+   "summary": "A newly-released crash report is providing more details about what happened the night a 16-year-old girl died after she was run over by a deputy.",
+   "url": "https://www.wlox.com/2026/12/10/new-details-emerge-about-night-deputy-ran-over-killed-16-year-old-girl/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Thursday\u2019s Forecast",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-10T11:09:42+00:00",
+   "published": "2026-12-10T11:29:15+00:00",
    "summary": "Thursday\u2019s Forecast",
    "url": "https://www.wlox.com/2026/12/10/thursdays-forecast/",
    "breaking": false,
@@ -126,16 +136,6 @@
    "published": "2026-12-10T07:13:14+00:00",
    "summary": "The gold-decorated saber accompanied the feared French general into the Battle of Marengo. The buyer will get a piece of the legend, with one condition: it cannot permanently leave the country.",
    "url": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "House passes bill to avoid shutdown as broader Senate deal stalls",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T05:45:35+00:00",
-   "summary": "The Senate is pursuing a broader package ahead of the Friday shutdown deadline.",
-   "url": "https://www.cbsnews.com/news/government-shutdown-house-vote-continuing-resolution-march-19/",
    "breaking": false,
    "marked": false
   }
