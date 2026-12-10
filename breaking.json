@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T05:46:29.149248+00:00",
+ "updated": "2026-12-10T06:16:00.976870+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,12 +25,12 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,16 +39,6 @@
   }
  },
  "items": [
-  {
-   "title": "Police investigate fatal shooting of 23-year-old in Yazoo City",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T04:25:25+00:00",
-   "summary": "YAZOO CITY, Miss. (WJTV) - Police are investigating a fatal shooting that killed a 23-year-old man Tuesday evening in Yazoo City, according to Yazoo City Police Chief Joseph Daughtry. Officers responded just before 7 p.m. on December 9, 2026, to the 300 block of White Street afte",
-   "url": "https://www.wjtv.com/news/local-news/police-investigate-fatal-shooting-of-23-year-old-in-yazoo-city/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Wall Street swings sharply on worries about interest rates but ends nearly exactly where it began",
    "source": "WXXV",
@@ -66,6 +56,16 @@
    "published": "2026-12-10T04:26:14+00:00",
    "summary": "JACKSON, Miss. (WJTV) - The Briarwood Arts Center held its weekly Kuumba Youth Mentorship Night on Wednesday evening, offering children games, food and open conversations aimed at helping them learn and grow outside of school. A project that started just over four years ago conti",
    "url": "https://www.wjtv.com/news/local-news/briarwood-arts-center-mentors-youth-through-kuumba-program/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Police investigate fatal shooting of 23-year-old in Yazoo City",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-10T04:25:25+00:00",
+   "summary": "YAZOO CITY, Miss. (WJTV) - Police are investigating a fatal shooting that killed a 23-year-old man Tuesday evening in Yazoo City, according to Yazoo City Police Chief Joseph Daughtry. Officers responded just before 7 p.m. on December 9, 2026, to the 300 block of White Street afte",
+   "url": "https://www.wjtv.com/news/local-news/police-investigate-fatal-shooting-of-23-year-old-in-yazoo-city/",
    "breaking": false,
    "marked": false
   },
@@ -300,42 +300,22 @@
    "marked": false
   },
   {
-   "title": "Missing man found dead in Vicksburg restaurant parking lot",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T00:06:11+00:00",
-   "summary": "VICKSBURG, Miss. (WJTV) - Authorities have identified a 45-year-old man found dead inside a vehicle in a Vicksburg restaurant parking lot Wednesday afternoon, though police say no foul play is suspected. The Vicksburg Police Department (VPD) said the deceased has been identified ",
-   "url": "https://www.wjtv.com/news/local-news/missing-man-found-dead-in-vicksburg-restaurant-parking-lot/",
+   "title": "Outages impacting multiple state unemployment websites",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T05:53:00+00:00",
+   "summary": "Maryland Gov. Wes Moore appeared to acknowledge that the issue was widespread, writing that \"multiple states across the country, including Maryland, are currently managing outages in their unemployment insurance systems.\"",
+   "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Chevron employees wrap gifts for 140 children through Operation Candy Cane",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T00:03:32+00:00",
-   "summary": "Chevron employees wrap gifts for 140 children through Operation Candy Cane",
-   "url": "https://www.wlox.com/2026/12/10/chevron-employees-wrap-gifts-140-children-through-operation-candy-cane/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pelosi\u2019s farewell address caps nearly 40 years in Congress",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-10T00:00:04+00:00",
-   "summary": "By LISA MASCARO WASHINGTON (AP) \u2014 Speaker Emerita Nancy Pelosi delivered a rousing farewell address Tuesday evening from the House chamber she calls the \u201cheart of American democracy,\u201d urging her colleagues to use the power of their elected positions to improve government for the ",
-   "url": "https://www.wxxv25.com/pelosis-farewell-address-caps-nearly-40-years-in-congress/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Local doctor shares holiday travel safety tips for expecting mothers",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-09T23:55:34+00:00",
-   "summary": "The holiday travel rush in on, but expecting mothers getting home for the holidays may require a few extra precautions. From long road trips to crowded airports, there are some important health risks to keep in mind. WXXV News 25\u2019s Brynne Baxley spoke with a Gulfport doctor about",
-   "url": "https://www.wxxv25.com/local-doctor-shares-holiday-travel-safety-tips-for-expecting-mothers/",
+   "title": "House passes bill to avoid shutdown as broader Senate deal stalls",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T05:45:35+00:00",
+   "summary": "The Senate is pursuing a broader package ahead of the Friday shutdown deadline.",
+   "url": "https://www.cbsnews.com/news/government-shutdown-house-vote-continuing-resolution-march-19/",
    "breaking": false,
    "marked": false
   },
@@ -586,36 +566,6 @@
    "published": "2026-12-10T00:16:59+00:00",
    "summary": "The Supreme Court heard arguments Wednesday over the legality of the Trump administration's policy of deporting migrants to so-called \"third countries\" where they have no ties, often with little or no notice or opportunity to contest their removal. CBS News' Camilo Montoya-Galvez",
    "url": "https://www.cbsnews.com/video/what-to-know-as-supreme-court-weighs-trumps-third-country-deportation-policy/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "House passes bill to avoid shutdown as broader Senate deal stalls",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T00:02:49+00:00",
-   "summary": "The Senate is pursuing a broader package ahead of the Friday shutdown deadline.",
-   "url": "https://www.cbsnews.com/news/government-shutdown-house-vote-continuing-resolution-march-19/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Wilmington library pushes back on Biden Presidential Center plan",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T00:02:10+00:00",
-   "summary": "The Wilmington Institute Free Library says it has not agreed to vacate its historic building, one day after Mayor John Carney announced that the site had been chosen for former President Joe Biden's presidential center.",
-   "url": "https://www.cbsnews.com/news/wilmington-institute-free-library-biden-center-pushback/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-09T23:47:39+00:00",
-   "summary": "In a regulatory filing, the company said Huang also forfeited $189 million in shares and that multiple federal and state investigations are underway as a national security scandal grows.",
-   "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
    "breaking": false,
    "marked": false
   }
