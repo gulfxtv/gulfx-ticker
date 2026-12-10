@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T12:46:02.043400+00:00",
+ "updated": "2026-12-10T13:17:20.508903+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 8 in 6h window"
+   "note": "30 items in feed, 9 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "New details emerge about the night a deputy ran over and killed a 16-year-old girl",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T11:18:38+00:00",
-   "summary": "A newly-released crash report is providing more details about what happened the night a 16-year-old girl died after she was run over by a deputy.",
-   "url": "https://www.wlox.com/2026/12/10/new-details-emerge-about-night-deputy-ran-over-killed-16-year-old-girl/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Judge to rule if Luigi Mangione's state murder trial can move forward",
    "source": "CBS News",
@@ -57,6 +47,16 @@
    "summary": "Luigi Mangione pleaded guilty to fatally shooting UnitedHealthcare CEO Brian Thompson in his federal case. A New York judge will now determine if his state case will continue.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-state-trial-double-jeopardy/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "\u2018Mean Girls\u2019 musical actress jumps into river to rescue drowning dog",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T13:02:50+00:00",
+   "summary": "Jonalyn Saxer, who appeared in the original cast of \u201cMean Girls,\u201d shared how she rescued a drowning dog from Malaysia\u2019s Malacca River.",
+   "url": "https://www.wlox.com/2026/12/10/mean-girls-musical-actress-jumps-into-river-rescue-drowning-dog/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -80,12 +80,42 @@
    "marked": false
   },
   {
+   "title": "New details emerge about the night a deputy ran over and killed a 16-year-old girl",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-10T11:18:38+00:00",
+   "summary": "A newly-released crash report is providing more details about what happened the night a 16-year-old girl died after she was run over by a deputy.",
+   "url": "https://www.wlox.com/2026/12/10/new-details-emerge-about-night-deputy-ran-over-killed-16-year-old-girl/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Infant found alive in bouncy chair near parents\u2019 bodies at \u2018gruesome\u2019 scene, sheriff says",
    "source": "WLOX",
    "scope": "local",
    "published": "2026-12-10T10:22:27+00:00",
    "summary": "Authorities say an infant was found alive and unharmed in a bouncy chair near her parents\u2019 bodies at the scene of an alleged murder-suicide.",
    "url": "https://www.wlox.com/2026/12/10/infant-found-alive-bouncy-chair-near-parents-bodies-gruesome-scene-sheriff-says/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Wilmington library pushes back on Biden Presidential Center plan",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T13:12:13+00:00",
+   "summary": "The Wilmington Institute Free Library says it has not agreed to vacate its historic building, one day after Mayor John Carney announced that the site had been chosen for former President Joe Biden's presidential center.",
+   "url": "https://www.cbsnews.com/news/wilmington-institute-free-library-biden-center-pushback/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Israeli lawmakers poised to oust Prime Minister Benjamin Netanyahu",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-10T12:56:30+00:00",
+   "summary": "Long-time Israeli leader and Trump ally Benjamin Netanyahu's government is widely expected to be replaced today by a new coalition helmed by centrist Gadi Eisenkot.",
+   "url": "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/",
    "breaking": false,
    "marked": false
   },
@@ -116,16 +146,6 @@
    "published": "2026-12-10T12:00:00+00:00",
    "summary": "ALL NEW: A newly engaged woman disappears on vacation. A shadowy figure dragging a suitcase becomes key to the case. \"48 Hours\" correspondent Natalie Morales reports Saturday, Dec. 12 at 10/9c on CBS and streaming on Paramount+.",
    "url": "https://www.cbsnews.com/video/sneak-peek-the-missing-fiancee/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Wilmington library pushes back on Biden Presidential Center plan",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T11:55:27+00:00",
-   "summary": "The Wilmington Institute Free Library says it has not agreed to vacate its historic building, one day after Mayor John Carney announced that the site had been chosen for former President Joe Biden's presidential center.",
-   "url": "https://www.cbsnews.com/news/wilmington-institute-free-library-biden-center-pushback/",
    "breaking": false,
    "marked": false
   },
@@ -170,6 +190,16 @@
    "marked": false
   },
   {
+   "title": "DOJ wants to used new permitting reform law to advance DC golf course plan",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T09:46:36+00:00",
+   "summary": "BAAJA aims to make it easier for the government to build energy and infrastructure projects. The Trump administration hopes it will also pave the way for its Washington, D.C., golf course.",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6069629/doj-wants-to-used-new-permitting-reform-law-to-advance-dc-golf-course-plan",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Rep. Raskin accuses Patel of cover-up after FBI data hacked",
    "source": "CBS News",
    "scope": "national",
@@ -196,16 +226,6 @@
    "published": "2026-12-10T09:21:49+00:00",
    "summary": "Maryland officials say a cybersecurity incident that hit the state's unemployment insurance system is widespread, affecting \"multiple states across the country.\"",
    "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Napoleon's sword outlived his empire. Now it could fetch millions",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T07:13:14+00:00",
-   "summary": "The gold-decorated saber accompanied the feared French general into the Battle of Marengo. The buyer will get a piece of the legend, with one condition: it cannot permanently leave the country.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
    "breaking": false,
    "marked": false
   }
