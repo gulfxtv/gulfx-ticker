@@ -630,23 +630,27 @@
   .stkcell .sc2 { font-size:23px; font-weight:800; }
   #stkfoot { font-size:21px; color:#9fc2e8; }
   /* lottery scene — ball graphics from lottery.json (Luke, Dec 9) */
-  #lotwrap { padding:96px 40px 30px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#101d33,#071426); display:flex; flex-direction:column; gap:18px; }
-  #lotgrid { flex:1; display:flex; flex-direction:column; gap:18px; min-height:0; }
-  .lotcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:20px 30px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+  /* refit (Luke, Dec 9 round 19): broadcast-safe margins — content
+     pulled in from every edge (was 40px sides / footer 30px off the
+     ticker, which his TV nibbled); slightly smaller balls/type plus a
+     wrapping meta line so nothing can clip on any renderer */
+  #lotwrap { padding:100px 64px 52px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#101d33,#071426); display:flex; flex-direction:column; gap:14px; }
+  #lotgrid { flex:1; display:flex; flex-direction:column; gap:14px; min-height:0; }
+  .lotcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28); border-radius:16px; padding:18px 30px; display:flex; flex-direction:column; justify-content:center; gap:10px; }
   .lotcard.pb { border-left:8px solid #e31837; } .lotcard.mm { border-left:8px solid #f5b921; } .lotcard.la { border-left:8px solid #3b82f6; }
   .lothead { display:flex; align-items:baseline; gap:22px; }
-  .lotname { font-size:40px; font-weight:800; color:#fff; letter-spacing:1px; }
-  .lotdate { font-size:24px; color:#9fc2e8; }
-  .lotballs { display:flex; align-items:center; gap:16px; }
-  .lball { width:78px; height:78px; flex:none; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff, #b9c9de); color:#12233c; font-size:36px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.45); }
-  .lball.sp { color:#fff; margin-left:16px; }
+  .lotname { font-size:37px; font-weight:800; color:#fff; letter-spacing:1px; }
+  .lotdate { font-size:22px; color:#9fc2e8; }
+  .lotballs { display:flex; align-items:center; gap:14px; }
+  .lball { width:72px; height:72px; flex:none; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff, #b9c9de); color:#12233c; font-size:34px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.45); }
+  .lball.sp { color:#fff; margin-left:12px; }
   .lotcard.pb .lball.sp { background:radial-gradient(circle at 35% 30%, #ff7a8a, #b3001b); }
   .lotcard.mm .lball.sp { background:radial-gradient(circle at 35% 30%, #ffe08a, #d99a06); color:#231a00; }
   .lotcard.la .lball.sp { background:radial-gradient(circle at 35% 30%, #7db4ff, #1d4ed8); }
-  .lotsp { font-size:22px; color:#9fc2e8; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-  .lotmeta { display:flex; gap:34px; font-size:25px; color:#cfe2f5; }
+  .lotsp { font-size:20px; color:#9fc2e8; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .lotmeta { display:flex; flex-wrap:wrap; gap:6px 30px; font-size:23px; color:#cfe2f5; }
   .lotmeta b { color:#f5b921; }
-  #lotfoot { font-size:20px; color:#9fc2e8; }
+  #lotfoot { font-size:19px; color:#9fc2e8; }
   /* sports scene — followed teams from sports.json + Shuckers card;
      game rows carry the team's logo + record chip, and a side panel
      lists season records (Luke, Dec 9: logos for every team shown,
@@ -662,6 +666,12 @@
   .sptrec { margin-left:auto; flex:0 0 auto; text-align:right; }
   .sptrec .rv { font-size:31px; font-weight:800; color:#f5b921; line-height:1; }
   .sptrec .rl { font-size:14px; font-weight:700; letter-spacing:2px; color:#9fc2e8; margin-top:3px; }
+  .sptrow.live { border-left-color:#ef4444; background:rgba(220,38,38,.09); }
+  .sptlive { display:inline-flex; align-items:center; gap:7px; background:#dc2626; color:#fff; font-size:19px; font-weight:800; letter-spacing:1.5px; padding:4px 12px; border-radius:999px; vertical-align:3px; margin-right:10px; }
+  .sptlive .sptdot { width:11px; height:11px; border-radius:50%; background:#fff; animation:sptpulse 1.2s ease-in-out infinite; }
+  .sptlive.mini { font-size:13.5px; padding:2px 9px; gap:5px; margin-right:0; margin-left:9px; vertical-align:2px; }
+  .sptlive.mini .sptdot { width:8px; height:8px; }
+  @keyframes sptpulse { 0%,100% { opacity:1; } 50% { opacity:.2; } }
   #sptpanel { flex:1; background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.25); border-radius:14px; padding:18px 22px; display:flex; flex-direction:column; overflow:hidden; }
   #sptpaneltitle { font-size:24px; font-weight:800; letter-spacing:2px; color:#f5b921; margin-bottom:6px; }
   .sptstat { display:flex; align-items:center; gap:13px; padding:10px 0; border-bottom:1px solid rgba(159,194,232,.14); }
@@ -1856,10 +1866,15 @@ function renderSportsScene(){
   const rows=[]; let i=0;
   const logoImg=(src,cls)=>`<img class="${cls}" src="${escW(src)}" alt="" onerror="this.style.display='none'">`;
   if(shuckersLine) rows.push(`<div class="sptrow shuck" style="--i:${i++}">${logoImg('spt-shuckers.png','sptlogo')}<div class="sptmain">${shuckersLine}</div></div>`);
-  const withGame=sportsTeams.filter(t=>t.game);
+  /* LIVE games first (Luke, Dec 9 addendum): an in-progress game
+     sorts ahead of finals and upcoming games and carries a pulsing
+     LIVE badge \u2014 its line already holds the live score plus the
+     clock/period detail from ESPN's status */
+  const withGame=sportsTeams.filter(t=>t.game).sort((a,b)=>(b.live?1:0)-(a.live?1:0));
   withGame.forEach(t=>{
     const rec=t.record?`<div class="sptrec"><div class="rv">${escW(t.record)}</div><div class="rl">RECORD</div></div>`:'';
-    rows.push(`<div class="sptrow" style="--i:${i++}">${logoImg(t.logo,'sptlogo')}<div class="sptmain">${escW(t.game)}</div>${rec}</div>`);
+    const badge=t.live?`<span class="sptlive"><span class="sptdot"></span>LIVE</span>`:'';
+    rows.push(`<div class="sptrow${t.live?' live':''}" style="--i:${i++}">${logoImg(t.logo,'sptlogo')}<div class="sptmain">${badge}${escW(t.game)}</div>${rec}</div>`);
   });
   if(!withGame.length){
     /* fallback: a sports.json without the teams array (or a window
@@ -1879,7 +1894,7 @@ function renderSportsScene(){
       if(t.home) subs.push('Home '+escW(t.home));
       if(t.road) subs.push('Road '+escW(t.road));
       if(t.conf&&t.conf!=='0-0') subs.push('Conf '+escW(t.conf));
-      parts.push(`<div class="sptstat">${logoImg(t.logo,'sptlogo sm')}<div class="sptstatmain"><div class="sname">${escW(t.key)}</div><div class="ssub">${subs.join(' \u2022 ')}</div></div><div class="srec">${escW(t.record)}</div></div>`);
+      parts.push(`<div class="sptstat">${logoImg(t.logo,'sptlogo sm')}<div class="sptstatmain"><div class="sname">${escW(t.key)}${t.live?`<span class="sptlive mini"><span class="sptdot"></span>LIVE</span>`:''}</div><div class="ssub">${subs.join(' \u2022 ')}</div></div><div class="srec">${escW(t.record)}</div></div>`);
     });
     stats.innerHTML=parts.join('');
     panel.style.display=parts.length?'':'none';
@@ -3546,8 +3561,8 @@ function mgZoomProfile(){
     const hx=Math.max(Math.abs(cx-bounds[0][0]), Math.abs(cx-bounds[1][0]))*111319.49*cosC;
     const hy=Math.max(Math.abs(cy-bounds[0][1]), Math.abs(cy-bounds[1][1]))*110540;
     const zx=Math.log2(Math.max(1, MPP0*cosC*(W-150)/(2*Math.max(hx,1))));
-    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-116))*pitchCos/(2*Math.max(hy,1))));
-    return Math.min(zx, zy)-0.12;
+    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-132))*pitchCos/(2*Math.max(hy,1))));
+    return Math.min(zx, zy)-0.22;
   };
   const NS=72, prof=[];
   for(let i=0;i<=NS;i++){ const p=mgPointAt(total*i/NS, 30, 1).pos; prof.push({ pos:p, z:zoomAt(p[0],p[1]) }); }
