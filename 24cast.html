@@ -2155,6 +2155,7 @@ function showScene(id){
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-cams'){ try{ initMap(); }catch(e){} } /* scene right before the map: keep it warm */
+  if(id==='scene-tfboard' || id==='scene-evac'){ try{ initFlMap(); if(flMap) flMap.resize(); }catch(e){} } /* scenes right before flights: keep its map warm + sized */
   if(id==='scene-map') mapEnter(); else mapLeave();
   if(id==='scene-tfboard') tfbEnter();
   if(id==='scene-cams') camsEnter(); else camsLeave();
@@ -3595,6 +3596,7 @@ function runTourLeg(){
   mapTimer=setTimeout(runTourLeg, leg.ms);
 }
 setTimeout(()=>{ try{ initMap(); }catch(e){} }, 1500);
+setTimeout(()=>{ try{ initFlMap(); }catch(e){} }, 3200); /* flights map precache (Luke, Dec 9): warm it long before the scene airs so it never shows half-loaded */
 function mapEnter(){
   mapActive=true; initMap();
   if(!map3d) return;
