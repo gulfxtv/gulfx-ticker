@@ -626,6 +626,17 @@
   .stkcard .sv { font-size:62px; font-weight:800; color:#fff; line-height:1.08; }
   .stkcard .sc { font-size:31px; font-weight:800; }
   .up { color:#4ade80; } .dn { color:#f87171; }
+  /* READABILITY (Luke, Dec 9 — "investor board… in green and it looks
+     like shit"): bare green/red change text on the translucent cards
+     washed out at TV distance. The change now rides in a solid chip —
+     bright mint / blush text on a deep green / red ground with a
+     bright border — on the index cards and every watchlist cell. */
+  #scene-stocks .sc, #scene-stocks .sc2 { display:inline-block; border-radius:999px; border:2px solid; line-height:1.3; }
+  #scene-stocks .sc { padding:2px 16px 4px; margin-top:8px; }
+  #scene-stocks .sc2 { padding:1px 11px 3px; font-size:24px; }
+  #scene-stocks .sc2row { margin-top:5px; }
+  #scene-stocks .up { background:#14532d; color:#8dffb0; border-color:#4ade80; }
+  #scene-stocks .dn { background:#7f1d1d; color:#ffb4b4; border-color:#f87171; }
   #stkpages { position:relative; flex:1; min-height:0; }
   .stkpage { position:absolute; inset:0; display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:1fr; gap:12px; opacity:0; transition:opacity 1.1s ease; }
   .stkpage.on { opacity:1; }
@@ -1591,7 +1602,7 @@ function mapGateOpen(){
     try{ if(mapRendered || map3d.loaded()){ mapGateSince=0; return true; } }catch(e){}
   }
   if(!mapGateSince) mapGateSince=Date.now();
-  return Date.now()-mapGateSince > 9000; /* failsafe: never freeze the rotation */
+  return Date.now()-mapGateSince > 60000; /* failsafe: never freeze the rotation \u2014 generous, because a slow cold start must not be rewarded with a blank map; in practice the map warms during the ~20 scenes before its first turn */
 }
 function showScene(id){
   if(id==='scene-map' && !mapGateOpen()){
@@ -1980,7 +1991,7 @@ function renderStocks(j){
   const chTxt=c=>{ const d=String(c||'').trim().startsWith('-'); return (d?'▼ ':'▲ ')+String(c||'').replace(/^[+-]/,''); };
   $('stkidx').innerHTML=(j.items||[]).map((i,x)=>`<div class="stkcard" style="--i:${x}"><div class="sl">${escW(i.label)}</div><div class="sv">${escW(i.value)}</div><div class="sc ${chCls(i.change)}">${chTxt(i.change)}</div></div>`).join('');
   const _wl=j.watchlist||[];
-  const _cell=(w,x)=>`<div class="stkcell" style="--i:${x}"><div class="ss">${escW(w.symbol)}</div><div class="sn">${escW(w.name)}</div><div class="sp">${escW(w.value)} <span class="sc2 ${chCls(w.change)}">${chTxt(w.change)}</span></div></div>`;
+  const _cell=(w,x)=>`<div class="stkcell" style="--i:${x}"><div class="ss">${escW(w.symbol)}</div><div class="sn">${escW(w.name)}</div><div class="sp">${escW(w.value)}</div><div class="sc2row"><span class="sc2 ${chCls(w.change)}">${chTxt(w.change)}</span></div></div>`;
   /* the 25-symbol watchlist splits across two crossfading pages
      (13 + 12) so no row is ever clipped (Luke, Dec 9) */
   $('stkpage1').innerHTML=_wl.slice(0,13).map(_cell).join('');
@@ -2619,7 +2630,7 @@ function initMap(){
     map3d.addLayer({ id:'incs-label', type:'symbol', source:'incs',
       layout:{ 'text-field':'⚠', 'text-size':14, 'text-allow-overlap':true }, paint:{ 'text-color':'#ffffff' } });
     refreshMapIncidents();
-    if(mapActive) mapFly();
+    if(mapActive){ mapFly(); holdUntil=Date.now()+mapSceneMs; } /* if the gate's failsafe let the scene in before the map was ready, retime the visit to the real plan once it is */
     /* PREWARM (Luke, Dec 9): park the still-invisible map on this
        rotation's first tour stop for a few seconds so its close-zoom
        tiles cache, then back to the regional view. When the scene
