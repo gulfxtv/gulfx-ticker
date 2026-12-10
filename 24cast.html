@@ -267,7 +267,7 @@
   #mgmap3d { flex:1; min-height:168px; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   #mgfeat.withmap .mgf-name { font-size:34px; }
-  .mgmark { font-size:14px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:3px 9px; border-radius:8px; white-space:normal; max-width:132px; text-align:center; line-height:1.25; pointer-events:none; }
+  .mgmark { font-size:12px; font-weight:800; color:#fff; background:rgba(10,6,24,.88); border:1px solid #d8b4fe; padding:2px 7px; border-radius:7px; white-space:normal; max-width:108px; text-align:center; line-height:1.2; pointer-events:none; }
   .mgrow { display:flex; flex-direction:column; justify-content:center; gap:3px; background:rgba(255,255,255,.045); border-radius:10px; padding:9px 16px; flex:1 1 auto; min-height:0; overflow:hidden; }
   .mgrowtop { display:flex; gap:16px; align-items:baseline; }
   .mgdet { font-size:19px; color:#cfe2f5; line-height:1.27; }
@@ -425,7 +425,7 @@
   #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
   #trmain { display:flex; gap:20px; flex:1; min-height:0; }
   #trmain #trgrid { display:grid; grid-template-rows:repeat(2, 1fr); gap:14px; flex:1; min-height:0; }
-  #trmain .trcard { min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
+  #trmain .trcard { min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start; }
   #trmapwrap { flex:1.3; position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(159,194,232,.25); background:#0a1524; min-height:0; }
   #trmap3d { position:absolute; inset:0; }
   #trmapstat { position:absolute; left:16px; bottom:14px; z-index:3; background:rgba(5,10,18,.88); border:1px solid rgba(159,194,232,.4); border-left:6px solid #38bdf8; border-radius:10px; padding:10px 16px; font-size:22px; font-weight:800; color:#fff; max-width:92%; }
@@ -448,15 +448,20 @@
   #trpop .tp-line b { color:#f5b921; font-weight:700; white-space:nowrap; }
   #trpop .tp-sub { margin-top:5px; font-size:18px; color:#9fc2e8; }
   @keyframes trpopin { 0%{ opacity:0; transform:translateY(-14px) scale(.96); } 100%{ opacity:1; transform:translateY(0) scale(1); } }
-  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:11px 22px; }
+  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:16px 22px; }
   .trhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
   .trnum { font-size:30px; font-weight:800; color:#fff; }
   .trroute { font-size:22px; color:#9fc2e8; }
-  .trlive { margin-left:auto; font-size:19px; font-weight:800; color:#4ade80; }
-  .trlive.sched { color:#8fb8e8; }
-  .trstops { margin-top:8px; font-size:21px; color:#eaf2fb; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .trstops b { color:#f5b921; font-weight:700; }
-  .trtimes { margin-top:6px; font-size:19px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* board rebuild (Luke, Dec 9): status/location/next/dest each get their
+     OWN line — nothing crammed into the header, nothing nowrap-clipped */
+  .trstatus { margin-top:9px; font-size:20px; font-weight:800; letter-spacing:.5px; color:#4ade80; }
+  .trstatus.late { color:#f87171; }
+  .trstatus.sched { color:#8fb8e8; }
+  .trline { margin-top:7px; font-size:21px; color:#eaf2fb; line-height:1.35; }
+  .trline b { color:#f5b921; font-weight:700; white-space:nowrap; }
+  .trstops { margin-top:9px; font-size:21px; color:#eaf2fb; line-height:1.35; }
+  .trstops b { color:#f5b921; font-weight:700; white-space:nowrap; }
+  .trtimes { margin-top:7px; font-size:19px; color:#9fc2e8; line-height:1.35; }
   #trfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
   #scene-trains.play .trcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
   /* flights scene */
@@ -3431,13 +3436,37 @@ async function loadTrains(){
     const j=await (await fetch('trains.json?t='+Date.now())).json();
     trData=j;
     $('trgrid').innerHTML=(j.trains||[]).map((t,i)=>{
+      const L=t.live;
       const stops=t.stops.map(s=>`<b>${escW(s.name)}</b> ${escW(s.time)}`).join(' • ');
-      const liveMsg=(t.live && ((t.live.msg||'').trim() || t.live.state)) || '';
-      const lt=t.live ? lateText(t.live.lateMin) : '';
-      const live=t.live
-        ? `<span class="trlive">● LIVE — ${escW(liveMsg||'En route')}${lt?' • '+lt:''}${t.live.nextStop?` • Next: ${escW(t.live.nextStop.name)} est. ${escW(t.live.nextStop.eta)}`:''}</span>`
-        : `<span class="trlive sched">Scheduled</span>`;
-      return `<div class="trcard" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)}</span>${live}</div><div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
+      const dir = t.from==='Mobile' ? 'Westbound' : 'Eastbound';
+      /* Board rebuild (Luke, Dec 9): one card per train, every fact on its
+         own line — status, current location, next stop, destination ETA,
+         Coast stops, scheduled depart/arrive. All from trains.json; a
+         field the feed didn't report is left off, never guessed. */
+      let status, scls;
+      if(L){
+        const lt=lateText(L.lateMin);
+        const stateTxt=(L.state && !/active|enroute/i.test(L.state)) ? L.state : '';
+        scls=(L.lateMin!=null && L.lateMin>5) ? 'late' : '';
+        status='● '+(stateTxt ? escW(stateTxt).toUpperCase() : 'LIVE')+(lt?' • '+lt:'');
+      } else { scls='sched'; status='SCHEDULED'; }
+      let loc='', next='', dest='';
+      if(L){
+        const done=/complete/i.test(L.state||'');
+        if(done){
+          loc=`<div class="trline">📍 Arrived <b>${escW(L.dest?L.dest.name:t.to)}</b>${L.dest?` — ${escW(L.dest.eta)}`:''}</div>`;
+        } else if(L.stoppedAt){
+          loc=`<div class="trline">📍 At <b>${escW(L.stoppedAt)}</b> station</div>`;
+        } else if(L.lastDep){
+          const dl=(L.lastDep.lateMin!=null && Math.abs(L.lastDep.lateMin)>=2) ? ` (${L.lastDep.lateMin>0 ? L.lastDep.lateMin+' min late' : (-L.lastDep.lateMin)+' min early'})` : '';
+          loc=`<div class="trline">📍 Departed <b>${escW(L.lastDep.name)}</b> ${escW(L.lastDep.time)}${dl}${(L.speed!=null && L.speed>=1)?` • moving <b>${Math.round(L.speed)} mph</b>`:''}</div>`;
+        } else if(L.lat!=null){
+          loc=`<div class="trline">📍 En route${(L.speed!=null && L.speed>=1)?` • moving <b>${Math.round(L.speed)} mph</b>`:''}</div>`;
+        }
+        if(!done && L.nextStop) next=`<div class="trline">➡ Next stop: <b>${escW(L.nextStop.name)}</b> — est. <b>${escW(L.nextStop.eta)}</b>${(L.nextStop.sched && L.nextStop.lateMin!=null && Math.abs(L.nextStop.lateMin)>=2)?` <span style="color:#9fc2e8">(sched ${escW(L.nextStop.sched)})</span>`:''}</div>`;
+        if(!done && L.dest && (!L.nextStop || L.dest.name!==L.nextStop.name)) dest=`<div class="trline">🏁 Arrives <b>${escW(L.dest.name)}</b> — est. <b>${escW(L.dest.eta)}</b></div>`;
+      }
+      return `<div class="trcard" style="--i:${i}"><div class="trhead"><span class="trnum">🚆 Train ${escW(t.num)}</span><span class="trroute">${escW(t.from)} → ${escW(t.to)} • ${dir}</span></div><div class="trstatus ${scls}">${status}</div>${loc}${next}${dest}<div class="trstops">${stops}</div><div class="trtimes">Departs ${escW(t.from)} ${escW(t.departs)} • Arrives ${escW(t.to)} ${escW(t.arrives)}</div></div>`;
     }).join('');
     if(trActive){ initTrMap(); updateTrainMarkers(); frameTrains(false); renderTrPop(); }
   }catch(e){}
@@ -3594,10 +3623,13 @@ function initMgMap(){
     mgMap.addLayer({ id:'mgroute-core', type:'line', source:'mgroute',
       layout:{ 'line-cap':'round', 'line-join':'round' },
       paint:{ 'line-color':'#a855f7', 'line-width':5.5 } });
-    for(const m of (MG_ROUTE.routeMarks||[])){
+    (MG_ROUTE.routeMarks||[]).forEach((m,mi)=>{
       const d=document.createElement('div'); d.className='mgmark'; d.textContent=m.label;
-      mgMarks.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-8] }).setLngLat(m.at).addTo(mgMap));
-    }
+      /* alternate labels above / below their corner so neighbouring
+         corners never stack their chips on top of each other */
+      const above = mi%2===0;
+      mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[0, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
+    });
     mgProfile=mgZoomProfile();
     if(mgProfile){ const f=mgProfile.prof[0];
       mgCalc.fitZoom=mgProfile.fitZ; mgCalc.fitCenter=mgCalc.center;
@@ -3625,9 +3657,9 @@ function mgZoomProfile(){
   const zoomAt=(cx,cy)=>{
     const hx=Math.max(Math.abs(cx-bounds[0][0]), Math.abs(cx-bounds[1][0]))*111319.49*cosC;
     const hy=Math.max(Math.abs(cy-bounds[0][1]), Math.abs(cy-bounds[1][1]))*110540;
-    const zx=Math.log2(Math.max(1, MPP0*cosC*(W-150)/(2*Math.max(hx,1))));
-    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-132))*pitchCos/(2*Math.max(hy,1))));
-    return Math.min(zx, zy)-0.22;
+    const zx=Math.log2(Math.max(1, MPP0*cosC*(W-120)/(2*Math.max(hx,1))));
+    const zy=Math.log2(Math.max(1, MPP0*cosC*Math.max(40,(H-96))*pitchCos/(2*Math.max(hy,1))));
+    return Math.min(zx, zy)-0.15;
   };
   const NS=72, prof=[];
   for(let i=0;i<=NS;i++){ const p=mgPointAt(total*i/NS, 30, 1).pos; prof.push({ pos:p, z:zoomAt(p[0],p[1]) }); }
