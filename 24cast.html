@@ -3313,6 +3313,7 @@ function renderTrPop(){
     lines+=`<div class="tp-line">🛤 Departed <b>${escW(L.lastDep.name)}</b> ${escW(L.lastDep.time)}${dl}</div>`;
   }
   if(L.nextStop) lines+=`<div class="tp-line">➡ Next stop: <b>${escW(L.nextStop.name)}</b> — est. <b>${escW(L.nextStop.eta)}</b></div>`;
+  if(L.dest && (!L.nextStop || L.dest.name!==L.nextStop.name)) lines+=`<div class="tp-line">🏁 Arrives <b>${escW(L.dest.name)}</b> — est. <b>${escW(L.dest.eta)}</b></div>`;
   let sub='';
   if(L.nextStop && L.nextStop.sched && L.nextStop.lateMin!=null && Math.abs(L.nextStop.lateMin)>=2) sub+=`Scheduled ${escW(L.nextStop.sched)}`;
   if(L.speed!=null && !L.stoppedAt) sub+=(sub?' • ':'')+(L.speed<1?'Not moving':`Moving ${Math.round(L.speed)} mph`);
