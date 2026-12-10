@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-10T07:16:26.339797+00:00",
+ "updated": "2026-12-10T07:46:46.092060+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 0 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 11 in 6h window"
+   "note": "30 items in feed, 7 in 6h window"
   }
  },
  "items": [
@@ -190,12 +190,12 @@
    "marked": false
   },
   {
-   "title": "House approves GOP gerrymandered redistricting plan. Democrats delay Senate vote",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-10T01:17:01+00:00",
-   "summary": "The new maps would enshrine in Mississippi law that they are designed to give Republicans an advantage in elections.",
-   "url": "https://mississippitoday.org/2026/12/09/house-redistricting-mississippi-republicans/?utm_medium=rss",
+   "title": "Napoleon's sword outlived his empire. Now it could fetch millions",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-10T07:13:14+00:00",
+   "summary": "The gold-decorated saber accompanied the feared French general into the Battle of Marengo. The buyer will get a piece of the legend, with one condition: it cannot permanently leave the country.",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
    "breaking": false,
    "marked": false
   },
@@ -276,46 +276,6 @@
    "published": "2026-12-10T01:54:05+00:00",
    "summary": "Justices are not being asked to decide Wednesday whether the officers' conduct contributed to Petito's death.",
    "url": "https://www.cbsnews.com/news/gabby-petito-wrongful-death-lawsuit-moab-police-utah/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Fed raises rates despite Trump's push for cuts",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T01:27:54+00:00",
-   "summary": "Fed officials hiked interest rates for a second time this year despite White House pressure to lower borrowing costs.",
-   "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Patel bought risky chip stock fund the day Trump paused tariffs",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T01:26:39+00:00",
-   "summary": "Patel's previously unreported trade of a triple-leveraged fund paid off when shares more than tripled.",
-   "url": "https://www.cbsnews.com/news/kash-patel-chip-stock-fund-trump-tariffs/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Arizona students raising thousands to help neighbors in need",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T01:22:22+00:00",
-   "summary": "Derek Brown, a teacher, is leading his students to raise thousands of dollars for those in need as part of their group, \"The Kindness Club.\" He was inspired by the stories told in CBS News' Steve Hartman series \"On The Road.\" Brown joins \"The Daily Report\" to discuss.",
-   "url": "https://www.cbsnews.com/video/arizona-students-raising-thousands-to-help-neighbors-in-need/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "School principals around U.S. dress as elves, spreading joy and a little mischief to students",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T01:17:24+00:00",
-   "summary": "The \"Elf on a Shelf\" empire has expanded from homes to schools and from pint-sized elves to principal-sized elves, literally. Tony Dokoupil has the story.",
-   "url": "https://www.cbsnews.com/video/school-principals-around-us-dress-elves-spreading-joy-little-mischief-students/",
    "breaking": false,
    "marked": false
   }
