@@ -1,28 +1,28 @@
 {
  "source": "National Weather Service (api.weather.gov) + NOAA Storm Prediction Center (spc.noaa.gov)",
- "fetched_at": "2026-12-11T05:47:33.793052Z",
- "as_of_ct": "Thu, Dec 10, 2026 11:47 PM CT",
+ "fetched_at": "2026-12-11T06:17:37.252410Z",
+ "as_of_ct": "Fri, Dec 11, 2026 12:17 AM CT",
  "coast": "Mississippi Gulf Coast \u2014 Bay St. Louis to Pascagoula",
  "stale_after_hours": 3,
  "strikes_available": false,
  "strikes_note": "No live strike positions: no public strike feed can be republished here. Blitzortung's live websocket is unreachable from this network, and LightningMaps.org states its strike data is for LightningMaps.org only and may not be published elsewhere. The NWS alerts and SPC outlook below are the live lightning picture.",
- "verdict": "NO LIGHTNING RISK",
- "verdict_level": "clear",
- "verdict_sub": "No thunderstorms expected on the Coast today. Next thunder: Sunday (2026-12-13) \u2014 Showers And Thunderstorms, 86% chance of rain.",
+ "verdict": "THUNDER COMING SUNDAY",
+ "verdict_level": "watch",
+ "verdict_sub": "Next thunder: Sunday (2026-12-13) \u2014 Showers And Thunderstorms, 86% chance of rain.",
  "today_thunder": false,
  "next_thunder": {
   "label": "Sunday",
   "date": "2026-12-13",
   "forecast": "Showers And Thunderstorms",
   "precip_probability": 86,
-  "days_away": 3,
+  "days_away": 2,
   "start": "2026-12-13T06:00:00-06:00"
  },
  "spc": {
   "days": [
    {
     "day": 1,
-    "label": "Tomorrow",
+    "label": "Today",
     "date": "2026-12-11",
     "category": "NONE",
     "category_label": "No risk",
@@ -33,7 +33,7 @@
    },
    {
     "day": 2,
-    "label": "Tomorrow",
+    "label": "Today",
     "date": "2026-12-11",
     "category": "NONE",
     "category_label": "No risk",
@@ -44,7 +44,7 @@
    },
    {
     "day": 3,
-    "label": "Sat",
+    "label": "Tomorrow",
     "date": "2026-12-12",
     "category": "NONE",
     "category_label": "No risk",
