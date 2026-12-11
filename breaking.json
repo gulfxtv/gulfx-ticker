@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T20:15:55.829683+00:00",
+ "updated": "2026-12-11T20:46:20.347239+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 14 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 9 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -39,6 +39,36 @@
   }
  },
  "items": [
+  {
+   "title": "'Multiple victims' in Milwaukee Islamic center shooting, mayor\u2019s office says",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-11T20:25:40+00:00",
+   "summary": "\u201cAt this stage they are still sorting out a lot of issues.\u201d",
+   "url": "https://www.wjtv.com/news/national/multiple-victims-in-milwaukee-islamic-center-shooting-mayors-office-says/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Shooting reported at Milwaukee Islamic center, mayor's office says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T20:43:12+00:00",
+   "summary": "Police urged people to avoid the area near the Islamic Dawa Center in Milwaukee after reports of a shooting, but did not provide additional details.",
+   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Femur that washed ashore helps solve 14-year-old mystery",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T20:18:32+00:00",
+   "summary": "Forensic genealogy helped identify remains found on an Oregon beach in 2012.",
+   "url": "https://www.wlox.com/2026/12/11/femur-that-washed-ashore-helps-solve-14-year-old-mystery/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Defense policy bill would block Trump\u2019s \u2018Department of War\u2019 rebranding and push for Iran war details",
    "source": "WXXV",
@@ -350,12 +380,52 @@
    "marked": false
   },
   {
+   "title": "Nissan to invest nearly $700 million in Canton plant, bring back Xterra",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T15:08:53+00:00",
+   "summary": "The Canton investment is part of a broader $1.4 billion commitment across Nissan\u2019s manufacturing operations in Mississippi and Tennessee.",
+   "url": "https://www.wlox.com/2026/12/11/nissan-invest-nearly-700-million-canton-plant-bring-back-xterra/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Mystery donor drops $3,800 gold coin in Salvation Army red kettle",
    "source": "WLOX",
    "scope": "local",
    "published": "2026-12-11T15:01:35+00:00",
    "summary": "A mystery donor left a one-ounce gold Buffalo coin, valued at $3,800, in a Salvation Army red kettle at Scheels in Nebraska this week.",
    "url": "https://www.wlox.com/2026/12/11/mystery-donor-drops-3800-gold-coin-salvation-army-red-kettle/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump says Putin agreed to holiday ceasefire with Ukraine",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T20:41:35+00:00",
+   "summary": "President Trump said Friday that Russian President Vladimir Putin agreed to a ceasefire with Ukraine to mark the new year and Orthodox Christmas.",
+   "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "5 reasons investors are freaking out about AI and fleeing stocks",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T20:33:43+00:00",
+   "summary": "\"It's truly like a perfect storm, like a Category Five hurricane,\" one noted Wall Street analyst said of this week's stock market turmoil.",
+   "url": "https://www.cbsnews.com/news/ai-data-center-financing-fears-fed-rates-nscale/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "From the archives: Don McLean on writing \"American Pie\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T20:27:20+00:00",
+   "summary": "Folk singer-songwriter Don McLean, whose 1971 song \"American Pie\" became a cultural touchstone about the end of an era, died on Dec. 10, 2026 at age 81. In this \"Sunday Morning\" profile that originally aired July 6, 2003, McLean talked with correspondent Russ Mitchell about writi",
+   "url": "https://www.cbsnews.com/video/from-the-archives-don-mclean-on-writing-american-pie/",
    "breaking": false,
    "marked": false
   },
@@ -406,16 +476,6 @@
    "published": "2026-12-11T19:29:47+00:00",
    "summary": "Leaders from universities across New York testified at a City Council hearing Tuesday about sexual assaults on college campuses. City Council Speaker Julie Menin at one point asked if the government should continue to give multi-million dollar tax exemptions if the institutions c",
    "url": "https://www.cbsnews.com/video/nyc-council-speaker-says-colleges-arent-taking-aggressive-actions-to-combat-sexual-assaults/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "5 reasons investors are freaking out about AI and fleeing stocks",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T19:28:44+00:00",
-   "summary": "\"It's truly like a perfect storm, like a Category Five hurricane,\" one noted Wall Street analyst said of this week's stock market turmoil.",
-   "url": "https://www.cbsnews.com/news/ai-data-center-financing-fears-fed-rates-nscale/",
    "breaking": false,
    "marked": false
   },
@@ -490,22 +550,22 @@
    "marked": false
   },
   {
-   "title": "Trump says Putin agreed to holiday ceasefire with Ukraine",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T18:24:55+00:00",
-   "summary": "President Trump said Friday that Russian President Vladimir Putin agreed to a ceasefire with Ukraine to mark the new year and Orthodox Christmas.",
-   "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Trump blames the Federal Reserve for stocks slumping. Is he right?",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-11T18:17:28+00:00",
    "summary": "The Fed is signaling that policymakers won't come to the stock market's rescue, according to Wall Street analysts. That's rattling investors.",
    "url": "https://www.cbsnews.com/news/trump-stock-market-selloff-federal-reserve-warsh/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Death on the Stairs: What really happened to Erica Carpenter? | Case by Case | \"48 Hours\" Podcast",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T18:13:00+00:00",
+   "summary": "Erica and Benjamin Carpenter were married for 17 years when she suddenly died in October 2024. Benjamin said a fall down the stairs resulted in her lethal head injury, but investigators say otherwise. Two years later, after evidence of an affair and a possible poisoning, Benjamin",
+   "url": "https://www.cbsnews.com/video/121126-48-hours-case-by-case-episode-34/",
    "breaking": false,
    "marked": false
   },
@@ -560,16 +620,6 @@
    "marked": false
   },
   {
-   "title": "Latest news on Jacky Liang case as teens prep for court hearing and NYC grapples with crime",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T17:47:44+00:00",
-   "summary": "Two of the teens charged in connection with Jacky Liang's murder are expected in court on Friday. This comes as New Yorkers grapple with the threat of violence on the subway. CBS News' Anna Schecter reports.",
-   "url": "https://www.cbsnews.com/video/latest-news-on-jacky-liang-case-as-teens-prep-for-court-hearing-and-nyc-grapples-with-crime/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Visitor finds \"exceptionally rare\" Ice Age artifact at national park",
    "source": "CBS News",
    "scope": "national",
@@ -580,32 +630,12 @@
    "marked": false
   },
   {
-   "title": "Principal Financial 401(k) plan users locked out of their accounts",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T16:07:12+00:00",
-   "summary": "Principal Financial, which manages retirement plans for millions of workers, said it has no firm timeline for restoring access to its systems.",
-   "url": "https://www.cbsnews.com/news/principal-financial-outage-401k-access-systems-offline/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-11T14:57:31+00:00",
    "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
    "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Netanyahu ousted, Israel's Eisenkot becomes prime minister",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:28:00+00:00",
-   "summary": "Centrist Gadi Eisenkot is now leading Israel, ousting Benjamin Netanyahu, the country's right-wing leader and longest-serving prime minister. Tom Nides, a former U.S. ambassador to Israel, joins with more insight.",
-   "url": "https://www.cbsnews.com/video/netanyahu-is-out-of-power-in-israel-as-eisenkot-becomes-prime-minister/",
    "breaking": false,
    "marked": false
   }
