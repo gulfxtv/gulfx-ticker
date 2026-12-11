@@ -30,17 +30,22 @@
     }
    ],
    "live": {
-    "state": "Predeparture",
+    "state": "Active",
     "msg": " ",
-    "lat": 30.69151,
-    "lon": -88.03501,
-    "speed": 0,
+    "lat": 30.55675,
+    "lon": -88.16614,
+    "speed": 78,
     "next": "Next Coast stop: Pascagoula",
+    "lastDep": {
+     "name": "Mobile",
+     "time": "6:30 AM",
+     "lateMin": 0
+    },
     "lateMin": 0,
     "nextStop": {
-     "name": "Mobile",
-     "eta": "6:30 AM",
-     "sched": "6:30 AM",
+     "name": "Pascagoula",
+     "eta": "7:09 AM",
+     "sched": "7:09 AM",
      "lateMin": 0
     },
     "dest": {
@@ -79,7 +84,27 @@
      "time": "10:10 AM"
     }
    ],
-   "live": null
+   "live": {
+    "state": "Predeparture",
+    "msg": " ",
+    "lat": 29.94581,
+    "lon": -90.07751,
+    "speed": 0,
+    "next": "Next Coast stop: Bay St. Louis",
+    "lateMin": 0,
+    "nextStop": {
+     "name": "New Orleans",
+     "eta": "7:35 AM",
+     "sched": "7:35 AM",
+     "lateMin": 0
+    },
+    "dest": {
+     "name": "Mobile",
+     "eta": "10:53 AM",
+     "sched": "11:18 AM",
+     "lateMin": -25
+    }
+   }
   },
   {
    "num": "25",

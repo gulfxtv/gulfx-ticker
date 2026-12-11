@@ -1,11 +1,11 @@
 {
  "source": "Official vendor status pages where published (Discord, GitHub, Cloudflare, ChatGPT); direct reachability checks from GulfX TV for the rest. Downdetector has no public API and blocks automated checks, so it is not a source.",
- "updated": "2026-12-11 06:16 AM CT",
- "updated_iso": "2026-12-11T12:16:30.853826+00:00",
+ "updated": "2026-12-11 06:46 AM CT",
+ "updated_iso": "2026-12-11T12:46:46.312104+00:00",
  "checked_from": "GulfX TV \u2014 a DOWN result means unreachable from here, not a confirmed global outage.",
  "counts": {
-  "UP": 13,
-  "SLOW": 1,
+  "UP": 12,
+  "SLOW": 2,
   "DOWN": 0,
   "UNKNOWN": 0
  },
@@ -21,7 +21,7 @@
    "name": "Instagram",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.6s",
+   "detail": "0.7s",
    "url": "https://www.instagram.com"
   },
   {
@@ -35,7 +35,7 @@
    "name": "X",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.7s",
+   "detail": "0.5s",
    "url": "https://x.com"
   },
   {
@@ -49,35 +49,35 @@
    "name": "Amazon",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.9s",
+   "detail": "0.5s",
    "url": "https://www.amazon.com"
   },
   {
    "name": "Google",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.4s",
+   "detail": "0.5s",
    "url": "https://www.google.com"
   },
   {
    "name": "C Spire",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.7s",
+   "detail": "0.6s",
    "url": "https://www.cspire.com"
   },
   {
    "name": "Verizon",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.8s",
+   "detail": "0.6s",
    "url": "https://www.verizon.com"
   },
   {
    "name": "T-Mobile",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.7s",
+   "detail": "0.8s",
    "url": "https://www.t-mobile.com"
   },
   {
@@ -104,8 +104,8 @@
   {
    "name": "ChatGPT",
    "kind": "official",
-   "status": "UP",
-   "detail": "All Systems Operational",
+   "status": "SLOW",
+   "detail": "Partial System Degradation",
    "url": "https://status.openai.com"
   }
  ]
