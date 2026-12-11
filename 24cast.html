@@ -3961,6 +3961,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(cngLockTick()) return; /* CONGRESS LIVE-LOCK (Luke, Dec 11, 2026): a live floor keeps the channel until it ends; only a Coast warning breaks in, then straight back */
+  if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
   /* severe weather: the alert card airs every OTHER scene. The old tick
      re-armed the alert's 10s hold every 2s, so holdUntil never expired,
@@ -4482,8 +4483,16 @@ loadEconomy(); setInterval(loadEconomy, 1800000);
    for its 10s card (at once when a new warning lands, then every
    5 minutes while warnings stay active) and returns straight to
    the floor. The rail, clock, alert panel and The Pulse keep
-   their own timers and update throughout. Entry is rotation-only:
-   a chamber gaveling in does not pre-empt whatever is on air.
+   their own timers and update throughout. GAVEL-IN PRE-EMPTION
+   (Luke, Dec 11, 2026, later the same day: "Jump to Congress when
+   it goes live" — supersedes rotation-only entry): the moment a
+   chamber is detected live, rotation is pre-empted and the channel
+   jumps to the floor and locks, page load included. A warning card
+   on air keeps its full 10s first; a warning already active at the
+   jump breaks in on the lock's first tick. A feed that will not
+   start cools down per chamber+stream (5/10/20/30 min) instead of
+   re-jumping every poll, and a stream proven ended (ENDLIST) never
+   re-triggers while its URL is the same.
    Both live = the persisted per-visit cursor picks the chamber,
    the lock stays with it, and if it ends while the other is still
    live the other chamber takes over instead of the rotation. Neither live = honest
@@ -4502,6 +4511,43 @@ let congressData=null, congressHoldMs=13000, congressHls=null, congressGen=0, cn
 let cngLock=null;
 const CNG_ALERT_EVERY=5*60*1000; /* warning card cadence while locked: new warning = at once, then every 5 min */
 const CNG_JSON_GRACE=5*60*1000;  /* congress.json says adjourned but the feed still advances: bounded grace, below */
+/* GAVEL-IN PRE-EMPTION guards (Luke, Dec 11, 2026). Keyed by
+   chamber+stream-URL signature, so a NEW session (new URL) is never
+   blocked by an old failure, and the SAME dead claim can never
+   thrash the channel: a feed that fails to start / dies
+   unrecoverably cools down 5, then 10, 20, 30 minutes (cap),
+   reset by a successful play; a stream proven ENDED (ENDLIST /
+   ended / adjourned past grace) is suppressed for as long as the
+   JSON keeps naming that same URL — the adjourned House VOD trap
+   (Dec 10) can never re-jump the channel. In-memory only: an OBS
+   refresh retries once, then the same guards re-arm. */
+let cngCoolUntil={}, cngFailCount={}, cngEndedSigs=new Set(), cngAlertNow=false;
+function cngSig(key,c){ return key+'|'+(((c&&c.streams&&c.streams.length)?c.streams:[c&&c.stream]).filter(Boolean).join(',')); }
+function cngLiveChambers(){
+  /* the ONLY live test, shared by pre-emption and entry: fresh file
+     (90 min — two missed 30-min refreshes of slack; a stale "live"
+     URL may be a finished VOD, Dec 10), chamber live with a stream,
+     not proven ended, not cooling down. */
+  const d=congressData||{};
+  const age=Date.now()-Date.parse(d.fetched_at||'');
+  if(!(isFinite(age) && age<=90*60000 && age>=-3600000)) return [];
+  return [{key:'house',c:d.house||{}},{key:'senate',c:d.senate||{}}]
+    .filter(x=>x.c.live && ((x.c.streams&&x.c.streams.length)||x.c.stream)
+      && !cngEndedSigs.has(cngSig(x.key,x.c))
+      && Date.now()>=(cngCoolUntil[cngSig(x.key,x.c)]||0));
+}
+function cngPreemptTick(){
+  if(cngLock || !cngLiveChambers().length) return false;
+  /* a warning card on air is never stomped: it keeps its full 10s,
+     the jump happens the tick it ends */
+  if($('scene-alert').classList.contains('on') && Date.now()<holdUntil) return false;
+  /* warning active but not just aired: lock first, warning breaks
+     in on the lock's very next tick (cngAlertNow, consumed by
+     congressEnter) — never buried for the 5-min cadence */
+  cngAlertNow=!!(severeMode && severeAlerts.length && !$('scene-alert').classList.contains('on'));
+  showScene('scene-congress'); /* showScene pauses every other video (Coast Checks, sponsor, NASA, NOAA) and runs each scene's leave — no audio bleed; rotIdx lands after Congress, so adjournment resumes rotation from there */
+  return true;
+}
 function cngNoCaptions(v){
   /* captions OFF (Luke, Dec 11, 2026), defensively: hls.js config
      already refuses subtitle/CEA-708 display, but a track that
@@ -4563,8 +4609,19 @@ async function loadCongress(){
     if(j && j.house && j.senate) congressData=j;
   }catch(e){ /* keep the last good file — congressOk ages it out at 6h */ }
 }
-loadCongress(); setInterval(loadCongress, 300000);
-setInterval(()=>{ if(cngLock) loadCongress(); }, 60000); /* locked on a live floor: adjournment news within a minute of the 30-min refresh landing, not five */
+loadCongress();
+/* every 60s, locked or not (Luke, Dec 11, 2026, gavel-in jump):
+   the file is ~1.3KB, cache-busted, and the 30-min server refresh
+   is the real detection floor — the page must not add five more
+   minutes on top of it. Direct in-page probing of the chambers was
+   checked and rejected Dec 11: neither status file (senate.gov,
+   live.house.gov) nor the Clerk broadcast API sends CORS, and an
+   HLS manifest alone cannot tell a gavelled session from a
+   pre-session slate or lingering tail — senate.gov supplies the
+   stream filename in its schedule, it is not a guaranteed date
+   pattern to guess, and the Clerk's isLiveBroadcast was proven
+   false Dec 10. congress.json stays the only live authority. */
+setInterval(loadCongress, 60000);
 function cngWhen(iso, tz){
   const d=new Date(iso); if(isNaN(d)) return null;
   const day=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}).format(d);
@@ -4625,8 +4682,7 @@ function congressEnter(){
      fresh status files govern the end, below.) */
   const _age=Date.now()-Date.parse(d.fetched_at||'');
   cngStaleLive=!(isFinite(_age) && _age<=90*60000 && _age>=-3600000);
-  const live=cngStaleLive ? [] : [{key:'house',c:house},{key:'senate',c:senate}]
-    .filter(x=>x.c.live && ((x.c.streams&&x.c.streams.length)||x.c.stream));
+  const live=cngLiveChambers(); /* fresh + live + not ended + not cooling down — rotation entry obeys the same guards as the jump */
   if(!live.length){
     congressHoldMs=13000;
     if(house.in_session || senate.in_session)
@@ -4661,9 +4717,10 @@ function congressEnter(){
   let qi=0, everPlayed=false;
   const endedKeys=new Set();
   cngLock={ gen:gen, key:queue[0].key, alertOn:false, resume:false, played:false,
-    seenAlerts:new Set(severeAlerts.map(cngAlertKey)), /* warnings already up aired in the rotation; the lock re-airs them on the 5-min cadence, a NEW one breaks in at once */
-    nextAlertAt:Date.now()+CNG_ALERT_EVERY, notLiveSince:0, checkJson:null, endCurrent:null,
+    seenAlerts:cngAlertNow ? new Set() : new Set(severeAlerts.map(cngAlertKey)), /* rotation entry: warnings already up aired in rotation, re-aired on the 5-min cadence, a NEW one at once. Gavel-in jump with a warning active (cngAlertNow): empty set, so it breaks in on the first lock tick */
+    nextAlertAt:cngAlertNow ? 0 : Date.now()+CNG_ALERT_EVERY, notLiveSince:0, checkJson:null, endCurrent:null,
     startedAt:Date.now() };
+  cngAlertNow=false;
   const onAir=()=>gen===congressGen && $('scene-congress').classList.contains('on');
   const releaseCard=(title, sub, ms)=>{
     if(gen!==congressGen) return;
@@ -4671,8 +4728,17 @@ function congressEnter(){
     cngShowCard(title, sub);
     holdUntil=Date.now()+(ms||10000);
   };
-  const fallback=()=>{ if(onAir() || (cngLock && cngLock.gen===gen))
-    releaseCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.',10000); };
+  const fallback=()=>{
+    /* every chamber in the queue failed (or died unrecoverably):
+       cool each signature down 5/10/20/30 min so the gavel-in jump
+       cannot loop on a dead claim; rotation carries on meanwhile */
+    [...new Map(queue.map(q=>[q.key,q])).values()].forEach(q=>{
+      if(endedKeys.has(q.key)) return;
+      const sg=cngSig(q.key,q.c), n=(cngFailCount[sg]=(cngFailCount[sg]||0)+1);
+      cngCoolUntil[sg]=Date.now()+[5,10,20,30][Math.min(n-1,3)]*60000;
+    });
+    if(onAir() || (cngLock && cngLock.gen===gen))
+      releaseCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.',10000); };
   /* a chamber is DONE (ENDLIST / ended / fresh status says adjourned
      past the grace): the other chamber takes the lock if it is
      still live, otherwise the lock simply releases and the rotator
@@ -4683,6 +4749,7 @@ function congressEnter(){
   const finishChamber=()=>{
     if(gen!==congressGen || !cngLock) return;
     endedKeys.add(queue[qi].key);
+    cngEndedSigs.add(cngSig(queue[qi].key, queue[qi].c)); /* proven ended: this URL never re-jumps the channel, however long the JSON keeps saying live */
     const d2=congressData||{};
     const nx=queue.findIndex(q=>!endedKeys.has(q.key) && d2[q.key] && d2[q.key].live);
     if(nx>=0){ qi=nx; cngLock.key=queue[qi].key; cngLock.notLiveSince=0; cngLock.played=false; attempt(0); return; }
@@ -4740,7 +4807,8 @@ function congressEnter(){
       if(qi<queue.length) attempt(0); else fallback();
     };
     cngLock.endCurrent=()=>fail('ended');
-    v.onplaying=()=>{ if(gen===congressGen){ played=true; everPlayed=true; if(cngLock) cngLock.played=true; } };
+    v.onplaying=()=>{ if(gen===congressGen){ played=true; everPlayed=true; if(cngLock) cngLock.played=true;
+      const sg=cngSig(queue[qi].key,queue[qi].c); delete cngFailCount[sg]; delete cngCoolUntil[sg]; } };
     v.onended=()=>fail('ended');
     cngNoCaptions(v);
     if(window.Hls && Hls.isSupported()){
