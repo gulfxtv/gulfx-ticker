@@ -524,18 +524,18 @@
   #pestchips { display:flex; gap:12px; margin-left:auto; flex-wrap:wrap; justify-content:flex-end; }
   .pestchip { background:rgba(255,255,255,.06); border:1px solid rgba(159,194,232,.30); border-radius:999px; padding:8px 18px; font-size:22px; font-weight:700; color:#eaf2fb; white-space:nowrap; }
   .pestchip b { color:#f5b921; }
-  #pestgrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:16px; }
-  .pestcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #f5b921; border-radius:14px; padding:20px 24px; display:flex; flex-direction:column; overflow:hidden; }
+  #pestgrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:16px; }
+  .pestcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #f5b921; border-radius:14px; padding:16px 20px; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
   .pestcard .prow { display:flex; align-items:center; gap:16px; }
-  .pestcard .pico { font-size:48px; line-height:1; flex:none; }
-  .pestcard .pname { font-size:33px; font-weight:800; color:#fff; line-height:1.1; }
-  .pestpill { margin-left:auto; flex:none; font-size:22px; font-weight:800; letter-spacing:2px; padding:6px 18px; border-radius:999px; }
+  .pestcard .pico { font-size:42px; line-height:1; flex:none; }
+  .pestcard .pname { font-size:30px; font-weight:800; color:#fff; line-height:1.1; min-width:0; }
+  .pestpill { margin-left:auto; flex:none; font-size:20px; font-weight:800; letter-spacing:2px; padding:5px 15px; border-radius:999px; }
   .pestpill.low { background:rgba(34,197,94,.20); color:#4ade80; }
   .pestpill.mod { background:rgba(245,185,33,.22); color:#fbbf24; }
   .pestpill.high { background:rgba(239,68,68,.25); color:#f87171; }
-  .pestcard .pwhy { font-size:23px; color:#cfe2f5; line-height:1.35; margin-top:14px; }
+  .pestcard .pwhy { font-size:22px; color:#cfe2f5; line-height:1.35; margin-top:10px; }
   .pestcard .pwhy b { color:#fff; }
-  .pestcard .ptip { font-size:22px; color:#eaf2fb; line-height:1.35; margin-top:auto; padding-top:12px; border-top:1px solid rgba(159,194,232,.22); }
+  .pestcard .ptip { font-size:21px; color:#eaf2fb; line-height:1.35; margin-top:auto; padding-top:10px; border-top:1px solid rgba(159,194,232,.22); }
   .pestcard .ptip b { color:#f5b921; }
   #pestfoot { display:flex; align-items:center; gap:18px; margin-top:16px; }
   #pesthonest { font-size:20px; color:#9fc2e8; line-height:1.35; flex:1; min-width:0; }
@@ -1685,7 +1685,7 @@
   /* Luke, Dec 10: split-flap on GPT too — fast .25s fade (like flights)
      so the opening flip happens in front of the viewer, not during a
      1.2s crossfade; page crossfade cut to .25s, the flap IS the flip. */
-  #scene-gpt #gptwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px;
+  #scene-gpt #gptwrap{padding:118px 48px 40px;height:100%;display:flex;flex-direction:column;gap:14px;
     background:radial-gradient(900px 480px at 85% -5%, rgba(245,185,33,.12), transparent 60%)}
   #scene-gpt #gpthead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid rgba(245,185,33,.55);padding-bottom:8px}
   #scene-gpt #gptpg{font-size:22px;font-weight:800;letter-spacing:3px;color:#f5b921}
@@ -1696,23 +1696,25 @@
   #scene-gpt .gptcol{display:flex;flex-direction:column;gap:8px;min-width:0}
   #scene-gpt .gptcolhd{font-size:26px;font-weight:800;letter-spacing:4px;color:#fff;background:rgba(245,185,33,.16);
     border:2px solid rgba(159,194,232,.22);border-left:10px solid #f5b921;border-radius:10px;padding:8px 16px}
-  /* GPT city fix (Luke, Dec 10): the scene is 1400px wide (right rail),
-     so each column is only 622px — the old 158/118/150px fixed tracks
-     starved the city 1fr track to ~128px and EVERY city clipped with
-     "..." (St Petersburg-Clearwater needed 370px). Fixed tracks shrunk
-     (128/110/112), city wraps to 2 lines at 23px instead of ellipsis. */
-  #scene-gpt .gptrow{display:grid;grid-template-columns:128px 1fr 110px 120px;align-items:center;gap:10px;
-    background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.22);border-radius:10px;padding:8px 12px;min-height:74px;box-sizing:border-box}
-  #scene-gpt .gptime{font-size:26px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
-  #scene-gpt .gptime .gptmark{display:block;font-size:15px;font-weight:800;letter-spacing:2px;color:#9dc2e8}
+  /* GPT cities ONE LINE (Luke, Dec 10, 2nd report): the 2-line wrap was
+     measurable-complete but the hyphen split + orphaned code still read
+     as cut off. City track now ~282px: wrap padding 64->48, time 128->104
+     (22px), flight 110->100 (21px), status 120->104 (13px chip), city
+     23->20px — longest board name "St Petersburg-Clearwater PIE" needs
+     ~254px, fits one line. The 2-line wrap stays ONLY as a fallback for
+     a future longer city; ellipsis is gone for good. */
+  #scene-gpt .gptrow{display:grid;grid-template-columns:110px 1fr 106px 104px;align-items:center;gap:8px;
+    background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.22);border-radius:10px;padding:8px 10px;min-height:74px;box-sizing:border-box}
+  #scene-gpt .gptime{font-size:21px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1;overflow:hidden}
+  #scene-gpt .gptime .gptmark{display:block;font-size:13px;font-weight:800;letter-spacing:2px;color:#9dc2e8}
   #scene-gpt .gptime.est{color:#f5b921}
   #scene-gpt .gptime.est .gptmark{color:#f5b921}
-  #scene-gpt .gptcity{font-size:23px;font-weight:700;color:#fff;line-height:1.15;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #scene-gpt .gptcode{font-size:17px;font-weight:800;letter-spacing:1px;color:#9dc2e8}
-  #scene-gpt .gptfl{font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
-  #scene-gpt .gptal{display:block;font-size:15px;font-weight:700;letter-spacing:.5px;color:#9dc2e8;text-transform:uppercase}
+  #scene-gpt .gptcity{font-size:19px;font-weight:700;color:#fff;line-height:1.15;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #scene-gpt .gptcode{font-size:15px;font-weight:800;letter-spacing:1px;color:#9dc2e8}
+  #scene-gpt .gptfl{font-size:20px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1;overflow:hidden}
+  #scene-gpt .gptal{display:block;font-size:14px;font-weight:700;letter-spacing:.5px;color:#9dc2e8;text-transform:uppercase}
   #scene-gpt .gptst{text-align:right}
-  #scene-gpt .gptchip{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.5px;padding:4px 7px;border-radius:8px;
+  #scene-gpt .gptchip{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.5px;padding:4px 6px;border-radius:8px;
     background:rgba(159,194,232,.16);color:#cfe2f5;border:2px solid rgba(159,194,232,.35);white-space:nowrap}
   #scene-gpt .gptchip.done{background:rgba(64,190,110,.18);color:#9fe8bb;border-color:rgba(64,190,110,.45)}
   #scene-gpt .gptchip.enroute{background:rgba(245,185,33,.16);color:#f5b921;border-color:rgba(245,185,33,.5)}
@@ -5804,7 +5806,11 @@ function initMgMap(){
       if(mi===arr.length-1 && arr.length>1){
         const a=arr[0].at;
         const dm=Math.hypot((m.at[0]-a[0])*111319.49*Math.cos(a[1]*Math.PI/180),(m.at[1]-a[1])*110540);
-        above = dm>=400;
+        above = dm>=1500; /* 1.5 km, not 400 m (Dec 10): on compact routes
+          the projected pins sit ~20 px apart even when the endpoints
+          are 600+ m apart in the street grid, so END rode above its
+          point and stacked on START. Below 1.5 km END takes the
+          opposite side; on long routes the pins are far apart anyway. */
       }
       mgMarks.push(new maplibregl.Marker({ element:d, anchor: above?'bottom':'top', offset:[0, above?-8:8] }).setLngLat(m.at).addTo(mgMap));
     });
