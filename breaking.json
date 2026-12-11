@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T22:46:26.566244+00:00",
+ "updated": "2026-12-11T23:15:36.726550+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 20 in 6h window"
+   "note": "20 items in feed, 18 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 23 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
@@ -50,12 +50,22 @@
    "marked": false
   },
   {
-   "title": "Deadly shooting at Islamic center was \"targeted attack, police say",
+   "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T22:43:55+00:00",
-   "summary": "At least one person was killed and a second wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
+   "published": "2026-12-11T23:06:50+00:00",
+   "summary": "At least one person was killed and a second was wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
    "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Gunman in Milwaukee Islamic center shooting is dead, wore white supremacist symbols, police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T22:58:07+00:00",
+   "summary": "The gunman in the Milwaukee Islamic center shooting has died, police say. He was wearing white supremacist symbols. CBS News' Anna Schecter reports.",
+   "url": "https://www.cbsnews.com/video/watch-authorities-hold-press-conference-on-milwaukee-islamic-center-shooting/",
    "breaking": true,
    "marked": false
   },
@@ -87,6 +97,46 @@
    "summary": "At least one person is dead and the suspected gunman is in critical condition after a shooting at a Milwaukee Islamic center, sources say. CBS News' Anna Schecter has more and former Boston Police Commissioner Ed Davis joins with his thoughts.",
    "url": "https://www.cbsnews.com/video/1-killed-in-milwaukee-islamic-center-shooting-alleged-gunman-in-critical-condition/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "200-feet of AT&T copper wire stolen in Adams County",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-11T23:12:17+00:00",
+   "summary": "ADAMS COUNTY, Miss. (WJTV) - The Adams County Sheriff's Office is working to identify and locate the individual(s) responsible for the theft of 200-feet of copper wire belonging to AT&T in the Cloverdale community. Deputies responded to the theft on Cloverdale Road around 9:45 a.",
+   "url": "https://www.wjtv.com/news/local-news/200-feet-of-att-copper-wire-stolen-in-adams-county/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T23:00:34+00:00",
+   "summary": "By COLLIN BINKLEY and DARLENE SUPERVILLE WASHINGTON (AP) \u2014 President Donald Trump said Russian President Vladimir Putin agreed to a pair of holiday ceasefires in Ukraine and completed arrangements for a prisoner exchange during a Friday phone call between the leaders. Putin separ",
+   "url": "https://www.wxxv25.com/trump-says-putin-agreed-to-2-holiday-ceasefires-with-ukraine-and-finalized-a-prisoner-exchange/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Movers and Shakers Social Club gives back through annual toy giveaway",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T23:00:17+00:00",
+   "summary": "The spirit of giving is alive and well this holiday season as the Movers and Shakers Social Club continues its tradition of giving back through its annual toy giveaway. Joining us in studio with more is Lawanda Jones. The giveaway takes place Saturday, December 12 from 1 to 3 p.m",
+   "url": "https://www.wxxv25.com/movers-and-shakers-social-club-gives-back-through-annual-toy-giveaway/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi college board approves new funding formula for public universities",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-11T22:51:18+00:00",
+   "summary": "A new funding formula for Mississippi's public universities will tie state money to graduation rates, student retention and workforce outcomes.",
+   "url": "https://mississippitoday.org/2026/12/11/mississippi-college-board-approves-funding-formula/?utm_medium=rss",
+   "breaking": false,
    "marked": false
   },
   {
@@ -460,62 +510,32 @@
    "marked": false
   },
   {
-   "title": "Gulfport residents receive trees at \u2018Tis the Season Native Tree Giveaway",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T17:13:07+00:00",
-   "summary": "GULFPORT, Miss. (WXXV)- Gulfport residents had the chance to add a little greenery to their yards while helping the environment. The city partnered with the Green Infrastructure Center for its fourth \u2018Tis the Season Native Tree Giveaway at West Side Park, where residents picked u",
-   "url": "https://www.wxxv25.com/gulfport-residents-receive-trees-at-tis-the-season-native-tree-giveaway/",
+   "title": "Anthropic's Dario Amodei says we \"should take as much time as we need\" to build AI models safely",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T23:07:13+00:00",
+   "summary": "Anthropic CEO Dario Amodei said tech companies shouldn't build the next generation of AI models if they pose a threat to humanity. \"If we don't believe that we can build the next generation of AI models, you know, without it running rogue and going out of control, we shouldn't bu",
+   "url": "https://www.cbsnews.com/video/anthropics-dario-amodei-says-we-should-take-as-much-time-as-we-need-to-build-ai-models/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "More than $11M raised for Brooklyn chef beaten to death on NYC subway",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T17:11:47+00:00",
-   "summary": "More than 151,000 donations have been made to a GoFundMe created in honor of a chef brutally beaten on a New York subway train.",
-   "url": "https://www.wlox.com/2026/12/11/more-than-11m-raised-brooklyn-chef-beaten-death-nyc-subway/",
+   "title": "For nine days, millions of Americans have been locked out of their retirement accounts",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T22:58:14+00:00",
+   "summary": "Principal Financial Group hasn't revealed the details behind the outage \u2014 and that's led to some criticism.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6076340/principal-retirement-accounts-outage",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T17:08:53+00:00",
-   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
-   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Court rules Pentagon lacks authority to punish senator for video to troops",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T17:00:48+00:00",
-   "summary": "WASHINGTON (AP) \u2014 Defense Secretary Pete Hegseth lacks the authority to punish Democratic Sen. Mark Kelly, a retired Navy captain, for participating in a video that called on troops to resist illegal orders, a federal appeals court ruled Friday. A three-judge panel from the U.S. ",
-   "url": "https://www.wxxv25.com/court-rules-pentagon-lacks-authority-to-punish-senator-for-video-to-troops/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Hinds County denies withholding library funding",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T17:00:21+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Jackson Hinds Library System (JHLS) Board of Trustees claimed Hinds County has stopped all payment to the library system. However, the Hinds County Board of Supervisors said the county has not withheld any funding from the library system. Last month, t",
-   "url": "https://www.wjtv.com/news/local-news/hinds-county-denies-withholding-library-funding/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\u2018The place we never thought to look\u2019 turns out to be Mississippi, transplant writes",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-11T17:00:00+00:00",
-   "summary": "Jackson transplant: What he appreciates about Jackson \u2013 about Mississippi \u2013 \"is not simply its affordability, its climate, its beautiful neighborhoods or its conveniences. It\u2019s the people.\"",
-   "url": "https://mississippitoday.org/2026/12/11/mississippi-transplant-jackson-mississippi-fondren/?utm_medium=rss",
+   "title": "Senate expected to pass bill to prevent government shutdown",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T22:44:19+00:00",
+   "summary": "The Senate is expected to vote Friday on a bill that would prevent the government from shutting down at midnight, though it would only fund the government through March 19. CBS News' Caitlin Huey-Burns and Ed O'Keefe report.",
+   "url": "https://www.cbsnews.com/video/senate-expected-to-pass-bill-to-prevent-government-shutdown-1/",
    "breaking": false,
    "marked": false
   },
@@ -696,16 +716,6 @@
    "published": "2026-12-11T19:29:47+00:00",
    "summary": "Leaders from universities across New York testified at a City Council hearing Tuesday about sexual assaults on college campuses. City Council Speaker Julie Menin at one point asked if the government should continue to give multi-million dollar tax exemptions if the institutions c",
    "url": "https://www.cbsnews.com/video/nyc-council-speaker-says-colleges-arent-taking-aggressive-actions-to-combat-sexual-assaults/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mangione moved to special housing unit in lockup, source says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T19:07:00+00:00",
-   "summary": "Mangione, who is facing murder charges, was moved to the special housing unit at the Metropolitan Detention Center in Brooklyn, a source told CBS News.",
-   "url": "https://www.cbsnews.com/news/luigi-mangione-special-housing-unit-brooklyn-mdc-flash-drive/",
    "breaking": false,
    "marked": false
   },
