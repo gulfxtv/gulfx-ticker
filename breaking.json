@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T14:16:15.344131+00:00",
+ "updated": "2026-12-11T14:45:59.739194+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 13 in 6h window"
+   "note": "30 items in feed, 16 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Car explodes in Ukraine's capital Kyiv, killing 4, mayor says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:38:03+00:00",
+   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
+   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
    "source": "CBS News",
@@ -50,12 +60,12 @@
    "marked": false
   },
   {
-   "title": "OYO Hotel owner granted new trial for code violations",
-   "source": "Mississippi Today",
+   "title": "Sunshine Friday, soaking rain this weekend: What to expect in South Mississippi",
+   "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-11T14:00:00+00:00",
-   "summary": "Environmental court Judge Jeffery Reynolds on Tuesday found property co-owner Jeff Dickinson guilty of four code violations. But Dickinson has since retained an attorney and been granted a retrial for his alleged misdeeds.",
-   "url": "https://mississippitoday.org/2026/12/11/oyo-hotel-owner-retrial/?utm_medium=rss",
+   "published": "2026-12-11T14:36:54+00:00",
+   "summary": "A chilly start gives way to a sunny Friday, but weekend plans may need some flexibility as rain moves in.",
+   "url": "https://www.wlox.com/2026/12/11/sunshine-friday-soaking-rain-this-weekend-what-expect-south-mississippi/",
    "breaking": false,
    "marked": false
   },
@@ -63,19 +73,19 @@
    "title": "Soaking rain expected along Gulf Coast this weekend",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-11T13:48:16+00:00",
+   "published": "2026-12-11T14:36:00+00:00",
    "summary": "Weekend plans may need some flexibility as rain moves in.",
    "url": "https://www.wlox.com/2026/12/11/soaking-rain-expected-along-gulf-coast-this-weekend/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Sunshine Friday, soaking rain this weekend: What to expect in South Mississippi",
-   "source": "WLOX",
+   "title": "OYO Hotel owner granted new trial for code violations",
+   "source": "Mississippi Today",
    "scope": "local",
-   "published": "2026-12-11T13:24:58+00:00",
-   "summary": "A chilly start gives way to a sunny Friday, but weekend plans may need some flexibility as rain moves in.",
-   "url": "https://www.wlox.com/2026/12/11/sunshine-friday-soaking-rain-this-weekend-what-expect-south-mississippi/",
+   "published": "2026-12-11T14:00:00+00:00",
+   "summary": "Environmental court Judge Jeffery Reynolds on Tuesday found property co-owner Jeff Dickinson guilty of four code violations. But Dickinson has since retained an attorney and been granted a retrial for his alleged misdeeds.",
+   "url": "https://mississippitoday.org/2026/12/11/oyo-hotel-owner-retrial/?utm_medium=rss",
    "breaking": false,
    "marked": false
   },
@@ -120,12 +130,52 @@
    "marked": false
   },
   {
-   "title": "\u2018We\u2019re about justice\u2019: Michigan assistant attorney general taken to lockup after yelling at judge",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T08:26:41+00:00",
-   "summary": "Video shows a confrontation between attorneys in a Michigan courtroom and a judge who had enough.",
-   "url": "https://www.wlox.com/2026/12/11/were-about-justice-michigan-assistant-attorney-general-taken-lockup-after-yelling-judge/",
+   "title": "Senate to vote on funding bill hours before government shutdown deadline",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:35:46+00:00",
+   "summary": "The Senate is set to vote on a bill to fund the government through March 18, 2027, just hours before the shutdown deadline. Nicole Killion has more.",
+   "url": "https://www.cbsnews.com/video/senate-to-vote-on-funding-bill-hours-before-government-shutdown-deadline/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Anthropic CEO Dario Amodei says he wondered early on in career if his AI concerns were \"crazy\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:32:53+00:00",
+   "summary": "Anthropic CEO Dario Amodei told 60 Minutes' Ross Douthat that he became \"very concerned\" about AI threats about 10 years ago. \"These things did occur to me, but even I myself am maybe a little surprised that they're actually happening,\" Amodei said. Watch more of the interview Su",
+   "url": "https://www.cbsnews.com/video/anthropic-ceo-dario-amodei-says-he-wondered-early-on-in-career-if-his-ai-concerns-were-crazy/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Fallout from Nvidia continues after Jensen Huang's closed-door testimony before House panel",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:29:18+00:00",
+   "summary": "Nvidia CEO Jensen Huang faced more questions from lawmakers on the House Intelligence Committee at a closed-door meeting Thursday. Jo Ling Kent has more.",
+   "url": "https://www.cbsnews.com/video/fallout-from-nvidia-continues-after-jensen-huangs-closed-door-testimony-before-house-panel/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Netanyahu is out of power in Israel as Eisenkot becomes prime minister",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:28:20+00:00",
+   "summary": "Centrist Gadi Eisenkot is now leading Israel, ousting Benjamin Netanyahu, the country's right-wing leader and longest-serving prime minister. Tom Nides, a former U.S. ambassador to Israel, joins with more insight.",
+   "url": "https://www.cbsnews.com/video/netanyahu-is-out-of-power-in-israel-as-eisenkot-becomes-prime-minister/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eye Opener: Fallout from Jensen Huang's testimony; new era for Israel",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:26:04+00:00",
+   "summary": "The fallout from the Nvidia scandal continues after another day of testimony from CEO Jensen Huang on Capitol Hill. Also, it's a new era for Israel after Benjamin Netanyahu was ousted as prime minister. All that and all that matters in today's Eye Opener.",
+   "url": "https://www.cbsnews.com/video/eye-opener-fallout-from-jensen-huangs-testimony-new-era-for-israel/",
    "breaking": false,
    "marked": false
   },
@@ -260,36 +310,6 @@
    "marked": false
   },
   {
-   "title": "Politician who replaced murdered daughter on ballot is shot dead",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T11:37:34+00:00",
-   "summary": "Enrique Navarrete, 67, had taken the place of his daughter, Amy Navarrete, who was murdered in September.",
-   "url": "https://www.cbsnews.com/news/mayoral-candidate-replaced-murdered-daughter-on-ballot-killed-mexico/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Car explodes in Ukraine's capital Kyiv, killing 4, mayor says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T11:17:40+00:00",
-   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
-   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A Round w/ Fisher Stevens: Justin Timberlake & Viral Lobster Salad | Straight Up with Vlad and Kelly",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T11:00:15+00:00",
-   "summary": "Justin Timberlake is back in the headlines, and this time, he's letting the cameras in. So is his documentary an honest look at the man behind the music, or an attempt to rewrite the narrative? Vlad and Kelly are joined by Oscar-winning filmmaker Fisher Stevens, who spent years d",
-   "url": "https://www.cbsnews.com/video/a-round-w-fisher-stevens-justin-timberlake-viral-lobster-salad-straight-up-with-vlad-and-kelly/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Life-changing advice from NPR's most popular self-help stories of 2026",
    "source": "NPR News",
    "scope": "national",
@@ -310,12 +330,12 @@
    "marked": false
   },
   {
-   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "title": "Trump administration turns to AI to screen civil rights complaints",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
-   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
+   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
    "breaking": false,
    "marked": false
   },
@@ -330,22 +350,22 @@
    "marked": false
   },
   {
-   "title": "Trump administration turns to AI to screen civil rights complaints",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Fill in the blank in the quiz: Princess Diana's ______ sold for $7.2 million?!",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
    "summary": "Plus: AOC, John Wayne, a black sheep and a press secretary!",
    "url": "https://www.npr.org/2026/12/11/g-s1-158570/trump-nvidia-aoc-arch-news-quiz",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
    "breaking": false,
    "marked": false
   }

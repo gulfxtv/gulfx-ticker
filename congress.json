@@ -1,6 +1,6 @@
 {
  "source": "Official floor proceedings only (public domain): Office of the Clerk, U.S. House (live.house.gov) + U.S. Senate (senate.gov)",
- "fetched_at": "2026-12-11T08:17:06.608988-06:00",
+ "fetched_at": "2026-12-11T08:46:56.289871-06:00",
  "house": {
   "live": false,
   "in_session": false,
@@ -9,20 +9,22 @@
   "label": "U.S. House",
   "name": "LEGISLATIVE DAY OF DECEMBER 11, 2026",
   "next_session": null,
-  "detail": "Adjourned Fri, Dec 11 at 9:04 AM ET",
-  "latest_action": "ONE MINUTE SPEECHES - The House proceeded with one minute speeches which by direction of the Chair, would be limited to 5 per side of the aisle.",
+  "detail": "Adjourned Fri, Dec 11 at 9:18 AM ET",
+  "latest_action": "DEBATE - The House proceeded with one hour of debate on <a rel=\"bill\" href=\"https://www.congress.gov/bill/119th-congress/house-bill/11270\">H.R. 11270</a>.",
   "credit": "Official feed: Office of the Clerk, U.S. House \u2014 public domain",
   "source": "https://live.house.gov/data/floor.json"
  },
  "senate": {
-  "live": false,
-  "in_session": false,
-  "stream": null,
-  "streams": [],
+  "live": true,
+  "in_session": true,
+  "stream": "https://www-senate-gov-media-srs.akamaized.net/hls/live/2096634/stv/stv121126/master.m3u8",
+  "streams": [
+   "https://www-senate-gov-media-srs.akamaized.net/hls/live/2096634/stv/stv121126/master.m3u8"
+  ],
   "label": "U.S. Senate",
   "name": "Senate floor proceedings",
-  "next_session": "2026-12-11T10:00:00-05:00",
-  "detail": null,
+  "next_session": null,
+  "detail": "In session \u2014 convened Fri, Dec 11 at 10:00 AM ET",
   "latest_action": null,
   "credit": "Official feed: senate.gov \u2014 public domain",
   "source": "https://www.senate.gov/legislative/schedule/floor_schedule.json"
