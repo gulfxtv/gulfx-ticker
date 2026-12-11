@@ -270,13 +270,13 @@
   .hb-p { filter:drop-shadow(0 0 6px rgba(244,114,182,.95)); }
   .hb-v { filter:drop-shadow(0 0 6px rgba(168,85,247,.95)); }
   /* mardi gras scene */
-  #mgwrap { padding:90px 40px 24px; height:100%; background:radial-gradient(820px 500px at 12% -5%, rgba(124,58,237,.30), transparent 60%), radial-gradient(720px 430px at 92% 105%, rgba(245,185,33,.13), transparent 55%), linear-gradient(165deg,#170b2e,#0a0f24 75%); display:flex; flex-direction:column; gap:12px; position:relative; }
+  #mgwrap { padding:84px 40px 24px; height:100%; background:radial-gradient(820px 500px at 12% -5%, rgba(124,58,237,.30), transparent 60%), radial-gradient(720px 430px at 92% 105%, rgba(245,185,33,.13), transparent 55%), linear-gradient(165deg,#170b2e,#0a0f24 75%); display:flex; flex-direction:column; gap:12px; position:relative; }
   #mgwrap > *:not(.motif):not(#mgbeads) { position:relative; z-index:1; }
   /* bead-throw canvas: z-index 0 inside #mgwrap — behind the board
      panels, light string and 3D map (all z-index 1) by construction */
   #mgbeads { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
   #mgtitle { font-size:44px; font-weight:800; color:#fff; letter-spacing:2px; line-height:1; }
-  #mgsub { font-size:25px; color:#d8b4fe; margin-top:6px; }
+  #mgsub { font-size:22px; color:#d8b4fe; margin-top:4px; }
   #mgcols { display:flex; gap:22px; flex:1; min-height:0; }
   #mgfeat { flex:0 0 45%; background:#221244; border:1px solid rgba(216,180,254,.35); border-left:7px solid #a855f7; border-radius:16px; padding:30px 32px; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
   .mgf-kick { font-size:21px; letter-spacing:3px; color:#4ade80; font-weight:800; }
@@ -295,7 +295,7 @@
      board columns (Luke, Dec 9): a fixed flex slot, so featured-panel
      text can never push it off-frame or clip its bottom half the way
      the in-panel map was clipped. Board on top, map underneath. */
-  #mgmaprow { flex:0 0 208px; display:flex; flex-direction:column; }
+  #mgmaprow { flex:0 0 190px; display:flex; flex-direction:column; }
   #mgmaplab { font-size:19px; font-weight:800; letter-spacing:1px; color:#d8b4fe; margin-bottom:8px; }
   #mgmap3d { flex:1; min-height:0; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
@@ -304,7 +304,7 @@
      sits behind the panels by z-index, but the old translucent rows
      let throws show THROUGH onto the text. Opaque cards keep the
      celebration in the gaps only — never over text. */
-  .mgrow { display:flex; flex-direction:column; justify-content:center; gap:4px; background:#221244; border-radius:12px; padding:13px 20px; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .mgrow { display:flex; flex-direction:column; justify-content:center; gap:4px; background:#221244; border-radius:12px; padding:11px 20px; flex:1 1 auto; min-height:0; overflow:hidden; }
   .mgrowtop { display:flex; gap:16px; align-items:baseline; }
   .mgdet { font-size:19px; color:#cfe2f5; line-height:1.3; }
   .mgdet b { color:#f5b921; font-weight:800; letter-spacing:.5px; }
@@ -3051,7 +3051,7 @@ let rotIdx=1, alertAlt=false, alertVisit=0;
    old 19.5s mid-scene swap simply never fires mid-visit. */
 const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-forecast':13, 'scene-marine':13, 'scene-tides':13, 'scene-sun':13, 'scene-beaches':13, 'scene-pollen':13, 'scene-pestwatch':13, 'scene-fishing':13,
-  'scene-seasons':13, 'scene-model':13, 'scene-futurecast':13, 'scene-spcoutlook':13, 'scene-lightning':13, 'scene-skywatch':13, 'scene-almanac':18,
+  'scene-seasons':13, 'scene-model':13, 'scene-futurecast':14, 'scene-spcoutlook':13, 'scene-lightning':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':18, 'scene-stocks':13, 'scene-sports':13,
@@ -6723,7 +6723,9 @@ fetch('us-states.json?t='+Date.now()).then(r=>r.json()).then(drawStates).catch((
    Playback mirrors the local radar fix: atomic preload of the whole
    frame set, twin-layer crossfade (300ms), 460ms per frame, a short
    dwell on the last frame before the wrap — the full 24h run plays
-   inside the 13s visit. fcEnter() restarts at frame 0 every visit.
+   inside the 14s visit (13s left only 0.12s of margin over the
+   12.88s nominal loop, so the hold is 14s — Luke, Dec 10). fcEnter()
+   restarts at frame 0 every visit.
    The bottom chip carries an hourly timeline (Luke, Dec 10): one tick
    per frame, hour labels every 3h in CT with the day at rollover,
    gold = played, bright gold = the hour on screen now.

@@ -1,0 +1,61 @@
+{
+ "source": "National Weather Service (api.weather.gov) + NOAA Storm Prediction Center (spc.noaa.gov)",
+ "fetched_at": "2026-12-11T00:34:09.482178Z",
+ "as_of_ct": "Thu, Dec 10, 2026 6:34 PM CT",
+ "coast": "Mississippi Gulf Coast \u2014 Bay St. Louis to Pascagoula",
+ "stale_after_hours": 3,
+ "strikes_available": false,
+ "strikes_note": "No live strike positions: no public strike feed can be republished here. Blitzortung's live websocket is unreachable from this network, and LightningMaps.org states its strike data is for LightningMaps.org only and may not be published elsewhere. The NWS alerts and SPC outlook below are the live lightning picture.",
+ "verdict": "NO LIGHTNING RISK",
+ "verdict_level": "clear",
+ "verdict_sub": "No thunderstorms expected on the Coast today. Next thunder: Sunday (2026-12-13) \u2014 Showers And Thunderstorms, 86% chance of rain.",
+ "today_thunder": false,
+ "next_thunder": {
+  "label": "Sunday",
+  "date": "2026-12-13",
+  "forecast": "Showers And Thunderstorms",
+  "precip_probability": 86,
+  "days_away": 3,
+  "start": "2026-12-13T06:00:00-06:00"
+ },
+ "spc": {
+  "days": [
+   {
+    "day": 1,
+    "label": "Today",
+    "date": "2026-12-10",
+    "category": "NONE",
+    "category_label": "No risk",
+    "dn": 0,
+    "valid": "2026-12-10T20:00:00+00:00",
+    "valid_end": "2026-12-11T12:00:00+00:00",
+    "issue": "2026-12-10T19:33:00+00:00"
+   },
+   {
+    "day": 2,
+    "label": "Tomorrow",
+    "date": "2026-12-11",
+    "category": "NONE",
+    "category_label": "No risk",
+    "dn": 0,
+    "valid": "2026-12-11T12:00:00+00:00",
+    "valid_end": "2026-12-12T12:00:00+00:00",
+    "issue": "2026-12-10T16:48:00+00:00"
+   },
+   {
+    "day": 3,
+    "label": "Sat",
+    "date": "2026-12-12",
+    "category": "NONE",
+    "category_label": "No risk",
+    "dn": 0,
+    "valid": "2026-12-12T12:00:00+00:00",
+    "valid_end": "2026-12-13T12:00:00+00:00",
+    "issue": "2026-12-10T19:22:00+00:00"
+   }
+  ]
+ },
+ "alerts": [],
+ "alert_count": 0,
+ "safety": "When thunder roars, go indoors. \u2014 National Weather Service"
+}
