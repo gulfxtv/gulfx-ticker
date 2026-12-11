@@ -988,6 +988,16 @@
   #scene-ccmorning, #scene-ccevening { background:#000; }
   .ccwrap { position:absolute; inset:0; z-index:1; }
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+  /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
+     muted clip, house tag top-left, lower-third title + source credit */
+  #scene-nasa, #scene-noaa { background:#000; }
+  .pdvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; z-index:1; }
+  .pdshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:64px 40px 30px;
+             background:linear-gradient(to top, rgba(2,6,12,.92) 55%, rgba(2,6,12,0)); }
+  .pdtitle { font-size:44px; font-weight:800; color:#fff; line-height:1.08; letter-spacing:.5px;
+             text-shadow:0 2px 14px rgba(0,0,0,.7); }
+  .pdsub { font-size:25px; color:#cfe2f7; margin-top:7px; font-weight:600; }
+  .pdcredit { font-size:21px; color:#f5b921; margin-top:9px; font-weight:700; letter-spacing:2px; }
   #spbody { display:flex; flex-direction:column; align-items:center; gap:18px; }
   #spvid { height:400px; max-width:1000px; border-radius:16px; box-shadow:0 18px 60px rgba(0,0,0,.5); background:#000; }
   /* Green Owl slot (Luke, Dec 9 round 25): the commercial is a PORTRAIT
@@ -2173,6 +2183,20 @@
         <div class="tag" id="cccarde">EVENING COAST CHECK</div>
         <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="metadata" src="coastcheck-evening.mp4"></video></div>
       </div>
+      <div class="scene" id="scene-nasa">
+        <div class="tag">NASA <b>&bull; FROM THE COAST TO SPACE</b></div>
+        <video class="pdvid" id="nasavid" muted playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="nasatitle">—</div>
+          <div class="pdsub" id="nasasub"></div>
+          <div class="pdcredit" id="nasacredit">VIDEO: NASA &bull; PUBLIC DOMAIN</div></div>
+      </div>
+      <div class="scene" id="scene-noaa">
+        <div class="tag">DEEP GULF <b>&bull; NOAA OCEAN EXPLORATION</b></div>
+        <video class="pdvid" id="noaavid" muted playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="noaatitle">—</div>
+          <div class="pdsub" id="noaasub"></div>
+          <div class="pdcredit" id="noaacredit">VIDEO: NOAA OCEAN EXPLORATION &bull; PUBLIC DOMAIN</div></div>
+      </div>
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
         <video id="camvideo" muted playsinline autoplay></video>
@@ -2808,7 +2832,7 @@ var lastWindMph=null;
 /* PEST WATCH state — declared up here (not in the pest section below)
    so loadWx() can fill + render it on its very first run. */
 let pestOk=false, WXNOW=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-noaa','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-nasa','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3163,7 +3187,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':120, 'scene-downdetector':20, 'scene-church':20,
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':72, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
-  'scene-thennow':13 };
+  'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -3293,6 +3317,8 @@ function showScene(id, idx){
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
+  const _nv=$('nasavid'); if(_nv && id!=='scene-nasa') _nv.pause();
+  const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-futurecast') fcEnter();
   if(id==='scene-spcoutlook'){ playEnter('scene-spcoutlook'); renderSpOutlook(); }
@@ -3340,6 +3366,8 @@ function showScene(id, idx){
   if(id==='scene-connect') playEnter('scene-connect');
   if(id==='scene-markets') marketsEnter(); else marketsLeave();
   if(id==='scene-thennow') playEnter('scene-thennow');
+  if(id==='scene-nasa') pdEnter('nasa');
+  if(id==='scene-noaa') pdEnter('noaa');
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -3368,6 +3396,7 @@ function showScene(id, idx){
   else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*8000; /* 8s per page — every drive airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*10000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
+  else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
   /* lottery airs twice per rotation (Luke, Dec 10): with a duplicate
@@ -3393,7 +3422,8 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
   'scene-hourly':()=>hourlyOk, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
-  'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk };
+  'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
+  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
@@ -6719,6 +6749,63 @@ function ccEnter(ed){
   v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+1200); };
   v.muted=false; v.volume=1;
   const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+}
+/* =====================================================================
+   PUBLIC-DOMAIN VIDEO SCENES (Luke, Dec 10) — federal sources only.
+   NASA: clips from images.nasa.gov (Artemis I launch, an RS-25 hot-fire
+   at Stennis right here in Mississippi, Earth and Hurricane Helene from
+   the space station). NOAA: NOAA Ocean Exploration deep-sea dives in
+   the Gulf of Mexico (oceanexplorer.noaa.gov) — "all imagery and video
+   produced by NOAA Ocean Exploration is in the public domain."
+   Clips are cached locally under video/ with the audio stripped, so
+   both scenes air MUTED (the Coast Checks keep the channel's only
+   voice). One clip per visit on a persisted cursor; the hold is the
+   clip's real length. A load error or a stall gates the scene out for
+   the session instead of sitting on black. Clip builder:
+   ~/workspace/tmp-work/24cast/make_video_clips.py
+   ===================================================================== */
+const PD_CLIPS={
+ nasa:[
+  {f:'video/nasa-artemis.mp4', d:42, t:'Artemis I Heads for the Moon',
+   s:'The Space Launch System lifts off from Kennedy Space Center — November 16, 2022', c:'VIDEO: NASA \u2022 PUBLIC DOMAIN'},
+  {f:'video/nasa-stennis.mp4', d:40, t:'RS-25 Hot-Fire Test at Stennis',
+   s:'A Moon-rocket engine firing at NASA Stennis Space Center, Hancock County, Mississippi — December 14, 2022', c:'VIDEO: NASA STENNIS \u2022 PUBLIC DOMAIN'},
+  {f:'video/nasa-earth.mp4', d:40, t:'Earth from the Space Station',
+   s:'Our planet rolling by 250 miles below the International Space Station', c:'VIDEO: NASA \u2022 PUBLIC DOMAIN'},
+  {f:'video/nasa-helene.mp4', d:40, t:'Hurricane Helene from Orbit',
+   s:'The space station flies over Hurricane Helene in the Gulf — September 26, 2024', c:'VIDEO: NASA \u2022 PUBLIC DOMAIN'}],
+ noaa:[
+  {f:'video/noaa-jelly.mp4', d:40, t:'A Jellyfish 3,400 Feet Down',
+   s:'A Poralia jellyfish drifting at 1,054 meters in the Gulf of Mexico — 2018 expedition', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'},
+  {f:'video/noaa-cteno.mp4', d:25, t:'Comb Jelly in the Deep Gulf',
+   s:'A ctenophore — eight rows of beating cilia, lit up in the dark — Gulf of Mexico, 2018', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'},
+  {f:'video/noaa-isopod.mp4', d:38, t:'Giant Isopod',
+   s:'Bathynomus giganteus, met on the first dive of the Gulf of Mexico 2017 expedition', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'},
+  {f:'video/noaa-wreck.mp4', d:40, t:'A Shipwreck on the Gulf Floor',
+   s:'A square-rigged merchant ship, likely built after 1830, resting in the deep Gulf — 2017 expedition', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'},
+  {f:'video/noaa-goose.mp4', d:40, t:'Goosefish Takes a Look',
+   s:'Usually they lie in wait — this one turned to check out the submersible first. Gulf of Mexico, December 2017', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'}]};
+let pdOk={nasa:true, noaa:true}, pdHoldMs=40000;
+function pdEnter(k){
+  const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v||!clips.length) return;
+  let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
+  i=((i%clips.length)+clips.length)%clips.length;
+  try{ localStorage.setItem('cc24_'+k+'_idx', String(i+1)); }catch(e){}
+  const c=clips[i];
+  $(k+'title').textContent=c.t; $(k+'sub').textContent=c.s; $(k+'credit').textContent=c.c;
+  pdHoldMs=c.d*1000+600;
+  const bail=()=>{ pdOk[k]=false; holdUntil=Date.now(); }; /* broken clip: leave now, stay out */
+  v.onerror=bail;
+  if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
+  try{ v.currentTime=0; }catch(e){}
+  v.muted=true;
+  v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+900); };
+  const pr=v.play(); if(pr) pr.catch(()=>{});
+  /* stall guard: still at frame zero 7s in means the file never came */
+  setTimeout(()=>{ if($('scene-'+k).classList.contains('on') && v.currentTime<0.15) bail(); }, 7000);
+  /* warm the next clip so the next visit starts clean */
+  const nx=clips[(i+1)%clips.length];
+  try{ const p=document.createElement('link'); p.rel='prefetch'; p.as='video'; p.href=nx.f; document.head.appendChild(p); }catch(e){}
 }
 /* =====================================================================
    RADAR — NOAA MRMS merged reflectivity (SeamlessHSR "lcref") via
