@@ -1935,6 +1935,7 @@
   #scene-congress { background:linear-gradient(165deg,#14263e,#0a1728 72%); }
   #scene-congress .tag { font-size:32px; }
   #cngvid { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; z-index:1; }
+  #cngvid::cue { display:none; } /* captions OFF (Luke, Dec 11, 2026) — tracks are disabled in JS too */
   #cngbar { position:absolute; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; gap:26px;
             padding:16px 40px; background:rgba(4,12,24,.92); border-top:4px solid #f5b921; }
   #cnglive { flex:none; font-size:24px; font-weight:900; letter-spacing:2px; color:#fff; background:#b91c1c;
@@ -3825,7 +3826,8 @@ function showScene(id, idx){
   if(id==='scene-stocks') stocksEnter(); else stocksLeave();
   if(id==='scene-sports') playEnter('scene-sports');
   if(id==='scene-economy') playEnter('scene-economy');
-  if(id==='scene-congress') congressEnter(); else congressLeave();
+  if(id==='scene-congress'){ if(cngLock && cngLock.resume){ cngLock.resume=false; congressResume(); } else congressEnter(); }
+  else if(!(id==='scene-alert' && cngLock)) congressLeave(); /* a warning break-in keeps the locked floor feed attached (paused) underneath */
   if(id==='scene-lottery') playEnter('scene-lottery');
   if(id==='scene-skywatch') playEnter('scene-skywatch');
   if(id==='scene-almanac') playEnter('scene-almanac');
@@ -3910,7 +3912,7 @@ function showScene(id, idx){
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
   else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
-  else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* 45s on a live floor, 13s on the status card — set by congressEnter (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* status card 13s; a LIVE floor has no clock at all — cngLock holds it until the stream ends (Luke, Dec 11, 2026; the old 45s visit is superseded) */
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
   /* lottery airs twice per rotation (Luke, Dec 10): with a duplicate
@@ -3958,6 +3960,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-quakespace':()=>quakespaceOk, 'scene-meetings':()=>meetingsOk && mtgUpcoming().length>0 };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
+  if(cngLockTick()) return; /* CONGRESS LIVE-LOCK (Luke, Dec 11, 2026): a live floor keeps the channel until it ends; only a Coast warning breaks in, then straight back */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
   /* severe weather: the alert card airs every OTHER scene. The old tick
      re-armed the alert's 10s hold every 2s, so holdUntil never expired,
@@ -4463,15 +4466,91 @@ loadEconomy(); setInterval(loadEconomy, 1800000);
    hls.js (Luke, Dec 11, 2026: the Senate aired silent because this
    scene was muted by design — now the Coast Check policy: unmuted
    first at full volume, muted retry only if the browser refuses
-   unmuted autoplay, so the picture still airs), 45s hold, credit
-   bar on screen; both live = chambers
-   alternate per visit on a persisted cursor. Neither live = honest
+   unmuted autoplay, so the picture still airs), credit bar on
+   screen, NO closed captions (Luke, Dec 11, 2026 — the Senate
+   manifest ships a WebVTT subtitle rendition marked DEFAULT=YES,
+   which hls.js was dutifully showing; subtitle/CEA-708 display is
+   off in the player config and every text track is forced
+   disabled, House and Senate alike). LIVE-LOCK (Luke, Dec 11,
+   2026: "when the feed is live dont skip it until the live stream
+   ends" + "Stay live, but weather alerts break in" — the old 45s
+   visit is superseded): once normal rotation reaches a live
+   floor, the channel stays on it, audio and all, until the stream
+   really ends. Nothing in the rotation interrupts — no radar,
+   events, sponsors or breaking news — except a severe-weather
+   Warning/Emergency in the six Coast counties, which breaks in
+   for its 10s card (at once when a new warning lands, then every
+   5 minutes while warnings stay active) and returns straight to
+   the floor. The rail, clock, alert panel and The Pulse keep
+   their own timers and update throughout. Entry is rotation-only:
+   a chamber gaveling in does not pre-empt whatever is on air.
+   Both live = the persisted per-visit cursor picks the chamber,
+   the lock stays with it, and if it ends while the other is still
+   live the other chamber takes over instead of the rotation. Neither live = honest
    status card with each chamber's real next convening time in Central
    (Eastern alongside), 13s. A fatal HLS error or a feed that never
    starts falls back to the status card — never a frozen black box.
    Gated out while congress.json is missing or fetched_at is >6h old.
    ===================================================================== */
 let congressData=null, congressHoldMs=13000, congressHls=null, congressGen=0, cngWatch=null, cngStaleLive=false;
+/* LIVE-LOCK state (Luke, Dec 11, 2026). null = normal rotation.
+   While set, cngLockTick() owns the rotator outright — this is an
+   explicit lock, never a giant holdMs, so warnings can still break
+   in and the end of the stream releases the channel the same tick.
+   {gen, key:'house'|'senate', alertOn, resume, played, seenAlerts,
+    nextAlertAt, notLiveSince, checkJson, endCurrent, startedAt} */
+let cngLock=null;
+const CNG_ALERT_EVERY=5*60*1000; /* warning card cadence while locked: new warning = at once, then every 5 min */
+const CNG_JSON_GRACE=5*60*1000;  /* congress.json says adjourned but the feed still advances: bounded grace, below */
+function cngNoCaptions(v){
+  /* captions OFF (Luke, Dec 11, 2026), defensively: hls.js config
+     already refuses subtitle/CEA-708 display, but a track that
+     appears anyway (failover, reattach, native HLS) is disabled
+     here and on every future addtrack. */
+  if(!v) return;
+  try{ for(let i=0;i<v.textTracks.length;i++) v.textTracks[i].mode='disabled'; }catch(e){}
+  if(!v._cngCapGuard){ v._cngCapGuard=true;
+    try{ v.textTracks.addEventListener('addtrack', ()=>cngNoCaptions(v)); }catch(e){} }
+}
+function cngAlertKey(f){ const p=(f&&f.properties)||{}; return String((f&&f.id)||p.id||((p.event||'')+'|'+(p.areaDesc||'')+'|'+(p.expires||p.ends||''))); }
+function cngLockTick(){
+  if(!cngLock) return false;
+  /* warning card on air: it keeps its full 10s, then straight back
+     to the floor — never into the rotation */
+  if(cngLock.alertOn){
+    if(Date.now()<holdUntil) return true;
+    cngLock.alertOn=false; cngLock.resume=true; showScene('scene-congress');
+    return true;
+  }
+  if(cngLock.checkJson) cngLock.checkJson(); /* may release the lock (adjournment) */
+  if(!cngLock) return false; /* released: normal rotation this very tick */
+  if(severeMode && severeAlerts.length){
+    const keys=severeAlerts.map(cngAlertKey);
+    const fresh=keys.findIndex(k=>!cngLock.seenAlerts.has(k));
+    if(fresh>=0 || Date.now()>=cngLock.nextAlertAt){
+      keys.forEach(k=>cngLock.seenAlerts.add(k));
+      cngLock.nextAlertAt=Date.now()+CNG_ALERT_EVERY;
+      if(fresh>=0) alertVisit=fresh; /* the NEW warning is the one that airs */
+      cngLock.alertOn=true;
+      const v=$('cngvid'); if(v) v.pause(); /* feed stays attached underneath; chamber audio never talks over a warning */
+      renderAlertScene(); showScene('scene-alert');
+      return true;
+    }
+  }
+  return true; /* locked: radar, events, sponsors, NASA, breaking — nothing else gets the screen */
+}
+function congressResume(){
+  /* back from a warning break-in: same attached feed, jump to the
+     live edge (the 10s card must not leave the channel behind the
+     floor), sound back on, captions still off */
+  const v=$('cngvid'); if(!v) return;
+  cngNoCaptions(v);
+  try{ const live=congressHls && congressHls.liveSyncPosition;
+       if(isFinite(live) && live>v.currentTime+2) v.currentTime=live; }catch(e){}
+  v.muted=false; v.volume=1;
+  const pr=v.play();
+  if(pr) pr.catch(()=>{ if(cngLock && $('scene-congress').classList.contains('on')){ v.muted=true; v.play().catch(()=>{}); } });
+}
 const cngEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function congressOk(){
   if(!congressData || !congressData.fetched_at) return false;
@@ -4485,6 +4564,7 @@ async function loadCongress(){
   }catch(e){ /* keep the last good file — congressOk ages it out at 6h */ }
 }
 loadCongress(); setInterval(loadCongress, 300000);
+setInterval(()=>{ if(cngLock) loadCongress(); }, 60000); /* locked on a live floor: adjournment news within a minute of the 30-min refresh landing, not five */
 function cngWhen(iso, tz){
   const d=new Date(iso); if(isNaN(d)) return null;
   const day=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}).format(d);
@@ -4525,10 +4605,11 @@ function congressTeardown(){
   const v=$('cngvid');
   if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} v.onplaying=null; v.onerror=null; }
 }
-function congressLeave(){ congressGen++; congressTeardown(); }
+function congressLeave(){ cngLock=null; congressGen++; congressTeardown(); }
 function congressEnter(){
   playEnter('scene-congress');
   const gen=++congressGen;
+  cngLock=null;
   congressTeardown();
   const d=congressData||{}, house=d.house||{}, senate=d.senate||{};
   /* A live claim is only as good as the file carrying it (leftovers
@@ -4539,10 +4620,13 @@ function congressEnter(){
      in #EXT-X-ENDLIST), so playing a stale "live" URL could air the
      start of a dead legislative day under a LIVE bug. Stale live
      degrades to the honest status card; the 6h scene gate is
-     untouched. */
+     untouched. (Entry only: once locked on a feed that is really
+     advancing, a stale JSON never cuts it — the stream itself and
+     fresh status files govern the end, below.) */
   const _age=Date.now()-Date.parse(d.fetched_at||'');
   cngStaleLive=!(isFinite(_age) && _age<=90*60000 && _age>=-3600000);
-  const live=cngStaleLive ? [] : [house,senate].filter(c=>c.live && ((c.streams&&c.streams.length)||c.stream));
+  const live=cngStaleLive ? [] : [{key:'house',c:house},{key:'senate',c:senate}]
+    .filter(x=>x.c.live && ((x.c.streams&&x.c.streams.length)||x.c.stream));
   if(!live.length){
     congressHoldMs=13000;
     if(house.in_session || senate.in_session)
@@ -4551,8 +4635,10 @@ function congressEnter(){
       cngShowCard('CONGRESS NOT IN SESSION','Here is when each chamber gavels back in.');
     return;
   }
-  /* both chambers on the floor: alternate per visit, persisted, so a
-     reload never restarts the pair on the same chamber */
+  /* both chambers on the floor: the persisted cursor picks who the
+     lock starts with (alternating per lock, so a reload never
+     restarts the pair on the same chamber); the lock then STAYS
+     with that chamber — no mid-session flipping (Luke, Dec 11) */
   let first=0;
   if(live.length>1){
     let i=0; try{ i=parseInt(localStorage.getItem('cc24_congress_idx')||'0',10)||0; }catch(e){}
@@ -4562,83 +4648,168 @@ function congressEnter(){
   /* Failover queue: the chosen chamber's validated edges first
      (the Clerk publishes east + central renditions of the House
      feed — update_congress.py ships both in streams[]), then the
-     other live chamber, and only then the status card. One dead
-     CDN edge no longer darkens a live floor. */
+     other live chamber. One dead CDN edge no longer darkens a
+     live floor. */
   const queue=[];
-  live.slice(first).concat(live.slice(0,first)).forEach(c=>{
-    ((c.streams&&c.streams.length)?c.streams:[c.stream]).filter(Boolean).forEach(u=>{
-      if(!queue.some(q=>q.url===u)) queue.push({c:c, url:u});
+  live.slice(first).concat(live.slice(0,first)).forEach(x=>{
+    ((x.c.streams&&x.c.streams.length)?x.c.streams:[x.c.stream]).filter(Boolean).forEach(u=>{
+      if(!queue.some(q=>q.url===u)) queue.push({key:x.key, c:x.c, url:u});
     });
   });
-  congressHoldMs=45000;
+  congressHoldMs=0; /* no clock on a live floor — cngLock owns the channel until the stream ends */
   const v=$('cngvid'), bar=$('cngbar'), card=$('cngcard');
-  /* WITH SOUND is set per attempt below (CONGRESS AUDIO, Luke, Dec 11, 2026) */
-  let qi=0;
+  let qi=0, everPlayed=false;
+  const endedKeys=new Set();
+  cngLock={ gen:gen, key:queue[0].key, alertOn:false, resume:false, played:false,
+    seenAlerts:new Set(severeAlerts.map(cngAlertKey)), /* warnings already up aired in the rotation; the lock re-airs them on the 5-min cadence, a NEW one breaks in at once */
+    nextAlertAt:Date.now()+CNG_ALERT_EVERY, notLiveSince:0, checkJson:null, endCurrent:null,
+    startedAt:Date.now() };
   const onAir=()=>gen===congressGen && $('scene-congress').classList.contains('on');
-  const fallback=()=>{
-    if(!onAir()) return;
-    congressHoldMs=13000; congressTeardown(); /* also covers the synchronous no-HLS path, before showScene reads the hold */
-    cngShowCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.');
-    holdUntil=Date.now()+10000; /* the card gets a real read even when the feed died late in the visit */
+  const releaseCard=(title, sub, ms)=>{
+    if(gen!==congressGen) return;
+    cngLock=null; congressHoldMs=13000; congressTeardown();
+    cngShowCard(title, sub);
+    holdUntil=Date.now()+(ms||10000);
   };
-  const attempt=()=>{
-    if(!onAir()) return;
+  const fallback=()=>{ if(onAir() || (cngLock && cngLock.gen===gen))
+    releaseCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.',10000); };
+  /* a chamber is DONE (ENDLIST / ended / fresh status says adjourned
+     past the grace): the other chamber takes the lock if it is
+     still live, otherwise the lock simply releases and the rotator
+     moves on from Congress the same tick — no stale card claiming
+     a session the feed just proved is over. A feed that turned out
+     to be a finished day before ever playing gets the honest card
+     instead of a black flash. */
+  const finishChamber=()=>{
+    if(gen!==congressGen || !cngLock) return;
+    endedKeys.add(queue[qi].key);
+    const d2=congressData||{};
+    const nx=queue.findIndex(q=>!endedKeys.has(q.key) && d2[q.key] && d2[q.key].live);
+    if(nx>=0){ qi=nx; cngLock.key=queue[qi].key; cngLock.notLiveSince=0; cngLock.played=false; attempt(0); return; }
+    if(everPlayed){ cngLock=null; congressTeardown(); holdUntil=0; return; }
+    releaseCard('FLOOR FEED ENDED','The official chamber feed has ended — here is the current status.',13000);
+  };
+  /* adjournment by status file, corroborated and bounded: a FRESH
+     congress.json (the entry file said live, so a not-live read is
+     a newer refresh) that flips the locked chamber not-live starts
+     a 5-minute grace — the stream's own ENDLIST/ended/freeze
+     signals usually fire first, a recess or quorum slate keeps
+     advancing and is still live, and a feed still moving when the
+     grace runs out is post-adjournment slate or DVR tail, so the
+     chamber is done either way. Flipping back to live clears it.
+     A merely STALE file never cuts an advancing feed. */
+  cngLock.checkJson=()=>{
+    if(!cngLock || cngLock.gen!==gen || cngLock.alertOn) return;
+    const cur=(congressData||{})[cngLock.key]; if(!cur) return;
+    if(cur.live){ cngLock.notLiveSince=0; return; }
+    if(!cngLock.notLiveSince) cngLock.notLiveSince=Date.now();
+    if(v.ended || Date.now()-cngLock.notLiveSince>=CNG_JSON_GRACE){
+      if(cngLock.endCurrent) cngLock.endCurrent(); else finishChamber();
+    }
+  };
+  const attempt=(retries)=>{
+    if(gen!==congressGen || !cngLock) return;
+    if(cngLock.alertOn){ setTimeout(()=>attempt(retries), 2000); return; } /* never start chamber audio under a warning card */
     if(qi>=queue.length){ fallback(); return; }
-    const c=queue[qi].c, url=queue[qi].url; qi++;
+    const c=queue[qi].c, url=queue[qi].url;
+    cngLock.key=queue[qi].key;
     congressTeardown();
     card.style.display='none'; v.style.display='block'; bar.style.display='flex';
     $('cngtag').innerHTML=cngEsc((c.label||'').toUpperCase())+' <b>• LIVE FLOOR PROCEEDINGS</b>';
     $('cngdetail').textContent=c.detail||c.name||'Floor proceedings, U.S. Capitol';
     $('cngcredit').textContent=c.credit||'Official chamber feed — public domain';
-    let played=false, dead=false, lastT=-1, stalls=0;
-    const next=()=>{ if(dead || !onAir()) return; dead=true; attempt(); };
-    v.onplaying=()=>{ if(gen===congressGen) played=true; };
+    let played=false, dead=false, lastT=-1, stalls=0, healthySince=0;
+    /* failure routing for a lock that may run for hours:
+       - ended (ENDLIST / video ended / adjourned): chamber is done
+       - a feed that WAS playing (or a recovery reattach) gets up to
+         3 reattaches of the same source, 3s apart, before failover
+         — a brief buffer or one CDN hiccup never surrenders the floor
+       - a source that never started fails over at once (edges, then
+         the other chamber, then the honest card) */
+    const fail=(kind)=>{
+      if(dead || gen!==congressGen || !cngLock) return;
+      dead=true;
+      if(kind==='ended'){ finishChamber(); return; }
+      if((played || retries>0) && retries<3){
+        try{ v.pause(); }catch(e){}
+        setTimeout(()=>{ if(gen===congressGen && cngLock) attempt(retries+1); }, 3000);
+        return;
+      }
+      qi++;
+      while(qi<queue.length && endedKeys.has(queue[qi].key)) qi++;
+      if(qi<queue.length) attempt(0); else fallback();
+    };
+    cngLock.endCurrent=()=>fail('ended');
+    v.onplaying=()=>{ if(gen===congressGen){ played=true; everPlayed=true; if(cngLock) cngLock.played=true; } };
+    v.onended=()=>fail('ended');
+    cngNoCaptions(v);
     if(window.Hls && Hls.isSupported()){
-      const h=new Hls({ maxBufferLength:20, liveSyncDurationCount:3, fragLoadingMaxRetry:2, manifestLoadingMaxRetry:1 });
+      /* long-hold hygiene: stay near the live edge for hours without
+         hoarding the day — 30s forward, 30s back buffer, resync if
+         latency runs past ~10 segments. Captions OFF at the source:
+         no WebVTT subtitle display (the Senate rendition is marked
+         DEFAULT=YES), no CEA-708 (Luke, Dec 11, 2026). */
+      const h=new Hls({ maxBufferLength:30, maxMaxBufferLength:60, backBufferLength:30,
+        liveSyncDurationCount:3, liveMaxLatencyDurationCount:10,
+        fragLoadingMaxRetry:4, manifestLoadingMaxRetry:2, levelLoadingMaxRetry:4,
+        enableCEA708Captions:false, subtitleDisplay:false });
       congressHls=h; h.loadSource(url); h.attachMedia(v);
-      h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal) next(); });
+      h.on(Hls.Events.MANIFEST_PARSED, ()=>{ try{ h.subtitleTrack=-1; h.subtitleDisplay=false; }catch(e){} cngNoCaptions(v); });
+      h.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, ()=>{ try{ h.subtitleTrack=-1; h.subtitleDisplay=false; }catch(e){} cngNoCaptions(v); });
+      h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal) fail('error'); });
       /* a playlist with an end marker is a finished day, whatever
-         the JSON said when it was fetched — never air it as live */
-      h.on(Hls.Events.LEVEL_LOADED, (ev,data)=>{ if(data && data.details && data.details.live===false) next(); });
+         the JSON said when it was fetched — never air it as live,
+         and mid-lock it is the cleanest adjournment signal there is */
+      h.on(Hls.Events.LEVEL_LOADED, (ev,data)=>{ if(data && data.details && data.details.live===false) fail('ended'); });
     } else if(v.canPlayType('application/vnd.apple.mpegurl')){
-      v.src=url; v.onerror=next;
-    } else { fallback(); return; }
+      v.src=url; v.onerror=()=>fail('error');
+      v.onloadedmetadata=()=>cngNoCaptions(v);
+    } else { cngLock=null; fallback(); return; }
     /* CONGRESS AUDIO (Luke, Dec 11, 2026) — floor proceedings air
        WITH SOUND, House and Senate alike, same policy as the Coast
        Checks: unmuted at full volume first; the muted retry fires
        only if the browser rejects unmuted autoplay outright, so the
        picture never sits black. Reset on every attempt, so a muted
        fallback on one edge never silences the failover feed. The
-       retry is generation/on-air/dead guarded: a play() promise
-       that rejects after the scene has left (or this source died)
+       retry is generation/dead/lock guarded: a play() promise that
+       rejects after the lock has released (or this source died)
        must never restart chamber audio over the next scene —
        congressTeardown pauses and unloads the single video element,
        which is also why a failover can never double up the audio. */
     v.muted=false; v.volume=1;
     const pr=v.play();
-    if(pr) pr.catch(()=>{ if(gen===congressGen && !dead && onAir()){ v.muted=true; v.play().catch(()=>{}); } });
+    if(pr) pr.catch(()=>{ if(gen===congressGen && !dead && cngLock && onAir()){ v.muted=true; v.play().catch(()=>{}); } });
     /* startup guard: 12s for a feed that has answered nothing (the
        NASA/NOAA allowance), but a chamber DVR playlist runs ~900KB /
        20k+ segments late in a legislative day (measured Dec 10, 2026),
        so once metadata has landed the feed gets 25s total to produce
-       its first frame before the next source takes over */
-    setTimeout(()=>{
-      if(gen!==congressGen || dead || played) return;
-      if(v.readyState>=1) setTimeout(()=>{ if(gen===congressGen && !dead && !played) next(); }, 13000);
-      else next();
-    }, 12000);
+       its first frame. A warning card pausing the feed mid-startup
+       defers the guard instead of failing a good source. */
+    const guard=(stage)=>{
+      if(gen!==congressGen || dead || played || !cngLock) return;
+      if(cngLock.alertOn){ setTimeout(()=>guard(stage), 2000); return; }
+      if(stage===0 && v.readyState>=1){ setTimeout(()=>guard(1), 13000); return; }
+      fail('error');
+    };
+    setTimeout(()=>guard(0), 12000);
     /* freeze watchdog: a feed that started and then stopped moving
-       (no fatal error, just a held frame) gets 8 seconds before the
-       next source — never a frozen chamber under a LIVE bug */
+       (no fatal error, just a held frame) gets 16 seconds — long
+       enough for a real buffer, short enough to never sit on a
+       frozen chamber under a LIVE bug — then the recovery path
+       above reattaches it. A recess/quorum slate keeps advancing,
+       so it never trips this. Two healthy minutes refill the
+       reattach budget, so a long session with scattered hiccups
+       never runs out of recoveries. */
     cngWatch=setInterval(()=>{
-      if(!onAir() || dead) return;
-      if(!played) return;
-      if(v.currentTime<=lastT+0.25) stalls++; else stalls=0;
+      if(!onAir() || dead || !played) return;
+      if(v.currentTime<=lastT+0.25){ stalls++; healthySince=0; }
+      else { stalls=0; if(!healthySince) healthySince=Date.now();
+             if(retries && Date.now()-healthySince>=120000) retries=0; }
       lastT=v.currentTime;
-      if(stalls>=2) next();
+      if(stalls>=4) fail('error');
     }, 4000);
   };
-  attempt();
+  attempt(0);
 }
 
 function renderEconomy(j){
