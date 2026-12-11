@@ -4,7 +4,7 @@
  "sources": {
   "MSDH": {
    "status": "blocked",
-   "note": "no Inertia data-page payload found",
+   "note": "Expecting value: line 1 column 1 (char 0)",
    "notices": 0
   },
   "Gulfport": {
@@ -18,18 +18,18 @@
    "notices": 0
   },
   "Pascagoula": {
-   "status": "ok",
-   "note": "Alert Center fetched, 0 water notices in 45-day window",
-   "notices": 0
-  },
-  "Ocean Springs": {
    "status": "blocked",
    "note": "Remote end closed connection without response",
    "notices": 0
   },
+  "Ocean Springs": {
+   "status": "ok",
+   "note": "Alert Center fetched, 0 water notices in 45-day window",
+   "notices": 0
+  },
   "Bay St. Louis": {
    "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "note": "Alert Center page did not render (bot wall / challenge page)",
    "notices": 0
   },
   "Long Beach": {

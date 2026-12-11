@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T02:16:37.247382+00:00",
+ "updated": "2026-12-11T02:47:01.367414+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,23 +40,23 @@
  },
  "items": [
   {
-   "title": "Tiger that killed 2 people escapes zoo, sparking intensive hunt",
+   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T01:05:34+00:00",
-   "summary": "Teams including commandos and sharpshooters armed with tranquilliser guns have been tracking the tiger. Local media reported that live goats had been used as bait.",
-   "url": "https://www.cbsnews.com/news/tiger-escapes-zoo-india-linked-human-deaths/",
+   "published": "2026-12-11T02:36:00+00:00",
+   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
+   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
    "breaking": true,
    "marked": false
   },
   {
-   "title": "Bengal tiger that killed 2 people still on the loose near residential area in India",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T00:58:18+00:00",
-   "summary": "A tiger already blamed for killing two people is still on the loose, almost a week after slipping free from a wildlife center in India. Schools in the region have closed as drones and commandos search the area with thermal cameras. Mark Strassmann has details.",
-   "url": "https://www.cbsnews.com/video/bengal-tiger-killed-2-people-still-loose-near-residential-area-india/",
-   "breaking": true,
+   "title": "NWS confirms 14 tornadoes in Alabama following Sunday\u2019s severe weather",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T02:38:22+00:00",
+   "summary": "The National Weather Service has confirmed 12 tornadoes in Alabama following severe weather Sunday, Dec. 6, including one in Macon County that reached at least EF-2 intensity.",
+   "url": "https://www.wlox.com/2026/12/08/nws-confirms-10-tornadoes-alabama-following-sundays-severe-weather/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -490,16 +490,6 @@
    "marked": false
   },
   {
-   "title": "Bill honoring fallen George County deputy passes Senate, awaits president\u2019s signature",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T20:45:38+00:00",
-   "summary": "Malone served communities across the Coast for 21 years.",
-   "url": "https://www.wlox.com/2026/12/10/bill-honoring-fallen-george-county-deputy-passes-senate-awaits-presidents-signature/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Lawmakers express disgust, frustration after Jensen Huang's latest congressional testimony",
    "source": "CBS News",
    "scope": "national",
@@ -580,12 +570,32 @@
    "marked": false
   },
   {
+   "title": "Tiger that killed 2 people escapes zoo, sparking intensive hunt",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T01:05:34+00:00",
+   "summary": "Teams including commandos and sharpshooters armed with tranquilliser guns have been tracking the tiger. Local media reported that live goats had been used as bait.",
+   "url": "https://www.cbsnews.com/news/tiger-escapes-zoo-india-linked-human-deaths/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Protest unfolds as teen accused in NYC subway attack makes court appearance",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-11T00:59:04+00:00",
    "summary": "A protest erupted outside a New York City court on Thursday as the 15-year-old girl accused in Jie Cai \"Jacky\" Liang's fatal subway beating made an appearance. CBS News' Shanelle Kaul reports.",
    "url": "https://www.cbsnews.com/video/protest-outside-court-as-teen-accused-in-nyc-subway-attack-makes-appearance/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Bengal tiger that killed 2 people still on the loose near residential area in India",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T00:58:18+00:00",
+   "summary": "A tiger already blamed for killing two people is still on the loose, almost a week after slipping free from a wildlife center in India. Schools in the region have closed as drones and commandos search the area with thermal cameras. Mark Strassmann has details.",
+   "url": "https://www.cbsnews.com/video/bengal-tiger-killed-2-people-still-loose-near-residential-area-india/",
    "breaking": false,
    "marked": false
   },
@@ -626,16 +636,6 @@
    "published": "2026-12-11T00:48:15+00:00",
    "summary": "Protesters gathered outside a Brooklyn courthouse on Thursday, chanting \"justice for Jacky,\" while a 15-year-old girl facing charges in connection with the murder of Jacky Liang on a subway platform appeared in court. Shanelle Kaul has more.",
    "url": "https://www.cbsnews.com/video/teen-charged-jacky-liang-case-appears-court-crowd-protests-outside/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T00:45:03+00:00",
-   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
-   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
    "breaking": false,
    "marked": false
   },
@@ -796,16 +796,6 @@
    "published": "2026-12-10T22:00:00+00:00",
    "summary": "Congress continues government funding talks; Stocks falter over inflation and interest rate concerns.",
    "url": "https://www.cbsnews.com/video/121026-the-takeout-with-major-garrett/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Lawmakers call Nvidia scandal 'a counterintelligence catastrophe' after hearing",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T20:19:00+00:00",
-   "summary": "House Intelligence Committee members said CEO Jensen Huang's latest testimony left them with more questions than answers about his company's security and compliance practices.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
    "breaking": false,
    "marked": false
   }
