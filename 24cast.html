@@ -1961,6 +1961,31 @@
   .cngdet { font-size:24px; color:#b9c9dd; line-height:1.35; }
   #cngfoot { font-size:22px; color:#b9c9dd; border-top:2px solid rgba(185,201,221,.35); padding-top:12px; text-align:center; }
   #scene-congress.play .cngpanel { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+  /* live-feed scenes — NASA TV / ISS / gov feeds (Luke, Dec 11, 2026):
+     same navy+gold language as Congress; video/iframe full-bleed with a
+     compact credit bar, or an honest status card when the feed is dark */
+  #scene-nasatv, #scene-isslive, #scene-livegov { background:linear-gradient(165deg,#14263e,#0a1728 72%); }
+  #scene-nasatv .tag, #scene-isslive .tag, #scene-livegov .tag { font-size:32px; }
+  .lfvid { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; z-index:1; border:0; }
+  .lfbar { position:absolute; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; gap:26px;
+           padding:16px 40px; background:rgba(4,12,24,.92); border-top:4px solid #f5b921; }
+  .lflive { flex:none; font-size:24px; font-weight:900; letter-spacing:2px; color:#fff; background:#b91c1c;
+            border-radius:8px; padding:6px 16px; }
+  .lfdetail { flex:1; min-width:0; font-size:26px; font-weight:700; color:#eaf2fb; line-height:1.25; }
+  .lfcredit { flex:none; font-size:21px; font-weight:700; letter-spacing:1px; color:#f5b921; text-align:right; line-height:1.3; }
+  .lfcard { position:absolute; inset:0; z-index:3; padding:118px 64px 40px; display:flex; flex-direction:column; gap:18px;
+            background:radial-gradient(900px 480px at 85% -5%, rgba(232,197,110,.12), transparent 60%); }
+  .lfhead { font-size:66px; font-weight:800; color:#fff; letter-spacing:1px; line-height:1.05; text-align:center; }
+  .lfsub { font-size:27px; color:#cfe2f5; text-align:center; line-height:1.3; }
+  .lfrows { flex:1; min-height:0; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+  .lfrow { background:rgba(255,252,240,.06); border:2px solid rgba(232,197,110,.4); border-top:10px solid #e8c56e;
+           border-radius:16px; padding:22px 36px; display:flex; align-items:center; gap:24px; }
+  .lfname { flex:1; font-size:38px; font-weight:800; color:#fff; }
+  .lfstat { font-size:23px; font-weight:900; letter-spacing:2px; color:#0a1728; background:#e8c56e;
+            border-radius:999px; padding:7px 22px; white-space:nowrap; }
+  .lfstat.live { color:#fff; background:#b91c1c; }
+  .lfnext { font-size:26px; font-weight:700; color:#e8c56e; white-space:nowrap; }
+  .lffoot { font-size:22px; color:#b9c9dd; border-top:2px solid rgba(185,201,221,.35); padding-top:12px; text-align:center; }
   /* then & now scene — photo-forward, house navy + gold */
   #scene-thennow { background:linear-gradient(165deg,#16283f,#0a1728 72%); }
   #scene-thennow #tnwwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px;
@@ -2890,6 +2915,24 @@
         <div id="cngbar" style="display:none"><div id="cnglive">● LIVE</div><div id="cngdetail"></div><div id="cngcredit"></div></div>
         <div id="cngcard"></div>
       </div>
+      <div class="scene" id="scene-nasatv">
+        <div class="tag" id="ntvtag">NASA TV <b>• LIVE FROM NASA</b></div>
+        <video class="lfvid" id="ntvvid" playsinline></video>
+        <div class="lfbar" id="ntvbar" style="display:none"><div class="lflive">● LIVE</div><div class="lfdetail" id="ntvdetail"></div><div class="lfcredit" id="ntvcredit"></div></div>
+        <div class="lfcard" id="ntvcard"></div>
+      </div>
+      <div class="scene" id="scene-isslive">
+        <div class="tag" id="isstag">SPACE STATION <b>• LIVE EARTH VIEW</b></div>
+        <iframe class="lfvid" id="issframe" allow="autoplay; fullscreen" allowfullscreen title="ISS live view"></iframe>
+        <div class="lfbar" id="issbar" style="display:none"><div class="lflive">● LIVE</div><div class="lfdetail" id="issdetail"></div><div class="lfcredit" id="isscredit"></div></div>
+        <div class="lfcard" id="isscard"></div>
+      </div>
+      <div class="scene" id="scene-livegov">
+        <div class="tag" id="govtag">LIVE <b>• GOVERNMENT FEED</b></div>
+        <iframe class="lfvid" id="govframe" allow="autoplay; fullscreen" allowfullscreen title="Live government feed"></iframe>
+        <div class="lfbar" id="govbar" style="display:none"><div class="lflive">● LIVE</div><div class="lfdetail" id="govdetail"></div><div class="lfcredit" id="govcredit"></div></div>
+        <div class="lfcard" id="govcard"></div>
+      </div>
       <div class="scene" id="scene-thennow">
         <div class="tag">THEN &amp; NOW <b>• MISSISSIPPI GULF COAST</b></div>
         <div id="tnwwrap">
@@ -3303,7 +3346,7 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-nasa','scene-noaa','scene-congress','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-nasa','scene-noaa','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3662,6 +3705,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':54, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
   'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13,
+  'scene-nasatv':90, 'scene-isslive':90, 'scene-livegov':13,
   /* Dec 11 nine scenes: Luke's 10s short / 13s long — data specs asked for
      longer holds, Luke's rule wins; rows capped/paged instead */
   'scene-launches':13, 'scene-iss':13, 'scene-crawfish':13, 'scene-kingcake':13,
@@ -3813,6 +3857,7 @@ function showScene(id, idx){
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
   const _nv=$('nasavid'); if(_nv && id!=='scene-nasa') _nv.pause();
   const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
+  const _tv=$('ntvvid'); if(_tv && id!=='scene-nasatv') _tv.pause();
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-futurecast') fcEnter();
   if(id==='scene-spcoutlook'){ playEnter('scene-spcoutlook'); renderSpOutlook(); }
@@ -3828,6 +3873,10 @@ function showScene(id, idx){
   if(id==='scene-economy') playEnter('scene-economy');
   if(id==='scene-congress'){ if(cngLock && cngLock.resume){ cngLock.resume=false; congressResume(); } else congressEnter(); }
   else if(!(id==='scene-alert' && cngLock)) congressLeave(); /* a warning break-in keeps the locked floor feed attached (paused) underneath */
+  if(id==='scene-nasatv') nasatvEnter(); else nasatvLeave();
+  if(id==='scene-isslive') issliveEnter(); else issliveLeave();
+  if(id==='scene-livegov'){ if(govLock && govLock.resume){ govLock.resume=false; govResume(); } else govEnter(); }
+  else if(!(id==='scene-alert' && govLock)) govLeave(); /* warning break-in keeps the locked gov feed attached underneath (iframe src swapped out, re-attached on resume) */
   if(id==='scene-lottery') playEnter('scene-lottery');
   if(id==='scene-skywatch') playEnter('scene-skywatch');
   if(id==='scene-almanac') playEnter('scene-almanac');
@@ -3912,6 +3961,9 @@ function showScene(id, idx){
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
   else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
+  else if(id==='scene-nasatv') holdUntil=Date.now()+ntvHoldMs; /* 90s bounded visit — NASA TV never ends, so an unbounded lock would swallow the channel; Congress still preempts it */
+  else if(id==='scene-isslive') holdUntil=Date.now()+issHoldMs; /* 90s bounded visit, same reason */
+  else if(id==='scene-livegov') holdUntil=Date.now()+govHoldMs; /* status card 13s; a LIVE gov feed has no clock at all — govLock holds it until the stream ends */
   else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* status card 13s; a LIVE floor has no clock at all — cngLock holds it until the stream ends (Luke, Dec 11, 2026; the old 45s visit is superseded) */
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
@@ -3940,6 +3992,9 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
   'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-congress':()=>congressOk(),
+  'scene-nasatv':()=>lfOk() && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live),
+  'scene-isslive':()=>lfOk() && !!(livefeedsData&&livefeedsData.iss&&livefeedsData.iss.live),
+  'scene-livegov':()=>lfOk() && !!govLiveFeed(),
   /* audit gates — thresholds sit comfortably above each refresh cadence,
      so a 6h cron never darkens a good scene; a dead feed ages out */
   'scene-radar':()=>!!(RADAR_LOOPS.radarimg&&RADAR_LOOPS.radarimg.ok()),
@@ -3962,6 +4017,8 @@ setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(cngLockTick()) return; /* CONGRESS LIVE-LOCK (Luke, Dec 11, 2026): a live floor keeps the channel until it ends; only a Coast warning breaks in, then straight back */
   if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
+  if(govLockTick()) return; /* GOV LIVE-LOCK (Luke, Dec 11, 2026): a live White House / MS Legislature / council feed holds the channel until it ends; only a Coast warning breaks in, then straight back */
+  if(govPreemptTick()) return; /* GOV GAVEL-IN: a gov feed detected live pre-empts rotation at once — Congress outranks it (checked first, above) */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
   /* severe weather: the alert card airs every OTHER scene. The old tick
      re-armed the alert's 10s hold every 2s, so holdUntil never expired,
@@ -4878,6 +4935,317 @@ function congressEnter(){
     }, 4000);
   };
   attempt(0);
+}
+
+/* =====================================================================
+   LIVE FEEDS — NASA TV / ISS / White House / MS Legislature / Coast
+   city councils (Luke, Dec 11, 2026). Status comes from livefeeds.json
+   (~/workspace/update_livefeeds.py, 5-min coastcast-livefeeds-refresh);
+   the page polls it every 60s, same as congress.json. Government
+   feeds only — no C-SPAN network, no commercial/news video.
+   NASA TV + ISS are rotation video scenes with a BOUNDED 90s visit:
+   NASA TV never ends, so an unbounded lock would swallow the whole
+   channel; Congress still preempts them. White House / MS Leg /
+   councils jump in + lock (govLock, Congress pattern) until the
+   stream ends. YouTube feeds ride the official channel live_stream
+   embed; they start muted so autoplay cannot black-screen, the
+   IFrame API then unmutes — if the unmute is refused the picture
+   still plays muted, never black. Captions: cc_load_policy=0, no
+   YouTube captions over the feed. A feed whose status file is stale
+   (>90 min) never jumps the channel; a feed proven ended never
+   re-jumps on the same video id.
+   ===================================================================== */
+let livefeedsData=null, govLock=null, govGen=0;
+let ntvHoldMs=90000, issHoldMs=90000, govHoldMs=13000, ntvHls=null, ntvGen=0, ntvWatch=null, ntvRetries=0;
+let govCoolUntil={}, govFailCount={}, govEndedSigs=new Set();
+const LF_JSON_GRACE=5*60*1000;  /* livefeeds.json says ended but the stream may still be tailing: bounded grace, as Congress */
+const GOV_ALERT_EVERY=5*60*1000;
+const LF_VISIT_MS=90000;
+function lfOk(){
+  if(!livefeedsData || !livefeedsData.fetched_at) return false;
+  const t=Date.parse(livefeedsData.fetched_at), age=Date.now()-t;
+  return isFinite(t) && age<=6*3600*1000 && age>=-3600000;
+}
+async function loadLivefeeds(){
+  try{
+    const j=await (await fetch('livefeeds.json?t='+Date.now())).json();
+    if(j && j.nasa_tv && j.iss) livefeedsData=j;
+  }catch(e){ /* keep the last good file — lfOk ages it out at 6h */ }
+}
+loadLivefeeds();
+setInterval(loadLivefeeds, 60000);
+function govFeeds(){
+  const d=livefeedsData||{}, list=[];
+  if(d.whitehouse && d.whitehouse.live) list.push({key:'whitehouse', c:d.whitehouse});
+  if(d.msleg && d.msleg.live) list.push({key:'msleg', c:d.msleg});
+  (d.councils||[]).forEach(c=>{ if(c.live) list.push({key:'council:'+c.key, c:c}); });
+  return list;
+}
+function govSig(key, c){ return key+'|'+(c.video_id||''); }
+function govLiveFeed(){
+  /* the ONLY live test for the jump, Congress pattern: fresh file
+     (90 min), live, not proven ended on this video id, not cooling */
+  if(!lfOk()) return null;
+  const age=Date.now()-Date.parse(livefeedsData.fetched_at);
+  if(!(isFinite(age) && age<=90*60000 && age>=-3600000)) return null;
+  const l=govFeeds().filter(x=>!govEndedSigs.has(govSig(x.key, x.c))
+    && Date.now()>=(govCoolUntil[govSig(x.key, x.c)]||0));
+  return l.length ? l[0] : null;
+}
+/* ---- YouTube IFrame API: unmute after autoplay (muted start) ---- */
+let ytApiLoading=false;
+function ytEnsure(){
+  if(window.YT && window.YT.Player) return;
+  if(ytApiLoading) return;
+  ytApiLoading=true;
+  const s=document.createElement('script');
+  s.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+}
+ytEnsure();
+let issPlayer=null, govPlayer=null;
+function ytMakePlayer(iframeId, onState){
+  if(!(window.YT && window.YT.Player)) return null;
+  try{
+    return new YT.Player(iframeId, {events:{
+      onReady:(e)=>{ try{ e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); }catch(err){} },
+      onStateChange:(e)=>{ if(onState) onState(e.data); },
+      onError:()=>{ if(onState) onState(-1); }
+    }});
+  }catch(e){ return null; }
+}
+function ytSrc(videoId){
+  return 'https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&mute=1&cc_load_policy=0&rel=0&playsinline=1&enablejsapi=1';
+}
+function ytAttach(iframeId, videoId, setPlayer, onState){
+  const fr=$(iframeId);
+  if(!fr) return;
+  const want=ytSrc(videoId);
+  if(fr.getAttribute('src')!==want) fr.setAttribute('src', want);
+  let tries=0;
+  const mk=()=>{
+    const cur=iframeId==='issframe' ? issPlayer : govPlayer;
+    if(cur) return;
+    if(window.YT && window.YT.Player){ setPlayer(ytMakePlayer(iframeId, onState)); }
+    else if(tries++<10){ setTimeout(mk, 1000); }
+  };
+  mk();
+}
+/* ---- NASA TV (HLS) ---- */
+function nasatvTeardown(){
+  if(ntvWatch){ clearInterval(ntvWatch); ntvWatch=null; }
+  if(ntvHls){ try{ ntvHls.destroy(); }catch(e){} ntvHls=null; }
+  const v=$('ntvvid');
+  if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} v.onplaying=null; v.onerror=null; }
+}
+function nasatvLeave(){ ntvGen++; nasatvTeardown(); }
+function nasatvEnter(){
+  playEnter('scene-nasatv');
+  const gen=++ntvGen;
+  nasatvTeardown();
+  const d=(livefeedsData||{}).nasa_tv||{};
+  const card=$('ntvcard'), bar=$('ntvbar'), v=$('ntvvid');
+  if(!d.live || !d.stream){
+    ntvHoldMs=13000; bar.style.display='none'; card.style.display='flex';
+    card.innerHTML='<div class="lfhead">NASA TV OFF AIR</div><div class="lfsub">NASA\u2019s live television channel is not answering right now — the feed itself is down from here, so nothing is faked in its place.</div><div class="lffoot">Official feed: NASA — public domain. The channel returns automatically when the feed answers again.</div>';
+    return;
+  }
+  ntvHoldMs=LF_VISIT_MS;
+  card.style.display='none'; bar.style.display='flex';
+  $('ntvdetail').textContent='NASA\u2019s live television channel';
+  $('ntvcredit').textContent='Official feed: NASA — public domain';
+  let played=false, dead=false, lastT=-1, stalls=0;
+  const fail=()=>{
+    if(dead || gen!==ntvGen) return;
+    dead=true;
+    if(played && ntvRetries<3){
+      ntvRetries++;
+      try{ v.pause(); }catch(e){}
+      setTimeout(()=>{ if(gen===ntvGen) nasatvEnter(); }, 3000);
+      return;
+    }
+    if($('scene-nasatv').classList.contains('on')){
+      nasatvTeardown(); bar.style.display='none'; card.style.display='flex';
+      card.innerHTML='<div class="lfhead">NASA TV FEED UNAVAILABLE</div><div class="lfsub">The official NASA TV feed did not come up.</div><div class="lffoot">Official feed: NASA — public domain.</div>';
+      ntvHoldMs=10000; holdUntil=Date.now()+10000;
+    }
+  };
+  cngNoCaptions(v);
+  if(window.Hls && Hls.isSupported()){
+    const h=new Hls({ maxBufferLength:30, maxMaxBufferLength:60, backBufferLength:30,
+      liveSyncDurationCount:3, liveMaxLatencyDurationCount:10,
+      enableCEA708Captions:false, subtitleDisplay:false });
+    ntvHls=h; h.loadSource(d.stream); h.attachMedia(v);
+    h.on(Hls.Events.MANIFEST_PARSED, ()=>{ try{ h.subtitleTrack=-1; h.subtitleDisplay=false; }catch(e){} cngNoCaptions(v); });
+    h.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, ()=>{ try{ h.subtitleTrack=-1; h.subtitleDisplay=false; }catch(e){} cngNoCaptions(v); });
+    h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal) fail(); });
+    h.on(Hls.Events.LEVEL_LOADED, (ev,data)=>{ if(data && data.details && data.details.live===false) fail(); });
+  } else if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=d.stream; v.onerror=()=>fail();
+  } else { fail(); return; }
+  v.muted=false; v.volume=1;
+  const pr=v.play();
+  if(pr) pr.catch(()=>{ if(gen===ntvGen && !dead){ v.muted=true; v.play().catch(()=>{}); } });
+  v.onplaying=()=>{ played=true; ntvRetries=0; };
+  setTimeout(()=>{ if(gen!==ntvGen || dead || played) return; fail(); }, 25000);
+  ntvWatch=setInterval(()=>{
+    if(gen!==ntvGen || dead || !played) return;
+    if(v.currentTime<=lastT+0.25){ stalls++; } else stalls=0;
+    lastT=v.currentTime;
+    if(stalls>=4) fail();
+  }, 4000);
+}
+/* ---- ISS live Earth view (YouTube) ---- */
+function issliveEnter(){
+  playEnter('scene-isslive');
+  const d=(livefeedsData||{}).iss||{};
+  const card=$('isscard'), bar=$('issbar'), fr=$('issframe');
+  if(!d.live || !d.video_id){
+    issHoldMs=13000; bar.style.display='none'; card.style.display='flex';
+    if(fr) fr.removeAttribute('src');
+    card.innerHTML='<div class="lfhead">ISS LIVE VIEW OFF AIR</div><div class="lfsub">NASA\u2019s live Earth view from the space station is not up right now. It returns when the station\u2019s camera link is back.</div><div class="lffoot">Official feed: NASA — public domain. The view goes dark on the night side of each orbit and can switch to recorded views during signal loss.</div>';
+    return;
+  }
+  issHoldMs=LF_VISIT_MS;
+  card.style.display='none'; bar.style.display='flex';
+  $('issdetail').textContent=(d.title||'Live video from the International Space Station')+' — may go dark on the night side';
+  $('isscredit').textContent='Official feed: NASA — public domain';
+  ytAttach('issframe', d.video_id, (p)=>{ issPlayer=p; }, null);
+}
+function issliveLeave(){
+  const fr=$('issframe');
+  if(fr) fr.removeAttribute('src');
+  if(issPlayer){ try{ issPlayer.destroy(); }catch(e){} issPlayer=null; }
+}
+/* ---- Gov live feeds (White House / MS Legislature / councils) ---- */
+function govCardRows(){
+  const d=livefeedsData||{}, rows=[];
+  const fmtNext=(iso)=>{
+    if(!iso) return null;
+    const w=cngWhen(iso, 'America/Chicago');
+    return w ? ('Next: '+w.day+' '+w.time+' CT') : null;
+  };
+  const row=(label, live, next)=>{
+    rows.push('<div class="lfrow"><div class="lfname">'+cngEsc(label)+'</div>'+
+      (live ? '<div class="lfstat live">● LIVE</div>' :
+       next ? '<div class="lfnext">'+cngEsc(next)+'</div>' : '<div class="lfstat">NOT LIVE</div>')+'</div>');
+  };
+  row('The White House', !!(d.whitehouse && d.whitehouse.live), null);
+  row('Mississippi Legislature', !!(d.msleg && d.msleg.live), null);
+  (d.councils||[]).forEach(c=>row(c.label||c.city, !!c.live, fmtNext(c.next_meeting)));
+  return '<div class="lfrows">'+rows.join('')+'</div>';
+}
+function govShowCard(title, sub){
+  const fr=$('govframe'), bar=$('govbar'), card=$('govcard');
+  if(fr) fr.removeAttribute('src');
+  if(bar) bar.style.display='none';
+  if(govPlayer){ try{ govPlayer.destroy(); }catch(e){} govPlayer=null; }
+  card.style.display='flex';
+  card.innerHTML='<div class="lfhead">'+cngEsc(title)+'</div>'+
+    (sub ? '<div class="lfsub">'+cngEsc(sub)+'</div>' : '')+
+    govCardRows()+
+    '<div class="lffoot">Official government webcasts only. When a feed below goes live, it jumps in here.</div>';
+}
+function govLeave(){
+  govLock=null; govGen++;
+  const fr=$('govframe');
+  if(fr) fr.removeAttribute('src');
+  if(govPlayer){ try{ govPlayer.destroy(); }catch(e){} govPlayer=null; }
+}
+function govEnter(){
+  playEnter('scene-livegov');
+  const gen=++govGen;
+  govLock=null;
+  const fr=$('govframe');
+  if(fr) fr.removeAttribute('src');
+  if(govPlayer){ try{ govPlayer.destroy(); }catch(e){} govPlayer=null; }
+  const feed=govLiveFeed();
+  const card=$('govcard'), bar=$('govbar');
+  if(!feed){
+    govHoldMs=13000;
+    govShowCard('NO GOVERNMENT FEED LIVE', 'Nothing is in session right now — here is who is next.');
+    return;
+  }
+  govHoldMs=0; /* no clock on a live gov feed — govLock owns the channel until the stream ends */
+  card.style.display='none'; bar.style.display='flex';
+  $('govtag').innerHTML=cngEsc((feed.c.label||'LIVE').toUpperCase())+' <b>• LIVE</b>';
+  $('govdetail').textContent=feed.c.title||feed.c.label||'Live government feed';
+  $('govcredit').textContent=feed.c.credit||'Official government webcast';
+  govLock={ gen:gen, key:feed.key, videoId:feed.c.video_id, alertOn:false, resume:false, played:false,
+    seenAlerts:new Set(severeAlerts.map(cngAlertKey)), nextAlertAt:Date.now()+GOV_ALERT_EVERY,
+    notLiveSince:0, checkJson:null, endCurrent:null, startedAt:Date.now() };
+  const onAir=()=>gen===govGen && $('scene-livegov').classList.contains('on');
+  const releaseCard=(title, sub, ms)=>{
+    if(gen!==govGen) return;
+    govLock=null; govHoldMs=13000;
+    govShowCard(title, sub);
+    holdUntil=Date.now()+(ms||10000);
+  };
+  const finishFeed=()=>{
+    if(gen!==govGen || !govLock) return;
+    govEndedSigs.add(govSig(feed.key, feed.c)); /* proven ended: this video never re-jumps the channel */
+    const nx=govLiveFeed();
+    if(nx && nx.key!==feed.key){ govLock=null; govEnter(); return; }
+    if(govLock.played){ govLock=null; govHoldMs=13000; holdUntil=0; return; }
+    releaseCard('FEED ENDED', 'That live feed has ended — here is the current status.', 13000);
+  };
+  govLock.checkJson=()=>{
+    if(!govLock || govLock.gen!==gen || govLock.alertOn) return;
+    const cur=govFeeds().find(x=>x.key===govLock.key);
+    if(cur && cur.c.video_id===govLock.videoId){ govLock.notLiveSince=0; return; }
+    if(!govLock.notLiveSince) govLock.notLiveSince=Date.now();
+    if(Date.now()-govLock.notLiveSince>=LF_JSON_GRACE){
+      if(govLock.endCurrent) govLock.endCurrent(); else finishFeed();
+    }
+  };
+  govLock.endCurrent=()=>finishFeed();
+  ytAttach('govframe', feed.c.video_id, (p)=>{ govPlayer=p; }, (st)=>{
+    if(st===1){ if(govLock) govLock.played=true; }
+    else if(st===0){ finishFeed(); } /* YouTube ended the video: the feed is done */
+  });
+}
+function govResume(){
+  /* back from a warning break-in: re-attach at the live edge, sound back on */
+  const fr=$('govframe');
+  if(!fr || !govLock) return;
+  const d=govFeeds().find(x=>x.key===govLock.key);
+  if(!d) return;
+  if(govPlayer){ try{ govPlayer.destroy(); }catch(e){} govPlayer=null; }
+  ytAttach('govframe', d.c.video_id, (p)=>{ govPlayer=p; }, (st)=>{
+    if(st===1){ if(govLock) govLock.played=true; }
+    else if(st===0){ if(govLock && govLock.endCurrent) govLock.endCurrent(); }
+  });
+}
+function govLockTick(){
+  if(!govLock) return false;
+  if(govLock.alertOn){
+    if(Date.now()<holdUntil) return true;
+    govLock.alertOn=false; govLock.resume=true; showScene('scene-livegov');
+    return true;
+  }
+  if(govLock.checkJson) govLock.checkJson(); /* may release the lock (feed ended) */
+  if(!govLock) return false; /* released: normal rotation this very tick */
+  if(severeMode && severeAlerts.length){
+    const keys=severeAlerts.map(cngAlertKey);
+    const fresh=keys.findIndex(k=>!govLock.seenAlerts.has(k));
+    if(fresh>=0 || Date.now()>=govLock.nextAlertAt){
+      keys.forEach(k=>govLock.seenAlerts.add(k));
+      govLock.nextAlertAt=Date.now()+GOV_ALERT_EVERY;
+      if(fresh>=0) alertVisit=fresh; /* the NEW warning is the one that airs */
+      govLock.alertOn=true;
+      const fr=$('govframe');
+      if(fr) fr.removeAttribute('src'); /* gov audio never talks over a warning; resume re-attaches at the live edge */
+      renderAlertScene(); showScene('scene-alert');
+      return true;
+    }
+  }
+  return true; /* locked: nothing else gets the screen */
+}
+function govPreemptTick(){
+  if(govLock || !govLiveFeed()) return false;
+  if($('scene-alert').classList.contains('on') && Date.now()<holdUntil) return false;
+  showScene('scene-livegov');
+  return true;
 }
 
 function renderEconomy(j){
