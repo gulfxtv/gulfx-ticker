@@ -1,7 +1,7 @@
 {
  "source": "Mississippi State Dept. of Health \u2014 Online Health Inspection Database, District IX Grade C inspections",
  "updated": "2026-12-11",
- "window_days": 90,
+ "window_days": 30,
  "grade": "C",
  "note": "A Grade C is MSDH's lowest food-facility inspection grade. Violations are the MSDH 36-item checklist entries marked 'Not In Compliance' at that inspection, as published on the facility's MSDH inspection-detail page; COS = corrected on site, R = repeat violation. Grades and violations are the inspection results as published.",
  "items": [
@@ -240,57 +240,6 @@
    "violations": [
     {
      "item": "Adequate Hand Washing Facilities Supplied Accessible",
-     "cos": false,
-     "repeat": false
-    }
-   ]
-  },
-  {
-   "name": "Ajo Y Oregano Latin Caribbean Restaurant",
-   "street": "726 Hwy 90 Westgate Plaza, Ste F & G",
-   "city": "Gautier",
-   "date": "2026-11-10",
-   "grade": "C",
-   "type": "Fast Food or Delicatessen",
-   "pimsid": "6239632",
-   "inspection": "673211",
-   "encounter": "Scheduled",
-   "violations": [
-    {
-     "item": "Person In Charge Present Demonstrates Knowledge And Performs Duty",
-     "cos": true,
-     "repeat": false
-    },
-    {
-     "item": "Certified Manager",
-     "cos": true,
-     "repeat": false
-    },
-    {
-     "item": "Food Separated And Protected",
-     "cos": false,
-     "repeat": false
-    },
-    {
-     "item": "Proper Cold Holding Temperatures",
-     "cos": false,
-     "repeat": false
-    }
-   ]
-  },
-  {
-   "name": "Saki Japanese Restaurant",
-   "street": "5995 N WASHINGTON AVE",
-   "city": "Ocean Springs",
-   "date": "2026-11-06",
-   "grade": "C",
-   "type": "Full Service Restaurant",
-   "pimsid": "4750326",
-   "inspection": "663467",
-   "encounter": "Permit Type 4",
-   "violations": [
-    {
-     "item": "Permit Last Inspection Posted",
      "cos": false,
      "repeat": false
     }

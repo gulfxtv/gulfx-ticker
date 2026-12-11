@@ -2436,7 +2436,7 @@
       <div class="scene" id="scene-health">
         <div class="tag">HEALTH INSPECTIONS <b>&bull; GRADE C &bull; MISSISSIPPI GULF COAST</b></div>
         <div id="hwrap">
-          <div id="hpg">GRADE C INSPECTIONS — LAST 90 DAYS</div>
+          <div id="hpg">GRADE C INSPECTIONS — LAST 30 DAYS</div>
           <div id="hpages"></div>
           <div id="hfoot"></div>
         </div>
@@ -3337,6 +3337,7 @@ function showScene(id, idx){
   else if(id==='scene-sponsor') holdUntil=Date.now()+15000; /* placeholder — sponsorEnter (called below) sets the exact one-pass hold */
   else if(id==='scene-obits') holdUntil=Date.now()+Math.max(1,obtPageCount)*12000; /* 12s per page — every listing airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*8000; /* 8s per page — every drive airs (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*10000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
@@ -7589,7 +7590,7 @@ loadBoilwater(); setInterval(loadBoilwater, 1800000);
 /* =====================================================================
    HEALTH INSPECTIONS — healthviolations.json (update_healthviolations.py:
    MSDH Online Health Inspection Database, District IX Grade C
-   inspections, last 90 days, latest inspection per facility, newest
+   inspections, last 30 days, latest inspection per facility, newest
    12; Grade C is MSDH's lowest food-facility grade. The updater
    resolves each facility's MSDH PimsID and pulls its
    FacilityRecordNewDetails page, so the scene airs the FULL detail
@@ -7608,7 +7609,7 @@ function healthRenderPage(){
   const pages=document.querySelectorAll('#scene-health .hpage');
   pages.forEach((p,i)=>p.classList.toggle('on', i===healthPageIdx));
   const l=$('hpg');
-  if(l) l.textContent = healthPageCount>1 ? 'GRADE C INSPECTIONS — LAST 90 DAYS — FACILITY '+(healthPageIdx+1)+' OF '+healthPageCount : 'GRADE C INSPECTIONS — LAST 90 DAYS';
+  if(l) l.textContent = healthPageCount>1 ? 'GRADE C INSPECTIONS — LAST 30 DAYS — FACILITY '+(healthPageIdx+1)+' OF '+healthPageCount : 'GRADE C INSPECTIONS — LAST 30 DAYS';
 }
 function healthFlip(){
   if(!$('scene-health').classList.contains('on')) return;
