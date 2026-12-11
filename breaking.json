@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T15:46:54.231446+00:00",
+ "updated": "2026-12-11T16:15:37.603158+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,17 +25,17 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 10 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
@@ -80,13 +80,63 @@
    "marked": false
   },
   {
-   "title": "Deadly car explosion in Ukraine",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:44:39+00:00",
-   "summary": "At least four people died after a car explosion in Kyiv, Ukraine. CBS News' Aidan Stretch reports from the scene.",
-   "url": "https://www.cbsnews.com/video/deadly-car-explosion-in-ukraine/",
-   "breaking": true,
+   "title": "Boys and Girls Club of the Gulf Coast cuts ribbon on Tommy Gollott Opportunity Center",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T16:01:03+00:00",
+   "summary": "BILOXI, Miss. (WXXV)- A new opportunity is taking shape in Biloxi. The Boys and Girls Club of the Gulf Coast, in partnership with the Mississippi Gulf Coast Chamber of Commerce, celebrated the opening of the Tommy Gollott Opportunity Center with a ribbon cutting. The center is an",
+   "url": "https://www.wxxv25.com/boys-and-girls-club-of-the-gulf-coast-cuts-ribbon-on-tommy-gollott-opportunity-center/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jackson crews battle house fire on East View Street",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-11T16:01:03+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - Jackson firefighters worked to contain a fire at a home Friday morning. The fire occurred at a home on East View Street on December 11, 2026. No injuries have been reported at this time. WJTV 12 News reached out to the Jackson Fire Department (JFD) for mor",
+   "url": "https://www.wjtv.com/news/local-news/jackson-crews-battle-house-fire-on-east-view-street/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Punch, the orphaned monkey in Japan that moved many worldwide, has died",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T16:00:04+00:00",
+   "summary": "By MARI YAMAGUCHI TOKYO (AP) \u2014 Punch, the orphaned monkey at a Japanese zoo that clung to a stuffed orangutan toy and stole the hearts of many people worldwide, has died at 16 months, zoo officials said Friday. The macaque developed a loss of appetite two days ago and died Friday",
+   "url": "https://www.wxxv25.com/punch-the-orphaned-monkey-in-japan-that-moved-many-worldwide-has-died/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ocean Springs releases route for Budweiser Clydesdales parade Dec. 16",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T15:56:04+00:00",
+   "summary": "The parade will travel from Front Beach to Porter Avenue, then down Government Street.",
+   "url": "https://www.wlox.com/2026/12/11/ocean-springs-releases-route-budweiser-clydesdales-parade-dec-16/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Crossing guard hit by car near DeSoto County Schools",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-11T15:52:10+00:00",
+   "summary": "MEMPHIS, Tenn. -- A crossing guard was hit by a car in Southaven, Mississippi near Central Parkway and Getwell Road, Friday morning. According to Southaven Police, the crossing guard had no significant injuries but was taken to the hospital for cuts and bruises after the accident",
+   "url": "https://www.wjtv.com/news/state/crossing-guard-hit-by-car-near-desoto-county-schools/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Federal ban on concentrated kratom products takes effect: What to know",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-11T15:38:47+00:00",
+   "summary": "The DEA is targeting potent kratom derivatives linked to addiction and overdose, but the new restrictions don't cover all kratom products.",
+   "url": "https://www.wjtv.com/washington/washington-dc/federal-ban-on-concentrated-kratom-products-takes-effect-what-to-know/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -156,6 +206,66 @@
    "published": "2026-12-11T10:48:04+00:00",
    "summary": "OCEARCH tagged Magnus, which measures 15 feet 11 inches, about 10 miles off Surf City.",
    "url": "https://www.wlox.com/2026/12/11/record-size-male-great-white-shark-tagged-by-group-off-north-carolina-coast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New UFO files include report on mysterious \"smoke-like object\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T16:09:21+00:00",
+   "summary": "A pair of witnesses \"immediately acknowledged the event aloud to one another, asking 'Did you see that?' and 'What was that?'\" a Pentagon report said.",
+   "url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Principal Financial 401(k) plan users locked out of their accounts",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T16:07:12+00:00",
+   "summary": "Principal Financial, which manages retirement plans for millions of workers, said it has no firm timeline for restoring access to its systems.",
+   "url": "https://www.cbsnews.com/news/principal-financial-outage-401k-access-systems-offline/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump's mixed messages on working with Democrats after disastrous midterms for Republicans",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T16:00:00+00:00",
+   "summary": "President Trump has promised to use his veto powers against Democrats in the new legislative term, but he now appears more open to reaching deals with the new majority in Congress. CBS News' Weijia Jiang has more.",
+   "url": "https://www.cbsnews.com/video/trumps-mixed-messages-on-working-with-democrats-after-disastrous-midterms-for-republicans/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Appeals court sides with Mark Kelly in legal battle with Pentagon",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T15:54:37+00:00",
+   "summary": "A federal appeals court said the Pentagon's attempt to punish Sen. Mark Kelly is \"incompatible\" with the First Amendment.",
+   "url": "https://www.cbsnews.com/news/appeals-court-sen-mark-kelly-pentagon-downgrade-rank-pay/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Colin Farrell, Emma Fogarty on new documentary, \"The Slightest Touch\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T15:52:40+00:00",
+   "summary": "Actor Colin Farrell and disability rights advocate Emma Fogarty talk about their new documentary, \"The Slightest Touch,\" which follows their friendship and running the Dublin marathon together.",
+   "url": "https://www.cbsnews.com/video/colin-farrell-emma-fogarty-on-new-documentary-the-slightest-touch/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump congratulated Eisenkot on becoming prime minister. Netanyahu vowed to fight back.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T15:47:22+00:00",
+   "summary": "Former Israeli Prime Minister Benjamin Netanyahu slammed opposition leader Gadi Eisenkot right before lawmakers formed a new government. CBS News' Trevor Phillips reports.",
+   "url": "https://www.cbsnews.com/video/trump-congratulated-eisenkot-for-becoming-prime-minister-netanyahu-vowed-to-fight-back/",
    "breaking": false,
    "marked": false
   },
@@ -270,6 +380,16 @@
    "marked": false
   },
   {
+   "title": "Deadly car explosion in Ukraine",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:44:39+00:00",
+   "summary": "At least four people died after a car explosion in Kyiv, Ukraine. CBS News' Aidan Stretch reports from the scene.",
+   "url": "https://www.cbsnews.com/video/deadly-car-explosion-in-ukraine/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "What's next for Luigi Mangione after judge rejects double jeopardy argument",
    "source": "CBS News",
    "scope": "national",
@@ -306,46 +426,6 @@
    "published": "2026-12-11T14:32:53+00:00",
    "summary": "Anthropic CEO Dario Amodei told 60 Minutes' Ross Douthat that he became \"very concerned\" about AI threats about 10 years ago. \"These things did occur to me, but even I myself am maybe a little surprised that they're actually happening,\" Amodei said. Watch more of the interview Su",
    "url": "https://www.cbsnews.com/video/anthropic-ceo-dario-amodei-says-he-wondered-early-on-in-career-if-his-ai-concerns-were-crazy/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Fallout from Nvidia continues after Jensen Huang's closed-door testimony before House panel",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:29:18+00:00",
-   "summary": "Nvidia CEO Jensen Huang faced more questions from lawmakers on the House Intelligence Committee at a closed-door meeting Thursday. Jo Ling Kent has more.",
-   "url": "https://www.cbsnews.com/video/fallout-from-nvidia-continues-after-jensen-huangs-closed-door-testimony-before-house-panel/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Netanyahu is out of power in Israel as Eisenkot becomes prime minister",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:28:20+00:00",
-   "summary": "Centrist Gadi Eisenkot is now leading Israel, ousting Benjamin Netanyahu, the country's right-wing leader and longest-serving prime minister. Tom Nides, a former U.S. ambassador to Israel, joins with more insight.",
-   "url": "https://www.cbsnews.com/video/netanyahu-is-out-of-power-in-israel-as-eisenkot-becomes-prime-minister/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eye Opener: Fallout from Jensen Huang's testimony; new era for Israel",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:26:04+00:00",
-   "summary": "The fallout from the Nvidia scandal continues after another day of testimony from CEO Jensen Huang on Capitol Hill. Also, it's a new era for Israel after Benjamin Netanyahu was ousted as prime minister. All that and all that matters in today's Eye Opener.",
-   "url": "https://www.cbsnews.com/video/eye-opener-fallout-from-jensen-huangs-testimony-new-era-for-israel/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Thune says Senate will vote on House bill to avoid shutdown",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:13:51+00:00",
-   "summary": "Senate Majority Leader John Thune said the chamber plans to move forward with a House-passed measure to keep the government funded.",
-   "url": "https://www.cbsnews.com/news/government-shutdown-thune-senate-house-bill/",
    "breaking": false,
    "marked": false
   },
@@ -406,66 +486,6 @@
    "published": "2026-12-11T11:39:40+00:00",
    "summary": "McLean's career spanned five decades and included 20 solo albums. But his legacy will always be defined by his 1971 eulogy to American innocence \"American Pie.\"",
    "url": "https://www.npr.org/2026/12/11/nx-s1-6073012/don-mclean-dies-at-81",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Life-changing advice from NPR's most popular self-help stories of 2026",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:01:00+00:00",
-   "summary": "Expert tips from our most read stories of the year: how to boost self-esteem, get a better night's sleep, avoid \"forever chemicals\" and more.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6065514/life-changing-advice-npr-most-popular-self-help-stories-2026",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Can the lessons of 1929 help us avert another economic crisis?",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The New York Times financial columnist Andrew Ross Sorkin draws parallels between the stock market crash of 1929 and today's economic uncertainty. Originally broadcast Dec. 10, 2025.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6070688/can-the-lessons-of-1929-help-us-avert-another-economic-crisis",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Hundreds of immigrants join in detention center hunger strikes",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eat, pray, write. Why Liz Gilbert thinks you should pen a love letter to yourself",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The Eat, Pray, Love author has come through some tumultuous times by practicing a radical form of self love. She shares a practice to unlock your own voice of compassion.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6068158/self-doubt-love-yourself-elizabeth-gilbert",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump administration turns to AI to screen civil rights complaints",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Fill in the blank in the quiz: Princess Diana's ______ sold for $7.2 million?!",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "Plus: AOC, John Wayne, a black sheep and a press secretary!",
-   "url": "https://www.npr.org/2026/12/11/g-s1-158570/trump-nvidia-aoc-arch-news-quiz",
    "breaking": false,
    "marked": false
   }
