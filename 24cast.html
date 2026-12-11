@@ -2873,19 +2873,22 @@ loadBreaking(); setInterval(loadBreaking, 300000);
 let spcData=null, spcOk=false;
 const SPC_CAT_TXT={NONE:'NO RISK',TSTM:'GENERAL T-STORMS',MRGL:'MARGINAL',SLGT:'SLIGHT',ENH:'ENHANCED',MDT:'MODERATE',HIGH:'HIGH'};
 const SPC_CAT_FULL={NONE:'No risk',TSTM:'General thunderstorms',MRGL:'Marginal risk',SLGT:'Slight risk',ENH:'Enhanced risk',MDT:'Moderate risk',HIGH:'High risk'};
-/* schematic Gulf coastline, Sabine to Apalachicola (static geography) */
-const SPC_COASTLINE=[[-93.9,29.68],[-93.2,29.72],[-92.4,29.55],[-91.7,29.35],[-91.0,29.22],[-90.5,29.18],[-90.0,29.22],[-89.6,29.22],[-89.35,29.45],[-89.55,29.95],[-89.62,30.22],[-89.33,30.31],[-88.89,30.40],[-88.62,30.36],[-88.42,30.25],[-88.05,30.25],[-87.7,30.32],[-87.3,30.38],[-86.9,30.40],[-86.4,30.40],[-85.9,30.28],[-85.4,30.05],[-84.9,29.92],[-84.4,29.95],[-83.9,30.05]];
-const SPC_MAP_W=[-94.5,26.6,-83.5,32.4]; /* display window lon/lat */
-const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95],['MOBILE',-88.04,30.69],['PENSACOLA',-87.22,30.42]];
-/* schematic state lines, Sabine to Apalachicola — approximate geography for
-   orientation only; risk areas themselves are the real SPC polygons. */
-const SPC_STATE_BORDERS=[
- [[-93.90,29.68],[-93.83,30.10],[-93.95,30.60],[-94.05,31.00],[-94.04,31.60],[-94.05,32.40]],
- [[-89.62,30.22],[-89.78,30.55],[-89.85,30.90],[-89.82,31.30],[-89.88,31.80],[-89.93,32.40]],
- [[-88.47,30.25],[-88.47,32.40]],
- [[-88.47,31.00],[-87.00,31.00],[-85.00,31.00]]
-];
-const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.28,31.80],['AL',-87.20,31.60],['FL',-85.60,30.55]];
+/* Real basemap: Esri Canvas World Dark Gray Base + Reference exports,
+   the same stack as the radar scenes -- real coastline, real state
+   boundaries, real place names. The export bbox IS the display
+   window, so the linear lon/lat projection below registers the SPC
+   polygons on the basemap (same trick as the radar state overlay).
+   Window aspect 10:8.24 matches the 680x560 viewBox; the Coast sits
+   about two-thirds down the frame, with the Gulf as a strip below
+   rather than half the map. */
+const SPC_MAP_W=[-94.0,27.6,-84.0,35.84]; /* display window lon/lat */
+const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95,'end',-11,6],['MOBILE',-88.04,30.69,'start',10,6],['PENSACOLA',-87.22,30.42,'start',10,6],['BILOXI',-88.885,30.396,'start',10,24]];
+const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.28,31.80],['AL',-87.20,31.60],['FL',-84.90,30.75]];
+/* bright state boundaries, drawn from the repo's us-states.json (same
+   file the radar scenes use); fetched once, the scene falls back to
+   the Esri reference lines if it fails */
+let spcStates=null;
+fetch('us-states.json?t='+Date.now()).then(r=>r.json()).then(j=>{ spcStates=j; if(spcData&&spcOk) drawSpcMap(); }).catch(()=>{});
 /* Catmull-Rom -> cubic Bezier smoothing, so raw SPC polygon points render
    with soft rounded edges instead of jagged straight segments. Geometry
    (the coordinates) is unchanged; only the rendering is smoothed. */
@@ -2922,59 +2925,78 @@ async function loadSpOutlook(){
   spcOk=spcFresh();
   if(spcOk) renderSpOutlook();
 }
+/* linear lon/lat -> SVG px: matches the Esri export (EPSG:4326 export
+   is equirectangular), so polygons register on the basemap */
 function spcProj(lon,lat,W,H){
-  const cos=Math.cos(30*Math.PI/180), w=SPC_MAP_W;
-  const xs=(w[2]-w[0])*cos, ys=w[3]-w[1];
-  const s=Math.min(W/xs,H/ys), ox=(W-xs*s)/2, oy=(H-ys*s)/2;
-  return [ox+(lon-w[0])*cos*s, oy+(w[3]-lat)*s];
+  const w=SPC_MAP_W;
+  return [(lon-w[0])/(w[2]-w[0])*W, (w[3]-lat)/(w[3]-w[1])*H];
 }
 function drawSpcMap(){
   const svg=$('spcsvg'); if(!svg||!spcData||!spcData.map) return;
-  const W=680,H=560,NS='http://www.w3.org/2000/svg';
-  let h='<defs><linearGradient id="spcwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2242"/><stop offset="1" stop-color="#081426"/></linearGradient><clipPath id="spcclip"><rect x="0" y="0" width="680" height="560" rx="16"/></clipPath></defs>';
-  h+='<rect x="0" y="0" width="680" height="560" fill="url(#spcwater)"/>';
+  const W=680,H=560;
+  const SPC_ESRI='https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray';
+  const SPC_BBOX=SPC_MAP_W.join(',');
+  const base=SPC_ESRI+'_Base/MapServer/export?bbox='+SPC_BBOX+'&bboxSR=4326&imageSR=4326&size=1360,1120&format=png32&transparent=false&f=image';
+  const ref=SPC_ESRI+'_Reference/MapServer/export?bbox='+SPC_BBOX+'&bboxSR=4326&imageSR=4326&size=1360,1120&format=png32&transparent=true&f=image';
+  let h='<defs><clipPath id="spcclip"><rect x="0" y="0" width="680" height="560" rx="16"/></clipPath></defs>';
+  h+='<rect x="0" y="0" width="680" height="560" fill="#0a1e38"/>';
   h+='<g clip-path="url(#spcclip)">';
-  const coast=SPC_COASTLINE.map(pt=>spcProj(pt[0],pt[1],W,H));
-  /* land: everything north of the coastline, clearly lighter than the Gulf */
-  h+='<polygon points="'+coast.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+' 680,0 0,0" fill="#1d3a63"/>';
-  /* SPC risk areas — same coordinates, edges smoothed, rounded joins */
+  /* real basemap: Esri dark-gray canvas, same stack as the radar scenes */
+  h+='<image href="'+base+'" x="0" y="0" width="680" height="560" preserveAspectRatio="none"/>';
+  /* SPC risk areas -- real SPC polygons, semi-transparent so the real
+     coastline, roads and place names stay readable underneath */
   const polys=(spcData.map.polygons||[]);
   polys.forEach(p=>{
     (p.rings||[]).forEach(ring=>{
       const pts=ring.map(pt=>spcProj(pt[0],pt[1],W,H));
-      h+='<path d="'+spcSmoothClosed(pts)+'" fill="'+(p.fill||'#888')+'" fill-opacity="0.88" stroke="'+(p.stroke||'#fff')+'" stroke-width="2.5" stroke-linejoin="round"/>';
+      h+='<path d="'+spcSmoothClosed(pts)+'" fill="'+(p.fill||'#888')+'" fill-opacity="0.62" stroke="'+(p.stroke||'#fff')+'" stroke-width="3" stroke-linejoin="round"/>';
     });
   });
-  /* state lines, drawn over the risk areas so they stay readable */
-  SPC_STATE_BORDERS.forEach(b=>{
-    const pts=b.map(pt=>spcProj(pt[0],pt[1],W,H));
-    h+='<path d="'+spcSmoothOpen(pts)+'" fill="none" stroke="rgba(234,242,251,.75)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-  });
-  /* coastline + gold Mississippi Coast highlight (Bay St. Louis to Pascagoula) */
-  h+='<path d="'+spcSmoothOpen(coast)+'" fill="none" stroke="#eaf2fb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  const gc=[[-89.62,30.22],[-89.33,30.31],[-88.89,30.40],[-88.62,30.36],[-88.42,30.25]].map(pt=>spcProj(pt[0],pt[1],W,H));
-  h+='<path d="'+spcSmoothOpen(gc)+'" fill="none" stroke="#f5b921" stroke-width="8" stroke-linecap="round" stroke-opacity=".28"/>';
-  h+='<path d="'+spcSmoothOpen(gc)+'" fill="none" stroke="#f5b921" stroke-width="3.5" stroke-linecap="round"/>';
+  /* Esri reference labels/boundaries, over the risk fills */
+  h+='<image href="'+ref+'" x="0" y="0" width="680" height="560" preserveAspectRatio="none" opacity="0.92"/>';
+  /* bright state boundaries from us-states.json (same file as the radar
+     scenes) -- the Esri reference lines are faint gray on TV */
+  if(spcStates&&Array.isArray(spcStates.features)){
+    const w=SPC_MAP_W;
+    const inW=(lon,lat)=>lon>=w[0]-0.6&&lon<=w[2]+0.6&&lat>=w[1]-0.6&&lat<=w[3]+0.6;
+    [[5,'rgba(2,10,24,.9)'],[2,'rgba(255,255,255,.95)']].forEach(([lw,col])=>{
+      spcStates.features.forEach(f=>{
+        const g=f.geometry; if(!g) return;
+        const sp=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+        sp.forEach(poly=>poly.forEach(ring=>{
+          if(!ring.some(p=>inW(p[0],p[1]))) return;
+          let d='';
+          ring.forEach((p,i)=>{ const q=spcProj(p[0],p[1],W,H); d+=(i?' L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1); });
+          h+='<path d="'+d+' Z" fill="none" stroke="'+col+'" stroke-width="'+lw+'" stroke-linejoin="round"/>';
+        }));
+      });
+    });
+  }
+  /* gold Mississippi Coast highlight -- real Coast city coords from the feed */
+  const cpts=(spcData.points||[]).map(p=>spcProj(p.lon,p.lat,W,H));
+  if(cpts.length>1){
+    h+='<path d="'+spcSmoothOpen(cpts)+'" fill="none" stroke="#f5b921" stroke-width="8" stroke-linecap="round" stroke-opacity=".28"/>';
+    h+='<path d="'+spcSmoothOpen(cpts)+'" fill="none" stroke="#f5b921" stroke-width="3.5" stroke-linecap="round"/>';
+  }
   /* Gulf label in open water, clear of the risk areas */
-  const gulf=spcProj(-92.0,27.8,W,H);
+  const gulf=spcProj(-92.0,28.4,W,H);
   h+='<text x="'+gulf[0].toFixed(0)+'" y="'+gulf[1].toFixed(0)+'" fill="#6ea3d8" font-size="19" font-weight="700" letter-spacing="5" text-anchor="middle">GULF OF MEXICO</text>';
   /* state labels, placed well inside each state */
   SPC_STATE_LABELS.forEach(s=>{
     const q=spcProj(s[1],s[2],W,H);
     h+='<text x="'+q[0].toFixed(0)+'" y="'+q[1].toFixed(0)+'" fill="#dbe9f8" font-size="18" font-weight="800" letter-spacing="3" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">'+s[0]+'</text>';
   });
-  /* cities: labels placed to avoid each other and the Gulfport star */
-  const cityPlace={'NEW ORLEANS':['end',-11,6],'MOBILE':['start',11,6],'PENSACOLA':['middle',0,24]};
+  /* cities: placements chosen so no two labels touch (Biloxi sits 13px
+     east of the Gulfport star -- its label drops below the coast) */
   SPC_CITIES.forEach(c=>{
     const q=spcProj(c[1],c[2],W,H);
-    const pl=cityPlace[c[0]]||['start',10,6];
-    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#fff" stroke="#0b2447" stroke-width="1.5"/><text x="'+(q[0]+pl[1]).toFixed(0)+'" y="'+(q[1]+pl[2]).toFixed(0)+'" fill="#eaf2fb" font-size="16" font-weight="700" letter-spacing="1" text-anchor="'+pl[0]+'" stroke="#0b2447" stroke-width="4" paint-order="stroke">'+c[0]+'</text>';
+    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#fff" stroke="#0b2447" stroke-width="1.5"/><text x="'+(q[0]+c[4]).toFixed(0)+'" y="'+(q[1]+c[5]).toFixed(0)+'" fill="#eaf2fb" font-size="16" font-weight="700" letter-spacing="1" text-anchor="'+c[3]+'" stroke="#0b2447" stroke-width="4" paint-order="stroke">'+c[0]+'</text>';
   });
   /* Gulfport star with halo ring */
   const gp=spcProj(-89.093,30.367,W,H);
   h+='<circle cx="'+gp[0].toFixed(1)+'" cy="'+gp[1].toFixed(1)+'" r="20" fill="none" stroke="#f5b921" stroke-width="2" stroke-opacity=".55"/>';
   h+='<g transform="translate('+gp[0].toFixed(1)+','+gp[1].toFixed(1)+')"><path d="M0 -13 L3.8 -4.2 L13 -4 L5.8 2.2 L8.2 11.5 L0 6 L-8.2 11.5 L-5.8 2.2 L-13 -4 L-3.8 -4.2 Z" fill="#f5b921" stroke="#fff" stroke-width="1.5"/></g>';
-  h+='<text x="'+(gp[0]-15).toFixed(0)+'" y="'+(gp[1]-26).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
+  h+='<text x="'+gp[0].toFixed(0)+'" y="'+(gp[1]-26).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
   h+='</g>';
   svg.innerHTML=h;
 }
@@ -3005,7 +3027,7 @@ function renderSpOutlook(){
   const leg=(spcData.map.polygons||[]).filter(p=>{ if(seen[p.label]) return false; seen[p.label]=1; return true; })
     .map(p=>'<span><i class="sw" style="background:'+(p.fill||'#888')+'"></i>'+escW(SPC_CAT_FULL[p.label]||p.label)+'</span>').join('');
   $('spclegend').innerHTML=leg+'<span><i class="sw" style="background:#f5b921"></i>MS Gulf Coast</span>';
-  $('spcfoot').innerHTML='Source: <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Day 1 issued '+escW(spcT(days[0].issue))+' CT &middot; Outlooks update through the day; this scene hides itself if the feed goes stale';
+  $('spcfoot').innerHTML='Source: <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Basemap &copy; Esri &middot; Day 1 issued '+escW(spcT(days[0].issue))+' CT &middot; Outlooks update through the day; this scene hides itself if the feed goes stale';
 }
 loadSpOutlook(); setInterval(loadSpOutlook, 1800000);
 /* =====================================================================

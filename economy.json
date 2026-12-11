@@ -1,0 +1,43 @@
+{
+ "source": "BLS CPI & Employment Situation and BEA GDP via FRED (St. Louis Fed); gas: EIA via gas.json",
+ "updated": "2026-12-11T01:00:35Z",
+ "inflation": {
+  "period": "November 2026",
+  "yoy_pct": 3.7,
+  "mom_pct_sa": -0.1,
+  "index_nsa": 336.04,
+  "core_yoy_pct": 2.9,
+  "south_yoy_pct": 3.2,
+  "south_period": "November 2026",
+  "source": "U.S. Bureau of Labor Statistics, CPI-U"
+ },
+ "unemployment": {
+  "us_period": "November 2026",
+  "us_rate": 4.0,
+  "us_prev_month": 4.1,
+  "us_year_ago": 4.5,
+  "payrolls_change_thousands": -6,
+  "ms_period": "October 2026",
+  "ms_rate": 3.4,
+  "ms_prev_month": 3.3,
+  "source": "U.S. Bureau of Labor Statistics, Employment Situation & LAUS"
+ },
+ "gdp": {
+  "period": "Q3 2026",
+  "growth_pct_annual_rate": 4.3,
+  "source": "U.S. Bureau of Economic Analysis, real GDP"
+ },
+ "eggs": {
+  "period": "November 2026",
+  "price_per_dozen": 2.301,
+  "yoy_pct": -19.5,
+  "source": "U.S. Bureau of Labor Statistics, average retail price"
+ },
+ "gas": {
+  "week_of": "2026-12-07",
+  "regular": 3.003,
+  "diesel": 4.943,
+  "label": "Gulf Coast (PADD 3) average",
+  "source": "U.S. Energy Information Administration (EIA) \u2014 weekly retail prices"
+ }
+}
