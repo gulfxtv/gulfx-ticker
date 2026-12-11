@@ -1314,10 +1314,10 @@
      faint full line with one solid segment steadily drawing through it,
      a slow 3.4s loop with no flash or blink, so it can sit on screen 24/7.
      Hidden in severe mode, where the label reads WEATHER ALERT. */
-  #pulseekg { width:68px; height:36px; margin-right:15px; flex:none; overflow:visible; }
+  #pulseekg { width:86px; height:44px; margin-right:16px; flex:none; overflow:visible; }
   #pulseekg path { fill:none; stroke:#12233c; stroke-linecap:round; stroke-linejoin:round; }
-  #pulseekg .ekgbase { stroke-width:3; opacity:.26; }
-  #pulseekg .ekgrun { stroke-width:3.6; stroke-dasharray:24 76; animation:pulseTrace 3.4s linear infinite; }
+  #pulseekg .ekgbase { stroke-width:2.8; opacity:.30; }
+  #pulseekg .ekgrun { stroke-width:3.4; stroke-dasharray:24 76; animation:pulseTrace 3.4s linear infinite; }
   @keyframes pulseTrace { from { stroke-dashoffset:24; } to { stroke-dashoffset:-76; } }
   #crawl.severe #pulseekg { display:none; }
   @media (prefers-reduced-motion: reduce) { #pulseekg .ekgrun { animation:none; stroke-dasharray:none; opacity:.85; } }
