@@ -1,11 +1,12 @@
 {
  "source": "American Red Cross drive search (redcrossblood.org JSON drive service) + LifeSouth Community Blood Centers donor portal (donors.lifesouth.org)",
  "updated": "2026-12-10",
+ "window_days": 14,
  "sources": {
   "American Red Cross": {
    "status": "ok",
-   "note": "drive API parsed (260 drive listings returned across 10 ZIP searches, before dedup), 255 passed the Coast-county / 30-day filter",
-   "drives": 255
+   "note": "drive API parsed (159 drive listings returned across 10 ZIP searches, before dedup), 156 passed the Coast-county / 14-day filter",
+   "drives": 156
   },
   "LifeSouth": {
    "status": "ok",
@@ -199,114 +200,6 @@
    "date": "2026-12-24",
    "start": "9:30 AM",
    "end": "2:00 PM",
-   "location": "American Red Cross - South Mississippi Chapter",
-   "city": "Gulfport",
-   "address": "612 E Pass Road, Gulfport, MS 39507"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2026-12-28",
-   "start": "12:00 PM",
-   "end": "4:00 PM",
-   "location": "Chick-fil-A",
-   "city": "Gulfport",
-   "address": "11001 Highway 49, Gulfport, MS 39503"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2026-12-28",
-   "start": "1:00 PM",
-   "end": "6:00 PM",
-   "location": "Union Baptist Church of Pascagoula",
-   "city": "Pascagoula",
-   "address": "1509 Du Ponte Avenue, Pascagoula, MS 39567"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2026-12-29",
-   "start": "12:00 PM",
-   "end": "6:00 PM",
-   "location": "Edgewater Mall",
-   "city": "Biloxi",
-   "address": "2600 Beach Blvd, Biloxi, MS 39531"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2026-12-30",
-   "start": "12:00 PM",
-   "end": "6:00 PM",
-   "location": "Biloxi Shuckers - Stadium",
-   "city": "Biloxi",
-   "address": "105 Cailavet Street, Biloxi, MS 39530"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2026-12-30",
-   "start": "12:00 PM",
-   "end": "6:00 PM",
-   "location": "Edgewater Mall",
-   "city": "Biloxi",
-   "address": "2600 Beach Blvd, Biloxi, MS 39531"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2026-12-31",
-   "start": "9:00 AM",
-   "end": "1:00 PM",
-   "location": "American Red Cross - South Mississippi Chapter",
-   "city": "Gulfport",
-   "address": "612 E Pass Road, Gulfport, MS 39507"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2027-01-04",
-   "start": "10:00 AM",
-   "end": "3:00 PM",
-   "location": "City of Ocean Springs",
-   "city": "Ocean Springs",
-   "address": "3730 Bienville Blvd., Ocean Springs, MS 39564"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2027-01-05",
-   "start": "10:30 AM",
-   "end": "3:00 PM",
-   "location": "Hard Rock Hotel and Casino",
-   "city": "Biloxi",
-   "address": "777 Beach Blvd., Biloxi, MS 39530"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2027-01-05",
-   "start": "11:00 AM",
-   "end": "3:00 PM",
-   "location": "Gulf Coast Event Center",
-   "city": "Gulfport",
-   "address": "9475 US 49, Gulfport, MS 39503"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2027-01-05",
-   "start": "12:00 PM",
-   "end": "6:00 PM",
-   "location": "First Methodist of Long Beach",
-   "city": "Long Beach",
-   "address": "208 PIne St, Long Beach, MS 39560"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2027-01-06",
-   "start": "10:00 AM",
-   "end": "4:00 PM",
-   "location": "American Red Cross - South Mississippi Chapter",
-   "city": "Gulfport",
-   "address": "612 E Pass Road, Gulfport, MS 39507"
-  },
-  {
-   "org": "American Red Cross",
-   "date": "2027-01-08",
-   "start": "10:00 AM",
-   "end": "4:00 PM",
    "location": "American Red Cross - South Mississippi Chapter",
    "city": "Gulfport",
    "address": "612 E Pass Road, Gulfport, MS 39507"
