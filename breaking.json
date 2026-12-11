@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T19:16:56.512237+00:00",
+ "updated": "2026-12-11T19:46:52.288222+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,12 +20,12 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 3 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 8 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -40,33 +40,23 @@
  },
  "items": [
   {
-   "title": "Gulfport man convicted of double homicide in Harrison County",
-   "source": "WXXV",
+   "title": "Nissan invests nearly $700 million in Canton plant",
+   "source": "WJTV",
    "scope": "local",
-   "published": "2026-12-11T18:11:12+00:00",
-   "summary": "A 54-year-old Gulfport man was convicted of two counts of first-degree murder and one count of unlawful possession of a weapon by a convicted felon Thursday in Harrison County. Christopher Antoine Davis was convicted after a jury trial at the Harrison County Courthouse. During th",
-   "url": "https://www.wxxv25.com/gulfport-man-convicted-of-double-homicide-in-harrison-county/",
-   "breaking": true,
+   "published": "2026-12-11T19:38:18+00:00",
+   "summary": "CANTON, Miss. (WJTV) - Nissan announced $1.4 billion in investments across its manufacturing operations in Tennessee and Mississippi to support the next generation of Nissan and INFINITI SUVs, trucks and hybrid vehicles. According to Nissan, the company will invest nearly $700 mi",
+   "url": "https://www.wjtv.com/news/business/nissan-invests-nearly-700-million-in-canton-plant/",
+   "breaking": false,
    "marked": false
   },
   {
-   "title": "Ukrainian general among 4 people killed in Kyiv car explosion",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T18:03:00+00:00",
-   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
-   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Ukraine under top alert after surprising car explosion in Kyiv",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T17:51:00+00:00",
-   "summary": "A deadly car explosion rocked Ukrainians on Friday. Dan Johnson with BBC News, a CBS News partner, joins with more details.",
-   "url": "https://www.cbsnews.com/video/ukraine-under-top-alert-after-surprising-car-explosion-in-kyiv/",
-   "breaking": true,
+   "title": "In farewell address, Hyde-Smith says Senate seat \u2018belongs to the people of Mississippi\u2019",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-11T19:30:11+00:00",
+   "summary": "Cindy Hyde-Smith became the first woman ever elected to represent Mississippi in either chamber of Congress.",
+   "url": "https://mississippitoday.org/2026/12/11/hyde-smith-farewell-address-mississippi/?utm_medium=rss",
+   "breaking": false,
    "marked": false
   },
   {
@@ -116,6 +106,16 @@
    "published": "2026-12-11T18:21:07+00:00",
    "summary": "One of the country\u2019s biggest 401(k) providers is experiencing an outage, leaving millions of customers locked out of their accounts.",
    "url": "https://www.wlox.com/2026/12/11/what-know-about-principal-financial-group-outage-barring-customers-their-401k-accounts/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Gulfport man convicted of double homicide in Harrison County",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T18:11:12+00:00",
+   "summary": "A 54-year-old Gulfport man was convicted of two counts of first-degree murder and one count of unlawful possession of a weapon by a convicted felon Thursday in Harrison County. Christopher Antoine Davis was convicted after a jury trial at the Harrison County Courthouse. During th",
+   "url": "https://www.wxxv25.com/gulfport-man-convicted-of-double-homicide-in-harrison-county/",
    "breaking": false,
    "marked": false
   },
@@ -350,12 +350,52 @@
    "marked": false
   },
   {
+   "title": "This week on \"Sunday Morning\" (Dec. 13)",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T19:44:15+00:00",
+   "summary": "A look at the features for this week's broadcast of the Emmy-winning program, hosted by Jane Pauley.",
+   "url": "https://www.cbsnews.com/news/this-week-on-sunday-morning-dec-13-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Book excerpt: \"Theo of Golden\" by Allen Levi",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T19:43:31+00:00",
+   "summary": "This debut novel, the story of a man who collects stories which was originally self-published, has vaulted to the top of the New York Times bestseller list.",
+   "url": "https://www.cbsnews.com/news/book-excerpt-theo-of-golden-by-allen-levi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Senate advances bill to avoid shutdown, teeing up final vote",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T19:11:02+00:00",
+   "published": "2026-12-11T19:32:34+00:00",
    "summary": "The Senate advanced a House-passed measure on Friday to keep the government funded and avoid a shutdown, teeing up a final vote.",
    "url": "https://www.cbsnews.com/news/government-shutdown-senate-house/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "NYC Council speaker says local college leaders aren't taking sexual assaults seriously enough",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T19:29:47+00:00",
+   "summary": "Leaders from universities across New York testified at a City Council hearing Tuesday about sexual assaults on college campuses. City Council Speaker Julie Menin at one point asked if the government should continue to give multi-million dollar tax exemptions if the institutions c",
+   "url": "https://www.cbsnews.com/video/nyc-council-speaker-says-colleges-arent-taking-aggressive-actions-to-combat-sexual-assaults/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "5 reasons investors are freaking out about AI and fleeing stocks",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T19:28:44+00:00",
+   "summary": "\"It's truly like a perfect storm, like a Category Five hurricane,\" one noted Wall Street analyst said of this week's stock market turmoil.",
+   "url": "https://www.cbsnews.com/news/ai-data-center-financing-fears-fed-rates-nscale/",
    "breaking": false,
    "marked": false
   },
@@ -450,12 +490,12 @@
    "marked": false
   },
   {
-   "title": "This week on \"Sunday Morning\" (Dec. 13)",
+   "title": "Ukrainian general among 4 people killed in Kyiv car explosion",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T18:05:25+00:00",
-   "summary": "A look at the features for this week's broadcast of the Emmy-winning program, hosted by Jane Pauley.",
-   "url": "https://www.cbsnews.com/news/this-week-on-sunday-morning-dec-13-2026/",
+   "published": "2026-12-11T18:03:00+00:00",
+   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
+   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
    "breaking": false,
    "marked": false
   },
@@ -476,6 +516,16 @@
    "published": "2026-12-11T17:55:20+00:00",
    "summary": "As a presidential election drew national attention to Wisconsin, photojournalist Joe Timmerman saw a different story emerge, one about belonging and the quiet work of building community.",
    "url": "https://www.npr.org/sections/the-picture-show/2026/12/11/g-s1-156834/how-a-story-about-election-became-series-about-community",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ukraine under top alert after surprising car explosion in Kyiv",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T17:51:00+00:00",
+   "summary": "A deadly car explosion rocked Ukrainians on Friday. Dan Johnson with BBC News, a CBS News partner, joins with more details.",
+   "url": "https://www.cbsnews.com/video/ukraine-under-top-alert-after-surprising-car-explosion-in-kyiv/",
    "breaking": false,
    "marked": false
   },
@@ -530,26 +580,6 @@
    "marked": false
   },
   {
-   "title": "Nike's iconic Air Jordan 11 \"Space Jam\" shoes are back",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T17:11:15+00:00",
-   "summary": "Nike is re-releasing the popular shoes Michael Jordan wore during major moments in his career. Content creator TJ Keasal joins with more details.",
-   "url": "https://www.cbsnews.com/video/nikes-iconic-air-jordan-11-space-jam-shoes-are-back/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Iran orders second nationwide shutdown in a week",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T17:09:57+00:00",
-   "summary": "Iran orders second shutdown in a week amid efforts to save fuel, as their Yemeni Houthi allies tell Riyadh residents to evacuate.",
-   "url": "https://www.cbsnews.com/news/iran-saudi-arabia-houthis-second-shutdown-threaten-financial-district/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Visitor finds \"exceptionally rare\" Ice Age artifact at national park",
    "source": "CBS News",
    "scope": "national",
@@ -566,16 +596,6 @@
    "published": "2026-12-11T16:07:12+00:00",
    "summary": "Principal Financial, which manages retirement plans for millions of workers, said it has no firm timeline for restoring access to its systems.",
    "url": "https://www.cbsnews.com/news/principal-financial-outage-401k-access-systems-offline/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:57:31+00:00",
-   "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
-   "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
    "breaking": false,
    "marked": false
   },
