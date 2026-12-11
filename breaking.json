@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T05:16:47.591628+00:00",
+ "updated": "2026-12-11T05:46:10.253735+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 17 in 6h window"
+   "note": "20 items in feed, 14 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Christopher Antoine Davis sentenced to two life terms after jury finds him guilty in double murder",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T04:12:53+00:00",
-   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
-   "url": "https://www.wlox.com/2026/12/11/christopher-antoine-davis-sentenced-two-life-terms-after-jury-finds-him-guilty-double-murder/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Zaire Wade, son of Dwyane Wade, indicted on attempted murder",
    "source": "CBS News",
@@ -96,6 +86,16 @@
    "published": "2026-12-11T04:15:27+00:00",
    "summary": "The Dream Program held its 20th annual Christmas party Thursday evening in Biloxi, celebrating all abilities.",
    "url": "https://www.wlox.com/2026/12/11/dream-program-hosts-20th-annual-christmas-party-biloxi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Christopher Antoine Davis sentenced to two life terms after jury finds him guilty in double murder",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T04:12:53+00:00",
+   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
+   "url": "https://www.wlox.com/2026/12/11/christopher-antoine-davis-sentenced-two-life-terms-after-jury-finds-him-guilty-double-murder/",
    "breaking": false,
    "marked": false
   },
@@ -326,36 +326,6 @@
    "published": "2026-12-10T23:46:34+00:00",
    "summary": "The jury heard two days of testimony before delivering its verdict.",
    "url": "https://www.wlox.com/2026/12/10/jury-awards-3-million-victim-family-alan-moran-child-exploitation-civil-suit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate Republicans signal they may drop agenda to avoid shutdown",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T23:29:46+00:00",
-   "summary": "There is growing optimism on Capitol Hill that a government shutdown can be avoided. Senate Republicans signal they may drop part of their agenda, and a vote on the House funding bill is set for Friday.",
-   "url": "https://www.wlox.com/2026/12/10/senate-republicans-signal-they-may-drop-agenda-avoid-shutdown/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump calls for juvenile justice changes after subway attack",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T23:24:45+00:00",
-   "summary": "President Donald Trump called Thursday for changes to the U.S. juvenile justice system to allow life sentences after the deadly attack on Jacky Liang, a Brooklyn chef who died following an attack on the subway.",
-   "url": "https://www.wlox.com/2026/12/10/trump-speaks-out-following-subway-attack-brooklyn-chef/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Parents charged after newborn dies, tests positive for multiple drugs, deputies say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T23:21:31+00:00",
-   "summary": "Two Iowa parents have been charged after their newborn son died and a hair sample tested positive for marijuana and cocaine, authorities said.",
-   "url": "https://www.wlox.com/2026/12/10/parents-charged-after-newborn-dies-tests-positive-multiple-drugs-deputies-say/",
    "breaking": false,
    "marked": false
   },
@@ -596,16 +566,6 @@
    "published": "2026-12-11T00:32:16+00:00",
    "summary": "Benjamin Netanyahu, Israel's longest-serving prime minister, is out of power. He was voted out of office Thursday in a new Israeli government now led by Gadi Eisenkot. Trevor Phillips has more details.",
    "url": "https://www.cbsnews.com/video/eisenkot-promises-new-chapter-israel-after-netanyahus-ouster/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "12/10: CBS Evening News",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-10T23:30:00+00:00",
-   "summary": "Stock market sees major selloff; Jensen Huang faces another Capitol Hill grilling.",
-   "url": "https://www.cbsnews.com/video/121026-cbs-evening-news/",
    "breaking": false,
    "marked": false
   }
