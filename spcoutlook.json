@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-11T05:52:19.271546Z",
+ "fetched_at": "2026-12-11T07:52:18.965002Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -32,7 +32,7 @@
  "days": [
   {
    "day": 1,
-   "label": "Tomorrow",
+   "label": "Today",
    "date": "2026-12-11",
    "category": "NONE",
    "category_label": "No risk",
@@ -46,19 +46,28 @@
   {
    "day": 2,
    "label": "Tomorrow",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "category": "NONE",
    "category_label": "No risk",
    "dn": 0,
-   "valid": "2026-12-11T12:00:00+00:00",
-   "valid_end": "2026-12-12T12:00:00+00:00",
-   "issue": "2026-12-10T16:48:00+00:00",
-   "forecaster": "Jewell",
-   "areas": {}
+   "valid": "2026-12-12T12:00:00+00:00",
+   "valid_end": "2026-12-13T12:00:00+00:00",
+   "issue": "2026-12-11T06:25:00+00:00",
+   "forecaster": "Leitman",
+   "areas": {
+    "TSTM": [
+     "Baton Rouge",
+     "Houston",
+     "New Orleans"
+    ],
+    "MRGL": [
+     "Houston"
+    ]
+   }
   },
   {
    "day": 3,
-   "label": "Sat",
+   "label": "Tomorrow",
    "date": "2026-12-12",
    "category": "NONE",
    "category_label": "No risk",
