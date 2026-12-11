@@ -1,27 +1,9 @@
 {
- "generated": "2026-12-11T07:25:37-06:00",
- "dataAsOf": "2026-12-11T13:00:18.865Z",
+ "generated": "2026-12-11T13:25:50-06:00",
+ "dataAsOf": "2026-12-11T19:01:47.034Z",
  "source": "Launch facts: Launch Library 2 by The Space Devs, via the SpaceNexus open feed \u2014 Data: SpaceNexus (spacenexus.us), CC BY 4.0 \u2022 Stennis: NASA",
  "visibilityNote": "Coast-region means a Florida or Starbase, TX pad \u2014 closest to the Coast. Actual visibility from Gulfport depends on trajectory, time and weather and is not claimed.",
  "launches": [
-  {
-   "rocket": "Falcon 9 Block 5",
-   "mission": "NROL-53",
-   "provider": "SpaceX",
-   "pad": "Vandenberg SFB, CA, USA",
-   "country": "USA",
-   "status": "Go",
-   "precision": "minute",
-   "coastRegion": false,
-   "dateChanges": 1,
-   "page": "https://spacenexus.us/launch/cmx6jwjwq234wnlw3vkxgowii",
-   "netISO": "2026-12-11T14:00:00+00:00",
-   "date": "Fri Dec 11",
-   "time": "8:00 AM CT",
-   "timeApprox": false,
-   "windowStartISO": "2026-12-11T14:00:00.000Z",
-   "windowEndISO": "2026-12-11T15:20:00.000Z"
-  },
   {
    "rocket": "Electron",
    "mission": "BlackSky Gen-3 6",
@@ -183,6 +165,24 @@
    "timeApprox": false,
    "windowStartISO": "2026-12-19T16:35:00.000Z",
    "windowEndISO": "2026-12-19T20:35:00.000Z"
+  },
+  {
+   "rocket": "Long March 8A",
+   "mission": "SatNet LEO Group",
+   "provider": "China Aerospace Science and Technology Corporation",
+   "pad": "Wenchang Space Launch Site, People's Republic of China",
+   "country": "CHN",
+   "status": "To be confirmed",
+   "precision": "hour",
+   "coastRegion": false,
+   "dateChanges": 0,
+   "page": "https://spacenexus.us/launch/cmxgbxfew0c6e8vumfjvqdnh9",
+   "netISO": "2026-12-20T23:00:00+00:00",
+   "date": "Sun Dec 20",
+   "time": "5:00 PM CT",
+   "timeApprox": true,
+   "windowStartISO": "2026-12-20T23:00:00.000Z",
+   "windowEndISO": "2026-12-21T02:00:00.000Z"
   }
  ],
  "nextCoastRegion": {
@@ -204,22 +204,6 @@
   "windowEndISO": "2026-12-19T11:18:00.000Z"
  },
  "onDeck": [
-  {
-   "rocket": "Starship V3",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "provider": "SpaceX",
-   "pad": "SpaceX Starbase, TX, USA",
-   "country": "USA",
-   "status": "Date not firm",
-   "precision": "month",
-   "coastRegion": true,
-   "dateChanges": 0,
-   "page": "https://spacenexus.us/launch/cmx7zuwsl2aenoje7ww3b1eny",
-   "netISO": null,
-   "date": "December 2026 \u2014 date not set",
-   "time": null,
-   "timeApprox": false
-  },
   {
    "rocket": "Falcon 9 Block 5",
    "mission": "USSF-31",
@@ -247,6 +231,22 @@
    "coastRegion": true,
    "dateChanges": 0,
    "page": "https://spacenexus.us/launch/cmoxaoe561oy310zhwk4ztl6c",
+   "netISO": null,
+   "date": "December 2026 \u2014 date not set",
+   "time": null,
+   "timeApprox": false
+  },
+  {
+   "rocket": "Starship V3",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "provider": "SpaceX",
+   "pad": "SpaceX Starbase, TX, USA",
+   "country": "USA",
+   "status": "Date not firm",
+   "precision": "month",
+   "coastRegion": true,
+   "dateChanges": 0,
+   "page": "https://spacenexus.us/launch/cmx7zuwsl2aenoje7ww3b1eny",
    "netISO": null,
    "date": "December 2026 \u2014 date not set",
    "time": null,
