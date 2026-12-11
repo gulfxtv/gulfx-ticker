@@ -68,7 +68,7 @@
   #fcmark { position:absolute; left:50%; top:50%; z-index:4; pointer-events:none; display:flex; align-items:center; gap:10px; transform:translate(-6px,-50%); }
   #fcmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
   #fcmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
-  #fcvalid { position:absolute; left:0; bottom:0; z-index:6; padding:12px 20px 14px; background:rgba(4,12,24,.85); pointer-events:none; width:760px; }
+  #fcvalid { position:absolute; left:0; bottom:0; z-index:6; padding:12px 20px 14px; background:rgba(4,12,24,.85); pointer-events:none; width:700px; }
   /* hourly timeline: one tick per GFS frame, hour labels every 3h
      (day shown at the rollover), gold = played, bright gold = now */
   /* dry-hour chip: shown when the GFS frame carries no precip >= 5 dBZ,
@@ -1975,7 +1975,7 @@
       <div class="scene" id="scene-pollen">
         <div class="tag">POLLEN COUNT <b>&bull; GULF COAST — POLLEN.COM</b></div>
         <div id="polwrap">
-          <svg class="motif" style="right:24px;top:84px;width:150px;opacity:.30" viewBox="0 0 120 200" aria-hidden="true"><g stroke="#f5b921" stroke-width="6" fill="none" stroke-linecap="round"><path d="M60 22 L22 58 M60 22 L98 58 M60 22 L60 6"/><circle cx="60" cy="34" r="10" fill="#f5b921" stroke="none"/></g><path d="M48 58 h24 l6 118 h-36 z" fill="#e8f2ff" fill-opacity=".85"/><rect x="44" y="96" width="32" height="10" fill="#0a1e38"/><rect x="44" y="128" width="32" height="10" fill="#0a1e38"/><path d="M30 176 h60 l8 14 h-76 z" fill="#f5b921"/><path d="M20 58 q40 -14 80 0" fill="none" stroke="#f5b921" stroke-width="5" stroke-linecap="round"/></svg>
+          <svg class="motif" style="right:24px;top:84px;width:150px;opacity:.30" viewBox="0 0 120 200" aria-hidden="true"><g stroke="#f5b921" stroke-width="5" fill="none" stroke-linecap="round"><path d="M28 34 h14 M78 34 h14"/><circle cx="60" cy="34" r="10" fill="#f5b921" stroke="none"/></g><path d="M48 58 h24 l6 118 h-36 z" fill="#e8f2ff" fill-opacity=".85"/><rect x="44" y="96" width="32" height="10" fill="#0a1e38"/><rect x="44" y="128" width="32" height="10" fill="#0a1e38"/><path d="M30 176 h60 l8 14 h-76 z" fill="#f5b921"/><path d="M20 58 q40 -14 80 0" fill="none" stroke="#f5b921" stroke-width="5" stroke-linecap="round"/></svg>
           <div id="poltop">
             <div id="polbig" style="--i:0"><div class="pk">TODAY&rsquo;S POLLEN &mdash; GULFPORT</div><div id="polnum">—</div><span id="pollevel">—</span><div id="poldesc">Loading pollen count…</div></div>
             <div id="poltypes"><h3>WHAT&rsquo;S IN THE AIR TODAY</h3><div id="poltypegrid" style="display:contents"><div class="poltype" style="--i:1"><div class="pi">🌳</div><div><div class="pt">TREE POLLEN</div><div class="pn">—</div></div></div><div class="poltype" style="--i:2"><div class="pi">🌾</div><div><div class="pt">GRASS POLLEN</div><div class="pn">—</div></div></div><div class="poltype" style="--i:3"><div class="pi">🌿</div><div><div class="pt">RAGWEED</div><div class="pn">—</div></div></div></div></div>
@@ -2997,7 +2997,7 @@ function renderLightning(){
     ? al.map(a=>'<div class="ltalert"><div class="la-ev">'+escW(a.event)+'</div><div class="la-hd">'+escW(a.headline)+'</div><div class="la-meta">'+escW(a.areas)+'</div></div>').join('')
     : '<div class="ltallclear">&#10003; NO LIGHTNING ALERTS &mdash; no Severe Thunderstorm or Tornado Watch or Warning is in effect for the six Coast counties right now.</div>';
   $('ltstrikes').innerHTML = d.strikes_available ? '' : '<b>LIVE STRIKES:</b> '+escW(d.strikes_note||'No public live strike feed is available, so no strike positions are plotted.');
-  $('ltfoot').innerHTML='Source: <b>National Weather Service</b> &middot; api.weather.gov &middot; <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Updated '+escW(d.as_of_ct||'')+' &middot; This scene hides itself if the feed goes stale';
+  $('ltfoot').innerHTML='Source: <b>National Weather Service</b> &middot; <b>NOAA Storm Prediction Center</b> &middot; Updated '+escW(d.as_of_ct||'')+' &middot; Hides itself if the feed goes stale';
 }
 
 let bkTimer=null, bkPage=0;
@@ -5317,7 +5317,16 @@ function renderPestWatch(snap){
   const at=new Date(w.at);
   const atStr=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   const ch=$('pestchips');
-  if(ch) ch.innerHTML=`<span class="pestchip">Now <b>${fmtT(w.t)}</b></span><span class="pestchip">Humidity <b>${w.rh===null?'—':Math.round(w.rh)+'%'}</b></span><span class="pestchip">Rain 24h <b>${fmtR(w.r24)}</b></span><span class="pestchip">Rain today <b>${fmtR(w.rtoday)}</b></span><span class="pestchip">Today&rsquo;s low <b>${fmtT(w.tlo)}</b></span><span class="pestchip">As of <b>${atStr}</b></span>`;
+  /* chips only for inputs actually present — a partial fetch never
+     shows a made-up number or a dangling dash for a missing high/low */
+  if(ch){ const chips=[`<span class="pestchip">Now <b>${fmtT(w.t)}</b></span>`,
+      `<span class="pestchip">Humidity <b>${w.rh===null?'—':Math.round(w.rh)+'%'}</b></span>`];
+    if(w.r24!==null&&w.r24!==undefined) chips.push(`<span class="pestchip">Rain 24h <b>${fmtR(w.r24)}</b></span>`);
+    if(w.rtoday!==null&&w.rtoday!==undefined) chips.push(`<span class="pestchip">Rain today <b>${fmtR(w.rtoday)}</b></span>`);
+    if(w.thi!==null&&w.thi!==undefined) chips.push(`<span class="pestchip">Today&rsquo;s high <b>${fmtT(w.thi)}</b></span>`);
+    if(w.tlo!==null&&w.tlo!==undefined) chips.push(`<span class="pestchip">Tonight&rsquo;s low <b>${fmtT(w.tlo)}</b></span>`);
+    chips.push(`<span class="pestchip">As of <b>${atStr}</b></span>`);
+    ch.innerHTML=chips.join(''); }
   grid.innerHTML=PEST_DEFS.map((d,i)=>{
     const lv=pestLevel(d,w);
     return `<div class="pestcard" style="--i:${i}"><div class="prow"><span class="pico">${d.icon}</span><span class="pname">${d.name}</span><span class="pestpill ${lv[1]}">${lv[0]}</span></div><div class="pwhy">${d.why(w)}</div><div class="ptip"><b>Tip:</b> ${d.tip}</div></div>`;
