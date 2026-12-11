@@ -3987,7 +3987,7 @@ function cngPanel(c, i){
   const st=c.live?'● LIVE NOW':(c.in_session?'IN SESSION':'NOT IN SESSION');
   let body='';
   if(c.live) body='<div class="cngnote">Floor proceedings are live now.</div>';
-  else if(!c.in_session && c.next_session && cngWhen(c.next_session,'America/Chicago')){
+  else if(c.next_session && cngWhen(c.next_session,'America/Chicago')){
     const ct=cngWhen(c.next_session,'America/Chicago'), et=cngWhen(c.next_session,'America/New_York');
     body='<div class="cngnextlab">NEXT CONVENES</div>'+
       '<div class="cngnext">'+cngEsc(ct.day)+'<br>'+cngEsc(ct.time)+' CT</div>'+
@@ -4060,16 +4060,9 @@ function congressEnter(){
     v.src=c.stream; v.onerror=fallback;
   } else { fallback(); return; }
   const pr=v.play(); if(pr) pr.catch(()=>{});
-  /* stall guard: 12s for a feed that has answered nothing (the
-     NASA/NOAA allowance), but a chamber DVR playlist runs ~900KB /
-     20k+ segments late in a legislative day (measured Dec 10, 2026),
-     so once metadata has landed the feed gets 25s total to produce
-     its first frame before the status card takes over */
-  setTimeout(()=>{
-    if(gen!==congressGen || played) return;
-    if(v.readyState>=1) setTimeout(()=>{ if(gen===congressGen && !played) fallback(); }, 13000);
-    else fallback();
-  }, 12000);
+  /* stall guard, same 12s the NASA/NOAA scenes allow a cold fetch:
+     a feed that has not produced a frame by then is not coming */
+  setTimeout(()=>{ if(gen===congressGen && !played) fallback(); }, 12000);
 }
 function renderEconomy(j){
   const inf=j.inflation||{}, un=j.unemployment||{}, gdp=j.gdp||{}, gas=j.gas||null, eggs=j.eggs||null;
