@@ -5773,6 +5773,11 @@ function trainsEnter(){
   playEnter('scene-trains');
   trActive=true; initTrMap();
   if(trMap){ try{ trMap.resize(); }catch(e){} }
+  /* Dec 10: show the pop-ups from the data already in hand the moment the
+     scene opens — re-entry used to depend on the trains.json fetch
+     finishing, so one failed/slow fetch left the map with markers and
+     no cards until the next 60s refresh */
+  if(trData) renderTrPops();
   loadTrains();
   if(trRefreshTimer) clearInterval(trRefreshTimer);
   trRefreshTimer=setInterval(()=>{ if(trActive) loadTrains(); }, 60000);
@@ -5840,7 +5845,7 @@ async function loadTrains(){
       soon.innerHTML='';
     }
     if(trActive){ initTrMap(); updateTrainMarkers(); frameTrains(false); renderTrPops(); }
-  }catch(e){}
+  }catch(e){ if(trActive && trData){ try{ renderTrPops(); }catch(e2){} } }
 }
 loadTrains(); setInterval(loadTrains, 600000);
 /* =====================================================================
