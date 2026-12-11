@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T09:46:40.163469+00:00",
+ "updated": "2026-12-11T10:16:52.260209+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 10 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -90,52 +90,92 @@
    "marked": false
   },
   {
-   "title": "Dream Program hosts 20th annual Christmas party in Biloxi",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T04:15:27+00:00",
-   "summary": "The Dream Program held its 20th annual Christmas party Thursday evening in Biloxi, celebrating all abilities.",
-   "url": "https://www.wlox.com/2026/12/11/dream-program-hosts-20th-annual-christmas-party-biloxi/",
+   "title": "Life-changing advice from NPR's most popular self-help stories of 2026",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:01:00+00:00",
+   "summary": "Expert tips from our most read stories of the year: how to boost self-esteem, get a better night's sleep, avoid \"forever chemicals\" and more.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6065514/life-changing-advice-npr-most-popular-self-help-stories-2026",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Christopher Antoine Davis sentenced to two life terms after jury finds him guilty in double murder",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T04:12:53+00:00",
-   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
-   "url": "https://www.wlox.com/2026/12/11/christopher-antoine-davis-sentenced-two-life-terms-after-jury-finds-him-guilty-double-murder/",
+   "title": "Trump administration turns to AI to screen civil rights complaints",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Introducing our WXXV Student Athlete of the Week, Biloxi\u2019s Carly Blake!",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T04:07:08+00:00",
-   "summary": "For many young athletes, soccer starts as a childhood pastime. For Biloxi\u2019s Carly Blake, it quickly became a lifelong passion. Blake first fell in love with the game when she was just four or five years old while playing with the Biloxi Soccer Organization. One memory, in particu",
-   "url": "https://www.wxxv25.com/introducing-our-wxxv-student-athlete-of-the-week-biloxis-carly-blake/",
+   "title": "Fill in the blank in the quiz: Princess Diana's ______ sold for $7.2 million?!",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "Plus: AOC, John Wayne, a black sheep and a press secretary!",
+   "url": "https://www.npr.org/2026/12/11/g-s1-158570/trump-nvidia-aoc-arch-news-quiz",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "The average US 30-year mortgage rate rises to 7.23%, its first increase in three weeks",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T04:00:54+00:00",
-   "summary": "By ALEX VEIGA The average long-term U.S. mortgage rate rose for the first time in three weeks, a setback for prospective homebuyers already facing mounting borrowing costs in the wake of a sharp runup in home loan rates this fall. The average 30-year fixed-rate mortgage in the U.",
-   "url": "https://www.wxxv25.com/the-average-us-30-year-mortgage-rate-rises-to-7-23-its-first-increase-in-three-weeks/",
+   "title": "Federal THC ban is a buzzkill for customers and businesses",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "A new federal ban on products containing hemp-derived THC is taking effect, closing a loophole that's created a booming, multi-generational market for cannabis drinks and edibles.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6065813/federal-thc-ban-north-carolina",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Heavy rain possible along Gulf Coast this weekend",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T03:49:00+00:00",
-   "summary": "An active weather pattern will lead to a storm system passing along the Gulf Coast this weekend, bringing the risk for heavy rain and possibly severe weather to South Mississippi.",
-   "url": "https://www.wlox.com/2026/12/09/heavy-rain-possible-along-gulf-coast-this-weekend/",
+   "title": "With a potential shutdown looming, Senate will vote on government funding bill",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "The government will run out of funding at the end of the day on Friday if the Senate fails to pass a funding measure approved by the House earlier this week.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Can the lessons of 1929 help us avert another economic crisis?",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "The New York Times financial columnist Andrew Ross Sorkin draws parallels between the stock market crash of 1929 and today's economic uncertainty. Originally broadcast Dec. 10, 2025.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6070688/can-the-lessons-of-1929-help-us-avert-another-economic-crisis",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eat, pray, write. Why Liz Gilbert thinks you should pen a love letter to yourself",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "The Eat, Pray, Love author has come through some tumultuous times by practicing a radical form of self love. She shares a practice to unlock your own voice of compassion.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6068158/self-doubt-love-yourself-elizabeth-gilbert",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "A Kansas mayor detained by ICE faces fears of deportation",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T09:40:42+00:00",
+   "summary": "Joe Ceballos was mayor of Coldwater, Kansas, until the state charged him with voter fraud. He was later detained by ICE and now fears deportation. He spoke to his friend for StoryCorps.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6068022/a-kansas-mayor-detained-by-ice-faces-fears-of-deportation",
    "breaking": false,
    "marked": false
   },
