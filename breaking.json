@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T10:46:52.768044+00:00",
+ "updated": "2026-12-11T11:18:13.561357+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 4 in 6h window"
   }
  },
  "items": [
@@ -43,10 +43,40 @@
    "title": "Car explodes in Ukraine's capital Kyiv, killing 4, mayor says",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T10:45:36+00:00",
-   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people.",
+   "published": "2026-12-11T11:17:40+00:00",
+   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
    "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T11:10:00+00:00",
+   "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
+   "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Friday\u2019s Forecast",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T11:10:22+00:00",
+   "summary": "Friday\u2019s Forecast",
+   "url": "https://www.wlox.com/2026/12/11/fridays-forecast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Record-size male great white shark tagged by group off North Carolina coast",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T10:48:04+00:00",
+   "summary": "OCEARCH tagged Magnus, which measures 15 feet 11 inches, about 10 miles off Surf City.",
+   "url": "https://www.wlox.com/2026/12/11/record-size-male-great-white-shark-tagged-by-group-off-north-carolina-coast/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -70,22 +100,12 @@
    "marked": false
   },
   {
-   "title": "The S&P 500 sinks 2.9%, and the Dow drops 1,500 in a wipeout on Wall Street as inflation stays high",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T05:00:57+00:00",
-   "summary": "By STAN CHOE NEW YORK (AP) \u2014 U.S. stocks tumbled Thursday following the latest reminder that inflation remains too high for most people across the country. The S&P 500 dropped 2.9%, and the index that forms the backbone of many 401(k) accounts is back to 9.9% below its all-time h",
-   "url": "https://www.wxxv25.com/the-sp-500-sinks-2-9-and-the-dow-drops-1500-in-a-wipeout-on-wall-street-as-inflation-stays-high/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Community invited to Christmas at La Pointe-Krebs in Pascagoula",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T05:00:54+00:00",
-   "summary": "PASCAGOULA, Miss. (WXXV)- If you\u2019re looking to get into the holiday spirit this weekend, one of Mississippi\u2019s oldest homes is hosting a festive fundraiser in Pascagoula. The La Pointe-Krebs House and Museum is holding its annual \u2018Christmas at La Pointe-Krebs\u2019 event this Sunday, D",
-   "url": "https://www.wxxv25.com/community-invited-to-christmas-at-la-pointe-krebs-in-pascagoula/",
+   "title": "A Round w/ Fisher Stevens: Justin Timberlake & Viral Lobster Salad | Straight Up with Vlad and Kelly",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T11:00:15+00:00",
+   "summary": "Justin Timberlake is back in the headlines, and this time, he's letting the cameras in. So is his documentary an honest look at the man behind the music, or an attempt to rewrite the narrative? Vlad and Kelly are joined by Oscar-winning filmmaker Fisher Stevens, who spent years d",
+   "url": "https://www.cbsnews.com/video/a-round-w-fisher-stevens-justin-timberlake-viral-lobster-salad-straight-up-with-vlad-and-kelly/",
    "breaking": false,
    "marked": false
   },
@@ -110,32 +130,12 @@
    "marked": false
   },
   {
-   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "title": "Federal THC ban is a buzzkill for customers and businesses",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
-   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eat, pray, write. Why Liz Gilbert thinks you should pen a love letter to yourself",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The Eat, Pray, Love author has come through some tumultuous times by practicing a radical form of self love. She shares a practice to unlock your own voice of compassion.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6068158/self-doubt-love-yourself-elizabeth-gilbert",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "With a potential shutdown looming, Senate will vote on government funding bill",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The government will run out of funding at the end of the day on Friday if the Senate fails to pass a funding measure approved by the House earlier this week.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+   "summary": "A new federal ban on products containing hemp-derived THC is taking effect, closing a loophole that's created a booming, multi-generational market for cannabis drinks and edibles.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6065813/federal-thc-ban-north-carolina",
    "breaking": false,
    "marked": false
   },
@@ -150,12 +150,12 @@
    "marked": false
   },
   {
-   "title": "Federal THC ban is a buzzkill for customers and businesses",
+   "title": "Eat, pray, write. Why Liz Gilbert thinks you should pen a love letter to yourself",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
-   "summary": "A new federal ban on products containing hemp-derived THC is taking effect, closing a loophole that's created a booming, multi-generational market for cannabis drinks and edibles.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6065813/federal-thc-ban-north-carolina",
+   "summary": "The Eat, Pray, Love author has come through some tumultuous times by practicing a radical form of self love. She shares a practice to unlock your own voice of compassion.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6068158/self-doubt-love-yourself-elizabeth-gilbert",
    "breaking": false,
    "marked": false
   },
@@ -166,6 +166,26 @@
    "published": "2026-12-11T10:00:00+00:00",
    "summary": "Plus: AOC, John Wayne, a black sheep and a press secretary!",
    "url": "https://www.npr.org/2026/12/11/g-s1-158570/trump-nvidia-aoc-arch-news-quiz",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "With a potential shutdown looming, Senate will vote on government funding bill",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "The government will run out of funding at the end of the day on Friday if the Senate fails to pass a funding measure approved by the House earlier this week.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
    "breaking": false,
    "marked": false
   },
