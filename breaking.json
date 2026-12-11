@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T18:16:36.800144+00:00",
+ "updated": "2026-12-11T18:46:41.608492+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 15 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,17 +25,17 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 24 in 6h window"
+   "note": "30 items in feed, 23 in 6h window"
   }
  },
  "items": [
@@ -63,10 +63,30 @@
    "title": "Ukraine under top alert after surprising car explosion in Kyiv",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T17:51:34+00:00",
+   "published": "2026-12-11T17:51:00+00:00",
    "summary": "A deadly car explosion rocked Ukrainians on Friday. Dan Johnson with BBC News, a CBS News partner, joins with more details.",
    "url": "https://www.cbsnews.com/video/ukraine-under-top-alert-after-surprising-car-explosion-in-kyiv/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "You can now apply for a US passport online. Here\u2019s how",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T18:36:01+00:00",
+   "summary": "Select Americans can now apply for their first U.S. passport online. Learn about the digital application and available passport options.",
+   "url": "https://www.wlox.com/2026/12/11/you-can-now-apply-us-passport-online-heres-how/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What to know about the Principal Financial Group outage barring customers from their 401(k) accounts",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T18:21:07+00:00",
+   "summary": "One of the country\u2019s biggest 401(k) providers is experiencing an outage, leaving millions of customers locked out of their accounts.",
+   "url": "https://www.wlox.com/2026/12/11/what-know-about-principal-financial-group-outage-barring-customers-their-401k-accounts/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -340,22 +360,12 @@
    "marked": false
   },
   {
-   "title": "GUILTY: Gulfport man sentenced for shooting and killing his wife, her friend",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T12:45:15+00:00",
-   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
-   "url": "https://www.wlox.com/2026/12/11/guilty-gulfport-man-sentenced-shooting-killing-his-wife-her-friend/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Federal hemp ban taking effect Friday as hope dims for last-minute deal",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T12:23:06+00:00",
-   "summary": "Online fire sales, a federal lawsuit and a flurry of lobbying on Capitol Hill marked the final hours before a federal ban on popular hemp-derived THC gummies, seltzers and other products took effect Friday, with advocates losing faith that a last-minute deal might save the multib",
-   "url": "https://www.wjtv.com/news/business/federal-hemp-ban-taking-effect-friday-as-hope-dims-for-last-minute-deal/",
+   "title": "Guggenheim Abu Dhabi opens, casting a light on global pop art",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T18:26:52+00:00",
+   "summary": "Guggenheim Abu Dhabi museum opens to the public 20 years after its inception, revealing an architectural marvel with regional pieces alongside the giants of modern art.",
+   "url": "https://www.npr.org/2026/12/11/g-s1-158936/abu-dhabi-guggenheim-uae-art",
    "breaking": false,
    "marked": false
   },
@@ -363,9 +373,19 @@
    "title": "Trump says Putin agreed to holiday ceasefire with Ukraine",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T18:15:00+00:00",
+   "published": "2026-12-11T18:24:55+00:00",
    "summary": "President Trump said Friday that Russian President Vladimir Putin agreed to a ceasefire with Ukraine to mark the new year and Orthodox Christmas.",
    "url": "https://www.cbsnews.com/news/trump-putin-russia-ukraine-ceasefire-prisoner-swap/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump blames the Federal Reserve for stocks slumping. Is he right?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T18:17:28+00:00",
+   "summary": "The Fed is signaling that policymakers won't come to the stock market's rescue, according to Wall Street analysts. That's rattling investors.",
+   "url": "https://www.cbsnews.com/news/trump-stock-market-selloff-federal-reserve-warsh/",
    "breaking": false,
    "marked": false
   },
@@ -520,36 +540,6 @@
    "marked": false
   },
   {
-   "title": "Exclusive discounts from CBS Mornings Deals",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T16:21:15+00:00",
-   "summary": "On this edition of CBS Deals, we show you items that could help improve your everyday lifestyle. Visit cbsdeals.com to take advantage of these exclusive deals today. CBS earns commissions on purchases made through cbsdeals.com.",
-   "url": "https://www.cbsnews.com/video/cbs-mornings-deals-121126/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mickey Guyton gets emotional talking about 2016 Dolly Parton meeting: \"She meant a lot\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T16:19:31+00:00",
-   "summary": "Mickey Guyton talks about performing a tribute to Dolly Parton, meeting the music icon for the first time in 2016 and her holiday tour.",
-   "url": "https://www.cbsnews.com/video/mickey-guyton-gets-emotional-talking-about-2016-dolly-parton-meeting-she-meant-a-lot/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "New UFO files include report on mysterious \"smoke-like object\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T16:09:21+00:00",
-   "summary": "A pair of witnesses \"immediately acknowledged the event aloud to one another, asking 'Did you see that?' and 'What was that?'\" a Pentagon report said.",
-   "url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Principal Financial 401(k) plan users locked out of their accounts",
    "source": "CBS News",
    "scope": "national",
@@ -566,6 +556,16 @@
    "published": "2026-12-11T14:57:31+00:00",
    "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
    "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Netanyahu ousted, Israel's Eisenkot becomes prime minister",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:28:00+00:00",
+   "summary": "Centrist Gadi Eisenkot is now leading Israel, ousting Benjamin Netanyahu, the country's right-wing leader and longest-serving prime minister. Tom Nides, a former U.S. ambassador to Israel, joins with more insight.",
+   "url": "https://www.cbsnews.com/video/netanyahu-is-out-of-power-in-israel-as-eisenkot-becomes-prime-minister/",
    "breaking": false,
    "marked": false
   },
