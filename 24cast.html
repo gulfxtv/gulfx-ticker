@@ -1973,7 +1973,7 @@
   </div>
   <div id="main">
     <div id="stagebox">
-      <div class="scene on" id="scene-radar">
+      <div class="scene" id="scene-radar">
         <div class="tag">LIVE RADAR <b>&bull; GULFPORT / MISSISSIPPI COAST</b></div>
         <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
         <img class="rframe" id="radarimg" alt="Live radar — NOAA MRMS">
@@ -2218,7 +2218,7 @@
         <div class="tag" id="cccarde">EVENING COAST CHECK</div>
         <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="metadata" src="coastcheck-evening.mp4"></video></div>
       </div>
-      <div class="scene" id="scene-nasa">
+      <div class="scene on" id="scene-nasa"><!-- videos first (Luke Dec 10): NASA is the boot scene; the first rotator tick formally enters rotScenes[0] (a Coast Check once that gate opens and its JSON is in) -->
         <div class="tag">NASA <b>&bull; FROM THE COAST TO SPACE</b></div>
         <video class="pdvid" id="nasavid" muted playsinline preload="auto"></video>
         <div class="pdshade"><div class="pdtitle" id="nasatitle">—</div>
