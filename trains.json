@@ -90,17 +90,22 @@
     }
    ],
    "live": {
-    "state": "Predeparture",
+    "state": "Active",
     "msg": " ",
-    "lat": 30.69151,
-    "lon": -88.03501,
-    "speed": 0,
+    "lat": 30.59097,
+    "lon": -88.1447,
+    "speed": 78,
     "next": "Next Coast stop: Pascagoula",
+    "lastDep": {
+     "name": "Mobile",
+     "time": "4:30 PM",
+     "lateMin": 0
+    },
     "lateMin": 0,
     "nextStop": {
-     "name": "Mobile",
-     "eta": "4:30 PM",
-     "sched": "4:30 PM",
+     "name": "Pascagoula",
+     "eta": "5:09 PM",
+     "sched": "5:09 PM",
      "lateMin": 0
     },
     "dest": {
