@@ -2885,7 +2885,7 @@ const SPC_STATE_BORDERS=[
  [[-88.47,30.25],[-88.47,32.40]],
  [[-88.47,31.00],[-87.00,31.00],[-85.00,31.00]]
 ];
-const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.55,31.80],['AL',-87.20,31.60],['FL',-85.60,30.55]];
+const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.28,31.80],['AL',-87.20,31.60],['FL',-85.60,30.55]];
 /* Catmull-Rom -> cubic Bezier smoothing, so raw SPC polygon points render
    with soft rounded edges instead of jagged straight segments. Geometry
    (the coordinates) is unchanged; only the rendering is smoothed. */
@@ -2974,7 +2974,7 @@ function drawSpcMap(){
   const gp=spcProj(-89.093,30.367,W,H);
   h+='<circle cx="'+gp[0].toFixed(1)+'" cy="'+gp[1].toFixed(1)+'" r="20" fill="none" stroke="#f5b921" stroke-width="2" stroke-opacity=".55"/>';
   h+='<g transform="translate('+gp[0].toFixed(1)+','+gp[1].toFixed(1)+')"><path d="M0 -13 L3.8 -4.2 L13 -4 L5.8 2.2 L8.2 11.5 L0 6 L-8.2 11.5 L-5.8 2.2 L-13 -4 L-3.8 -4.2 Z" fill="#f5b921" stroke="#fff" stroke-width="1.5"/></g>';
-  h+='<text x="'+gp[0].toFixed(0)+'" y="'+(gp[1]-26).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
+  h+='<text x="'+(gp[0]-15).toFixed(0)+'" y="'+(gp[1]-26).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
   h+='</g>';
   svg.innerHTML=h;
 }
