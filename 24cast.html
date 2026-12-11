@@ -2523,7 +2523,7 @@
       <div class="scene" id="scene-health">
         <div class="tag">HEALTH INSPECTIONS <b>&bull; GRADE C &bull; MISSISSIPPI GULF COAST</b></div>
         <div id="hwrap">
-          <div id="hpg">GRADE C INSPECTIONS — LAST 30 DAYS</div>
+          <div id="hpg">GRADE C INSPECTIONS — LAST 7 DAYS</div>
           <div id="hpages"></div>
           <div id="hfoot"></div>
         </div>
@@ -8017,7 +8017,8 @@ loadBoilwater(); setInterval(loadBoilwater, 1800000);
 /* =====================================================================
    HEALTH INSPECTIONS — healthviolations.json (update_healthviolations.py:
    MSDH Online Health Inspection Database, District IX Grade C
-   inspections, last 30 days, latest inspection per facility, newest
+   inspections, last 7 days (Luke, Dec 10, 2026 — was 30), latest
+   inspection per facility, newest
    12; Grade C is MSDH's lowest food-facility grade. The updater
    resolves each facility's MSDH PimsID and pulls its
    FacilityRecordNewDetails page, so the scene airs the FULL detail
@@ -8036,7 +8037,7 @@ function healthRenderPage(){
   const pages=document.querySelectorAll('#scene-health .hpage');
   pages.forEach((p,i)=>p.classList.toggle('on', i===healthPageIdx));
   const l=$('hpg');
-  if(l) l.textContent = healthPageCount>1 ? 'GRADE C INSPECTIONS — LAST 30 DAYS — FACILITY '+(healthPageIdx+1)+' OF '+healthPageCount : 'GRADE C INSPECTIONS — LAST 30 DAYS';
+  if(l) l.textContent = healthPageCount>1 ? 'GRADE C INSPECTIONS — LAST 7 DAYS — FACILITY '+(healthPageIdx+1)+' OF '+healthPageCount : 'GRADE C INSPECTIONS — LAST 7 DAYS';
 }
 function healthFlip(){
   if(!$('scene-health').classList.contains('on')) return;
@@ -8056,6 +8057,7 @@ async function loadHealth(){
   try{
     const j=await (await fetch('healthviolations.json?t='+Date.now())).json();
     const items=(j && j.items)||[];
+    if(!items.length){ healthOk=false; healthPageCount=0; return; } /* zero Grade C in 7 days = scene gates out cleanly */
     if(items.length){
       healthOk=true;
       const fmt=d=>{ const dt=new Date(d+'T12:00:00'); return dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); };
