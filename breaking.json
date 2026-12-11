@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T13:16:55.199484+00:00",
+ "updated": "2026-12-11T13:46:53.829753+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 6 in 6h window"
+   "note": "30 items in feed, 10 in 6h window"
   }
  },
  "items": [
@@ -53,9 +53,19 @@
    "title": "Sunshine Friday, soaking rain this weekend: What to expect in South Mississippi",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-11T12:58:26+00:00",
+   "published": "2026-12-11T13:24:58+00:00",
    "summary": "A chilly start gives way to a sunny Friday, but weekend plans may need some flexibility as rain moves in.",
-   "url": "https://www.wlox.com/2026/12/11/fridays-forecast/",
+   "url": "https://www.wlox.com/2026/12/11/sunshine-friday-soaking-rain-this-weekend-what-expect-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Federal hemp ban taking effect Friday as hope dims for last-minute deal",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-11T12:23:06+00:00",
+   "summary": "Online fire sales, a federal lawsuit and a flurry of lobbying on Capitol Hill marked the final hours before a federal ban on popular hemp-derived THC gummies, seltzers and other products took effect Friday, with advocates losing faith that a last-minute deal might save the multib",
+   "url": "https://www.wjtv.com/news/business/federal-hemp-ban-taking-effect-friday-as-hope-dims-for-last-minute-deal/",
    "breaking": false,
    "marked": false
   },
@@ -90,22 +100,62 @@
    "marked": false
   },
   {
+   "title": "Harry, Meghan among millions apparently caught up in passport hack",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:33:28+00:00",
+   "summary": "A self-described ethical hacker says he has published the passports of celebrities, world leaders and public figures, including OpenAI chief Sam Altman and Prince Harry and his wife Meghan.",
+   "url": "https://www.cbsnews.com/news/passport-hack-harry-world-leaders-nigeria/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New Israeli leader likely to visit D.C. quickly, U.S. envoy says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:31:58+00:00",
+   "summary": "New Prime Minister Gadi Eisenkot will likely visit the White House in \"a matter of weeks,\" U.S. Ambassador to Israel Mike Huckabee tells CBS News.",
+   "url": "https://www.cbsnews.com/news/israel-gadi-eisenkot-visit-us-trump-soon-huckabee-cbs-interview/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\"Man-eater\" tiger hit by tranquilizer dart, still manages to escape",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:28:30+00:00",
+   "summary": "The tiger has been linked to the deaths of two people in separate incidents in August.",
+   "url": "https://www.cbsnews.com/news/man-eater-tiger-in-india-hit-by-tranquilizer-dart-still-manages-to-escape/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Best savings account bonuses for December 2026: Up to $1,500",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:22:00+00:00",
+   "summary": "If you have an opportunity to earn hundreds or more for opening an account, it may be worth serious consideration.",
+   "url": "https://www.cbsnews.com/moneywatch/banking/best-savings-account-bonuses/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Does debt relief hurt your credit? Here's the damage \u2014 and when it fades.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:21:47+00:00",
+   "summary": "Can debt relief negatively impact your credit score? Here's what borrowers should know before getting started.",
+   "url": "https://www.cbsnews.com/news/does-debt-relief-hurt-your-credit/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Stocks tumble as investors fret over inflation and interest rates",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-11T12:51:14+00:00",
    "summary": "Dow dives more than 1,500 points and other stock indexes slide as new economic data shows inflation remains hot.",
    "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Harry, Meghan among millions apparently caught up in passport hack",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T12:42:33+00:00",
-   "summary": "A self-described ethical hacker says he has published the passports of celebrities, world leaders and public figures, including OpenAI chief Sam Altman and Prince Harry and his wife Meghan.",
-   "url": "https://www.cbsnews.com/news/passport-hack-harry-world-leaders-nigeria/",
    "breaking": false,
    "marked": false
   },
@@ -200,12 +250,12 @@
    "marked": false
   },
   {
-   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "title": "Trump administration turns to AI to screen civil rights complaints",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
-   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
+   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
    "breaking": false,
    "marked": false
   },
@@ -220,22 +270,22 @@
    "marked": false
   },
   {
-   "title": "Trump administration turns to AI to screen civil rights complaints",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Fill in the blank in the quiz: Princess Diana's ______ sold for $7.2 million?!",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
    "summary": "Plus: AOC, John Wayne, a black sheep and a press secretary!",
    "url": "https://www.npr.org/2026/12/11/g-s1-158570/trump-nvidia-aoc-arch-news-quiz",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hundreds of immigrants join in detention center hunger strikes",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
    "breaking": false,
    "marked": false
   },
