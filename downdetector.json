@@ -1,11 +1,11 @@
 {
  "source": "Official vendor status pages where published (Discord, GitHub, Cloudflare, ChatGPT); direct reachability checks from GulfX TV for the rest. Downdetector has no public API and blocks automated checks, so it is not a source.",
- "updated": "2026-12-11 06:46 AM CT",
- "updated_iso": "2026-12-11T12:46:46.312104+00:00",
+ "updated": "2026-12-11 07:17 AM CT",
+ "updated_iso": "2026-12-11T13:17:44.171478+00:00",
  "checked_from": "GulfX TV \u2014 a DOWN result means unreachable from here, not a confirmed global outage.",
  "counts": {
-  "UP": 12,
-  "SLOW": 2,
+  "UP": 13,
+  "SLOW": 1,
   "DOWN": 0,
   "UNKNOWN": 0
  },
@@ -14,42 +14,42 @@
    "name": "Facebook",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.7s",
+   "detail": "1.0s",
    "url": "https://www.facebook.com"
   },
   {
    "name": "Instagram",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.7s",
+   "detail": "0.9s",
    "url": "https://www.instagram.com"
   },
   {
    "name": "YouTube",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.6s",
+   "detail": "0.9s",
    "url": "https://www.youtube.com"
   },
   {
    "name": "X",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.5s",
+   "detail": "0.9s",
    "url": "https://x.com"
   },
   {
    "name": "Netflix",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.8s",
+   "detail": "1.1s",
    "url": "https://www.netflix.com"
   },
   {
    "name": "Amazon",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.5s",
+   "detail": "0.9s",
    "url": "https://www.amazon.com"
   },
   {
@@ -63,21 +63,21 @@
    "name": "C Spire",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.6s",
+   "detail": "0.9s",
    "url": "https://www.cspire.com"
   },
   {
    "name": "Verizon",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.6s",
+   "detail": "1.1s",
    "url": "https://www.verizon.com"
   },
   {
    "name": "T-Mobile",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.8s",
+   "detail": "1.0s",
    "url": "https://www.t-mobile.com"
   },
   {
@@ -104,8 +104,8 @@
   {
    "name": "ChatGPT",
    "kind": "official",
-   "status": "SLOW",
-   "detail": "Partial System Degradation",
+   "status": "UP",
+   "detail": "All Systems Operational",
    "url": "https://status.openai.com"
   }
  ]

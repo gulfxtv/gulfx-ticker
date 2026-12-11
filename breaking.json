@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T12:45:59.322887+00:00",
+ "updated": "2026-12-11T13:16:55.199484+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,27 +35,17 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 7 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Politician who replaced murdered daughter on ballot is shot dead",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T11:37:34+00:00",
-   "summary": "Enrique Navarrete, 67, had taken the place of his daughter, Amy Navarrete, who was murdered in September.",
-   "url": "https://www.cbsnews.com/news/mayoral-candidate-replaced-murdered-daughter-on-ballot-killed-mexico/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Car explodes in Ukraine's capital Kyiv, killing 4, mayor says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T11:17:40+00:00",
-   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
-   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
+   "title": "GUILTY: Gulfport man sentenced for shooting and killing his wife, her friend",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T12:45:15+00:00",
+   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
+   "url": "https://www.wlox.com/2026/12/11/guilty-gulfport-man-sentenced-shooting-killing-his-wife-her-friend/",
    "breaking": true,
    "marked": false
   },
@@ -63,7 +53,7 @@
    "title": "Sunshine Friday, soaking rain this weekend: What to expect in South Mississippi",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-11T11:45:54+00:00",
+   "published": "2026-12-11T12:58:26+00:00",
    "summary": "A chilly start gives way to a sunny Friday, but weekend plans may need some flexibility as rain moves in.",
    "url": "https://www.wlox.com/2026/12/11/fridays-forecast/",
    "breaking": false,
@@ -100,22 +90,22 @@
    "marked": false
   },
   {
+   "title": "Stocks tumble as investors fret over inflation and interest rates",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T12:51:14+00:00",
+   "summary": "Dow dives more than 1,500 points and other stock indexes slide as new economic data shows inflation remains hot.",
+   "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Harry, Meghan among millions apparently caught up in passport hack",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-11T12:42:33+00:00",
    "summary": "A self-described ethical hacker says he has published the passports of celebrities, world leaders and public figures, including OpenAI chief Sam Altman and Prince Harry and his wife Meghan.",
    "url": "https://www.cbsnews.com/news/passport-hack-harry-world-leaders-nigeria/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Stocks tumble as investors fret over inflation and interest rates",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T12:40:26+00:00",
-   "summary": "Dow dives more than 1,500 points and other stock indexes slide as new economic data shows inflation remains hot.",
-   "url": "https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/",
    "breaking": false,
    "marked": false
   },
@@ -146,6 +136,26 @@
    "published": "2026-12-11T11:39:40+00:00",
    "summary": "McLean's career spanned five decades and included 20 solo albums. But his legacy will always be defined by his 1971 eulogy to American innocence \"American Pie.\"",
    "url": "https://www.npr.org/2026/12/11/nx-s1-6073012/don-mclean-dies-at-81",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Politician who replaced murdered daughter on ballot is shot dead",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T11:37:34+00:00",
+   "summary": "Enrique Navarrete, 67, had taken the place of his daughter, Amy Navarrete, who was murdered in September.",
+   "url": "https://www.cbsnews.com/news/mayoral-candidate-replaced-murdered-daughter-on-ballot-killed-mexico/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Car explodes in Ukraine's capital Kyiv, killing 4, mayor says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T11:17:40+00:00",
+   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
+   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
    "breaking": false,
    "marked": false
   },
@@ -230,22 +240,12 @@
    "marked": false
   },
   {
-   "title": "A Federal THC ban is a buzzkill for customers and businesses",
+   "title": "With a potential shutdown looming, Senate will vote on government funding bill",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
-   "summary": "A new federal ban on products containing hemp-derived THC is taking effect, closing a loophole that's created a booming, multi-generational market for cannabis drinks and edibles.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6065813/federal-thc-ban-north-carolina",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gadi Eisenkot becomes Israeli leader, ousting Benjamin Netanyahu",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T07:06:53+00:00",
-   "summary": "Longtime Israeli leader and Trump ally Benjamin Netanyahu's government has been replaced by a new coalition helmed by centrist Gadi Eisenkot.",
-   "url": "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/",
+   "summary": "The government will run out of funding at the end of the day on Friday if the Senate fails to pass a funding measure approved by the House earlier this week.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
    "breaking": false,
    "marked": false
   }
