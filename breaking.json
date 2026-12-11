@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T04:16:05.716510+00:00",
+ "updated": "2026-12-11T04:46:24.119830+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 17 in 6h window"
+   "note": "20 items in feed, 18 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,12 +25,12 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,13 +40,43 @@
  },
  "items": [
   {
+   "title": "Christopher Antoine Davis sentenced to two life terms after jury finds him guilty in double murder",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T04:12:53+00:00",
+   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
+   "url": "https://www.wlox.com/2026/12/11/christopher-antoine-davis-sentenced-two-life-terms-after-jury-finds-him-guilty-double-murder/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Zaire Wade, son of Dwyane Wade, indicted on attempted murder",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T03:03:00+00:00",
+   "published": "2026-12-11T04:46:22+00:00",
    "summary": "A Los Angeles County grand jury indicted Zaire Wade, the son of Miami Heat legend Dwyane Wade, on several charges related to an alleged domestic violence case from earlier this year.",
    "url": "https://www.cbsnews.com/news/dwyane-wade-zaire-wade-indicted-attempted-murder-la-county/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Academy Sports and Outdoors, Pascagoula Parks and Rec hold shopping spree for 20 children",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T04:17:59+00:00",
+   "summary": "Academy gave 20 local kids $200 each and free rein in the store \u2014 and fill the carts they did.",
+   "url": "https://www.wlox.com/2026/12/11/academy-sports-outdoors-pascagoula-parks-rec-hold-shopping-spree-20-children/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Dream Program hosts 20th annual Christmas party in Biloxi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T04:15:27+00:00",
+   "summary": "The Dream Program held its 20th annual Christmas party Thursday evening in Biloxi, celebrating all abilities.",
+   "url": "https://www.wlox.com/2026/12/11/dream-program-hosts-20th-annual-christmas-party-biloxi/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -350,56 +380,6 @@
    "marked": false
   },
   {
-   "title": "Son charged with murder in deaths of adoptive parents, police say",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T22:45:53+00:00",
-   "summary": "MEMPHIS, Tenn. -- A couple's adoptive son has been charged with murder Thursday as Senatobia, Mississippi, police investigate a double homicide. Gregory Matthew Simmons, 40, has been charged with two counts of first-degree murder in connection with the deaths of Barbara Simmons a",
-   "url": "https://www.wjtv.com/news/state/son-charged-with-murder-in-deaths-of-adoptive-parents-police-say/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Hyde-Smith releases farewell address to US Senate",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T22:32:23+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - U.S. Senator Cindy Hyde-Smith (R-Miss.) has released a farewell message amid her final days in the U.S. Senate chambers. Hyde-Smith said serving as senator for Mississippi was one of the greatest honors of her life. She recounted her early life in rural Mi",
-   "url": "https://www.wjtv.com/washington/washington-dc/hyde-smith-releases-farewell-address-to-us-senate/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gulfport native gives $2 million to Millsaps for scholarships for Harrison County students",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T22:23:47+00:00",
-   "summary": "Awards will give preference to Gulfport High School students",
-   "url": "https://www.wlox.com/2026/12/10/gulfport-native-gives-2-million-millsaps-scholarships-harrison-county-students/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman convicted of shooting another in fight over ex-husband in Jackson",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T22:17:44+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Hinds County District Attorney's Office announced a woman was convicted for shooting an unarmed woman during a confrontation over her ex-husband in Jackson. The shooting occurred on Tombigbee Street around 3:30 a.m. on July 13, 2024. According to the D",
-   "url": "https://www.wjtv.com/news/local-news/woman-convicted-of-shooting-another-in-fight-over-ex-husband-in-jackson/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Teenage parents, infant son killed in house fire that may have been caused by a Christmas tree, sheriff says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T22:16:58+00:00",
-   "summary": "A deadly house fire in Rockholds, Kentucky, killed two teenage parents and their 4-month-old son. Officials are investigating the cause.",
-   "url": "https://www.wlox.com/2026/12/10/teenage-parents-infant-son-killed-house-fire-that-may-have-been-caused-by-christmas-tree-sheriff-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Nurse killed by inmate at Tennessee prison, authorities say",
    "source": "CBS News",
    "scope": "national",
@@ -676,16 +656,6 @@
    "published": "2026-12-10T22:47:00+00:00",
    "summary": "Republican Rep. Thomas Massie of Kentucky introduced the resolution.",
    "url": "https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A Birmingham exhibit highlights the 'sacred' U.S. history that exists beyond museums",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-10T22:40:57+00:00",
-   "summary": "The creator of an outdoor art exhibit in Birmingham, Ala., wants the public to think about what historical sites \u2014 even those that seem ordinary \u2014 are worth preserving.",
-   "url": "https://www.npr.org/2026/12/10/nx-s1-6028767/grassroots-movement-historic-preservation-civil-rights-birmingham",
    "breaking": false,
    "marked": false
   }
