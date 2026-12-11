@@ -9639,7 +9639,7 @@ async function loadWeekend(){
       eventsRendered=true;
       const shown=[]; { const byDay={}; evs.forEach(e=>{ (byDay[e.date]=byDay[e.date]||[]).push(e); });
         const dates=Object.keys(byDay).sort();
-        for(let r=0; shown.length<5 && r<6; r++) for(const d of dates){ if(shown.length<5 && byDay[d][r]) shown.push(byDay[d][r]); }
+        for(let r=0; shown.length<4 && r<6; r++) for(const d of dates){ if(shown.length<4 && byDay[d][r]) shown.push(byDay[d][r]); } /* 4, not 5: verified Dec 11 the 5th card + the 'plus N more' line ran off the bottom */
         shown.sort(eventSort); } /* round-robin by day: a Fri-Sun scene shows the whole weekend */
       let html=shown.map(e=>{ const d=new Date(e.date+'T12:00:00');
         return `<div class="wknd-ev"><div class="wknd-evwhen"><span class="wknd-evdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</span><span class="wknd-evtime">${camEsc(e.time||'')}</span></div><div class="wknd-evtitle">${camEsc(e.title||'')}</div>${e.location?`<div class="wknd-evloc">${camEsc(cleanLoc(e.location))}</div>`:''}</div>`; }).join('');
