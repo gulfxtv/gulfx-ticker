@@ -39,6 +39,15 @@
      coded surface analysis) projected with the scene's own EPSG:4326
      bbox, stacked above the Esri labels so fronts sit ON the radar */
   .rfronts { position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none; }
+  /* state boundaries + labels (Luke, Dec 10): the Esri reference
+     layer's state lines are faint gray and unreadable on TV, so we
+     draw our own bright white boundaries + state abbreviations on a
+     canvas ABOVE the radar frames (z-index 3, after .rref in the DOM)
+     and BELOW the fronts (z-index 4). Thin lines + small labels so
+     the precip stays the star; us-states.json is a static file in
+     the repo, fetched once — if it fails the scene just falls back
+     to the Esri reference layer, nothing breaks. */
+  .rstate { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
   .frontlegend { position:absolute; left:0; bottom:0; z-index:6; display:flex; align-items:center; gap:20px;
                  padding:9px 18px; background:rgba(4,12,24,.85); font-size:19px; color:#fff; pointer-events:none; }
   .frontlegend .flt { font-size:20px; font-weight:800; letter-spacing:2px; color:#f5b921; }
@@ -59,7 +68,9 @@
   #fcmark { position:absolute; left:50%; top:50%; z-index:4; pointer-events:none; display:flex; align-items:center; gap:10px; transform:translate(-6px,-50%); }
   #fcmark .dot { width:12px; height:12px; border-radius:50%; background:#f5b921; border:2px solid #fff; box-shadow:0 0 10px rgba(0,0,0,.7); flex:none; margin-left:-6px; }
   #fcmark .rlab { font-size:21px; font-weight:800; letter-spacing:2px; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
-  #fcvalid { position:absolute; left:0; bottom:0; z-index:6; padding:12px 20px 14px; background:rgba(4,12,24,.85); pointer-events:none; min-width:440px; }
+  #fcvalid { position:absolute; left:0; bottom:0; z-index:6; padding:12px 20px 14px; background:rgba(4,12,24,.85); pointer-events:none; width:760px; }
+  /* hourly timeline: one tick per GFS frame, hour labels every 3h
+     (day shown at the rollover), gold = played, bright gold = now */
   /* dry-hour chip: shown when the GFS frame carries no precip >= 5 dBZ,
      so a genuinely clear hour reads as DRY, never as a broken/blank map */
   #fcdry { position:absolute; top:96px; left:50%; transform:translateX(-50%); z-index:6; display:none; font-size:24px; font-weight:800; letter-spacing:3px; color:#eaf4ff; background:rgba(4,12,24,.78); border:1.5px solid rgba(245,185,33,.65); border-radius:999px; padding:10px 26px; pointer-events:none; white-space:nowrap; }
@@ -73,6 +84,13 @@
   #fcvalidfull { font-size:19px; color:#fff; margin-top:2px; }
   #fcbar { height:6px; background:rgba(255,255,255,.15); border-radius:3px; margin-top:9px; }
   #fcfill { height:100%; width:0%; background:#f5b921; border-radius:3px; transition:width .3s linear; }
+  #fctl { display:flex; gap:3px; margin-top:10px; }
+  #fctl .fct { flex:1; text-align:center; min-width:0; }
+  #fctl .fct .tick { height:8px; background:rgba(255,255,255,.22); border-radius:2px; }
+  #fctl .fct.past .tick { background:rgba(245,185,33,.55); }
+  #fctl .fct.on .tick { background:#f5b921; height:12px; margin-top:-2px; box-shadow:0 0 8px rgba(245,185,33,.8); }
+  #fctl .fct .hlab { font-size:13px; letter-spacing:1px; color:#9fc2e8; margin-top:3px; white-space:nowrap; }
+  #fctl .fct.on .hlab { color:#f5b921; font-weight:800; }
   /* (regional radar uses the same .rbase/.rframe/.rref stack as the
      local scene — its bbox spans the whole South) */
   /* satellite: the NESDIS Southeast sector loop does not exist, so the
@@ -492,6 +510,40 @@
   .polday.today { border-color:#f5b921; box-shadow:0 0 0 1px #f5b921 inset; }
   #polfoot { margin-top:16px; font-size:19px; color:#8fb8e8; }
   #scene-pollen.play #polbig, #scene-pollen.play .poltype, #scene-pollen.play .polday { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
+
+  /* pest watch scene — weather-driven pest activity guidance (Dec 10,
+     2026). NO pest data is measured or invented: levels come only from
+     the page's existing Open-Meteo Gulfport fetch (loadWx snapshot —
+     current temp / humidity, today's rain + rain chance, today's low,
+     rain in the trailing 24h). See renderPestWatch() for the rules.
+     Navy/gold house style; 3x2 card board inside the 1400x896 stage. */
+  #pestwrap { padding:96px 40px 26px; height:100%; box-sizing:border-box; background:radial-gradient(900px 520px at 88% -10%, rgba(245,185,33,.13), transparent 55%), radial-gradient(760px 460px at 8% 108%, rgba(74,222,128,.10), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
+  #pesthead { display:flex; align-items:center; gap:28px; margin-bottom:16px; }
+  #pesttitle { font-size:42px; font-weight:800; color:#fff; letter-spacing:1px; white-space:nowrap; }
+  #pesttitle b { color:#f5b921; }
+  #pestchips { display:flex; gap:12px; margin-left:auto; flex-wrap:wrap; justify-content:flex-end; }
+  .pestchip { background:rgba(255,255,255,.06); border:1px solid rgba(159,194,232,.30); border-radius:999px; padding:8px 18px; font-size:22px; font-weight:700; color:#eaf2fb; white-space:nowrap; }
+  .pestchip b { color:#f5b921; }
+  #pestgrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:16px; }
+  .pestcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #f5b921; border-radius:14px; padding:20px 24px; display:flex; flex-direction:column; overflow:hidden; }
+  .pestcard .prow { display:flex; align-items:center; gap:16px; }
+  .pestcard .pico { font-size:48px; line-height:1; flex:none; }
+  .pestcard .pname { font-size:33px; font-weight:800; color:#fff; line-height:1.1; }
+  .pestpill { margin-left:auto; flex:none; font-size:22px; font-weight:800; letter-spacing:2px; padding:6px 18px; border-radius:999px; }
+  .pestpill.low { background:rgba(34,197,94,.20); color:#4ade80; }
+  .pestpill.mod { background:rgba(245,185,33,.22); color:#fbbf24; }
+  .pestpill.high { background:rgba(239,68,68,.25); color:#f87171; }
+  .pestcard .pwhy { font-size:23px; color:#cfe2f5; line-height:1.35; margin-top:14px; }
+  .pestcard .pwhy b { color:#fff; }
+  .pestcard .ptip { font-size:22px; color:#eaf2fb; line-height:1.35; margin-top:auto; padding-top:12px; border-top:1px solid rgba(159,194,232,.22); }
+  .pestcard .ptip b { color:#f5b921; }
+  #pestfoot { display:flex; align-items:center; gap:18px; margin-top:16px; }
+  #pesthonest { font-size:20px; color:#9fc2e8; line-height:1.35; flex:1; min-width:0; }
+  #pestcredit { display:flex; align-items:center; gap:12px; flex:none; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:12px; padding:8px 16px 8px 10px; }
+  #pestcredit img { height:48px; width:48px; object-fit:cover; border-radius:8px; flex:none; }
+  #pestcredit .pc { font-size:19px; color:#cfe2f5; line-height:1.3; }
+  #pestcredit .pc b { color:#fff; }
+  #scene-pestwatch.play .pestcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
   /* trains scene — Amtrak Mardi Gras Service */
   #trwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
@@ -1090,12 +1142,12 @@
   #scene-sun.play #suncards { animation-delay:.24s; } #scene-sun.play #sunnote { animation-delay:.32s; }
 
   /* ---------- severe weather outlook scene (SPC Day 1/2/3, Dec 10) ---------- */
-  #spcwrap { position:absolute; inset:0; padding:98px 42px 26px; display:flex; gap:38px; background:radial-gradient(900px 520px at 18% -10%, rgba(245,185,33,.14), transparent 55%), radial-gradient(760px 460px at 95% 112%, rgba(56,189,248,.10), transparent 55%), linear-gradient(165deg,#0b2447,#071426 80%); }
+  #spcwrap { position:absolute; inset:0; padding:98px 42px 64px; display:flex; gap:38px; background:radial-gradient(900px 520px at 18% -10%, rgba(245,185,33,.14), transparent 55%), radial-gradient(760px 460px at 95% 112%, rgba(56,189,248,.10), transparent 55%), linear-gradient(165deg,#0b2447,#071426 80%); }
   #spccol { flex:0 0 600px; display:flex; flex-direction:column; }
   #spckick { display:flex; align-items:center; gap:14px; font-size:24px; letter-spacing:3px; color:#f5b921; font-weight:800; text-transform:uppercase; }
-  #spcverdict { font-size:60px; font-weight:800; color:#7fe2a0; line-height:1.05; margin-top:16px; letter-spacing:.5px; }
+  #spcverdict { font-size:56px; font-weight:800; color:#7fe2a0; line-height:1.05; margin-top:16px; letter-spacing:.5px; }
   #spcverdict.warn { color:#f5b921; } #spcverdict.bad { color:#ff6b5e; }
-  #spcsub { font-size:26px; color:#eaf2fb; line-height:1.4; margin-top:12px; }
+  #spcsub { font-size:24px; color:#eaf2fb; line-height:1.4; margin-top:12px; }
   #spcdays { margin-top:26px; display:flex; flex-direction:column; gap:14px; }
   .spcday { display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.22); border-radius:14px; padding:13px 18px; }
   .spcday .dl { flex:0 0 190px; }
@@ -1107,17 +1159,49 @@
   .spcchip.c-ENH { background:#f08a1d; color:#fff; } .spcchip.c-MDT { background:#e5484d; color:#fff; }
   .spcchip.c-HIGH { background:#d63384; color:#fff; }
   .spcday .dv { flex:0 0 200px; text-align:right; font-size:18px; color:#9fc2e8; line-height:1.35; }
-  #spcnote { margin-top:22px; font-size:21px; color:#cfe2f5; line-height:1.45; }
+  #spcnote { margin-top:22px; font-size:20px; color:#cfe2f5; line-height:1.45; }
   #spcnote b { color:#f5b921; }
   #spcmap { flex:1; min-width:0; display:flex; flex-direction:column; }
   #spcmaptitle { font-size:22px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; text-align:center; }
-  #spcmap svg { width:100%; height:600px; display:block; }
+  #spcmap svg { width:100%; height:560px; display:block; }
   #spclegend { display:flex; gap:20px; justify-content:center; margin-top:4px; font-size:19px; color:#cfe2f5; flex-wrap:wrap; }
   #spclegend .sw { display:inline-block; width:22px; height:14px; border-radius:3px; vertical-align:-1px; margin-right:6px; border:1px solid rgba(255,255,255,.5); }
   #spcfoot { position:absolute; left:42px; right:42px; bottom:14px; font-size:18px; color:#8fb8e8; text-align:center; }
   #spcfoot b { color:#f5b921; }
   #scene-spcoutlook.play #spccol, #scene-spcoutlook.play #spcmap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
   #scene-spcoutlook.play #spcmap { animation-delay:.12s; }
+
+  /* ---------- lightning strikes scene (Dec 10) ---------- */
+  #ltwrap { position:absolute; inset:0; padding:98px 42px 26px; display:flex; gap:38px; background:radial-gradient(900px 520px at 18% -10%, rgba(245,185,33,.14), transparent 55%), radial-gradient(760px 460px at 95% 112%, rgba(56,189,248,.10), transparent 55%), linear-gradient(165deg,#0b2447,#071426 80%); }
+  #ltcol { flex:0 0 660px; display:flex; flex-direction:column; }
+  #ltkick { display:flex; align-items:center; gap:14px; font-size:24px; letter-spacing:3px; color:#f5b921; font-weight:800; text-transform:uppercase; }
+  #ltverdict { font-size:58px; font-weight:800; color:#7fe2a0; line-height:1.05; margin-top:16px; letter-spacing:.5px; }
+  #ltverdict.watch { color:#f5b921; } #ltverdict.alert { color:#ff6b5e; }
+  #ltsub { font-size:26px; color:#eaf2fb; line-height:1.4; margin-top:12px; }
+  #ltnext { margin-top:26px; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.22); border-left:7px solid #f5b921; border-radius:14px; padding:18px 24px; }
+  #ltnext .ltn-lab { font-size:21px; letter-spacing:3px; color:#9fc2e8; font-weight:800; text-transform:uppercase; }
+  #ltnext .ltn-big { font-size:40px; font-weight:800; color:#fff; margin-top:8px; line-height:1.1; }
+  #ltnext .ltn-sub { font-size:25px; color:#cfe2f5; margin-top:8px; line-height:1.35; }
+  #ltsafe { margin-top:26px; background:rgba(245,185,33,.10); border:1px solid rgba(245,185,33,.55); border-radius:14px; padding:18px 24px; font-size:28px; font-weight:800; letter-spacing:1px; color:#ffe9a8; line-height:1.3; }
+  #ltsafe span { display:block; font-size:20px; font-weight:600; letter-spacing:0; color:#9fc2e8; margin-top:6px; }
+  #ltcol2 { flex:1; min-width:0; display:flex; flex-direction:column; gap:18px; }
+  #ltcol2 .lth { font-size:22px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:10px; }
+  .ltspcday { display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.22); border-radius:14px; padding:11px 18px; margin-bottom:10px; }
+  .ltspcday .dl { flex:0 0 170px; }
+  .ltspcday .dl .d1 { font-size:26px; font-weight:800; color:#fff; letter-spacing:1px; text-transform:uppercase; }
+  .ltspcday .dl .d2 { font-size:18px; color:#9fc2e8; margin-top:2px; }
+  .ltspcday .spcchip { flex:1; font-size:24px; padding:8px 12px; }
+  .ltalert { background:rgba(255,83,71,.10); border:1px solid rgba(255,83,71,.55); border-left:7px solid #ff6b5e; border-radius:12px; padding:13px 18px; margin-bottom:10px; }
+  .ltalert .la-ev { font-size:24px; font-weight:800; letter-spacing:1px; color:#ffb3ab; text-transform:uppercase; }
+  .ltalert .la-hd { font-size:23px; color:#fff; margin-top:5px; line-height:1.3; }
+  .ltalert .la-meta { font-size:19px; color:#cfe2f5; margin-top:5px; }
+  .ltallclear { background:rgba(127,226,160,.08); border:1px solid rgba(127,226,160,.45); border-radius:12px; padding:16px 20px; font-size:25px; color:#eaf2fb; line-height:1.4; }
+  #ltstrikes { font-size:20px; color:#9fc2e8; line-height:1.45; }
+  #ltstrikes b { color:#f5b921; }
+  #ltfoot { position:absolute; left:42px; right:42px; bottom:14px; font-size:18px; color:#8fb8e8; text-align:center; }
+  #ltfoot b { color:#f5b921; }
+  #scene-lightning.play #ltcol, #scene-lightning.play #ltcol2 { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-lightning.play #ltcol2 { animation-delay:.12s; }
   /* ---------- right rail ---------- */
   #rail { width:520px; padding:16px 24px; display:flex; flex-direction:column; gap:8px; overflow:hidden; box-sizing:border-box;
           background:linear-gradient(180deg,#0a1c33,#071426); border-left:2px solid rgba(245,185,33,.35); }
@@ -1819,6 +1903,7 @@
         <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
         <img class="rframe" id="radarimg" alt="Live radar — NOAA MRMS">
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
+        <canvas class="rstate" id="radarstates" width="1400" height="896"></canvas>
         <canvas class="rfronts" id="radarfronts" width="1400" height="896"></canvas>
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <div id="radarmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
@@ -1830,6 +1915,7 @@
         <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-117.5,19.4,-68.5,50.8&bboxSR=4326&imageSR=4326&size=1750,1120&format=png32&transparent=false&f=image" alt="">
         <img class="rframe" id="natimg" alt="National radar — NOAA MRMS">
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-117.5,19.4,-68.5,50.8&bboxSR=4326&imageSR=4326&size=1750,1120&format=png32&transparent=true&f=image" alt="">
+        <canvas class="rstate" id="natstates" width="1750" height="1120"></canvas>
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <canvas class="rfronts" id="natfronts" width="1750" height="1120"></canvas>
         <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="natfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
@@ -1886,6 +1972,31 @@
           <div id="bchfoot">Water quality from the Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov. An advisory means bacteria levels are up: the beach stays open, but swimming carries more risk.</div>
         </div>
       </div>
+      <div class="scene" id="scene-pollen">
+        <div class="tag">POLLEN COUNT <b>&bull; GULF COAST — POLLEN.COM</b></div>
+        <div id="polwrap">
+          <svg class="motif" style="right:24px;top:84px;width:150px;opacity:.30" viewBox="0 0 120 200" aria-hidden="true"><g stroke="#f5b921" stroke-width="6" fill="none" stroke-linecap="round"><path d="M60 22 L22 58 M60 22 L98 58 M60 22 L60 6"/><circle cx="60" cy="34" r="10" fill="#f5b921" stroke="none"/></g><path d="M48 58 h24 l6 118 h-36 z" fill="#e8f2ff" fill-opacity=".85"/><rect x="44" y="96" width="32" height="10" fill="#0a1e38"/><rect x="44" y="128" width="32" height="10" fill="#0a1e38"/><path d="M30 176 h60 l8 14 h-76 z" fill="#f5b921"/><path d="M20 58 q40 -14 80 0" fill="none" stroke="#f5b921" stroke-width="5" stroke-linecap="round"/></svg>
+          <div id="poltop">
+            <div id="polbig" style="--i:0"><div class="pk">TODAY&rsquo;S POLLEN &mdash; GULFPORT</div><div id="polnum">—</div><span id="pollevel">—</span><div id="poldesc">Loading pollen count…</div></div>
+            <div id="poltypes"><h3>WHAT&rsquo;S IN THE AIR TODAY</h3><div id="poltypegrid" style="display:contents"><div class="poltype" style="--i:1"><div class="pi">🌳</div><div><div class="pt">TREE POLLEN</div><div class="pn">—</div></div></div><div class="poltype" style="--i:2"><div class="pi">🌾</div><div><div class="pt">GRASS POLLEN</div><div class="pn">—</div></div></div><div class="poltype" style="--i:3"><div class="pi">🌿</div><div><div class="pt">RAGWEED</div><div class="pn">—</div></div></div></div></div>
+          </div>
+          <div id="polnote">Pollen.com reports one overall count plus the predominant pollen for each type — no separate count per type, so the names above are the real predominant pollens today, not made-up numbers.</div>
+          <div id="polweek"><h3>NEXT 5 DAYS — OVERALL POLLEN INDEX (0&ndash;12)</h3><div id="polstrip"></div></div>
+          <div id="polfoot">Pollen count from Pollen.com (IQVIA) for Gulfport, MS 39501 &middot; Loading…</div>
+        </div>
+      </div>
+
+      <div class="scene" id="scene-pestwatch">
+        <div class="tag">PEST WATCH <b>&bull; GULF COAST — WEATHER-DRIVEN</b></div>
+        <div id="pestwrap">
+          <div id="pesthead"><div id="pesttitle">What&rsquo;s stirring <b>tonight</b></div><div id="pestchips"></div></div>
+          <div id="pestgrid"><div class="pestcard" style="--i:0"><div class="pwhy">Waiting for today&rsquo;s Coast weather…</div></div></div>
+          <div id="pestfoot">
+            <div id="pesthonest">Based on today&rsquo;s Coast weather &mdash; guidance, not a live pest count. No traps or counts were measured for this board.</div>
+            <div id="pestcredit"><img src="sponsor-greenowl.jpg" alt="Green Owl Services Pest Control"><div class="pc"><b>Green Owl Services Pest Control</b><br>OwlGreenServices.com &middot; (228) 641-2256</div></div>
+          </div>
+        </div>
+      </div>
       <div class="scene" id="scene-fishing">
         <div class="tag">FISHING &amp; BOATING <b>&bull; MISSISSIPPI SOUND</b></div>
         <div id="fishwrap">
@@ -1930,7 +2041,7 @@
         <div class="rcredit">NOAA GFS via NOMADS &middot; Simulated reflectivity — a forecast, not observed radar</div>
         <div id="fcmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
         <div id="fcdry">NO PRECIPITATION EXPECTED THIS HOUR</div>
-        <div id="fcvalid"><div class="fvrow"><span id="fcvalidlab">LOADING MODEL…</span><span id="fccyc"></span></div><div id="fcvalidfull"></div><div id="fcbar"><div id="fcfill"></div></div></div>
+        <div id="fcvalid"><div class="fvrow"><span id="fcvalidlab">LOADING MODEL…</span><span id="fccyc"></span></div><div id="fcvalidfull"></div><div id="fctl"></div><div id="fcbar"><div id="fcfill"></div></div></div>
       </div>
 
       <div class="scene" id="scene-spcoutlook">
@@ -1945,11 +2056,30 @@
           </div>
           <div id="spcmap">
             <div id="spcmaptitle"></div>
-            <svg id="spcsvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="SPC outlook map, northern Gulf Coast"></svg>
+            <svg id="spcsvg" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="SPC outlook map, northern Gulf Coast"></svg>
             <div id="spclegend"></div>
           </div>
         </div>
         <div id="spcfoot"></div>
+      </div>
+
+      <div class="scene" id="scene-lightning">
+        <div class="tag">LIGHTNING STRIKES <b>&bull; MS GULF COAST</b></div>
+        <div id="ltwrap">
+          <div id="ltcol">
+            <div id="ltkick"><svg width="30" height="38" viewBox="0 0 40 48" aria-hidden="true"><rect x="15" y="1" width="10" height="6" rx="1" fill="#f5b921"/><path d="M17 7h6l2.5 29h-11z" fill="#f5b921"/><path d="M17.8 13h4.4l.5 6h-5.4zM18.6 25h2.8l.5 6h-3.8z" fill="#0b2447"/><path d="M13 36h14l2.5 7h-19z" fill="#f5b921"/><path d="M6 5l7 3M34 5l-7 3" stroke="#f5b921" stroke-width="2.5" stroke-linecap="round"/></svg><span>Mississippi Gulf Coast &bull; Lightning</span></div>
+            <div id="ltverdict">Loading lightning&hellip;</div>
+            <div id="ltsub"></div>
+            <div id="ltnext"></div>
+            <div id="ltsafe">&#9889; WHEN THUNDER ROARS, GO INDOORS<span>&mdash; National Weather Service lightning safety</span></div>
+          </div>
+          <div id="ltcol2">
+            <div id="ltspc"><div class="lth">SPC Outlook &mdash; Next 3 Days</div><div id="ltspcdays"></div></div>
+            <div id="ltalertbox"><div class="lth">Lightning Alerts &mdash; Coast Counties</div><div id="ltalerts"></div></div>
+            <div id="ltstrikes"></div>
+          </div>
+        </div>
+        <div id="ltfoot"></div>
       </div>
       <div class="scene" id="scene-happenings">
         <div class="tag">COAST HAPPENINGS <b>&bull; LOCAL EVENTS</b></div>
@@ -2645,7 +2775,10 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lottery','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+/* PEST WATCH state — declared up here (not in the pest section below)
+   so loadWx() can fill + render it on its very first run. */
+let pestOk=false, WXNOW=null;
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -2740,7 +2873,7 @@ const SPC_CAT_TXT={NONE:'NO RISK',TSTM:'GENERAL T-STORMS',MRGL:'MARGINAL',SLGT:'
 const SPC_CAT_FULL={NONE:'No risk',TSTM:'General thunderstorms',MRGL:'Marginal risk',SLGT:'Slight risk',ENH:'Enhanced risk',MDT:'Moderate risk',HIGH:'High risk'};
 /* schematic Gulf coastline, Sabine to Apalachicola (static geography) */
 const SPC_COASTLINE=[[-93.9,29.68],[-93.2,29.72],[-92.4,29.55],[-91.7,29.35],[-91.0,29.22],[-90.5,29.18],[-90.0,29.22],[-89.6,29.22],[-89.35,29.45],[-89.55,29.95],[-89.62,30.22],[-89.33,30.31],[-88.89,30.40],[-88.62,30.36],[-88.42,30.25],[-88.05,30.25],[-87.7,30.32],[-87.3,30.38],[-86.9,30.40],[-86.4,30.40],[-85.9,30.28],[-85.4,30.05],[-84.9,29.92],[-84.4,29.95],[-83.9,30.05]];
-const SPC_MAP_W=[-94.5,27.2,-83.5,32.4]; /* display window lon/lat */
+const SPC_MAP_W=[-94.5,26.6,-83.5,32.4]; /* display window lon/lat */
 const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95],['MOBILE',-88.04,30.69],['PENSACOLA',-87.22,30.42]];
 function spcFresh(){
   if(!spcData||!Array.isArray(spcData.days)||spcData.days.length!==3) return false;
@@ -2765,9 +2898,9 @@ function spcProj(lon,lat,W,H){
 }
 function drawSpcMap(){
   const svg=$('spcsvg'); if(!svg||!spcData||!spcData.map) return;
-  const W=680,H=470,NS='http://www.w3.org/2000/svg';
-  let h='<rect x="0" y="0" width="680" height="470" fill="#0a1e38"/>';
-  h+='<defs><clipPath id="spcclip"><rect x="0" y="0" width="680" height="470"/></clipPath></defs><g clip-path="url(#spcclip)">';
+  const W=680,H=560,NS='http://www.w3.org/2000/svg';
+  let h='<rect x="0" y="0" width="680" height="560" fill="#0a1e38"/>';
+  h+='<defs><clipPath id="spcclip"><rect x="0" y="0" width="680" height="560"/></clipPath></defs><g clip-path="url(#spcclip)">';
   const polys=(spcData.map.polygons||[]);
   polys.forEach(p=>{
     (p.rings||[]).forEach(ring=>{
@@ -2778,19 +2911,21 @@ function drawSpcMap(){
   const coast=SPC_COASTLINE.map(pt=>spcProj(pt[0],pt[1],W,H));
   h+='<polygon points="'+coast.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+' 680,0 0,0" fill="rgba(159,194,232,.13)"/>';
   h+='<polyline points="'+coast.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="none" stroke="#eaf2fb" stroke-width="2.5"/>';
-  const gulf=spcProj(-90.6,28.05,W,H);
+  const gulf=spcProj(-90.6,27.7,W,H);
   h+='<text x="'+gulf[0].toFixed(0)+'" y="'+gulf[1].toFixed(0)+'" fill="#7fb3e8" font-size="19" font-weight="700" letter-spacing="4" text-anchor="middle">GULF OF MEXICO</text>';
   [['LA',-91.9,31.35],['MS',-89.35,31.75],['AL',-87.5,31.35],['FL',-85.1,31.0]].forEach(s=>{
     const q=spcProj(s[1],s[2],W,H);
-    h+='<text x="'+q[0].toFixed(0)+'" y="'+q[1].toFixed(0)+'" fill="#9fc2e8" font-size="17" font-weight="800" letter-spacing="2" text-anchor="middle">'+s[0]+'</text>';
+    h+='<text x="'+q[0].toFixed(0)+'" y="'+q[1].toFixed(0)+'" fill="#eaf2fb" font-size="17" font-weight="800" letter-spacing="2" text-anchor="middle" stroke="#0b2447" stroke-width="3" paint-order="stroke">'+s[0]+'</text>';
   });
   SPC_CITIES.forEach(c=>{
     const q=spcProj(c[1],c[2],W,H);
-    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#fff" stroke="#0b2447" stroke-width="1.5"/><text x="'+(q[0]+9).toFixed(0)+'" y="'+(q[1]+5).toFixed(0)+'" fill="#eaf2fb" font-size="15" font-weight="700" letter-spacing="1">'+c[0]+'</text>';
+    const above=(c[0]==='MOBILE');
+    const ly=above?q[1]-11:q[1]+21, anchor=above?'middle':'start', lx=above?q[0]:q[0]+9;
+    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#fff" stroke="#0b2447" stroke-width="1.5"/><text x="'+lx.toFixed(0)+'" y="'+ly.toFixed(0)+'" fill="#eaf2fb" font-size="15" font-weight="700" letter-spacing="1" text-anchor="'+anchor+'" stroke="#0b2447" stroke-width="3" paint-order="stroke">'+c[0]+'</text>';
   });
   const gp=spcProj(-89.093,30.367,W,H);
   h+='<g transform="translate('+gp[0].toFixed(1)+','+gp[1].toFixed(1)+')"><path d="M0 -13 L3.8 -4.2 L13 -4 L5.8 2.2 L8.2 11.5 L0 6 L-8.2 11.5 L-5.8 2.2 L-13 -4 L-3.8 -4.2 Z" fill="#f5b921" stroke="#fff" stroke-width="1.5"/></g>';
-  h+='<text x="'+(gp[0]+16).toFixed(0)+'" y="'+(gp[1]+6).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1">GULFPORT</text>';
+  h+='<text x="'+gp[0].toFixed(0)+'" y="'+(gp[1]-20).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="3" paint-order="stroke">GULFPORT</text>';
   h+='</g>';
   svg.innerHTML=h;
 }
@@ -2813,7 +2948,7 @@ function renderSpOutlook(){
   }).join('');
   const md=days.find(d=>d.day===spcData.map_day)||days[2];
   const bits=[];
-  Object.keys(md.areas||{}).forEach(lab=>{ bits.push((SPC_CAT_FULL[lab]||lab)+' covers '+md.areas[lab].join(', ')); });
+  Object.keys(md.areas||{}).forEach(lab=>{ bits.push((SPC_CAT_FULL[lab]||lab)+' over '+md.areas[lab].join(', ')); });
   $('spcnote').innerHTML=bits.length?'<b>Where the risk is:</b> '+escW(bits.join('; '))+'.':'';
   $('spcmaptitle').textContent='SPC Day '+spcData.map_day+' outlook \u2014 '+md.label+' '+spcDate(md.date);
   drawSpcMap();
@@ -2824,6 +2959,46 @@ function renderSpOutlook(){
   $('spcfoot').innerHTML='Source: <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Day 1 issued '+escW(spcT(days[0].issue))+' CT &middot; Outlooks update through the day; this scene hides itself if the feed goes stale';
 }
 loadSpOutlook(); setInterval(loadSpOutlook, 1800000);
+/* =====================================================================
+   LIGHTNING STRIKES — NWS alerts + NWS Gulfport forecast + SPC
+   categories (~/workspace/update_lightning.py -> lightning.json).
+   NO live strike positions: no public strike feed can be republished
+   (Blitzortung's websocket is unreachable from this network and
+   LightningMaps.org states its strike data is for LightningMaps.org
+   only) — the scene says so on screen instead of faking dots.
+   The scene gates OFF while the feed is missing or stale (>3h old).
+   ===================================================================== */
+let lightningData=null, lightningOk=false;
+function lightningFresh(){
+  if(!lightningData||typeof lightningData!=='object') return false;
+  const f=Date.parse(lightningData.fetched_at||''); if(isNaN(f)) return false;
+  return Date.now()-f < (lightningData.stale_after_hours||3)*3600000;
+}
+async function loadLightning(){
+  try{ const j=await (await fetch('lightning.json?t='+Date.now())).json(); if(j&&typeof j==='object') lightningData=j; }catch(e){}
+  lightningOk=lightningFresh();
+  if(lightningOk) renderLightning();
+}
+loadLightning(); setInterval(loadLightning, 900000);
+function ltDate(ds){ try{ const d=new Date(ds+'T12:00:00'); return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }catch(e){ return ds; } }
+function renderLightning(){
+  if(!lightningData||!lightningOk) return;
+  const d=lightningData, v=$('ltverdict');
+  v.textContent=d.verdict||'—';
+  v.className=d.verdict_level==='alert'?'alert':d.verdict_level==='watch'?'watch':'';
+  $('ltsub').textContent=d.verdict_sub||'';
+  const nt=d.next_thunder;
+  $('ltnext').innerHTML = nt
+    ? '<div class="ltn-lab">Next Thunder &mdash; Gulfport</div><div class="ltn-big">'+escW(nt.label)+' &middot; '+escW(ltDate(nt.date))+'</div><div class="ltn-sub">'+escW(nt.forecast)+(nt.precip_probability!=null?' &middot; '+nt.precip_probability+'% chance of rain':'')+'</div>'
+    : '<div class="ltn-lab">Next Thunder &mdash; Gulfport</div><div class="ltn-big">NONE IN THE 7-DAY FORECAST</div><div class="ltn-sub">No thunderstorms in the National Weather Service forecast for Gulfport.</div>';
+  $('ltspcdays').innerHTML=(d.spc&&d.spc.days||[]).map(x=>'<div class="ltspcday"><div class="dl"><div class="d1">'+escW(x.label)+'</div><div class="d2">'+escW(ltDate(x.date))+'</div></div><div class="spcchip c-'+x.category+'">'+(SPC_CAT_TXT[x.category]||x.category)+'</div></div>').join('');
+  const al=d.alerts||[];
+  $('ltalerts').innerHTML = al.length
+    ? al.map(a=>'<div class="ltalert"><div class="la-ev">'+escW(a.event)+'</div><div class="la-hd">'+escW(a.headline)+'</div><div class="la-meta">'+escW(a.areas)+'</div></div>').join('')
+    : '<div class="ltallclear">&#10003; NO LIGHTNING ALERTS &mdash; no Severe Thunderstorm or Tornado Watch or Warning is in effect for the six Coast counties right now.</div>';
+  $('ltstrikes').innerHTML = d.strikes_available ? '' : '<b>LIVE STRIKES:</b> '+escW(d.strikes_note||'No public live strike feed is available, so no strike positions are plotted.');
+  $('ltfoot').innerHTML='Source: <b>National Weather Service</b> &middot; api.weather.gov &middot; <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Updated '+escW(d.as_of_ct||'')+' &middot; This scene hides itself if the feed goes stale';
+}
 
 let bkTimer=null, bkPage=0;
 function bkTimeStr(iso){
@@ -2875,8 +3050,8 @@ let rotIdx=1, alertAlt=false, alertVisit=0;
    persisted city advance (cc24_fc_city_idx) is unaffected — at 13s the
    old 19.5s mid-scene swap simply never fires mid-visit. */
 const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
-  'scene-forecast':13, 'scene-marine':13, 'scene-tides':13, 'scene-sun':13, 'scene-beaches':13, 'scene-fishing':13,
-  'scene-seasons':13, 'scene-model':13, 'scene-futurecast':13, 'scene-spcoutlook':13, 'scene-skywatch':13, 'scene-almanac':18,
+  'scene-forecast':13, 'scene-marine':13, 'scene-tides':13, 'scene-sun':13, 'scene-beaches':13, 'scene-pollen':13, 'scene-pestwatch':13, 'scene-fishing':13,
+  'scene-seasons':13, 'scene-model':13, 'scene-futurecast':13, 'scene-spcoutlook':13, 'scene-lightning':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':18, 'scene-stocks':13, 'scene-sports':13,
@@ -3021,6 +3196,7 @@ function showScene(id, idx){
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-futurecast') fcEnter();
   if(id==='scene-spcoutlook'){ playEnter('scene-spcoutlook'); renderSpOutlook(); }
+  if(id==='scene-lightning'){ playEnter('scene-lightning'); renderLightning(); }
   if(id==='scene-flights') flightsEnter(); else flightsLeave();
   if(id==='scene-marine') marineEnter();
   if(id==='scene-tides'){ playEnter('scene-tides'); loadTides(); }
@@ -3037,6 +3213,7 @@ function showScene(id, idx){
   if(id==='scene-happenings') hapEnter(); else hapLeave();
   if(id==='scene-casinos') playEnter('scene-casinos');
   if(id==='scene-safety') safetyEnter();
+  if(id==='scene-pestwatch') pestEnter();
   if(id==='scene-evac') drawEvac();
   if(id==='scene-beacon') playEnter('scene-beacon');
   if(id==='scene-sponsorcta') playEnter('scene-sponsorcta');
@@ -3115,7 +3292,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
   'scene-hourly':()=>hourlyOk, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
-  'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-spcoutlook':()=>spcOk };
+  'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
@@ -3142,13 +3319,20 @@ function renderAlertScene(){
 /* weather */
 async function loadWx(){
   try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
     const j=await (await fetch(u, {cache:'no-store'})).json(); const c=j.current;
     /* NOW panel + Next Hours are owned by the rotating city display
        (renderCityNow, fed by loadCities) — loadWx keeps the Gulfport
        wind for the marine scene and builds the 7-day forecast */
     lastWindMph=c.wind_speed_10m;
     GPT_DAILY=j.daily;
+    /* PEST WATCH snapshot — the scene's only weather input, from this
+       same fetch: current temp + humidity, today's rain + rain chance,
+       today's low, and rain in the trailing 24h (hourly precipitation
+       summed back from now). Cached to localStorage so a rate-limited
+       reload still shows the last good reading, labeled with its time. */
+    try{ wxSnapshotFromLoadWx(j); }catch(e){}
+    try{ renderPestWatch(); }catch(e){}
     try{ sunCheck(); }catch(e){}
     if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx);
   }catch(e){ /* keep last good data */ }
@@ -4955,6 +5139,197 @@ async function loadBeaches(){
 }
 loadBeaches(); setInterval(loadBeaches, 600000);
 /* =====================================================================
+   POLLEN COUNT — pollen.json (update_pollen.py: Pollen.com / IQVIA,
+   Gulfport 39501, keyless JSON the site's own frontend calls).
+   Open-Meteo pollen is Europe-only (CAMS) and returns null here —
+   verified Dec 10, 2026 — so Pollen.com is the source. It publishes
+   ONE overall 0-12 index + the predominant species per type, NOT
+   per-type numeric counts: the type cards name the real predominant
+   pollen (Tree / Grass / Ragweed) and never show invented numbers.
+   Gate: the file's date must be today Central and the fetch fresh
+   (<=36h) — a failed or stale updater gates the scene out of the
+   rotation instead of airing yesterday's count.
+   ===================================================================== */
+let pollenOk=false;
+const POLLEN_LEVEL_TXT={ 'Low':'Low', 'Low-Medium':'Low–Medium', 'Medium':'Medium', 'Medium-High':'Medium–High', 'High':'High' };
+async function loadPollen(){
+  try{
+    const j=await (await fetch('pollen.json?t='+Date.now())).json();
+    const fetched=j.fetched_at?new Date(j.fetched_at):null;
+    const ageH=fetched?(Date.now()-fetched.getTime())/36e5:Infinity;
+    const fresh=!!(j.today && typeof j.today.index==='number' && j.today.index>=0 && j.today.index<=12
+      && j.date===ccChicagoToday() && ageH<=36 && Array.isArray(j.forecast) && j.forecast.length>=3
+      && j.types_today && (j.types_today.tree||[]).length+(j.types_today.grass||[]).length+(j.types_today.ragweed||[]).length>0);
+    pollenOk=fresh;
+    if(!fresh) return;
+    const t=j.today;
+    $('polnum').innerHTML=`${(+t.index).toFixed(1)} <small>/ 12</small>`;
+    const lv=$('pollevel'); lv.textContent=POLLEN_LEVEL_TXT[t.level]||t.level||''; lv.style.background=t.color||'#8dc300'; lv.style.color=(t.level==='Low'||t.level==='Low-Medium')?'#0b1c08':'#fff';
+    $('poldesc').textContent=t.description||'';
+    const ty=j.types_today;
+    const card=(icon,label,names,sub,i)=>`<div class="poltype" style="--i:${i}"><div class="pi">${icon}</div><div><div class="pt">${label}</div><div class="pn">${escW((names||[]).join(', ')||'—')}</div>${sub?`<div class="ps">${escW(sub)}</div>`:''}</div></div>`;
+    $('poltypegrid').innerHTML=
+      card('🌳','TREE POLLEN',ty.tree,'Predominant tree pollen today',1)+
+      card('🌾','GRASS POLLEN',ty.grass,'Predominant grass pollen today',2)+
+      card('🌿','RAGWEED',ty.ragweed,'Predominant ragweed today',3);
+    const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    $('polstrip').innerHTML=j.forecast.slice(0,5).map((d,i)=>{
+      const dt=new Date(d.date+'T12:00:00');
+      return `<div class="polday${i===0?' today':''}" style="--i:${i+3}"><div class="pd">${i===0?'Today':dn[dt.getDay()]}</div><div class="pv">${(+d.index).toFixed(1)}</div><div class="pl" style="background:${d.color||'#8dc300'};color:${(d.level==='Low'||d.level==='Low-Medium')?'#0b1c08':'#fff'}">${escW(POLLEN_LEVEL_TXT[d.level]||d.level||'')}</div></div>`;
+    }).join('');
+    if(fetched) $('polfoot').innerHTML=`Pollen count from Pollen.com (IQVIA) for Gulfport, MS 39501 &middot; Updated ${fetched.toLocaleString('en-US',{weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})} &middot; Index 0&ndash;12: Low 0&ndash;2.4, Low&ndash;Medium 2.5&ndash;4.8, Medium 4.9&ndash;7.2, Medium&ndash;High 7.3&ndash;9.6, High 9.7&ndash;12`;
+  }catch(e){ pollenOk=false; }
+}
+loadPollen(); setInterval(loadPollen, 600000);
+/* =====================================================================
+   PEST WATCH — weather-driven pest activity guidance (Dec 10, 2026).
+   NO pest data is measured, counted, or invented anywhere here: the
+   scene takes ONLY the page's existing Open-Meteo Gulfport fetch
+   (loadWx — same source, same call) and turns its weather numbers
+   into LOW / MODERATE / HIGH activity guidance per pest, with one
+   practical tip each. The board says so on screen.
+   INPUTS (all from loadWx): T = current temp °F, RH = current relative
+   humidity %, R24 = rain inches in the trailing 24h (hourly precip),
+   Rtoday = today's precip_sum inches, Rprob = today's max precip
+   probability %, Tlo = today's daily min °F, M = current month.
+   DERIVATION RULES (one branch per pest, first match wins):
+   - Mosquitoes: HIGH if T>=70 and (R24>=0.25 or Rtoday>=0.25 or RH>=75)
+     — warm + standing water after rain; MOD if T>=60 and (R24>=0.10 or
+     RH>=60); else LOW.
+   - Roaches: HIGH if T>=80 and RH>=60; MOD if T>=70 and RH>=50;
+     else LOW — heat + humidity drive indoor activity.
+   - Ants: HIGH if T>=75 and (RH>=55 or R24>=0.50); MOD if T>=65 or
+     R24>=0.50 — heavy rain also pushes them indoors; else LOW.
+   - Termites: swarm season is Mar–Jun ONLY. In season: HIGH if T>=70
+     and RH>=60, MOD if T>=65, else LOW. Out of season: always LOW.
+   - Rodents: HIGH if cold<=32 (hard freeze drives them in); MOD if
+     cold<=45 or T<=50; else LOW — cold = min(T, Tlo), i.e. the coldest
+     air of the day/night ahead.
+   - Fleas & Ticks: HIGH if T>=70 and RH>=60; MOD if T>=60 and RH>=50;
+     else LOW — warm + humid weather.
+   GATE: the scene joins the rotation only while a snapshot exists and
+   is <6h old (pestOk). A failed / rate-limited Open-Meteo fetch gates
+   the scene OUT instead of airing stale or invented levels.
+   ===================================================================== */
+const PEST_CACHE_KEY='cc24_wxnow';
+function wxSnapshotFromLoadWx(j){
+  try{
+    const c=j.current, d=j.daily;
+    let r24=null;
+    if(j.hourly && Array.isArray(j.hourly.time) && Array.isArray(j.hourly.precipitation)){
+      const now=Date.now(); let s=0, n=0;
+      for(let i=0;i<j.hourly.time.length;i++){
+        const t=Date.parse(j.hourly.time[i]);
+        if(isNaN(t)) continue;
+        if(t<=now && t>now-24*3600000){ s+=(+j.hourly.precipitation[i]||0); n++; }
+      }
+      if(n>0) r24=s;
+    }
+    const snap={ t:(c&&typeof c.temperature_2m==='number')?c.temperature_2m:null,
+      rh:(c&&typeof c.relative_humidity_2m==='number')?c.relative_humidity_2m:null,
+      r24:r24, rtoday:(d&&d.precipitation_sum)?(+d.precipitation_sum[0]||0):null,
+      rprob:(d&&d.precipitation_probability_max)?(+d.precipitation_probability_max[0]||0):null,
+      thi:(d&&d.temperature_2m_max)?(+d.temperature_2m_max[0]||0):null,
+      tlo:(d&&d.temperature_2m_min)?(+d.temperature_2m_min[0]||0):null,
+      at:Date.now() };
+    if(snap.t===null || snap.rh===null) return; /* incomplete fetch: keep last good */
+    WXNOW=snap;
+    try{ localStorage.setItem(PEST_CACHE_KEY, JSON.stringify(snap)); }catch(e){}
+  }catch(e){}
+}
+function pestSnapshot(){
+  if(WXNOW && (Date.now()-WXNOW.at)<6*3600000) return WXNOW;
+  try{ const s=JSON.parse(localStorage.getItem(PEST_CACHE_KEY)||'null');
+    if(s && s.t!==null && (Date.now()-s.at)<6*3600000){ WXNOW=s; return s; } }catch(e){}
+  return null;
+}
+function pestLevel(def, w){
+  const T=w.t, RH=w.rh, R24=(w.r24===null?0:w.r24), Rt=(w.rtoday===null?0:w.rtoday);
+  const M=new Date().getMonth()+1;
+  const cold=Math.min(T, (w.tlo===null?T:w.tlo));
+  switch(def.id){
+    case 'mosq':   if(T>=70 && (R24>=0.25||Rt>=0.25||RH>=75)) return ['HIGH','high'];
+                   if(T>=60 && (R24>=0.10||RH>=60)) return ['MODERATE','mod'];
+                   return ['LOW','low'];
+    case 'roach':  if(T>=80 && RH>=60) return ['HIGH','high'];
+                   if(T>=70 && RH>=50) return ['MODERATE','mod'];
+                   return ['LOW','low'];
+    case 'ants':   if(T>=75 && (RH>=55||R24>=0.50)) return ['HIGH','high'];
+                   if(T>=65 || R24>=0.50) return ['MODERATE','mod'];
+                   return ['LOW','low'];
+    case 'termite':if(M<3||M>6) return ['LOW','low'];
+                   if(T>=70 && RH>=60) return ['HIGH','high'];
+                   if(T>=65) return ['MODERATE','mod'];
+                   return ['LOW','low'];
+    case 'rodent': if(cold<=32) return ['HIGH','high'];
+                   if(cold<=45 || T<=50) return ['MODERATE','mod'];
+                   return ['LOW','low'];
+    case 'flea':   if(T>=70 && RH>=60) return ['HIGH','high'];
+                   if(T>=60 && RH>=50) return ['MODERATE','mod'];
+                   return ['LOW','low'];
+  }
+  return ['LOW','low'];
+}
+const PEST_DEFS=[
+  { id:'mosq', icon:'\u{1F99F}', name:'Mosquitoes',
+    why:w=>w.t>=70&&((w.r24||0)>=0.25||(w.rtoday||0)>=0.25||w.rh>=75)?`Warm <b>${Math.round(w.t)}°</b> + rain left standing water — prime biting weather.`:
+            w.t>=60?`Mild <b>${Math.round(w.t)}°</b> — some evening biters, worse near standing water.`:
+            `Cool <b>${Math.round(w.t)}°</b> and dry — few biters out tonight.`,
+    tip:'Dump standing water — buckets, saucers, clogged gutters.' },
+  { id:'roach', icon:'\u{1FAB3}', name:'Roaches',
+    why:w=>w.t>=80&&w.rh>=60?`Hot <b>${Math.round(w.t)}°</b> and humid <b>${Math.round(w.rh)}%</b> — roaches at their most active.`:
+            w.t>=70?`Warm and humid enough for steady indoor activity.`:
+            `Cool <b>${Math.round(w.t)}°</b> — indoor activity stays quiet.`,
+    tip:'Seal food in containers; fix drips under sinks.' },
+  { id:'ants', icon:'\u{1F41C}', name:'Ants',
+    why:w=>(w.r24||0)>=0.50?`Heavy rain (<b>${(+w.r24).toFixed(2)}&Prime;</b> in 24h) pushes ants indoors.`:
+            w.t>=75?`Hot <b>${Math.round(w.t)}°</b> — foraging is in full swing.`:
+            w.t>=65?`Mild weather — steady foraging, watch the kitchen.`:
+            `Cool <b>${Math.round(w.t)}°</b> — foraging slows way down.`,
+    tip:'Wipe trails with vinegar; seal cracks at doors.' },
+  { id:'termite', icon:'\u{1FAB2}', name:'Termites',
+    why:w=>{ const M=new Date().getMonth()+1;
+             if(M<3||M>6) return 'Swarm season is <b>Mar–Jun</b> — out of season now.';
+             return w.t>=70&&w.rh>=60?'Swarm season + warm, humid air — watch for swarmers.':'Swarm season, but cooler air keeps swarms down.'; },
+    tip:'Keep mulch and woodpiles off the foundation.' },
+  { id:'rodent', icon:'\u{1F400}', name:'Rodents',
+    why:w=>{ const cold=Math.min(w.t,(w.tlo===null?w.t:w.tlo));
+             if(cold<=32) return `Hard freeze (<b>${Math.round(cold)}°</b>) — rodents head indoors for warmth.`;
+             if(cold<=45) return `Cold night ahead (<b>${Math.round(cold)}°</b>) — rodents look for a way in.`;
+             return `Not cold enough yet (<b>${Math.round(cold)}°</b>) to push them inside.`; },
+    tip:'Seal gaps over &frac14; inch; store pet food sealed.' },
+  { id:'flea', icon:'\u{1F43E}', name:'Fleas & Ticks',
+    why:w=>w.t>=70&&w.rh>=60?`Warm <b>${Math.round(w.t)}°</b> and humid <b>${Math.round(w.rh)}%</b> — fleas and ticks thrive.`:
+            w.t>=60?`Mild and a little humid — check pets after the yard.`:
+            `Cool <b>${Math.round(w.t)}°</b> — fleas and ticks slow down.`,
+    tip:'Keep grass short; check pets after the yard.' },
+];
+function renderPestWatch(snap){
+  const w=snap||pestSnapshot();
+  const grid=$('pestgrid'); if(!grid) return;
+  if(!w){ pestOk=false;
+    grid.innerHTML='<div class="pestcard" style="--i:0"><div class="pwhy">Waiting for today&rsquo;s Coast weather…</div></div>';
+    const ch=$('pestchips'); if(ch) ch.innerHTML='';
+    return; }
+  WXNOW=w; pestOk=true;
+  const fmtT=v=>(v===null||v===undefined)?'—':Math.round(v)+'°';
+  const fmtR=v=>(v===null||v===undefined)?'—':(+v).toFixed(2)+'&Prime;';
+  const at=new Date(w.at);
+  const atStr=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const ch=$('pestchips');
+  if(ch) ch.innerHTML=`<span class="pestchip">Now <b>${fmtT(w.t)}</b></span><span class="pestchip">Humidity <b>${w.rh===null?'—':Math.round(w.rh)+'%'}</b></span><span class="pestchip">Rain 24h <b>${fmtR(w.r24)}</b></span><span class="pestchip">Rain today <b>${fmtR(w.rtoday)}</b></span><span class="pestchip">Today&rsquo;s low <b>${fmtT(w.tlo)}</b></span><span class="pestchip">As of <b>${atStr}</b></span>`;
+  grid.innerHTML=PEST_DEFS.map((d,i)=>{
+    const lv=pestLevel(d,w);
+    return `<div class="pestcard" style="--i:${i}"><div class="prow"><span class="pico">${d.icon}</span><span class="pname">${d.name}</span><span class="pestpill ${lv[1]}">${lv[0]}</span></div><div class="pwhy">${d.why(w)}</div><div class="ptip"><b>Tip:</b> ${d.tip}</div></div>`;
+  }).join('');
+}
+function pestEnter(){
+  const sc=$('scene-pestwatch'); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+  try{ renderPestWatch(); }catch(e){}
+}
+
+/* =====================================================================
    COAST TRAINS — Amtrak Mardi Gras Service (trains.json, written by
    update_trains.py: Amtrak's published timetable + live status from
    Amtrak's train data via Amtraker when a train is running).
@@ -6256,6 +6631,78 @@ radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
    against the MRMS stack. */
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
   { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
+/* STATE BOUNDARIES + LABELS on both radar scenes (Luke, Dec 10):
+   bright white state lines + abbreviations drawn from the static
+   us-states.json (Natural Earth-derived, coords rounded to 3dp),
+   projected with the SAME linear lon/lat -> canvas mapping as the
+   fronts canvases, so they register on the map by construction.
+   Lines: dark halo under-stroke + white core, so they read over
+   dark land AND bright precip. Labels: bold white with a dark halo,
+   drawn biggest-state-first with a simple collision skip so the
+   small Northeast states never pile on top of each other. */
+const STATE_ABBR={Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY','District of Columbia':'DC'};
+const STATE_SCENES=[
+  { cv:'radarstates', bbox:[-91.3928,28.8928,-86.7928,31.842], font:26 },
+  { cv:'natstates',   bbox:[-117.5,19.4,-68.5,50.8],         font:28 },
+];
+function statePolyArea(ring){
+  let a=0; for(let i=0;i<ring.length-1;i++){ a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1]; }
+  return Math.abs(a/2);
+}
+function drawStates(data){
+  if(!data || !Array.isArray(data.features)) return;
+  STATE_SCENES.forEach(sc=>{
+    const cv=$(sc.cv); if(!cv) return;
+    const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, bb=sc.bbox;
+    const px=lon=>(lon-bb[0])/(bb[2]-bb[0])*W, py=lat=>(bb[3]-lat)/(bb[3]-bb[1])*H;
+    const inBox=(lon,lat)=>lon>=bb[0]-0.5 && lon<=bb[2]+0.5 && lat>=bb[1]-0.5 && lat<=bb[3]+0.5;
+    ctx.clearRect(0,0,W,H);
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    /* pass 1: boundaries — dark halo, then white core */
+    [[6,'rgba(2,10,24,.9)'],[2.6,'rgba(255,255,255,.95)']].forEach(([lw,col])=>{
+      ctx.lineWidth=lw; ctx.strokeStyle=col;
+      data.features.forEach(f=>{
+        const g=f.geometry; if(!g) return;
+        const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+        polys.forEach(poly=>poly.forEach(ring=>{
+          if(!ring.some(p=>inBox(p[0],p[1]))) return;
+          ctx.beginPath();
+          ring.forEach((p,i)=>{ const x=px(p[0]), y=py(p[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+          ctx.closePath(); ctx.stroke();
+        }));
+      });
+    });
+    /* pass 2: labels — biggest state first, skip on collision */
+    const items=[];
+    data.features.forEach(f=>{
+      const name=f.properties && f.properties.name, ab=STATE_ABBR[name];
+      if(!ab) return;
+      const g=f.geometry; if(!g) return;
+      const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+      let best=null, bestA=0;
+      polys.forEach(poly=>{ const ring=poly[0]; if(!ring) return;
+        const a=statePolyArea(ring); if(a<=bestA) return;
+        let sx=0, sy=0, n=0;
+        ring.forEach(p=>{ if(inBox(p[0],p[1])){ sx+=p[0]; sy+=p[1]; n++; } });
+        if(n){ bestA=a; best=[sx/n, sy/n]; }
+      });
+      if(best) items.push({ ab, x:px(best[0]), y:py(best[1]), area:bestA });
+    });
+    items.sort((a,b)=>b.area-a.area);
+    ctx.font='800 '+sc.font+'px Arial, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const placed=[];
+    items.forEach(it=>{
+      const w=ctx.measureText(it.ab).width+8, h=sc.font+8;
+      if(it.x-w/2<4 || it.x+w/2>W-4 || it.y-h/2<70 || it.y+h/2>H-40) return;
+      if(placed.some(r=>Math.abs(r.x-it.x)<(r.w+w)/2+6 && Math.abs(r.y-it.y)<(r.h+h)/2+4)) return;
+      placed.push({ x:it.x, y:it.y, w, h });
+      ctx.lineWidth=5; ctx.strokeStyle='rgba(2,10,24,.92)';
+      ctx.strokeText(it.ab, it.x, it.y);
+      ctx.fillStyle='#ffffff'; ctx.fillText(it.ab, it.x, it.y);
+    });
+  });
+}
+fetch('us-states.json?t='+Date.now()).then(r=>r.json()).then(drawStates).catch(()=>{});
 /* =====================================================================
    FUTURECAST — NOAA GFS simulated composite reflectivity (REFC) for
    the NEXT 24 HOURS. update_futurecast.py pulls the latest GFS cycle
@@ -6268,14 +6715,35 @@ radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
    frame set, twin-layer crossfade (300ms), 460ms per frame, a short
    dwell on the last frame before the wrap — the full 24h run plays
    inside the 13s visit. fcEnter() restarts at frame 0 every visit.
+   The bottom chip carries an hourly timeline (Luke, Dec 10): one tick
+   per frame, hour labels every 3h in CT with the day at rollover,
+   gold = played, bright gold = the hour on screen now.
    ===================================================================== */
-let fcFrames=[], fcIdx=-1, fcTwin=null, fcTwinFront=false, fcSwapTok=0, fcDwellLeft=0;
+let fcFrames=[], fcIdx=-1, fcTwin=null, fcTwinFront=false, fcSwapTok=0, fcDwellLeft=0, fcTlBuilt=false;
+function fcShortHour(lab){ const m=/(\d+)\s*(AM|PM)/.exec(lab||''); return m? m[1]+(m[2]==='AM'?'A':'P') : ''; }
+function fcBuildTimeline(){
+  const tl=$('fctl'); if(!tl || fcTlBuilt || !fcFrames.length) return;
+  let prevDay='';
+  fcFrames.forEach((f,i)=>{
+    const day=(f.label||'').split(' ')[0]||'';
+    const d=document.createElement('div'); d.className='fct';
+    const tick=document.createElement('div'); tick.className='tick'; d.appendChild(tick);
+    if(i%3===0){ const l=document.createElement('div'); l.className='hlab';
+      l.textContent=(day && day!==prevDay && i>0 ? day+' ' : '')+fcShortHour(f.label);
+      d.appendChild(l); }
+    prevDay=day; tl.appendChild(d); });
+  fcTlBuilt=true;
+}
 function fcSetLabel(i){
   const f=fcFrames[i]; if(!f) return;
   const lab=$('fcvalidlab'); if(lab) lab.textContent='VALID '+f.label;
   const full=$('fcvalidfull'); if(full) full.textContent=f.full;
   const fill=$('fcfill'); if(fill) fill.style.width=((i+1)/fcFrames.length*100)+'%';
   const dry=$('fcdry'); if(dry) dry.style.display=(f.peak!==null && f.peak!==undefined && f.peak<5)?'block':'none';
+  fcBuildTimeline();
+  const tl=$('fctl');
+  if(tl){ const kids=tl.children;
+    for(let k=0;k<kids.length;k++){ kids[k].classList.toggle('past', k<i); kids[k].classList.toggle('on', k===i); } }
 }
 function fcEnter(){ fcIdx=-1; fcDwellLeft=0; if(!fcFrames.length) loadFuturecast(); }
 async function loadFuturecast(){
