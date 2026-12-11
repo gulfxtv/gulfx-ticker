@@ -6801,12 +6801,20 @@ function pdEnter(k){
   v.muted=true;
   v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+900); };
   const pr=v.play(); if(pr) pr.catch(()=>{});
-  /* stall guard: still at frame zero 7s in means the file never came */
-  setTimeout(()=>{ if($('scene-'+k).classList.contains('on') && v.currentTime<0.15) bail(); }, 7000);
+  /* stall guard: still at frame zero 12s in means the file never came
+     (12, not 7 — a cold GitHub Pages fetch through a slow link can
+     legitimately take a few seconds to first frame) */
+  setTimeout(()=>{ if($('scene-'+k).classList.contains('on') && v.currentTime<0.15) bail(); }, 12000);
   /* warm the next clip so the next visit starts clean */
   const nx=clips[(i+1)%clips.length];
   try{ const p=document.createElement('link'); p.rel='prefetch'; p.as='video'; p.href=nx.f; document.head.appendChild(p); }catch(e){}
 }
+/* prime both players at page load with the clip their cursor is on, so
+   the first visit in the rotation starts on a warm cache, not a cold
+   fetch (verified need: cold live loads can take >5s to first frame) */
+(function(){ ['nasa','noaa'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
+  let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
+  i=((i%clips.length)+clips.length)%clips.length; v.src=clips[i].f; v.load(); }); })();
 /* =====================================================================
    RADAR — NOAA MRMS merged reflectivity (SeamlessHSR "lcref") via
    Iowa State IEM's WMS archive (frames every 2 min; both scenes
