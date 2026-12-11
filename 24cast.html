@@ -1319,6 +1319,18 @@
   #railcard .sb3 { font-size:17px; font-weight:700; margin-top:4px; line-height:1.2; }
   #railcard .sb3.ph { font-size:20px; letter-spacing:.5px; white-space:nowrap; }
   #railcard .sbt.one { -webkit-line-clamp:1; }
+  /* ADVERTISE card — LAST in the rail rotation, under "Brought to you
+     by", after the businesses flip through (Luke, Dec 11, 2026: the
+     full-screen CTA scene alone was not what he asked for). Tighter
+     padding than a sponsor card so the QR gets the full card height:
+     136px at design size, its own white quiet zone baked into
+     qr-sponsor.png, navy + gold to match the full-screen scene. */
+  #railcard.adv { padding:8px 14px; gap:16px; }
+  #railcard .advqr { flex:none; background:#fff; border-radius:8px; line-height:0; }
+  #railcard .advqr img { width:136px; height:136px; max-width:none; object-fit:contain; border-radius:8px; display:block; }
+  #railcard .advhead { font-size:27px; font-weight:800; line-height:1.08; letter-spacing:.2px; }
+  #railcard .advsub { font-size:24px; font-weight:800; line-height:1.12; color:#f5b921; margin-top:3px; white-space:nowrap; }
+  #railcard .advscan { font-size:18px; font-weight:700; line-height:1.2; color:#cfe2f5; margin-top:5px; white-space:nowrap; }
   /* ---------- crawl ---------- */
   #crawl { height:80px; background:#0b2447; border-top:4px solid #f5b921; display:flex; align-items:stretch; overflow:hidden; }
   #crawl.severe { background:#7d130d; border-top-color:#ff5347; }
@@ -2873,7 +2885,7 @@
       </div>
       <div class="scene" id="scene-congress">
         <div class="tag" id="cngtag">CONGRESS <b>• U.S. CAPITOL</b></div>
-        <video id="cngvid" muted playsinline></video>
+        <video id="cngvid" playsinline></video>
         <div id="cngbar" style="display:none"><div id="cnglive">● LIVE</div><div id="cngdetail"></div><div id="cngcredit"></div></div>
         <div id="cngcard"></div>
       </div>
@@ -3114,7 +3126,22 @@ function flipHTML(s){
     return `<span class="flipstack"><img src="${s.images[0]}" alt=""><img class="flipb" src="${s.images[1]}" alt=""></span>`;
   return '';
 }
+/* The advertise card is a RAIL-ONLY card appended after the sponsors —
+   deliberately NOT in SPONSORS, so it can never enter the full-screen
+   sponsor pass or the Pulse's brought-to-you-by credits, and a
+   sponsors.json edit can never drop it or move it from last. Same QR
+   as the full-screen scene: qr-sponsor.png → gulfxtv.com/#advertise. */
+const RAIL_ADVERTISE={ advertise:true, name:"Advertise Your Business on Coast Beacon",
+  bg:"linear-gradient(150deg,#0b2447,#071426)", text:"#ffffff" };
+function railCards(){ return SPONSORS.concat([RAIL_ADVERTISE]); }
+function railCurrent(){ const c=railCards(); return c[((railIdx%c.length)+c.length)%c.length]; }
+let railAdvHold=false;
 function railCardHTML(s){
+  if(s.advertise)
+    return `<span class="advqr"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com"></span>`+
+      `<div><div class="advhead">ADVERTISE YOUR<br>BUSINESS</div>`+
+      `<div class="advsub">ON COAST BEACON</div>`+
+      `<div class="advscan">SCAN &bull; info@gulfxtv.com</div></div>`;
   /* JUST the logo and the name — nothing else (Luke, Dec 9). Tagline,
      site, phone and social live on the full-screen sponsor scene. */
   const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt=""></span>`:'');
@@ -3122,11 +3149,20 @@ function railCardHTML(s){
 }
 function renderRailCard(first){
   const card=$('railcard'); if(!SPONSORS.length) return;
-  const s=SPONSORS[railIdx%SPONSORS.length];
-  const paint=()=>{ card.style.background=s.bg||'#fff'; card.style.color=s.text||'#12233c'; card.innerHTML=railCardHTML(s); card.classList.remove('fade'); };
+  railAdvHold=false; /* any fresh paint restarts the advertise card's extra hold */
+  const s=railCurrent(); /* sponsors in order, advertise card LAST, then wrap */
+  /* one element, content swapped only once the .6s fade has fully
+     reached opacity 0 — no stacked cards, so no mid-flip ghosting */
+  const paint=()=>{ card.style.background=s.bg||'#fff'; card.style.color=s.text||'#12233c'; card.classList.toggle('adv', !!s.advertise); card.innerHTML=railCardHTML(s); card.classList.remove('fade'); };
   if(first){ paint(); } else { card.classList.add('fade'); setTimeout(paint,600); }
 }
-setInterval(()=>{ if($('scene-sponsor').classList.contains('on')) return; /* rail follows the spot during the pass */ railIdx++; renderRailCard(false); },8000);
+setInterval(()=>{
+  if($('scene-sponsor').classList.contains('on')) return; /* rail follows the spot during the pass */
+  /* sponsors keep their 8s; the advertise card holds one extra tick
+     (~16s) so a viewer actually has time to get a phone up and scan */
+  if(SPONSORS.length && railCurrent().advertise && !railAdvHold){ railAdvHold=true; return; }
+  railIdx++; renderRailCard(false);
+},8000);
 /* full-screen sponsor scene — ONE pass through ALL sponsors per
    visit, each sponsor shown exactly once: static cards get 8s, Green
    Owl's commercial plays its FULL length (see sponsorEnter below) */
@@ -4423,8 +4459,12 @@ loadEconomy(); setInterval(loadEconomy, 1800000);
    the stream API's isLiveBroadcast lagged hours behind adjournment
    when verified Dec 10, 2026, so it is never trusted), the Senate
    only when today's convene time is reached AND its HLS manifest
-   answers 200. Live chamber = muted floor video via the page's
-   hls.js, 45s hold, credit bar on screen; both live = chambers
+   answers 200. Live chamber = floor video WITH SOUND via the page's
+   hls.js (Luke, Dec 11, 2026: the Senate aired silent because this
+   scene was muted by design — now the Coast Check policy: unmuted
+   first at full volume, muted retry only if the browser refuses
+   unmuted autoplay, so the picture still airs), 45s hold, credit
+   bar on screen; both live = chambers
    alternate per visit on a persisted cursor. Neither live = honest
    status card with each chamber's real next convening time in Central
    (Eastern alongside), 13s. A fatal HLS error or a feed that never
@@ -4532,7 +4572,7 @@ function congressEnter(){
   });
   congressHoldMs=45000;
   const v=$('cngvid'), bar=$('cngbar'), card=$('cngcard');
-  v.muted=true; /* muted, like the NASA/NOAA scenes — the Coast Checks keep the channel's only voice */
+  /* WITH SOUND is set per attempt below (CONGRESS AUDIO, Luke, Dec 11, 2026) */
   let qi=0;
   const onAir=()=>gen===congressGen && $('scene-congress').classList.contains('on');
   const fallback=()=>{
@@ -4563,7 +4603,20 @@ function congressEnter(){
     } else if(v.canPlayType('application/vnd.apple.mpegurl')){
       v.src=url; v.onerror=next;
     } else { fallback(); return; }
-    const pr=v.play(); if(pr) pr.catch(()=>{});
+    /* CONGRESS AUDIO (Luke, Dec 11, 2026) — floor proceedings air
+       WITH SOUND, House and Senate alike, same policy as the Coast
+       Checks: unmuted at full volume first; the muted retry fires
+       only if the browser rejects unmuted autoplay outright, so the
+       picture never sits black. Reset on every attempt, so a muted
+       fallback on one edge never silences the failover feed. The
+       retry is generation/on-air/dead guarded: a play() promise
+       that rejects after the scene has left (or this source died)
+       must never restart chamber audio over the next scene —
+       congressTeardown pauses and unloads the single video element,
+       which is also why a failover can never double up the audio. */
+    v.muted=false; v.volume=1;
+    const pr=v.play();
+    if(pr) pr.catch(()=>{ if(gen===congressGen && !dead && onAir()){ v.muted=true; v.play().catch(()=>{}); } });
     /* startup guard: 12s for a feed that has answered nothing (the
        NASA/NOAA allowance), but a chamber DVR playlist runs ~900KB /
        20k+ segments late in a legislative day (measured Dec 10, 2026),
