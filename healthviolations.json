@@ -1,17 +1,139 @@
 {
  "source": "Mississippi State Dept. of Health \u2014 Online Health Inspection Database, District IX Grade C inspections",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "window_days": 90,
  "grade": "C",
- "note": "A Grade C is MSDH's lowest food-facility inspection grade. Grades are the inspection result as published; the export does not list per-item violation text.",
+ "note": "A Grade C is MSDH's lowest food-facility inspection grade. Violations are the MSDH 36-item checklist entries marked 'Not In Compliance' at that inspection, as published on the facility's MSDH inspection-detail page; COS = corrected on site, R = repeat violation. Grades and violations are the inspection results as published.",
  "items": [
+  {
+   "name": "Domino'S Pizza #5985",
+   "street": "5157 MAIN STREET",
+   "city": "Lucedale",
+   "date": "2026-12-10",
+   "grade": "C",
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "5766920",
+   "inspection": "672627",
+   "encounter": "Permit Type 3",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": false,
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "name": "Mutt & Bc'S Bar To Grill (Bar)",
+   "street": "2309 East Canal Street",
+   "city": "Picayune",
+   "date": "2026-12-10",
+   "grade": "C",
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6205718",
+   "inspection": "673443",
+   "encounter": "Permit Type 3",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Adequate Hand Washing Facilities Supplied Accessible",
+     "cos": false,
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "name": "Mixon Up Coffee Bar",
+   "street": "432 Cowart St",
+   "city": "Lucedale",
+   "date": "2026-12-10",
+   "grade": "C",
+   "type": "Bakery / Donuts / Coffeeshop",
+   "pimsid": "6237143",
+   "inspection": "673919",
+   "encounter": "Scheduled",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": true,
+     "repeat": true
+    },
+    {
+     "item": "Proper Eating Tasting Drinking Or Tobacco Use",
+     "cos": true,
+     "repeat": true
+    }
+   ]
+  },
+  {
+   "name": "Jackson Quick Stop",
+   "street": "1000 S Beech St",
+   "city": "Picayune",
+   "date": "2026-12-10",
+   "grade": "C",
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6238040",
+   "inspection": "666594",
+   "encounter": "Permit Type 3",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Hands Clean And Properly Washed",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Adequate Hand Washing Facilities Supplied Accessible",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Food Contact Surface Cleaned Sanitized",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Hot And Cold Water Available Adequate Pressure",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Plumbing Installed Proper Backflow Devices",
+     "cos": false,
+     "repeat": false
+    }
+   ]
+  },
   {
    "name": "Subway #19554",
    "street": "11628 HWY 57",
    "city": "Vancleave",
    "date": "2026-12-03",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "5046923",
+   "inspection": "663479",
+   "encounter": "Permit Type 3",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Proper Cold Holding Temperatures",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   },
   {
    "name": "Alpha 24 Inc",
@@ -19,7 +141,32 @@
    "city": "Moss Point",
    "date": "2026-12-02",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6241095",
+   "inspection": "654775",
+   "encounter": "Permit Type 3",
+   "violations": [
+    {
+     "item": "Adequate Hand Washing Facilities Supplied Accessible",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Food In Good Condition Safe And Unadulterated",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Food Separated And Protected",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Proper Hot Holding Temperatures",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   },
   {
    "name": "Subway Sandwiches",
@@ -27,7 +174,17 @@
    "city": "Pass Christian",
    "date": "2026-11-30",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "5441944",
+   "inspection": "668442",
+   "encounter": "Permit Type 3",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   },
   {
    "name": "Rouses Market #77 Deli",
@@ -35,7 +192,22 @@
    "city": "Gulfport",
    "date": "2026-11-23",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6208063",
+   "inspection": "671558",
+   "encounter": "Scheduled",
+   "violations": [
+    {
+     "item": "Adequate Hand Washing Facilities Supplied Accessible",
+     "cos": true,
+     "repeat": true
+    },
+    {
+     "item": "Proper Hot Holding Temperatures",
+     "cos": true,
+     "repeat": true
+    }
+   ]
   },
   {
    "name": "Pizza Inn",
@@ -43,7 +215,17 @@
    "city": "Wiggins",
    "date": "2026-11-23",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6246183",
+   "inspection": "673913",
+   "encounter": "Corrective Follow-up",
+   "violations": [
+    {
+     "item": "Certified Manager",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   },
   {
    "name": "Neighborhood Mini Mart",
@@ -51,7 +233,17 @@
    "city": "Gulfport",
    "date": "2026-11-16",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6228528",
+   "inspection": "659781",
+   "encounter": "Permit Type 2",
+   "violations": [
+    {
+     "item": "Adequate Hand Washing Facilities Supplied Accessible",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   },
   {
    "name": "Ajo Y Oregano Latin Caribbean Restaurant",
@@ -59,7 +251,32 @@
    "city": "Gautier",
    "date": "2026-11-10",
    "grade": "C",
-   "type": "Fast Food or Delicatessen"
+   "type": "Fast Food or Delicatessen",
+   "pimsid": "6239632",
+   "inspection": "673211",
+   "encounter": "Scheduled",
+   "violations": [
+    {
+     "item": "Person In Charge Present Demonstrates Knowledge And Performs Duty",
+     "cos": true,
+     "repeat": false
+    },
+    {
+     "item": "Certified Manager",
+     "cos": true,
+     "repeat": false
+    },
+    {
+     "item": "Food Separated And Protected",
+     "cos": false,
+     "repeat": false
+    },
+    {
+     "item": "Proper Cold Holding Temperatures",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   },
   {
    "name": "Saki Japanese Restaurant",
@@ -67,39 +284,17 @@
    "city": "Ocean Springs",
    "date": "2026-11-06",
    "grade": "C",
-   "type": "Full Service Restaurant"
-  },
-  {
-   "name": "Lazy Oak Brunch & Bistreaux Llc (Restaurant)",
-   "street": "503 Porter Ave",
-   "city": "Ocean Springs",
-   "date": "2026-11-06",
-   "grade": "C",
-   "type": "Fast Food or Delicatessen"
-  },
-  {
-   "name": "Raj J Mart Sandwiches 2 Llc Dba Subway",
-   "street": "910 Hwy 90, Ste B",
-   "city": "Gautier",
-   "date": "2026-11-06",
-   "grade": "C",
-   "type": "Fast Food or Delicatessen"
-  },
-  {
-   "name": "Burnham/Mckinney Pharmacy",
-   "street": "5001 MAIN STREET",
-   "city": "Moss Point",
-   "date": "2026-11-04",
-   "grade": "C",
-   "type": "Fast Food or Delicatessen"
-  },
-  {
-   "name": "Bamboo Chinese Restaurant",
-   "street": "10282 LAMEY BRIDGE RD.",
-   "city": "Diberville",
-   "date": "2026-11-04",
-   "grade": "C",
-   "type": "Full Service Restaurant"
+   "type": "Full Service Restaurant",
+   "pimsid": "4750326",
+   "inspection": "663467",
+   "encounter": "Permit Type 4",
+   "violations": [
+    {
+     "item": "Permit Last Inspection Posted",
+     "cos": false,
+     "repeat": false
+    }
+   ]
   }
  ]
 }
