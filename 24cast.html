@@ -2865,15 +2865,18 @@ function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'
   $('clock').textContent=`${h}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} ${ap}`;
   $('dateline').textContent=d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}); }
 tickClock(); setInterval(tickClock,1000);
-/* scene rotation — radar → national → satellite → forecast → marine → fishing →
-   model → happenings → poll → history → countdown → traffic cams → 3D map → sponsor.
+/* scene rotation — VIDEOS FIRST (Luke, Dec 10): Coast Checks (when their
+   gate opens Dec 14) → NASA → Deep Gulf/NOAA → Congress floor, then the
+   slideshows in their existing order (radar → national → satellite →
+   forecast → marine → fishing → model → happenings → poll → history →
+   countdown → traffic cams → 3D map → ...), sponsor pass last.
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
 /* PEST WATCH state — declared up here (not in the pest section below)
    so loadWx() can fill + render it on its very first run. */
 let pestOk=false, WXNOW=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-noaa','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-nasa','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-congress','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-nasa','scene-noaa','scene-congress','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -2908,7 +2911,9 @@ function refreshRotScenes(){
     const add=[];
     if(ccFresh('morning')) add.push('scene-ccmorning');
     if(ccFresh('evening')) add.push('scene-ccevening');
-    if(add.length) list.splice(list.indexOf('scene-countdown')+1, 0, ...add);
+    /* VIDEOS FIRST (Luke, Dec 10): the Coast Checks open the rotation,
+       ahead of NASA / Deep Gulf / Congress and every slideshow. */
+    if(add.length) list.splice(0, 0, ...add);
   }
   rotScenes=list;
 }
@@ -3204,7 +3209,7 @@ function breakingEnter(){
 function breakingLeave(){
   if(bkTimer){ clearInterval(bkTimer); bkTimer=null; }
 }
-let rotIdx=1, alertAlt=false, alertVisit=0;
+let rotIdx=0, alertAlt=false, alertVisit=0; /* 0, not 1: the first rotator tick must land on the opening video scene, not skip past it (videos-first, Luke Dec 10) */
 /* per-scene hold seconds (see showScene) — RETIMED Dec 9 evening, round 3
    (Luke's final numbers: shorter slides 10s, longer slides 13s; he first
    said 15–17s for everything, then corrected to 10 / 13). Weather Almanac
