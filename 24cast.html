@@ -545,22 +545,27 @@
   #pestcredit .pc b { color:#fff; }
   #scene-pestwatch.play .pestcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
   /* trains scene — Amtrak Mardi Gras Service */
-  #trwrap { padding:96px 40px 30px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
+  #trwrap { padding:88px 32px 24px; height:100%; background:radial-gradient(900px 520px at 88% -10%, rgba(56,189,248,.13), transparent 55%), linear-gradient(165deg,#0a1e38,#071426); display:flex; flex-direction:column; }
   #trgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; align-content:start; }
-  #trmain { display:flex; gap:20px; flex:1; min-height:0; }
+  #trmain { display:flex; gap:16px; flex:1; min-height:0; }
   /* board layout (Luke, Dec 9): LIVE trains get full-width cards stacked
      in the right column — the old 2x2 grid squeezed cards to ~275px wide
      and every line wrapped/clipped ("jumbled up real bad"). Trains not
-     yet running ride as compact schedule bars under the map. */
-  #trmapcol { flex:1.12; display:flex; flex-direction:column; gap:12px; min-width:0; min-height:0; }
-  #trmain #trgrid { display:grid; grid-template-columns:1fr; grid-auto-rows:1fr; gap:14px; flex:1; min-height:0; min-width:0; }
+     yet running ride as compact schedule bars under the map.
+     Dec 10 fix: the map was only ~687px wide, so two 380px pop-ups
+     centred on trains ~80px apart could only stack vertically — and
+     the lower one sat on the status banner. The board column is now a
+     fixed 500px and the map takes the rest (~820px wide, ~640 tall),
+     so the pop-ups have room to sit on OPPOSITE sides of their trains. */
+  #trmapcol { flex:1; display:flex; flex-direction:column; gap:10px; min-width:0; min-height:0; }
+  #trmain #trgrid { display:grid; grid-template-columns:1fr; grid-auto-rows:1fr; gap:14px; flex:none; width:500px; min-height:0; min-width:0; }
   #trmain #trgrid.many { grid-template-columns:1fr 1fr; }
   #trmain #trgrid.many .trcard.live .trstops { display:none; }
   #trmain.nolive #trmapcol { flex:.78; }
-  #trmain.nolive #trgrid { grid-template-columns:1fr 1fr; }
+  #trmain.nolive #trgrid { grid-template-columns:1fr 1fr; flex:1; width:auto; }
   #trmain .trcard { min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-start; }
-  #trsoon { display:flex; flex-direction:column; gap:8px; }
-  .trbar { background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.22); border-left:6px solid #64748b; border-radius:10px; padding:9px 14px; font-size:18px; color:#cfe2f5; line-height:1.45; }
+  #trsoon { display:flex; flex-direction:column; gap:6px; }
+  .trbar { background:rgba(255,255,255,.045); border:1px solid rgba(159,194,232,.22); border-left:6px solid #64748b; border-radius:10px; padding:7px 12px; font-size:16px; color:#cfe2f5; line-height:1.3; }
   .trbar b { color:#f5b921; font-weight:700; white-space:nowrap; }
   .trbar .tbnum { font-weight:800; color:#fff; white-space:nowrap; }
   #trmapwrap { flex:1; position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(159,194,232,.25); background:#0a1524; min-height:0; }
@@ -582,33 +587,44 @@
      every map move so it tracks the train as the camera glides; pointer
      tail aimed at the train, flips below it if there's no room above */
   #trpops { position:absolute; inset:0; z-index:4; pointer-events:none; }
-  .trpop { position:absolute; left:0; top:0; width:380px; max-width:58%; background:rgba(5,10,18,.94); border:1px solid rgba(159,194,232,.45); border-left:8px solid #4ade80; border-radius:14px; padding:12px 16px 10px; color:#fff; box-shadow:0 14px 40px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:left .25s linear, top .25s linear; }
+  /* Dec 10 fix: cards shrunk 380px -> 330px so two of them fit side by
+     side on the wider map (~820px) with the trains between them */
+  .trpop { position:absolute; left:0; top:0; width:330px; max-width:46%; background:rgba(5,10,18,.94); border:1px solid rgba(159,194,232,.45); border-left:8px solid #4ade80; border-radius:14px; padding:10px 12px 8px; color:#fff; box-shadow:0 14px 40px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:left .25s linear, top .25s linear; }
   .trpop::after { content:''; position:absolute; left:var(--tailx,50%); bottom:-13px; margin-left:-13px; border:13px solid transparent; border-top-color:rgba(5,10,18,.94); border-bottom:0; }
   .trpop.below::after { bottom:auto; top:-13px; border-top:0; border-bottom-color:rgba(5,10,18,.94); }
+  /* side-anchored pop-up (Dec 10 fix): when two trains run close together
+     their cards sit on OPPOSITE sides of their trains instead of stacking
+     on top of each other — the tail moves to the card's side edge and
+     points sideways at the train */
+  .trpop.side-l::after { left:auto; right:-13px; top:var(--taily,50%); bottom:auto; margin:-13px 0 0; border:13px solid transparent; border-left-color:rgba(5,10,18,.94); border-right:0; }
+  .trpop.side-r::after { left:-13px; right:auto; top:var(--taily,50%); bottom:auto; margin:-13px 0 0; border:13px solid transparent; border-right-color:rgba(5,10,18,.94); border-left:0; }
   .trpop.show { animation:trpopin .5s cubic-bezier(.2,.9,.3,1.25) both; }
   .trpop.late { border-left-color:#f87171; }
   .trpop .tp-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; row-gap:6px; }
-  .trpop .tp-num { font-size:24px; font-weight:800; letter-spacing:.5px; white-space:nowrap; }
-  .trpop .tp-pill { margin-left:auto; font-size:17px; font-weight:800; letter-spacing:1px; padding:4px 11px; border-radius:999px; background:rgba(34,197,94,.22); color:#4ade80; white-space:nowrap; }
+  .trpop .tp-num { font-size:20px; font-weight:800; letter-spacing:.5px; white-space:nowrap; }
+  .trpop .tp-pill { margin-left:auto; font-size:15px; font-weight:800; letter-spacing:1px; padding:4px 11px; border-radius:999px; background:rgba(34,197,94,.22); color:#4ade80; white-space:nowrap; }
   .trpop.late .tp-pill { background:rgba(239,68,68,.25); color:#fca5a5; }
-  .trpop .tp-line { margin-top:6px; font-size:19px; color:#eaf2fb; line-height:1.3; white-space:nowrap; }
+  /* Dec 10 fix: lines WRAP inside the narrower card (the old nowrap let
+     the "Departed … (9 min late)" line run past the card edge, where the
+     pale-blue tail of it vanished against the light map) */
+  .trpop .tp-line { margin-top:5px; font-size:17px; color:#eaf2fb; line-height:1.25; }
   .trpop .tp-line b { color:#f5b921; font-weight:700; white-space:nowrap; }
-  .trpop .tp-sub { margin-top:4px; font-size:16px; color:#9fc2e8; }
+  .trpop .tp-sub { margin-top:4px; font-size:14px; color:#9fc2e8; }
   @keyframes trpopin { 0%{ opacity:0; transform:translateY(-14px) scale(.96); } 100%{ opacity:1; transform:translateY(0) scale(1); } }
-  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:16px 22px; }
+  .trcard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-left:8px solid #38bdf8; border-radius:14px; padding:14px 18px; }
   .trhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
-  .trnum { font-size:30px; font-weight:800; color:#fff; }
+  .trnum { font-size:28px; font-weight:800; color:#fff; }
   .trroute { font-size:22px; color:#9fc2e8; }
   /* board rebuild (Luke, Dec 9): status/location/next/dest each get their
      OWN line — nothing crammed into the header, nothing nowrap-clipped */
   .trstatus { margin-top:9px; font-size:20px; font-weight:800; letter-spacing:.5px; color:#4ade80; }
   .trstatus.late { color:#f87171; }
   .trstatus.sched { color:#8fb8e8; }
-  .trline { margin-top:7px; font-size:21px; color:#eaf2fb; line-height:1.35; }
+  .trline { margin-top:7px; font-size:20px; color:#eaf2fb; line-height:1.3; }
   .trline b { color:#f5b921; font-weight:700; white-space:nowrap; }
-  .trstops { margin-top:9px; font-size:21px; color:#eaf2fb; line-height:1.35; }
+  .trstops { margin-top:9px; font-size:20px; color:#eaf2fb; line-height:1.3; }
   .trstops b { color:#f5b921; font-weight:700; white-space:nowrap; }
-  .trtimes { margin-top:7px; font-size:19px; color:#9fc2e8; line-height:1.35; }
+  .trtimes { margin-top:7px; font-size:18px; color:#9fc2e8; line-height:1.3; }
   #trfoot { margin-top:14px; font-size:19px; color:#8fb8e8; }
   #scene-trains.play .trcard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
   /* flights scene */
@@ -1864,6 +1880,7 @@
   .econtile .ecv small{font-size:44px;font-weight:800;color:#f2ecdc}
   .econtile .ecs{font-size:23px;color:#cfe2f5;line-height:1.3}
   .econtile .ecs b{color:#fff}
+  .econtile .ecy{color:#e8c56e;font-weight:700}
   #scene-economy #econship{display:flex;gap:18px;flex-wrap:wrap;background:rgba(232,197,110,.10);border:2px solid rgba(232,197,110,.45);border-radius:14px;padding:14px 26px;font-size:26px;font-weight:700;color:#f2ecdc;line-height:1.35}
   #scene-economy #econship b{color:#e8c56e}
   #scene-economy #econfoot{font-size:21px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:10px;line-height:1.35}
@@ -3844,23 +3861,33 @@ function renderEconomy(j){
   const inf=j.inflation||{}, un=j.unemployment||{}, gdp=j.gdp||{}, gas=j.gas||null, eggs=j.eggs||null;
   const pct=v=>(v==null?'—':(Number(v)>0?'+':'')+Number(v).toFixed(1)+'%');
   const tile=(label, value, sub, i)=>`<div class="econtile" style="--i:${i}"><div class="ecl">${escW(label)}</div><div class="ecv">${value}</div><div class="ecs">${sub}</div></div>`;
+  /* "November 2025" -> "Nov 2025" for the year-ago lines. */
+  const shortMY=s=>{ const p=String(s||'').split(' '); return p.length===2?p[0].slice(0,3)+' '+p[1]:s; };
+  /* "November 2026" -> "November 2025": same month, previous year. */
+  const prevYear=s=>{ const p=String(s||'').split(' '); return p.length===2?p[0]+' '+(parseInt(p[1],10)-1):s; };
+  /* Year-ago comparison line — shown only when the updater actually
+     found a year-ago value; a missing one renders nothing, never a
+     made-up number. */
+  const yaLine=(label, val, period)=>val==null?'':`<br><span class="ecy">A year ago (${escW(shortMY(period||''))}): <b>${label}</b></span>`;
   const pay=un.payrolls_change_thousands;
   const payTxt=(pay==null)?'':(pay>0?`Payrolls <b>+${pay.toLocaleString('en-US')}k</b>`:pay<0?`Payrolls <b>${pay.toLocaleString('en-US')}k</b>`:'Payrolls <b>flat</b>');
   $('econgrid').innerHTML=[
-    tile('Inflation', pct(inf.yoy_pct), `vs a year ago · <b>${escW(inf.period||'')}</b><br>Month: <b>${pct(inf.mom_pct_sa)}</b> (seasonally adj.)`, 0),
-    tile('Core inflation', pct(inf.core_yoy_pct), `excl. food &amp; energy · <b>${escW(inf.period||'')}</b>`, 1),
-    tile('South region', pct(inf.south_yoy_pct), `CPI, South · <b>${escW(inf.south_period||inf.period||'')}</b>`, 2),
-    tile('Jobs — U.S.', Number(un.us_rate).toFixed(1)+'<small>%</small>', `unemployment · <b>${escW(un.us_period||'')}</b><br>${payTxt} · year ago <b>${un.us_year_ago!=null?Number(un.us_year_ago).toFixed(1)+'%':'—'}</b>`, 3),
-    tile('Jobs — Mississippi', Number(un.ms_rate).toFixed(1)+'<small>%</small>', `unemployment · <b>${escW(un.ms_period||'')}</b><br>State data lags the U.S. release`, 4),
-    tile('Economy (GDP)', pct(gdp.growth_pct_annual_rate), `real GDP growth, annual rate · <b>${escW(gdp.period||'')}</b>`, 5),
+    tile('Inflation', pct(inf.yoy_pct), `vs a year ago · <b>${escW(inf.period||'')}</b><br>Month: <b>${pct(inf.mom_pct_sa)}</b> (seasonally adj.)${yaLine(pct(inf.yoy_pct_year_ago), inf.yoy_pct_year_ago, inf.year_ago_period)}`, 0),
+    tile('Core inflation', pct(inf.core_yoy_pct), `excl. food &amp; energy · <b>${escW(inf.period||'')}</b>${yaLine(pct(inf.core_yoy_pct_year_ago), inf.core_yoy_pct_year_ago, inf.year_ago_period)}`, 1),
+    tile('South region', pct(inf.south_yoy_pct), `CPI, South · <b>${escW(inf.south_period||inf.period||'')}</b>${yaLine(pct(inf.south_yoy_pct_year_ago), inf.south_yoy_pct_year_ago, inf.year_ago_period)}`, 2),
+    tile('Jobs — U.S.', Number(un.us_rate).toFixed(1)+'<small>%</small>', `unemployment · <b>${escW(un.us_period||'')}</b><br>${payTxt}${yaLine(Number(un.us_year_ago).toFixed(1)+'%', un.us_year_ago, prevYear(un.us_period))}`, 3),
+    tile('Jobs — Mississippi', Number(un.ms_rate).toFixed(1)+'<small>%</small>', `unemployment · <b>${escW(un.ms_period||'')}</b><br>State data lags the U.S. release${yaLine(Number(un.ms_year_ago).toFixed(1)+'%', un.ms_year_ago, un.ms_year_ago_period)}`, 4),
+    tile('Economy (GDP)', pct(gdp.growth_pct_annual_rate), `real GDP growth, annual rate · <b>${escW(gdp.period||'')}</b>${yaLine(pct(gdp.growth_pct_year_ago), gdp.growth_pct_year_ago, gdp.period_year_ago)}`, 5),
   ].join('');
   const ship=[];
   if(gas && gas.regular!=null){
     const wk=gas.week_of?new Date(gas.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'}):'';
-    ship.push(`<span>⛽ <b>GAS</b> — Gulf Coast avg (EIA, wk of ${escW(wk)}): Regular <b>$${Number(gas.regular).toFixed(3)}</b>${gas.diesel!=null?` · Diesel <b>$${Number(gas.diesel).toFixed(3)}</b>`:''}</span>`);
+    const ya=gas.year_ago||null;
+    const yaWk=ya&&ya.week_of?new Date(ya.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'}):'';
+    ship.push(`<span>⛽ <b>GAS</b> — Gulf Coast avg (EIA, wk of ${escW(wk)}): Regular <b>$${Number(gas.regular).toFixed(3)}</b>${gas.diesel!=null?` · Diesel <b>$${Number(gas.diesel).toFixed(3)}</b>`:''}${ya&&ya.regular!=null?` <span class="ecy">· a year ago ($${Number(ya.regular).toFixed(3)}${ya.diesel!=null?` / diesel $${Number(ya.diesel).toFixed(3)}`:''}, wk of ${escW(yaWk)})</span>`:''}</span>`);
   }
   if(eggs && eggs.price_per_dozen!=null){
-    ship.push(`<span>🥚 <b>EGGS</b> $${Number(eggs.price_per_dozen).toFixed(2)}/doz${eggs.yoy_pct!=null?` (${pct(eggs.yoy_pct)} vs a year ago)`:''} · ${escW(eggs.period||'')}</span>`);
+    ship.push(`<span>🥚 <b>EGGS</b> $${Number(eggs.price_per_dozen).toFixed(2)}/doz${eggs.yoy_pct!=null?` (${pct(eggs.yoy_pct)} vs a year ago)`:''} · ${escW(eggs.period||'')}${eggs.price_year_ago!=null?` <span class="ecy">· a year ago $${Number(eggs.price_year_ago).toFixed(2)} (${escW(shortMY(eggs.year_ago_period||''))})</span>`:''}</span>`);
   }
   $('econship').innerHTML=ship.join('');
   $('econship').style.display=ship.length?'':'none';
@@ -3874,13 +3901,13 @@ function renderEconomy(j){
   $('econfoot').textContent='Sources: '+(bits.join(' · ')||'BLS · BEA · EIA')+' — figures as published by each agency.';
   econItems=[];
   if(inf.yoy_pct!=null)
-    econItems.push(`📈 INFLATION <b>${pct(inf.yoy_pct)}</b> vs a year ago (${escW(inf.period||'')}) — core ${pct(inf.core_yoy_pct)}, South ${pct(inf.south_yoy_pct)} · BLS CPI`);
+    econItems.push(`📈 INFLATION <b>${pct(inf.yoy_pct)}</b> vs a year ago (${escW(inf.period||'')}) — core ${pct(inf.core_yoy_pct)}, South ${pct(inf.south_yoy_pct)}${inf.yoy_pct_year_ago!=null?` · a year ago (${escW(shortMY(inf.year_ago_period||''))}): ${pct(inf.yoy_pct_year_ago)}`:''} · BLS CPI`);
   if(un.us_rate!=null)
-    econItems.push(`💼 JOBS: U.S. unemployment <b>${Number(un.us_rate).toFixed(1)}%</b> (${escW(un.us_period||'')}) · Mississippi <b>${Number(un.ms_rate).toFixed(1)}%</b> (${escW(un.ms_period||'')}) · BLS`);
+    econItems.push(`💼 JOBS: U.S. unemployment <b>${Number(un.us_rate).toFixed(1)}%</b> (${escW(un.us_period||'')})${un.us_year_ago!=null?` · a year ago: <b>${Number(un.us_year_ago).toFixed(1)}%</b>`:''} · Mississippi <b>${Number(un.ms_rate).toFixed(1)}%</b> (${escW(un.ms_period||'')})${un.ms_year_ago!=null?` · a year ago: <b>${Number(un.ms_year_ago).toFixed(1)}%</b> (${escW(shortMY(un.ms_year_ago_period||''))})`:''} · BLS`);
   if(gdp.growth_pct_annual_rate!=null)
-    econItems.push(`🏭 GDP <b>${pct(gdp.growth_pct_annual_rate)}</b> real growth, annual rate (${escW(gdp.period||'')}) · BEA`);
+    econItems.push(`🏭 GDP <b>${pct(gdp.growth_pct_annual_rate)}</b> real growth, annual rate (${escW(gdp.period||'')})${gdp.growth_pct_year_ago!=null?` · a year ago (${escW(gdp.period_year_ago||'')}): <b>${pct(gdp.growth_pct_year_ago)}</b>`:''} · BEA`);
   if(gas && gas.regular!=null)
-    econItems.push(`⛽ GAS <b>$${Number(gas.regular).toFixed(3)}</b>/gal Gulf Coast avg (EIA, wk of ${gas.week_of?new Date(gas.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'}):''})`);
+    econItems.push(`⛽ GAS <b>$${Number(gas.regular).toFixed(3)}</b>/gal Gulf Coast avg (EIA, wk of ${gas.week_of?new Date(gas.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'}):''})${gas.year_ago&&gas.year_ago.regular!=null?` · a year ago: <b>$${Number(gas.year_ago.regular).toFixed(3)}</b>`:''}`);
 }
 function renderStocks(j){
   const chCls=c=>String(c||'').trim().startsWith('-')?'dn':'up';
@@ -5420,65 +5447,137 @@ function pestEnter(){
 let trData=null, trMap=null, trMapReady=false, trActive=false, trTrainMarkers=[], RAIL=null, trRefreshTimer=null, trPops={};
 /* Anchor one pop-up ON TOP of EVERY live train (Luke, Dec 10: track ALL
    trains, not just the featured one): project each train's live lng/lat
-   to screen pixels and sit its card above the marker (tail aimed at it).
-   Clamps inside the map frame; flips below the train when there is no
-   room above; pop-ups that would overlap each other stack vertically
-   instead; a train off-viewport gets its pop-up hidden. Re-run on every
+   to screen pixels and sit its card by the marker (tail aimed at it).
+   Dec 10 fix — the old code centred every card on its train and only
+   stacked vertically: with the trains ~80px apart on the map the cards
+   shared one strip, and the lower card ended up sitting ON the status
+   banner. Now each train tries, in order: above its marker, on the side
+   AWAY from the other train (west train -> card to the left, east train
+   -> card to the right, tail pointing sideways at the train), then below.
+   A spot only counts if it is inside the map, clear of the banner zone
+   at the bottom, clear of every other card, and clear of EVERY train
+   marker (not just its own). Vertical stacking survives only as a last
+   resort; a train off-viewport gets its pop-up hidden. Re-run on every
    map move so the cards track the trains while the camera glides. */
+/* Anchor one pop-up ON TOP of EVERY live train (Luke, Dec 10: track ALL
+   trains, not just the featured one): project each train's live lng/lat
+   to screen pixels and sit its card by the marker (tail aimed at it).
+   Dec 10 fix — the old code centred every card on its train and only
+   stacked vertically: with the trains ~80px apart on the map the cards
+   shared one strip, and the lower card ended up sitting ON the status
+   banner. Now each card is placed by SCORING candidate spots — above,
+   below, or on the side away from the other train (west train -> card
+   to the left, east train -> card to the right, tail pointing sideways),
+   each also tried shifted clear of the markers — and the spot with the
+   lowest cost wins. Cost counts overlap with the other card, covering a
+   train's emoji/badge (the faint pulse ring costs far less), intruding
+   on the status banner zone at the bottom, and drifting off-frame, so
+   the cards end up physically separate whenever the map has room for
+   it at all. A card is NEVER hidden for lack of a perfect spot: the
+   least-bad spot wins instead. A train off-viewport gets its pop-up
+   hidden. Re-run on every map move so the cards track the trains while
+   the camera glides. */
 function positionTrPops(){
   if(!trMap || !trMapReady || !trActive) return;
   const wrap=$('trmapwrap'); if(!wrap) return;
   const W=wrap.clientWidth, H=wrap.clientHeight;
   const live=liveTrains();
+  /* status banner lives in the bottom 66px of the map */
+  const BAN=66, GAP=10, M=8;
+  /* train marker: emoji + number badge core (52px emoji + badge, anchored
+     10px above the point), plus the 64px pulse ring around the point */
+  const markers=live.map(t=>{ const pt=trMap.project([t.live.lon, t.live.lat]);
+    return { t, pt, cx0:pt.x-33, cx1:pt.x+33, cy0:pt.y-92, cy1:pt.y-10, px:pt.x, py:pt.y }; });
   const boxes=[];
-  for(const t of live){
-    const pop=trPops[t.num]; if(!pop) continue;
-    const pt=trMap.project([t.live.lon, t.live.lat]);
+  for(const m of markers){
+    const pop=trPops[m.t.num]; if(!pop) continue;
+    const pt=m.pt;
     /* train off-viewport: hide its pop-up until it comes back in frame */
     if(pt.x<-60 || pt.x>W+60 || pt.y<-60 || pt.y>H+60){ pop.style.display='none'; continue; }
     pop.style.display='';
-    const pw=pop.offsetWidth||410, ph=pop.offsetHeight||220;
-    let left=Math.round(pt.x-pw/2);
-    left=Math.max(8, Math.min(left, W-pw-8));
-    /* 96px clearance: the train marker is a 52px emoji + number badge
-       (~80px tall), so the pop-up must clear the top of it */
-    let top=Math.round(pt.y-96-ph), below=false;
-    if(top<8){ top=Math.round(pt.y+96); below=true; }
-    boxes.push({ t, pop, pt, pw, ph, left, top, below });
+    boxes.push({ t:m.t, pop, pt, pw:pop.offsetWidth||340, ph:pop.offsetHeight||170 });
   }
-  /* de-collide: sort by top, push a card down when it would overlap one
-     already placed (12px gap); if the push would run it off the bottom,
-     flip it below its own train instead and re-check once */
-  boxes.sort((a,b)=>a.top-b.top);
+  /* west-to-east: the leftmost train's card prefers the LEFT side of its
+     train, the rightmost train's prefers the RIGHT side */
+  boxes.sort((a,b)=>a.pt.x-b.pt.x);
   const placed=[];
-  for(const b of boxes){
-    for(let tries=0; tries<2; tries++){
-      let hit=null;
-      for(const p of placed){
-        if(b.left < p.left+p.pw && p.left < b.left+b.pw && b.top < p.top+p.ph+12 && p.top < b.top+b.ph+12){ hit=p; break; }
+  const area=(x0,y0,x1,y1)=>Math.max(0,x1-x0)*Math.max(0,y1-y0);
+  const ov=(a,b)=>area(Math.max(a.left,b.left), Math.max(a.top,b.top), Math.min(a.left+a.pw,b.left+b.pw), Math.min(a.top+a.ph,b.top+b.ph));
+  const coreCover=(b,mk)=>area(Math.max(b.left,mk.cx0), Math.max(b.top,mk.cy0), Math.min(b.left+b.pw,mk.cx1), Math.min(b.top+b.ph,mk.cy1));
+  const pulseCover=(b,mk)=>area(Math.max(b.left,mk.px-32), Math.max(b.top,mk.py-32), Math.min(b.left+b.pw,mk.px+32), Math.min(b.top+b.ph,mk.py+32));
+  const bannerR={ left:0, top:H-BAN, pw:W, ph:BAN };
+  const clamp=(v,lo,hi)=>Math.max(lo, Math.min(v,hi));
+  for(let i=0;i<boxes.length;i++){
+    const b=boxes[i];
+    const sidePref = i===0 ? 'L' : (i===boxes.length-1 ? 'R' : 'C');
+    const cx=Math.round(b.pt.x-b.pw/2);
+    const cands=[];
+    const add=(left,top,mode,pen)=>cands.push({ left, top, mode, pen });
+    /* above / below: centred, and shifted clear of each marker */
+    for(const mk of markers){
+      add(clamp(mk.cx0-GAP-b.pw, M, W-b.pw-M), Math.round(b.pt.y-96-b.ph), 'above', 6);
+      add(clamp(mk.cx1+GAP, M, W-b.pw-M), Math.round(b.pt.y-96-b.ph), 'above', 6);
+      add(clamp(mk.cx0-GAP-b.pw, M, W-b.pw-M), Math.round(b.pt.y+96), 'below', 36);
+      add(clamp(mk.cx1+GAP, M, W-b.pw-M), Math.round(b.pt.y+96), 'below', 36);
+    }
+    add(cx, Math.round(b.pt.y-96-b.ph), 'above', 0);
+    add(cx, Math.round(b.pt.y+96), 'below', 30);
+    /* sides (44px clear of the marker): centred on the train, and slid
+       so the train sits near the card's top or bottom edge */
+    for(const top of [Math.round(b.pt.y-b.ph/2), Math.round(b.pt.y-24), Math.round(b.pt.y+24-b.ph)]){
+      add(Math.round(b.pt.x-44-b.pw), top, 'side-l', sidePref==='L'?12:60);
+      add(Math.round(b.pt.x+44), top, 'side-r', sidePref==='R'?12:60);
+    }
+    let best=null, bestScore=Infinity;
+    for(const c of cands){
+      /* NOTE: the candidate must carry the card's pw/ph (spread from b) —
+         without them every width/height comparison is NaN and every
+         check silently passes */
+      const cand={ ...b, left:c.left, top:c.top, mode:c.mode };
+      let score=c.pen;
+      /* off-frame: heavy per-px cost (a slightly clipped card still beats
+         a hidden one — the winner is clamped into the frame below) */
+      score += 40*(Math.max(0, M-cand.left) + Math.max(0, cand.left+cand.pw-(W-M))
+        + Math.max(0, M-cand.top) + Math.max(0, cand.top+cand.ph-(H-M)));
+      for(const p of placed) score += 3*ov(cand,p);
+      for(const mk of markers) score += 3*coreCover(cand,mk) + 0.5*pulseCover(cand,mk);
+      score += 5*ov(cand, bannerR);
+      /* keep the tail honest: above/below, the train should sit under the
+         card's x-span; sides, under its y-span */
+      if(c.mode==='above' || c.mode==='below'){
+        const dx = b.pt.x < cand.left ? cand.left-b.pt.x : (b.pt.x > cand.left+cand.pw ? b.pt.x-(cand.left+cand.pw) : 0);
+        score += 2*dx;
+      } else {
+        const dy = b.pt.y < cand.top ? cand.top-b.pt.y : (b.pt.y > cand.top+cand.ph ? b.pt.y-(cand.top+cand.ph) : 0);
+        score += 2*dy;
       }
-      if(!hit) break;
-      if(!b.below && tries===0){ b.top=Math.round(b.pt.y+96); b.below=true; }
-      else b.top=hit.top+hit.ph+12;
+      /* tie-break: among equally clean spots, prefer the one closest to
+         centred on the train (keeps the tail near the card's middle
+         instead of shoving the card to the map's edge) */
+      score += (c.mode==='above' || c.mode==='below') ? 0.05*Math.abs(cand.left-cx) : 0.05*Math.abs(cand.top-(b.pt.y-b.ph/2));
+      if(score<bestScore){ bestScore=score; best=cand; }
     }
-    if(b.top+b.ph>H-8) b.top=Math.max(8, H-b.ph-8);
-    /* NEVER cover your own train: if the clamp/de-collision pushed the
-       card over its marker, move it clear below the marker; if even
-       that doesn't fit, above it; if neither fits, hide the card */
-    const coversTrain = b.pt.x>=b.left && b.pt.x<=b.left+b.pw && b.pt.y>=b.top && b.pt.y<=b.top+b.ph;
-    if(coversTrain){
-      if(b.pt.y+96+b.ph<=H-8){ b.top=Math.round(b.pt.y+96); b.below=true; }
-      else if(b.pt.y-96-b.ph>=8){ b.top=Math.round(b.pt.y-96-b.ph); b.below=false; }
-      else b.hidden=true;
-    }
+    /* clamp the winner into the frame (above the banner) so it is never
+       half off the map — 2px bounds, not 8px: an 8px top clamp once
+       pushed a winning card 6px down onto its own train's emoji */
+    b.left=clamp(best.left, 2, W-best.pw-2);
+    b.top=clamp(best.top, 2, H-BAN-best.ph);
+    b.mode=best.mode;
     placed.push(b);
   }
   for(const b of boxes){
-    if(b.hidden){ b.pop.style.display='none'; continue; }
+    b.pop.style.display='';
     b.pop.style.left=b.left+'px'; b.pop.style.top=b.top+'px';
-    b.pop.classList.toggle('below', b.below);
-    /* tail aims at the train: clamp it inside the card */
-    b.pop.style.setProperty('--tailx', Math.max(24, Math.min(b.pt.x-b.left, b.pw-24))+'px');
+    b.pop.classList.toggle('below', b.mode==='below');
+    b.pop.classList.toggle('side-l', b.mode==='side-l');
+    b.pop.classList.toggle('side-r', b.mode==='side-r');
+    if(b.mode==='side-l' || b.mode==='side-r'){
+      /* sideways tail: aim it at the train's height inside the card */
+      b.pop.style.setProperty('--taily', Math.max(26, Math.min(b.pt.y-b.top, b.ph-26))+'px');
+    } else {
+      /* tail aims at the train: clamp it inside the card */
+      b.pop.style.setProperty('--tailx', Math.max(24, Math.min(b.pt.x-b.left, b.pw-24))+'px');
+    }
   }
 }
 async function loadRail(){
@@ -5601,22 +5700,59 @@ function renderTrPops(){
   for(const num of Object.keys(trPops)){ if(!seen[num]){ trPops[num].remove(); delete trPops[num]; } }
   positionTrPops();
 }
+/* Safety net (Dec 10): after a framing glide settles, confirm EVERY live
+   train actually projects inside the map. If one ended up off-frame (a
+   bounds fit that threw, or a stale camera after the data moved), pull
+   the camera back to a fit that holds them all — once per set of
+   positions, so it can never fight the glide. */
+let trReframeKey=null;
+function verifyTrainsFramed(){
+  if(!trMap || !trMapReady || !trActive) return;
+  const live=liveTrains(); if(live.length<2) return;
+  const wrap=$('trmapwrap'); if(!wrap) return;
+  const W=wrap.clientWidth, H=wrap.clientHeight;
+  const key=live.map(t=>t.num+':'+t.live.lat.toFixed(4)+','+t.live.lon.toFixed(4)).join('|');
+  if(trReframeKey===key) return;
+  const out=live.some(t=>{ const pt=trMap.project([t.live.lon,t.live.lat]);
+    return pt.x<24 || pt.x>W-24 || pt.y<24 || pt.y>H-70; });
+  if(!out) return;
+  trReframeKey=key;
+  const lngs=live.map(t=>t.live.lon), lats=live.map(t=>t.live.lat);
+  try{
+    const cam=trMap.cameraForBounds([[Math.min(...lngs),Math.min(...lats)],[Math.max(...lngs),Math.max(...lats)]],
+      { padding:{ top:60, bottom:80, left:50, right:50 } });
+    trMap.easeTo({ center:cam.center, zoom:Math.min(cam.zoom,9.5), pitch:45, duration:1800, essential:true });
+  }catch(e){
+    trMap.easeTo({ center:[(Math.min(...lngs)+Math.max(...lngs))/2,(Math.min(...lats)+Math.max(...lats))/2],
+      zoom:8.5, pitch:45, duration:1800, essential:true });
+  }
+}
 function frameTrains(first){
   if(!trMap || !trMapReady || !RAIL) return;
   const live=liveTrains();
   if(live.length>=2){
     /* ALL trains on screen (Luke, Dec 10): fit the bounds of every live
        train so none is off-map; top padding leaves room for the pop-ups
-       that sit above the markers */
+       that sit above the markers. Dec 10 fix: max zoom raised 10.5 -> 11.5
+       so close trains spread further apart in pixels on the wider map,
+       and the old fallback (zoom onto ONE train at 11.6, stranding the
+       other off-map) now falls back to a fit of ALL trains instead. */
     const lngs=live.map(t=>t.live.lon), lats=live.map(t=>t.live.lat);
     try{
       const cam=trMap.cameraForBounds([[Math.min(...lngs),Math.min(...lats)],[Math.max(...lngs),Math.max(...lats)]],
-        { padding:{ top:280, bottom:140, left:70, right:70 } });
-      trMap.easeTo({ center:cam.center, zoom:Math.min(cam.zoom,10.5), pitch:45, duration:first?0:2600, essential:true });
+        { padding:{ top:240, bottom:110, left:60, right:60 } });
+      trMap.easeTo({ center:cam.center, zoom:Math.min(cam.zoom,11.5), pitch:45, duration:first?0:2600, essential:true });
     }catch(e){
-      const near=featuredTrain(live);
-      trMap.easeTo({ center:[near.live.lon, near.live.lat], zoom:11.6, pitch:45, offset:[0,150], duration:first?0:2600, essential:true });
+      try{
+        const cam2=trMap.cameraForBounds([[Math.min(...lngs),Math.min(...lats)],[Math.max(...lngs),Math.max(...lats)]],
+          { padding:{ top:120, bottom:90, left:50, right:50 } });
+        trMap.easeTo({ center:cam2.center, zoom:Math.min(cam2.zoom,11.5), pitch:45, duration:first?0:2600, essential:true });
+      }catch(e2){
+        trMap.easeTo({ center:[(Math.min(...lngs)+Math.max(...lngs))/2,(Math.min(...lats)+Math.max(...lats))/2],
+          zoom:9.5, pitch:45, duration:first?0:2600, essential:true });
+      }
     }
+    setTimeout(verifyTrainsFramed, first?400:2900);
   } else if(live.length){
     const near=featuredTrain(live);
     /* Luke, Dec 9: zoom right in on where the train actually is.
