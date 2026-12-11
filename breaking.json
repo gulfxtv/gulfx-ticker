@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T20:46:20.347239+00:00",
+ "updated": "2026-12-11T21:15:53.191780+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 16 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,23 +40,113 @@
  },
  "items": [
   {
-   "title": "'Multiple victims' in Milwaukee Islamic center shooting, mayor\u2019s office says",
+   "title": "Shooting reported at Milwaukee Islamic center, mayor's office says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T21:05:11+00:00",
+   "summary": "Police urged people to avoid the area near the Islamic Dawa Center in Milwaukee after reports of a shooting, but did not provide additional details.",
+   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Police respond to shooting at Islamic center in Milwaukee",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T20:58:18+00:00",
+   "summary": "Police are responding to a shooting at an Islamic center in Milwaukee, the mayor's office says. CBS News' Anna Schecter has more.",
+   "url": "https://www.cbsnews.com/video/police-respond-to-shooting-at-islamic-center-in-milwaukee/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Police respond to Milwaukee shooting, mayor's office says possibly 'multiple victims'",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T20:51:10+00:00",
+   "summary": "Police were responding Friday to a shooting at the Islamic Dawa Center in Milwaukee, where there were possibly \"multiple victims,\" according to the mayor's office.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6076309/milwaukee-shooting-islamic-center",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Mississippi Legislature passes new House district map, speaker says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T21:07:56+00:00",
+   "summary": "Mississippi lawmakers have passed a new map for the state\u2019s 122 House districts, House Speaker Jason White said Friday.",
+   "url": "https://www.wlox.com/2026/12/11/mississippi-legislature-passes-new-house-district-map-speaker-says/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2-year-old dies after being run over by mother at bus stop, authorities say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T21:02:04+00:00",
+   "summary": "A young child has died after being run over by their mother while at a bus stop in Tennessee.",
+   "url": "https://www.wlox.com/2026/12/11/2-year-old-dies-after-being-run-over-by-mother-bus-stop-authorities-say/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Maryland becomes first state to declare emergency over cyberattacks targeting government agencies",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T21:00:35+00:00",
+   "summary": "By GEOFF MULVIHILL and MARC LEVY Maryland Gov. Wes Moore declared a state of emergency Friday over the cyberattacks that touched off shutdowns of government web portals in states across the U.S. over the past week. Moore, a Democrat, is the first governor to take such action. He ",
+   "url": "https://www.wxxv25.com/maryland-becomes-first-state-to-declare-emergency-over-cyberattacks-targeting-government-agencies/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Budweiser Clydesdales to bring holiday magic to Downtown Ocean Springs",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T21:00:28+00:00",
+   "summary": "OCEAN SPRINGS, Miss. (WXXV)- The world-famous Budweiser Clydesdales are bringing a little extra holiday magic to Downtown Ocean Springs! The iconic horses will make their way through downtown in a special holiday parade Wednesday, December 16th at 6 p.m. The Ocean Springs Chamber",
+   "url": "https://www.wxxv25.com/budweiser-clydesdales-to-bring-holiday-magic-to-downtown-ocean-springs/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi approves new House and Senate maps",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T20:59:27+00:00",
+   "summary": "By DAVID A. LIEB Republicans notched a strategic win in a national redistricting battle Friday, as Mississippi lawmakers approved new state House and Senate districts intended to help the party gain several additional seats in next year\u2019s elections. The new voting maps were denou",
+   "url": "https://www.wxxv25.com/mississippi-approves-new-house-and-senate-maps/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Millions of biscuits sold at Waffle House, Wendy\u2019s recalled over a potentially deadly contamination",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T20:50:48+00:00",
+   "summary": "Biscuits sold at restaurants including Waffle House and Wendy\u2019s are being recalled over a potentially deadly listeria contamination.",
+   "url": "https://www.wlox.com/2026/12/11/millions-biscuits-sold-waffle-house-wendys-recalled-over-potentially-deadly-contamination/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "HEADS UP: Marathon weekend brings traffic changes to the Coast",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T20:49:04+00:00",
+   "summary": "The Keesler Federal Mississippi Gulf Coast Marathon is this weekend, with approximately 5,500 runners expected to participate.",
+   "url": "https://www.wlox.com/2026/12/10/heads-up-marathon-weekend-brings-traffic-changes-coast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 dead, including suspected shooter, at Milwaukee Islamic center, law enforcement tells AP",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-11T20:25:40+00:00",
    "summary": "\u201cAt this stage they are still sorting out a lot of issues.\u201d",
    "url": "https://www.wjtv.com/news/national/multiple-victims-in-milwaukee-islamic-center-shooting-mayors-office-says/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Shooting reported at Milwaukee Islamic center, mayor's office says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T20:43:12+00:00",
-   "summary": "Police urged people to avoid the area near the Islamic Dawa Center in Milwaukee after reports of a shooting, but did not provide additional details.",
-   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
-   "breaking": true,
+   "breaking": false,
    "marked": false
   },
   {
@@ -310,11 +400,11 @@
    "marked": false
   },
   {
-   "title": "Mississippi Senate, House pass other chambers' redistricting maps",
+   "title": "Mississippi approves new House and Senate maps to boost Republican seats",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-11T16:34:38+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Mississippi Senate passed a Mississippi House map for redistricting, while the House passed the Senate's map for redistricting during a special session on December 11, 2026. Senate Democrats believe voting to redistrict, at this time, is unnecessary. T",
+   "summary": "Republicans notched a strategic win in a national redistricting battle Friday, as Mississippi lawmakers approved new state House and Senate districts intended to help the party gain several additional seats in next year\u2019s elections. The new voting maps were denounced by Black Dem",
    "url": "https://www.wjtv.com/news/politics/mississippi-politics/mississippi-senate-house-pass-other-chambers-redistricting-maps/",
    "breaking": false,
    "marked": false
@@ -380,22 +470,42 @@
    "marked": false
   },
   {
-   "title": "Nissan to invest nearly $700 million in Canton plant, bring back Xterra",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T15:08:53+00:00",
-   "summary": "The Canton investment is part of a broader $1.4 billion commitment across Nissan\u2019s manufacturing operations in Mississippi and Tennessee.",
-   "url": "https://www.wlox.com/2026/12/11/nissan-invest-nearly-700-million-canton-plant-bring-back-xterra/",
+   "title": "Supreme Court agrees to look at Trump's acting U.S. attorney moves",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T21:14:49+00:00",
+   "summary": "The Supreme Court will review cases involving the appointments of President Trump's allies to serve as acting U.S. attorneys in New York and Nevada.",
+   "url": "https://www.cbsnews.com/news/supreme-court-trump-acting-us-attorney-appointments/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Mystery donor drops $3,800 gold coin in Salvation Army red kettle",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T15:01:35+00:00",
-   "summary": "A mystery donor left a one-ounce gold Buffalo coin, valued at $3,800, in a Salvation Army red kettle at Scheels in Nebraska this week.",
-   "url": "https://www.wlox.com/2026/12/11/mystery-donor-drops-3800-gold-coin-salvation-army-red-kettle/",
+   "title": "Berry crunch cereals sold nationwide recalled due to choking risk",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T21:08:27+00:00",
+   "summary": "Post Consumer Brands is recalling a dozen cereal products after receiving several consumer reports of choking and dental injuries.",
+   "url": "https://www.cbsnews.com/news/post-berry-crunch-cereal-recall-choking-hazard/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What the new hemp ban means for THC-infused products",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T21:02:33+00:00",
+   "summary": "New federal rules taking effect on December 11 lower the amount of hemp-derived THC allowed in edibles, beverages and other products.",
+   "url": "https://www.cbsnews.com/news/hemp-ban-thc-products-farm-bill-loophole/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Extended interview: Mike Huckabee on Eisenkot's call with Trump, what's next for Netanyahu",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T20:44:27+00:00",
+   "summary": "Mike Huckabee, the U.S. ambassador to Israel, told CBS News' Trevor Phillips that the new Israeli Prime Minister Gadi Eisenkot will likely visit the White House within \"a matter of weeks.\" Huckabee discussed President Trump's call with Eisenkot, what's next for Benjamin Netanyahu",
+   "url": "https://www.cbsnews.com/video/extended-interview-mike-huckabee-on-gadi-eisenkots-call-with-trump-whats-next-for-netanyahu/",
    "breaking": false,
    "marked": false
   },
@@ -570,26 +680,6 @@
    "marked": false
   },
   {
-   "title": "Ukrainian general among 4 people killed in Kyiv car explosion",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T18:03:00+00:00",
-   "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
-   "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Appeals court sides with Mark Kelly in legal battle with Pentagon",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T17:56:59+00:00",
-   "summary": "A federal appeals court said the Pentagon's attempt to punish Sen. Mark Kelly is \"incompatible\" with the First Amendment.",
-   "url": "https://www.cbsnews.com/news/appeals-court-sen-mark-kelly-pentagon-downgrade-rank-pay/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Public Square: How a story about an election became a series about community",
    "source": "NPR News",
    "scope": "national",
@@ -606,36 +696,6 @@
    "published": "2026-12-11T17:51:00+00:00",
    "summary": "A deadly car explosion rocked Ukrainians on Friday. Dan Johnson with BBC News, a CBS News partner, joins with more details.",
    "url": "https://www.cbsnews.com/video/ukraine-under-top-alert-after-surprising-car-explosion-in-kyiv/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "U.S. military destroys alleged \"narco sub,\" killing 2 people",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T17:48:20+00:00",
-   "summary": "The strike was the second one this week on an alleged trafficking vessel after SOCOM sank a ship in the Caribbean\u200b on Sunday.",
-   "url": "https://www.cbsnews.com/news/us-military-strikes-narco-sub-eastern-pacific-killing-2/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Visitor finds \"exceptionally rare\" Ice Age artifact at national park",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T16:46:47+00:00",
-   "summary": "The discovery shows people who traveled through southeast Utah millennia ago made tools from local materials, the NPS said.",
-   "url": "https://www.cbsnews.com/news/arches-national-park-utah-ice-age-artifact-discovery/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T14:57:31+00:00",
-   "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
-   "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
    "breaking": false,
    "marked": false
   }
