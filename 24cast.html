@@ -1163,7 +1163,7 @@
   #spcnote b { color:#f5b921; }
   #spcmap { flex:1; min-width:0; display:flex; flex-direction:column; }
   #spcmaptitle { font-size:22px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; text-align:center; }
-  #spcmap svg { width:100%; height:560px; display:block; }
+  #spcmap svg { width:100%; height:560px; display:block; border:1px solid rgba(159,194,232,.32); border-radius:16px; overflow:hidden; background:#0a1e38; }
   #spclegend { display:flex; gap:20px; justify-content:center; margin-top:4px; font-size:19px; color:#cfe2f5; flex-wrap:wrap; }
   #spclegend .sw { display:inline-block; width:22px; height:14px; border-radius:3px; vertical-align:-1px; margin-right:6px; border:1px solid rgba(255,255,255,.5); }
   #spcfoot { position:absolute; left:42px; right:42px; bottom:14px; font-size:18px; color:#8fb8e8; text-align:center; }
@@ -2877,6 +2877,36 @@ const SPC_CAT_FULL={NONE:'No risk',TSTM:'General thunderstorms',MRGL:'Marginal r
 const SPC_COASTLINE=[[-93.9,29.68],[-93.2,29.72],[-92.4,29.55],[-91.7,29.35],[-91.0,29.22],[-90.5,29.18],[-90.0,29.22],[-89.6,29.22],[-89.35,29.45],[-89.55,29.95],[-89.62,30.22],[-89.33,30.31],[-88.89,30.40],[-88.62,30.36],[-88.42,30.25],[-88.05,30.25],[-87.7,30.32],[-87.3,30.38],[-86.9,30.40],[-86.4,30.40],[-85.9,30.28],[-85.4,30.05],[-84.9,29.92],[-84.4,29.95],[-83.9,30.05]];
 const SPC_MAP_W=[-94.5,26.6,-83.5,32.4]; /* display window lon/lat */
 const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95],['MOBILE',-88.04,30.69],['PENSACOLA',-87.22,30.42]];
+/* schematic state lines, Sabine to Apalachicola — approximate geography for
+   orientation only; risk areas themselves are the real SPC polygons. */
+const SPC_STATE_BORDERS=[
+ [[-93.90,29.68],[-93.83,30.10],[-93.95,30.60],[-94.05,31.00],[-94.04,31.60],[-94.05,32.40]],
+ [[-89.62,30.22],[-89.78,30.55],[-89.85,30.90],[-89.82,31.30],[-89.88,31.80],[-89.93,32.40]],
+ [[-88.47,30.25],[-88.47,32.40]],
+ [[-88.47,31.00],[-87.00,31.00],[-85.00,31.00]]
+];
+const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.55,31.80],['AL',-87.20,31.60],['FL',-85.60,30.55]];
+/* Catmull-Rom -> cubic Bezier smoothing, so raw SPC polygon points render
+   with soft rounded edges instead of jagged straight segments. Geometry
+   (the coordinates) is unchanged; only the rendering is smoothed. */
+function spcSmoothClosed(pts){
+  const n=pts.length; if(n<3) return 'M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L')+' Z';
+  let d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+  for(let i=0;i<n;i++){
+    const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+  }
+  return d+' Z';
+}
+function spcSmoothOpen(pts){
+  const n=pts.length; if(n<3) return 'M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L');
+  let d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+  for(let i=0;i<n-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n-1,i+2)];
+    d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+  }
+  return d;
+}
 function spcFresh(){
   if(!spcData||!Array.isArray(spcData.days)||spcData.days.length!==3) return false;
   const f=Date.parse(spcData.fetched_at||''); if(isNaN(f)) return false;
@@ -2901,33 +2931,50 @@ function spcProj(lon,lat,W,H){
 function drawSpcMap(){
   const svg=$('spcsvg'); if(!svg||!spcData||!spcData.map) return;
   const W=680,H=560,NS='http://www.w3.org/2000/svg';
-  let h='<rect x="0" y="0" width="680" height="560" fill="#0a1e38"/>';
-  h+='<defs><clipPath id="spcclip"><rect x="0" y="0" width="680" height="560"/></clipPath></defs><g clip-path="url(#spcclip)">';
+  let h='<defs><linearGradient id="spcwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2242"/><stop offset="1" stop-color="#081426"/></linearGradient><clipPath id="spcclip"><rect x="0" y="0" width="680" height="560" rx="16"/></clipPath></defs>';
+  h+='<rect x="0" y="0" width="680" height="560" fill="url(#spcwater)"/>';
+  h+='<g clip-path="url(#spcclip)">';
+  const coast=SPC_COASTLINE.map(pt=>spcProj(pt[0],pt[1],W,H));
+  /* land: everything north of the coastline, clearly lighter than the Gulf */
+  h+='<polygon points="'+coast.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+' 680,0 0,0" fill="#1d3a63"/>';
+  /* SPC risk areas — same coordinates, edges smoothed, rounded joins */
   const polys=(spcData.map.polygons||[]);
   polys.forEach(p=>{
     (p.rings||[]).forEach(ring=>{
       const pts=ring.map(pt=>spcProj(pt[0],pt[1],W,H));
-      h+='<polygon points="'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="'+(p.fill||'#888')+'" fill-opacity="0.85" stroke="'+(p.stroke||'#fff')+'" stroke-width="2"/>';
+      h+='<path d="'+spcSmoothClosed(pts)+'" fill="'+(p.fill||'#888')+'" fill-opacity="0.88" stroke="'+(p.stroke||'#fff')+'" stroke-width="2.5" stroke-linejoin="round"/>';
     });
   });
-  const coast=SPC_COASTLINE.map(pt=>spcProj(pt[0],pt[1],W,H));
-  h+='<polygon points="'+coast.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+' 680,0 0,0" fill="rgba(159,194,232,.13)"/>';
-  h+='<polyline points="'+coast.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="none" stroke="#eaf2fb" stroke-width="2.5"/>';
-  const gulf=spcProj(-90.6,27.7,W,H);
-  h+='<text x="'+gulf[0].toFixed(0)+'" y="'+gulf[1].toFixed(0)+'" fill="#7fb3e8" font-size="19" font-weight="700" letter-spacing="4" text-anchor="middle">GULF OF MEXICO</text>';
-  [['LA',-91.9,31.35],['MS',-89.35,31.75],['AL',-87.5,31.35],['FL',-85.1,31.0]].forEach(s=>{
-    const q=spcProj(s[1],s[2],W,H);
-    h+='<text x="'+q[0].toFixed(0)+'" y="'+q[1].toFixed(0)+'" fill="#eaf2fb" font-size="17" font-weight="800" letter-spacing="2" text-anchor="middle" stroke="#0b2447" stroke-width="3" paint-order="stroke">'+s[0]+'</text>';
+  /* state lines, drawn over the risk areas so they stay readable */
+  SPC_STATE_BORDERS.forEach(b=>{
+    const pts=b.map(pt=>spcProj(pt[0],pt[1],W,H));
+    h+='<path d="'+spcSmoothOpen(pts)+'" fill="none" stroke="rgba(234,242,251,.75)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
   });
+  /* coastline + gold Mississippi Coast highlight (Bay St. Louis to Pascagoula) */
+  h+='<path d="'+spcSmoothOpen(coast)+'" fill="none" stroke="#eaf2fb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  const gc=[[-89.62,30.22],[-89.33,30.31],[-88.89,30.40],[-88.62,30.36],[-88.42,30.25]].map(pt=>spcProj(pt[0],pt[1],W,H));
+  h+='<path d="'+spcSmoothOpen(gc)+'" fill="none" stroke="#f5b921" stroke-width="8" stroke-linecap="round" stroke-opacity=".28"/>';
+  h+='<path d="'+spcSmoothOpen(gc)+'" fill="none" stroke="#f5b921" stroke-width="3.5" stroke-linecap="round"/>';
+  /* Gulf label in open water, clear of the risk areas */
+  const gulf=spcProj(-92.0,27.8,W,H);
+  h+='<text x="'+gulf[0].toFixed(0)+'" y="'+gulf[1].toFixed(0)+'" fill="#6ea3d8" font-size="19" font-weight="700" letter-spacing="5" text-anchor="middle">GULF OF MEXICO</text>';
+  /* state labels, placed well inside each state */
+  SPC_STATE_LABELS.forEach(s=>{
+    const q=spcProj(s[1],s[2],W,H);
+    h+='<text x="'+q[0].toFixed(0)+'" y="'+q[1].toFixed(0)+'" fill="#dbe9f8" font-size="18" font-weight="800" letter-spacing="3" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">'+s[0]+'</text>';
+  });
+  /* cities: labels placed to avoid each other and the Gulfport star */
+  const cityPlace={'NEW ORLEANS':['end',-11,6],'MOBILE':['start',11,6],'PENSACOLA':['middle',0,24]};
   SPC_CITIES.forEach(c=>{
     const q=spcProj(c[1],c[2],W,H);
-    const above=(c[0]==='MOBILE');
-    const ly=above?q[1]-11:q[1]+21, anchor=above?'middle':'start', lx=above?q[0]:q[0]+9;
-    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#fff" stroke="#0b2447" stroke-width="1.5"/><text x="'+lx.toFixed(0)+'" y="'+ly.toFixed(0)+'" fill="#eaf2fb" font-size="15" font-weight="700" letter-spacing="1" text-anchor="'+anchor+'" stroke="#0b2447" stroke-width="3" paint-order="stroke">'+c[0]+'</text>';
+    const pl=cityPlace[c[0]]||['start',10,6];
+    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="#fff" stroke="#0b2447" stroke-width="1.5"/><text x="'+(q[0]+pl[1]).toFixed(0)+'" y="'+(q[1]+pl[2]).toFixed(0)+'" fill="#eaf2fb" font-size="16" font-weight="700" letter-spacing="1" text-anchor="'+pl[0]+'" stroke="#0b2447" stroke-width="4" paint-order="stroke">'+c[0]+'</text>';
   });
+  /* Gulfport star with halo ring */
   const gp=spcProj(-89.093,30.367,W,H);
+  h+='<circle cx="'+gp[0].toFixed(1)+'" cy="'+gp[1].toFixed(1)+'" r="20" fill="none" stroke="#f5b921" stroke-width="2" stroke-opacity=".55"/>';
   h+='<g transform="translate('+gp[0].toFixed(1)+','+gp[1].toFixed(1)+')"><path d="M0 -13 L3.8 -4.2 L13 -4 L5.8 2.2 L8.2 11.5 L0 6 L-8.2 11.5 L-5.8 2.2 L-13 -4 L-3.8 -4.2 Z" fill="#f5b921" stroke="#fff" stroke-width="1.5"/></g>';
-  h+='<text x="'+gp[0].toFixed(0)+'" y="'+(gp[1]-20).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="3" paint-order="stroke">GULFPORT</text>';
+  h+='<text x="'+gp[0].toFixed(0)+'" y="'+(gp[1]-26).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
   h+='</g>';
   svg.innerHTML=h;
 }
