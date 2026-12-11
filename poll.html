@@ -35,12 +35,33 @@ html.tv #poll-frame{flex:none;width:76.92%;height:calc((100vh - 134px)/1.3);marg
 </div>
 <script>
 if (new URLSearchParams(location.search).get('tv') === '1') document.documentElement.classList.add('tv');
-// TO RUN A NEW POLL: create it on strawpoll.com, then set POLL_ID below to the new poll's id.
-// POLL_QUESTION is read by the Storm Viper 24Cast poll scene — keep it matching the live poll.
-var POLL_QUESTION = 'Best snowball stand on the Coast?';
-var POLL_ID = 'kjn1DPzwAyQ';
-document.getElementById('poll-frame').src = 'https://strawpoll.com/embed/' + POLL_ID;
-document.getElementById('poll-link').href = 'https://strawpoll.com/' + POLL_ID;
+// SHARED SOURCE (Dec 10, 2026): poll.json in this same repo is the ONE
+// source for the Coast Poll. This widget and the Coast Beacon channel
+// (24cast.html) fetch it and pick with IDENTICAL logic:
+//   slot = floor(epoch ms / rotation_ms)   (two-day blocks)
+//   index = slot mod (number of VOTABLE questions)
+// A question is votable only when strawpoll_id is set, so the TV never
+// shows a question nobody can vote on here. TO RUN A NEW POLL: create it
+// on strawpoll.com, put its id in poll.json, redeploy poll.json only.
+// Do NOT hard-code a question/id here again - that is how the TV and the
+// website drifted apart. FALLBACK below is only for a failed fetch, and
+// is the same fallback the channel carries.
+var POLL_FALLBACK = { rotation_ms: 172800000, questions: [
+  { question: 'Best snowball stand on the Coast?', strawpoll_id: 'kjn1DPzwAyQ' } ] };
+function pollPick(data, now){
+  var qs = ((data && data.questions) || []).filter(function(q){ return q && q.question && q.strawpoll_id; });
+  if (!qs.length) return null;
+  var ms = (data && data.rotation_ms) || 172800000;
+  return { entry: qs[Math.floor((now || Date.now()) / ms) % qs.length], votable: qs.length };
+}
+function showPoll(data){
+  var pick = pollPick(data) || pollPick(POLL_FALLBACK);
+  document.getElementById('poll-frame').src = 'https://strawpoll.com/embed/' + pick.entry.strawpoll_id;
+  document.getElementById('poll-link').href = 'https://strawpoll.com/' + pick.entry.strawpoll_id;
+}
+fetch('poll.json?t=' + Date.now()).then(function(r){
+  if (!r.ok) throw new Error(r.status); return r.json();
+}).then(showPoll).catch(function(){ showPoll(null); });
 </script>
 </body>
 </html>

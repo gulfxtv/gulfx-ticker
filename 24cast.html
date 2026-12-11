@@ -319,8 +319,8 @@
   #mgfoot { font-size:17px; color:#8fb8e8; }
   /* poll scene */
   /* poll scene — website link card (no embed; drives viewers to vote
-     on gulfxtv.com). The question rotates every two days from the
-     POLL_POOL in the poll script below (Luke, Dec 9). */
+     on gulfxtv.com). The question comes from the shared poll.json
+     the website widget reads too (see the poll script below). */
   #pollwrap { position:absolute; inset:0; padding:110px 60px 40px; background:radial-gradient(800px 500px at 12% -10%, rgba(56,189,248,.12), transparent 55%), linear-gradient(160deg,#2a2008,#071426); display:flex; align-items:center; gap:64px; overflow:hidden; }
   #pollwrap::before { content:""; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:560px; height:560px; pointer-events:none;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect x='58' y='58' width='284' height='284' rx='42' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='13'/%3E%3Cpath d='M118 212 L186 278 L292 138' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain; }
@@ -832,10 +832,11 @@
   #scene-stocks .up { background:#14532d; color:#8dffb0; border-color:#4ade80; }
   #scene-stocks .dn { background:#7f1d1d; color:#ffb4b4; border-color:#f87171; }
   #stkpages { position:relative; flex:1; min-height:0; }
-  .stkpage { position:absolute; inset:0; display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:1fr; gap:12px; opacity:0; transition:opacity 1.1s ease; }
+  .stkpage { position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; opacity:0; transition:opacity 1.1s ease; }
+  .stkrow { display:flex; gap:12px; flex:1; min-height:0; } /* balanced rows: cells stretch, no empty grid holes */
   .stkpage.on { opacity:1; }
   #stkpg { font-size:20px; letter-spacing:3px; color:#003a75; font-weight:800; border-bottom:3px solid #0057b8; padding-bottom:7px; }
-  .stkcell { background:#fff; border:1px solid #c3d3e8; border-left:5px solid #0057b8; border-radius:4px; padding:10px 16px; display:flex; flex-direction:column; justify-content:center; box-shadow:0 2px 6px rgba(0,42,92,.08); }
+  .stkcell { flex:1; min-width:0; background:#fff; border:1px solid #c3d3e8; border-left:5px solid #0057b8; border-radius:4px; padding:10px 16px; display:flex; flex-direction:column; justify-content:center; box-shadow:0 2px 6px rgba(0,42,92,.08); }
   .stkcell .ss { font-size:27px; font-weight:800; color:#003a75; }
   .stkcell .sn { font-size:19px; color:#54708f; }
   .stkcell .sp { font-size:26px; font-weight:700; color:#0a1c30; margin-top:2px; font-variant-numeric:tabular-nums; }
@@ -1489,8 +1490,8 @@
   #scene-krewe .kdow{font-size:24px;font-weight:700;letter-spacing:2px;color:#f5c542;text-transform:uppercase}
   #scene-krewe .kday{font-size:31px;font-weight:800;color:#fff;white-space:nowrap}
   #scene-krewe .kmain{flex:1}
-  #scene-krewe .ktitle{font-size:36px;font-weight:800;color:#fff;line-height:1.15}
-  #scene-krewe .kmeta{font-size:25px;color:#d9c7f2;margin-top:4px}
+  #scene-krewe .ktitle{font-size:38px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-krewe .kmeta{font-size:27px;color:#d9c7f2;margin-top:5px}
   #scene-krewe .kmeta .kgold{color:#f5c542}
   #scene-krewe #krewecount{margin-top:6px;text-align:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(90deg,#4b1470,#1e7a46);border:2px solid #f5c542;border-radius:14px;padding:20px 28px}
   #scene-krewe #krewecount .kgold{color:#f5c542}
@@ -1822,17 +1823,17 @@
   #scene-hourly.play .hrcell{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*60ms)}
   /* blood drives scene — house navy, restrained deep-red accent + gold */
   #scene-blood { background:linear-gradient(165deg,#1a2438,#0a1728 72%); }
-  #scene-blood #bldwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:16px;
+  #scene-blood #bldwrap{padding:102px 56px 28px;height:100%;display:flex;flex-direction:column;gap:14px;
     background:radial-gradient(900px 480px at 85% -5%, rgba(185,28,28,.16), transparent 60%)}
-  #scene-blood #bldpg{font-size:22px;font-weight:800;letter-spacing:3px;color:#f5b921;border-bottom:3px solid rgba(245,185,33,.55);padding-bottom:8px}
+  #scene-blood #bldpg{font-size:24px;font-weight:800;letter-spacing:3px;color:#f5b921;border-bottom:3px solid rgba(245,185,33,.55);padding-bottom:8px}
   #scene-blood #bldpages{position:relative;flex:1;min-height:0}
-  #scene-blood .bldpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity 1.1s ease}
+  #scene-blood .bldpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity 1.1s ease}
   #scene-blood .bldpage.on{opacity:1}
-  #scene-blood .bldrow{display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(185,28,28,.45);border-left:10px solid #b91c1c;border-radius:14px;padding:12px 26px}
+  #scene-blood .bldrow{flex:1;display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(185,28,28,.45);border-left:10px solid #b91c1c;border-radius:14px;padding:14px 28px}
   #scene-blood .bldmain{flex:1;min-width:0}
-  #scene-blood .bldloc{font-size:30px;font-weight:800;color:#fff;line-height:1.15}
-  #scene-blood .bldwhen{font-size:25px;font-weight:700;color:#f5b921;line-height:1.35;margin-top:4px}
-  #scene-blood .bldorg{font-size:25px;color:#dbe6f2;line-height:1.35}
+  #scene-blood .bldloc{font-size:35px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-blood .bldwhen{font-size:29px;font-weight:700;color:#f5b921;line-height:1.3;margin-top:5px}
+  #scene-blood .bldorg{font-size:28px;color:#dbe6f2;line-height:1.3}
   #scene-blood #bldfoot{font-size:24px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
   #scene-blood.play .bldrow{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*70ms)}
   /* coast connection scene — static viewer-connection card, warm navy + gold */
@@ -1854,17 +1855,17 @@
   /* obituaries scene — quiet memorial card: deep navy, warm cream/gray,
      thin soft-gold rule. No entrance animation; slow page crossfade only. */
   #scene-obits { background:linear-gradient(165deg,#141f30,#0a141f 75%); }
-  #scene-obits #obtwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:16px}
-  #scene-obits #obtpg{font-size:22px;font-weight:800;letter-spacing:3px;color:#cfd6de;border-bottom:2px solid rgba(216,199,160,.45);padding-bottom:8px}
+  #scene-obits #obtwrap{padding:102px 56px 28px;height:100%;display:flex;flex-direction:column;gap:14px}
+  #scene-obits #obtpg{font-size:24px;font-weight:800;letter-spacing:3px;color:#cfd6de;border-bottom:2px solid rgba(216,199,160,.45);padding-bottom:8px}
   #scene-obits #obtpages{position:relative;flex:1;min-height:0}
-  #scene-obits .obtpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity 1.4s ease}
+  #scene-obits .obtpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity 1.4s ease}
   #scene-obits .obtpage.on{opacity:1}
-  #scene-obits .obtrow{background:rgba(250,247,238,.045);border:1px solid rgba(207,214,222,.28);border-left:6px solid rgba(216,199,160,.65);border-radius:10px;padding:14px 26px}
-  #scene-obits .obtname{font-size:34px;font-weight:700;color:#faf7ee;line-height:1.2;letter-spacing:.4px}
-  #scene-obits .obtdates{font-size:25px;color:#d8c7a0;margin-top:2px}
-  #scene-obits .obtcity{font-size:22px;font-weight:700;letter-spacing:2px;color:#aeb9c4;text-transform:uppercase}
-  #scene-obits .obtsvc{font-size:23px;color:#e9e4d6;line-height:1.3;margin-top:6px}
-  #scene-obits .obthome{font-size:21px;color:#93a1af;margin-top:6px;letter-spacing:1px}
+  #scene-obits .obtrow{flex:1;display:flex;flex-direction:column;justify-content:center;background:rgba(250,247,238,.045);border:1px solid rgba(207,214,222,.28);border-left:6px solid rgba(216,199,160,.65);border-radius:10px;padding:16px 28px}
+  #scene-obits .obtname{font-size:40px;font-weight:700;color:#faf7ee;line-height:1.15;letter-spacing:.4px}
+  #scene-obits .obtdates{font-size:29px;color:#d8c7a0;margin-top:3px}
+  #scene-obits .obtcity{font-size:25px;font-weight:700;letter-spacing:2px;color:#aeb9c4;text-transform:uppercase}
+  #scene-obits .obtsvc{font-size:25px;color:#e9e4d6;line-height:1.38;margin-top:8px}
+  #scene-obits .obthome{font-size:24px;color:#93a1af;margin-top:8px;letter-spacing:1px}
   #scene-obits #obtfoot{font-size:22px;color:#8fa0b1;border-top:1px solid rgba(143,160,177,.3);padding-top:12px;text-align:center}
   /* farmers market days scene — house navy/gold, fresh green accent sparingly */
   #scene-markets { background:linear-gradient(165deg,#14263e,#0a1728 72%); }
@@ -2095,7 +2096,7 @@
       </div>
       <div class="scene" id="scene-satellite">
         <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
-        <img id="satimg" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif" alt="GOES East satellite — Gulf of Mexico">
+        <img id="satimg" alt="GOES East satellite — Gulf of Mexico">
         <div class="radtime" id="sattime"></div>
       </div>
       <div class="scene" id="scene-forecast">
@@ -2274,9 +2275,9 @@
           <div id="polltext">
             <div id="pollkick">🗳️ The Coast Poll</div>
             <div id="pollq">The Coast Poll question is live now</div>
-            <div id="pollctarow"><div id="pollcta">VOTE AT<br>GULFXTV.COM</div><div id="qrbox"><img src="qr-gulfxtv.png" alt="QR code — scan to vote at gulfxtv.com"><div id="qrlabel">SCAN TO VOTE</div></div></div>
-            <div id="pollsub">A new question every two days. Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>          </div>
-          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">The Coast Poll question is live now</div><div class="popt">🗳 &nbsp;Cast your vote</div><div class="popt">🌐 &nbsp;gulfxtv.com</div><div class="popt">📱 &nbsp;Scan the code</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
+            <div id="pollctarow"><div id="pollcta">SCAN TO<br>VOTE</div><div id="qrbox"><img src="qr-poll.png" alt="QR code — scan to open the Coast Poll voting page"><div id="qrlabel">SCAN TO VOTE</div></div></div>
+            <div id="pollsub">Scan the code, or go to gulfxtv.github.io/gulfx-ticker/poll.html on your phone or computer, and cast your vote.</div>          </div>
+          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">The Coast Poll question is live now</div><div class="popt">🗳 &nbsp;Cast your vote</div><div class="popt">🌐 &nbsp;Coast Poll online</div><div class="popt">📱 &nbsp;Scan the code</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
         </div>
       </div>
       <div class="scene" id="scene-beacon">
@@ -2688,7 +2689,7 @@
       <div class="scene" id="scene-blood">
         <div class="tag">BLOOD DRIVES <b>• MISSISSIPPI GULF COAST</b></div>
         <div id="bldwrap">
-          <div id="bldpg">UPCOMING BLOOD DRIVES</div>
+          <div id="bldpg">BLOOD DRIVES — NEXT 14 DAYS</div>
           <div id="bldpages"></div>
           <div id="bldfoot">Appointments &amp; details at redcrossblood.org and lifesouth.org — please check with the organizer before you go</div>
         </div>
@@ -2714,7 +2715,7 @@
         <div id="obtwrap">
           <div id="obtpg">IN MEMORIAM</div>
           <div id="obtpages"></div>
-          <div id="obtfoot">Obituaries as published by Bradford-O'Keefe, Riemann Family and Edmond Fahey funeral homes — full obituaries and guest books at each funeral home</div>
+          <div id="obtfoot">As published by Bradford-O'Keefe, Riemann Family and Edmond Fahey funeral homes — full obituaries &amp; guest books there</div>
         </div>
       </div>
       <div class="scene" id="scene-markets">
@@ -2820,6 +2821,41 @@ function wxClsAt(code, iso, daily){
     if(night){ if(cls==='sun') cls='night'; else if(cls==='partly') cls='partlynight'; }
   }catch(e){}
   return cls==='partly'?'cloud':cls;
+}
+/* Measured page packing for listing boards (obits, blood): render the
+   rows once in a hidden probe inside the real container, read their
+   ACTUAL heights on this browser/TV (fonts and wraps included), then
+   pack in order under a per-page cap and the container's height.
+   Nothing is ever truncated and every row airs — a long entry just
+   gets fewer neighbours. When evening the rows out across the same
+   page count also fits, do that, so the last page is never one lonely
+   row under a void. Returns an array of pages, each an array of row
+   HTML. A single row taller than the board airs alone rather than
+   being cut. */
+function packPagesMeasured(host, rows, cap, gap){
+  if(!host || !rows.length) return [];
+  const probe=document.createElement('div');
+  probe.style.cssText='position:absolute;inset:0;visibility:hidden;pointer-events:none';
+  probe.innerHTML=rows.join('');
+  host.appendChild(probe);
+  [...probe.children].forEach(r=>{ r.style.flex='none'; });
+  const hs=[...probe.children].map(r=>r.offsetHeight);
+  const budget=host.clientHeight;
+  probe.remove();
+  const fits=idx=>idx.length<=cap &&
+    idx.reduce((a,i)=>a+hs[i],0)+gap*Math.max(0,idx.length-1)<=budget;
+  const pages=[]; let cur=[];
+  rows.forEach((_,i)=>{
+    if(cur.length && !fits([...cur,i])){ pages.push(cur); cur=[]; }
+    cur.push(i);
+  });
+  if(cur.length) pages.push(cur);
+  const n=rows.length, p=pages.length, base=Math.floor(n/p), extra=n%p;
+  const even=[]; let at=0;
+  for(let k=0;k<p;k++){ const m=base+(k<extra?1:0);
+    even.push(Array.from({length:m},(_,j)=>at+j)); at+=m; }
+  const chosen=(p>1 && even.every(fits)) ? even : pages;
+  return chosen.map(idx=>idx.map(i=>rows[i]));
 }
 let marineAt=0, fishingAt=0, satOkAt=0, skyOk=false, beachesOk=false, casinosOk=false,
     modelOk=false, flightsOk=false, tfbOk=false, sportsOk=false, stocksOk=false,
@@ -3376,7 +3412,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':120, 'scene-downdetector':20, 'scene-church':20,
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
-  'scene-blood':72, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
+  'scene-blood':54, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
   'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
@@ -3550,6 +3586,7 @@ function showScene(id, idx){
   if(id==='scene-beacon') beaconEnter();
   if(id==='scene-pollen') playEnter('scene-pollen');
   if(id==='scene-radar' && RADAR_LOOPS.radarimg) RADAR_LOOPS.radarimg.reset();
+  if(id==='scene-satellite') satEnter();
   if(id==='scene-national' && RADAR_LOOPS.natimg) RADAR_LOOPS.natimg.reset();
   if(id==='scene-sponsorcta') playEnter('scene-sponsorcta');
   if(id==='scene-eats') playEnter('scene-eats');
@@ -3602,7 +3639,7 @@ function showScene(id, idx){
   else if(id==='scene-mardigras') holdUntil=Date.now()+mgSceneMs;
   else if(id==='scene-sponsor') holdUntil=Date.now()+15000; /* placeholder — sponsorEnter (called below) sets the exact one-pass hold */
   else if(id==='scene-obits') holdUntil=Date.now()+Math.max(1,obtPageCount)*12000; /* 12s per page — every listing airs (SCENE_HOLD value is the fallback) */
-  else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*8000; /* 8s per page — every drive airs (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*9000; /* 9s per page — every drive in the 14-day window airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*10000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-movies') holdUntil=Date.now()+Math.max(1,document.querySelectorAll('#scene-movies .mvpage').length)*9000; /* 9s per theater actually on the board */
   else if(id==='scene-gpt') holdUntil=Date.now()+Math.max(13000, gptPageCount*9000+400); /* gptEnter's dynamic hold, no longer overwritten by SCENE_HOLD */
@@ -4161,7 +4198,7 @@ loadEconomy(); setInterval(loadEconomy, 1800000);
    starts falls back to the status card — never a frozen black box.
    Gated out while congress.json is missing or fetched_at is >6h old.
    ===================================================================== */
-let congressData=null, congressHoldMs=13000, congressHls=null, congressGen=0;
+let congressData=null, congressHoldMs=13000, congressHls=null, congressGen=0, cngWatch=null, cngStaleLive=false;
 const cngEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function congressOk(){
   if(!congressData || !congressData.fetched_at) return false;
@@ -4183,9 +4220,10 @@ function cngWhen(iso, tz){
 }
 function cngPanel(c, i){
   c=c||{};
-  const st=c.live?'● LIVE NOW':(c.in_session?'IN SESSION':'NOT IN SESSION');
+  const _live=c.live && !cngStaleLive;
+  const st=_live?'● LIVE NOW':(c.in_session?'IN SESSION':'NOT IN SESSION');
   let body='';
-  if(c.live) body='<div class="cngnote">Floor proceedings are live now.</div>';
+  if(_live) body='<div class="cngnote">Floor proceedings are live now.</div>';
   else if(!c.in_session && c.next_session && cngWhen(c.next_session,'America/Chicago')){
     const ct=cngWhen(c.next_session,'America/Chicago'), et=cngWhen(c.next_session,'America/New_York');
     body='<div class="cngnextlab">NEXT CONVENES</div>'+
@@ -4194,7 +4232,7 @@ function cngPanel(c, i){
   } else if(c.in_session) body='<div class="cngnote">In session — the official floor feed is not up right now.</div>';
   else if(!c.in_session) body='<div class="cngnote">Next convening time not posted yet.</div>';
   return '<div class="cngpanel" style="--i:'+i+'"><div class="cngchamber">'+cngEsc(c.label||'')+'</div>'+
-    '<div class="cngstatus'+(c.live?' live':'')+'">'+st+'</div>'+body+
+    '<div class="cngstatus'+(_live?' live':'')+'">'+st+'</div>'+body+
     (c.detail?'<div class="cngdet">'+cngEsc(c.detail)+'</div>':'')+'</div>';
 }
 function cngShowCard(title, sub){
@@ -4209,6 +4247,7 @@ function cngShowCard(title, sub){
     '<div id="cngfoot">Floor schedules: Office of the Clerk, U.S. House (live.house.gov) • U.S. Senate (senate.gov) — public domain. When a chamber is on the floor, its official live feed airs here.</div>';
 }
 function congressTeardown(){
+  if(cngWatch){ clearInterval(cngWatch); cngWatch=null; }
   if(congressHls){ try{ congressHls.destroy(); }catch(e){} congressHls=null; }
   const v=$('cngvid');
   if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} v.onplaying=null; v.onerror=null; }
@@ -4219,7 +4258,18 @@ function congressEnter(){
   const gen=++congressGen;
   congressTeardown();
   const d=congressData||{}, house=d.house||{}, senate=d.senate||{};
-  const live=[house,senate].filter(c=>c.live && c.stream);
+  /* A live claim is only as good as the file carrying it (leftovers
+     A, Dec 10, 2026). The refresh runs every 30 minutes; 90 gives
+     it two missed runs of slack. Past that the chamber may have
+     gaveled out — and the adjourned House playlist stays playable
+     as a finished VOD (proven Dec 10 night: 20,773 segments ending
+     in #EXT-X-ENDLIST), so playing a stale "live" URL could air the
+     start of a dead legislative day under a LIVE bug. Stale live
+     degrades to the honest status card; the 6h scene gate is
+     untouched. */
+  const _age=Date.now()-Date.parse(d.fetched_at||'');
+  cngStaleLive=!(isFinite(_age) && _age<=90*60000 && _age>=-3600000);
+  const live=cngStaleLive ? [] : [house,senate].filter(c=>c.live && ((c.streams&&c.streams.length)||c.stream));
   if(!live.length){
     congressHoldMs=13000;
     if(house.in_session || senate.in_session)
@@ -4230,47 +4280,81 @@ function congressEnter(){
   }
   /* both chambers on the floor: alternate per visit, persisted, so a
      reload never restarts the pair on the same chamber */
-  let c=live[0];
+  let first=0;
   if(live.length>1){
     let i=0; try{ i=parseInt(localStorage.getItem('cc24_congress_idx')||'0',10)||0; }catch(e){}
-    i=((i%live.length)+live.length)%live.length;
-    try{ localStorage.setItem('cc24_congress_idx', String(i+1)); }catch(e){}
-    c=live[i];
+    first=((i%live.length)+live.length)%live.length;
+    try{ localStorage.setItem('cc24_congress_idx', String(first+1)); }catch(e){}
   }
+  /* Failover queue: the chosen chamber's validated edges first
+     (the Clerk publishes east + central renditions of the House
+     feed — update_congress.py ships both in streams[]), then the
+     other live chamber, and only then the status card. One dead
+     CDN edge no longer darkens a live floor. */
+  const queue=[];
+  live.slice(first).concat(live.slice(0,first)).forEach(c=>{
+    ((c.streams&&c.streams.length)?c.streams:[c.stream]).filter(Boolean).forEach(u=>{
+      if(!queue.some(q=>q.url===u)) queue.push({c:c, url:u});
+    });
+  });
   congressHoldMs=45000;
   const v=$('cngvid'), bar=$('cngbar'), card=$('cngcard');
-  card.style.display='none'; v.style.display='block'; bar.style.display='flex';
-  $('cngtag').innerHTML=cngEsc((c.label||'').toUpperCase())+' <b>• LIVE FLOOR PROCEEDINGS</b>';
-  $('cngdetail').textContent=c.detail||c.name||'Floor proceedings, U.S. Capitol';
-  $('cngcredit').textContent=c.credit||'Official chamber feed — public domain';
   v.muted=true; /* muted, like the NASA/NOAA scenes — the Coast Checks keep the channel's only voice */
-  let played=false, fell=false;
+  let qi=0;
+  const onAir=()=>gen===congressGen && $('scene-congress').classList.contains('on');
   const fallback=()=>{
-    if(fell || gen!==congressGen || !$('scene-congress').classList.contains('on')) return;
-    fell=true; congressHoldMs=13000; congressTeardown(); /* also covers the synchronous no-HLS path, before showScene reads the hold */
+    if(!onAir()) return;
+    congressHoldMs=13000; congressTeardown(); /* also covers the synchronous no-HLS path, before showScene reads the hold */
     cngShowCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.');
-    holdUntil=Math.min(holdUntil||(Date.now()+13000), Date.now()+13000);
+    holdUntil=Date.now()+10000; /* the card gets a real read even when the feed died late in the visit */
   };
-  v.onplaying=()=>{ if(gen===congressGen) played=true; };
-  if(window.Hls && Hls.isSupported()){
-    const h=new Hls({ maxBufferLength:20, liveSyncDurationCount:3, fragLoadingMaxRetry:2, manifestLoadingMaxRetry:1 });
-    congressHls=h; h.loadSource(c.stream); h.attachMedia(v);
-    h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal) fallback(); });
-  } else if(v.canPlayType('application/vnd.apple.mpegurl')){
-    v.src=c.stream; v.onerror=fallback;
-  } else { fallback(); return; }
-  const pr=v.play(); if(pr) pr.catch(()=>{});
-  /* stall guard: 12s for a feed that has answered nothing (the
-     NASA/NOAA allowance), but a chamber DVR playlist runs ~900KB /
-     20k+ segments late in a legislative day (measured Dec 10, 2026),
-     so once metadata has landed the feed gets 25s total to produce
-     its first frame before the status card takes over */
-  setTimeout(()=>{
-    if(gen!==congressGen || played) return;
-    if(v.readyState>=1) setTimeout(()=>{ if(gen===congressGen && !played) fallback(); }, 13000);
-    else fallback();
-  }, 12000);
+  const attempt=()=>{
+    if(!onAir()) return;
+    if(qi>=queue.length){ fallback(); return; }
+    const c=queue[qi].c, url=queue[qi].url; qi++;
+    congressTeardown();
+    card.style.display='none'; v.style.display='block'; bar.style.display='flex';
+    $('cngtag').innerHTML=cngEsc((c.label||'').toUpperCase())+' <b>• LIVE FLOOR PROCEEDINGS</b>';
+    $('cngdetail').textContent=c.detail||c.name||'Floor proceedings, U.S. Capitol';
+    $('cngcredit').textContent=c.credit||'Official chamber feed — public domain';
+    let played=false, dead=false, lastT=-1, stalls=0;
+    const next=()=>{ if(dead || !onAir()) return; dead=true; attempt(); };
+    v.onplaying=()=>{ if(gen===congressGen) played=true; };
+    if(window.Hls && Hls.isSupported()){
+      const h=new Hls({ maxBufferLength:20, liveSyncDurationCount:3, fragLoadingMaxRetry:2, manifestLoadingMaxRetry:1 });
+      congressHls=h; h.loadSource(url); h.attachMedia(v);
+      h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal) next(); });
+      /* a playlist with an end marker is a finished day, whatever
+         the JSON said when it was fetched — never air it as live */
+      h.on(Hls.Events.LEVEL_LOADED, (ev,data)=>{ if(data && data.details && data.details.live===false) next(); });
+    } else if(v.canPlayType('application/vnd.apple.mpegurl')){
+      v.src=url; v.onerror=next;
+    } else { fallback(); return; }
+    const pr=v.play(); if(pr) pr.catch(()=>{});
+    /* startup guard: 12s for a feed that has answered nothing (the
+       NASA/NOAA allowance), but a chamber DVR playlist runs ~900KB /
+       20k+ segments late in a legislative day (measured Dec 10, 2026),
+       so once metadata has landed the feed gets 25s total to produce
+       its first frame before the next source takes over */
+    setTimeout(()=>{
+      if(gen!==congressGen || dead || played) return;
+      if(v.readyState>=1) setTimeout(()=>{ if(gen===congressGen && !dead && !played) next(); }, 13000);
+      else next();
+    }, 12000);
+    /* freeze watchdog: a feed that started and then stopped moving
+       (no fatal error, just a held frame) gets 8 seconds before the
+       next source — never a frozen chamber under a LIVE bug */
+    cngWatch=setInterval(()=>{
+      if(!onAir() || dead) return;
+      if(!played) return;
+      if(v.currentTime<=lastT+0.25) stalls++; else stalls=0;
+      lastT=v.currentTime;
+      if(stalls>=2) next();
+    }, 4000);
+  };
+  attempt();
 }
+
 function renderEconomy(j){
   const inf=j.inflation||{}, un=j.unemployment||{}, gdp=j.gdp||{}, gas=j.gas||null, eggs=j.eggs||null;
   const pct=v=>(v==null?'—':(Number(v)>0?'+':'')+Number(v).toFixed(1)+'%');
@@ -4329,10 +4413,28 @@ function renderStocks(j){
   $('stkidx').innerHTML=(j.items||[]).map((i,x)=>`<div class="stkcard" style="--i:${x}"><div class="sl">${escW(i.label)}</div><div class="sv">${escW(i.value)}</div><div class="sc ${chCls(i.change)}">${chTxt(i.change)}</div></div>`).join('');
   const _wl=j.watchlist||[];
   const _cell=(w,x)=>`<div class="stkcell" style="--i:${x}"><div class="ss">${escW(w.symbol)}</div><div class="sn">${escW(w.name)}</div><div class="sp">${escW(w.value)}</div><div class="sc2row"><span class="sc2 ${chCls(w.change)}">${chTxt(w.change)}</span></div></div>`;
-  /* the 25-symbol watchlist splits across two crossfading pages
-     (13 + 12) so no row is ever clipped (Luke, Dec 9) */
-  $('stkpage1').innerHTML=_wl.slice(0,13).map(_cell).join('');
-  $('stkpage2').innerHTML=_wl.slice(13).map(_cell).join('');
+  /* the watchlist splits across two pages so no row is ever clipped
+     (Luke, Dec 9), and each page is BALANCED flex rows (leftovers A,
+     Dec 10): 13 symbols = 5+4+4, 12 = 4+4+4, a short feed (the
+     updater ships 15-25) stretches its rows the same way. The old
+     fixed 5-column grid left 2-3 empty cells on every page. No
+     invented symbols, no filler cells — the real quotes just get
+     the room. One flip per visit and clean-cut paging unchanged. */
+  const _stkPage=(arr,off)=>{
+    if(!arr.length) return '';
+    const rows=Math.max(Math.ceil(arr.length/5), arr.length>=9?3:1); /* 9+ keeps 3 rows so pages match */
+    const base=Math.floor(arr.length/rows), extra=arr.length%rows;
+    let i=0, out='';
+    for(let r=0;r<rows;r++){
+      const n=base+(r<extra?1:0);
+      out+='<div class="stkrow">'+arr.slice(i,i+n).map((w,x)=>_cell(w,off+i+x)).join('')+'</div>';
+      i+=n;
+    }
+    return out;
+  };
+  const _half=_wl.length>13 ? Math.ceil(_wl.length/2) : _wl.length;
+  $('stkpage1').innerHTML=_stkPage(_wl.slice(0,_half),0);
+  $('stkpage2').innerHTML=_stkPage(_wl.slice(_half),_half);
   const _pgl=$('stkpg'); if(_pgl) _pgl.textContent=_wl.length>13?'WATCHLIST — PAGE 1 OF 2':'WATCHLIST';
   const d=j.date?new Date(j.date+'T12:00:00'):null;
   const dStr=d?d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}):(j.date||'');
@@ -4695,15 +4797,29 @@ async function loadCruise(){
   }catch(e){}
   loadWire();
 }
+/* Shuckers line from shuckers.json (update_shuckers.py, MLB Stats API):
+   opener countdown offseason, real next game in season, '' when the
+   file is gated or stale so the row/block disappear instead of lying. */
+function shuckersLineFrom(j){
+  const ng=j && (j.next_game||j.season_opener);
+  if(!ng || !ng.date || !ng.opponent) return '';
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
+  if(ng.date<today) return '';
+  const days=Math.round((new Date(ng.date+'T12:00:00')-new Date(today+'T12:00:00'))/864e5);
+  const when=new Date(ng.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const pitch=ng.first_pitch_central?(', '+ng.first_pitch_central+' CT'):'';
+  const where=ng.venue?(' at '+escW(ng.venue)):'';
+  const vs=(ng.home?'vs the ':'at the ')+escW(ng.opponent);
+  const rec=j.record||{wins:0,losses:0};
+  if(days>0 && j.season_opener && ng.date===j.season_opener.date && !rec.wins && !rec.losses)
+    return `⚾ Biloxi Shuckers open the ${j.season} season ${when} ${vs}${where}${pitch} — ${days} day${days===1?'':'s'} away`;
+  const dayWord=days===0?'today':days===1?'tomorrow':when;
+  return `⚾ Biloxi Shuckers (${rec.wins}-${rec.losses}) ${vs} ${dayWord}${pitch}${ng.home?where:''} — milb.com/biloxi`;
+}
 async function loadShuckers(){
   try{
     const j=await (await fetch('shuckers.json?t='+Date.now())).json();
-    const op=j.season_opener; if(!op) return;
-    const now=new Date(); now.setHours(0,0,0,0);
-    const od=new Date(op.date+'T12:00:00');
-    if(now<od){ const days=Math.round((od-now)/864e5);
-      shuckersLine=`⚾ Biloxi Shuckers open the 2027 season Fri, Apr 2 vs the Pensacola Blue Wahoos at Keesler Federal Park — ${days} day${days===1?'':'s'} away`;
-    } else shuckersLine='⚾ Biloxi Shuckers baseball at Keesler Federal Park — schedules & tickets at milb.com/biloxi';
+    shuckersLine=shuckersLineFrom(j);
   }catch(e){}
   try{ renderSportsScene(); }catch(e){}
   loadWire();
@@ -5039,7 +5155,7 @@ function initMap(){
       layout:{ 'line-cap':'round', 'line-join':'round' },
       paint:{ 'line-color':'#0b1220', 'line-width':12, 'line-opacity':0.55 } }, 'cams-circle');
     map3d.addLayer({ id:'flow-line', type:'line', source:'flow',
-      layout:{ 'line-cap':'round', 'line-join':'round' },
+      layout:{ 'line-cap':'round', 'line-join':'round', 'line-sort-key':['get','rank'] },
       paint:{ 'line-width':7, 'line-color':['match',['get','sev'],'red','#ef4444','yellow','#f5b921','#22c55e'] } }, 'cams-circle');
     map3d.addLayer({ id:'flow-label', type:'symbol', source:'flow',
       layout:{ 'symbol-placement':'line', 'text-field':['get','name'], 'text-size':15,
@@ -5247,23 +5363,62 @@ function sliceGeo(geo, a, b){
 }
 async function buildFlow(alerts){
   if(!map3d || !mapReady) return;
-  const incs=(alerts||[]).filter(a=>a.lat&&a.lon).map(a=>({ lat:a.lat, lon:a.lon, road:(((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||''),
-    sev:(a.impact==='Closed'||a.impact==='High'||/clos|blocked|shut/i.test((a.title||'')+' '+(a.detail||''))) ? 'red' : 'yellow' }));
+  /* COLOUR PER CITY (Dec 10, 2026 audit leftover): the old build drew
+     one feature per waypoint stretch (I-10 stretches run 15-20 miles)
+     and coloured it from any incident on that highway within a
+     0.10-degree box of the stretch MIDPOINT \u2014 so a red line ran
+     through a featured city the label and popups correctly called
+     clear, and an incident near a stretch end could colour nothing.
+     Now every ~0.8 km step of the routed corridor is assigned to a
+     city with tfbCityOf() \u2014 the SAME assignment as the map count,
+     the popups and the traffic board \u2014 and coloured by the worst
+     incident on THAT highway assigned to THAT city (green if none),
+     then merged into per-city runs. A clear city is green by
+     construction, and the colour changes at exactly the boundary
+     the count uses. Still incident impact, never measured speed,
+     and never the incident's exact extent (MDOT gives a point). */
+  const byRoadCity={};
+  (alerts||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon)).forEach(a=>{
+    const road=(((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||'');
+    if(!road) return;
+    const sev=(a.impact==='Closed'||a.impact==='High'||/clos|blocked|shut/i.test((a.title||'')+' '+(a.detail||''))) ? 'red' : 'yellow';
+    const key=road+'|'+tfbCityOf(a).name;
+    if(sev==='red' || !byRoadCity[key]) byRoadCity[key]=sev;
+  });
   const feats=[];
   const src=map3d.getSource('flow'); if(!src) return;
+  /* densify so long straight OSRM runs (and the straight-chord
+     fallback when OSRM is unreachable) still split at city lines */
+  const densify=geo=>{
+    if(!geo || geo.length<2) return geo||[];
+    const out=[geo[0]];
+    for(let i=0;i<geo.length-1;i++){
+      const a=geo[i], b=geo[i+1];
+      const n=Math.max(1, Math.ceil(Math.hypot((b[0]-a[0])*1.15, b[1]-a[1])/0.008));
+      for(let k=1;k<=n;k++) out.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]);
+    }
+    return out;
+  };
   /* PROGRESSIVE (Luke, Dec 9): each corridor is drawn the moment its
      own route lands, and routes build in parallel with a 7s timeout
      apiece. The old build waited for ALL 19 routes before drawing
      anything, so one stalled OSRM request blanked the ENTIRE
      corridor overlay \u2014 I-10 included \u2014 for the whole visit. */
   await Promise.all(HIGHWAYS.map(async hw=>{
-    const geo=await corridorGeo(hw.name, hw.via);
-    for(let i=0;i<hw.via.length-1;i++){
-      const mx=(hw.via[i][0]+hw.via[i+1][0])/2, my=(hw.via[i][1]+hw.via[i+1][1])/2;
-      let sev='green';
-      for(const a of incs){ if(a.road===hw.name && Math.abs(a.lon-mx)<0.10 && Math.abs(a.lat-my)<0.10){ if(a.sev==='red'){ sev='red'; break; } sev='yellow'; } }
-      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:sliceGeo(geo, hw.via[i], hw.via[i+1]) }, properties:{ sev, name:hw.name } });
+    const pts=densify(await corridorGeo(hw.name, hw.via));
+    if(pts.length<2) return;
+    let run=null;
+    const flush=()=>{ if(run && run.coords.length>=2)
+      feats.push({ type:'Feature', geometry:{ type:'LineString', coordinates:run.coords },
+                   properties:{ sev:run.sev, name:hw.name, city:run.city,
+                                rank:run.sev==='red'?2 : run.sev==='yellow'?1 : 0 } }); run=null; };
+    for(let i=0;i<pts.length-1;i++){
+      const city=tfbCityOf({ lat:(pts[i][1]+pts[i+1][1])/2, lon:(pts[i][0]+pts[i+1][0])/2 }).name;
+      const sev=byRoadCity[hw.name+'|'+city] || 'green';
+      if(run && run.city===city && run.sev===sev) run.coords.push(pts[i+1]);
+      else { flush(); run={ city, sev, coords:[pts[i], pts[i+1]] }; }
     }
+    flush();
     try{ src.setData({ type:'FeatureCollection', features:feats }); }catch(e){}
   }));
 }
@@ -7176,33 +7331,47 @@ async function loadFlights(){
 }
 loadFlights(); setInterval(loadFlights, 300000);
 /* =====================================================================
-   COAST POLL card — no embed; drives viewers to vote on gulfxtv.com.
-   The question ROTATES every two days (Luke, Dec 9): POLL_POOL below,
-   picked deterministically from the date — slot = floor(epoch ms /
-   172800000) (two-day blocks since the epoch), index = slot mod pool
-   size — so every viewer sees the same question, it changes every
-   48 hours, and no cron or server state is involved. Re-rendered on
-   the old 30-minute cadence so a long-running page rolls over at the
-   slot boundary without a reload. The card shows the question + how
-   to vote only — no results, same as before. (The website's Strawpoll
-   is still swapped by hand; its current question stays in the pool.)
+   COAST POLL card \u2014 no embed; QR + URL drive viewers to this repo's poll.html voting page (gulfxtv.com widget not shipped yet).
+   ONE SHARED SOURCE (Dec 10, 2026): poll.json in this same repo.
+   This card and the website widget (poll.html) fetch it and pick
+   with IDENTICAL logic \u2014 slot = floor(epoch ms / rotation_ms)
+   (Luke's two-day blocks, Dec 9), index = slot mod (number of
+   VOTABLE questions) \u2014 so the TV and the website always show the
+   same question. A question is votable only when it carries a real
+   strawpoll_id: the old hard-coded pool rotated eight questions
+   while only the snowball poll existed on Strawpoll, so most slots
+   aired a question nobody could vote on. Adding a question is now
+   a poll.json edit (create the Strawpoll, paste its id) \u2014 no page
+   edit on either side. Re-fetched every 30 minutes so a long-running
+   page rolls over at the slot boundary and picks up new ids. The
+   fallback below is only for a failed fetch, and poll.html carries
+   the same one. Card shows question + how to vote only, no results.
    ===================================================================== */
-const POLL_POOL=[
-  'Best snowball stand on the Coast?',
-  'Best beach on the Coast: Gulfport, Biloxi, Ocean Springs or Pass Christian?',
-  'Po’boy showdown — shrimp or roast beef?',
-  'Seafood gumbo or chicken-and-sausage gumbo?',
-  'Best spot to watch the sun set over the Sound?',
-  'Best Coast festival: Cruisin’ the Coast, Mardi Gras or Sound of the Coast?',
-  'Best fishing pier on the Coast?',
-  'Best Coast town for a Saturday: Bay St. Louis, Ocean Springs or Pass Christian?'
-];
-function pollSlot(){ return Math.floor(Date.now()/172800000); }
-function currentPollQuestion(){ return POLL_POOL[pollSlot()%POLL_POOL.length]; }
-function renderPollQuestion(){ const q=currentPollQuestion();
-  const pq=$('pollq'); if(pq) pq.textContent=q;
-  const ph=$('phoneq'); if(ph) ph.textContent=q; }
-renderPollQuestion(); setInterval(renderPollQuestion, 1800000);
+let POLL_DATA=null;
+const POLL_FALLBACK={ rotation_ms:172800000, questions:[
+  { question:'Best snowball stand on the Coast?', strawpoll_id:'kjn1DPzwAyQ' } ] };
+function pollPick(data, now){
+  const qs=((data && data.questions)||[]).filter(q=>q && q.question && q.strawpoll_id);
+  if(!qs.length) return null;
+  const ms=(data && data.rotation_ms) || 172800000;
+  return { entry:qs[Math.floor((now || Date.now())/ms) % qs.length], votable:qs.length };
+}
+function renderPollQuestion(){
+  const pick=pollPick(POLL_DATA) || pollPick(POLL_FALLBACK);
+  if(!pick) return;
+  const pq=$('pollq'); if(pq) pq.textContent=pick.entry.question;
+  const ph=$('phoneq'); if(ph) ph.textContent=pick.entry.question;
+  /* never promise a rotation that is not running yet */
+  const sub=$('pollsub');
+  if(sub) sub.textContent=(pick.votable>1 ? 'A new question every two days. ' : '')
+    + 'Scan the code, or go to gulfxtv.github.io/gulfx-ticker/poll.html on your phone or computer, and cast your vote.'; /* destination is this channel's own poll.html (shipped with poll.json); gulfxtv.com has no poll widget yet — Hostinger change prepared, not shipped (Dec 10 integration) */
+}
+async function loadPollQuestion(){
+  try{ const r=await fetch('poll.json?t='+Date.now());
+    if(r.ok){ const j=await r.json(); if(pollPick(j)) POLL_DATA=j; } }catch(e){}
+  renderPollQuestion();
+}
+renderPollQuestion(); loadPollQuestion(); setInterval(loadPollQuestion, 1800000);
 /* coast check videos — same treatment as the promo: from the top,
    WITH SOUND, rotation holds for the video's real duration (~2 min).
    The overlay card names the edition + its date from coastcheck.json. */
@@ -7734,19 +7903,86 @@ async function loadFronts(){
   }catch(e){}
 }
 loadFronts(); setInterval(loadFronts, 1800000);
-/* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
-function refreshSat(){
-  const url='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now();
-  const im=new Image();
-  im.onload=()=>{ $('satimg').src=url; satOkAt=Date.now();
-    const c=$('sattime'); if(c) c.textContent='GOES EAST · REFRESHED '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'; };
-  im.onerror=()=>{}; /* last good image stays; the gate ages it out at 3h */
-  im.src=url;
+/* satellite — GOES East (GOES-19) Gulf of Mexico GeoColor, straight
+   from NOAA/NESDIS STAR (leftovers A, Dec 10, 2026). The old scene
+   was NESDIS's animated GIF: 17,178,799 bytes, re-downloaded whole
+   every 10 minutes behind a cache-buster, and the gate only opened
+   once ALL of it landed — a slow TV skipped the scene on the first
+   rotation. Now the same directory (CORS *) is listed, the NEWEST
+   1000x1000 JPEG loads first (~616KB at night / ~812KB midday,
+   measured Dec 10, 2026; the listing is ~245KB gzipped), so the
+   scene can air on under a megabyte, and a ~3-hour loop fills in
+   behind it: 12 quarter-hour grid frames (:01/:16/:31/:46 UTC, an
+   absolute grid so refreshes reuse frames instead of shifting the
+   whole set by 5 minutes) plus the newest frame. Frames are kept
+   in memory by name, so a 5-minute refresh downloads only what is
+   genuinely new. Same satellite, same sector, same 1000px the GIF
+   carried — without GIF's 256-color dither. The chip prints each
+   frame's REAL scan time from its filename in Central (the old chip
+   printed the download time, and the burned-in NOAA timestamp sits
+   below the cover crop). satOkAt is the newest frame's scan time,
+   so the existing 3h gate ages out a stalled feed honestly. */
+const SAT_BASE='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/';
+let satFrames=[], satCache={}, satTimer=null, satLoading=false, satRetry=false;
+function satFrameTime(stamp){ /* YYYYDDDHHMM, UTC */
+  return Date.UTC(+stamp.slice(0,4),0,+stamp.slice(4,7),+stamp.slice(7,9),+stamp.slice(9,11)); }
+function satShow(f){
+  if(!f || !f.img) return;
+  $('satimg').src=f.img.src;
+  const c=$('sattime');
+  if(c) c.textContent='GOES EAST · '+new Date(f.t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT · NOAA/NESDIS';
 }
-{ const si=$('satimg'); const mark=()=>{ satOkAt=Date.now();
-    const c=$('sattime'); if(c && !c.textContent) c.textContent='GOES EAST · REFRESHED '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'; };
-  if(si.complete && si.naturalWidth) mark(); else si.addEventListener('load', mark); }
-setInterval(refreshSat, 600000); /* first paint is the markup image; no competing 17MB second download at boot */
+async function refreshSat(){
+  if(satLoading) return; satLoading=true;
+  try{
+    const r=await fetch(SAT_BASE,{cache:'no-store'});
+    if(!r.ok) throw new Error('sat listing '+r.status);
+    const txt=await r.text();
+    const names=[...new Set([...txt.matchAll(/href="(\d{11}_GOES19-ABI-ga-GEOCOLOR-1000x1000\.jpg)"/g)].map(m=>m[1]))].sort();
+    if(!names.length) throw new Error('sat listing empty');
+    const all=names.map(n=>({name:n, t:satFrameTime(n)}));
+    const latest=all[all.length-1];
+    let want=all.filter(f=>new Date(f.t).getUTCMinutes()%15===1).slice(-12);
+    if(!want.length || want[want.length-1].name!==latest.name) want=want.concat([latest]);
+    const load=f=>satCache[f.name] ? Promise.resolve(satCache[f.name])
+      : new Promise(res=>{ const im=new Image();
+          im.onload=()=>{ f.img=im; satCache[f.name]=f; res(f); };
+          im.onerror=()=>res(null); /* a missing frame just leaves a longer step, never a hole on screen */
+          im.src=SAT_BASE+f.name; });
+    /* newest first: this one frame is all the gate needs */
+    const lf=await load(latest);
+    if(lf){ satOkAt=lf.t; if(!satFrames.length){ satFrames=[lf]; satShow(lf); } }
+    const queue=want.filter(f=>f.name!==latest.name).reverse(); /* recent history before old */
+    await Promise.all([0,1,2].map(async()=>{ while(queue.length) await load(queue.shift()); }));
+    const got=want.map(f=>satCache[f.name]).filter(Boolean).sort((a,b)=>a.t-b.t);
+    if(got.length){
+      satFrames=got; satOkAt=got[got.length-1].t;
+      const keep={}; got.forEach(f=>{ keep[f.name]=f; }); satCache=keep; /* bound memory to the current loop */
+      if(!$('scene-satellite').classList.contains('on')) satShow(got[got.length-1]);
+    }
+  }catch(e){
+    /* last good loop stays; a cold start that failed retries in a
+       minute instead of waiting out the 5-minute interval */
+    if(!satFrames.length && !satRetry){ satRetry=true;
+      setTimeout(()=>{ satRetry=false; refreshSat(); }, 60000); }
+  }finally{ satLoading=false; }
+}
+function satEnter(){
+  if(satTimer){ clearInterval(satTimer); satTimer=null; }
+  const frames=satFrames.slice(); /* snapshot: a mid-visit refresh never reorders the loop on air */
+  if(!frames.length) return;
+  let i=0; satShow(frames[0]);
+  if(frames.length<2) return;
+  /* one pass across the visit, then HOLD the newest frame — no wrap
+     back to three hours ago at the exit (radar pattern) */
+  const step=Math.min(1200, Math.max(600, Math.round(7800/(frames.length-1))));
+  satTimer=setInterval(()=>{
+    if(!$('scene-satellite').classList.contains('on')){ clearInterval(satTimer); satTimer=null; return; }
+    i++; satShow(frames[i]);
+    if(i>=frames.length-1){ clearInterval(satTimer); satTimer=null; }
+  }, step);
+}
+refreshSat(); setInterval(refreshSat, 300000);
 
 /* =====================================================================
    WEATHER SAFETY — maintained tips (not scraped), sets activate by
@@ -8882,13 +9118,19 @@ loadHourly(); setInterval(loadHourly, 600000);
    BLOOD DRIVES — blood.json (update_blood.py: American Red Cross JSON
    drive service, POST redcrossblood.org/api/drive/v1/drives from 10
    Coast ZIPs, + LifeSouth HemaConnect donor-portal zip search; both
-   filtered to Coast-county Mississippi cities, next 30 days only,
+   filtered to Coast-county Mississippi cities, next 14 days only,
    past drives aged out by the updater on every run).
-   Drives page 4 at a time across as many crossfading pages as the
-   list needs, church/obits style: the flip is enter-based (8s per
-   page), the last page holds to scene end with no wrap, and the
-   scene hold flexes to page count so every drive airs. Rotator
-   skips this scene while bloodOk is false.
+   WINDOW Dec 10, 2026 night (audit leftover): 30 days -> 14, in the
+   updater (WINDOW_DAYS) AND re-checked here, label printed on screen.
+   30 days was 33 drives / 9 pages / 72s, the back half drives nobody
+   can book around for three weeks; 7 (the health-inspection window)
+   is too little lead time to give blood, so 14. Every drive in the
+   window still airs.
+   Rows are packed by MEASURED height (packPagesMeasured, cap 4,
+   balanced), bigger type, cards flex to fill the page: the flip is
+   enter-based (9s per page), the last page holds to scene end with
+   no wrap, and the scene hold flexes to page count. Rotator skips
+   this scene while bloodOk is false.
    FIX Dec 10, 2026: rows were 166px tall, 4 rows = 708px in a 627px
    box — the 4th row ran 65px into the footer on every full page.
    Rows slimmed (loc 36→30px, when/org 30→25px, padding 18→12px)
@@ -8900,7 +9142,7 @@ function bloodRenderPage(){
   const pages=document.querySelectorAll('#scene-blood .bldpage');
   pages.forEach((p,x)=>p.classList.toggle('on', x===bloodPageIdx));
   const l=$('bldpg');
-  if(l) l.textContent = bloodPageCount>1 ? 'UPCOMING BLOOD DRIVES — PAGE '+(bloodPageIdx+1)+' OF '+bloodPageCount : 'UPCOMING BLOOD DRIVES';
+  if(l) l.textContent = bloodPageCount>1 ? 'BLOOD DRIVES — NEXT 14 DAYS — PAGE '+(bloodPageIdx+1)+' OF '+bloodPageCount : 'BLOOD DRIVES — NEXT 14 DAYS';
 }
 function bloodFlip(){
   if(!$('scene-blood').classList.contains('on')) return;
@@ -8912,7 +9154,7 @@ function bloodEnter(){
   playEnter('scene-blood');
   bloodPageIdx=0; bloodRenderPage();
   if(bloodFlipTimer) clearInterval(bloodFlipTimer);
-  bloodFlipTimer=setInterval(bloodFlip, 8000);
+  bloodFlipTimer=setInterval(bloodFlip, 9000);
 }
 function bloodLeave(){
   if(bloodFlipTimer){ clearInterval(bloodFlipTimer); bloodFlipTimer=null; }
@@ -8920,22 +9162,22 @@ function bloodLeave(){
 async function loadBlood(){
   try{
     const j=await (await fetch('blood.json?t='+Date.now())).json();
-    const ds=((j && j.drives)||[]).filter(d=>d.date>=ccChicagoToday() && !channelBlocked(d));
+    const bToday=ccChicagoToday();
+    const bEndD=new Date(bToday+'T12:00:00Z'); bEndD.setUTCDate(bEndD.getUTCDate()+14);
+    const bEnd=bEndD.toISOString().slice(0,10); /* same 14 days as update_blood.py, so a stalled file can't air week-three drives under a NEXT 14 DAYS label */
+    const ds=((j && j.drives)||[]).filter(d=>d.date>=bToday && d.date<=bEnd && !channelBlocked(d));
     bloodOk = ds.length>=1;
     if(!ds.length) return;
     const row=(d,x)=>{
       const dt=new Date(d.date+'T12:00:00');
       const when=dt.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})+' • '+escW(d.start||'')+(d.end?' – '+escW(d.end):'');
       const orgLine=[escW(d.org||''), escW(d.address||d.city||'')].filter(Boolean).join(' • ');
-      return `<div class="bldrow" style="--i:${x}"><div class="bldmain"><div class="bldloc">${escW(d.location)}</div><div class="bldwhen">${when}</div><div class="bldorg">${orgLine}</div></div></div>`;
+      return `<div class="bldrow" style="--i:${x%4}"><div class="bldmain"><div class="bldloc">${escW(d.location)}</div><div class="bldwhen">${when}</div><div class="bldorg">${orgLine}</div></div></div>`;
     };
-    let pagesHtml='';
-    bloodPageCount=Math.ceil(ds.length/4);
-    for(let p=0;p<bloodPageCount;p++){
-      pagesHtml+=`<div class="bldpage${p===0?' on':''}">${ds.slice(p*4,p*4+4).map(row).join('')}</div>`;
-    }
-    if($('scene-blood').classList.contains('on')) return;
-    $('bldpages').innerHTML=pagesHtml;
+    if($('scene-blood').classList.contains('on')) return; /* mid-visit reload applies next visit, count included */
+    const bPages=packPagesMeasured($('bldpages'), ds.map(row), 4, 14);
+    bloodPageCount=bPages.length;
+    $('bldpages').innerHTML=bPages.map((p,x)=>`<div class="bldpage${x===0?' on':''}">${p.join('')}</div>`).join('');
     bloodPageIdx=0; bloodRenderPage();
     /* flip timer is enter-based (bloodEnter) — no global timer here */
   }catch(e){}
@@ -8956,10 +9198,17 @@ loadBlood(); setInterval(loadBlood, 1800000);
    published (name, birth/death dates, service information) or it is
    not in the file at all. Deaths older than 7 days are dropped by the
    updater AND re-checked here, so a stale file closes the gate itself.
-   Pages hold at most 4 entries, packed by a line budget so long
-   service blocks are never truncated; pages crossfade slowly and
-   only advance while the scene is on screen. No entrance
-   animation on this scene — quiet by design.
+   Entries are packed by MEASURED height (packPagesMeasured, cap 3)
+   so long service blocks are never truncated and every listing
+   airs; pages cut clean (Dec 10 audit) and only advance while the
+   scene is on screen. No entrance animation — quiet by design.
+   DENSITY Dec 10, 2026 night (audit leftover): the old line budget
+   put 2 entries on a page they filled ~75% of, in 23px service type.
+   Type is up across the card (name 40, service 25/1.38) and the
+   cards flex to fill the page with the content centred. Measured
+   reality, not the audit's estimate: a 3-service entry is ~270-340px
+   at this size in a ~655px board, so 2 a page is the honest count —
+   3 would mean shrinking the type back down. 12s a page kept.
    Luke, Dec 10: the old global 8s flip + 13s scene hold aired
    only pages 1–2 of 6, so most listings never showed. The flip
    is now enter-based (obtEnter/obtLeave, flights pattern): page 1
@@ -9006,20 +9255,14 @@ async function loadObits(){
     });
     if(es.length){
       obitsOk=true;
-      /* greedy page packing: cost = 3 (name/dates/home) + service lines;
-         budget 13 per page, hard cap 4 entries — fewer per page rather
-         than ever truncating a service line */
-      const pages=[]; let cur=[], cost=0;
-      for(const e of es){
-        const c=3+String(e.service).split('\n').length;
-        if(cur.length && (cur.length>=4 || cost+c>13)){ pages.push(cur); cur=[]; cost=0; }
-        cur.push(e); cost+=c;
-      }
-      if(cur.length) pages.push(cur);
-      obtPageCount=pages.length;
+      if($('scene-obits').classList.contains('on')) return; /* mid-visit reload applies next visit, count included */
       const row=e=>`<div class="obtrow"><div class="obtname">${escW(e.name)}</div><div class="obtdates">${escW(e.dates)}${e.city?` &nbsp;•&nbsp; <span class="obtcity">${escW(e.city)}</span>`:''}</div><div class="obtsvc">${String(e.service).split('\n').map(s=>escW(s)).join('<br>')}</div><div class="obthome">${escW(e.home)}</div></div>`;
-      if($('scene-obits').classList.contains('on')) return;
-      $('obtpages').innerHTML=pages.map((p,i)=>`<div class="obtpage${i===0?' on':''}">${p.map(row).join('')}</div>`).join('');
+      /* measured packing, cap 3: fewer per page rather than ever
+         truncating a service line, and the count adapts to the font
+         the TV actually renders with */
+      const pages=packPagesMeasured($('obtpages'), es.map(row), 3, 14);
+      obtPageCount=pages.length;
+      $('obtpages').innerHTML=pages.map((p,i)=>`<div class="obtpage${i===0?' on':''}">${p.join('')}</div>`).join('');
       obtPageIdx=0; obtRenderPage();
       /* flip timer is enter-based (obtEnter) — no global timer here */
     } else obitsOk=false;
@@ -9204,7 +9447,8 @@ loadViewerPhoto(); setInterval(loadViewerPhoto, 1800000);
 /* THIS DAY IN COAST HISTORY — historyday.json (static verified bank
    of GENERAL Coast history; scene-history covers weather history).
    Picks today's entry (America/Chicago), else nearest prior date.
-   Bank covers Dec 10 – Jan 8; extend before Jan 8. */
+   Bank covers Dec 10 – Feb 28, every day (extended Dec 10, 2026);
+   extend before Feb 28, 2027 or the scene gates off Mar 1. */
 let historydayOk=false;
 const HD_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function hdTodayChicago(){
@@ -9425,16 +9669,24 @@ loadNonprofit(); setInterval(loadNonprofit, 1800000);
    pages; parades live in mardigras.json, never repeated here).
    kreweOk once the JSON loads: the Fat Tuesday countdown is
    computed client-side from the fixed date, so the scene is
-   truthful even with an empty events list. */
+   truthful even with an empty events list.
+   HORIZON Dec 10, 2026 night (audit leftover C13): a 45-day horizon
+   from Dec 10 reached only Jan 24, so 2 of the 8 published events
+   aired over half a screen while the krewes' own calendars already
+   listed the whole season. Now: the next 4 published events from
+   today through season end (Feb 16, 2027 — a week after Fat
+   Tuesday Feb 9, the same date the gate rests). No past events,
+   nothing invented, Twelfth Night Jan 6, 2027 per GCCA, and the
+   board rolls forward on its own as each event passes. */
 let kreweOk=false;
 async function loadKrewe(){
   try{
     const j=await (await fetch('krewe.json?t='+Date.now())).json();
     kreweOk=ccChicagoToday()<='2027-02-16'; /* a week after Fat Tuesday the corner rests */
     const now=new Date(); now.setHours(0,0,0,0);
-    const horizon=new Date(now); horizon.setDate(horizon.getDate()+45);
+    const seasonEnd=new Date('2027-02-16T12:00:00'); /* a week after Fat Tuesday — matches the gate above */
     const evs=(j.events||[]).filter(x=>{
-      const d=new Date(x.date+'T12:00:00'); return d>=now && d<=horizon;
+      const d=new Date(x.date+'T12:00:00'); return d>=now && d<=seasonEnd;
     }).filter(x=>!channelBlocked(x)).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
     if(evs.length){
       $('kreweevents').innerHTML=evs.map(x=>{ const d=new Date(x.date+'T12:00:00');
