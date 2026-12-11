@@ -483,8 +483,13 @@
   .trstn { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
   .trstn .sdot { width:15px; height:15px; border-radius:50%; background:#f5b921; border:3px solid #071426; box-shadow:0 0 0 2px rgba(255,255,255,.6); }
   .trstn .slab { margin-top:3px; font-size:14px; font-weight:800; letter-spacing:.5px; color:#fff; background:rgba(5,10,18,.8); padding:1px 7px; border-radius:6px; white-space:nowrap; }
-  .trtrain { pointer-events:none; font-size:15px; font-weight:800; color:#071426; background:#38bdf8; border:2px solid #fff; border-radius:999px; padding:4px 11px; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.5); }
-  .trpulse { pointer-events:none; width:26px; height:26px; border-radius:50%; border:3px solid #38bdf8; background:rgba(56,189,248,.25); animation:trpulse 1.8s ease-out infinite; }
+  /* train marker (Luke, Dec 10): the marker IS a train — big 🚆 emoji
+     with the train number as a small gold badge under it, so it reads
+     as a train at TV distance instead of a dot */
+  .trtrain { pointer-events:none; display:flex; flex-direction:column; align-items:center; }
+  .trtrain .temoji { font-size:52px; line-height:1; filter:drop-shadow(0 4px 10px rgba(0,0,0,.75)); }
+  .trtrain .tnum { margin-top:2px; font-size:18px; font-weight:800; color:#071426; background:#f5b921; border:2px solid #fff; border-radius:999px; padding:2px 10px; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,.5); }
+  .trpulse { pointer-events:none; width:64px; height:64px; border-radius:50%; border:3px solid #38bdf8; background:rgba(56,189,248,.25); animation:trpulse 1.8s ease-out infinite; }
   @keyframes trpulse { 0%{ transform:scale(.45); opacity:.95; } 100%{ transform:scale(1.55); opacity:0; } }
   /* train status pop-up (Luke, Dec 10): anchored ON TOP of the moving
      train — positioned from the train's map projection, re-placed on
@@ -1013,7 +1018,7 @@
   .tidenow .td.dn { color:#7fd0ff; border-color:rgba(127,208,255,.55); background:rgba(127,208,255,.10); }
   .tidenow .tsub { font-size:20px; color:#9fc2e8; margin-top:6px; }
   .tidecurve { margin-top:12px; background:rgba(56,189,248,.06); border:1px solid rgba(56,189,248,.25); border-radius:12px; padding:6px 10px 2px; }
-  .tidecurve svg { width:100%; height:150px; display:block; }
+  .tidecurve svg { width:100%; height:180px; display:block; }
   .tidecurve .tclab { font-size:16px; fill:#9fc2e8; font-weight:700; letter-spacing:1px; }
   .tidecurve .tcev { font-size:17px; fill:#fff; font-weight:800; }
   .tidegrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px; }
@@ -1036,6 +1041,7 @@
   #sunnext { font-size:44px; font-weight:800; color:#fff; letter-spacing:2px; margin-top:14px; text-transform:uppercase; }
   #sunnext b { color:#f5b921; }
   #suncd { display:flex; gap:22px; margin-top:26px; }
+  #suncd .cdcell { text-align:center; }
   #suncards { display:flex; gap:26px; margin-top:36px; }
   .suncard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 34px; text-align:center; min-width:340px; }
   .suncard .sk { font-size:22px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; font-weight:800; }
@@ -1459,28 +1465,28 @@
 #scene-health #hfoot{text-align:center;font-size:24px;color:#d6d3d1}
   /* down detector — service status board, health-style rows */
   #scene-downdetector { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
-  #scene-downdetector #ddwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px}
-  #scene-downdetector #ddsum{font-size:34px;font-weight:800;letter-spacing:1px;text-align:center;padding:14px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid rgba(125,216,125,.5)}
+  #scene-downdetector #ddwrap{padding:100px 64px 36px;height:100%;display:flex;flex-direction:column;gap:10px}
+  #scene-downdetector #ddsum{font-size:32px;font-weight:800;letter-spacing:1px;text-align:center;padding:10px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid rgba(125,216,125,.5)}
   #scene-downdetector #ddsum.warn{border-color:rgba(245,185,33,.7);color:#fde68a}
   #scene-downdetector #ddsum.bad{border-color:rgba(239,68,68,.8);color:#fca5a5}
   #scene-downdetector #ddsum .ddup{color:#7dd87d}
   #scene-downdetector #ddsum .ddslow{color:#f5b921}
   #scene-downdetector #ddsum .dddown{color:#f87171}
   #scene-downdetector #ddpages{position:relative;flex:1;min-height:0}
-  #scene-downdetector .ddpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity 1.1s ease}
+  #scene-downdetector .ddpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity 1.1s ease}
   #scene-downdetector .ddpage.on{opacity:1}
-  #scene-downdetector .ddrow{background:rgba(255,255,255,.05);border:2px solid rgba(185,201,221,.25);border-left:10px solid #64748b;border-radius:14px;padding:12px 26px;display:flex;align-items:center;gap:24px}
+  #scene-downdetector .ddrow{background:rgba(255,255,255,.05);border:2px solid rgba(185,201,221,.25);border-left:10px solid #64748b;border-radius:14px;padding:7px 24px;display:flex;align-items:center;gap:24px}
   #scene-downdetector .ddrow.up{border-left-color:#22c55e}
   #scene-downdetector .ddrow.slow{border-left-color:#f5b921}
   #scene-downdetector .ddrow.down{border-left-color:#ef4444}
   #scene-downdetector .ddrow.unknown{border-left-color:#94a3b8}
-  #scene-downdetector .ddpill{flex-shrink:0;min-width:150px;text-align:center;font-size:28px;font-weight:800;letter-spacing:2px;border-radius:10px;padding:8px 14px}
+  #scene-downdetector .ddpill{flex-shrink:0;min-width:150px;text-align:center;font-size:26px;font-weight:800;letter-spacing:2px;border-radius:10px;padding:5px 12px}
   #scene-downdetector .ddrow.up .ddpill{background:#16a34a;color:#fff}
   #scene-downdetector .ddrow.slow .ddpill{background:#b45309;color:#fff}
   #scene-downdetector .ddrow.down .ddpill{background:#dc2626;color:#fff}
   #scene-downdetector .ddrow.unknown .ddpill{background:#475569;color:#fff}
-  #scene-downdetector .ddname{flex:1;min-width:0;font-size:34px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #scene-downdetector .dddetail{font-size:24px;color:#cfe0f2;text-align:right;max-width:620px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #scene-downdetector .ddname{flex:1;min-width:0;font-size:31px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #scene-downdetector .dddetail{font-size:22px;color:#cfe0f2;text-align:right;max-width:620px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #scene-downdetector .ddkind{font-size:20px;color:#8fa0b1;letter-spacing:1px}
   #scene-downdetector #ddfoot{text-align:center;font-size:22px;color:#8fa0b1;border-top:1px solid rgba(143,160,177,.3);padding-top:10px}
   /* church service times scene — calm Sunday dawn card, navy + soft gold */
@@ -1516,14 +1522,17 @@
   #scene-music #musfoot{font-size:24px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
   #scene-music.play .musrow{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*70ms)}
   /* gpt arrivals & departures scene — airport split-flap board, house navy/gold */
-  #scene-gpt { background:linear-gradient(165deg,#0a1e38,#071426 72%); }
+  #scene-gpt { background:linear-gradient(165deg,#0a1e38,#071426 72%); transition:opacity .25s ease; }
+  /* Luke, Dec 10: split-flap on GPT too — fast .25s fade (like flights)
+     so the opening flip happens in front of the viewer, not during a
+     1.2s crossfade; page crossfade cut to .25s, the flap IS the flip. */
   #scene-gpt #gptwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px;
     background:radial-gradient(900px 480px at 85% -5%, rgba(245,185,33,.12), transparent 60%)}
   #scene-gpt #gpthead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid rgba(245,185,33,.55);padding-bottom:8px}
   #scene-gpt #gptpg{font-size:22px;font-weight:800;letter-spacing:3px;color:#f5b921}
   #scene-gpt #gptdate{font-size:22px;font-weight:800;letter-spacing:3px;color:#9dc2e8}
   #scene-gpt #gptpages{position:relative;flex:1;min-height:0}
-  #scene-gpt .gptpage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;opacity:0;transition:opacity 1.1s ease}
+  #scene-gpt .gptpage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;opacity:0;transition:opacity .25s ease}
   #scene-gpt .gptpage.on{opacity:1}
   #scene-gpt .gptcol{display:flex;flex-direction:column;gap:8px;min-width:0}
   #scene-gpt .gptcolhd{font-size:26px;font-weight:800;letter-spacing:4px;color:#fff;background:rgba(245,185,33,.16);
@@ -2656,7 +2665,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
   'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':13, 'scene-downdetector':20, 'scene-church':20,
-  'scene-music':13, 'scene-gpt':13, 'scene-outages':13, 'scene-hourly':13,
+  'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':13, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18,
   'scene-thennow':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
@@ -2823,7 +2832,7 @@ function showScene(id){
   if(id==='scene-obits') obtEnter(); else obtLeave();
   if(id==='scene-movies') moviesEnter(); else moviesLeave();
   if(id==='scene-music') playEnter('scene-music');
-  if(id==='scene-gpt') playEnter('scene-gpt');
+  if(id==='scene-gpt') gptEnter(); else gptLeave();
   if(id==='scene-outages') playEnter('scene-outages');
   if(id==='scene-hourly') playEnter('scene-hourly');
   if(id==='scene-blood') playEnter('scene-blood');
@@ -3065,7 +3074,7 @@ function tideRenderPanel(st){
   const pts=[]; for(let k=0;k<=96;k++){ const t=new Date(t0.getTime()+(t1-t0)*k/96); const h=tideHAt(evs,t); if(h!=null) pts.push([t,h]); }
   let mn=Infinity, mx=-Infinity; pts.forEach(p=>{ mn=Math.min(mn,p[1]); mx=Math.max(mx,p[1]); });
   const pad=(mx-mn)*0.25+0.1; mn-=pad; mx+=pad;
-  const W=620, H=150, X=t=>((t-t0)/(t1-t0)*W).toFixed(1), Y=h=>(H-14-(h-mn)/(mx-mn)*(H-28)).toFixed(1);
+  const W=620, H=180, X=t=>((t-t0)/(t1-t0)*W).toFixed(1), Y=h=>(H-14-(h-mn)/(mx-mn)*(H-28)).toFixed(1);
   const line=pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
   const marks=todayEvs.map(e=>{ const tx=Math.min(Math.max(parseFloat(X(e.t)),58),W-58); return `<circle cx="${X(e.t)}" cy="${Y(e.v)}" r="5.5" fill="${e.type==='H'?'#4ade80':'#7fd0ff'}" stroke="#fff" stroke-width="1.6"/><text class="tcev" x="${tx.toFixed(1)}" y="${(parseFloat(Y(e.v))-12).toFixed(1)}" text-anchor="middle">${e.type==='H'?'HIGH':'LOW'} ${tideFmtT(e.t)}</text>`; }).join('');
   const nowX=X(now), nowY=hNow!=null?Y(hNow):null;
@@ -3110,7 +3119,7 @@ setInterval(()=>{
     if(cd&&next){ let s=Math.max(0,Math.floor((next.t-now)/1000)); cd.textContent=Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
     const h=tideHAt(P.evs, now);
     const dot=$('tidedot-'+id);
-    if(h!=null&&dot){ dot.setAttribute('cx', ((now-P.t0)/(P.t1-P.t0)*620).toFixed(1)); dot.setAttribute('cy', (150-14-(h-P.mn)/(P.mx-P.mn)*(150-28)).toFixed(1)); }
+    if(h!=null&&dot){ dot.setAttribute('cx', ((now-P.t0)/(P.t1-P.t0)*620).toFixed(1)); dot.setAttribute('cy', (180-14-(h-P.mn)/(P.mx-P.mn)*(180-28)).toFixed(1)); }
     const ht=$('tideh-'+id); if(ht&&h!=null) ht.innerHTML=h.toFixed(1)+' <small>ft</small>';
   }
 }, 1000);
@@ -4674,8 +4683,11 @@ function positionTrPop(){
   const W=wrap.clientWidth, H=wrap.clientHeight;
   let left=Math.round(pt.x-pw/2);
   left=Math.max(8, Math.min(left, W-pw-8));
-  let top=Math.round(pt.y-64-ph), below=false;
-  if(top<8){ top=Math.round(pt.y+64); below=true; }
+  /* 96px clearance: the train marker is now a 52px emoji + number badge
+     (~80px tall), so the pop-up must clear the top of it, not the old
+     30px pill */
+  let top=Math.round(pt.y-96-ph), below=false;
+  if(top<8){ top=Math.round(pt.y+96); below=true; }
   if(top+ph>H-8) top=Math.max(8, H-ph-8);
   pop.style.left=left+'px'; pop.style.top=top+'px';
   pop.classList.toggle('below', below);
@@ -4748,7 +4760,7 @@ function updateTrainMarkers(){
     const p=document.createElement('div'); p.className='trpulse';
     trTrainMarkers.push(new maplibregl.Marker({ element:p, anchor:'center' }).setLngLat([t.live.lon, t.live.lat]).addTo(trMap));
     const d=document.createElement('div'); d.className='trtrain';
-    d.textContent=`\u{1F686} ${t.num}`;
+    d.innerHTML=`<div class="temoji">\u{1F686}</div><div class="tnum">${escW(String(t.num))}</div>`;
     trTrainMarkers.push(new maplibregl.Marker({ element:d, anchor:'bottom', offset:[0,-10] }).setLngLat([t.live.lon, t.live.lat]).addTo(trMap));
   }
   renderTrPop();
@@ -6491,7 +6503,7 @@ async function loadMovies(){
         const times=(mv.times||[]).filter(x=>{ const v=mvMinutes(x); return v!==null && v>=nowMin-15; });
         return times.length?{title:mv.title, poster:mv.poster||'', times:times.slice(0,5), first:mvMinutes(times[0])}:null;
       }).filter(Boolean).sort((a,b)=>a.first-b.first);
-      if(ms.length) pages.push({name:t.name, city:t.city, movies:ms.slice(0,7), extra:ms.length-7});
+      if(ms.length) pages.push({name:t.name, city:t.city, movies:ms.slice(0,6), extra:ms.length-6});
     });
     if(!pages.length){ moviesOk=false; return; }
     $('mvpages').innerHTML=pages.map((t,pi)=>`<div class="mvpage${pi===0?' on':''}"><div class="mvpg">THEATER ${pi+1} OF ${pages.length}</div><div class="mvthead"><div class="mvtname">${escW(t.name)}</div><div class="mvtcity">${escW(t.city)}</div></div>${t.movies.map(mv=>`<div class="mvrow">${mv.poster?`<img class="mvposter" src="${escW(mv.poster)}" alt="" onerror="this.remove()">`:''}<div class="mvtitle">${escW(mv.title)}</div><div class="mvtimes">${mv.times.map(x=>`<span class="mvchip">${escW(x)}</span>`).join('')}</div></div>`).join('')}${t.extra>0?`<div class="mvmore">+ ${t.extra} more movie${t.extra===1?'':'s'} today at ${escW(t.name)}</div>`:''}</div>`).join('');
@@ -6888,15 +6900,19 @@ loadMusic(); setInterval(loadMusic, 1800000);
    when the flag and status text agree. Split-flap board: DEPARTURES
    and ARRIVALS columns, 9 rows per column per page, extra pages
    crossfade on the scene's own interval while the scene is on.
-   Rotator skips this scene while gptOk is false.
+   Split-flap board (Luke, Dec 10): same slow Vista-board flap as
+   flights — 1.1s tiles, ~2.7s settle, 9s/page, scene hold is one
+   full pass (4 pages x 9s = 36s today), enter-triggered so the
+   opening flip is visible, never wraps. Rotator skips this scene
+   while gptOk is false.
    ===================================================================== */
 let gptOk=false;
 let gptPageIdx=0, gptFlipTimer=null, gptPageCount=1;
 const GPT_PER=5;
 function gptTimeCell(f){
-  if(f.act) return `<div class="gptime">${escW(f.act)}<span class="gptmark">ACTUAL</span></div>`;
-  if(f.est) return `<div class="gptime est">${escW(f.est)}<span class="gptmark">ESTIMATED</span></div>`;
-  return `<div class="gptime">${escW(f.sched||'')}</div>`;
+  if(f.act) return `<div class="gptime"><span class="gpttime-flap">${escW(f.act)}</span><span class="gptmark">ACTUAL</span></div>`;
+  if(f.est) return `<div class="gptime est"><span class="gpttime-flap">${escW(f.est)}</span><span class="gptmark">ESTIMATED</span></div>`;
+  return `<div class="gptime"><span class="gpttime-flap">${escW(f.sched||'')}</span></div>`;
 }
 function gptChip(f){
   const s=(f.status||'Scheduled');
@@ -6904,21 +6920,57 @@ function gptChip(f){
   if(f.cancelled) cls='cx';
   else if(s==='Departed'||s==='Arrived') cls='done';
   else if(/en route|airborne|taxi/i.test(s)) cls='enroute';
-  return `<span class="gptchip ${cls}">${escW(s.toUpperCase())}</span>`;
+  return `<span class="gptchip ${cls}"><span class="gptchip-flap">${escW(s.toUpperCase())}</span></span>`;
 }
 function gptRow(f,x){
-  return `<div class="gptrow" style="--i:${x}">${gptTimeCell(f)}<div class="gptcity">${escW(f.city||'')}${f.code?` <span class="gptcode">${escW(f.code)}</span>`:''}</div><div class="gptfl">${escW(f.flight||'')}<span class="gptal">${escW(f.airline||'')}</span></div><div class="gptst">${gptChip(f)}</div></div>`;
+  return `<div class="gptrow" style="--i:${x}">${gptTimeCell(f)}<div class="gptcity">${escW(f.city||'')}${f.code?` <span class="gptcode">${escW(f.code)}</span>`:''}</div><div class="gptfl"><span class="gptfl-flap">${escW(f.flight||'')}</span><span class="gptal">${escW(f.airline||'')}</span></div><div class="gptst">${gptChip(f)}</div></div>`;
 }
-function gptRenderPages(){
+/* Luke, Dec 10: GPT gets the Vista board split-flap too — same slow
+   flap as flights (1.1s tile flip, 90ms stagger, glyphs lock
+   left-to-right, ~2.7s settle). Flight number tiles flip via
+   flapify(); time + status letters lock via flapifyPlain(). The CITY
+   NAME is never scrambled (flights lesson, Dec 9: the scramble
+   misspelled cities and overflowed the column). Rows cascade per
+   column (dep 0-4, arr 0-4 in parallel) so the last row settles
+   ~2.7s like the Vista board, not ~5s. */
+function gptFlapPage(p){
+  const wrap=$('gptpages'); if(!wrap) return;
+  const page=wrap.querySelectorAll('.gptpage')[p]; if(!page) return;
+  page.querySelectorAll('.gptcol').forEach(col=>{
+    col.querySelectorAll('.gptrow').forEach((row,x)=>{
+      const fl=row.querySelector('.gptfl-flap');
+      if(fl) flapify(fl, fl.textContent, x);
+      const tm=row.querySelector('.gpttime-flap');
+      if(tm) flapifyPlain(tm, tm.textContent, x);
+      const ch=row.querySelector('.gptchip-flap');
+      if(ch) flapifyPlain(ch, ch.textContent, x);
+    });
+  });
+}
+function gptRenderPages(flap){
   const wrap=$('gptpages'); if(!wrap) return;
   wrap.querySelectorAll('.gptpage').forEach((p,i)=>p.classList.toggle('on', i===gptPageIdx));
   const l=$('gptpg');
   if(l) l.textContent = gptPageCount>1 ? 'GPT FLIGHT BOARD — PAGE '+(gptPageIdx+1)+' OF '+gptPageCount : 'GPT FLIGHT BOARD';
+  if(flap) gptFlapPage(gptPageIdx);
 }
-function gptFlip(){
-  if(!$('scene-gpt').classList.contains('on')) return;
-  if(gptPageCount<2) return;
-  gptPageIdx=(gptPageIdx+1)%gptPageCount; gptRenderPages();
+function gptEnter(){
+  const sc=$('scene-gpt'); if(!sc) return;
+  sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
+  gptPageIdx=0; gptRenderPages(true);
+  /* hold = one full pass at 9s/page (flap settles ~2.7s, then ~6s of
+     still board to read); never wraps back to page 1 mid-visit. */
+  if(typeof holdUntil!=='undefined') holdUntil=Date.now()+Math.max(13000, gptPageCount*9000+500);
+  if(gptFlipTimer) clearInterval(gptFlipTimer);
+  gptFlipTimer=setInterval(()=>{
+    if(!$('scene-gpt').classList.contains('on')) return;
+    if(gptPageIdx>=gptPageCount-1){ clearInterval(gptFlipTimer); gptFlipTimer=null; return; }
+    gptPageIdx++; gptRenderPages(true);
+  }, 9000);
+}
+function gptLeave(){
+  if(gptFlipTimer){ clearInterval(gptFlipTimer); gptFlipTimer=null; }
+  if(typeof clearFlapTimers==='function') clearFlapTimers();
 }
 async function loadGpt(){
   try{
@@ -6928,6 +6980,10 @@ async function loadGpt(){
       gptOk=true;
       const deps=fl.filter(f=>f.dir==='DEP'), arrs=fl.filter(f=>f.dir==='ARR');
       gptPageCount=Math.max(Math.ceil(deps.length/GPT_PER), Math.ceil(arrs.length/GPT_PER), 1);
+      /* Luke, Dec 10 (flights lesson): a data refresh landing mid-scene
+         must not rebuild the board and restart the flap in front of
+         the viewer — the new data paints on the next visit's opening flip. */
+      if($('scene-gpt') && $('scene-gpt').classList.contains('on')) return;
       const col=(list,title,word,p)=>{
         const slice=list.slice(p*GPT_PER,(p+1)*GPT_PER);
         return `<div class="gptcol"><div class="gptcolhd">${title}</div>`+(slice.length?slice.map(gptRow).join(''):`<div class="gptnone">No more ${word} today</div>`)+`</div>`;
@@ -6942,8 +6998,7 @@ async function loadGpt(){
         const dt=new Date(j.date+'T12:00:00');
         dEl.textContent=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
       }
-      gptPageIdx=0; gptRenderPages();
-      if(!gptFlipTimer) gptFlipTimer=setInterval(gptFlip, 3000);
+      gptPageIdx=0; gptRenderPages(false);
     }
   }catch(e){}
 }
