@@ -1509,8 +1509,8 @@
 #scene-lunch.play .lunchpage.on .lcard:nth-child(4){animation-delay:.3s}
 #scene-movies #mvwrap{padding:86px 64px 36px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:radial-gradient(900px 520px at 85% -10%, rgba(224,35,26,.14), transparent 55%),radial-gradient(760px 460px at 8% 108%, rgba(245,185,33,.10), transparent 55%),linear-gradient(165deg,#160a20,#071426 78%)}
 #scene-movies #mvpages{position:relative;flex:1;min-height:0}
-#scene-movies .mvpage{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:flex;flex-direction:column;gap:6px}
-#scene-movies .mvpage.on{opacity:1}
+#scene-movies .mvpage{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease;display:flex;flex-direction:column;gap:6px} /* CLEAN CUT (Luke, Dec 10): outgoing page hides instantly — the old 1.1s crossfade ghosted page 1 over page 2 at every flip; incoming fades in .5s */
+#scene-movies .mvpage.on{opacity:1;visibility:visible}
 #scene-movies .mvpg{font-size:18px;letter-spacing:3px;color:#f5b921;font-weight:800}
 #scene-movies .mvthead{display:flex;align-items:baseline;gap:20px;margin-bottom:4px}
 #scene-movies .mvtname{font-size:46px;font-weight:800;color:#fff;line-height:1.05}
