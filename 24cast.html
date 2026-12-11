@@ -999,6 +999,54 @@
   .mrrow span:last-child { font-weight:700; color:#fff; }
   .mrbig { font-size:96px; font-weight:800; color:#fff; line-height:1; }
   .mrsub { font-size:25px; color:#9fc2e8; margin-top:8px; }
+  /* ---------- tide chart scene (Coast Beacon, Dec 10) ---------- */
+  #tideswrap { padding:96px 40px 28px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:16px; }
+  #tidecols { display:grid; grid-template-columns:1fr 1fr; gap:26px; flex:1; min-height:0; }
+  .tidecol { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 28px 16px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .tidecol h3 { font-size:30px; font-weight:800; color:#fff; letter-spacing:1px; }
+  .tidecol h3 span { color:#9fc2e8; font-size:21px; font-weight:700; letter-spacing:1px; margin-left:12px; }
+  .tidenow { display:flex; align-items:baseline; gap:18px; margin-top:10px; }
+  .tidenow .th { font-size:64px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
+  .tidenow .th small { font-size:30px; color:#9fc2e8; }
+  .tidenow .td { font-size:24px; font-weight:800; letter-spacing:1px; padding:8px 16px; border-radius:999px; border:1px solid; white-space:nowrap; }
+  .tidenow .td.up { color:#4ade80; border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.10); }
+  .tidenow .td.dn { color:#7fd0ff; border-color:rgba(127,208,255,.55); background:rgba(127,208,255,.10); }
+  .tidenow .tsub { font-size:20px; color:#9fc2e8; margin-top:6px; }
+  .tidecurve { margin-top:12px; background:rgba(56,189,248,.06); border:1px solid rgba(56,189,248,.25); border-radius:12px; padding:6px 10px 2px; }
+  .tidecurve svg { width:100%; height:150px; display:block; }
+  .tidecurve .tclab { font-size:16px; fill:#9fc2e8; font-weight:700; letter-spacing:1px; }
+  .tidecurve .tcev { font-size:17px; fill:#fff; font-weight:800; }
+  .tidegrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px; }
+  .tidecell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.16); border-radius:10px; padding:9px 14px 10px; }
+  .tidecell .k { font-size:15px; letter-spacing:1px; color:#9fc2e8; text-transform:uppercase; font-weight:700; }
+  .tidecell .v { font-size:26px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .tidecell .v small { font-size:18px; color:#9fc2e8; font-weight:700; }
+  .tidecell.hot .v { color:#f5b921; }
+  .tideevs { margin-top:12px; }
+  .tideevs .te { display:flex; justify-content:space-between; font-size:22px; padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); color:#eaf2fb; }
+  .tideevs .te:last-child { border-bottom:none; }
+  .tideevs .te b { color:#fff; font-variant-numeric:tabular-nums; }
+  .tideevs .te .thl { color:#f5b921; font-weight:800; }
+  #tidesfoot { font-size:19px; color:#8fb8e8; text-align:center; }
+  #scene-tides.play .tidecol { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-tides.play .tidecol:nth-child(2) { animation-delay:.13s; }
+  /* ---------- sunrise / sunset countdown scene (Coast Beacon, Dec 10) ---------- */
+  #sunwrap { position:absolute; inset:0; padding:96px 44px 28px; background:radial-gradient(900px 520px at 50% -10%, rgba(245,185,33,.16), transparent 55%), radial-gradient(760px 460px at 50% 112%, rgba(56,189,248,.12), transparent 55%), linear-gradient(165deg,#1c1608,#071426 78%); display:flex; flex-direction:column; align-items:center; }
+  #sunkick { font-size:26px; letter-spacing:4px; color:#f5b921; font-weight:800; text-transform:uppercase; }
+  #sunnext { font-size:44px; font-weight:800; color:#fff; letter-spacing:2px; margin-top:14px; text-transform:uppercase; }
+  #sunnext b { color:#f5b921; }
+  #suncd { display:flex; gap:22px; margin-top:26px; }
+  #suncards { display:flex; gap:26px; margin-top:36px; }
+  .suncard { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 34px; text-align:center; min-width:340px; }
+  .suncard .sk { font-size:22px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; font-weight:800; }
+  .suncard .sv { font-size:72px; font-weight:800; color:#fff; line-height:1.05; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .suncard .ss { font-size:21px; color:#cfe2f5; margin-top:6px; }
+  #sunnote { margin-top:28px; font-size:24px; color:#eaf2fb; text-align:center; line-height:1.45; max-width:1050px; }
+  #sunnote b { color:#f5b921; }
+  #sunfoot { margin-top:auto; font-size:19px; color:#8fb8e8; text-align:center; }
+  #scene-sun.play #sunkick, #scene-sun.play #sunnext, #scene-sun.play #suncd, #scene-sun.play #suncards, #scene-sun.play #sunnote { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
+  #scene-sun.play #sunnext { animation-delay:.08s; } #scene-sun.play #suncd { animation-delay:.16s; }
+  #scene-sun.play #suncards { animation-delay:.24s; } #scene-sun.play #sunnote { animation-delay:.32s; }
   /* ---------- right rail ---------- */
   #rail { width:520px; padding:16px 24px; display:flex; flex-direction:column; gap:8px; overflow:hidden; box-sizing:border-box;
           background:linear-gradient(180deg,#0a1c33,#071426); border-left:2px solid rgba(245,185,33,.35); }
@@ -1304,9 +1352,9 @@
 #scene-lunch.play .lunchpage.on .lcard:nth-child(2){animation-delay:.1s}
 #scene-lunch.play .lunchpage.on .lcard:nth-child(3){animation-delay:.2s}
 #scene-lunch.play .lunchpage.on .lcard:nth-child(4){animation-delay:.3s}
-#scene-movies #mvwrap{padding:100px 64px 36px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:radial-gradient(900px 520px at 85% -10%, rgba(224,35,26,.14), transparent 55%),radial-gradient(760px 460px at 8% 108%, rgba(245,185,33,.10), transparent 55%),linear-gradient(165deg,#160a20,#071426 78%)}
+#scene-movies #mvwrap{padding:86px 64px 36px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:radial-gradient(900px 520px at 85% -10%, rgba(224,35,26,.14), transparent 55%),radial-gradient(760px 460px at 8% 108%, rgba(245,185,33,.10), transparent 55%),linear-gradient(165deg,#160a20,#071426 78%)}
 #scene-movies #mvpages{position:relative;flex:1;min-height:0}
-#scene-movies .mvpage{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:flex;flex-direction:column;gap:8px}
+#scene-movies .mvpage{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:flex;flex-direction:column;gap:6px}
 #scene-movies .mvpage.on{opacity:1}
 #scene-movies .mvpg{font-size:18px;letter-spacing:3px;color:#f5b921;font-weight:800}
 #scene-movies .mvthead{display:flex;align-items:baseline;gap:20px;margin-bottom:4px}
@@ -1409,6 +1457,32 @@
 #scene-health .hmeta{font-size:22px;color:#fde68a;margin-top:3px}
 #scene-health .hmeta .hdate{color:#fff;font-weight:700}
 #scene-health #hfoot{text-align:center;font-size:24px;color:#d6d3d1}
+  /* down detector — service status board, health-style rows */
+  #scene-downdetector { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
+  #scene-downdetector #ddwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px}
+  #scene-downdetector #ddsum{font-size:34px;font-weight:800;letter-spacing:1px;text-align:center;padding:14px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid rgba(125,216,125,.5)}
+  #scene-downdetector #ddsum.warn{border-color:rgba(245,185,33,.7);color:#fde68a}
+  #scene-downdetector #ddsum.bad{border-color:rgba(239,68,68,.8);color:#fca5a5}
+  #scene-downdetector #ddsum .ddup{color:#7dd87d}
+  #scene-downdetector #ddsum .ddslow{color:#f5b921}
+  #scene-downdetector #ddsum .dddown{color:#f87171}
+  #scene-downdetector #ddpages{position:relative;flex:1;min-height:0}
+  #scene-downdetector .ddpage{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity 1.1s ease}
+  #scene-downdetector .ddpage.on{opacity:1}
+  #scene-downdetector .ddrow{background:rgba(255,255,255,.05);border:2px solid rgba(185,201,221,.25);border-left:10px solid #64748b;border-radius:14px;padding:12px 26px;display:flex;align-items:center;gap:24px}
+  #scene-downdetector .ddrow.up{border-left-color:#22c55e}
+  #scene-downdetector .ddrow.slow{border-left-color:#f5b921}
+  #scene-downdetector .ddrow.down{border-left-color:#ef4444}
+  #scene-downdetector .ddrow.unknown{border-left-color:#94a3b8}
+  #scene-downdetector .ddpill{flex-shrink:0;min-width:150px;text-align:center;font-size:28px;font-weight:800;letter-spacing:2px;border-radius:10px;padding:8px 14px}
+  #scene-downdetector .ddrow.up .ddpill{background:#16a34a;color:#fff}
+  #scene-downdetector .ddrow.slow .ddpill{background:#b45309;color:#fff}
+  #scene-downdetector .ddrow.down .ddpill{background:#dc2626;color:#fff}
+  #scene-downdetector .ddrow.unknown .ddpill{background:#475569;color:#fff}
+  #scene-downdetector .ddname{flex:1;min-width:0;font-size:34px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #scene-downdetector .dddetail{font-size:24px;color:#cfe0f2;text-align:right;max-width:620px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #scene-downdetector .ddkind{font-size:20px;color:#8fa0b1;letter-spacing:1px}
+  #scene-downdetector #ddfoot{text-align:center;font-size:22px;color:#8fa0b1;border-top:1px solid rgba(143,160,177,.3);padding-top:10px}
   /* church service times scene — calm Sunday dawn card, navy + soft gold */
   #scene-church { background:linear-gradient(165deg,#16283f,#0a1728 72%); }
   #scene-church #churchwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:16px;
@@ -1671,6 +1745,27 @@
           <div id="buoyrow"></div>
           <div id="stnrow"></div>
           <div id="riverrow"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-tides">
+        <div class="tag">TIDE CHART <b>&bull; NOAA CO-OPS &mdash; MISSISSIPPI SOUND</b></div>
+        <div id="tideswrap">
+          <div id="tidecols">
+            <div class="tidecol" id="tidecol-8745557"><div class="frnote">Loading tides…</div></div>
+            <div class="tidecol" id="tidecol-8744117"><div class="frnote">Loading tides…</div></div>
+          </div>
+          <div id="tidesfoot">Tide predictions from NOAA CO-OPS &middot; Datum MLLW &middot; Times Central</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-sun">
+        <div class="tag">SUNRISE &amp; SUNSET <b>&bull; GULFPORT</b></div>
+        <div id="sunwrap">
+          <div id="sunkick">Sunrise &amp; Sunset &mdash; Gulfport</div>
+          <div id="sunnext">Loading sun times…</div>
+          <div id="suncd"></div>
+          <div id="suncards"></div>
+          <div id="sunnote"></div>
+          <div id="sunfoot">Sun times from Open-Meteo &middot; Countdown ticks live</div>
         </div>
       </div>
       <div class="scene" id="scene-beaches">
@@ -2089,6 +2184,17 @@
           <div id="hfoot"></div>
         </div>
       </div>
+      <div class="scene" id="scene-downdetector">
+        <div class="tag">DOWN DETECTOR <b>&bull; ARE YOUR APPS DOWN?</b></div>
+        <div id="ddwrap">
+          <div id="ddsum">CHECKING SERVICES…</div>
+          <div id="ddpages">
+            <div class="ddpage on" id="ddpage1"></div>
+            <div class="ddpage" id="ddpage2"></div>
+          </div>
+          <div id="ddfoot"></div>
+        </div>
+      </div>
       <div class="scene" id="scene-church">
         <div class="tag">CHURCH SERVICE TIMES <b>• MISSISSIPPI GULF COAST</b></div>
         <div id="churchwrap">
@@ -2406,7 +2512,7 @@ tickClock(); setInterval(tickClock,1000);
    SEVERE TAKEOVER: while an NWS Warning/Emergency is active, the alert
    scene takes every other slot. */
 var lastWindMph=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -2539,7 +2645,7 @@ let rotIdx=1, alertAlt=false, alertVisit=0;
    persisted city advance (cc24_fc_city_idx) is unaffected — at 13s the
    old 19.5s mid-scene swap simply never fires mid-visit. */
 const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
-  'scene-forecast':13, 'scene-marine':13, 'scene-beaches':13, 'scene-fishing':13,
+  'scene-forecast':13, 'scene-marine':13, 'scene-tides':13, 'scene-sun':13, 'scene-beaches':13, 'scene-fishing':13,
   'scene-seasons':13, 'scene-model':13, 'scene-futurecast':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
@@ -2549,9 +2655,9 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
   'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
   'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
-  'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':13, 'scene-church':13,
+  'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':13, 'scene-downdetector':20, 'scene-church':20,
   'scene-music':13, 'scene-gpt':13, 'scene-outages':13, 'scene-hourly':13,
-  'scene-blood':13, 'scene-connect':13, 'scene-obits':13, 'scene-markets':18,
+  'scene-blood':13, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18,
   'scene-thennow':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
@@ -2686,6 +2792,8 @@ function showScene(id){
   if(id==='scene-futurecast') fcEnter();
   if(id==='scene-flights') flightsEnter(); else flightsLeave();
   if(id==='scene-marine') marineEnter();
+  if(id==='scene-tides'){ playEnter('scene-tides'); loadTides(); }
+  if(id==='scene-sun'){ playEnter('scene-sun'); sunCheck(); }
   if(id==='scene-beaches') playEnter('scene-beaches');
   if(id==='scene-trains') trainsEnter(); else trainsLeave();
   if(id==='scene-stocks') stocksEnter(); else stocksLeave();
@@ -2710,7 +2818,9 @@ function showScene(id){
   if(id==='scene-beachsafety') playEnter('scene-beachsafety');
   if(id==='scene-lunch') lunchEnter(); else lunchLeave();
   if(id==='scene-shoutouts') playEnter('scene-shoutouts');
-  if(id==='scene-church') playEnter('scene-church');
+  if(id==='scene-church') churchEnter(); else churchLeave();
+  if(id==='scene-downdetector') ddEnter(); else ddLeave();
+  if(id==='scene-obits') obtEnter(); else obtLeave();
   if(id==='scene-movies') moviesEnter(); else moviesLeave();
   if(id==='scene-music') playEnter('scene-music');
   if(id==='scene-gpt') playEnter('scene-gpt');
@@ -2744,6 +2854,7 @@ function showScene(id){
   else if(id==='scene-map') holdUntil=Date.now()+mapSceneMs;
   else if(id==='scene-mardigras') holdUntil=Date.now()+mgSceneMs;
   else if(id==='scene-sponsor') holdUntil=Date.now()+15000; /* placeholder — sponsorEnter (called below) sets the exact one-pass hold */
+  else if(id==='scene-obits') holdUntil=Date.now()+Math.max(1,obtPageCount)*12000; /* 12s per page — every listing airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
@@ -2761,10 +2872,11 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-hsgame':()=>hsgameOk, 'scene-nonprofit':()=>nonprofitOk, 'scene-krewe':()=>kreweOk,
   'scene-lunch':()=>lunchOk, 'scene-movies':()=>moviesOk, 'scene-shoutouts':()=>shoutoutsOk,
   'scene-openings':()=>openingsOk, 'scene-tournaments':()=>tournamentsOk,
-  'scene-boilwater':()=>boilwaterOk, 'scene-health':()=>healthOk, 'scene-church':()=>churchOk,
+  'scene-boilwater':()=>boilwaterOk, 'scene-health':()=>healthOk, 'scene-downdetector':()=>ddOk, 'scene-church':()=>churchOk,
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
   'scene-hourly':()=>hourlyOk, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
-  'scene-markets':()=>marketsOk, 'scene-thennow':()=>thennowOk };
+  'scene-markets':()=>marketsOk, 'scene-thennow':()=>thennowOk,
+  'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
@@ -2798,6 +2910,7 @@ async function loadWx(){
        wind for the marine scene and builds the 7-day forecast */
     lastWindMph=c.wind_speed_10m;
     GPT_DAILY=j.daily;
+    try{ sunCheck(); }catch(e){}
     if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx);
   }catch(e){ /* keep last good data */ }
 }
@@ -2922,6 +3035,130 @@ setInterval(()=>{
       const tn=$('tidenow'); if(tn) tn.textContent=h.toFixed(1)+' ft'; } }
 }, 1000);
 loadMarine(); setInterval(loadMarine, 1800000);
+/* =====================================================================
+   TIDE CHART — tides.json (update_tides.py: NOAA CO-OPS predictions,
+   Gulfport Harbor 8745557 + Biloxi 8744117, datum MLLW, times Central).
+   The scene renders ONLY from the file: a missing file, a file older
+   than 36h, or one whose coverage misses today gates the scene out
+   of the rotation — never a stale tide. Heights between hi/lo events
+   use the same cosine interpolation as the marine scene's Tide Now.
+   A station whose feed failed renders as "unavailable", never with
+   invented tides; Gulfport missing or stale gates the whole scene.
+   ===================================================================== */
+let tidesOk=false, TIDES=null, TIDE_PANELS={};
+function tideParse(t){ const [d,tm]=t.split(' '); const [Y,M,D]=d.split('-').map(Number); const [h,m]=tm.split(':').map(Number); return new Date(Y,M-1,D,h,m); }
+function tideHAt(evs, t){ let p=null, n=null; for(const e of evs){ if(e.t<=t) p=e; if(e.t>t){ n=e; break; } } if(!p||!n) return null; const f=(t-p.t)/(n.t-p.t); return p.v+(n.v-p.v)*(1-Math.cos(Math.PI*f))/2; }
+function tideFmtT(d){ return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+function tideRenderPanel(st){
+  const col=$('tidecol-'+st.id); if(!col) return;
+  const evs=(st.events||[]).map(e=>({ t:tideParse(e.t), v:e.v, type:e.type }));
+  if(!evs.length){ col.innerHTML=`<h3>${escW(st.name)} <span>NOAA ${escW(st.id)}</span></h3><div class="frnote" style="margin-top:18px">Tide predictions for ${escW(st.name)} are unavailable right now — the NOAA feed did not return this station. The other station's tides are shown alongside.</div>`; TIDE_PANELS[st.id]=null; return; }
+  const now=new Date();
+  const prev=[...evs].reverse().find(e=>e.t<=now), next=evs.find(e=>e.t>now);
+  const hNow=(prev&&next)?tideHAt(evs, now):null;
+  const rising=next?next.type==='H':false;
+  const nextHigh=evs.find(e=>e.t>now&&e.type==='H'), nextLow=evs.find(e=>e.t>now&&e.type==='L');
+  const todayEvs=evs.filter(e=>e.t.toDateString()===now.toDateString());
+  const range=todayEvs.length>1?(Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1):'—';
+  /* today's full curve, midnight to midnight */
+  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0), t1=new Date(t0.getTime()+864e5);
+  const pts=[]; for(let k=0;k<=96;k++){ const t=new Date(t0.getTime()+(t1-t0)*k/96); const h=tideHAt(evs,t); if(h!=null) pts.push([t,h]); }
+  let mn=Infinity, mx=-Infinity; pts.forEach(p=>{ mn=Math.min(mn,p[1]); mx=Math.max(mx,p[1]); });
+  const pad=(mx-mn)*0.25+0.1; mn-=pad; mx+=pad;
+  const W=620, H=150, X=t=>((t-t0)/(t1-t0)*W).toFixed(1), Y=h=>(H-14-(h-mn)/(mx-mn)*(H-28)).toFixed(1);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
+  const marks=todayEvs.map(e=>{ const tx=Math.min(Math.max(parseFloat(X(e.t)),58),W-58); return `<circle cx="${X(e.t)}" cy="${Y(e.v)}" r="5.5" fill="${e.type==='H'?'#4ade80':'#7fd0ff'}" stroke="#fff" stroke-width="1.6"/><text class="tcev" x="${tx.toFixed(1)}" y="${(parseFloat(Y(e.v))-12).toFixed(1)}" text-anchor="middle">${e.type==='H'?'HIGH':'LOW'} ${tideFmtT(e.t)}</text>`; }).join('');
+  const nowX=X(now), nowY=hNow!=null?Y(hNow):null;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><text class="tclab" x="0" y="12">TODAY — MIDNIGHT TO MIDNIGHT</text><path d="${line} L${W} ${H} L0 ${H} Z" fill="rgba(56,189,248,.20)"/><path d="${line}" fill="none" stroke="#38bdf8" stroke-width="3"/>${marks}${nowY!=null?`<circle id="tidedot-${escW(st.id)}" cx="${nowX}" cy="${nowY}" r="7" fill="#f5b921" stroke="#fff" stroke-width="2.5"/>`:''}</svg>`;
+  col.innerHTML=
+    `<h3>${escW(st.name)} <span>NOAA ${escW(st.id)}</span></h3>`+
+    `<div class="tidenow"><div class="th" id="tideh-${escW(st.id)}">${hNow!=null?hNow.toFixed(1)+' <small>ft</small>':'—'}</div><div class="td ${rising?'up':'dn'}">${rising?'▲ RISING':'▼ FALLING'}</div></div>`+
+    `<div class="tsub">Predicted height now &middot; toward ${rising?'high':'low'} tide at ${next?tideFmtT(next.t):'—'}</div>`+
+    `<div class="tidecurve">${svg}</div>`+
+    `<div class="tidegrid"><div class="tidecell"><div class="k">Next high</div><div class="v">${nextHigh?tideFmtT(nextHigh.t):'—'} <small>${nextHigh?nextHigh.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell"><div class="k">Next low</div><div class="v">${nextLow?tideFmtT(nextLow.t):'—'} <small>${nextLow?nextLow.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell hot"><div class="k">Next tide in</div><div class="v" data-tidecd="${escW(st.id)}">—</div></div></div>`+
+    `<div class="tideevs">${todayEvs.map(e=>`<div class="te"><span><span class="thl">${e.type==='H'?'High tide':'Low tide'}</span> — today</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')||'<div class="te"><span>No tide events today</span></div>'}</div>`+
+    `<div class="tsub" style="margin-top:10px">Today's range ${range} ft &middot; Datum MLLW</div>`;
+  TIDE_PANELS[st.id]={ evs, nextT:next?next.t.getTime():0, t0, t1, mn, mx };
+}
+async function loadTides(){
+  try{
+    const j=await (await fetch('tides.json?t='+Date.now())).json();
+    const fetched=j.fetched_at?new Date(j.fetched_at):null;
+    const ageH=fetched?(Date.now()-fetched.getTime())/36e5:Infinity;
+    const gp=(j.stations||[]).find(s=>s.id==='8745557');
+    const fresh=!!(gp && gp.events && gp.events.length && ageH<=36 && j.date===ccChicagoToday() && gp.events.some(e=>e.t && e.t.startsWith(j.date)));
+    tidesOk=fresh;
+    if(!fresh){ TIDES=null; return; }
+    TIDES=j;
+    (j.stations||[]).forEach(tideRenderPanel);
+    const f=$('tidesfoot'); if(f&&fetched) f.innerHTML=`Tide predictions from NOAA CO-OPS &middot; Datum MLLW &middot; Times Central &middot; Updated ${fetched.toLocaleString('en-US',{month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}`;
+  }catch(e){ tidesOk=false; TIDES=null; }
+}
+loadTides(); setInterval(loadTides, 1800000);
+/* live tick: next-tide countdowns + the now-dot glides along each
+   station's curve (and the Now height follows the same cosine
+   interpolation). When the next tide rolls over, the panel
+   re-renders so the rising/falling pill and next high/low stay true. */
+setInterval(()=>{
+  const now=new Date();
+  for(const id in TIDE_PANELS){
+    const P=TIDE_PANELS[id]; if(!P||!P.evs) continue;
+    const next=P.evs.find(e=>e.t>now);
+    const nextT=next?next.t.getTime():0;
+    if(nextT!==P.nextT){ const st=(TIDES&&TIDES.stations||[]).find(s=>s.id===id); if(st) tideRenderPanel(st); continue; }
+    const cd=document.querySelector(`[data-tidecd="${id}"]`);
+    if(cd&&next){ let s=Math.max(0,Math.floor((next.t-now)/1000)); cd.textContent=Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+    const h=tideHAt(P.evs, now);
+    const dot=$('tidedot-'+id);
+    if(h!=null&&dot){ dot.setAttribute('cx', ((now-P.t0)/(P.t1-P.t0)*620).toFixed(1)); dot.setAttribute('cy', (150-14-(h-P.mn)/(P.mx-P.mn)*(150-28)).toFixed(1)); }
+    const ht=$('tideh-'+id); if(ht&&h!=null) ht.innerHTML=h.toFixed(1)+' <small>ft</small>';
+  }
+}, 1000);
+/* =====================================================================
+   SUNRISE / SUNSET COUNTDOWN — reuses the Open-Meteo daily
+   sunrise/sunset already fetched by loadWx (GPT_DAILY, Gulfport) —
+   no new source. Live countdown to the next event: sunset while the
+   sun is up, sunrise once it sets (tomorrow's sunrise after sunset).
+   Day length is sunset minus sunrise from the same data; the golden
+   hour note is the last hour before sunset — a rule of thumb, said
+   as such, never a computed time.
+   ===================================================================== */
+let sunOk=false, SUN_TARGET=null, SUN_LABEL='';
+function sunCheck(){
+  const D=GPT_DAILY;
+  const ok=!!(D && D.time && D.time[0]===ccChicagoToday() && D.sunrise && D.sunrise.length>=2 && D.sunset && D.sunset.length>=1);
+  sunOk=ok;
+  if(!ok) return;
+  const now=new Date();
+  const sr=new Date(D.sunrise[0]), ss=new Date(D.sunset[0]);
+  const srNext=new Date(D.sunrise[1]);
+  let label, target;
+  if(now<sr){ label='SUNRISE'; target=sr; }
+  else if(now<ss){ label='SUNSET'; target=ss; }
+  else { label='SUNRISE'; target=srNext; }
+  if(!SUN_TARGET || SUN_TARGET.getTime()!==target.getTime() || SUN_LABEL!==label) renderSun(label, target);
+}
+function renderSun(label, target){
+  const D=GPT_DAILY; if(!D) return;
+  SUN_TARGET=target; SUN_LABEL=label;
+  const sr=new Date(D.sunrise[0]), ss=new Date(D.sunset[0]);
+  const fmt=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const dayM=Math.round((ss-sr)/6e4), dayLen=Math.floor(dayM/60)+'h '+String(dayM%60).padStart(2,'0')+'m';
+  $('sunnext').innerHTML=`${label==='SUNSET'?'Sunset':'Sunrise'} <b>${fmt(target)}</b> &nbsp;·&nbsp; ${label} IN`;
+  $('suncd').innerHTML=`<div class="cdcell"><div class="cv" id="sunh">--</div><div class="cl">HOURS</div></div><div class="cdcell"><div class="cv" id="sunm">--</div><div class="cl">MINUTES</div></div><div class="cdcell"><div class="cv" id="suns">--</div><div class="cl">SECONDS</div></div>`;
+  $('suncards').innerHTML=
+    `<div class="suncard"><div class="sk">Sunrise</div><div class="sv">${fmt(sr)}</div><div class="ss">First light on the Coast</div></div>`+
+    `<div class="suncard"><div class="sk">Sunset</div><div class="sv">${fmt(ss)}</div><div class="ss">${dayLen} of daylight today</div></div>`;
+  $('sunnote').innerHTML=`<b>Golden hour</b> — the last hour before sunset, when the low sun turns the Sound gold. Best light of the day for Coast photos.`;
+  tickSun();
+}
+function tickSun(){
+  if(!SUN_TARGET) return;
+  const diff=Math.max(0, SUN_TARGET-Date.now());
+  const set=(id,v)=>{ const e=$(id); if(e) e.textContent=String(v).padStart(2,'0'); };
+  set('sunh', Math.floor(diff/36e5)); set('sunm', Math.floor(diff/6e4)%60); set('suns', Math.floor(diff/1e3)%60);
+}
+setInterval(()=>{ tickSun(); sunCheck(); }, 1000);
 /* =====================================================================
    ★ EDIT THE COAST WIRE HERE ★
    This built-in config is the FALLBACK. When the page is deployed, it
@@ -6476,11 +6713,82 @@ async function loadHealth(){
 }
 loadHealth(); setInterval(loadHealth, 1800000);
 /* =====================================================================
+   DOWN DETECTOR — downdetector.json (update_downdetector.py: official
+   vendor status pages where published — Discord, GitHub, Cloudflare,
+   ChatGPT via their Statuspage.io summary APIs — plus direct
+   reachability probes from this VM for Facebook, Instagram, YouTube,
+   X, Netflix, Amazon, Google, C Spire, Verizon, T-Mobile.
+   Downdetector itself has no public API and returns 403 to automated
+   checks, so it is NOT a source. Labels are honest: UP / SLOW /
+   DOWN (unreachable from GulfX TV — not a confirmed global outage) /
+   UNKNOWN (bot-blocked check, never called down). AT&T and Sparklight
+   block probes (403/429) and are excluded rather than reported wrong.
+   14 services, 7 per page across two crossfading pages; flip is
+   enter-based (ddEnter/ddLeave, church pattern): page 1 on entry,
+   10s per page, scene hold 20s, no wrap. Rotator skips this scene
+   while ddOk is false (no usable statuses = scene out of rotation).
+   ===================================================================== */
+let ddOk=false;
+let ddPageIdx=0, ddFlipTimer=null;
+function ddRenderPage(){
+  const p1=$('ddpage1'), p2=$('ddpage2'); if(!p1||!p2) return;
+  p1.classList.toggle('on', ddPageIdx===0);
+  p2.classList.toggle('on', ddPageIdx===1);
+}
+function ddFlip(){
+  if(!$('scene-downdetector').classList.contains('on')) return;
+  const p2=$('ddpage2'); if(!p2||!p2.children.length) return;
+  if(ddPageIdx>=1) return; /* last page holds to scene end — no wrap */
+  ddPageIdx=1; ddRenderPage();
+}
+function ddEnter(){
+  playEnter('scene-downdetector');
+  ddPageIdx=0; ddRenderPage();
+  if(ddFlipTimer) clearInterval(ddFlipTimer);
+  ddFlipTimer=setInterval(ddFlip, 10000);
+}
+function ddLeave(){
+  if(ddFlipTimer){ clearInterval(ddFlipTimer); ddFlipTimer=null; }
+}
+async function loadDD(){
+  try{
+    const j=await (await fetch('downdetector.json?t='+Date.now())).json();
+    const svcs=(j && j.services)||[];
+    const known=svcs.filter(s=>s.status!=='UNKNOWN');
+    if(svcs.length && known.length){
+      ddOk=true;
+      const c=j.counts||{};
+      const sum=$('ddsum');
+      if(sum){
+        sum.className = (c.DOWN>0)?'bad':((c.SLOW>0)?'warn':'');
+        sum.id='ddsum';
+        sum.innerHTML = (c.DOWN>0)
+          ? `<span class="dddown">${c.DOWN} DOWN</span> &bull; ${c.UP||0} UP &bull; ${c.SLOW||0} SLOW`
+          : (c.SLOW>0)
+          ? `<span class="ddup">${c.UP||0} UP</span> &bull; <span class="ddslow">${c.SLOW} SLOW</span> &bull; ${c.DOWN||0} DOWN`
+          : `<span class="ddup">ALL ${c.UP||0} SERVICES UP</span> &bull; CHECKED ${escW(j.updated||'')}`;
+      }
+      const pill=s=>({UP:'UP',SLOW:'SLOW',DOWN:'DOWN',UNKNOWN:'?'})[s.status]||'?';
+      const row=(s,x)=>`<div class="ddrow ${s.status.toLowerCase()}" style="--i:${x}"><div class="ddpill">${pill(s)}</div><div class="ddname">${escW(s.name)}</div><div class="dddetail">${escW(s.detail||'')}<br><span class="ddkind">${s.kind==='official'?'OFFICIAL STATUS PAGE':'CHECKED FROM GULFX TV'}</span></div></div>`;
+      $('ddpage1').innerHTML=svcs.slice(0,7).map(row).join('');
+      $('ddpage2').innerHTML=svcs.slice(7,14).map(row).join('');
+      ddPageIdx=0; ddRenderPage();
+      const f=$('ddfoot'); if(f) f.textContent='A DOWN result means unreachable from GulfX TV — not a confirmed global outage • Checked '+(j.updated||'')+' • Official status pages used where published';
+      /* flip timer is enter-based (ddEnter) — no global timer here */
+    }
+  }catch(e){}
+}
+loadDD(); setInterval(loadDD, 600000);
+/* =====================================================================
    CHURCH SERVICE TIMES — church.json (STATIC verified seed, no updater:
    every time hand-copied from that church's own website, Dec 9, 2026;
    refresh by hand — re-verify on each church's site, edit, redeploy).
    8 churches page 4 + 4 across two crossfading pages, stocks-watchlist
-   style; the flip only advances while the scene is on screen.
+   style. Luke, Dec 10: the old global 6s flip timer ran on its own
+   clock, so a visit could open on page 2 and each page got ~3s.
+   The flip is now enter-based (churchEnter/churchLeave, flights
+   pattern): page 1 on entry, 10s per page, scene hold 20s = both
+   pages fully read, no wrap back to page 1 at scene end.
    Rotator skips this scene while churchOk is false.
    ===================================================================== */
 let churchOk=false;
@@ -6495,7 +6803,17 @@ function churchRenderPage(){
 function churchFlip(){
   if(!$('scene-church').classList.contains('on')) return;
   const p2=$('churchpage2'); if(!p2||!p2.children.length) return;
-  churchPageIdx=1-churchPageIdx; churchRenderPage();
+  if(churchPageIdx>=1) return; /* last page holds to scene end — no wrap */
+  churchPageIdx=1; churchRenderPage();
+}
+function churchEnter(){
+  playEnter('scene-church');
+  churchPageIdx=0; churchRenderPage();
+  if(churchFlipTimer) clearInterval(churchFlipTimer);
+  churchFlipTimer=setInterval(churchFlip, 10000);
+}
+function churchLeave(){
+  if(churchFlipTimer){ clearInterval(churchFlipTimer); churchFlipTimer=null; }
 }
 async function loadChurch(){
   try{
@@ -6507,7 +6825,7 @@ async function loadChurch(){
       $('churchpage1').innerHTML=chs.slice(0,4).map(row).join('');
       $('churchpage2').innerHTML=chs.slice(4,8).map(row).join('');
       churchPageIdx=0; churchRenderPage();
-      if(!churchFlipTimer) churchFlipTimer=setInterval(churchFlip, 6000);
+      /* flip timer is enter-based (churchEnter) — no global timer here */
     }
   }catch(e){}
 }
@@ -6856,9 +7174,15 @@ loadBlood(); setInterval(loadBlood, 1800000);
    not in the file at all. Deaths older than 7 days are dropped by the
    updater AND re-checked here, so a stale file closes the gate itself.
    Pages hold at most 4 entries, packed by a line budget so long
-   service blocks are never truncated; pages crossfade slowly (8s)
-   and only advance while the scene is on screen. No entrance
+   service blocks are never truncated; pages crossfade slowly and
+   only advance while the scene is on screen. No entrance
    animation on this scene — quiet by design.
+   Luke, Dec 10: the old global 8s flip + 13s scene hold aired
+   only pages 1–2 of 6, so most listings never showed. The flip
+   is now enter-based (obtEnter/obtLeave, flights pattern): page 1
+   on entry, 12s per page, scene hold = 12s × page count (72s for
+   the current 6 pages), so EVERY listing airs; no wrap back to
+   page 1 at scene end.
    Rotator skips this scene while obitsOk is false.
    ===================================================================== */
 let obitsOk=false;
@@ -6877,7 +7201,16 @@ function obtRenderPage(){
 function obtFlip(){
   if(!$('scene-obits').classList.contains('on')) return;
   if(obtPageCount<2) return;
-  obtPageIdx=(obtPageIdx+1)%obtPageCount; obtRenderPage();
+  if(obtPageIdx>=obtPageCount-1) return; /* last page holds to scene end — no wrap */
+  obtPageIdx++; obtRenderPage();
+}
+function obtEnter(){
+  obtPageIdx=0; obtRenderPage();
+  if(obtFlipTimer) clearInterval(obtFlipTimer);
+  obtFlipTimer=setInterval(obtFlip, 12000);
+}
+function obtLeave(){
+  if(obtFlipTimer){ clearInterval(obtFlipTimer); obtFlipTimer=null; }
 }
 async function loadObits(){
   try{
@@ -6904,7 +7237,7 @@ async function loadObits(){
       const row=e=>`<div class="obtrow"><div class="obtname">${escW(e.name)}</div><div class="obtdates">${escW(e.dates)}${e.city?` &nbsp;•&nbsp; <span class="obtcity">${escW(e.city)}</span>`:''}</div><div class="obtsvc">${String(e.service).split('\n').map(s=>escW(s)).join('<br>')}</div><div class="obthome">${escW(e.home)}</div></div>`;
       $('obtpages').innerHTML=pages.map((p,i)=>`<div class="obtpage${i===0?' on':''}">${p.map(row).join('')}</div>`).join('');
       obtPageIdx=0; obtRenderPage();
-      if(!obtFlipTimer) obtFlipTimer=setInterval(obtFlip, 8000);
+      /* flip timer is enter-based (obtEnter) — no global timer here */
     }
   }catch(e){}
 }
