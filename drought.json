@@ -1,0 +1,284 @@
+{
+ "generated": "2026-12-11T00:39:45-06:00",
+ "source": "U.S. Drought Monitor (NOAA \u00b7 USDA \u00b7 Univ. of Nebraska-Lincoln)",
+ "source_url": "https://droughtmonitor.unl.edu/",
+ "map_date": "2026-12-08",
+ "valid_start": "2026-12-08",
+ "valid_end": "2026-12-14",
+ "note": "Percent of each county's area. D0 Abnormally Dry is not drought; D1 Moderate, D2 Severe, D3 Extreme, D4 Exceptional. Cumulative figures are 'that level or worse', exactly as the Drought Monitor publishes them.",
+ "categories": [
+  {
+   "code": "D0",
+   "label": "Abnormally Dry"
+  },
+  {
+   "code": "D1",
+   "label": "Moderate Drought"
+  },
+  {
+   "code": "D2",
+   "label": "Severe Drought"
+  },
+  {
+   "code": "D3",
+   "label": "Extreme Drought"
+  },
+  {
+   "code": "D4",
+   "label": "Exceptional Drought"
+  }
+ ],
+ "summary": {
+  "coast_worst_category": "D2",
+  "counties_with_any_drought_d1plus": [
+   "Hancock",
+   "Pearl River",
+   "Harrison",
+   "Stone",
+   "Jackson",
+   "George"
+  ],
+  "counties_with_severe_or_worse_d2plus": [
+   "Harrison",
+   "Jackson"
+  ],
+  "counties_entirely_clear": []
+ },
+ "counties": [
+  {
+   "county": "Hancock",
+   "fips": "28045",
+   "none_pct": 0.0,
+   "cumulative_pct": {
+    "d0_or_worse": 100.0,
+    "d1_or_worse": 100.0,
+    "d2_or_worse": 0.0,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 0.0,
+    "d1_only": 100.0,
+    "d2_only": 0.0,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D1",
+    "label": "Moderate Drought",
+    "pct_of_county_at_or_worse": 100.0
+   },
+   "in_drought": true,
+   "previous_map": {
+    "map_date": "2026-12-01",
+    "d1_or_worse_pct": 100.0,
+    "d2_or_worse_pct": 25.08,
+    "change_d1_or_worse_pp": 0.0,
+    "change_d2_or_worse_pp": -25.08
+   }
+  },
+  {
+   "county": "Pearl River",
+   "fips": "28109",
+   "none_pct": 0.0,
+   "cumulative_pct": {
+    "d0_or_worse": 100.0,
+    "d1_or_worse": 28.49,
+    "d2_or_worse": 0.0,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 71.51,
+    "d1_only": 28.49,
+    "d2_only": 0.0,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D1",
+    "label": "Moderate Drought",
+    "pct_of_county_at_or_worse": 28.49
+   },
+   "in_drought": true,
+   "previous_map": {
+    "map_date": "2026-12-01",
+    "d1_or_worse_pct": 34.12,
+    "d2_or_worse_pct": 0.46,
+    "change_d1_or_worse_pp": -5.63,
+    "change_d2_or_worse_pp": -0.46
+   }
+  },
+  {
+   "county": "Harrison",
+   "fips": "28047",
+   "none_pct": 0.0,
+   "cumulative_pct": {
+    "d0_or_worse": 100.0,
+    "d1_or_worse": 98.98,
+    "d2_or_worse": 34.61,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 1.02,
+    "d1_only": 64.37,
+    "d2_only": 34.61,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D2",
+    "label": "Severe Drought",
+    "pct_of_county_at_or_worse": 34.61
+   },
+   "in_drought": true,
+   "previous_map": {
+    "map_date": "2026-12-01",
+    "d1_or_worse_pct": 98.98,
+    "d2_or_worse_pct": 58.15,
+    "change_d1_or_worse_pp": 0.0,
+    "change_d2_or_worse_pp": -23.54
+   }
+  },
+  {
+   "county": "Stone",
+   "fips": "28131",
+   "none_pct": 0.0,
+   "cumulative_pct": {
+    "d0_or_worse": 100.0,
+    "d1_or_worse": 34.74,
+    "d2_or_worse": 0.0,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 65.26,
+    "d1_only": 34.74,
+    "d2_only": 0.0,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D1",
+    "label": "Moderate Drought",
+    "pct_of_county_at_or_worse": 34.74
+   },
+   "in_drought": true,
+   "previous_map": {
+    "map_date": "2026-12-01",
+    "d1_or_worse_pct": 85.78,
+    "d2_or_worse_pct": 0.0,
+    "change_d1_or_worse_pp": -51.04,
+    "change_d2_or_worse_pp": 0.0
+   }
+  },
+  {
+   "county": "Jackson",
+   "fips": "28059",
+   "none_pct": 0.0,
+   "cumulative_pct": {
+    "d0_or_worse": 100.0,
+    "d1_or_worse": 98.79,
+    "d2_or_worse": 44.55,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 1.21,
+    "d1_only": 54.24,
+    "d2_only": 44.55,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D2",
+    "label": "Severe Drought",
+    "pct_of_county_at_or_worse": 44.55
+   },
+   "in_drought": true,
+   "previous_map": {
+    "map_date": "2026-12-01",
+    "d1_or_worse_pct": 98.79,
+    "d2_or_worse_pct": 44.55,
+    "change_d1_or_worse_pp": 0.0,
+    "change_d2_or_worse_pp": 0.0
+   }
+  },
+  {
+   "county": "George",
+   "fips": "28039",
+   "none_pct": 0.0,
+   "cumulative_pct": {
+    "d0_or_worse": 100.0,
+    "d1_or_worse": 86.4,
+    "d2_or_worse": 0.0,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 13.6,
+    "d1_only": 86.4,
+    "d2_only": 0.0,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D1",
+    "label": "Moderate Drought",
+    "pct_of_county_at_or_worse": 86.4
+   },
+   "in_drought": true,
+   "previous_map": {
+    "map_date": "2026-12-01",
+    "d1_or_worse_pct": 100.0,
+    "d2_or_worse_pct": 0.0,
+    "change_d1_or_worse_pp": -13.6,
+    "change_d2_or_worse_pp": 0.0
+   }
+  }
+ ],
+ "burn_bans": {
+  "source": "Mississippi Forestry Commission \u2014 Outdoor Burn Bans",
+  "source_url": "https://www.mfc.ms.gov/burning-info/burn-bans/",
+  "mfc_page_last_updated": "2026-12-08T05:52:24+00:00",
+  "note": "Bans are county-by-county: the County Board of Supervisors requests one and MFC approves it. All burn bans expire at midnight on the stated date of expiration (MFC). Counties not in MFC's table are shown as no ban.",
+  "counties": [
+   {
+    "county": "Hancock",
+    "burn_ban_active": false,
+    "note": "Not listed in the MFC burn-ban table."
+   },
+   {
+    "county": "Harrison",
+    "burn_ban_active": false,
+    "note": "Not listed in the MFC burn-ban table."
+   },
+   {
+    "county": "Jackson",
+    "burn_ban_active": false,
+    "note": "Not listed in the MFC burn-ban table."
+   },
+   {
+    "county": "Pearl River",
+    "burn_ban_active": false,
+    "note": "Not listed in the MFC burn-ban table."
+   },
+   {
+    "county": "Stone",
+    "burn_ban_active": false,
+    "note": "Not listed in the MFC burn-ban table."
+   },
+   {
+    "county": "George",
+    "burn_ban_active": false,
+    "note": "Not listed in the MFC burn-ban table."
+   }
+  ],
+  "any_active_on_coast": false,
+  "statewide_active_bans_listed": [],
+  "reused_from": "burnbans.json (update_burnbans.py) \u2014 the page may also load that file directly"
+ },
+ "fire_danger": null,
+ "fire_danger_note": "The Mississippi Forestry Commission publishes no daily county fire-danger rating (checked Dec 11, 2026), so none is shown. Red Flag Warnings air in the NWS alert scenes."
+}

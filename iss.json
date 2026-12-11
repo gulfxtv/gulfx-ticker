@@ -1,0 +1,67 @@
+{
+ "generated": "2026-12-11T00:38:37-06:00",
+ "location": "Gulfport, MS",
+ "windowDays": 10,
+ "tleEpochISO": "2026-12-10T20:56:53.892670+00:00",
+ "source": "CelesTrak GP elements (ISS 25544) + Skyfield SGP4",
+ "criteria": "Sunlit station, sun below the horizon, max elevation 20\u00b0+; rise/set at 10\u00b0 altitude. Brightness is an estimate.",
+ "passes": [
+  {
+   "date": "Fri Dec 11",
+   "rise": {
+    "time": "6:34 AM",
+    "iso": "2026-12-11T12:34:29.991040+00:00"
+   },
+   "max": {
+    "time": "6:37 AM",
+    "iso": "2026-12-11T12:37:26.240818+00:00"
+   },
+   "set": {
+    "time": "6:40 AM",
+    "iso": "2026-12-11T12:40:22.529300+00:00"
+   },
+   "maxElevDeg": 28,
+   "durationMin": 5.9,
+   "direction": "WSW \u2192 NNE",
+   "riseAzDeg": 258,
+   "maxAzDeg": 320,
+   "maxCompass": "NW",
+   "setAzDeg": 21,
+   "magEst": -2.4,
+   "brightness": "Bright",
+   "rangeKm": 811,
+   "sunAltDeg": -1.9,
+   "brightSky": true,
+   "morning": true
+  },
+  {
+   "date": "Sat Dec 12",
+   "rise": {
+    "time": "5:45 AM",
+    "iso": "2026-12-12T11:45:52.851119+00:00"
+   },
+   "max": {
+    "time": "5:49 AM",
+    "iso": "2026-12-12T11:49:09.268320+00:00"
+   },
+   "set": {
+    "time": "5:52 AM",
+    "iso": "2026-12-12T11:52:26.141160+00:00"
+   },
+   "maxElevDeg": 54,
+   "durationMin": 6.6,
+   "direction": "WSW \u2192 NE",
+   "riseAzDeg": 237,
+   "maxAzDeg": 316,
+   "maxCompass": "NW",
+   "setAzDeg": 35,
+   "magEst": -3.3,
+   "brightness": "Very bright",
+   "rangeKm": 509,
+   "sunAltDeg": -11.6,
+   "brightSky": false,
+   "morning": true
+  }
+ ],
+ "note": null
+}

@@ -2061,6 +2061,138 @@
   #scene-krewe #krewewrap { height:100%; }
   #scene-krewe #kreweevents { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
   #scene-outages .outcounty { white-space:nowrap; font-size:26px; }
+  /* ===== Dec 11 nine scenes: launches / ISS / crawfish / king cake /
+     water temp / drought / flu / quakes+space / city meetings ===== */
+  .nscene{transition:none;visibility:hidden} /* clean cuts (Luke): no opacity ghosting mid-flip */
+  .nscene.on{visibility:visible}
+  .nwrap{padding:92px 42px 24px;height:100%;display:flex;flex-direction:column;gap:14px}
+  .ncard{background:rgba(255,255,255,.055);border:1px solid rgba(159,194,232,.25);border-radius:16px;padding:20px 24px}
+  .nlab{font-size:22px;letter-spacing:2px;color:#f5b921;font-weight:800}
+  .nfoot{font-size:20px;color:#9fc2e8;line-height:1.32}
+  .nchip{display:inline-block;padding:5px 14px;border-radius:999px;font-size:20px;font-weight:800;letter-spacing:1px;background:rgba(245,185,33,.18);color:#ffe9a8;border:1px solid rgba(245,185,33,.55)}
+  .nchip.good{background:rgba(52,211,153,.16);color:#7ef0c1;border-color:rgba(52,211,153,.55)}
+  .nchip.bad{background:rgba(248,113,113,.18);color:#ffb4b4;border-color:rgba(248,113,113,.6)}
+  .nscene.play .nwrap>*{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both}
+  .nscene.play .nwrap>*:nth-child(2){animation-delay:90ms}
+  .nscene.play .nwrap>*:nth-child(3){animation-delay:180ms}
+  .nscene.play .nwrap>*:nth-child(4){animation-delay:260ms}
+  /* launches */
+  #lnchwrap{background:radial-gradient(900px 520px at 12% -5%,rgba(96,165,250,.20),transparent 60%),linear-gradient(165deg,#0b1030,#05070f 75%)}
+  #lnchmain{flex:1;display:flex;gap:16px;min-height:0}
+  #lnchhero{width:500px;flex:none;display:flex;flex-direction:column;gap:12px;border-left:8px solid #f5b921}
+  #lnchhero .rocket{font-size:54px;font-weight:800;color:#fff;line-height:1.05}
+  #lnchhero .mission{font-size:33px;font-weight:700;color:#ffe9a8;line-height:1.2}
+  #lnchhero .pad{font-size:25px;color:#cfe2f5;line-height:1.3}
+  #lnchhero .when{font-size:36px;font-weight:800;color:#fff}
+  #lnchhero .count{margin-top:auto;background:rgba(4,12,24,.65);border:1px solid rgba(245,185,33,.5);border-radius:14px;padding:16px 20px}
+  #lnchhero .count .v{font-size:46px;font-weight:800;color:#f5b921;font-variant-numeric:tabular-nums;line-height:1.1}
+  #lnchhero .count .l{font-size:19px;letter-spacing:2px;color:#9fc2e8;font-weight:800}
+  #lnchboard{flex:1;display:flex;flex-direction:column;min-width:0}
+  .lnchrow{flex:1;display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(159,194,232,.15);padding:6px 0;min-height:0}
+  .lnchrow:last-child{border-bottom:none}
+  .lnchrow .d{width:205px;flex:none}
+  .lnchrow .d b{display:block;font-size:28px;color:#fff}
+  .lnchrow .d span{font-size:22px;color:#9fc2e8}
+  .lnchrow .m{flex:1;min-width:0}
+  .lnchrow .m b{display:block;font-size:29px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lnchrow .m span{display:block;font-size:22px;color:#9fc2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #lnchstennis{display:flex;gap:20px;align-items:center;padding:14px 24px}
+  #lnchstennis .t{font-size:26px;color:#fff;font-weight:700;line-height:1.25}
+  #lnchstennis .s{font-size:20px;color:#9fc2e8;margin-top:3px}
+  /* ISS */
+  #isswrap{background:radial-gradient(1000px 560px at 80% -8%,rgba(129,140,248,.22),transparent 62%),linear-gradient(165deg,#0b1030,#05070f 75%)}
+  #issmain{flex:1;display:flex;gap:16px;min-height:0}
+  #isshero{flex:1.25;display:flex;flex-direction:column;gap:8px;min-width:0}
+  #isshero .when{font-size:58px;font-weight:800;color:#fff;line-height:1.08}
+  #isshero .when b{color:#f5b921}
+  #isshero .sub{font-size:27px;color:#cfe2f5;line-height:1.35}
+  #issarc{flex:1;min-height:0}
+  #issarc svg{width:100%;height:100%;display:block}
+  #isslist{width:460px;flex:none;display:flex;flex-direction:column}
+  .issrow{padding:13px 0;border-bottom:1px solid rgba(159,194,232,.15)}
+  .issrow b{display:block;font-size:28px;color:#fff}
+  .issrow span{font-size:22px;color:#9fc2e8;line-height:1.35}
+  .issstats{display:flex;gap:14px}
+  .issstats div{flex:1;background:rgba(4,12,24,.55);border-radius:12px;padding:12px 16px}
+  .issstats b{display:block;font-size:36px;color:#fff}
+  .issstats span{font-size:18px;letter-spacing:1.5px;color:#9fc2e8;font-weight:800}
+  /* crawfish + king cake */
+  #cfwrap{background:radial-gradient(900px 520px at 88% -5%,rgba(248,113,113,.18),transparent 60%),linear-gradient(165deg,#2a0f14,#0d0a1e 75%)}
+  #kcwrap{background:radial-gradient(900px 520px at 88% -5%,rgba(167,139,250,.24),transparent 60%),linear-gradient(165deg,#1d1040,#0a0f24 75%)}
+  .nhead{font-size:42px;font-weight:800;color:#fff;line-height:1.18}
+  .nhead b{color:#f5b921}
+  #cfbar{display:flex;gap:6px;margin-top:8px}
+  .cfmo{flex:1;text-align:center;padding:18px 0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(159,194,232,.2)}
+  .cfmo b{display:block;font-size:26px;color:#cfe2f5;letter-spacing:1px}
+  .cfmo span{display:block;font-size:17px;color:#9fc2e8;font-weight:800;letter-spacing:1px;min-height:21px;margin-top:4px}
+  .cfmo.peak{background:rgba(248,113,113,.28);border-color:#f87171}
+  .cfmo.peak b{color:#fff}.cfmo.peak span{color:#ffb4b4}
+  .cfmo.now{outline:4px solid #f5b921;outline-offset:-4px}
+  .cfmo.now span{color:#ffe9a8}
+  .ncols{flex:1;display:flex;gap:16px;min-height:0}
+  .ncols .ncard{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .nbig{font-size:34px;font-weight:800;color:#fff;line-height:1.2}
+  .nbody{font-size:26px;color:#cfe2f5;line-height:1.4}
+  .kcflav{display:flex;flex-wrap:wrap;gap:8px}
+  .kcflav span{font-size:22px;font-weight:700;color:#e6f0fa;background:rgba(255,255,255,.08);border:1px solid rgba(159,194,232,.28);padding:6px 14px;border-radius:999px}
+  .kcprice{font-size:30px;font-weight:800;color:#ffe9a8}
+  /* water temp */
+  #wtwrap{background:radial-gradient(1000px 540px at 50% 115%,rgba(34,211,238,.20),transparent 62%),linear-gradient(165deg,#07263d,#06101f 75%)}
+  #wtstations{flex:1;display:flex;gap:16px;min-height:0}
+  .wtst{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+  .wtst .place{font-size:28px;font-weight:800;color:#fff;line-height:1.2;min-height:68px;display:flex;align-items:center}
+  .wtst .temp{font-size:104px;font-weight:800;color:#7dd3fc;line-height:1;font-variant-numeric:tabular-nums}
+  .wtst .temp.warm{color:#fbbf24}
+  .wtst .obs{font-size:20px;color:#9fc2e8;line-height:1.35}
+  #wtoff{display:flex;align-items:center;gap:24px;padding:14px 24px}
+  #wtoff .temp{font-size:56px;font-weight:800;color:#cfe2f5}
+  /* drought */
+  #drwrap{background:radial-gradient(900px 520px at 85% -5%,rgba(251,191,36,.16),transparent 60%),linear-gradient(165deg,#241a08,#0d1124 78%)}
+  #drrows{flex:1;display:flex;flex-direction:column;min-height:0}
+  .drrow{flex:1;display:grid;grid-template-columns:190px 1fr 305px;gap:20px;align-items:center;border-bottom:1px solid rgba(159,194,232,.13)}
+  .drrow:last-child{border-bottom:none}
+  .drrow .co{font-size:30px;font-weight:800;color:#fff}
+  .drbar{height:34px;border-radius:9px;overflow:hidden;display:flex;background:rgba(52,211,153,.35)}
+  .drbar i{display:block;height:100%}
+  .drrow .chg{font-size:22px;color:#9fc2e8;line-height:1.3}
+  .drrow .chg b{color:#fff}
+  #drlegend{display:flex;gap:22px;flex-wrap:wrap;font-size:21px;color:#cfe2f5}
+  #drlegend i{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-3px;margin-right:8px}
+  /* flu */
+  #fluwrap{background:radial-gradient(900px 520px at 10% -5%,rgba(52,211,153,.15),transparent 60%),linear-gradient(165deg,#0a2430,#071426 78%)}
+  #fluareas{flex:1;display:flex;gap:16px;min-height:0}
+  .fluarea{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .fluarea .a{font-size:27px;font-weight:800;color:#fff;line-height:1.2;min-height:66px}
+  .fluarea .pct{font-size:82px;font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+  .fluarea .pct small{font-size:40px;color:#9fc2e8}
+  .fluspark{height:86px}
+  .fluspark svg{width:100%;height:100%;display:block}
+  .flusmall{margin-top:auto;border-top:1px solid rgba(159,194,232,.18);padding-top:12px;font-size:24px;color:#cfe2f5;line-height:1.45}
+  .flusmall b{color:#fff}
+  .lvl-VeryHigh{color:#ff9c9c!important}.lvl-High{color:#fbbf24!important}.lvl-Moderate{color:#ffe9a8!important}.lvl-Low,.lvl-VeryLow{color:#7ef0c1!important}
+  /* quakes + space weather */
+  #qswrap{background:radial-gradient(900px 520px at 90% -5%,rgba(129,140,248,.18),transparent 60%),linear-gradient(165deg,#191226,#070d20 78%)}
+  #qsmain{flex:1;display:flex;gap:16px;min-height:0}
+  #qsmain .ncard{flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden;min-width:0}
+  .qsmag{font-size:74px;font-weight:800;color:#f5b921;line-height:1}
+  .qsmag small{font-size:30px;color:#9fc2e8;letter-spacing:2px}
+  .qsrow{font-size:23px;color:#cfe2f5;line-height:1.36;border-top:1px solid rgba(159,194,232,.15);padding-top:9px}
+  .qsrow b{color:#fff}
+  .qskp{display:flex;gap:6px;margin:4px 0}
+  .qskp i{flex:1;height:30px;border-radius:7px;background:rgba(255,255,255,.10)}
+  /* city meetings */
+  #mtgwrap{background:radial-gradient(900px 520px at 12% -5%,rgba(245,185,33,.14),transparent 60%),linear-gradient(165deg,#10243f,#071426 78%)}
+  #mtgpages{position:relative;flex:1;min-height:0}
+  .mtgpage{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s} /* clean cut: outgoing page hides instantly, never ghosts */
+  .mtgpage.on{opacity:1;visibility:visible}
+  .mtgday{font-size:24px;letter-spacing:2px;color:#f5b921;font-weight:800;padding:10px 0 4px}
+  .mtgrow{flex:1;display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.055);border:1px solid rgba(159,194,232,.22);border-radius:14px;padding:8px 22px;margin:5px 0;min-height:0}
+  .mtgtime{flex:none;width:150px;text-align:center;font-size:28px;font-weight:800;color:#071426;background:#f5b921;border-radius:999px;padding:8px 0}
+  .mtgtime.none{background:rgba(159,194,232,.25);color:#cfe2f5;font-size:21px}
+  .mtgrow .m{flex:1;min-width:0}
+  .mtgrow .m b{display:block;font-size:31px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtgrow .m span{display:block;font-size:22px;color:#9fc2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtgcity{flex:none;font-size:24px;font-weight:800;letter-spacing:1px;color:#ffe9a8;text-align:right}
   </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -2411,7 +2543,7 @@
       </div>
       <div class="scene" id="scene-skywatch">
         <div class="tag">SKY WATCH <b>&bull; WHAT'S UP TONIGHT</b></div>
-        <div id="skyfx"></div><div id="skyshoot"></div><div id="skymoon"></div><div id="skywrap"><div class="skycols"><div class="skycol" id="skyiss"></div><div class="skycol" id="skymet"></div><div class="skycol" id="skysw"></div></div><div id="skyfoot">Space station passes computed from CelesTrak orbital data &bull; Meteor showers: International Meteor Organization &bull; Space weather: NOAA Space Weather Prediction Center</div></div>
+        <div id="skyfx"></div><div id="skyshoot"></div><div id="skymoon"></div><div id="skywrap"><div class="skycols"><div class="skycol" id="skymet"></div><div class="skycol" id="skysw"></div></div><div id="skyfoot">Space station passes have their own scene on Coast Beacon &bull; Meteor showers: International Meteor Organization &bull; Space weather: NOAA Space Weather Prediction Center</div></div>
       </div>
       <div class="scene" id="scene-almanac">
         <div class="tag">WEATHER ALMANAC <b>&bull; GULFPORT</b></div>
@@ -2762,6 +2894,80 @@
           <div id="tnwcredit"></div>
         </div>
       </div>
+      <div class="scene nscene" id="scene-launches">
+        <div class="tag">ROCKET LAUNCHES <b>&bull; AND STENNIS SPACE CENTER</b></div>
+        <div class="nwrap" id="lnchwrap">
+          <div id="lnchmain"><div class="ncard" id="lnchhero"></div><div class="ncard" id="lnchboard"></div></div>
+          <div class="ncard" id="lnchstennis"></div>
+          <div class="nfoot" id="lnchfoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-iss">
+        <div class="tag">SPACE STATION PASSES <b>&bull; OVER THE MISSISSIPPI GULF COAST</b></div>
+        <div class="nwrap" id="isswrap">
+          <div id="issmain"><div class="ncard" id="isshero"></div><div class="ncard" id="isslist"></div></div>
+          <div class="nfoot" id="issfoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-crawfish">
+        <div class="tag">CRAWFISH SEASON TRACKER <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div class="nwrap" id="cfwrap">
+          <div class="nhead" id="cfhead"></div>
+          <div class="ncard"><div class="nlab">THE SEASON &mdash; NOVEMBER TO JULY, PEAK IN APRIL</div><div id="cfbar"></div></div>
+          <div class="ncols" id="cfcols"></div>
+          <div class="nfoot" id="cffeet"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-kingcake">
+        <div class="tag">KING CAKE TRACKER <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div class="nwrap" id="kcwrap">
+          <div class="nhead" id="kchead"></div>
+          <div class="ncols" id="kccols"></div>
+          <div class="nfoot" id="kcfoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-watertemp">
+        <div class="tag">WATER TEMPERATURE <b>&bull; MISSISSIPPI SOUND, WEST TO EAST</b></div>
+        <div class="nwrap" id="wtwrap">
+          <div class="nhead" id="wthead" style="font-size:36px"></div>
+          <div id="wtstations"></div>
+          <div class="ncard" id="wtoff"></div>
+          <div class="nfoot" id="wtfoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-drought">
+        <div class="tag">DROUGHT &amp; BURN BANS <b>&bull; SIX COAST COUNTIES</b></div>
+        <div class="nwrap" id="drwrap">
+          <div class="nhead" id="drhead" style="font-size:38px"></div>
+          <div class="ncard" id="drrows" style="padding:8px 24px"></div>
+          <div id="drlegend"></div>
+          <div class="nbody" id="drban" style="font-size:24px"></div>
+          <div class="nfoot" id="drfoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-flu">
+        <div class="tag">FLU &amp; ILLNESS <b>&bull; CDC &mdash; MISSISSIPPI GULF COAST</b></div>
+        <div class="nwrap" id="fluwrap">
+          <div class="nhead" id="fluhead" style="font-size:38px"></div>
+          <div id="fluareas"></div>
+          <div class="nbody" id="flustrip" style="font-size:24px"></div>
+          <div class="nfoot" id="flufoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-quakespace">
+        <div class="tag">EARTHQUAKES &amp; SPACE WEATHER <b>&bull; USGS &middot; NOAA</b></div>
+        <div class="nwrap" id="qswrap">
+          <div id="qsmain"><div class="ncard" id="qsquake"></div><div class="ncard" id="qsspace"></div></div>
+          <div class="nfoot" id="qsfoot"></div>
+        </div>
+      </div>
+      <div class="scene nscene" id="scene-meetings">
+        <div class="tag">CITY MEETINGS &mdash; NEXT TWO WEEKS <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div class="nwrap" id="mtgwrap">
+          <div id="mtgpages"></div>
+          <div class="nfoot" id="mtgfoot"></div>
+        </div>
+      </div>
     </div>
     <div id="rail">
       <div class="panel" id="nowpanel"><div id="nowsky"></div><h3 id="nowcity">Now — Gulfport</h3>
@@ -3057,7 +3263,10 @@ var lastWindMph=null;
 /* PEST WATCH state — declared up here (not in the pest section below)
    so loadWx() can fill + render it on its very first run. */
 let pestOk=false, WXNOW=null;
-const scenes=['scene-nasa','scene-noaa','scene-congress','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+/* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
+let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
+    droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
+const scenes=['scene-nasa','scene-noaa','scene-congress','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3415,7 +3624,12 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':120, 'scene-downdetector':20, 'scene-church':20,
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':54, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
-  'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13 };
+  'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13,
+  /* Dec 11 nine scenes: Luke's 10s short / 13s long — data specs asked for
+     longer holds, Luke's rule wins; rows capped/paged instead */
+  'scene-launches':13, 'scene-iss':13, 'scene-crawfish':13, 'scene-kingcake':13,
+  'scene-watertemp':10, 'scene-drought':13, 'scene-flu':13, 'scene-quakespace':13,
+  'scene-meetings':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -3614,6 +3828,15 @@ function showScene(id, idx){
   if(id==='scene-connect') playEnter('scene-connect');
   if(id==='scene-markets') marketsEnter(); else marketsLeave();
   if(id==='scene-thennow'){ playEnter('scene-thennow'); thennowEnter(); }
+  if(id==='scene-launches'){ playEnter(id); renderLaunches(); } /* countdown + passed rows, fresh at air */
+  if(id==='scene-iss'){ playEnter(id); renderIss(); } /* passes already set drop here */
+  if(id==='scene-crawfish'){ playEnter(id); renderCrawfish(); }
+  if(id==='scene-kingcake'){ playEnter(id); renderKingCake(); }
+  if(id==='scene-watertemp'){ playEnter(id); renderWaterTemp(); }
+  if(id==='scene-drought'){ playEnter(id); renderDrought(); }
+  if(id==='scene-flu'){ playEnter(id); renderFlu(); }
+  if(id==='scene-quakespace'){ playEnter(id); renderQuakeSpace(); }
+  if(id==='scene-meetings') meetingsEnter(); else meetingsLeave();
   if(id==='scene-nasa') pdEnter('nasa');
   if(id==='scene-noaa') pdEnter('noaa');
   if(id==='scene-ccmorning') ccEnter('morning');
@@ -3648,6 +3871,7 @@ function showScene(id, idx){
   else if(id==='scene-music') holdUntil=Date.now()+Math.max(13000, musPageCount*6500);
   else if(id==='scene-casinos') holdUntil=Date.now()+Math.max(13000, casPageCount*6500); /* 6.5s a page, 13s floor — 12 shows = 2 pages in Luke's 13s */
   else if(id==='scene-lunch') holdUntil=Date.now()+Math.max(13000, lunchPageCount*6500); /* 6.5s a page, 13s floor — a 9th district earns its own page time */
+  else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
   else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* 45s on a live floor, 13s on the status card — set by congressEnter (SCENE_HOLD value is the fallback) */
@@ -3690,7 +3914,12 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-futurecast':()=>fcFrames.length>=6 && stampAgeH(fcCycleIso)<=30,
   'scene-skywatch':()=>skyOk, 'scene-casinos':()=>casinosOk, 'scene-flights':()=>flightsOk,
   'scene-tfboard':()=>tfbOk, 'scene-sports':()=>sportsOk, 'scene-stocks':()=>stocksOk,
-  'scene-lottery':()=>lotteryOk };
+  'scene-lottery':()=>lotteryOk,
+  /* Dec 11 nine scenes — gates set by their loaders (season/staleness/content) */
+  'scene-launches':()=>launchesOk && lnchUpcoming().length>0, 'scene-iss':()=>issOk,
+  'scene-crawfish':()=>crawfishOk, 'scene-kingcake':()=>kingcakeOk,
+  'scene-watertemp':()=>watertempOk, 'scene-drought':()=>droughtOk, 'scene-flu':()=>fluOk,
+  'scene-quakespace':()=>quakespaceOk, 'scene-meetings':()=>meetingsOk && mtgUpcoming().length>0 };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
@@ -8101,10 +8330,8 @@ async function loadSky(){
   try{
     const j=await (await fetch('skywatch.json?t='+Date.now())).json();
     skyOk=stampAgeH(j.generated)<=36; if(!skyOk) return;
-    const ps=j.iss_passes||[];
-    $('skyiss').innerHTML='<h3>\u{1F6F0} SPACE STATION — VISIBLE PASSES</h3>'+(ps.length?ps.map(p=>
-      `<div class="skyrow c"><b>${escW(p.date)} — brightest ${escW(p.max_time)}</b><span class="dim">rises ${escW(p.start)} · up to ${p.max_elev_deg}° high · about ${Math.round(p.duration_min)} minutes · travels ${escW(p.direction)} · brightness about magnitude ${p.mag_est} (estimated)</span></div>`).join('')
-      :'<div class="skyrow">No visible passes in the next few days — check back as new ones come around.</div>');
+    /* ISS column trimmed Dec 11: the dedicated Space Station Passes
+       scene (iss.json) is the one home, so the lists can never disagree */
     const mt=j.meteor||{};
     $('skymet').innerHTML='<h3>\u2604 METEOR SHOWERS</h3>'+(mt.name
       ?`<div class="skybig">${escW(mt.name)}</div><div class="skyrow">Peak nights: <b>${escW(mt.peak)}</b></div><div class="skyrow">Up to <b>${mt.zhr} meteors an hour</b> under dark skies at the peak</div><div class="skyrow"><b>${mt.nights_until} night${mt.nights_until===1?'':'s'}</b> to the peak — find a dark spot away from city lights</div>`
@@ -9834,6 +10061,433 @@ loadBeachSafety(); setInterval(loadBeachSafety, 1800000);
 /* boot retries for the round-3 loaders (idempotent renders) */
 setTimeout(()=>{ loadSky(); loadAlmanac(); loadCasinos(); loadShelter(); loadEvac(); loadGas(); loadNeeds(); loadRip(); }, 25000);
 setTimeout(()=>{ loadAlmanac(); loadCasinos(); loadShelter(); }, 75000);
+
+/* =====================================================================
+   NINE NEW SCENES (Luke, Dec 11 — "Add all of them"; ship traffic was
+   NOT feasible: no free/commercial AIS source, so it is not built).
+   Launches / ISS passes / crawfish / king cake / water temp / drought
+   & burn bans / flu & illness / earthquakes & space weather / city
+   meetings. Each loader reads its own JSON (see the matching
+   ~/workspace/update_*.py header for sources and honesty rules),
+   applies that file's gate, and stays out of the rotation while the
+   data is empty, stale or out of season. Luke's timing rules: 10s
+   short / 13s long — rows are capped or paged, time is not stretched
+   (meetings alone pages at the house 6.5s-a-page pattern).
+   ===================================================================== */
+const nEsc=escW;
+function nLocalAgeH(s){ /* "2026-12-11 00:39 CST" — Central wall time */
+  const m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s||''));
+  if(!m) return stampAgeH(s);
+  return (Date.now()-new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]))/36e5;
+}
+function nToday(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function nDayLabel(ds){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(ds||'')); if(!m) return String(ds||'');
+  return new Date(+m[1],+m[2]-1,+m[3],12).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
+function nObsLabel(s){ const m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s||''));
+  if(!m) return String(s||'');
+  return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+async function nFetch(f){ const r=await fetch(f+'?t='+Date.now()); if(!r.ok) throw new Error(f+' '+r.status); return r.json(); }
+
+/* ---- LAUNCHES — launches.json (Launch Library 2 via SpaceNexus;
+   Stennis = NASA's latest PUBLISHED test report, never a schedule).
+   Countdown only on minute/second precision, ≈ on hour precision,
+   on-deck launches never get a date or countdown, visibility from
+   the Coast is never claimed. ---- */
+let lnchData=null;
+function lnchUpcoming(){
+  if(!lnchData||!Array.isArray(lnchData.launches)) return [];
+  const now=Date.now();
+  return lnchData.launches.filter(x=>x&&x.netISO&&!channelBlocked(x)&&
+    Date.parse(x.netISO)+(x.precision==='day'?864e5:0)>now); /* a day-precision NET is that whole day, not midnight */
+}
+function lnchWhen(x){
+  if(!x.time) return 'time not set';
+  return (x.timeApprox?'≈ ':'')+x.time;
+}
+function renderLaunches(){
+  const up=lnchUpcoming(); if(!up.length){ launchesOk=false; return; }
+  const hero=up.find(x=>x.coastRegion)||up[0];
+  const precise=(hero.precision==='minute'||hero.precision==='second');
+  let count='';
+  if(precise&&hero.netISO){
+    const ms=Date.parse(hero.netISO)-Date.now();
+    if(ms>0){ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);
+      count=`<div class="count"><div class="l">COUNTDOWN</div><div class="v">T− ${d?d+'d ':''}${h}h ${String(mi).padStart(2,'0')}m</div></div>`; }
+  } else if(hero.time){
+    count=`<div class="count"><div class="l">LIFTOFF TIME</div><div class="v">≈ ${nEsc(hero.time)}</div><div class="s" style="font-size:19px;color:#9fc2e8">Hour-level precision — the exact minute is not set.</div></div>`;
+  }
+  $('lnchhero').innerHTML=
+    `<div class="nlab">${hero.coastRegion?'🚀 NEXT COAST-REGION LAUNCH':'🚀 NEXT LAUNCH'}</div>`+
+    `<div class="rocket">${nEsc(hero.rocket||'')}</div>`+
+    (hero.mission?`<div class="mission">${nEsc(hero.mission)}</div>`:'')+
+    `<div class="pad">${nEsc(hero.provider||'')}<br>${nEsc(hero.pad||'')}</div>`+
+    `<div class="when">${nEsc(hero.date||'')} · ${nEsc(lnchWhen(hero))}</div>`+
+    (hero.status?`<div><span class="nchip ${hero.status==='Go'?'good':''}">${nEsc(String(hero.status).toUpperCase())}</span></div>`:'')+
+    count;
+  const deck=(lnchData.onDeck||[]).filter(x=>x&&!channelBlocked(x)).slice(0,2);
+  $('lnchboard').innerHTML='<div class="nlab" style="margin-bottom:6px">UPCOMING LAUNCHES</div>'+
+    up.slice(0,5).map(x=>`<div class="lnchrow"><div class="d"><b>${nEsc(x.date||'')}</b><span>${nEsc(lnchWhen(x))}</span></div>`+
+      `<div class="m"><b>${nEsc(x.rocket||'')}${x.mission?' — '+nEsc(x.mission):''}</b><span>${nEsc(x.pad||'')}${x.status&&x.status!=='Go'?' · '+nEsc(x.status):''}</span></div>`+
+      (x.coastRegion?'<span class="nchip">FL / TX PAD</span>':'')+'</div>').join('')+
+    (deck.length?`<div class="nfoot" style="padding-top:10px;border-top:1px solid rgba(159,194,232,.15)"><b style="color:#ffe9a8">DATE NOT SET:</b> ${deck.map(x=>nEsc(x.rocket||'')+(x.mission?' — '+nEsc(x.mission):'')+' ('+nEsc(String(x.pad||'').split(',')[0])+')').join(' · ')}</div>`:'');
+  const st=lnchData.stennis;
+  $('lnchstennis').style.display=st?'flex':'none';
+  if(st) $('lnchstennis').innerHTML=`<div style="font-size:44px">🛰️</div><div><div class="nlab">STENNIS SPACE CENTER — LATEST PUBLISHED TEST REPORT</div>`+
+    `<div class="t">${nEsc(st.title||'')}</div><div class="s">Published ${nEsc(st.published||'')} · NASA does not publish an upcoming test schedule.</div></div>`;
+  $('lnchfoot').textContent=(lnchData.visibilityNote||'')+'  •  '+(lnchData.source||'')+'  •  Schedules slip — times as published.';
+}
+async function loadLaunches(){
+  try{ lnchData=await nFetch('launches.json');
+    launchesOk=stampAgeH(lnchData.generated)<=48&&lnchUpcoming().length>0;
+    if(launchesOk) renderLaunches();
+  }catch(e){ launchesOk=false; }
+}
+
+/* ---- ISS PASSES — iss.json (CelesTrak elements + SGP4). The one
+   home for station passes: Sky Watch's ISS column was trimmed Dec 11
+   so the two scenes can never disagree. Passes already set drop at
+   render; bright-sky passes carry their caveat. ---- */
+let issData=null;
+function issFuture(){
+  if(!issData||!Array.isArray(issData.passes)) return [];
+  return issData.passes.filter(p=>p&&p.set&&Date.parse(p.set.iso)>Date.now());
+}
+function nCompass(az){ return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((az%360)+360)%360/22.5)%16]; }
+function issArcSVG(p){
+  const yMax=225-Math.max(0,Math.min(90,p.maxElevDeg||0))/90*185;
+  const pt=(x,y,lab,sub,anchor)=>`<circle cx="${x}" cy="${y}" r="8" fill="#f5b921" stroke="#fff" stroke-width="3"/>`+
+    `<text x="${x}" y="${y-20}" fill="#fff" font-size="25" font-weight="800" text-anchor="${anchor}">${lab}</text>`+
+    `<text x="${x}" y="${y+38}" fill="#9fc2e8" font-size="21" font-weight="700" text-anchor="${anchor}">${sub}</text>`;
+  let stars=''; for(let i=0;i<46;i++) stars+=`<circle cx="${(i*149)%760+10}" cy="${(i*67)%190+8}" r="${i%5?1.6:2.6}" fill="rgba(219,234,254,.65)"/>`;
+  return `<svg viewBox="0 0 780 300" preserveAspectRatio="xMidYMid meet">${stars}`+
+    `<path d="M70 225 Q390 ${2*yMax-225} 710 225" fill="none" stroke="#f5b921" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>`+
+    `<line x1="10" y1="225" x2="770" y2="225" stroke="rgba(159,194,232,.55)" stroke-width="3"/>`+
+    `<text x="390" y="288" fill="#9fc2e8" font-size="19" letter-spacing="3" text-anchor="middle">HORIZON · PATH ACROSS THE SKY (SCHEMATIC)</text>`+
+    pt(70,225,nEsc(p.rise.time),'rises '+nCompass(p.riseAzDeg||0),'middle')+
+    pt(390,yMax,nEsc(p.max.time),(p.maxElevDeg||'')+'° high · '+(p.maxCompass||''),'middle')+
+    pt(710,225,nEsc(p.set.time),'sets '+nCompass(p.setAzDeg||0),'middle')+'</svg>';
+}
+function renderIss(){
+  const ps=issFuture();
+  if(!ps.length){
+    $('isshero').innerHTML=`<div class="nlab">🛰️ INTERNATIONAL SPACE STATION</div>`+
+      `<div class="when">No visible passes<br>this stretch</div>`+
+      `<div class="sub">${nEsc((issData&&issData.note)||'No pass over Gulfport in the next '+(issData&&issData.windowDays||10)+' days is both sunlit and high enough after dark. New ones come around every few weeks — we check daily.')}</div>`;
+    $('isslist').innerHTML='<div class="nlab">WHY THE GAP?</div><div class="nbody" style="margin-top:12px">The station only shows when it is still in sunlight while Gulfport is in the dark, and high enough to clear the trees. That window opens and closes through the month.</div>';
+    return;
+  }
+  const p=ps[0];
+  $('isshero').innerHTML=
+    `<div class="nlab">🛰️ NEXT VISIBLE PASS — GULFPORT</div>`+
+    `<div class="when">${nEsc(p.date)} · <b>${nEsc(p.max.time)}</b></div>`+
+    `<div class="sub">Look <b style="color:#fff">${nEsc(p.maxCompass||'')}</b> at its highest — it travels ${nEsc(p.direction||'')}, a steady bright star that does not blink.`+
+    (p.brightSky?' <b style="color:#ffe9a8">The sky will still be bright</b> — this one may be hard to pick out.':'')+'</div>'+
+    `<div id="issarc">${issArcSVG(p)}</div>`+
+    `<div class="issstats"><div><b>${p.maxElevDeg}°</b><span>HIGHEST POINT</span></div>`+
+    `<div><b>${Math.round(p.durationMin)} min</b><span>IN VIEW</span></div>`+
+    `<div><b>${nEsc(p.brightness||'')}</b><span>BRIGHTNESS (EST.)</span></div></div>`;
+  $('isslist').innerHTML='<div class="nlab">COMING UP — NEXT '+(issData.windowDays||10)+' DAYS</div>'+
+    (ps.length>1?ps.slice(1,6).map(x=>`<div class="issrow"><b>${nEsc(x.date)} · ${nEsc(x.max.time)}</b>`+
+      `<span>${x.maxElevDeg}° high · ${nEsc(x.direction||'')} · ${nEsc(String(x.brightness||'').toLowerCase())}${x.brightSky?' · bright sky':''}</span></div>`).join('')
+      :'<div class="issrow"><span>That is the only qualifying pass in the window.</span></div>')+
+    `<div class="nfoot" style="margin-top:auto">Times for Gulfport. Predictions drift a little as the station maneuvers — refreshed daily.</div>`;
+}
+async function loadIss(){
+  try{ issData=await nFetch('iss.json');
+    issOk=stampAgeH(issData.generated)<=48;
+    if(issOk){ renderIss();
+      $('issfoot').textContent=(issData.criteria||'')+'  •  '+(issData.source||''); }
+  }catch(e){ issOk=false; }
+}
+
+/* ---- CRAWFISH — crawfish.json. Season tracker only: no official
+   weekly price exists and no checked Coast seller publishes one in
+   text, so price_status airs plainly instead of a made-up number.
+   Gate: November–July. ---- */
+let cfData=null;
+function renderCrawfish(){
+  const j=cfData, nowM=new Date().getMonth(); /* 0=Jan */
+  const months=[[10,'NOV'],[11,'DEC'],[0,'JAN'],[1,'FEB'],[2,'MAR'],[3,'APR'],[4,'MAY'],[5,'JUN'],[6,'JUL']];
+  $('cfhead').innerHTML='🦞 '+nEsc(j.headline||'');
+  $('cfbar').innerHTML=months.map(([m,l])=>
+    `<div class="cfmo ${m===3?'peak':''} ${m===nowM?'now':''}"><b>${l}</b><span>${m===nowM?'▲ NOW':(m===3?'PEAK':'')}</span></div>`).join('');
+  const s=j.season||{};
+  const prices=(j.prices||[]).filter(p=>p&&!channelBlocked(p));
+  $('cfcols').innerHTML=
+    `<div class="ncard"><div class="nlab">PERMANENT PONDS</div><div class="nbody">${nEsc(s.permanent_ponds||'')}</div></div>`+
+    `<div class="ncard"><div class="nlab">ROTATIONAL PONDS</div><div class="nbody">${nEsc(s.rotational_ponds||'')}</div>`+
+    `<div class="nbody" style="margin-top:auto">Season runs <b style="color:#fff">November through July</b>, supply limited at both ends.</div></div>`+
+    `<div class="ncard" style="border-left:8px solid #f5b921"><div class="nlab">💲 PRICES</div>`+
+    (prices.length?prices.slice(0,3).map(p=>`<div class="nbig">$${Number(p.price_per_lb).toFixed(2)}/lb</div><div class="nbody">${nEsc(p.seller||'')}${p.city?', '+nEsc(p.city):''} · as published ${nEsc(plainDate(p.as_of))}</div>`).join('')
+      :`<div class="nbody">${nEsc(j.price_status||'')}</div>`)+'</div>';
+  $('cffeet').textContent='Season timing: '+(s.source||'LSU AgCenter')+'. A price airs here only when a Coast seller publishes one on its own website.';
+}
+async function loadCrawfish(){
+  try{ cfData=await nFetch('crawfish.json');
+    const m=new Date().getMonth();
+    crawfishOk=!!(cfData.gate&&cfData.gate.show)&&(m>=10||m<=6)&&nLocalAgeH(cfData.updated_local)<=96;
+    if(crawfishOk) renderCrawfish();
+  }catch(e){ crawfishOk=false; }
+}
+
+/* ---- KING CAKE — kingcake.json. Only bakeries whose own website
+   re-confirmed king cakes on the updater's run. Countdown before
+   Twelfth Night; gate Dec 1 through Fat Tuesday. ---- */
+let kcData=null;
+function renderKingCake(){
+  const j=kcData, today=nToday();
+  const daysTo=ds=>Math.round((Date.parse(ds+'T12:00:00')-Date.parse(today+'T12:00:00'))/864e5);
+  if(today<j.season_start){
+    const d=daysTo(j.season_start);
+    $('kchead').innerHTML=`👑 <b>${d} day${d===1?'':'s'}</b> to king cake season — Twelfth Night, ${nEsc(nDayLabel(j.season_start))}`;
+  } else {
+    const d=daysTo(j.fat_tuesday);
+    $('kchead').innerHTML=`👑 King cake season is <b>on</b> — ${d} day${d===1?'':'s'} to Fat Tuesday, ${nEsc(nDayLabel(j.fat_tuesday))}`;
+  }
+  const bs=(j.bakeries||[]).filter(b=>b&&!channelBlocked(b)).slice(0,3);
+  $('kccols').innerHTML=bs.map(b=>{
+    const fl=b.flavors||[];
+    return `<div class="ncard"><div class="nlab">${nEsc(String(b.city||'').toUpperCase())}</div>`+
+      `<div class="nbig" style="font-size:40px">${nEsc(b.name||'')}</div>`+
+      `<div class="nbody">${nEsc(b.king_cake||'')}</div>`+
+      (fl.length?`<div class="kcflav">${fl.slice(0,6).map(f=>`<span>${nEsc(f)}</span>`).join('')}${fl.length>6?`<span style="color:#ffe9a8">+${fl.length-6} more</span>`:''}</div>`:'')+
+      (b.price!=null?`<div class="kcprice">from $${Number(b.price).toFixed(2)} <span style="font-size:20px;color:#9fc2e8;font-weight:700">shipped — in-store prices by phone</span></div>`
+        :(b.price_note?`<div class="nfoot">${nEsc(b.price_note)}</div>`:''))+
+      `<div class="nfoot" style="margin-top:auto">${nEsc(b.address||'')}${b.phone?'<br>'+nEsc(b.phone):''}<br>${nEsc(b.availability||'')}</div></div>`;
+  }).join('');
+  $('kcfoot').textContent=(j.note||'Call ahead.')+'  More Coast bakeries join as their own sites confirm king cakes.';
+}
+async function loadKingCake(){
+  try{ kcData=await nFetch('kingcake.json');
+    const today=nToday();
+    const dec1=(parseInt(String(kcData.season_start||'').slice(0,4),10)-1)+'-12-01';
+    kingcakeOk=!!(kcData.gate&&kcData.gate.show)&&today>=dec1&&today<=String(kcData.fat_tuesday||'')&&
+      (kcData.bakeries||[]).length>0&&nLocalAgeH(kcData.updated_local)<=96;
+    if(kingcakeOk) renderKingCake();
+  }catch(e){ kingcakeOk=false; }
+}
+
+/* ---- WATER TEMPERATURE — watertemp.json (NOAA CO-OPS + NDBC).
+   Sound stations west to east, the offshore buoy kept separate and
+   never averaged in, NWS 70° cold-water line. No jellyfish claim:
+   no current Mississippi reporting feed exists. Drops past 24h. ---- */
+let wtData=null;
+function renderWaterTemp(){
+  const j=wtData, order=['8747437','42417','42416','8741533'];
+  const sound=(j.stations||[]).filter(s=>s.zone==='sound')
+    .sort((a,b)=>(order.indexOf(a.id)<0?99:order.indexOf(a.id))-(order.indexOf(b.id)<0?99:order.indexOf(b.id)));
+  const off=(j.stations||[]).find(s=>s.zone==='offshore');
+  $('wthead').innerHTML='🌊 '+nEsc(j.headline||'');
+  $('wtstations').innerHTML=sound.map(s=>`<div class="ncard wtst">`+
+    `<div class="place">${nEsc(s.place||s.name||'')}</div>`+
+    `<div class="temp ${s.water_temp_f>70?'warm':''}">${Math.round(s.water_temp_f)}°</div>`+
+    `<span class="nchip ${s.water_temp_f<=70?'bad':'good'}">${s.water_temp_f<=70?'BELOW THE 70° COLD LINE':'ABOVE THE 70° COLD LINE'}</span>`+
+    `<div class="obs">${nEsc(s.name||'')}<br>measured ${nEsc(nObsLabel(s.obs_local))} · ${nEsc(s.source||'')}</div></div>`).join('');
+  $('wtoff').style.display=off?'flex':'none';
+  if(off) $('wtoff').innerHTML=`<div class="nlab">OFFSHORE<br>CONTEXT</div><div class="temp">${Math.round(off.water_temp_f)}°</div>`+
+    `<div class="nbody"><b style="color:#fff">${nEsc(off.name||'')}</b> — ${nEsc(off.place||'')}. Open Gulf water, not the Sound; never averaged in.</div>`;
+  $('wtfoot').textContent='Cold-water line: the National Weather Service defines cold water as 70° or lower.  •  NOAA CO-OPS & National Data Buoy Center, newest fresh reading per station.';
+}
+async function loadWaterTemp(){
+  try{ wtData=await nFetch('watertemp.json');
+    watertempOk=(wtData.stations||[]).some(s=>s.zone==='sound')&&nLocalAgeH(wtData.updated_local)<=24;
+    if(watertempOk) renderWaterTemp();
+  }catch(e){ watertempOk=false; }
+}
+
+/* ---- DROUGHT & BURN BANS — drought.json (U.S. Drought Monitor +
+   the existing MFC burn-ban pipeline). Always "map of [date]", never
+   "today"; no fire-danger rating exists in Mississippi, so none is
+   shown. Gate: any county D1+ or an active ban. ---- */
+let drData=null;
+const DR_COLORS={d0:'#fef08a',d1:'#f5b921',d2:'#f97316',d3:'#ef4444',d4:'#991b1b'};
+function renderDrought(){
+  const j=drData;
+  $('drhead').innerHTML=`🏜️ Drought Monitor map of <b>${nEsc(plainDate(j.map_date))}</b>`+
+    (j.summary&&j.summary.coast_worst_category?` — worst on the Coast: ${nEsc(j.summary.coast_worst_category)}`:'');
+  $('drrows').innerHTML=(j.counties||[]).map(c=>{
+    const cat=c.categorical_pct||{}, cum=c.cumulative_pct||{}, prev=c.previous_map||{};
+    const seg=['d0','d1','d2','d3','d4'].map(k=>{ const v=cat[k+'_only']||0;
+      return v>0.2?`<i style="width:${v}%;background:${DR_COLORS[k]}"></i>`:''; }).join('');
+    let chg='';
+    const d2=prev.change_d2_or_worse_pp, d1=prev.change_d1_or_worse_pp;
+    if(d2!=null&&Math.abs(d2)>=1) chg=`severe+ <b>${d2<0?'▼':'▲'} ${Math.abs(Math.round(d2))} pts</b>`;
+    else if(d1!=null&&Math.abs(d1)>=1) chg=`<b>${d1<0?'▼':'▲'} ${Math.abs(Math.round(d1))} pts</b>`;
+    else chg='little change';
+    return `<div class="drrow"><div><div class="co">${nEsc(c.county)}</div>`+
+      (c.worst_category?`<span class="nchip" style="font-size:18px;padding:3px 11px">${nEsc(c.worst_category.code)} · ${nEsc(String(c.worst_category.label||'').replace(' Drought','').toUpperCase())}</span>`:'<span class="nchip good" style="font-size:18px">CLEAR</span>')+'</div>'+
+      `<div class="drbar">${seg}</div>`+
+      `<div class="chg"><b>${Math.round(cum.d1_or_worse||0)}%</b> in drought<br>${chg} vs ${nEsc(plainDate(prev.map_date).replace(/, \d{4}$/,''))}</div></div>`;
+  }).join('');
+  $('drlegend').innerHTML='<span><i style="background:rgba(52,211,153,.5)"></i>None</span>'+
+    (j.categories||[]).map(c=>`<span><i style="background:${DR_COLORS[c.code.toLowerCase()]}"></i>${nEsc(c.code)} ${nEsc(c.label)}</span>`).join('');
+  const bb=j.burn_bans||{}, active=(bb.counties||[]).filter(c=>c.burn_ban_active);
+  $('drban').innerHTML=active.length
+    ?`🔥 <b style="color:#ffb4b4">BURN BAN IN EFFECT:</b> ${active.map(c=>nEsc(c.county)+' County'+(c.expires_as_published?' (expires '+nEsc(c.expires_as_published)+')':(c.expires?' (expires '+nEsc(plainDate(c.expires))+')':''))).join(' · ')} — Mississippi Forestry Commission.`
+    :'🔥 <b style="color:#7ef0c1">No burn bans</b> in the six Coast counties — Mississippi Forestry Commission. Mississippi publishes no daily county fire-danger rating; Red Flag Warnings air in our NWS alert scenes.';
+  $('drfoot').textContent='Percent of each county’s area. D0 Abnormally Dry is not drought.  •  '+(j.source||'U.S. Drought Monitor')+', map of '+plainDate(j.map_date)+' (valid through '+plainDate(j.valid_end)+').';
+}
+async function loadDrought(){
+  try{ drData=await nFetch('drought.json');
+    const anyD1=(drData.counties||[]).some(c=>((c.cumulative_pct||{}).d1_or_worse||0)>0);
+    const anyBan=!!(drData.burn_bans&&drData.burn_bans.any_active_on_coast);
+    droughtOk=(anyD1||anyBan)&&dateAgeDays(drData.map_date)<=14;
+    if(droughtOk) renderDrought();
+  }catch(e){ droughtOk=false; }
+}
+
+/* ---- FLU & ILLNESS — respiratory.json (CDC NSSP). The 6 counties
+   are CDC's 3 Health Service Areas, reported as those 3 areas —
+   never fake per-county splits. Percent = share of ER visits, said
+   out loud; CDC level/trend words verbatim, no arrows that could
+   contradict the trend, no medical advice. Hides when the CDC week
+   is more than 3 weeks old. ---- */
+let fluData=null;
+function fluSpark(hist){
+  const v=(hist||[]).map(h=>h.influenza).filter(x=>x!=null);
+  if(v.length<2) return '';
+  const mx=Math.max.apply(null,v.concat([1]))*1.15, W=340,H=86;
+  const pts=v.map((y,i)=>[8+i*(W-16)/(v.length-1), H-8-(y/mx)*(H-20)]);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`+
+    `<path d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')} L${W-8},${H} L8,${H} Z" fill="rgba(245,185,33,.16)"/>`+
+    `<path d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')}" fill="none" stroke="#f5b921" stroke-width="3.5" stroke-linejoin="round"/>`+
+    pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#ffe9a8"/>`).join('')+'</svg>';
+}
+function renderFlu(){
+  const j=fluData;
+  $('fluhead').innerHTML=`🤒 Flu on the Coast — CDC week ending <b>${nEsc(plainDate(j.week_end))}</b>`;
+  const lvl=s=>'lvl-'+String(s||'').replace(/[^A-Za-z]/g,'');
+  $('fluareas').innerHTML=(j.coast_areas||[]).slice(0,3).map(a=>{
+    const f=a.influenza||{}, c=a.covid_19||{}, r=a.rsv||{};
+    return `<div class="ncard fluarea"><div class="a">${nEsc(a.area||'')}<div style="font-size:18px;color:#9fc2e8;letter-spacing:1.5px;font-weight:800">CDC HEALTH SERVICE AREA</div></div>`+
+      `<div class="pct ${lvl(f.cdc_level)}">${f.percent_of_ed_visits!=null?f.percent_of_ed_visits.toFixed(1):'—'}<small>%</small></div>`+
+      `<div><span class="nchip">FLU · ${nEsc(String(f.cdc_level||'').toUpperCase())}</span><div style="font-size:22px;color:#cfe2f5;margin-top:6px">CDC trend: <b style="color:#fff">${nEsc(f.cdc_trend||'')}</b></div></div>`+
+      `<div class="fluspark">${fluSpark(a.history_percent_of_ed_visits)}</div>`+
+      `<div style="font-size:18px;color:#9fc2e8;letter-spacing:1px">FLU SHARE OF ER VISITS, LAST ${(a.history_percent_of_ed_visits||[]).length} WEEKS</div>`+
+      `<div class="flusmall">COVID-19 <b>${c.percent_of_ed_visits!=null?c.percent_of_ed_visits.toFixed(2)+'%':'—'}</b> · ${nEsc(c.cdc_level||'')}<br>RSV <b>${r.percent_of_ed_visits!=null?r.percent_of_ed_visits.toFixed(2)+'%':'—'}</b> · ${nEsc(r.cdc_level||'')}</div></div>`;
+  }).join('');
+  const ms=(j.mississippi||{}).influenza||{}, ari=j.acute_respiratory_illness;
+  let strip=`Mississippi overall: flu <b style="color:#fff">${ms.percent_of_ed_visits!=null?ms.percent_of_ed_visits.toFixed(1)+'%':'—'}</b> of ER visits · ${nEsc(ms.cdc_level||'')} · CDC trend ${nEsc(ms.cdc_trend||'')} (week ending ${nEsc(plainDate(j.week_end))})`;
+  if(ari&&ari.levels&&ari.levels.Mississippi){
+    const m=ari.levels.Mississippi;
+    strip+=`<br>All acute respiratory illness in Mississippi: <b style="color:#fff">${nEsc(m.cdc_level||'')}</b> — ${m.percent_of_ed_visits_ari!=null?m.percent_of_ed_visits_ari.toFixed(1)+'%':'—'} of ER visits (its own CDC file, week ending ${nEsc(plainDate(ari.week_end))})`;
+  }
+  $('flustrip').innerHTML=strip;
+  $('flufoot').textContent='Percents are the share of emergency-room visits for that illness that week — not case counts, not the share of people sick. Counties in one CDC area share one number.  •  CDC National Syndromic Surveillance Program.';
+}
+async function loadFlu(){
+  try{ fluData=await nFetch('respiratory.json');
+    fluOk=!fluData.stale&&dateAgeDays(fluData.week_end)<=21&&(fluData.coast_areas||[]).length>0;
+    if(fluOk) renderFlu();
+  }catch(e){ fluOk=false; }
+}
+
+/* ---- EARTHQUAKES & SPACE WEATHER — quakespace.json (USGS + NOAA
+   SWPC). "No quakes" is a real answer; a published depth of 0 is a
+   placeholder and never airs; the aurora percent at Gulfport is
+   NOAA's own model cell, 0% almost always, said plainly. Kept far
+   from Sky Watch in the rotation (both carry Kp). ---- */
+let qsData=null;
+function qsQuakeLine(q,label){
+  if(!q) return '';
+  return `<div class="qsrow"><span style="color:#9fc2e8;font-size:19px;letter-spacing:1.5px;font-weight:800">${label}</span><br>`+
+    `<b>M ${q.magnitude}</b> — ${nEsc(q.place||'')}<br>${nEsc(q.when_display||'')}`+
+    (q.distance_from_gulfport_mi!=null?` · ${q.distance_from_gulfport_mi} mi ${nEsc(q.direction_from_gulfport||'')} of Gulfport`:'')+
+    (q.depth_mi>0?` · ${q.depth_mi} mi deep`:'')+
+    (q.felt_reports?` · ${q.felt_reports} felt reports`:'')+'</div>';
+}
+function renderQuakeSpace(){
+  const j=qsData, eq=j.earthquakes||{}, sw=j.space_weather||{};
+  const recent=eq.most_recent_within_250_mi, n=eq.count_last_30_days_within_250_mi||0;
+  let left='<div class="nlab">🌎 EARTHQUAKES — WITHIN 250 MILES OF GULFPORT</div>';
+  if(n>0&&recent){
+    left+=`<div class="qsmag">${recent.magnitude} <small>MAGNITUDE</small></div>`+
+      `<div class="nbig">${nEsc(recent.place||'')}</div>`+
+      `<div class="nbody">${nEsc(recent.when_display||'')} · ${recent.distance_from_gulfport_mi} mi ${nEsc(recent.direction_from_gulfport||'')} of Gulfport`+
+      (recent.depth_mi>0?` · ${recent.depth_mi} mi deep`:'')+(recent.felt_reports?` · ${recent.felt_reports} felt reports`:'')+'</div>'+
+      `<div class="nbody"><b style="color:#fff">${n}</b> USGS-cataloged quake${n===1?'':'s'} within 250 miles in the last 30 days.</div>`;
+  } else {
+    left+=`<div class="qsmag" style="color:#7ef0c1">0 <small>IN 30 DAYS</small></div>`+
+      `<div class="nbody">No USGS-cataloged earthquakes within 250 miles of Gulfport in the last 30 days — one of the quietest seismic corners of the country.</div>`;
+  }
+  left+=qsQuakeLine(eq.most_recent_within_100_mi,'CLOSEST IN — MOST RECENT WITHIN 100 MILES')+
+        qsQuakeLine(eq.largest_within_250_mi_last_10_years,'LARGEST WITHIN 250 MILES, LAST 10 YEARS');
+  $('qsquake').innerHTML=left;
+  const kp=sw.kp_now, ov=sw.ovation_aurora||{}, sc=sw.noaa_scales||{}, cur=sc.current||{};
+  const scaleTxt=k=>{ const s=cur[k]||{}; return (s.scale>0)?k+s.scale+' '+nEsc(s.text||''):'none'; };
+  $('qsspace').innerHTML='<div class="nlab">🌌 SPACE WEATHER — NOAA</div>'+
+    `<div style="display:flex;align-items:baseline;gap:18px"><div class="qsmag" style="color:#fff">${kp!=null?(Math.round(kp*10)/10):'—'}</div>`+
+    `<div class="nbody">planetary <b style="color:#fff">Kp</b> right now<br><span style="color:#9fc2e8;font-size:21px">0 = quiet · 5 = geomagnetic storm · 9 = severe</span></div></div>`+
+    `<div class="qskp">${[1,2,3,4,5,6,7,8,9].map(i=>`<i style="${kp!=null&&i<=Math.round(kp)?'background:'+(i>=7?'#ef4444':i>=5?'#f97316':'#34d399'):''}"></i>`).join('')}</div>`+
+    `<div class="nbody">Forecast peak: ${(sw.kp_forecast_daily_max||[]).map(f=>nEsc(new Date(f.date_local+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'}))+' <b style="color:#fff">Kp '+(Math.round(f.max_kp*10)/10)+'</b>').join(' · ')}</div>`+
+    `<div class="qsrow"><b>Aurora chance at Gulfport right now: ${ov.percent_at_gulfport_now!=null?ov.percent_at_gulfport_now+'%':'—'}</b> (NOAA OVATION model, next half hour — not a tonight forecast).<br>${nEsc(sw.aurora_note||'')}</div>`+
+    `<div class="qsrow">NOAA scales now — radio blackouts <b>${scaleTxt('R')}</b> · solar radiation <b>${scaleTxt('S')}</b> · geomagnetic <b>${scaleTxt('G')}</b>`+
+    (sw.solar_flare?`<br>Latest solar flare <b>${nEsc(sw.solar_flare.latest_flare_class||'')}</b>, peaked ${nEsc(sw.solar_flare.peak_display||'')} <span style="color:#9fc2e8">(classes run A · B · C · M · X)</span>`:'')+'</div>';
+  $('qsfoot').textContent=(eq.note||'')+'  •  '+(j.sources||'USGS · NOAA Space Weather Prediction Center')+'.';
+}
+async function loadQuakeSpace(){
+  try{ qsData=await nFetch('quakespace.json');
+    quakespaceOk=!!qsData.earthquakes&&stampAgeH(qsData.generated)<=12;
+    if(quakespaceOk) renderQuakeSpace();
+  }catch(e){ quakespaceOk=false; }
+}
+
+/* ---- CITY MEETINGS — meetings.json (official city calendars and
+   dated agenda posts only). Cities only in the title — county feeds
+   are mostly blocked, so no county promise. Times exactly as
+   published (Pass Christian's 5:57 PM stays 5:57 PM); canceled
+   meetings keep their row with a badge. Pages at the house
+   6.5s-a-page pattern, clean cuts. Gate: ≥1 upcoming, ≤48h old. ---- */
+let mtgData=null, mtgPageCount=1, mtgTimer=null;
+function mtgUpcoming(){
+  if(!mtgData||!Array.isArray(mtgData.meetings)) return [];
+  const today=nToday();
+  return mtgData.meetings.filter(m=>m&&m.date>=today&&!channelBlocked(m))
+    .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(clockMin(a.time)||9999)-(clockMin(b.time)||9999));
+}
+function renderMeetings(){
+  const ms=mtgUpcoming(); if(!ms.length){ meetingsOk=false; return; }
+  const PER=6, pages=[];
+  for(let i=0;i<ms.length;i+=PER) pages.push(ms.slice(i,i+PER));
+  mtgPageCount=pages.length;
+  $('mtgpages').innerHTML=pages.map((pg,pi)=>{
+    let h='', lastDay='';
+    pg.forEach(m=>{
+      if(m.date!==lastDay){ lastDay=m.date;
+        h+=`<div class="mtgday">${nEsc(nDayLabel(m.date).toUpperCase())}${m.date===nToday()?' · TODAY':''}</div>`; }
+      h+=`<div class="mtgrow"><div class="mtgtime ${m.time?'':'none'}">${nEsc(m.time||'TIME TBA')}</div>`+
+        `<div class="m"><b>${nEsc(m.body||m.name||'')}${m.canceled?' <span class="nchip bad">CANCELED</span>':''}</b>`+
+        `<span>${nEsc(m.location||m.name||'')}</span></div>`+
+        `<div class="mtgcity">${nEsc(String(m.city||'').toUpperCase())}</div></div>`;
+    });
+    return `<div class="mtgpage ${pi===0?'on':''}">${h}</div>`;
+  }).join('');
+  $('mtgfoot').textContent='From official city calendars · times as published'+
+    (mtgPageCount>1?'  •  page 1 of '+mtgPageCount:'')+
+    '.  Some cities publish no dated calendar feed, so a missing city is not a missing meeting — check your city hall.';
+}
+function meetingsEnter(){
+  playEnter('scene-meetings'); renderMeetings();
+  if(mtgTimer){ clearInterval(mtgTimer); mtgTimer=null; }
+  if(mtgPageCount>1){ let i=0;
+    mtgTimer=setInterval(()=>{ const pgs=document.querySelectorAll('#mtgpages .mtgpage');
+      if(!pgs.length||!$('scene-meetings').classList.contains('on')) return;
+      i=Math.min(i+1,pgs.length-1);
+      pgs.forEach((p,k)=>p.classList.toggle('on',k===i));
+      $('mtgfoot').textContent=$('mtgfoot').textContent.replace(/page \d+ of/,'page '+(i+1)+' of');
+    },6500); }
+}
+function meetingsLeave(){ if(mtgTimer){ clearInterval(mtgTimer); mtgTimer=null; } }
+async function loadMeetings(){
+  try{ mtgData=await nFetch('meetings.json');
+    meetingsOk=mtgUpcoming().length>0&&stampAgeH(mtgData.updated)<=48;
+    if(meetingsOk) renderMeetings();
+  }catch(e){ meetingsOk=false; }
+}
+loadLaunches(); loadIss(); loadCrawfish(); loadKingCake(); loadWaterTemp();
+loadDrought(); loadFlu(); loadQuakeSpace(); loadMeetings();
+setInterval(()=>{ loadLaunches(); loadIss(); loadCrawfish(); loadKingCake();
+  loadWaterTemp(); loadDrought(); loadFlu(); loadQuakeSpace(); loadMeetings(); }, 1800000);
 </script>
 </body>
 </html>

@@ -1,0 +1,307 @@
+{
+ "generated": "2026-12-11T00:39:48-06:00",
+ "source": "CDC National Syndromic Surveillance Program (NSSP)",
+ "source_url": "https://www.cdc.gov/respiratory-viruses/data/",
+ "datasets": {
+  "nssp_ed_trajectories": "data.cdc.gov/rdmq-nq56",
+  "ari_activity_by_state": "data.cdc.gov/f3zz-zga5"
+ },
+ "week_end": "2026-12-05",
+ "days_since_week_end": 6,
+ "stale": false,
+ "note": "Percent of emergency-department visits for each illness that week \u2014 not case counts and not the share of people sick. Levels and trends are CDC's published labels. Coast figures are CDC Health Service Areas, so counties in one area share one number.",
+ "mississippi": {
+  "influenza": {
+   "percent_of_ed_visits": 4.99,
+   "cdc_level": "Moderate",
+   "cdc_trend": "Increasing"
+  },
+  "covid_19": {
+   "percent_of_ed_visits": 1.45,
+   "cdc_level": "Moderate",
+   "cdc_trend": "Increasing"
+  },
+  "rsv": {
+   "percent_of_ed_visits": 0.33,
+   "cdc_level": "Low",
+   "cdc_trend": "Increasing"
+  },
+  "history_percent_of_ed_visits": [
+   {
+    "week_end": "2026-10-31",
+    "influenza": 2.33,
+    "covid_19": 0.6,
+    "rsv": 0.19
+   },
+   {
+    "week_end": "2026-11-07",
+    "influenza": 3.25,
+    "covid_19": 0.75,
+    "rsv": 0.19
+   },
+   {
+    "week_end": "2026-11-14",
+    "influenza": 4.33,
+    "covid_19": 0.82,
+    "rsv": 0.28
+   },
+   {
+    "week_end": "2026-11-21",
+    "influenza": 5.69,
+    "covid_19": 1.04,
+    "rsv": 0.31
+   },
+   {
+    "week_end": "2026-11-28",
+    "influenza": 7.25,
+    "covid_19": 1.45,
+    "rsv": 0.37
+   },
+   {
+    "week_end": "2026-12-05",
+    "influenza": 4.99,
+    "covid_19": 1.45,
+    "rsv": 0.33
+   }
+  ]
+ },
+ "coast_areas": [
+  {
+   "area": "Pearl River",
+   "counties": [
+    "Pearl River"
+   ],
+   "cdc_health_service_area": "Pearl River, MS",
+   "influenza": {
+    "percent_of_ed_visits": 9.14,
+    "cdc_level": "Very High",
+    "cdc_trend": "No Change"
+   },
+   "covid_19": {
+    "percent_of_ed_visits": 1.17,
+    "cdc_level": "Low",
+    "cdc_trend": "No Change"
+   },
+   "rsv": {
+    "percent_of_ed_visits": 0.34,
+    "cdc_level": "Low",
+    "cdc_trend": "No Change"
+   },
+   "history_percent_of_ed_visits": [
+    {
+     "week_end": "2026-10-31",
+     "influenza": 1.33,
+     "covid_19": 0.31,
+     "rsv": 0.2
+    },
+    {
+     "week_end": "2026-11-07",
+     "influenza": 2.89,
+     "covid_19": 0.67,
+     "rsv": 0.19
+    },
+    {
+     "week_end": "2026-11-14",
+     "influenza": 4.99,
+     "covid_19": 1.02,
+     "rsv": 0.09
+    },
+    {
+     "week_end": "2026-11-21",
+     "influenza": 10.12,
+     "covid_19": 0.49,
+     "rsv": 0.16
+    },
+    {
+     "week_end": "2026-11-28",
+     "influenza": 10.88,
+     "covid_19": 0.7,
+     "rsv": 0.53
+    },
+    {
+     "week_end": "2026-12-05",
+     "influenza": 9.14,
+     "covid_19": 1.17,
+     "rsv": 0.34
+    }
+   ]
+  },
+  {
+   "area": "Hancock \u00b7 Harrison \u00b7 Stone",
+   "counties": [
+    "Hancock",
+    "Harrison",
+    "Stone"
+   ],
+   "cdc_health_service_area": "Harrison (Biloxi), MS - Hancock, MS",
+   "influenza": {
+    "percent_of_ed_visits": 3.49,
+    "cdc_level": "Moderate",
+    "cdc_trend": "No Change"
+   },
+   "covid_19": {
+    "percent_of_ed_visits": 0.82,
+    "cdc_level": "Low",
+    "cdc_trend": "Increasing"
+   },
+   "rsv": {
+    "percent_of_ed_visits": 0.37,
+    "cdc_level": "Low",
+    "cdc_trend": "No Change"
+   },
+   "history_percent_of_ed_visits": [
+    {
+     "week_end": "2026-10-31",
+     "influenza": 2.53,
+     "covid_19": 0.55,
+     "rsv": 0.2
+    },
+    {
+     "week_end": "2026-11-07",
+     "influenza": 3.58,
+     "covid_19": 0.42,
+     "rsv": 0.42
+    },
+    {
+     "week_end": "2026-11-14",
+     "influenza": 3.98,
+     "covid_19": 0.61,
+     "rsv": 0.5
+    },
+    {
+     "week_end": "2026-11-21",
+     "influenza": 3.74,
+     "covid_19": 0.38,
+     "rsv": 0.38
+    },
+    {
+     "week_end": "2026-11-28",
+     "influenza": 5.03,
+     "covid_19": 1.22,
+     "rsv": 0.61
+    },
+    {
+     "week_end": "2026-12-05",
+     "influenza": 3.49,
+     "covid_19": 0.82,
+     "rsv": 0.37
+    }
+   ]
+  },
+  {
+   "area": "George \u00b7 Jackson",
+   "counties": [
+    "George",
+    "Jackson"
+   ],
+   "cdc_health_service_area": "Jackson (Pascagoula), MS - George, MS",
+   "influenza": {
+    "percent_of_ed_visits": 4.99,
+    "cdc_level": "Moderate",
+    "cdc_trend": "No Change"
+   },
+   "covid_19": {
+    "percent_of_ed_visits": 1.28,
+    "cdc_level": "Low",
+    "cdc_trend": "Increasing"
+   },
+   "rsv": {
+    "percent_of_ed_visits": 0.19,
+    "cdc_level": "Low",
+    "cdc_trend": "No Change"
+   },
+   "history_percent_of_ed_visits": [
+    {
+     "week_end": "2026-10-31",
+     "influenza": 2.21,
+     "covid_19": 0.61,
+     "rsv": 0.19
+    },
+    {
+     "week_end": "2026-11-07",
+     "influenza": 2.68,
+     "covid_19": 0.92,
+     "rsv": 0.28
+    },
+    {
+     "week_end": "2026-11-14",
+     "influenza": 4.2,
+     "covid_19": 0.68,
+     "rsv": 0.43
+    },
+    {
+     "week_end": "2026-11-21",
+     "influenza": 5.17,
+     "covid_19": 1.02,
+     "rsv": 0.23
+    },
+    {
+     "week_end": "2026-11-28",
+     "influenza": 8.09,
+     "covid_19": 1.69,
+     "rsv": 0.1
+    },
+    {
+     "week_end": "2026-12-05",
+     "influenza": 4.99,
+     "covid_19": 1.28,
+     "rsv": 0.19
+    }
+   ]
+  }
+ ],
+ "acute_respiratory_illness": {
+  "week_end": "2026-11-28",
+  "levels": {
+   "Louisiana": {
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 16.31
+   },
+   "Mississippi": {
+    "cdc_level": "High",
+    "percent_of_ed_visits_ari": 21.32
+   },
+   "Alabama": {
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 22.54
+   },
+   "United States": {
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 15.83
+   }
+  },
+  "mississippi_history": [
+   {
+    "week_end": "2026-10-24",
+    "cdc_level": "Low",
+    "percent_of_ed_visits_ari": 12.19
+   },
+   {
+    "week_end": "2026-10-31",
+    "cdc_level": "Low",
+    "percent_of_ed_visits_ari": 13.93
+   },
+   {
+    "week_end": "2026-11-07",
+    "cdc_level": "Low",
+    "percent_of_ed_visits_ari": 15.5
+   },
+   {
+    "week_end": "2026-11-14",
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 18.47
+   },
+   {
+    "week_end": "2026-11-21",
+    "cdc_level": "High",
+    "percent_of_ed_visits_ari": 19.9
+   },
+   {
+    "week_end": "2026-11-28",
+    "cdc_level": "High",
+    "percent_of_ed_visits_ari": 21.32
+   }
+  ],
+  "definition": "Acute respiratory illness: emergency-department visits for respiratory illnesses from the common cold to flu, RSV and COVID-19 (CDC)."
+ }
+}

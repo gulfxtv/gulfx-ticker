@@ -1,0 +1,115 @@
+{
+ "updated": "2026-12-11T00:40:32.502836-06:00",
+ "window_days": 14,
+ "window": [
+  "2026-12-11",
+  "2026-12-25"
+ ],
+ "note": "Official government calendars and dated agenda posts only; no schedule-rule dates inferred. Times exactly as published.",
+ "sources": {
+  "Gulfport": "ok, 1 in window",
+  "Biloxi": "ok, 2 in window",
+  "Ocean Springs": "FAILED (Remote end closed connection without response); kept 0 previous",
+  "Gautier": "ok, 1 in window",
+  "Pascagoula": "ok, 1 in window",
+  "Pearl River County": "ok, 0 in window",
+  "Picayune": "FAILED (Remote end closed connection without response); kept 0 previous",
+  "Pass Christian": "ok, 1 in window",
+  "D'Iberville": "ok, 0 in window",
+  "Long Beach": "ok, 0 in window"
+ },
+ "blocked_not_evaded": [
+  "Bay St. Louis (connection closed)",
+  "Waveland (403)",
+  "Harrison County (403)",
+  "Hancock County (403)",
+  "Jackson County (connection closed)",
+  "George County (connection closed)"
+ ],
+ "no_dated_feed": [
+  "Diamondhead (schedule rule + Municode agendas, no dated feed used)",
+  "Moss Point (agenda PDFs only)",
+  "Stone County (no calendar)",
+  "Poplarville / Wiggins / Lucedale (not probed)"
+ ],
+ "meetings": [
+  {
+   "name": "City Council Meeting",
+   "body": "City Council",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "date": "2026-12-15",
+   "time": "1:30 PM",
+   "location": "Council Chambers, 2nd floor of City Hall",
+   "canceled": false,
+   "basis": "dated_agenda_post",
+   "source": "Biloxi",
+   "url": "https://biloxi.ms.us/city-city-council-regular-meeting-agenda-for-tuesday-december-15-2026/"
+  },
+  {
+   "name": "Board of Aldermen Meeting",
+   "body": "Board of Aldermen",
+   "city": "Pass Christian",
+   "county": "Harrison",
+   "date": "2026-12-15",
+   "time": "5:57 PM",
+   "location": "Pass Christian City Hall, 200 West Scenic Drive",
+   "canceled": false,
+   "basis": "dated_calendar",
+   "source": "Pass Christian",
+   "url": "https://pass-christian.com/event/board-of-aldermen-meeting-12-15-26/"
+  },
+  {
+   "name": "City Council Meeting",
+   "body": "City Council",
+   "city": "Pascagoula",
+   "county": "Jackson",
+   "date": "2026-12-15",
+   "time": "6:00 PM",
+   "location": "Pascagoula Senior Center 1912 Live Oak Avenue Pascagoula MS 39567",
+   "canceled": false,
+   "basis": "dated_calendar",
+   "source": "Pascagoula",
+   "url": ""
+  },
+  {
+   "name": "Gautier City Council Meeting",
+   "body": "City Council",
+   "city": "Gautier",
+   "county": "Jackson",
+   "date": "2026-12-15",
+   "time": "6:30 PM",
+   "location": "",
+   "canceled": false,
+   "basis": "dated_calendar",
+   "source": "Gautier",
+   "url": ""
+  },
+  {
+   "name": "Planning Commission Meeting",
+   "body": "Planning Commission",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "date": "2026-12-17",
+   "time": "2:00 PM",
+   "location": "Community Development Auditorium",
+   "canceled": false,
+   "basis": "dated_agenda_post",
+   "source": "Biloxi",
+   "url": "https://biloxi.ms.us/preliminary-planning-commission-agenda-thursday-december-17-2026/"
+  },
+  {
+   "name": "City Council Meeting",
+   "body": "City Council",
+   "city": "Gulfport",
+   "county": "Harrison",
+   "date": "2026-12-22",
+   "time": "1:30 PM",
+   "location": "City Hall",
+   "canceled": false,
+   "basis": "dated_calendar",
+   "source": "Gulfport",
+   "url": ""
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "generated": "2026-12-11T00:40:10-06:00",
+ "sources": "USGS Earthquake Hazards Program \u00b7 NOAA Space Weather Prediction Center",
+ "earthquakes": {
+  "center": "Gulfport, MS",
+  "radius_mi": 250,
+  "window_days": 30,
+  "count_last_30_days_within_250_mi": 1,
+  "recent": [
+   {
+    "magnitude": 3.4,
+    "place": "Isola, Mississippi",
+    "place_as_published": "0 km S of Isola, Mississippi",
+    "when_local": "2026-11-23T00:47:17-06:00",
+    "when_display": "Nov 23, 2026 \u00b7 12:47 AM CST",
+    "days_ago": 18,
+    "distance_from_gulfport_mi": 218,
+    "direction_from_gulfport": "NNW",
+    "depth_km": 13.17,
+    "depth_mi": 8.2,
+    "felt_reports": 46,
+    "lat": 33.2566666666667,
+    "lon": -90.5925,
+    "usgs_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nm60629111"
+   }
+  ],
+  "most_recent_within_250_mi": {
+   "magnitude": 3.4,
+   "place": "Isola, Mississippi",
+   "place_as_published": "0 km S of Isola, Mississippi",
+   "when_local": "2026-11-23T00:47:17-06:00",
+   "when_display": "Nov 23, 2026 \u00b7 12:47 AM CST",
+   "days_ago": 18,
+   "distance_from_gulfport_mi": 218,
+   "direction_from_gulfport": "NNW",
+   "depth_km": 13.17,
+   "depth_mi": 8.2,
+   "felt_reports": 46,
+   "lat": 33.2566666666667,
+   "lon": -90.5925,
+   "usgs_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nm60629111"
+  },
+  "most_recent_within_100_mi": {
+   "magnitude": 2.14,
+   "place": "2 mi ESE of Collins, Mississippi",
+   "place_as_published": "3 km ESE of Collins, Mississippi",
+   "when_local": "2021-01-20T01:33:51-06:00",
+   "when_display": "Jan 20, 2021 \u00b7 1:33 AM CST",
+   "days_ago": 2151,
+   "distance_from_gulfport_mi": 91,
+   "direction_from_gulfport": "NNW",
+   "depth_km": 0,
+   "depth_mi": 0.0,
+   "felt_reports": 8,
+   "lat": 31.638,
+   "lon": -89.5161667,
+   "usgs_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nm60120628"
+  },
+  "largest_within_250_mi_last_10_years": {
+   "magnitude": 4.6,
+   "place": "105 mi SSE of Venice, Louisiana",
+   "place_as_published": "169 km SSE of Venice, Louisiana",
+   "when_local": "2018-05-06T11:47:09-05:00",
+   "when_display": "May 6, 2018 \u00b7 11:47 AM CDT",
+   "days_ago": 3141,
+   "distance_from_gulfport_mi": 174,
+   "direction_from_gulfport": "S",
+   "depth_km": 10,
+   "depth_mi": 6.2,
+   "felt_reports": 78,
+   "lat": 27.871,
+   "lon": -88.6778,
+   "usgs_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us1000dzed"
+  },
+  "notable_now": false,
+  "note": "USGS-cataloged earthquakes only \u2014 quarry blasts excluded, and very small Gulf quakes may never be cataloged. This is one of the quietest seismic corners of the country."
+ },
+ "space_weather": {
+  "kp_now": 2.0,
+  "kp_period_start_utc": "2026-12-11T03:00:00",
+  "kp_forecast_daily_max": [
+   {
+    "date_local": "2026-12-11",
+    "max_kp": 1.67
+   },
+   {
+    "date_local": "2026-12-12",
+    "max_kp": 1.67
+   },
+   {
+    "date_local": "2026-12-13",
+    "max_kp": 3.67
+   }
+  ],
+  "kp_peak_forecast": 3.67,
+  "geomagnetic_storm": false,
+  "aurora_possible_here": false,
+  "aurora_note": "No aurora expected on the Mississippi Gulf Coast \u2014 visibility here generally needs Kp 7 or higher.",
+  "noaa_scales": {
+   "as_of_utc": "2026-12-11T06:38:00Z",
+   "current": {
+    "R": {
+     "scale": 0,
+     "text": "none"
+    },
+    "S": {
+     "scale": 0,
+     "text": "none"
+    },
+    "G": {
+     "scale": 0,
+     "text": "none"
+    }
+   },
+   "labels": {
+    "R": "Radio blackouts",
+    "S": "Solar radiation storms",
+    "G": "Geomagnetic storms"
+   },
+   "today_forecast": {
+    "date_utc": "2026-12-11",
+    "minor_radio_blackout_probability_pct": 15,
+    "major_radio_blackout_probability_pct": 1,
+    "solar_radiation_storm_probability_pct": 1,
+    "geomagnetic": {
+     "scale": 0,
+     "text": "none"
+    }
+   }
+  },
+  "ovation_aurora": {
+   "percent_at_gulfport_now": 0,
+   "grid_cell": "271E, 30N (nearest NOAA OVATION cell to Gulfport)",
+   "observation_time_utc": "2026-12-11T06:32:00Z",
+   "forecast_time_utc": "2026-12-11T07:40:00Z",
+   "note": "NOAA OVATION model probability of visible aurora for the next half hour or so \u2014 not a tonight forecast."
+  },
+  "solar_flare": {
+   "latest_flare_class": "B7.9",
+   "peak_local": "2026-12-10T20:34:00-06:00",
+   "peak_display": "Dec 10 \u00b7 8:34 PM CST",
+   "current_xray_class": "B5.4",
+   "note": "Flare classes run A \u00b7 B \u00b7 C \u00b7 M \u00b7 X, each 10x the last."
+  }
+ }
+}

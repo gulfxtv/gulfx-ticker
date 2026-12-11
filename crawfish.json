@@ -1,0 +1,27 @@
+{
+ "scene": "crawfish",
+ "updated_local": "2026-12-11 00:39 CST",
+ "date": "2026-12-11",
+ "phase": "early",
+ "headline": "Early season — permanent ponds only, supply limited. Rotational ponds don't begin until January.",
+ "season": {
+  "available": "November through July (sometimes earlier/later), supply limited at both ends",
+  "permanent_ponds": "Harvest begins November, peaks April, completed by end of May",
+  "rotational_ponds": "Harvest begins January, peaks April, continues into July",
+  "peak_month": "April",
+  "source": "LSU AgCenter, Evolution of the Louisiana Crawfish Industry (10 years of harvest data)",
+  "source_url": "https://www.lsuagcenter.com/profiles/lbenedict/articles/page1461854217505",
+  "verified_date": "2026-12-11",
+  "probe_status": "unreachable this run; timing as verified 2026-12-11 (RemoteDisconnected)"
+ },
+ "prices": [],
+ "price_status": "No current crawfish price is published in text on a checked Coast seller's own website, and LSU AgCenter/USDA publish no weekly retail price. Early-season prices move fast — call your market.",
+ "sellers_checked": [
+  "Desporte Seafood"
+ ],
+ "gate": {
+  "show": true,
+  "rule": "Show Nov-Jul. Aug-Oct hide (off_season). Never show a price unless prices[] is non-empty; show seller + as_of with it."
+ },
+ "excluded": "The Crawfish App averages (proprietary competitor data, not scraped); Facebook image-graphic prices (cannot be re-verified by this updater, would go stale)."
+}
