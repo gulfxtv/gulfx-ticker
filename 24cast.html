@@ -5845,12 +5845,34 @@ function eventUseful(e){
   return m >= (now.getHours()*60+now.getMinutes())-60; /* finished today is not "happening" */
 }
 function eventSort(a,b){ return a.date<b.date?-1:a.date>b.date?1:((clockMin(a.time)??9999)-(clockMin(b.time)??9999)); }
+/* Dec 10, 2026: events.json now merges city + venue calendars with
+   Facebook (150+ events), so "7 soonest" meant this morning only.
+   Round-robin across the next five days instead, one card per
+   city/venue source per day (Facebook is many organizers, exempt),
+   then relax the source cap if the board would come up short. */
+function eventPick(evs,n){
+  const byDay={}; evs.forEach(e=>{ (byDay[e.date]=byDay[e.date]||[]).push(e); });
+  const dates=Object.keys(byDay).sort().slice(0,5);
+  const shown=[], usedSrc=new Set(), taken=new Set();
+  const take=(relax)=>{
+    let progressed=true;
+    while(shown.length<n && progressed){ progressed=false;
+      for(const d of dates){ if(shown.length>=n) break;
+        const e=(byDay[d]||[]).find(x=>!taken.has(x) &&
+          (relax || x.submitter==='Facebook' || !usedSrc.has(d+'|'+x.submitter)));
+        if(e){ shown.push(e); taken.add(e); usedSrc.add(d+'|'+e.submitter); progressed=true; }
+      }
+    }
+  };
+  take(false); if(shown.length<n) take(true);
+  return shown.sort(eventSort);
+}
 async function loadHappenings(){
   let evs=[];
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=(Array.isArray(ej)?ej:[]).filter(eventUseful).sort(eventSort).slice(0,7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
+    evs=eventPick((Array.isArray(ej)?ej:[]).filter(eventUseful).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
   /* cards are built as a pool, then split across two crossfading
      pages with breathing room (Luke, Dec 9): events spread over
      both pages; the cruise card is spliced mid-pool and the lights
