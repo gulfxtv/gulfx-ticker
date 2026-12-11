@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T13:46:53.829753+00:00",
+ "updated": "2026-12-11T14:16:15.344131+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,18 +35,38 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 10 in 6h window"
+   "note": "30 items in feed, 13 in 6h window"
   }
  },
  "items": [
   {
-   "title": "GUILTY: Gulfport man sentenced for shooting and killing his wife, her friend",
+   "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:46:56+00:00",
+   "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
+   "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "OYO Hotel owner granted new trial for code violations",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-11T14:00:00+00:00",
+   "summary": "Environmental court Judge Jeffery Reynolds on Tuesday found property co-owner Jeff Dickinson guilty of four code violations. But Dickinson has since retained an attorney and been granted a retrial for his alleged misdeeds.",
+   "url": "https://mississippitoday.org/2026/12/11/oyo-hotel-owner-retrial/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Soaking rain expected along Gulf Coast this weekend",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-11T12:45:15+00:00",
-   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
-   "url": "https://www.wlox.com/2026/12/11/guilty-gulfport-man-sentenced-shooting-killing-his-wife-her-friend/",
-   "breaking": true,
+   "published": "2026-12-11T13:48:16+00:00",
+   "summary": "Weekend plans may need some flexibility as rain moves in.",
+   "url": "https://www.wlox.com/2026/12/11/soaking-rain-expected-along-gulf-coast-this-weekend/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -56,6 +76,16 @@
    "published": "2026-12-11T13:24:58+00:00",
    "summary": "A chilly start gives way to a sunny Friday, but weekend plans may need some flexibility as rain moves in.",
    "url": "https://www.wlox.com/2026/12/11/sunshine-friday-soaking-rain-this-weekend-what-expect-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "GUILTY: Gulfport man sentenced for shooting and killing his wife, her friend",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T12:45:15+00:00",
+   "summary": "Christopher Antoine Davis was sentenced to two consecutive life sentences plus 10 years after a Harrison County jury found him guilty on all counts in the killings of his wife, Elena Davis, and her friend, Koritnik Graves.",
+   "url": "https://www.wlox.com/2026/12/11/guilty-gulfport-man-sentenced-shooting-killing-his-wife-her-friend/",
    "breaking": false,
    "marked": false
   },
@@ -100,10 +130,50 @@
    "marked": false
   },
   {
+   "title": "Thune says Senate will vote on House bill to avoid shutdown",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:13:51+00:00",
+   "summary": "Senate Majority Leader John Thune said the chamber plans to move forward with a House-passed measure to keep the government funded.",
+   "url": "https://www.cbsnews.com/news/government-shutdown-thune-senate-house-bill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "How Republicans, Democrats plan to avert a government shutdown by the end of today",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T14:07:39+00:00",
+   "summary": "Congress is grappling with potential solutions as government funding is set to expire at 12 a.m. on Dec. 12. Sources Say News' Juliegrace Brufke joins with more details.",
+   "url": "https://www.cbsnews.com/video/how-republicans-democrats-plan-to-avert-a-government-shutdown-by-the-end-of-today/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Indonesia elects new vice president as authorities probe alleged plot",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T13:55:39+00:00",
+   "summary": "This move is part of a broader realignment as Prabowo seeks to consolidate power. Several senior Widodo allies are being investigated for allegedly spying on Prabowo's calls.",
+   "url": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Lawmakers slam Jensen Huang after he testifies again: \"Stunning lack of either awareness or care\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T13:55:01+00:00",
+   "summary": "Nvidia CEO Jensen Huang faced members of the House Intelligence Committee in a classified hearing. Barron's editor, Emily Russell, joins with more on the reactions to his latest remarks.",
+   "url": "https://www.cbsnews.com/video/lawmakers-slam-jensen-huang-after-he-testifies-again-stunning-lack-of-either-a-awareness-or-care/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Harry, Meghan among millions apparently caught up in passport hack",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T13:33:28+00:00",
+   "published": "2026-12-11T13:33:00+00:00",
    "summary": "A self-described ethical hacker says he has published the passports of celebrities, world leaders and public figures, including OpenAI chief Sam Altman and Prince Harry and his wife Meghan.",
    "url": "https://www.cbsnews.com/news/passport-hack-harry-world-leaders-nigeria/",
    "breaking": false,
@@ -143,7 +213,7 @@
    "title": "Does debt relief hurt your credit? Here's the damage \u2014 and when it fades.",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T13:21:47+00:00",
+   "published": "2026-12-11T13:21:00+00:00",
    "summary": "Can debt relief negatively impact your credit score? Here's what borrowers should know before getting started.",
    "url": "https://www.cbsnews.com/news/does-debt-relief-hurt-your-credit/",
    "breaking": false,
@@ -210,16 +280,6 @@
    "marked": false
   },
   {
-   "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T11:10:00+00:00",
-   "summary": "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
-   "url": "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "A Round w/ Fisher Stevens: Justin Timberlake & Viral Lobster Salad | Straight Up with Vlad and Kelly",
    "source": "CBS News",
    "scope": "national",
@@ -250,12 +310,12 @@
    "marked": false
   },
   {
-   "title": "Trump administration turns to AI to screen civil rights complaints",
+   "title": "Hundreds of immigrants join in detention center hunger strikes",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
+   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
    "breaking": false,
    "marked": false
   },
@@ -270,32 +330,22 @@
    "marked": false
   },
   {
+   "title": "Trump administration turns to AI to screen civil rights complaints",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T10:00:00+00:00",
+   "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6058153/education-civil-rights-artificial-intelligence",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Fill in the blank in the quiz: Princess Diana's ______ sold for $7.2 million?!",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-11T10:00:00+00:00",
    "summary": "Plus: AOC, John Wayne, a black sheep and a press secretary!",
    "url": "https://www.npr.org/2026/12/11/g-s1-158570/trump-nvidia-aoc-arch-news-quiz",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Hundreds of immigrants join in detention center hunger strikes",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "Hundreds of people in at least eight ICE detention centers across the country have participated in hunger strikes since the end of November, according to detainees' families and immigrant rights activists.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6072151/ice-detention-hunger-strikes",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "With a potential shutdown looming, Senate will vote on government funding bill",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T10:00:00+00:00",
-   "summary": "The government will run out of funding at the end of the day on Friday if the Senate fails to pass a funding measure approved by the House earlier this week.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
    "breaking": false,
    "marked": false
   }
