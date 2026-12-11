@@ -3865,10 +3865,12 @@ function renderEconomy(j){
   $('econship').innerHTML=ship.join('');
   $('econship').style.display=ship.length?'':'none';
   const bits=[];
-  if(inf.source) bits.push(escW(inf.source));
-  if(un.source) bits.push(escW(un.source));
-  if(gdp.source) bits.push(escW(gdp.source));
-  if(gas && gas.source) bits.push(escW(gas.source));
+  /* textContent assignment: NO escW here — escaping would print a
+     literal &amp; on screen (the source strings carry a real &). */
+  if(inf.source) bits.push(inf.source);
+  if(un.source) bits.push(un.source);
+  if(gdp.source) bits.push(gdp.source);
+  if(gas && gas.source) bits.push(gas.source);
   $('econfoot').textContent='Sources: '+(bits.join(' · ')||'BLS · BEA · EIA')+' — figures as published by each agency.';
   econItems=[];
   if(inf.yoy_pct!=null)
