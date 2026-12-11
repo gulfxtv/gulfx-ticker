@@ -1907,6 +1907,41 @@
   #scene-economy #econfoot{font-size:21px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:10px;line-height:1.35}
   #scene-economy.play .econtile{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*80ms)}
   #scene-economy.play #econship{animation:fcrise .5s ease both;animation-delay:520ms}
+  /* congress scene — House/Senate floor proceedings (Luke, Dec 10):
+     official chamber feeds only, public domain. Live = the floor
+     video full-scene (contain, never cropped — the chamber's own
+     lower-third stays readable) with a compact credit bar; out of
+     session = house navy + gold status card with each chamber's real
+     next convening time. Data: congress.json (update_congress.py);
+     gated out while the file is missing or >6h stale. */
+  #scene-congress { background:linear-gradient(165deg,#14263e,#0a1728 72%); }
+  #scene-congress .tag { font-size:32px; }
+  #cngvid { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; z-index:1; }
+  #cngbar { position:absolute; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; gap:26px;
+            padding:16px 40px; background:rgba(4,12,24,.92); border-top:4px solid #f5b921; }
+  #cnglive { flex:none; font-size:24px; font-weight:900; letter-spacing:2px; color:#fff; background:#b91c1c;
+             border-radius:8px; padding:6px 16px; }
+  #cngdetail { flex:1; min-width:0; font-size:26px; font-weight:700; color:#eaf2fb; line-height:1.25; }
+  #cngcredit { flex:none; font-size:21px; font-weight:700; letter-spacing:1px; color:#f5b921; text-align:right; line-height:1.3; }
+  #cngcard { position:absolute; inset:0; z-index:3; padding:118px 64px 40px; display:flex; flex-direction:column; gap:18px;
+             background:radial-gradient(900px 480px at 85% -5%, rgba(232,197,110,.12), transparent 60%); }
+  #cnghead { font-size:66px; font-weight:800; color:#fff; letter-spacing:1px; line-height:1.05; text-align:center; }
+  #cngsub { font-size:27px; color:#cfe2f5; text-align:center; line-height:1.3; }
+  #cngpanels { flex:1; min-height:0; display:flex; gap:24px; }
+  .cngpanel { flex:1; min-width:0; background:rgba(255,252,240,.06); border:2px solid rgba(232,197,110,.4);
+              border-top:10px solid #e8c56e; border-radius:16px; padding:30px 36px;
+              display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; }
+  .cngchamber { font-size:44px; font-weight:800; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+  .cngstatus { font-size:23px; font-weight:900; letter-spacing:3px; color:#0a1728; background:#e8c56e;
+               border-radius:999px; padding:7px 22px; }
+  .cngstatus.live { color:#fff; background:#b91c1c; }
+  .cngnextlab { font-size:22px; font-weight:800; letter-spacing:3px; color:#9fc2e8; margin-top:14px; }
+  .cngnext { font-size:56px; font-weight:800; color:#fff; line-height:1.08; font-variant-numeric:tabular-nums; }
+  .cnget { font-size:26px; font-weight:700; color:#e8c56e; }
+  .cngnote { font-size:27px; color:#cfe2f5; line-height:1.35; margin-top:14px; }
+  .cngdet { font-size:24px; color:#b9c9dd; line-height:1.35; }
+  #cngfoot { font-size:22px; color:#b9c9dd; border-top:2px solid rgba(185,201,221,.35); padding-top:12px; text-align:center; }
+  #scene-congress.play .cngpanel { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*110ms); }
   /* then & now scene — photo-forward, house navy + gold */
   #scene-thennow { background:linear-gradient(165deg,#16283f,#0a1728 72%); }
   #scene-thennow #tnwwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px;
@@ -2601,6 +2636,12 @@
           <div id="econfoot">Loading the economy numbers…</div>
         </div>
       </div>
+      <div class="scene" id="scene-congress">
+        <div class="tag" id="cngtag">CONGRESS <b>• U.S. CAPITOL</b></div>
+        <video id="cngvid" muted playsinline></video>
+        <div id="cngbar" style="display:none"><div id="cnglive">● LIVE</div><div id="cngdetail"></div><div id="cngcredit"></div></div>
+        <div id="cngcard"></div>
+      </div>
       <div class="scene" id="scene-thennow">
         <div class="tag">THEN &amp; NOW <b>• MISSISSIPPI GULF COAST</b></div>
         <div id="tnwwrap">
@@ -2832,7 +2873,7 @@ var lastWindMph=null;
 /* PEST WATCH state — declared up here (not in the pest section below)
    so loadWx() can fill + render it on its very first run. */
 let pestOk=false, WXNOW=null;
-const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-noaa','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-nasa','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-sun','scene-beaches','scene-pollen','scene-pestwatch','scene-beachsafety','scene-fishing','scene-noaa','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-lottery','scene-skywatch','scene-nasa','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-congress','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3187,7 +3228,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':120, 'scene-downdetector':20, 'scene-church':20,
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':72, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
-  'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40 };
+  'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -3332,6 +3373,7 @@ function showScene(id, idx){
   if(id==='scene-stocks') stocksEnter(); else stocksLeave();
   if(id==='scene-sports') playEnter('scene-sports');
   if(id==='scene-economy') playEnter('scene-economy');
+  if(id==='scene-congress') congressEnter(); else congressLeave();
   if(id==='scene-lottery') playEnter('scene-lottery');
   if(id==='scene-skywatch') playEnter('scene-skywatch');
   if(id==='scene-almanac') playEnter('scene-almanac');
@@ -3397,6 +3439,7 @@ function showScene(id, idx){
   else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*10000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
   else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
+  else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* 45s on a live floor, 13s on the status card — set by congressEnter (SCENE_HOLD value is the fallback) */
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
   /* lottery airs twice per rotation (Luke, Dec 10): with a duplicate
@@ -3423,7 +3466,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-hourly':()=>hourlyOk, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
-  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa };
+  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-congress':()=>congressOk() };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
@@ -3899,6 +3942,135 @@ async function loadEconomy(){
   loadWire();
 }
 loadEconomy(); setInterval(loadEconomy, 1800000);
+/* =====================================================================
+   CONGRESS — U.S. House / U.S. Senate FLOOR PROCEEDINGS (Luke, Dec 10).
+   Official chamber feeds only, public domain (17 U.S.C. 105): the
+   Office of the Clerk's House floor stream (live.house.gov) and
+   senate.gov's floor stream. No commercial network video, hearings,
+   logos or graphics. Status comes from congress.json
+   (~/workspace/update_congress.py — neither chamber's status endpoint
+   sends CORS, so it is fetched server-side): the House counts as in
+   session only on floor.json's word (started, no endDate in the past;
+   the stream API's isLiveBroadcast lagged hours behind adjournment
+   when verified Dec 10, 2026, so it is never trusted), the Senate
+   only when today's convene time is reached AND its HLS manifest
+   answers 200. Live chamber = muted floor video via the page's
+   hls.js, 45s hold, credit bar on screen; both live = chambers
+   alternate per visit on a persisted cursor. Neither live = honest
+   status card with each chamber's real next convening time in Central
+   (Eastern alongside), 13s. A fatal HLS error or a feed that never
+   starts falls back to the status card — never a frozen black box.
+   Gated out while congress.json is missing or fetched_at is >6h old.
+   ===================================================================== */
+let congressData=null, congressHoldMs=13000, congressHls=null, congressGen=0;
+const cngEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function congressOk(){
+  if(!congressData || !congressData.fetched_at) return false;
+  const t=Date.parse(congressData.fetched_at), age=Date.now()-t;
+  return isFinite(t) && age<=6*3600*1000 && age>=-3600000;
+}
+async function loadCongress(){
+  try{
+    const j=await (await fetch('congress.json?t='+Date.now())).json();
+    if(j && j.house && j.senate) congressData=j;
+  }catch(e){ /* keep the last good file — congressOk ages it out at 6h */ }
+}
+loadCongress(); setInterval(loadCongress, 300000);
+function cngWhen(iso, tz){
+  const d=new Date(iso); if(isNaN(d)) return null;
+  const day=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}).format(d);
+  const time=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(d);
+  return {day:day, time:time};
+}
+function cngPanel(c, i){
+  c=c||{};
+  const st=c.live?'● LIVE NOW':(c.in_session?'IN SESSION':'NOT IN SESSION');
+  let body='';
+  if(c.live) body='<div class="cngnote">Floor proceedings are live now.</div>';
+  else if(!c.in_session && c.next_session && cngWhen(c.next_session,'America/Chicago')){
+    const ct=cngWhen(c.next_session,'America/Chicago'), et=cngWhen(c.next_session,'America/New_York');
+    body='<div class="cngnextlab">NEXT CONVENES</div>'+
+      '<div class="cngnext">'+cngEsc(ct.day)+'<br>'+cngEsc(ct.time)+' CT</div>'+
+      '<div class="cnget">'+cngEsc(et.time)+' Eastern</div>';
+  } else if(!c.in_session) body='<div class="cngnote">Next convening time not posted yet.</div>';
+  return '<div class="cngpanel" style="--i:'+i+'"><div class="cngchamber">'+cngEsc(c.label||'')+'</div>'+
+    '<div class="cngstatus'+(c.live?' live':'')+'">'+st+'</div>'+body+
+    (c.detail?'<div class="cngdet">'+cngEsc(c.detail)+'</div>':'')+'</div>';
+}
+function cngShowCard(title, sub){
+  const v=$('cngvid'), bar=$('cngbar'), card=$('cngcard');
+  if(v) v.style.display='none'; if(bar) bar.style.display='none';
+  $('cngtag').innerHTML='CONGRESS <b>• U.S. CAPITOL</b>';
+  const d=congressData||{};
+  card.style.display='flex';
+  card.innerHTML='<div id="cnghead">'+cngEsc(title)+'</div>'+
+    (sub?'<div id="cngsub">'+cngEsc(sub)+'</div>':'')+
+    '<div id="cngpanels">'+cngPanel(d.house,0)+cngPanel(d.senate,1)+'</div>'+
+    '<div id="cngfoot">Floor schedules: Office of the Clerk, U.S. House (live.house.gov) • U.S. Senate (senate.gov) — public domain. When a chamber is on the floor, its official live feed airs here.</div>';
+}
+function congressTeardown(){
+  if(congressHls){ try{ congressHls.destroy(); }catch(e){} congressHls=null; }
+  const v=$('cngvid');
+  if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} v.onplaying=null; v.onerror=null; }
+}
+function congressLeave(){ congressGen++; congressTeardown(); }
+function congressEnter(){
+  playEnter('scene-congress');
+  const gen=++congressGen;
+  congressTeardown();
+  const d=congressData||{}, house=d.house||{}, senate=d.senate||{};
+  const live=[house,senate].filter(c=>c.live && c.stream);
+  if(!live.length){
+    congressHoldMs=13000;
+    if(house.in_session || senate.in_session)
+      cngShowCard('CONGRESS ON THE FLOOR','A chamber is in session, but its official floor feed is unavailable right now.');
+    else
+      cngShowCard('CONGRESS NOT IN SESSION','Here is when each chamber gavels back in.');
+    return;
+  }
+  /* both chambers on the floor: alternate per visit, persisted, so a
+     reload never restarts the pair on the same chamber */
+  let c=live[0];
+  if(live.length>1){
+    let i=0; try{ i=parseInt(localStorage.getItem('cc24_congress_idx')||'0',10)||0; }catch(e){}
+    i=((i%live.length)+live.length)%live.length;
+    try{ localStorage.setItem('cc24_congress_idx', String(i+1)); }catch(e){}
+    c=live[i];
+  }
+  congressHoldMs=45000;
+  const v=$('cngvid'), bar=$('cngbar'), card=$('cngcard');
+  card.style.display='none'; v.style.display='block'; bar.style.display='flex';
+  $('cngtag').innerHTML=cngEsc((c.label||'').toUpperCase())+' <b>• LIVE FLOOR PROCEEDINGS</b>';
+  $('cngdetail').textContent=c.detail||c.name||'Floor proceedings, U.S. Capitol';
+  $('cngcredit').textContent=c.credit||'Official chamber feed — public domain';
+  v.muted=true; /* muted, like the NASA/NOAA scenes — the Coast Checks keep the channel's only voice */
+  let played=false, fell=false;
+  const fallback=()=>{
+    if(fell || gen!==congressGen || !$('scene-congress').classList.contains('on')) return;
+    fell=true; congressTeardown();
+    cngShowCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.');
+    holdUntil=Math.min(holdUntil||(Date.now()+13000), Date.now()+13000);
+  };
+  v.onplaying=()=>{ if(gen===congressGen) played=true; };
+  if(window.Hls && Hls.isSupported()){
+    const h=new Hls({ maxBufferLength:20, liveSyncDurationCount:3, fragLoadingMaxRetry:2, manifestLoadingMaxRetry:1 });
+    congressHls=h; h.loadSource(c.stream); h.attachMedia(v);
+    h.on(Hls.Events.ERROR, (ev,data)=>{ if(data && data.fatal) fallback(); });
+  } else if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=c.stream; v.onerror=fallback;
+  } else { fallback(); return; }
+  const pr=v.play(); if(pr) pr.catch(()=>{});
+  /* stall guard: 12s for a feed that has answered nothing (the
+     NASA/NOAA allowance), but a chamber DVR playlist runs ~900KB /
+     20k+ segments late in a legislative day (measured Dec 10, 2026),
+     so once metadata has landed the feed gets 25s total to produce
+     its first frame before the status card takes over */
+  setTimeout(()=>{
+    if(gen!==congressGen || played) return;
+    if(v.readyState>=1) setTimeout(()=>{ if(gen===congressGen && !played) fallback(); }, 13000);
+    else fallback();
+  }, 12000);
+}
 function renderEconomy(j){
   const inf=j.inflation||{}, un=j.unemployment||{}, gdp=j.gdp||{}, gas=j.gas||null, eggs=j.eggs||null;
   const pct=v=>(v==null?'—':(Number(v)>0?'+':'')+Number(v).toFixed(1)+'%');
