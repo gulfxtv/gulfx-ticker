@@ -2895,12 +2895,13 @@ const SPC_CAT_FULL={NONE:'No risk',TSTM:'General thunderstorms',MRGL:'Marginal r
    boundaries, real place names. The export bbox IS the display
    window, so the linear lon/lat projection below registers the SPC
    polygons on the basemap (same trick as the radar state overlay).
-   Window aspect 10:8.24 matches the 680x560 viewBox; the Coast sits
-   about two-thirds down the frame, with the Gulf as a strip below
-   rather than half the map. */
-const SPC_MAP_W=[-94.0,27.6,-84.0,35.84]; /* display window lon/lat */
-const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95,'end',-11,6],['MOBILE',-88.04,30.69,'start',10,6],['PENSACOLA',-87.22,30.42,'start',10,6],['BILOXI',-88.885,30.396,'start',10,24]];
-const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.28,31.80],['AL',-87.20,31.60],['FL',-84.90,30.75]];
+   Window aspect 11.5:9.06 matches the 680x560 viewBox closely
+   (4.5% vertical stretch -- imperceptible on TV), so the Coast
+   stays prominent while the Day 3 risk areas fit whole inside
+   the frame instead of being sliced by the frame edge. */
+const SPC_MAP_W=[-98.0,26.3,-86.5,35.36]; /* display window lon/lat */
+const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95,'end',-11,6],['MOBILE',-88.04,30.69,'start',10,6],['PENSACOLA',-87.22,30.42,'end',-10,44],['BILOXI',-88.885,30.396,'start',10,24]]; /* Pensacola drops below its dot: its label would otherwise run through the Gulfport star */
+const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.28,31.80],['AL',-87.20,31.60]]; /* FL is east of this window -- Esri reference names it */
 /* bright state boundaries, drawn from the repo's us-states.json (same
    file the radar scenes use); fetched once, the scene falls back to
    the Esri reference lines if it fails */
