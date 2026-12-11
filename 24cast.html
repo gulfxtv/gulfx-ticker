@@ -1959,6 +1959,93 @@
   #scene-thennow #tnwcredit{font-size:19px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:10px;line-height:1.35}
   #scene-thennow.play .tnwpanel{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both}
   #scene-thennow.play .tnwpanel:last-child{animation-delay:90ms}
+
+  /* ===== Dec 10 night audit fixes (layout + clean-cut paging) =====
+     Paged boards use the Down Detector / Movies pattern everywhere:
+     the outgoing page hides INSTANTLY (visibility), the incoming page
+     fades in .5s — two pages of text are never on screen together. */
+  .scene { transition:opacity .5s ease; }
+  #scene-forecast, body.fcfull .scene { transition:none; } /* full-bleed forecast cuts, never stretches the outgoing scene */
+  .sznpage,.happage,.mgboard,.stkpage,#scene-lunch .lunchpage,#scene-health .hpage,
+  #scene-church .churchpage,#scene-music .muspage,#scene-blood .bldpage,
+  #scene-obits .obtpage,#scene-markets .mktpage,#scene-gpt .gptpage
+    { opacity:0; visibility:hidden; transition:opacity .5s ease,visibility 0s; }
+  .sznpage.on,.happage.on,.mgboard.on,.stkpage.on,#scene-lunch .lunchpage.on,
+  #scene-health .hpage.on,#scene-church .churchpage.on,#scene-music .muspage.on,
+  #scene-blood .bldpage.on,#scene-obits .obtpage.on,#scene-markets .mktpage.on,
+  #scene-gpt .gptpage.on { opacity:1; visibility:visible; }
+  #alertpanel h3 { font-size:18px; letter-spacing:1px; }
+  #alertlist { font-size:22px; max-height:146px; }
+  #safesub { margin-top:6px; }
+  .mgmark { font-size:16px; padding:4px 10px; }
+  .mgrowtop { align-items:flex-start; }
+  .mgn { flex:1; min-width:0; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.15; }
+  .mgpg, #mgmaplab { position:relative; z-index:2; }
+  #scene-fishing .mrcol h3 { white-space:normal; line-height:1.25; }
+  #dmrcol .frrow { font-size:20px; padding:6px 0; }
+  /* marine: the observed gauge line was 100% below the fold */
+  #scene-marine .mrcol { padding:18px 26px; }
+  #scene-marine #tidenow { font-size:66px; }
+  #scene-marine #tidesvg { height:44px; }
+  #scene-marine .tncell .k { font-size:16px; }
+  #scene-marine .rvchip .rvn { font-size:17px; }
+  #scene-marine .rvchip .rvv small { font-size:16px; }
+  #scene-marine .mrrow span:first-child { white-space:nowrap; }
+  #tideobs { font-size:19px; }
+  .radtime { position:absolute; right:24px; top:24px; z-index:6; background:rgba(4,12,24,.85); border:1.5px solid rgba(245,185,33,.65);
+             border-radius:999px; padding:9px 20px; font-size:22px; font-weight:800; letter-spacing:1px; color:#fff; pointer-events:none; white-space:nowrap; }
+  #fctl .fct .hlab { font-size:15px; }
+  .mdday .dn { font-size:22px; letter-spacing:0; }
+  .mdday { justify-content:space-evenly; }
+  .mdday .hl { margin-top:0; }
+  .skycol { display:flex; flex-direction:column; justify-content:flex-start; gap:10px; }
+  .skycol .skyrow { font-size:25px; line-height:1.45; }
+  /* breaking: a long headline+summary can never push the footer into the crawl */
+  #bkhead { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  #bksum { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .lotname { white-space:nowrap; font-size:28px; }
+  .lotdate { white-space:nowrap; }
+  /* traffic board: rows share the box, light boards centre instead of hugging the top */
+  #tfbrows { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
+  .tfbrow { min-height:0; }
+  #tfbrows.dense .tfbrow { padding:9px 16px; margin-bottom:8px; }
+  #tfbrows.dense .tfbh { font-size:23px; }
+  #tfbrows.dense .tfbw { font-size:19px; line-height:1.28; }
+  .tfbmore { font-size:22px; font-weight:800; color:#f5b921; letter-spacing:1px; padding:4px 2px; }
+  #scene-tfboard, #scene-boilwater, #scene-health { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
+  .incpop { width:330px; }
+  .incpop .ip-what { font-size:18px; }
+  /* boil water / health light pages fill their frame */
+  #scene-boilwater #bwwrap { height:100%; }
+  #scene-boilwater #bwrows { flex:1; display:flex; flex-direction:column; justify-content:center; gap:16px; }
+  #scene-boilwater .bwmore { font-size:26px; font-weight:800; color:#fca5a5; text-align:center; }
+  #scene-health .hpage { justify-content:center; }
+  #scene-health .hvio { padding:11px 22px; }
+  /* GPT: balanced pages, rows flex to fill, status is no longer the smallest type */
+  #scene-gpt .gptrow { flex:1; grid-template-columns:108px 1fr 100px 132px; }
+  #scene-gpt .gptime { font-size:23px; }
+  #scene-gpt .gptime .gptmark { font-size:15px; }
+  #scene-gpt .gptcity { font-size:21px; }
+  #scene-gpt .gptcode { font-size:16px; }
+  #scene-gpt .gptfl { font-size:22px; }
+  #scene-gpt .gptal { font-size:15px; }
+  #scene-gpt .gptchip { font-size:17px; padding:6px 8px; }
+  /* trains: station pills readable; offsets are per-station in initTrMap */
+  .trstn .slab { font-size:17px; padding:2px 9px; }
+  #trmain .trcard { justify-content:center; }
+  /* weekend */
+  #scene-weekend .wknd-trow span:first-child { white-space:nowrap; }
+  #scene-weekend .wknd-ev .wknd-evloc { -webkit-line-clamp:2; }
+  /* sponsor contact never breaks mid-phone */
+  #spwrap .spcontact span { white-space:nowrap; }
+  #railcard .flipstack img { max-width:none; }
+  .flipstack .flipb { animation-duration:8s; }
+  /* markets / music rows share the page height */
+  #scene-markets .mktrow, #scene-music .musrow { flex:1; display:flex; align-items:center; }
+  #scene-downdetector .ddrow { flex:1; }
+  #scene-krewe #krewewrap { height:100%; }
+  #scene-krewe #kreweevents { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+  #scene-outages .outcounty { white-space:nowrap; font-size:26px; }
   </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -1983,6 +2070,7 @@
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <div id="radarmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
         <div id="raddry">RADAR LIVE — NO PRECIPITATION IN RANGE</div>
+        <div class="radtime" id="radtime"></div>
         <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="radarfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
       <div class="scene" id="scene-national">
@@ -1993,11 +2081,13 @@
         <canvas class="rstate" id="natstates" width="1750" height="1120"></canvas>
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <canvas class="rfronts" id="natfronts" width="1750" height="1120"></canvas>
+        <div class="radtime" id="nattime"></div>
         <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="natfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
       <div class="scene" id="scene-satellite">
         <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
         <img id="satimg" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif" alt="GOES East satellite — Gulf of Mexico">
+        <div class="radtime" id="sattime"></div>
       </div>
       <div class="scene" id="scene-forecast">
         <div class="tag" id="fctag">7-DAY FORECAST <b>&bull; GULFPORT</b></div>
@@ -2112,6 +2202,7 @@
         <div class="tag">FUTURECAST <b>&bull; GFS MODEL — NEXT 24 HOURS</b></div>
         <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
         <img class="rframe" id="fcimg" alt="FutureCast — NOAA GFS simulated radar reflectivity, next 24 hours">
+        <canvas class="rstate" id="fcstates" width="1400" height="896" style="z-index:3"></canvas>
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
         <div class="rcredit">NOAA GFS via NOMADS &middot; Simulated reflectivity — a forecast, not observed radar</div>
         <div id="fcmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
@@ -2176,7 +2267,7 @@
             <div id="pollq">The Coast Poll question is live now</div>
             <div id="pollctarow"><div id="pollcta">VOTE AT<br>GULFXTV.COM</div><div id="qrbox"><img src="qr-gulfxtv.png" alt="QR code — scan to vote at gulfxtv.com"><div id="qrlabel">SCAN TO VOTE</div></div></div>
             <div id="pollsub">A new question every two days. Open gulfxtv.com on your phone or computer, tap the Coast Poll, and cast your vote.</div>          </div>
-          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">The Coast Poll question is live now</div><div class="popt">○ &nbsp;Choice one</div><div class="popt">○ &nbsp;Choice two</div><div class="popt">○ &nbsp;Choice three</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
+          <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">The Coast Poll question is live now</div><div class="popt">🗳 &nbsp;Cast your vote</div><div class="popt">🌐 &nbsp;gulfxtv.com</div><div class="popt">📱 &nbsp;Scan the code</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
         </div>
       </div>
       <div class="scene" id="scene-beacon">
@@ -2242,7 +2333,7 @@
       </div>
       <div class="scene" id="scene-cams">
         <div class="tag">COAST CAMS <b>&bull; LIVE MDOT CAMERAS</b></div>
-        <div id="camwrap"><div id="camgrid"></div><div id="camfoot">Live camera feeds — current and live from MDOT. Mississippi 511.</div></div>
+        <div id="camwrap"><div id="camgrid"></div><div id="camfoot">Live MDOT traffic cameras &mdash; Mississippi 511.</div></div>
       </div>
       <div class="scene" id="scene-map">
         <div class="tag">3D TRAFFIC MAP <b>&bull; MISSISSIPPI GULF COAST</b></div>
@@ -2282,7 +2373,7 @@
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
-        <div id="flwrap"><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>On time</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK — TYPICAL DRIVE FROM GULFPORT</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status: FAA NAS — no delay program reads “No delays reported.” Drive times: planning estimates, not live traffic. <span id="flpageind"></span></div></div>
+        <div id="flwrap"><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>On time</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK — TYPICAL DRIVE FROM GULFPORT</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status: FAA NAS — no delay program reads “No delays reported.” Drive times: planning estimates, not live traffic. <span id="flasof"></span><span id="flpageind"></span></div></div>
       </div>
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
@@ -2381,7 +2472,7 @@
           <div id="hddate">&mdash;</div>
           <div id="hdtitle">&mdash;</div>
           <div id="hdfact">&mdash;</div>
-          <div id="hdfoot">A true Coast story for every day of the year &bull; Coast Beacon &bull; GulfX TV</div>
+          <div id="hdfoot">A true story from the Coast's past &bull; Coast Beacon &bull; GulfX TV</div>
         </div>
       </div>
       <div class="scene" id="scene-weekend">
@@ -2574,7 +2665,7 @@
             <div id="outtotallabel">MISSISSIPPI POWER CUSTOMERS WITHOUT POWER IN THE SIX COAST COUNTIES</div>
           </div>
           <div id="outgrid"></div>
-          <div id="outfoot">Mississippi Power outage map — Coast Electric &amp; Singing River Electric customers are not included • <span id="outstamp"></span></div>
+          <div id="outfoot">Mississippi Power only — Coast Electric &amp; Singing River not included • <span id="outstamp"></span></div>
         </div>
       </div>
       <div class="scene" id="scene-hourly">
@@ -2667,7 +2758,7 @@
           <div>Feels like <b id="nfeel">—</b></div><div>Wind <b id="nwind">—</b></div>
           <div>Humidity <b id="nhum">—</b></div><div>Pressure <b id="npres">—</b></div>
           <div>Sunrise <b id="nsunr">—</b></div><div>Sunset <b id="nsuns">—</b></div>
-          <div>Air Quality <b id="naqi">—</b></div><div>UV Index <b id="nuv">—</b></div>
+          <div>Air Quality <b id="naqi">—</b></div><div>UV Today <b id="nuv">—</b></div>
         </div>
       </div>
       <div class="panel" id="hourspanel"><h3>Next Hours</h3><div id="hours"></div><div id="day5block"><div id="day5title">5-Day — Gulfport</div><div id="day5"></div></div></div>
@@ -2683,6 +2774,49 @@ const WMO={0:'Clear',1:'Mostly Clear',2:'Partly Cloudy',3:'Overcast',45:'Fog',48
 const ICO={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',61:'🌦️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'🌨️',80:'🌦️',81:'🌧️',82:'🌧️',95:'⛈️',96:'⛈️',99:'⛈️'};
 const ico=c=>ICO[c]||'🌡️';
 const $=id=>document.getElementById(id);
+/* ===== Dec 10 night audit: shared helpers + gate state =====
+   Channel blocklist (Luke): Scarlet Pearl and Raising Cane's are OFF
+   Coast Beacon — every venue-bearing loader checks this, including
+   the Red Cross blood-drive list (a drive AT a blocked venue still
+   puts the name and address on air). Reverse by editing this regex. */
+const CHANNEL_BLOCK=/scarlet\s*pearl|raising\s*cane/i;
+function channelBlocked(x){
+  if(x==null) return false;
+  if(typeof x==='string') return CHANNEL_BLOCK.test(x);
+  try{ return CHANNEL_BLOCK.test(Object.values(x).filter(v=>typeof v==='string').join(' ')); }catch(e){ return false; }
+}
+function cleanLoc(s){ /* raw Facebook location tails off the TV */
+  return String(s||'').replace(/,\s*United States\b.*$/i,'').replace(/,\s*Mississippi\s+\d{5}(-\d{4})?\s*$/i,'').replace(/\s{2,}/g,' ').trim();
+}
+function plainDate(ds){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(ds||''));
+  if(!m) return String(ds||'');
+  return new Date(+m[1],+m[2]-1,+m[3],12).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
+function clockMin(label){ const m=/(\d{1,2}):(\d{2})\s*([AP]M)/i.exec(String(label||'')); if(!m) return null;
+  let h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12; return h*60+(+m[2]); }
+function stampAgeH(v){ if(!v) return Infinity; const t=Date.parse(v); return isNaN(t)?Infinity:(Date.now()-t)/36e5; }
+function dateAgeDays(ds){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(ds||'')); if(!m) return Infinity;
+  const d=new Date(+m[1],+m[2]-1,+m[3]), n=new Date(); n.setHours(0,0,0,0); return Math.round((n-d)/864e5); }
+/* day/night icon class from the location's OWN sunrise/sunset for that
+   hour's date — no more suns at 2 AM (rail + hour-by-hour) */
+function wxClsAt(code, iso, daily){
+  let cls=code===2?'partly':icoClass(code);
+  try{
+    const day=String(iso||'').slice(0,10);
+    const i=(daily&&daily.time)?daily.time.indexOf(day):-1;
+    let night=null;
+    if(i>=0 && daily.sunrise && daily.sunset){
+      const t=String(iso), sr=String(daily.sunrise[i]), ss=String(daily.sunset[i]);
+      night=!(t>=sr && t<ss);
+    } else { const h=parseInt(String(iso||'').slice(11,13),10); if(isFinite(h)) night=(h<6||h>=19); }
+    if(night){ if(cls==='sun') cls='night'; else if(cls==='partly') cls='partlynight'; }
+  }catch(e){}
+  return cls==='partly'?'cloud':cls;
+}
+let marineAt=0, fishingAt=0, satOkAt=0, skyOk=false, beachesOk=false, casinosOk=false,
+    modelOk=false, flightsOk=false, tfbOk=false, sportsOk=false, stocksOk=false,
+    lotteryOk=false, seasonsOk=false, fcCycleKey='', fcCycleIso='', hourlyAt=0;
+const RADAR_LOOPS={};
+
 /* =====================================================================
    ★ EDIT SPONSORS HERE ★
    This built-in list is the FALLBACK. When the page is deployed, it
@@ -2716,7 +2850,7 @@ async function loadSponsors(){
     if(r.ok){ const j=await r.json(); const list=Array.isArray(j)?j:j.sponsors;
       if(Array.isArray(list)&&list.length) SPONSORS=list; }
   }catch(e){ /* no sponsors.json — built-in list stays */ }
-  renderRailCard(true); renderSponsorScene();
+  renderRailCard(true); /* scene renders on ENTER only — boot must not consume Green Owl + ad 1 */
   try{ loadWire(); }catch(e){} /* wire sponsor credits follow sponsors.json */
 }
 /* rail card rotation (every 8s, with fade — Luke, Dec 9 evening:
@@ -2739,7 +2873,7 @@ function renderRailCard(first){
   const paint=()=>{ card.style.background=s.bg||'#fff'; card.style.color=s.text||'#12233c'; card.innerHTML=railCardHTML(s); card.classList.remove('fade'); };
   if(first){ paint(); } else { card.classList.add('fade'); setTimeout(paint,600); }
 }
-setInterval(()=>{ railIdx++; renderRailCard(false); },8000);
+setInterval(()=>{ if($('scene-sponsor').classList.contains('on')) return; /* rail follows the spot during the pass */ railIdx++; renderRailCard(false); },8000);
 /* full-screen sponsor scene — ONE pass through ALL sponsors per
    visit, each sponsor shown exactly once: static cards get 8s, Green
    Owl's commercial plays its FULL length (see sponsorEnter below) */
@@ -2747,11 +2881,11 @@ let spotIdx=0;
 let goAdIdx=0;
 function renderSponsorScene(){
   if(!SPONSORS.length) return;
-  const s=SPONSORS[spotIdx%SPONSORS.length]; spotIdx++;
+  const s=SPONSORS[spotIdx%SPONSORS.length]; railIdx=spotIdx; renderRailCard(true); spotIdx++;
   const wrap=$('spwrap'); wrap.style.background=s.bg||''; wrap.style.color=s.text||'#fff';
   /* the credit chip keeps its own high-contrast CSS styling — it is
      never re-tinted per sponsor (readability, Luke Dec 9) */
-  const contact=[s.site,s.phone].filter(Boolean).join('  •  ');
+  const contact=[s.site,s.phone].filter(Boolean).map(x=>`<span>${x}</span>`).join('  •  ');
   if(/green owl/i.test(s.name||'')){
     /* Green Owl's spot plays their commercial (with sound), cycling
        1→10 across successive spots; the scene lasts the video's
@@ -2817,7 +2951,7 @@ function spScheduleNext(ms){
 function sponsorEnter(){
   sponsorLeave();
   if(!SPONSORS.length) return;
-  spPassLeft=SPONSORS.length;
+  spPassLeft=SPONSORS.length; spotIdx=0; /* every pass opens with Green Owl */
   holdUntil=Date.now()+15000; /* floor only — each slot extends it via spScheduleNext */
   spAdvance();
 }
@@ -3126,7 +3260,7 @@ function renderSpOutlook(){
   const leg=(spcData.map.polygons||[]).filter(p=>{ if(seen[p.label]) return false; seen[p.label]=1; return true; })
     .map(p=>'<span><i class="sw" style="background:'+(p.fill||'#888')+'"></i>'+escW(SPC_CAT_FULL[p.label]||p.label)+'</span>').join('');
   $('spclegend').innerHTML=leg+'<span><i class="sw" style="background:#f5b921"></i>MS Gulf Coast</span>';
-  $('spcfoot').innerHTML='Source: <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Basemap &copy; Esri &middot; Day 1 issued '+escW(spcT(days[0].issue))+' CT &middot; Outlooks update through the day; this scene hides itself if the feed goes stale';
+  $('spcfoot').innerHTML='Source: <b>NOAA Storm Prediction Center</b> &middot; spc.noaa.gov &middot; Basemap &copy; Esri &middot; Day 1 issued '+escW(spcT(days[0].issue))+' CT &middot; Outlooks update through the day';
 }
 loadSpOutlook(); setInterval(loadSpOutlook, 1800000);
 /* =====================================================================
@@ -3156,7 +3290,7 @@ function renderLightning(){
   const d=lightningData, v=$('ltverdict');
   v.textContent=d.verdict||'—';
   v.className=d.verdict_level==='alert'?'alert':d.verdict_level==='watch'?'watch':'';
-  $('ltsub').textContent=d.verdict_sub||'';
+  $('ltsub').textContent=String(d.verdict_sub||'').replace(/\s*Next thunder:.*$/i,'').replace(/\(\d{4}-\d{2}-\d{2}\)/g,'');
   const nt=d.next_thunder;
   $('ltnext').innerHTML = nt
     ? '<div class="ltn-lab">Next Thunder &mdash; Gulfport</div><div class="ltn-big">'+escW(nt.label)+' &middot; '+escW(ltDate(nt.date))+'</div><div class="ltn-sub">'+escW(nt.forecast)+(nt.precip_probability!=null?' &middot; '+nt.precip_probability+'% chance of rain':'')+'</div>'
@@ -3166,8 +3300,8 @@ function renderLightning(){
   $('ltalerts').innerHTML = al.length
     ? al.map(a=>'<div class="ltalert"><div class="la-ev">'+escW(a.event)+'</div><div class="la-hd">'+escW(a.headline)+'</div><div class="la-meta">'+escW(a.areas)+'</div></div>').join('')
     : '<div class="ltallclear">&#10003; NO LIGHTNING ALERTS &mdash; no Severe Thunderstorm or Tornado Watch or Warning is in effect for the six Coast counties right now.</div>';
-  $('ltstrikes').innerHTML = d.strikes_available ? '' : '<b>LIVE STRIKES:</b> '+escW(d.strikes_note||'No public live strike feed is available, so no strike positions are plotted.');
-  $('ltfoot').innerHTML='Source: <b>National Weather Service</b> &middot; <b>NOAA Storm Prediction Center</b> &middot; Updated '+escW(d.as_of_ct||'')+' &middot; Hides itself if the feed goes stale';
+  $('ltstrikes').innerHTML = d.strikes_available ? '' : '<b>LIVE STRIKES:</b> Live strike maps are not licensed for broadcast, so no strike dots are plotted here. The National Weather Service alerts and Storm Prediction Center outlook above are the live lightning picture for the Coast.';
+  $('ltfoot').innerHTML='Source: <b>National Weather Service</b> &middot; <b>NOAA Storm Prediction Center</b> &middot; Updated '+escW(d.as_of_ct||'');
 }
 
 let bkTimer=null, bkPage=0;
@@ -3201,7 +3335,8 @@ function breakingEnter(){
   if(items.length>1){
     bkTimer=setInterval(()=>{
       if(!$('scene-breaking').classList.contains('on')){ breakingLeave(); return; }
-      bkPage=(bkPage+1)%items.length;
+      if(bkPage>=items.length-1){ breakingLeave(); return; } /* last story holds — no wrap-back re-air */
+      bkPage++;
       renderBreakingPage();
     }, BK_PAGE_MS);
   }
@@ -3260,14 +3395,22 @@ function forecastEnter(){
     }, 480);
   }, 19500);
 }
+function forecastDataOk(){
+  const t=ccChicagoToday();
+  return (cityData||[]).some(r=>r&&r.daily&&r.daily.time&&r.daily.time[0]===t)
+      || !!(GPT_DAILY&&GPT_DAILY.time&&GPT_DAILY.time[0]===t);
+}
 function renderForecastCity(idx){
-  const city=CITIES[idx]; if(!city) return;
-  let D=null;
-  if(cityData[idx] && cityData[idx].daily) D=cityData[idx].daily;
-  if(!D) D=GPT_DAILY;
-  if(!D) return;
-  fcShownIdx=idx;
-  renderForecastBoard(D, city.name);
+  /* a city only airs with ITS OWN data: walk forward to the next city
+     that actually loaded; the Gulfport daily is a Gulfport-only fallback */
+  const t=ccChicagoToday();
+  for(let k=0;k<CITIES.length;k++){
+    const i=(idx+k)%CITIES.length, r=cityData[i];
+    if(r && r.daily && r.daily.time && r.daily.time[0]===t){ fcShownIdx=i; renderForecastBoard(r.daily, CITIES[i].name); return; }
+  }
+  if(GPT_DAILY && GPT_DAILY.time && GPT_DAILY.time[0]===t){
+    const g=CITIES.findIndex(c=>c.name==='GULFPORT'); fcShownIdx=g; renderForecastBoard(GPT_DAILY, 'GULFPORT');
+  }
 }
 function renderForecastBoard(D, cityName){
   const fmtT=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
@@ -3336,6 +3479,13 @@ function playEnter(id){
   const sc=$(id); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
 }
+function beaconEnter(){
+  playEnter('scene-beacon');
+  const open=ccChicagoToday()>='2027-01-01';
+  const c=$('bcncta'), q=$('bcnqrlabel');
+  if(c) c.innerHTML=open?'NOMINATE AT<br>GULFXTV.COM':'SEE THE CATEGORIES AT<br>GULFXTV.COM';
+  if(q) q.textContent=open?'SCAN TO NOMINATE':'SCAN FOR CATEGORIES';
+}
 const icoClass=c=> (c===0||c===1) ? 'sun' : (c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82||c>=95) ? 'rain' : (c===71||c===73||c===75||c===77||c===85||c===86) ? 'snow' : 'cloud';
 function mapGateOpen(){
   if(window.maplibregl && mapReady && mapDataReady && map3d){
@@ -3388,7 +3538,10 @@ function showScene(id, idx){
   if(id==='scene-safety') safetyEnter();
   if(id==='scene-pestwatch') pestEnter();
   if(id==='scene-evac') drawEvac();
-  if(id==='scene-beacon') playEnter('scene-beacon');
+  if(id==='scene-beacon') beaconEnter();
+  if(id==='scene-pollen') playEnter('scene-pollen');
+  if(id==='scene-radar' && RADAR_LOOPS.radarimg) RADAR_LOOPS.radarimg.reset();
+  if(id==='scene-national' && RADAR_LOOPS.natimg) RADAR_LOOPS.natimg.reset();
   if(id==='scene-sponsorcta') playEnter('scene-sponsorcta');
   if(id==='scene-eats') playEnter('scene-eats');
   if(id==='scene-photo') playEnter('scene-photo');
@@ -3405,14 +3558,14 @@ function showScene(id, idx){
   if(id==='scene-downdetector') ddEnter(); else ddLeave();
   if(id==='scene-obits') obtEnter(); else obtLeave();
   if(id==='scene-movies') moviesEnter(); else moviesLeave();
-  if(id==='scene-music') playEnter('scene-music');
+  if(id==='scene-music') musicEnter(); else musicLeave();
   if(id==='scene-gpt') gptEnter(); else gptLeave();
   if(id==='scene-outages') playEnter('scene-outages');
   if(id==='scene-hourly') playEnter('scene-hourly');
   if(id==='scene-blood') bloodEnter(); else bloodLeave();
   if(id==='scene-connect') playEnter('scene-connect');
   if(id==='scene-markets') marketsEnter(); else marketsLeave();
-  if(id==='scene-thennow') playEnter('scene-thennow');
+  if(id==='scene-thennow'){ playEnter('scene-thennow'); thennowEnter(); }
   if(id==='scene-nasa') pdEnter('nasa');
   if(id==='scene-noaa') pdEnter('noaa');
   if(id==='scene-ccmorning') ccEnter('morning');
@@ -3442,6 +3595,9 @@ function showScene(id, idx){
   else if(id==='scene-obits') holdUntil=Date.now()+Math.max(1,obtPageCount)*12000; /* 12s per page — every listing airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*8000; /* 8s per page — every drive airs (SCENE_HOLD value is the fallback) */
   else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*10000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-movies') holdUntil=Date.now()+Math.max(1,document.querySelectorAll('#scene-movies .mvpage').length)*9000; /* 9s per theater actually on the board */
+  else if(id==='scene-gpt') holdUntil=Date.now()+Math.max(13000, gptPageCount*9000+400); /* gptEnter's dynamic hold, no longer overwritten by SCENE_HOLD */
+  else if(id==='scene-music') holdUntil=Date.now()+Math.max(13000, musPageCount*6500);
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+150000;
   else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* 45s on a live floor, 13s on the status card — set by congressEnter (SCENE_HOLD value is the fallback) */
@@ -3468,15 +3624,31 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-openings':()=>openingsOk, 'scene-tournaments':()=>tournamentsOk,
   'scene-boilwater':()=>boilwaterOk, 'scene-health':()=>healthOk, 'scene-downdetector':()=>ddOk, 'scene-church':()=>churchOk,
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
-  'scene-hourly':()=>hourlyOk, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
+  'scene-hourly':()=>hourlyOk && Date.now()-hourlyAt<2*36e5, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
-  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-congress':()=>congressOk() };
+  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-congress':()=>congressOk(),
+  /* audit gates — thresholds sit comfortably above each refresh cadence,
+     so a 6h cron never darkens a good scene; a dead feed ages out */
+  'scene-radar':()=>!!(RADAR_LOOPS.radarimg&&RADAR_LOOPS.radarimg.ok()),
+  'scene-national':()=>!!(RADAR_LOOPS.natimg&&RADAR_LOOPS.natimg.ok()),
+  'scene-satellite':()=>satOkAt>0 && Date.now()-satOkAt<3*36e5,
+  'scene-forecast':()=>forecastDataOk(),
+  'scene-marine':()=>marineAt>0 && Date.now()-marineAt<6*36e5,
+  'scene-fishing':()=>fishingAt>0 && Date.now()-fishingAt<12*36e5,
+  'scene-beaches':()=>beachesOk, 'scene-seasons':()=>seasonsOk, 'scene-model':()=>modelOk,
+  'scene-futurecast':()=>fcFrames.length>=6 && stampAgeH(fcCycleIso)<=30,
+  'scene-skywatch':()=>skyOk, 'scene-casinos':()=>casinosOk, 'scene-flights':()=>flightsOk,
+  'scene-tfboard':()=>tfbOk, 'scene-sports':()=>sportsOk, 'scene-stocks':()=>stocksOk,
+  'scene-lottery':()=>lotteryOk };
 setInterval(()=>{
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
+  if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
+  /* severe weather: the alert card airs every OTHER scene. The old tick
+     re-armed the alert's 10s hold every 2s, so holdUntil never expired,
+     no other scene (radar included) ever aired, and alerts flipped every
+     2s inside the fade. Now: hold first, then alternate. */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
-  alertAlt=false;
-  if(Date.now()<holdUntil) return; /* a video scene is still playing */
   let _nxt=rotScenes[rotIdx % rotScenes.length];
   for(let _g=0; _g<rotScenes.length; _g++){
     const _gate=SCENE_GATES[_nxt];
@@ -3484,6 +3656,7 @@ setInterval(()=>{
     break;
   }
   showScene(_nxt, rotIdx % rotScenes.length);
+  if(!$('scene-alert').classList.contains('on')) alertAlt=false; /* a real scene aired — alert may pre-empt next */
 },1000);
 function renderAlertScene(){
   if(!severeAlerts.length) return;
@@ -3491,7 +3664,12 @@ function renderAlertScene(){
   const pr=f.properties||{};
   $('alertevent').textContent=pr.event||'Weather Warning';
   $('alertarea').textContent=pr.areaDesc||'';
-  $('alerthead').textContent=(pr.headline||pr.description||'').slice(0,300);
+  { let txt=String(pr.headline||'').trim();
+    if(!txt){ const d=String(pr.description||'').replace(/\s+/g,' ').trim();
+      const sents=d.match(/[^.!?]+[.!?]+/g)||[d]; txt='';
+      for(const sn of sents){ if(txt && (txt+sn).length>420) break; txt+=sn; }
+      if(txt.length<d.length) txt=txt.trim()+' …'; }
+    $('alerthead').textContent=txt; }
   const exp=pr.ends||pr.expires;
   $('alertuntil').textContent=exp?('In effect until '+new Date(exp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' — National Weather Service'):'National Weather Service';
 }
@@ -3560,7 +3738,7 @@ async function loadMarine(){
       $('tidenow').textContent=hNow.toFixed(1)+' ft';
       const td=$('tidedir'); td.className='tndir '+(rising?'up':'dn'); td.textContent=rising?'\u25B2 RISING':'\u25BC FALLING';
       $('tidenowsub').textContent=`predicted height now \u2022 toward ${rising?'high':'low'} tide at ${fmtClock(next.t)}`;
-      buildTideCurve(evs, prev, next, hNow);
+      buildTideCurve(evs, prev, next, hNow); marineAt=Date.now();
       const nextHigh=evs.find(e=>e.t>now && e.type==='H');
       TIDE_NEXT=next;
       let cd='—';
@@ -3746,7 +3924,7 @@ function renderSun(label, target){
   const sr=new Date(D.sunrise[0]), ss=new Date(D.sunset[0]);
   const fmt=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   const dayM=Math.round((ss-sr)/6e4), dayLen=Math.floor(dayM/60)+'h '+String(dayM%60).padStart(2,'0')+'m';
-  $('sunnext').innerHTML=`${label==='SUNSET'?'Sunset':'Sunrise'} <b>${fmt(target)}</b> &nbsp;·&nbsp; ${label} IN`;
+  $('sunnext').innerHTML=`${label==='SUNSET'?'Sunset':'Sunrise'}${target.toDateString()!==new Date().toDateString()?' tomorrow':''} <b>${fmt(target)}</b> &nbsp;·&nbsp; ${label} IN`;
   $('suncd').innerHTML=`<div class="cdcell"><div class="cv" id="sunh">--</div><div class="cl">HOURS</div></div><div class="cdcell"><div class="cv" id="sunm">--</div><div class="cl">MINUTES</div></div><div class="cdcell"><div class="cv" id="suns">--</div><div class="cl">SECONDS</div></div>`;
   $('suncards').innerHTML=
     `<div class="suncard"><div class="sk">Sunrise</div><div class="sv">${fmt(sr)}</div><div class="ss">First light on the Coast</div></div>`+
@@ -3821,12 +3999,12 @@ let econOk=false;
 let needsItems=[];
 let sportItems=[];
 let lotteryItems=[];
-let sportsTeams=[];
+let sportsTeams=[], sportsUpdated='';
 async function loadSports(){
   try{
     const j=await (await fetch('sports.json?t='+Date.now())).json();
     sportItems=(j.items||[]).map(t=>escW(t));
-    sportsTeams=j.teams||[];
+    sportsTeams=j.teams||[]; sportsUpdated=j.updated||''; sportsOk=sportsTeams.length>0 && stampAgeH(j.updated)<=36;
   }catch(e){}
   try{ renderSportsScene(); }catch(e){}
   loadWire();
@@ -3853,11 +4031,16 @@ function renderLotteryScene(j){
   grid.innerHTML=games.map((g,x)=>{ const s=LOT_SCHED[g.name];
     const drawn=lotDate(g.date);
     let next='';
-    if(drawn){ const d=new Date(drawn); do{ d.setDate(d.getDate()+1); }while(!s.days.includes(d.getDay()));
-      next='Next draw: '+d.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})+' \u2022 '+s.time; }
+    { const TIMES={'Powerball':[[21,59]],'Mega Millions':[[22,0]],'Mississippi Match 5':[[21,30]],'Lotto America':[[21,15]],'Cash 3':[[14,30],[21,30]],'Cash 4':[[14,30],[21,30]]};
+      const P={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(p=>P[p.type]=p.value);
+      const now=new Date(+P.year,+P.month-1,+P.day,+P.hour,+P.minute);
+      outer: for(let k=0;k<9;k++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);
+        if(!s.days.includes(d.getDay())) continue;
+        for(const [h,m] of (TIMES[g.name]||[[21,30]])){ const t=new Date(d); t.setHours(h,m,0,0);
+          if(t>now){ next='Next draw: '+t.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})+' \u2022 '+t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' CT'; break outer; } } } }
     const balls=(g.numbers||[]).map((n,k)=>`<span class="lball" style="--b:${k}">${escW(n)}</span>`).join('')+
       (g.special!=null&&g.special!==''?`<span class="lball sp" style="--b:${(g.numbers||[]).length}">${escW(g.special)}</span><span class="lotsp">${escW(g.specialLabel||'Bonus')}</span>`:'');
-    return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span>${g.draw?`<span class="lotdraw">${escW(g.draw)}</span>`:''}<span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
+    return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span>${g.draw?`<span class="lotdraw">${escW(g.draw)}</span>`:''}<span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
   }).join('')||'<div class="lotcard"><div class="lotname">Lottery numbers are updating</div></div>';
 }
 /* SPORTS scene — Shuckers card (off-season honest framing comes
@@ -3902,11 +4085,12 @@ function renderSportsScene(){
     stats.innerHTML=parts.join('');
     panel.style.display=parts.length?'':'none';
   }
-  const f=$('sptfoot'); if(f) f.textContent='Scores and records from ESPN \u2022 Saints \u2022 Pelicans \u2022 LSU \u2022 Ole Miss \u2022 Mississippi State \u2022 Southern Miss \u2022 Alabama \u2022 Biloxi Shuckers';
+  const f=$('sptfoot'); if(f) f.textContent=(sportsUpdated?'Updated '+new Date(sportsUpdated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' \u2022 ':'')+'Scores and records from ESPN \u2022 Saints \u2022 Pelicans \u2022 LSU \u2022 Ole Miss \u2022 Mississippi State \u2022 Southern Miss \u2022 Alabama \u2022 Biloxi Shuckers';
 }
 async function loadLottery(){
   try{
     const j=await (await fetch('lottery.json?t='+Date.now())).json();
+    lotteryOk=(j.games||[]).length>0 && (j.games||[]).some(g=>{ const d=lotDate(g.date); return d && (Date.now()-d)<8*864e5; });
     try{ renderLotteryScene(j); }catch(e){}
     lotteryItems=(j.games||[]).map(g=>{
       const nums=(g.numbers||[]).join(' · ');
@@ -3926,6 +4110,7 @@ async function loadStocks(){
       const col=down?'#f87171':'#4ade80';
       return `📈 ${escW(i.label)} ${escW(i.value)} <span style="color:${col}">${arrow}${escW(String(i.change||'').replace(/^[+-]/,''))}</span>`;
     });
+    stocksOk=(j.items||[]).length>0 && dateAgeDays(j.date)<=10;
     renderStocks(j);
   }catch(e){}
   loadWire();
@@ -3997,7 +4182,8 @@ function cngPanel(c, i){
     body='<div class="cngnextlab">NEXT CONVENES</div>'+
       '<div class="cngnext">'+cngEsc(ct.day)+'<br>'+cngEsc(ct.time)+' CT</div>'+
       '<div class="cnget">'+cngEsc(et.time)+' Eastern</div>';
-  } else if(!c.in_session) body='<div class="cngnote">Next convening time not posted yet.</div>';
+  } else if(c.in_session) body='<div class="cngnote">In session — the official floor feed is not up right now.</div>';
+  else if(!c.in_session) body='<div class="cngnote">Next convening time not posted yet.</div>';
   return '<div class="cngpanel" style="--i:'+i+'"><div class="cngchamber">'+cngEsc(c.label||'')+'</div>'+
     '<div class="cngstatus'+(c.live?' live':'')+'">'+st+'</div>'+body+
     (c.detail?'<div class="cngdet">'+cngEsc(c.detail)+'</div>':'')+'</div>';
@@ -4052,7 +4238,7 @@ function congressEnter(){
   let played=false, fell=false;
   const fallback=()=>{
     if(fell || gen!==congressGen || !$('scene-congress').classList.contains('on')) return;
-    fell=true; congressTeardown();
+    fell=true; congressHoldMs=13000; congressTeardown(); /* also covers the synchronous no-HLS path, before showScene reads the hold */
     cngShowCard('FLOOR FEED UNAVAILABLE','The official chamber feed did not come up — here is the current status.');
     holdUntil=Math.min(holdUntil||(Date.now()+13000), Date.now()+13000);
   };
@@ -4103,7 +4289,7 @@ function renderEconomy(j){
     const wk=gas.week_of?new Date(gas.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'}):'';
     const ya=gas.year_ago||null;
     const yaWk=ya&&ya.week_of?new Date(ya.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'}):'';
-    ship.push(`<span>⛽ <b>GAS</b> — Gulf Coast avg (EIA, wk of ${escW(wk)}): Regular <b>$${Number(gas.regular).toFixed(3)}</b>${gas.diesel!=null?` · Diesel <b>$${Number(gas.diesel).toFixed(3)}</b>`:''}${ya&&ya.regular!=null?` <span class="ecy">· a year ago ($${Number(ya.regular).toFixed(3)}${ya.diesel!=null?` / diesel $${Number(ya.diesel).toFixed(3)}`:''}, wk of ${escW(yaWk)})</span>`:''}</span>`);
+    ship.push(`<span>⛽ <b>GAS</b> — Gulf Coast (PADD 3) average (EIA, wk of ${escW(wk)}): Regular <b>$${Number(gas.regular).toFixed(3)}</b>${gas.diesel!=null?` · Diesel <b>$${Number(gas.diesel).toFixed(3)}</b>`:''}${ya&&ya.regular!=null?` <span class="ecy">· a year ago ($${Number(ya.regular).toFixed(3)}${ya.diesel!=null?` / diesel $${Number(ya.diesel).toFixed(3)}`:''}, wk of ${escW(yaWk)})</span>`:''}</span>`);
   }
   if(eggs && eggs.price_per_dozen!=null){
     ship.push(`<span>🥚 <b>EGGS</b> $${Number(eggs.price_per_dozen).toFixed(2)}/doz${eggs.yoy_pct!=null?` (${pct(eggs.yoy_pct)} vs a year ago)`:''} · ${escW(eggs.period||'')}${eggs.price_year_ago!=null?` <span class="ecy">· a year ago $${Number(eggs.price_year_ago).toFixed(2)} (${escW(shortMY(eggs.year_ago_period||''))})</span>`:''}</span>`);
@@ -4126,7 +4312,7 @@ function renderEconomy(j){
   if(gdp.growth_pct_annual_rate!=null)
     econItems.push(`🏭 GDP <b>${pct(gdp.growth_pct_annual_rate)}</b> real growth, annual rate (${escW(gdp.period||'')})${gdp.growth_pct_year_ago!=null?` · a year ago (${escW(gdp.period_year_ago||'')}): <b>${pct(gdp.growth_pct_year_ago)}</b>`:''} · BEA`);
   if(gas && gas.regular!=null)
-    econItems.push(`⛽ GAS <b>$${Number(gas.regular).toFixed(3)}</b>/gal Gulf Coast avg (EIA, wk of ${gas.week_of?new Date(gas.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'}):''})${gas.year_ago&&gas.year_ago.regular!=null?` · a year ago: <b>$${Number(gas.year_ago.regular).toFixed(3)}</b>`:''}`);
+    econItems.push(`⛽ GAS <b>$${Number(gas.regular).toFixed(3)}</b>/gal Gulf Coast (PADD 3) average (EIA, wk of ${gas.week_of?new Date(gas.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'}):''})${gas.year_ago&&gas.year_ago.regular!=null?` · a year ago: <b>$${Number(gas.year_ago.regular).toFixed(3)}</b>`:''}`);
 }
 function renderStocks(j){
   const chCls=c=>String(c||'').trim().startsWith('-')?'dn':'up';
@@ -4165,7 +4351,7 @@ function stocksEnter(){ playEnter('scene-stocks'); stkPageIdx=0;
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   const l=$('stkpg'); if(l) l.textContent=(p2&&p2.children.length)?'WATCHLIST \u2014 PAGE 1 OF 2':'WATCHLIST';
   if(stkTimer) clearInterval(stkTimer);
-  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on')) stkFlip(); }, 6000); }
+  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on') && stkPageIdx===0) stkFlip(); }, 6500); } /* one flip per 13s visit, no half-faded wrap at exit */
 function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } }
 /* happenings pages crossfade — pages ONCE through and STOPS on
    page 2, same pattern as the seasons fix (Luke, Dec 9 evening: he
@@ -4234,7 +4420,7 @@ function renderCityNow(idx){
   let start=times.indexOf(key); if(start<0) start=0;
   let hh='';
   for(let k=0;k<6;k++){ const i=start+k; if(i>=times.length) break;
-    hh+=`<div class="hr${k===0?' now':''}" style="--i:${k}"><div class="ht">${fmtTOD(times[i])}</div>${wxIcon(icoClass(r.hourly.weather_code?r.hourly.weather_code[i]:c.weather_code))}<div class="hi2">${Math.round(r.hourly.temperature_2m[i])}°</div><div class="hp">${r.hourly.precipitation_probability[i]??0}% 💧</div></div>`; }
+    hh+=`<div class="hr${k===0?' now':''}" style="--i:${k}"><div class="ht">${fmtTOD(times[i])}</div>${wxIcon(wxClsAt(r.hourly.weather_code?r.hourly.weather_code[i]:c.weather_code, times[i], r.daily))}<div class="hi2">${Math.round(r.hourly.temperature_2m[i])}°</div><div class="hp">${r.hourly.precipitation_probability[i]??0}% 💧</div></div>`; }
   $('hours').innerHTML=hh;
   if(r.daily && r.daily.time && r.daily.temperature_2m_max){
     $('day5title').textContent='5-Day — '+city.name.charAt(0)+city.name.slice(1).toLowerCase().replace(/ \w/g, m=>m.toUpperCase());
@@ -4247,6 +4433,8 @@ function renderCityNow(idx){
 /* animated condition art — one visual language for the NOW sky,
    the Next Hours icons and the 5-Day icons */
 function wxIcon(cls){
+  if(cls==='night') return `<svg class="wxi" viewBox="0 0 48 48"><path d="M33 6 a18 18 0 1 0 9 36 a15 15 0 1 1 -9 -36 Z" fill="#f3e9c8"/><g fill="#cfe2f5"><circle cx="38" cy="10" r="1.8"/><circle cx="43" cy="20" r="1.4"/><circle cx="35" cy="27" r="1.2"/></g></svg>`;
+  if(cls==='partlynight') return `<svg class="wxi" viewBox="0 0 48 48"><path d="M30 3 a13 13 0 1 0 6.5 26 a11 11 0 1 1 -6.5 -26 Z" fill="#f3e9c8"/><path class="wxc" d="M11 40 a8 8 0 1 1 2-15.8 A10 10 0 0 1 32 27 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/></svg>`;
   if(cls==='sun') return `<svg class="wxi" viewBox="0 0 48 48"><g class="wxr" stroke="#f5b921" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.5 9.5l4 4M34.5 34.5l4 4M38.5 9.5l-4 4M13.5 34.5l-4 4"/></g><circle cx="24" cy="24" r="9.5" fill="#f5b921"/></svg>`;
   if(cls==='rain') return `<svg class="wxi" viewBox="0 0 48 48"><path class="wxc" d="M14 29 a8 8 0 1 1 2-15.8 A10 10 0 0 1 35 16 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/><g stroke="#7fd0ff" stroke-width="3.2" stroke-linecap="round"><path class="wxd d1" d="M16 35l-2.4 5"/><path class="wxd d2" d="M25 35l-2.4 5"/><path class="wxd d3" d="M34 35l-2.4 5"/></g></svg>`;
   if(cls==='snow') return `<svg class="wxi" viewBox="0 0 48 48"><path class="wxc" d="M14 29 a8 8 0 1 1 2-15.8 A10 10 0 0 1 35 16 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/><g fill="#eaf4ff"><circle class="wxd d1" cx="16" cy="37" r="2.6"/><circle class="wxd d2" cx="25" cy="37" r="2.6"/><circle class="wxd d3" cx="34" cy="37" r="2.6"/></g></svg>`;
@@ -4273,7 +4461,9 @@ setInterval(()=>{
   setTimeout(()=>{ nowCityIdx=(nowCityIdx+1)%CITIES.length; renderCityNow(nowCityIdx);
     np.classList.remove('xfade'); hp.classList.remove('xfade'); if(dp) dp.classList.remove('xfade'); }, 330);
 }, 15000);
+let wireGen=0;
 async function loadWire(){
+  const _gen=++wireGen; /* ~10 loaders call this; only the newest run may paint */
   let severe=false, alertHtml='';
   const alertItems=[];
   try{
@@ -4285,14 +4475,25 @@ async function loadWire(){
     var tickerNews=(j.info||j.local||[]).map(itemText).filter(Boolean);
   }catch(e){ var tickerTraffic=[], tickerNews=[]; }
   try{
-    const aj=await (await fetch('https://api.weather.gov/alerts/active?point='+LAT+','+LON)).json();
-    const feats=aj.features||[];
+    /* ALL SIX COAST COUNTIES, not the Gulfport point: a warning over
+       Jackson/Pearl River/Stone/George that misses one lat/lon used to
+       leave the rail saying "No active alerts". County codes verified
+       against api.weather.gov/zones/county (Dec 10, 2026): MSC039 George,
+       MSC045 Hancock, MSC047 Harrison, MSC059 Jackson, MSC109 Pearl
+       River, MSC131 Stone. */
+    const aj=await (await fetch('https://api.weather.gov/alerts/active?zone=MSC039,MSC045,MSC047,MSC059,MSC109,MSC131')).json();
+    if(_gen!==wireGen) return;
+    const _seen=new Set();
+    const feats=(aj.features||[]).filter(f=>{ const id=f.id||(f.properties||{}).id; if(!id||_seen.has(id)) return false; _seen.add(id); return true; })
+      .sort((a,b)=>(/Warning|Emergency/.test((b.properties||{}).event||'')?1:0)-(/Warning|Emergency/.test((a.properties||{}).event||'')?1:0));
     severeAlerts=feats.filter(f=>/Warning|Emergency/.test((f.properties||{}).event||''));
     severeMode=severeAlerts.length>0;
-    if(severeMode && $('scene-alert').classList.contains('on')) renderAlertScene();
-    if(feats.length){ severe=feats.some(f=>/Warning|Emergency/.test(f.properties.event));
-      alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${f.properties.event}</b> — ${f.properties.areaDesc||''}</div>`).join('');
-      alertItems.unshift(...feats.map(f=>'⚠ '+f.properties.event+': '+(f.properties.headline||''))); }
+    /* NWS answered, so it is authoritative — ticker wx is only a fallback */
+    severe=severeMode; alertHtml=''; alertItems.length=0;
+    if(feats.length){
+      alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${escW(f.properties.event)}</b> — ${escW(f.properties.areaDesc||'')}</div>`).join('')
+        +(feats.length>3?`<div class="al"><b>+${feats.length-3} more</b> Coast alert${feats.length-3===1?'':'s'} in The Pulse</div>`:'');
+      alertItems.unshift(...feats.map(f=>'⚠ '+escW(f.properties.event)+': '+escW(f.properties.headline||f.properties.areaDesc||''))); }
   }catch(e){}
   /* pools: incidents (traffic-data.json), events (events.json), news */
   const incPool=[], evPool=[], newsPool=[];
@@ -4309,9 +4510,9 @@ async function loadWire(){
     const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t0=new Date(); t0.setHours(0,0,0,0);
     (Array.isArray(ej)?ej:[]).filter(e=>{ const d=new Date(e.date+'T12:00:00'); return !isNaN(d)&&d>=t0; })
-      .sort((x,y)=>x.date<y.date?-1:1).slice(0,12).forEach(e=>{ const d=new Date(e.date+'T12:00:00');
+      .filter(e=>!channelBlocked(e)).sort((x,y)=>x.date<y.date?-1:1).slice(0,12).forEach(e=>{ const d=new Date(e.date+'T12:00:00');
         evPool.push({ city:matchCity(`${e.title} ${e.location||''}`),
-          html:'📅 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(e.title)+(e.location?' · '+escW(e.location):'') }); });
+          html:'📅 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(e.title)+(e.location?' · '+escW(cleanLoc(e.location)):'') }); });
   }catch(e){}
   try{
     const mj=await (await fetch('mardigras.json?t='+Date.now())).json();
@@ -4365,6 +4566,7 @@ async function loadWire(){
   flightCrawlItems.forEach(t=>coast.push(escW(t)));
   (WIRE.messages||[]).filter(Boolean).forEach(m=>coast.push(escW(m)));
   blocks.push(...coast);
+  if(_gen!==wireGen) return;
   const items=[...alertItems, ...breakingCrawlItems, ...blocks];
   if(items.length) crawlItems=items;
   if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
@@ -4378,20 +4580,45 @@ let crawlX=0; /* survives rebuilds: loadWire() re-runs on every data
    refresh (and every 120s), and the old startCrawl reset x=0 each time —
    the crawl never got past its first ~20,000px, so most city sponsor
    credits (and most of the wire) NEVER reached the screen (Luke, Dec 9). */
+let crawlHash='', crawlHalf=0;
 function startCrawl(){
   const track=$('crawltrack');
   const sep=' &nbsp;<b>///</b>&nbsp; ';
   let seq=crawlItems.map(t=>`<span>${t}</span>`).join(sep)+sep;
+  if(seq===crawlHash && crawlAnim) return; /* same wire: never rebuild under the viewer */
+  /* anchor to CONTENT: remember the item at the window's left edge and
+     how far into it we are, so an item added ahead of the playhead
+     (breaking news unshifts at the front) cannot jump the crawl */
+  let anchor=null;
+  try{ const pos=-crawlX;
+    for(const sp of track.querySelectorAll(':scope > span')){
+      if(sp.offsetLeft+sp.offsetWidth>pos){ anchor={ text:sp.textContent, into:pos-sp.offsetLeft }; break; } }
+  }catch(e){}
+  crawlHash=seq;
   track.innerHTML=seq;
   const win=$('crawlwin').clientWidth||1920;
   let reps=1;
   while(track.scrollWidth<win && reps<16){ seq+=seq; reps*=2; track.innerHTML=seq; }
   track.innerHTML=seq+seq; /* two identical halves, each >= window: gapless seamless loop, full from load */
-  const half0=track.scrollWidth/2;
-  if(half0) crawlX=crawlX%half0; /* keep our place in the new track */
+  crawlHalf=track.scrollWidth/2;
+  let anchored=false;
+  if(anchor && anchor.text){
+    for(const sp of track.querySelectorAll(':scope > span')){
+      if(sp.offsetLeft>=crawlHalf) break;
+      if(sp.textContent===anchor.text){ crawlX=-(sp.offsetLeft+Math.min(anchor.into, sp.offsetWidth)); anchored=true; break; } }
+  }
+  if(!anchored && crawlHalf) crawlX=crawlX%crawlHalf;
   track.style.transform=`translateX(${crawlX}px)`;
   if(crawlAnim) cancelAnimationFrame(crawlAnim);
-  (function step(){ const half=track.scrollWidth/2; crawlX-=2.8; if(half && crawlX<=-half) crawlX+=half; track.style.transform=`translateX(${crawlX}px)`; crawlAnim=requestAnimationFrame(step); })();
+  /* TIME-based at the same nominal rate the old 2.8px/frame gave at
+     60Hz (168px/s) — a 120Hz TV no longer doubles it, 30fps OBS no
+     longer halves it. Half-width is cached, not re-measured per frame. */
+  let last=performance.now();
+  (function step(now){ now=now||performance.now();
+    const dt=Math.min(250, Math.max(0, now-last)); last=now;
+    crawlX-=168*dt/1000;
+    if(crawlHalf && crawlX<=-crawlHalf) crawlX+=crawlHalf;
+    track.style.transform=`translateX(${crawlX}px)`; crawlAnim=requestAnimationFrame(step); })();
 }
 loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadSports(); loadLottery(); loadWire(); });
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
@@ -4515,19 +4742,19 @@ async function loadBuoys(){
 }
 function seasonNow(){
   const m=new Date().getMonth();
-  return m<=1?'Winter':m<=4?'Spring':m<=7?'Summer':'Fall';
+  return (m===11||m<=1)?'Winter':m<=4?'Spring':m<=7?'Summer':'Fall'; /* December is winter, August is summer */
 }
 async function loadFishingReport(){
   try{
     const j=await (await fetch('fishing.json?t='+Date.now())).json();
     let html='';
     (j.current_notices||[]).slice(0,2).forEach(n=>{
-      html+=`<div class="frrow"><span class="frtag">${escW(n.scope||'')} ${escW(n.status||'')}</span> — <b>${escW(n.species||'')}</b> · ${escW(n.date||'')}</div>`;
+      html+=`<div class="frrow"><span class="frtag">${escW(n.scope||'')} ${escW(n.status||'')}</span> — <b>${escW(n.species||'')}</b> · ${escW(plainDate(n.date||''))}</div>`;
     });
     const sn=seasonNow();
     const items=((j.seasonal_guidance||{}).items||[]);
     const inSeason=items.filter(x=>new RegExp(sn,'i').test(x.season||''));
-    const show=(inSeason.length?inSeason:items).slice(0,3);
+    const show=(inSeason.length?inSeason:items).slice(0,2); /* 2 notices + 2 guidance + source note is what the column actually holds — the 3rd guidance row aired sliced in half */
     if(show.length) html+=show.map(x=>`<div class="frrow"><b>${escW(x.species)}</b> — ${escW(x.season||'')} · ${escW(x.area||'')}</div>`).join('');
     html+=`<div class="frnote">Notices: Mississippi DMR (dmr.ms.gov) · Seasonal guidance: MS DMR Saltwater Fish ID Booklet</div>`;
     if($('fishrep')) $('fishrep').innerHTML=html;
@@ -4561,7 +4788,8 @@ async function loadSeasons(){
        .forEach(x=>{ nextRows.push(`<div class="sznrow"><div class="sznname">${escW(x.name)}</div><div class="sznmeta">${escW(x.status)}</div></div>`); });
     if($('sznopen')) $('sznopen').innerHTML=sznPaginate(openRows,'<div class="frnote">No dated seasons are open today.</div>');
     if($('sznnext')) $('sznnext').innerHTML=sznPaginate(nextRows,'');
-    sznPageReset();
+    seasonsOk=(openRows.length+nextRows.length)>0;
+    if(!$('scene-seasons').classList.contains('on')) sznPageReset();
   }catch(e){}
 }
 /* seasons columns paginate at 4 rows/page with a crossfade — no row
@@ -4600,7 +4828,9 @@ function seasonsEnter(){ playEnter('scene-seasons'); sznPageReset();
      page 2 inside the hold at the current page count */
   sznHoldSec=13;
   if(sznTimer) clearInterval(sznTimer);
-  sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, 8000); }
+  /* pages split the 13s evenly (2 pages = 6.5s each, clean cut) instead
+     of page 1 taking 8s + a 1.1s ghost and page 2 getting 3.9s */
+  if(maxPages>1) sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, Math.floor(13000/maxPages)); }
 function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; } }
 /* Coast Cams scene — MDOT live camera wall (cams-inventory.json, built
    by the cam inventory pass: every URL verified hotlinkable with a
@@ -4647,7 +4877,7 @@ function renderCamPage(){
   const slice=[]; for(let i=0;i<per;i++) slice.push(camWall[(off+i*stride)%N]);
   grid.innerHTML=slice.map(c=>{
     const su=camStreamUrl(c);
-    return `<div class="camcell" data-mode="snap"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="this.parentElement.style.display='none'">`+
+    return `<div class="camcell" data-mode="snap" data-cam="${camWall.indexOf(c)}"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="camCellError(this)">`+
     (su?`<video muted playsinline autoplay data-su="${su}"></video>`:'')+
     `<div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">${su?'CONNECTING\u2026':'LIVE FEED'}</span></small></div></div>`;
   }).join('');
@@ -4670,8 +4900,22 @@ function renderCamPage(){
     } else { clearTimeout(to); fail(); }
   });
   camSnapTimer=setInterval(()=>{ if(!camWallActive) return;
-    grid.querySelectorAll('.camcell[data-mode="snap"] img').forEach(img=>{ img.src=img.src.replace(/&t=\d+$/,'')+'&t='+Date.now(); });
+    grid.querySelectorAll('.camcell[data-mode="snap"] img').forEach(img=>{ const u=img.src.replace(/&t=\d+$/,'')+'&t='+Date.now();
+      const pre=new Image(); pre.onload=()=>{ img.src=u; }; pre.onerror=()=>camCellError(img); pre.src=u; });
   }, 2500);
+}
+function camCellError(img){
+  const cell=img.parentElement; if(!cell || !camWall.length) return;
+  const tries=(+cell.dataset.tries||0)+1; cell.dataset.tries=String(tries);
+  if(tries>10) return;
+  const shown=new Set([...document.querySelectorAll('#camgrid .camcell')].map(x=>+x.dataset.cam));
+  let i=(+cell.dataset.cam||0);
+  for(let k=0;k<camWall.length;k++){ i=(i+1)%camWall.length; if(!shown.has(i)) break; }
+  const c=camWall[i]; cell.dataset.cam=String(i); cell.dataset.mode='snap';
+  const v=cell.querySelector('video'); if(v) v.remove();
+  const lab=cell.querySelector('.camlab');
+  if(lab) lab.innerHTML=`${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">LIVE FEED</span></small>`;
+  img.src=c.image_url+'&t='+Date.now();
 }
 function camsEnter(){ camWallActive=true; camWallOffset=camCursorGet(); renderCamPage(); camCursorSet(camWallOffset+6); }
 function camsLeave(){ camWallActive=false; teardownCamWall(); }
@@ -4718,7 +4962,7 @@ function showCam(){
   const i=camNext % CAMS.length; camNext++;
   const c=CAMS[i];
   camCursorSet(camNext);
-  $('camname').textContent=c.title;
+  $('camname').textContent=String(c.title||'').replace(/\s+PTZ\b/gi,'').replace(/\bMM\s*(\d+)/gi,'Mile $1');
   $('camcount').textContent='CAM '+(i+1)+' OF '+CAMS.length;
   camStatus('CONNECTING…', false);
   const v=$('camvideo');
@@ -4729,7 +4973,7 @@ function showCam(){
     camStatus('● LIVE — MDOT', true);
     camDwell=setTimeout(()=>{ if(camActive && gen===camGen) showCam(); }, 10000); };
   v.addEventListener('playing', onPlaying);
-  camWatch=setTimeout(()=>camFail(gen), 8000);
+  camWatch=setTimeout(()=>camFail(gen), 4000); /* 10s scene: a dead cam must not burn most of it */
   if(window.Hls && Hls.isSupported()){
     camHls=new Hls({ maxBufferLength:10, liveSyncDurationCount:2, fragLoadingMaxRetry:1, manifestLoadingMaxRetry:1 });
     camHls.loadSource(url); camHls.attachMedia(v);
@@ -4821,11 +5065,11 @@ async function refreshMapIncidents(){
       geometry:{ type:'Point', coordinates:[a.lon,a.lat] }, properties:{ title:a.title } }));
     mapIncCount=feats.length;
     MAP_ALERTS=j.alerts||[];
-    try{ buildTourPlan(); }catch(e){}
+    if(!mapActive){ try{ buildTourPlan(); }catch(e){} } /* a refresh landing mid-visit applies next visit */
     const src=map3d.getSource('incs'); if(src) src.setData({ type:'FeatureCollection', features:feats });
     buildFlow(j.alerts||[]);
     mapDataReady=true;
-    try{ updateIncPopups(); }catch(e){}
+    if(!mapActive){ try{ updateIncPopups(); }catch(e){} }
   }catch(e){}
 }
 let MAP_ALERTS=[], mapRegional=true, mapCenter=[-89.15,30.72];
@@ -4839,7 +5083,7 @@ let MAP_ALERTS=[], mapRegional=true, mapCenter=[-89.15,30.72];
    Road shields (I-10, US 49, MS 26) keep their standard form. */
 function expandText(s){
   if(!s) return s;
-  s=String(s).replace(/Bay St\. Louis/g, 'BAYSTLTOKEN');
+  s=String(s).replace(/Bay St\.? Louis/gi, 'BAYSTLTOKEN').replace(/\bEX\s*(\d+[A-Z]?)/g, 'Exit $1');
   s=s.replace(/\bBOTH DIRS\b/g,'Both Directions')
      .replace(/\bWB\b/g,'Westbound').replace(/\bEB\b/g,'Eastbound')
      .replace(/\bNB\b/g,'Northbound').replace(/\bSB\b/g,'Southbound')
@@ -4850,8 +5094,7 @@ function expandText(s){
   return s.replace(/BAYSTLTOKEN/g, 'Bay St. Louis');
 }
 function incidentLabel(a){
-  let city=null;
-  { let bd=1e9; for(const c of CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; city=c; } } }
+  const city=tfbCityOf(a); /* ONE city assignment for map count, popups and traffic board */
   const road=((a.title||'').match(/^(I-\d+|US \d+|MS \d+)/)||[])[1]||'';
   const lanes=a.lanes||''; let dir='';
   if(/both directions/i.test(lanes)) dir='BOTH DIRS';
@@ -4864,7 +5107,8 @@ function incidentLabel(a){
     const side=Math.abs(dLat)>=Math.abs(dLon) ? (dLat>=0?'NORTH':'SOUTH') : (dLon>=0?'EAST':'WEST');
     head=city.name+' \u2014 '+side; }
   let what='';
-  try{ const st=incidentStory(a); const m=st.match(/^[^.!?]+[.!?]/); what=m?m[0].trim():st; }catch(e){}
+  try{ const st=incidentStory(a).replace(/U\.S\./g,'USTOKEN').replace(/St\./g,'STTOKEN');
+    const m=st.match(/^[^.!?]+[.!?]/); what=(m?m[0].trim():st).replace(/USTOKEN/g,'U.S.').replace(/STTOKEN/g,'St.'); }catch(e){}
   if(!what) what=lanes.replace(/\s+(Both Directions|Westbound|Eastbound|Northbound|Southbound)\s*$/i,'').trim() || a.impact || '';
   const sev=(a.impact==='Closed'||a.impact==='High') ? '#ff5347' : (a.impact==='Moderate' ? '#f5b921' : '#7fd0ff');
   return { head, what, sev };
@@ -4882,10 +5126,14 @@ function updateIncPopups(){
     show=list.slice().sort((x,y)=>sevRank(x)-sevRank(y));
     hidden=Math.max(0, show.length-6); show=show.slice(0,6);
   } else {
-    const scored=list.map(a=>({ a, d:Math.hypot(a.lat-mapCenter[1],(a.lon-mapCenter[0])*1.15) }))
-                     .sort((x,y)=> sevRank(x.a)-sevRank(y.a) || x.d-y.d);
-    let use=scored.filter(o=>o.d<=0.5); /* no nearest-incident fallback: a clear stop shows no cards */
-    hidden=Math.max(0, use.length-4); show=use.slice(0,4).map(o=>o.a);
+    /* the featured city's OWN incidents only (same assignment as the
+       count in the label) — a clear city shows no cards and no chip,
+       never "roads clear" over somebody else's incident */
+    const feat=mapFeatured;
+    const mine=list.filter(a=>feat ? tfbCityOf(a).name===feat.name
+      : Math.hypot(a.lat-mapCenter[1],(a.lon-mapCenter[0])*1.15)<=0.25)
+      .sort((x,y)=>sevRank(x)-sevRank(y));
+    hidden=Math.max(0, mine.length-4); show=mine.slice(0,4);
   }
   if(!wrap) return;
   for(const a of show){
@@ -5037,7 +5285,7 @@ function stopPulse(){ if(pulseTimer){ clearInterval(pulseTimer); pulseTimer=null
    noted on the regional label + the +N MORE chip. The scene's
    duration flexes to the plan (mapSceneMs) — see showScene.
    ===================================================================== */
-let tourPlan=[], tourIdx=0, tourExtra=0, incBigTimer=null, mapSceneMs=66000;
+let tourPlan=[], tourIdx=0, tourExtra=0, incBigTimer=null, mapSceneMs=13000;
 /* CONTINUOUS GLIDE (Luke, Dec 9): one persistent map, one rAF-driven
    camera. flyTo's arc (zoom out, swing, dive) read as bouncing on
    the TV; glideTo interpolates center/zoom/pitch with a smoothstep
@@ -5094,11 +5342,7 @@ function buildTourPlan(){
   const feat=mapFeatured || MAP_CITY_ORDER[mapCityIdx];
   const mine=(MAP_ALERTS||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon))
     .map(a=>({ a, d:Math.hypot(a.lat-feat.c[1],(a.lon-feat.c[0])*1.15) }))
-    .filter(o=>{ /* assigned to the featured city = nearest of the order */
-      let bd=1e18, bc=null;
-      for(const c of MAP_CITY_ORDER){ const d=Math.hypot(o.a.lat-c.c[1],(o.a.lon-c.c[0])*1.15); if(d<bd){ bd=d; bc=c; } }
-      return bc===feat;
-    })
+    .filter(o=>tfbCityOf(o.a).name===feat.name) /* same assignment as popups + traffic board */
     .sort((x,y)=> sevRankOf(x.a)-sevRankOf(y.a) || x.d-y.d)
     .map(o=>o.a);
   /* SHORT visit (Luke, Dec 9, 8:00 PM): ~13s class, like the other
@@ -5130,9 +5374,18 @@ function fmtEnd(end){ const m=String(end||'').match(/(\d+)\/(\d+)\/(\d+)\s+(\d+)
 function roadSpoken(r){ if(/^I-/.test(r)) return 'Interstate '+r.slice(2);
   if(/^US /.test(r)) return 'U.S. '+r.slice(3);
   if(/^MS /.test(r)) return 'Highway '+r.slice(3); return r; }
-function cityNameFor(a){ let city=CITIES[0], bd=1e9;
-  for(const c of CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; city=c; } }
+function cityNameFor(a){ const city=tfbCityOf(a);
   return city.name.split(' ').map(w=> w==='ST.'?'St.':(w.charAt(0)+w.slice(1).toLowerCase())).join(' '); }
+function incidentFuture(a){
+  const det=String(a.detail||'');
+  const MO={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11,jan:0,feb:1,mar:2,apr:3,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
+  const m=/(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?/i.exec(det);
+  if(!m) return false;
+  const now=new Date(); now.setHours(0,0,0,0);
+  let d=new Date(now.getFullYear(), MO[m[1].toLowerCase()], +m[2]);
+  if(d<new Date(now.getTime()-180*864e5)) d=new Date(now.getFullYear()+1, MO[m[1].toLowerCase()], +m[2]);
+  return d>now;
+}
 function incidentStory(a){
   const city=cityNameFor(a);
   const tm=(a.title||'').match(/^(I-\d+|US \d+|MS \d+)\s*(.*)$/);
@@ -5140,11 +5393,14 @@ function incidentStory(a){
   const dirM=lanes.match(/(Both Directions|Westbound|Eastbound|Northbound|Southbound)/i);
   const dir=dirM?dirM[1].toLowerCase():'';
   const dirPhrase= dir==='both directions' ? ' in both directions' : (dir?' '+dir:'');
-  const act= a.type==='closed-roads' ? 'The road is closed' : a.type==='incident-alerts' ? 'An incident is reported' : 'Road work is underway';
+  const _fut=incidentFuture(a);
+  const act= _fut ? (a.type==='closed-roads' ? 'A closure is scheduled' : a.type==='incident-alerts' ? 'A traffic advisory is scheduled' : 'Road work is scheduled')
+    : a.type==='closed-roads' ? 'The road is closed' : a.type==='incident-alerts' ? 'An incident is reported' : 'Road work is underway';
   let s1;
   if(tm){ const seg=expandText(tm[2].trim()); s1=`${act} on ${roadSpoken(tm[1])}${seg?' '+seg:''}${dirPhrase} in ${city}.`; }
   else { s1=`${act} \u2014 ${expandText((a.title||'').trim())} in ${city}.`; }
-  let det=expandText((a.detail||'').trim()).replace(/\s+\./g,'.').replace(/\s{2,}/g,' ');
+  let det=expandText((a.detail||'').trim()).replace(/\s+\./g,'.').replace(/\.{2,}/g,'.').replace(/\s{2,}/g,' ');
+  if(det && !/[.!?]$/.test(det)) det+='.';
   let story=s1;
   if(det) story+=' '+det;
   else if(a.type!=='closed-roads'){ const status=lanes.replace(dirM?dirM[0]:'','').trim();
@@ -5184,7 +5440,8 @@ function mapFly(){
 function runTourLeg(){
   if(!mapActive || !map3d || !mapReady) return;
   if(!tourPlan.length) buildTourPlan();
-  const leg=tourPlan[tourIdx % tourPlan.length]; tourIdx++;
+  if(tourIdx>=tourPlan.length) return; /* no glide-back restart at scene end */
+  const leg=tourPlan[tourIdx]; tourIdx++;
   tourCurrentKey=legKey(leg);
   hideIncBig();
   if(leg.type==='regional'){
@@ -5214,7 +5471,7 @@ function runTourLeg(){
        showIncBig would hide that popup (it suppresses its own
        incident's card), so it is not used here. */
   }
-  mapTimer=setTimeout(runTourLeg, leg.ms);
+  if(tourIdx<tourPlan.length) mapTimer=setTimeout(runTourLeg, leg.ms);
 }
 setTimeout(()=>{ try{ initMap(); }catch(e){} }, 1500);
 setTimeout(()=>{ try{ initFlMap(); }catch(e){} }, 3200); /* flights map precache (Luke, Dec 9): warm it long before the scene airs so it never shows half-loaded */
@@ -5263,10 +5520,12 @@ const TFB_CITIES=[
   { name:'HATTIESBURG', sub:'FORREST / LAMAR', lat:31.3271, lon:-89.2903 },
   { name:'LUCEDALE', sub:'GEORGE COUNTY', lat:30.9252, lon:-88.8903 }
 ];
-let tfbAlerts=null;
+let tfbAlerts=null, tfbAt=0;
 async function tfbLoad(){
   try{ const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
-    tfbAlerts=j.alerts||[]; }catch(e){ if(!tfbAlerts) tfbAlerts=[]; }
+    if(!Array.isArray(j.alerts)) throw new Error('no alerts');
+    tfbAlerts=j.alerts; tfbAt=Date.now(); tfbOk=true;
+  }catch(e){ if(Date.now()-tfbAt>3*36e5) tfbOk=false; } /* fetch failure is never ALL CLEAR */
 }
 function tfbCityOf(a){ let bc=TFB_CITIES[0], bd=1e18;
   for(const c of TFB_CITIES){ const d=Math.hypot(c.lat-a.lat,(c.lon-a.lon)*1.15); if(d<bd){ bd=d; bc=c; } } return bc; }
@@ -5293,8 +5552,10 @@ function tfbEnter(){
     try{ localStorage.setItem('cc24_tfb_city', String((TFB_CITIES.indexOf(chosen)+1)%TFB_CITIES.length)); }catch(e){}
     const mine=byCity.get(chosen).slice().sort((x,y)=> sevRankOf(x)-sevRankOf(y) || x.lon-y.lon);
     cityEl.innerHTML=escW(chosen.name)+' <b>\u2022 '+escW(chosen.sub)+'</b>';
-    rowsEl.innerHTML=mine.map(a=>{ const L=incidentLabel(a);
-      return `<div class="tfbrow" style="border-left-color:${L.sev}"><div class="tfbh">${escW(expandText(L.head))}</div><div class="tfbw">${escW(incidentStory(a))}</div></div>`; }).join('');
+    rowsEl.classList.toggle('dense', mine.length>3);
+    rowsEl.innerHTML=mine.slice(0,4).map(a=>{ const L=incidentLabel(a);
+      return `<div class="tfbrow" style="border-left-color:${L.sev}"><div class="tfbh">${escW(expandText(L.head))}</div><div class="tfbw">${escW(incidentStory(a))}</div></div>`; }).join('')
+      +(mine.length>4?`<div class="tfbmore">+ ${mine.length-4} MORE INCIDENT${mine.length-4===1?'':'S'} NEAR ${escW(chosen.name)} — SEE THE MAP AND THE PULSE</div>`:'');
   };
   if(tfbAlerts===null){ tfbLoad().then(render); } else { render(); tfbLoad(); }
 }
@@ -5307,8 +5568,9 @@ async function loadModel(){
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const iso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
     const days=loc.daily||[];
-    const day=days.find(d=>d.date===iso) || days[0];
-    if(!day) return;
+    const day=days.find(d=>d.date===iso);
+    modelOk=!!(day && stampAgeH(j.generated_utc)<=36); /* a stalled run never airs as TODAY */
+    if(!modelOk) return;
     $('modelhi').textContent=day.hi+'°'; $('modello').textContent=day.lo+'°';
     const setRange=(mark,p10el,p90el,med,p10,p90)=>{
       if(p10==null||p90==null||!(p90>p10)){ $(mark).style.display='none'; return; }
@@ -5367,6 +5629,11 @@ async function loadFishing(){
   const s=solunar();
   $('moonphase').textContent=s.phase;
   $('moonsub').textContent=`${s.illum}% illuminated • moon age ${s.age.toFixed(1)} days`;
+  try{ const am=await (await fetch('almanac.json?t='+Date.now())).json();
+    if(am && am.date===ccChicagoToday() && am.moon){ /* one moon on the channel */
+      $('moonphase').textContent=am.moon.phase;
+      $('moonsub').textContent=`${am.moon.illumination_pct}% illuminated • moon age ${s.age.toFixed(1)} days`; }
+  }catch(e){}
   $('solunarrows').innerHTML=
     `<div class="mrrow"><span>Major feeding</span><span>${s.major1}</span></div>`+
     `<div class="mrrow"><span>Major feeding</span><span>${s.major2}</span></div>`+
@@ -5378,7 +5645,7 @@ async function loadFishing(){
     $('watertemp').textContent=Math.round(j.current.sea_surface_temperature*9/5+32)+'°F';
     const ft=j.current.wave_height*3.281;
     const surf= ft<0.7?'Calm — glassy to a light ripple' : ft<1.5?'Light chop — small surf' : ft<2.5?'Moderate surf — choppy' : ft<4?'Rough surf — whitecaps likely' : 'Heavy surf — use caution';
-    $('surfht').textContent=ft.toFixed(1)+' ft';
+    $('surfht').textContent=ft.toFixed(1)+' ft'; fishingAt=Date.now();
     $('surfsub').textContent=surf;
     $('fishrows').innerHTML=`<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div>`+
       (lastWindMph!=null?`<div class="mrrow"><span>Wind (Gulfport)</span><span>${Math.round(lastWindMph)} mph</span></div>`:'');
@@ -5388,9 +5655,11 @@ async function loadFishing(){
     const b=`${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}`, e2=new Date(t.getTime()+864e5), e=`${e2.getFullYear()}${p(e2.getMonth()+1)}${p(e2.getDate())}`;
     const u=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GulfXTV&begin_date=${b}&end_date=${e}&datum=MLLW&station=8745557&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
     const j=await (await fetch(u)).json(); let rows='';
-    (j.predictions||[]).slice(0,6).forEach(pr=>{ const d=new Date(pr.t.replace(' ','T'));
-      rows+=`<div class="mrrow"><span>${pr.type==='H'?'High tide':'Low tide'}</span><span>${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} · ${parseFloat(pr.v).toFixed(1)} ft</span></div>`; });
-    if(rows) $('fishtides').innerHTML=rows;
+    const _now=new Date();
+    (j.predictions||[]).map(pr=>({pr, d:new Date(pr.t.replace(' ','T'))})).filter(o=>o.d>_now).slice(0,5)
+      .forEach(({pr,d})=>{ const day=d.toDateString()===_now.toDateString()?'Today':d.toLocaleDateString('en-US',{weekday:'short'});
+      rows+=`<div class="mrrow"><span>${pr.type==='H'?'High tide':'Low tide'} · ${day}</span><span>${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} · ${parseFloat(pr.v).toFixed(1)} ft</span></div>`; });
+    if(rows){ $('fishtides').innerHTML=rows; fishingAt=Date.now(); }
   }catch(e){}
 }
 loadFishing(); setInterval(loadFishing, 1800000);
@@ -5398,12 +5667,22 @@ loadFishing(); setInterval(loadFishing, 1800000);
    COAST HAPPENINGS — events.json (community calendar), events only
    (headlines live in The Pulse crawl, not on this board)
    ===================================================================== */
+function eventUseful(e){
+  if(!e || channelBlocked(e)) return false;
+  const t=ccChicagoToday();
+  if(e.date<t) return false;
+  if(e.date>t) return true;
+  const m=clockMin(e.time); if(m==null) return true; /* all-day / unstated stays */
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
+  return m >= (now.getHours()*60+now.getMinutes())-60; /* finished today is not "happening" */
+}
+function eventSort(a,b){ return a.date<b.date?-1:a.date>b.date?1:((clockMin(a.time)??9999)-(clockMin(b.time)??9999)); }
 async function loadHappenings(){
   let evs=[];
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=(Array.isArray(ej)?ej:[]).filter(e=>e.date>=todayIso).sort((a,b)=>a.date<b.date?-1:1).slice(0,5); }catch(e){}
+    evs=(Array.isArray(ej)?ej:[]).filter(eventUseful).sort(eventSort).slice(0,7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
   /* cards are built as a pool, then split across two crossfading
      pages with breathing room (Luke, Dec 9): events spread over
      both pages; the cruise card is spliced mid-pool and the lights
@@ -5411,7 +5690,7 @@ async function loadHappenings(){
      the pages instead of stacking into one */
   const cards=[];
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
-    cards.push(`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(e.location||'')}</div></div></div>`); }); }
+    cards.push(`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(cleanLoc(e.location||''))}</div></div></div>`); }); }
   else { cards.push(`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`); }
   try{ const cj=await (await fetch('cruise.json?t='+Date.now())).json();
     const t2=new Date(); const tIso2=`${t2.getFullYear()}-${String(t2.getMonth()+1).padStart(2,'0')}-${String(t2.getDate()).padStart(2,'0')}`;
@@ -5427,7 +5706,7 @@ async function loadHappenings(){
     }
   }catch(e){}
   if(evs.length && evs.length<3) cards.push(`<div class="hap"><div><div class="htitle">Your event on Coast Beacon</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`);
-  const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2) return;
+  const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2 || $('scene-happenings').classList.contains('on')) return; /* no mid-visit yank */
   if(cards.length<=4){ p1.innerHTML=cards.join(''); p2.innerHTML=''; }
   else { const half=Math.ceil(cards.length/2);
     p1.innerHTML='<div class="hapg">PAGE 1 OF 2</div>'+cards.slice(0,half).join('');
@@ -5448,6 +5727,9 @@ async function loadBeaches(){
   try{
     const j=await (await fetch('beaches.json?t='+Date.now())).json();
     const sts=j.stations||[];
+    const _samp=sts.map(s=>Date.parse(s.sampled||'')).filter(isFinite);
+    beachesOk=sts.length>0 && _samp.length>0 && (Date.now()-Math.max(..._samp))<30*864e5;
+    if(!beachesOk) return;
     const adv=sts.filter(s=>s.advisory), cls=sts.filter(s=>s.closed);
     $('bchsum').innerHTML = cls.length
       ? `<span class="closed">${cls.length} station${cls.length>1?'s':''} CLOSED</span> • ${adv.length} under advisory • ${sts.length} monitored`
@@ -5819,7 +6101,9 @@ function initTrMap(){
     for(const s of RAIL.stations){
       const d=document.createElement('div'); d.className='trstn';
       d.innerHTML=`<div class="sdot"></div><div class="slab">${escW(s.name)}</div>`;
-      new maplibregl.Marker({ element:d, anchor:'top', offset:[0,-2] }).setLngLat([s.lon,s.lat]).addTo(trMap);
+      const above=/gulfport|pascagoula/i.test(s.name); /* alternate sides so Gulfport/Biloxi pills never sit on each other */
+      if(above) d.style.flexDirection='column-reverse';
+      new maplibregl.Marker({ element:d, anchor:above?'bottom':'top', offset:[0,above?2:-2] }).setLngLat([s.lon,s.lat]).addTo(trMap);
     }
     updateTrainMarkers(); frameTrains(true);
     trMap.on('move', positionTrPops);
@@ -5847,7 +6131,7 @@ function nextDepartureText(){
     }
   }
   if(!best) return 'No more Coast departures today \u2014 service resumes tomorrow morning';
-  return `NEXT DEPARTURE \u2014 Train ${best.t.num} \u2022 ${best.s.name} ${best.s.time}`;
+  return `NEXT COAST DEPARTURE \u2014 Train ${best.t.num} \u2022 ${best.s.name} ${best.s.time}`;
 }
 function featuredTrain(live){
   const g={ lat:30.3674, lon:-89.0928 };
@@ -6339,7 +6623,7 @@ function mgEnter(){
     mgBoardIdx=0; boards.forEach((b,i)=>b.classList.toggle('on', i===0));
     if(mgBoardTimer) clearInterval(mgBoardTimer);
     const dwell=Math.max(5000, Math.floor((mgSceneMs-1200)/boards.length)); /* 5s floor: 8 pages x 5s fits the 44s scene */
-    mgBoardTimer=setInterval(()=>{ if(!mgActive) return; mgBoardIdx=(mgBoardIdx+1)%boards.length;
+    mgBoardTimer=setInterval(()=>{ if(!mgActive || mgBoardIdx>=boards.length-1) return; mgBoardIdx++; /* last board holds, no wrap-back */
       boards.forEach((b,i)=>b.classList.toggle('on', i===mgBoardIdx)); }, dwell);
   }
   initMgMap();
@@ -6552,7 +6836,7 @@ function renderHistory(){
   $('histfact').textContent=best.f;
   $('histnote').textContent= bestDist===0 ? 'On this date in Coast weather history' : `Nearest anniversary — ${bestDist} day${bestDist===1?'':'s'} from today`;
   const more=ranked.slice(1,4);
-  $('histmore').innerHTML=`<div class="hmh">More this week in Coast weather history</div>`+
+  $('histmore').innerHTML=`<div class="hmh">More Coast weather history</div>`+
     more.map(({h})=>`<div class="hmrow"><div class="hmd">${months[h.m-1].slice(0,3)} ${h.d}, ${h.y}</div><div class="hmn">${h.n}</div><div class="hmf">${h.f.split(' — ')[0]}</div></div>`).join('');
 }
 /* =====================================================================
@@ -6607,7 +6891,7 @@ const FLIGHTS_BUILTIN={ airports:[
   { code:'BTR', city:'Baton Rouge', delayed:false, avgDelay:'', reason:'' },
   { code:'LFT', city:'Lafayette, LA', delayed:false, avgDelay:'', reason:'' }
 ]};
-let flightCrawlItems=['✈ All regional airports on time'];
+let flightCrawlItems=[]; /* no data = no claim */
 let FL_DATA=null, TRAVEL_ALERTS=[];
 const APT={ MSY:{lon:-90.26,lat:29.99,drive:'~1 hr 15'}, GPT:{lon:-89.07,lat:30.41,drive:'~15 min'},
             MOB:{lon:-88.24,lat:30.69,drive:'~1 hr'}, PNS:{lon:-87.19,lat:30.47,drive:'~1 hr 45'},
@@ -6620,16 +6904,16 @@ function corridorFor(code){
      from traffic-data.json by road + geography — real text only */
   const hits=TRAVEL_ALERTS.filter(a=>a && isFinite(a.lat) && isFinite(a.lon) && a.title);
   let road='I-10', found=null;
-  if(code==='JAN'){ road='US 49'; found=hits.find(a=>/US 49/.test(a.title)); }
-  else if(code==='MSY'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon<=-89.35); }
-  else if(code==='GPT'){ found=hits.find(a=>/I-10/.test(a.title) && Math.abs(a.lon+89.07)<=0.5); }
-  else if(code==='MOB'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-89.0 && a.lon<=-87.95); }
-  else if(code==='PNS'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-87.95 && a.lon<=-87.2); }
-  else if(code==='PIB'){ road='US 49'; found=hits.find(a=>/US 49/.test(a.title) && a.lat>31.0); }
-  else if(code==='MEI'){ road='I-59'; found=hits.find(a=>/I-59/.test(a.title)) || hits.find(a=>/US 49/.test(a.title) && a.lat>31.8); }
-  else if(code==='VPS'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon>-87.2); }
-  else if(code==='BTR'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon<=-90.4 && a.lon>-91.6); }
-  else if(code==='LFT'){ found=hits.find(a=>/I-10/.test(a.title) && a.lon<=-91.6); }
+  if(code==='JAN'){ road='US 49'; found=hits.find(a=>/^US 49\b/.test(a.title)); }
+  else if(code==='MSY'){ found=hits.find(a=>/^I-10\b/.test(a.title) && a.lon<=-89.35); }
+  else if(code==='GPT'){ found=hits.find(a=>/^I-10\b/.test(a.title) && Math.abs(a.lon+89.07)<=0.22); }
+  else if(code==='MOB'){ found=hits.find(a=>/^I-10\b/.test(a.title) && a.lon>-89.0 && a.lon<=-87.95); }
+  else if(code==='PNS'){ found=hits.find(a=>/^I-10\b/.test(a.title) && a.lon>-87.95 && a.lon<=-87.2); }
+  else if(code==='PIB'){ road='US 49'; found=hits.find(a=>/^US 49\b/.test(a.title) && a.lat>31.0); }
+  else if(code==='MEI'){ road='I-59'; found=hits.find(a=>/^I-59\b/.test(a.title)) || hits.find(a=>/^US 49\b/.test(a.title) && a.lat>31.8); }
+  else if(code==='VPS'){ found=hits.find(a=>/^I-10\b/.test(a.title) && a.lon>-87.2); }
+  else if(code==='BTR'){ found=hits.find(a=>/^I-10\b/.test(a.title) && a.lon<=-90.4 && a.lon>-91.6); }
+  else if(code==='LFT'){ found=hits.find(a=>/^I-10\b/.test(a.title) && a.lon<=-91.6); }
   return { road, found };
 }
 /* Departures-board render (Luke, Dec 9): rows sorted home-first
@@ -6674,7 +6958,10 @@ function flLevel(a){
   return { level:2, ...FL_LV[2] };
 }
 function renderFlights(data){
-  const raw=(data&&Array.isArray(data.airports)&&data.airports.length)?data.airports:FLIGHTS_BUILTIN.airports;
+  flightsOk=!!(data&&Array.isArray(data.airports)&&data.airports.length&&stampAgeH(data.updated)<=3);
+  if(!flightsOk){ flightCrawlItems=[]; return; } /* the builtin all-ON-TIME board never airs as data */
+  const raw=data.airports;
+  { const el=$('flasof'); if(el) el.textContent='FAA as of '+new Date(data.updated).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT. '; }
   FL_LIST=raw.slice().sort((a,b)=>((FL_ORDER[a.code]??9)-(FL_ORDER[b.code]??9)));
   const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
   if(flPageIdx>=pages) flPageIdx=0;
@@ -6694,10 +6981,10 @@ function renderFlights(data){
    paint runs the split-flap spell-out on code / status / details
    (the city name is exempt — it must never read as misspelled). */
 let FL_LIST=[], flPageIdx=0, flPageTimer=null; const FL_PAGE_SIZE=5;
-let flFlapTimers=[];
+let flFlapTimers=[], gptFlapTimers=[]; /* separate pools: gptLeave used to kill the flights flap milliseconds after it started, leaving page 1 scrambled gibberish for its whole 9s */
 function clearFlapTimers(){ flFlapTimers.forEach(t=>clearInterval(t)); flFlapTimers=[]; }
 const FLAP_GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-function flapify(el, text, rowIdx){
+function flapify(el, text, rowIdx, pool){
   if(!el) return;
   const final=String(text||'');
   const chars=final.split('').filter(c=>c!==' ');
@@ -6720,9 +7007,9 @@ function flapify(el, text, rowIdx){
       else { all=false; sp.textContent=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } });
     if(all){ clearInterval(iv); }
   },90);
-  flFlapTimers.push(iv);
+  (pool||flFlapTimers).push(iv);
 }
-function flapifyPlain(el, text, rowIdx, step){
+function flapifyPlain(el, text, rowIdx, step, pool){
   if(!el) return;
   const final=String(text||'');
   /* slow flap (Luke, Dec 10): letters lock left-to-right over
@@ -6742,7 +7029,7 @@ function flapifyPlain(el, text, rowIdx, step){
     el.textContent=out;
     if(all){ clearInterval(iv); el.textContent=final; }
   },90);
-  flFlapTimers.push(iv);
+  (pool||flFlapTimers).push(iv);
 }
 function paintFlights(){
   const list=FL_LIST; if(!list.length) return;
@@ -6876,9 +7163,9 @@ async function loadFlights(){
     if(r.ok){ FL_DATA=await r.json(); } }catch(e){}
   try{ const td=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
     TRAVEL_ALERTS=td.alerts||[]; }catch(e){}
-  renderFlights(FL_DATA||FLIGHTS_BUILTIN);
+  renderFlights(FL_DATA);
 }
-renderFlights(FLIGHTS_BUILTIN); loadFlights(); setInterval(loadFlights, 300000);
+loadFlights(); setInterval(loadFlights, 300000);
 /* =====================================================================
    COAST POLL card — no embed; drives viewers to vote on gulfxtv.com.
    The question ROTATES every two days (Luke, Dec 9): POLL_POOL below,
@@ -6971,7 +7258,7 @@ function pdEnter(k){
   const c=clips[i];
   $(k+'title').textContent=c.t; $(k+'sub').textContent=c.s; $(k+'credit').textContent=c.c;
   pdHoldMs=c.d*1000+600;
-  const bail=()=>{ pdOk[k]=false; holdUntil=Date.now(); }; /* broken clip: leave now, stay out */
+  const bail=()=>{ holdUntil=Date.now(); }; /* broken/slow clip: leave this visit, retry next rotation — one Pages hiccup must not ban the scene until OBS reloads */
   v.onerror=bail;
   if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
   try{ v.currentTime=0; }catch(e){}
@@ -7041,7 +7328,7 @@ function radarLoop(imgId, bbox, W, H, opts){
      nothing at all — otherwise a slow MRMS build (big CONUS frames)
      trips the 12s fallback check and n0q frames race the MRMS
      stack for the scene (seen live Dec 9 on the national scene). */
-  let mrmsOK=0;
+  let mrmsOK=0, installedAt=0;
   /* ANIMATION STACK — every frame is a PRELOADED <img> element that
      joins the scene only after it has fully loaded; the player then
      does nothing but toggle opacity between loaded elements, and
@@ -7073,8 +7360,26 @@ function radarLoop(imgId, bbox, W, H, opts){
       el.parentNode.insertBefore(o.img, el.nextSibling);
     }
     el.style.opacity='0';
+    installedAt=Date.now(); paintTime();
     sampleDry();
   }
+  function paintTime(){
+    const chip=opts.chip?$(opts.chip):null; if(!chip) return;
+    const t=frameTimes[idx];
+    chip.textContent=(t&&t>1e12)?('RADAR '+new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'):'RADAR — LAST HOUR';
+  }
+  function showFrame(i){
+    if(!stack.length) return;
+    idx=Math.max(0, Math.min(stack.length-1, i));
+    stack.forEach((o,k)=>{ o.img.style.opacity=(k===idx)?'1':'0'; });
+    curT=frameTimes[idx]||curT; paintTime();
+  }
+  RADAR_LOOPS[imgId]={
+    reset:()=>{ dwellLeft=0; showFrame(0); },
+    ok:()=>{ if(stack.length<3) return false;
+      const newest=frameTimes[frameTimes.length-1];
+      return (newest&&newest>1e12) ? (Date.now()-newest<2*36e5) : (Date.now()-installedAt<2*36e5); }
+  };
   function sampleDry(){
     if(!opts.dryChip) return;
     const chip=$(opts.dryChip); if(!chip || !stack.length) return;
@@ -7082,14 +7387,11 @@ function radarLoop(imgId, bbox, W, H, opts){
     if(cov!==null) chip.style.display=(cov<0.004)?'block':'none';
   }
   setInterval(()=>{
-    if(stack.length<2) return;
+    if(opts.scene && !$(opts.scene).classList.contains('on')) return; /* never run off-air */
+    if(stack.length<2 || idx>=stack.length-1) return; /* end on the newest frame, no wrap-back */
     if(dwellLeft>0){ dwellLeft--; return; }
-    const next=(idx+1)%stack.length;
-    stack.forEach((o,i)=>{ o.img.style.opacity=(i===next)?'1':'0'; });
-    idx=next; curT=frameTimes[next]||curT;
-    /* pause briefly on the newest frame before wrapping — a radar
-       loop convention that keeps the restart from snapping back */
-    if(opts.dwell && next===stack.length-1) dwellLeft=opts.dwell;
+    showFrame(idx+1);
+    if(opts.dwell && idx===stack.length-1) dwellLeft=opts.dwell;
   }, opts.ms);
   function useFallback(){
     const layers=['nexrad-n0q-m50m','nexrad-n0q-m45m','nexrad-n0q-m40m','nexrad-n0q-m35m','nexrad-n0q-m30m',
@@ -7132,7 +7434,7 @@ function radarLoop(imgId, bbox, W, H, opts){
    frame-set install, and a short dwell on the newest frame before
    the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry' });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime' });
 /* NATIONAL radar (Luke, Dec 9): same MRMS stack, same treatment as
    the local fix — 2 min x 20 frames, atomic preload, 420ms steps
    with 300ms crossfades and a dwell on the newest frame. The old
@@ -7142,7 +7444,7 @@ radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
    big CONUS frames were still loading, racing NEXRAD n0q requests
    against the MRMS stack. */
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime' });
 /* STATE BOUNDARIES + LABELS on both radar scenes (Luke, Dec 10):
    bright white state lines + abbreviations drawn from the static
    us-states.json (Natural Earth-derived, coords rounded to 3dp),
@@ -7156,6 +7458,7 @@ const STATE_ABBR={Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California
 const STATE_SCENES=[
   { cv:'radarstates', bbox:[-91.3928,28.8928,-86.7928,31.842], font:26 },
   { cv:'natstates',   bbox:[-117.5,19.4,-68.5,50.8],         font:28 },
+  { cv:'fcstates',    bbox:[-91.3928,28.8928,-86.7928,31.842], font:26 },
 ];
 function statePolyArea(ring){
   let a=0; for(let i=0;i<ring.length-1;i++){ a+=ring[i][0]*ring[i+1][1]-ring[i+1][0]*ring[i][1]; }
@@ -7266,15 +7569,24 @@ async function loadFuturecast(){
     if(!j || !Array.isArray(j.frames) || j.frames.length<6) throw new Error('no frames');
     const v='?v='+encodeURIComponent(j.cycle||'');
     const list=j.frames.map(f=>({ src:f.src+v, label:f.label_ct, full:f.label_ct_full, peak:(typeof f.peak_dbz==='number'? f.peak_dbz : null) }));
-    const cyc=$('fccyc'); if(cyc) cyc.textContent='GFS '+(j.cycle||'').slice(9)+' RUN · SIMULATED RADAR';
-    let settled=0;
+    const key=String(j.cycle||'')+'|'+String(j.generated_utc||'');
+    if(key===fcCycleKey && fcFrames.length) return; /* same run already on board */
+    let settled=0, loaded=0, done=false;
+    const install=()=>{ if(done || loaded<6) return; done=true;
+      /* frames, cycle label and timeline swap TOGETHER — the old code
+         updated only the label, airing day-old frames as the new run */
+      fcFrames=list; fcCycleKey=key; fcCycleIso=j.cycle_iso||j.generated_utc||'';
+      fcTlBuilt=false; const tl=$('fctl'); if(tl) tl.innerHTML='';
+      fcIdx=-1; fcDwellLeft=0;
+      const cyc=$('fccyc'); if(cyc) cyc.textContent='GFS '+(j.cycle||'').slice(9)+' RUN · SIMULATED RADAR';
+      const el=$('fcimg'); if(el){ el.src=list[0].src; el.style.opacity='1'; }
+      if(fcTwin) fcTwin.style.opacity='0'; fcTwinFront=false;
+      fcSetLabel(0); };
     list.forEach(o=>{ const im=new Image();
-      im.onload=im.onerror=()=>{ settled++;
-        if(settled>=list.length && !fcFrames.length){ fcFrames=list;
-          const el=$('fcimg'); if(el) el.src=list[0].src; fcSetLabel(0); } };
+      im.onload=()=>{ loaded++; settled++; if(settled>=list.length) install(); };
+      im.onerror=()=>{ settled++; if(settled>=list.length) install(); };
       im.src=o.src; });
-    setTimeout(()=>{ if(!fcFrames.length && list.length){ fcFrames=list;
-      const el=$('fcimg'); if(el) el.src=list[0].src; fcSetLabel(0); } }, 12000);
+    setTimeout(install, 12000);
   }catch(e){
     const lab=$('fcvalidlab'); if(lab && !fcFrames.length) lab.textContent='MODEL DATA UNAVAILABLE';
   }
@@ -7284,7 +7596,8 @@ setInterval(()=>{
   if(fcFrames.length<2) return;
   if(fcDwellLeft>0){ fcDwellLeft--; return; }
   const el=$('fcimg'); if(!el) return;
-  const next=(fcIdx+1)%fcFrames.length, src=fcFrames[next].src;
+  if(fcIdx>=fcFrames.length-1) return; /* stop on the last frame — frame 0 never re-airs at scene end */
+  const next=fcIdx+1, src=fcFrames[next].src;
   if(!fcTwin){ fcTwin=el.cloneNode(); fcTwin.removeAttribute('id'); fcTwin.style.opacity='0';
     fcTwin.style.transition='opacity 300ms ease'; el.style.transition='opacity 300ms ease';
     el.parentNode.insertBefore(fcTwin, el.nextSibling); }
@@ -7400,7 +7713,7 @@ function drawFronts(data){
     if(v && data.valid){
       const d=new Date(data.valid);
       const days=['SUN','MON','TUE','WED','THU','FRI','SAT'], mons=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      v.textContent='WPC ANALYSIS VALID '+String(d.getUTCHours()).padStart(2,'0')+'00Z '+days[d.getUTCDay()]+' '+mons[d.getUTCMonth()]+' '+d.getUTCDate();
+      v.textContent='WPC ANALYSIS VALID '+d.toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).toUpperCase()+' CT';
     }
   });
 }
@@ -7413,7 +7726,15 @@ async function loadFronts(){
 }
 loadFronts(); setInterval(loadFronts, 1800000);
 /* satellite refresh (GOES East Gulf of Mexico GeoColor loop, ~10-min cadence) */
-setInterval(()=>{ $('satimg').src='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now(); }, 600000);
+function refreshSat(){
+  const url='https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/ga/GEOCOLOR/GOES19-GA-GEOCOLOR-1000x1000.gif?t='+Date.now();
+  const im=new Image();
+  im.onload=()=>{ $('satimg').src=url; satOkAt=Date.now();
+    const c=$('sattime'); if(c) c.textContent='GOES EAST · REFRESHED '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'; };
+  im.onerror=()=>{}; /* last good image stays; the gate ages it out at 3h */
+  im.src=url;
+}
+refreshSat(); setInterval(refreshSat, 600000);
 
 /* =====================================================================
    WEATHER SAFETY — maintained tips (not scraped), sets activate by
@@ -7487,6 +7808,7 @@ loadGas(); setInterval(loadGas, 1800000);
 async function loadSky(){
   try{
     const j=await (await fetch('skywatch.json?t='+Date.now())).json();
+    skyOk=stampAgeH(j.generated)<=36; if(!skyOk) return;
     const ps=j.iss_passes||[];
     $('skyiss').innerHTML='<h3>\u{1F6F0} SPACE STATION — VISIBLE PASSES</h3>'+(ps.length?ps.map(p=>
       `<div class="skyrow c"><b>${escW(p.date)} — brightest ${escW(p.max_time)}</b><span class="dim">rises ${escW(p.start)} · up to ${p.max_elev_deg}° high · about ${Math.round(p.duration_min)} minutes · travels ${escW(p.direction)} · brightness about magnitude ${p.mag_est} (estimated)</span></div>`).join('')
@@ -7498,8 +7820,8 @@ async function loadSky(){
     const sw=j.space_weather||{};
     const kpCls=v=>v>=5?'dn':(v>=4?'':'up');
     $('skysw').innerHTML='<h3>\u{1F30C} SPACE WEATHER</h3>'+(sw.kp_now!=null
-      ?`<div class="skyrow">Planetary K-index right now: <b class="${kpCls(sw.kp_now)}" style="font-size:34px">${sw.kp_now}</b> <span class="dim">(0 = quiet, 9 = severe storm)</span></div>`+
-       (sw.forecast||[]).map(f=>{ const d=new Date(f.date+'T12:00:00'); return `<div class="skyrow">${d.toLocaleDateString('en-US',{weekday:'long'})} — up to <b>Kp ${f.max_kp}</b></div>`; }).join('')+
+      ?`<div class="skyrow">Planetary K-index right now: <b class="${kpCls(sw.kp_now)}" style="font-size:34px">${Math.round(sw.kp_now*10)/10}</b> <span class="dim">(0 = quiet, 9 = severe storm)</span></div>`+
+       (sw.forecast||[]).map(f=>{ const d=new Date(f.date+'T12:00:00'); return `<div class="skyrow">${d.toLocaleDateString('en-US',{weekday:'long'})} — up to <b>Kp ${Math.round(f.max_kp)}</b></div>`; }).join('')+
        `<div class="skyrow">${escW(sw.aurora_note||'')}</div>`
       :'<div class="skyrow">Space weather unavailable.</div>');
     try{
@@ -7622,7 +7944,7 @@ async function loadShelter(){
         (p.blurb?`<div class="shelrow">${escW(p.blurb)}</div>`:'')+
         `<div class="shelrow">Waiting at <b>${escW(j.shelter||'Jackson County Animal Shelter')}</b>, Gautier</div>`;
       $('shelcta').textContent='Adopt, do not shop — ask for '+p.name+' at the shelter desk';
-    }
+    } else shelterHasPet=false;
   }catch(e){}
 }
 loadShelter(); setInterval(loadShelter, 1800000);
@@ -7735,7 +8057,9 @@ loadAlmanac(); setInterval(loadAlmanac, 1800000);
 async function loadCasinos(){
   try{
     const j=await (await fetch('casinos.json?t='+Date.now())).json();
-    const shows=(j.shows||[]).slice(0,6);
+    const shows=(j.shows||[]).filter(x=>x.date>=ccChicagoToday() && !channelBlocked(x))
+      .sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
+    casinosOk=shows.length>0 && stampAgeH(j.updated)<=14*24;
     if(shows.length){
       $('caswrap').innerHTML=shows.map(x=>{ const d=new Date(x.date+'T12:00:00');
         return `<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${d.getFullYear()}</div></div><div><div class="htitle">${camEsc(x.name)}</div><div class="hvenue">${camEsc(x.venue)}</div></div></div>`; }).join('')+
@@ -7760,7 +8084,9 @@ loadCasinos(); setInterval(loadCasinos, 1800000);
    ===================================================================== */
 let lunchOk=false, lunchTimer=null, lunchPaged=false;
 function lunchCard(d){
-  const items=(d.menu||[]).slice(0,8).map(it=>`<div>${escW(it)}</div>`).join('');
+  const all=(d.menu||[]);
+  const items=all.slice(0,11).map(it=>`<div>${escW(it)}</div>`).join('')
+    +(all.length>11?`<div><b>+ ${all.length-11} more on the district menu</b></div>`:'');
   return `<div class="lcard"><div class="lname">${escW(d.name||'')}</div><div class="litems">${items}</div></div>`;
 }
 async function loadLunch(){
@@ -7776,7 +8102,7 @@ async function loadLunch(){
       fresh = ageDays<=1 && ageDays>=-7; /* stale >1 day (or far-future) gates off */
     }
     lunchOk = ds.length>0 && fresh;
-    if(!lunchOk) return;
+    if(!lunchOk || $('scene-lunch').classList.contains('on')) return;
     const dstr=tgt.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
     $('lunchdate').innerHTML=`${escW(dstr)} <span>• LUNCH AT COAST SCHOOLS</span>`;
     const cards=ds.map(lunchCard);
@@ -7873,7 +8199,7 @@ function moviesEnter(){
 function moviesLeave(){
   if(mvPageTimer){ clearInterval(mvPageTimer); mvPageTimer=null; }
 }
-loadMovies(); setInterval(loadMovies, 1800000);
+loadMovies(); setInterval(loadMovies, 600000); /* a showtime can be at most ~25 min past, not 45 */
 /* =====================================================================
    BIRTHDAY & ANNIVERSARY SHOUT-OUTS — shoutouts.json feed (hand-fed:
    viewer submissions via gulfxtv.com, added to the file by hand and
@@ -7939,7 +8265,7 @@ async function loadOpenings(){
     const lo=new Date(now); lo.setDate(lo.getDate()-30);
     const hi=new Date(now); hi.setDate(hi.getDate()+45);
     const items=(j.items||[]).filter(x=>{
-      if(!x.name||!x.city||!x.date) return false;
+      if(!x.name||!x.city||!x.date||channelBlocked(x)) return false;
       const d=new Date(x.date+'T12:00:00'); return d>=lo && d<=hi;
     });
     const up=items.filter(x=>new Date(x.date+'T12:00:00')>=now).sort((a,b)=>a.date<b.date?-1:1);
@@ -7948,7 +8274,7 @@ async function loadOpenings(){
     if(!rows.length){ openingsOk=false; return; }
     $('openrows').innerHTML=rows.map(x=>{ const d=new Date(x.date+'T12:00:00');
       const chipCls=x.kind==='Ribbon Cutting'?'cut':(x.kind==='Opening Soon'?'soon':'open');
-      return `<div class="orow ${chipCls==='cut'?'cut':''}"><div class="odate"><div class="odow">${d.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="oday">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</div></div><div class="omain"><div class="oname">${escW(x.name)}<span class="ochip ${chipCls}">${escW(x.kind||'')}</span></div><div class="ometa">${escW(x.city)}, MS</div>${x.detail?`<div class="odet">${escW(x.detail)}</div>`:''}</div></div>`; }).join('');
+      return `<div class="orow ${chipCls==='cut'?'cut':''}"><div class="odate"><div class="odow">${d.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="oday">${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}</div></div><div class="omain"><div class="oname">${escW(x.name)}<span class="ochip ${chipCls}">${escW(x.kind||'')}</span></div><div class="ometa">${escW(x.city)}, MS</div>${x.detail?`<div class="odet">${escW(x.detail)}</div>`:''}</div></div>`; }).join('')+((up.length+rec.length)>rows.length?`<div class="tfbmore">+ ${up.length+rec.length-rows.length} MORE OPENINGS ON THE COAST</div>`:'');
     openingsOk=true;
   }catch(e){ openingsOk=false; }
 }
@@ -7984,7 +8310,7 @@ async function loadTournaments(){
       else away=`<div class="taway"><div class="tnum">${days}</div><div class="tlab">Days Away</div></div>`;
       const range=ed?`${fmtD(t.start)} – ${ed.toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'})}`
                      :`${fmtD(t.start)}, ${sd.getFullYear()}`;
-      return `<div class="trow"><div class="tdate"><div class="tdow">${sd.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="tday">${fmtD(t.start)}${ed?' – '+ed.getDate():''}</div></div><div class="tmain"><div class="ttitle">${escW(t.name)}</div><div class="tmeta">${escW(t.location)} • ${escW(range)}</div>${t.weighin?`<div class="tweigh">⚖ ${escW(t.weighin)}</div>`:''}</div>${away}</div>`;
+      return `<div class="trow"><div class="tdate"><div class="tdow">${sd.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="tday">${fmtD(t.start)}${ed?' – '+(ed.getMonth()!==sd.getMonth()?fmtD(t.end):ed.getDate()):''}</div></div><div class="tmain"><div class="ttitle">${escW(t.name)}</div><div class="tmeta">${escW(t.location)} • ${escW(range)}</div>${t.weighin?`<div class="tweigh">⚖ ${escW(t.weighin)}</div>`:''}</div>${away}</div>`;
     }).join('');
     $('tournfoot').innerHTML='Dates &amp; weigh-in times straight from the tournament organizers — check the organizer before you haul the boat.';
   }catch(e){}
@@ -8000,8 +8326,8 @@ let boilwaterOk=false;
 async function loadBoilwater(){
   try{
     const j=await (await fetch('boilwater.json?t='+Date.now())).json();
-    const ns=(j.notices||[]).slice(0,4);
-    boilwaterOk = ns.length>0;
+    const allNs=(j.notices||[]); const ns=allNs.slice(0,4);
+    boilwaterOk = ns.length>0 && dateAgeDays(j.updated)<=14;
     if(!ns.length) return;
     $('bwrows').innerHTML=ns.map(n=>{
       let when='';
@@ -8009,8 +8335,8 @@ async function loadBoilwater(){
         when=` • <span class="bwdate">Issued ${d.toLocaleDateString('en-US',{month:'long', day:'numeric', year:'numeric'})}</span>`; }
       const meta=[n.area?escW(n.area):'', n.reason?escW(n.reason):''].filter(Boolean).join(' — ');
       return `<div class="bwrow"><div class="bwlabel">⚠ Boil Water Notice</div><div class="bwsys">${escW(n.system)}</div><div class="bwmeta">${meta}${when}</div></div>`;
-    }).join('');
-    $('bwsrc').textContent='Source: Mississippi Dept. of Health & city utility notices • Updated '+(j.updated||'');
+    }).join('')+(allNs.length>4?`<div class="bwmore">+ ${allNs.length-4} MORE ACTIVE NOTICES — FULL LIST AT MSDH</div>`:'');
+    $('bwsrc').textContent='Source: Mississippi Dept. of Health & city utility notices • Updated '+plainDate(j.updated||'');
   }catch(e){}
 }
 loadBoilwater(); setInterval(loadBoilwater, 1800000);
@@ -8056,7 +8382,7 @@ function healthLeave(){
 async function loadHealth(){
   try{
     const j=await (await fetch('healthviolations.json?t='+Date.now())).json();
-    const items=(j && j.items)||[];
+    const items=((j && j.items)||[]).filter(c=>dateAgeDays(c.date)<=7);
     if(!items.length){ healthOk=false; healthPageCount=0; return; } /* zero Grade C in 7 days = scene gates out cleanly */
     if(items.length){
       healthOk=true;
@@ -8065,15 +8391,16 @@ async function loadHealth(){
       const page=c=>{
         const vs=c.violations;
         const vhtml=(vs && vs.length)
-          ? vs.map(vrow).join('')
+          ? vs.slice(0,7).map(vrow).join('')+(vs.length>7?`<div class="hnone">+ ${vs.length-7} more violations as published by MSDH</div>`:'')
           : '<div class="hnone">Violation detail not published for this inspection.</div>';
         const n=(vs && vs.length)||0;
         return `<div class="hpage"><div class="hcard"><div class="hgrade">${escW(c.grade||'C')}</div><div class="hmain"><div class="hname">${escW(c.name)}</div><div class="hmeta">${escW(c.city||'')}${c.street?' • '+escW(c.street):''}${c.type?' • '+escW(c.type):''}<br><span class="hdate">Inspected ${fmt(c.date)}</span>${c.inspection?' • <span class="hinsp">Inspection #'+escW(c.inspection)+'</span>':''}</div></div></div><div class="hcount">${n} VIOLATION${n===1?'':'S'} CITED</div>${vhtml}</div>`;
       };
+      if($('scene-health').classList.contains('on')) return;
       const wrap=$('hpages'); if(wrap) wrap.innerHTML=items.map(page).join('');
       healthPageCount=items.length;
       healthPageIdx=0; healthRenderPage();
-      const f=$('hfoot'); if(f) f.textContent='Source: Mississippi State Dept. of Health — Online Health Inspection Database • Violations as published by MSDH • Updated '+(j.updated||'');
+      const f=$('hfoot'); if(f) f.textContent='Source: Mississippi State Dept. of Health — Online Health Inspection Database • Violations as published by MSDH • Updated '+plainDate(j.updated||'');
       /* flip timer is enter-based (healthEnter) — no global timer here */
     }
   }catch(e){}
@@ -8105,6 +8432,7 @@ function ddRenderPage(){
   const p1=$('ddpage1'), p2=$('ddpage2'); if(!p1||!p2) return;
   p1.classList.toggle('on', ddPageIdx===0);
   p2.classList.toggle('on', ddPageIdx===1);
+  const f=$('ddfoot'); if(f && f.dataset.base) f.textContent=f.dataset.base+' \u2022 Page '+(ddPageIdx+1)+' of '+(p2.children.length?2:1);
 }
 function ddFlip(){
   if(!$('scene-downdetector').classList.contains('on')) return;
@@ -8126,8 +8454,8 @@ async function loadDD(){
     const j=await (await fetch('downdetector.json?t='+Date.now())).json();
     const svcs=(j && j.services)||[];
     const known=svcs.filter(s=>s.status!=='UNKNOWN');
-    if(svcs.length && known.length){
-      ddOk=true;
+    ddOk=!!(svcs.length && known.length && stampAgeH(j.updated_iso||j.updated)<=6);
+    if(ddOk && !$('scene-downdetector').classList.contains('on')){
       const c=j.counts||{};
       const sum=$('ddsum');
       if(sum){
@@ -8140,11 +8468,11 @@ async function loadDD(){
           : `<span class="ddup">ALL ${c.UP||0} SERVICES UP</span> &bull; CHECKED ${escW(j.updated||'')}`;
       }
       const pill=s=>({UP:'UP',SLOW:'SLOW',DOWN:'DOWN',UNKNOWN:'?'})[s.status]||'?';
-      const row=(s,x)=>`<div class="ddrow ${s.status.toLowerCase()}" style="--i:${x}"><div class="ddpill">${pill(s)}</div><div class="ddname">${escW(s.name)}</div><div class="dddetail">${escW(s.detail||'')}<br><span class="ddkind">${s.kind==='official'?'OFFICIAL STATUS PAGE':'CHECKED FROM GULFX TV'}</span></div></div>`;
+      const row=(s,x)=>`<div class="ddrow ${s.status.toLowerCase()}" style="--i:${x}"><div class="ddpill">${pill(s)}</div><div class="ddname">${escW(s.name)}</div><div class="dddetail">${escW(/^\d+(\.\d+)?s$/.test(String(s.detail||'').trim())?'Answered in '+s.detail:(s.detail||''))}<br><span class="ddkind">${s.kind==='official'?'OFFICIAL STATUS PAGE':'CHECKED FROM GULFX TV'}</span></div></div>`;
       $('ddpage1').innerHTML=svcs.slice(0,7).map(row).join('');
       $('ddpage2').innerHTML=svcs.slice(7,14).map(row).join('');
       ddPageIdx=0; ddRenderPage();
-      const f=$('ddfoot'); if(f) f.textContent='A DOWN result means unreachable from GulfX TV — not a confirmed global outage • Checked '+(j.updated||'')+' • Official status pages used where published';
+      const f=$('ddfoot'); if(f){ f.dataset.base='A DOWN result means unreachable from GulfX TV — not a confirmed global outage • Checked '+(j.updated_iso?new Date(j.updated_iso).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' CT':(j.updated||''))+' • Official status pages used where published'+(svcs.length>14?' • +'+(svcs.length-14)+' more services checked':''); ddRenderPage(); }
       /* flip timer is enter-based (ddEnter) — no global timer here */
     }
   }catch(e){}
@@ -8197,7 +8525,7 @@ async function loadChurch(){
       $('churchpage2').innerHTML=chs.slice(4,8).map(row).join('');
       churchPageIdx=0; churchRenderPage();
       /* flip timer is enter-based (churchEnter) — no global timer here */
-    }
+    } else churchOk=false;
   }catch(e){}
 }
 loadChurch(); setInterval(loadChurch, 1800000);
@@ -8221,12 +8549,21 @@ function musRenderPage(){
 function musFlip(){
   if(!$('scene-music').classList.contains('on')) return;
   if(musPageCount<2) return;
-  musPageIdx=(musPageIdx+1)%musPageCount; musRenderPage();
+  if(musPageIdx>=musPageCount-1) return; /* last page holds */
+  musPageIdx++; musRenderPage();
 }
+function musicEnter(){ playEnter('scene-music'); musPageIdx=0; musRenderPage();
+  if(musFlipTimer) clearInterval(musFlipTimer);
+  if(musPageCount>1) musFlipTimer=setInterval(()=>{ if($('scene-music').classList.contains('on')) musFlip(); }, 6500); }
+function musicLeave(){ if(musFlipTimer){ clearInterval(musFlipTimer); musFlipTimer=null; } }
 async function loadMusic(){
   try{
     const j=await (await fetch('music.json?t='+Date.now())).json();
-    const items=(j && j.items)||[];
+    const _t=ccChicagoToday(), _tm=new Date(_t+'T12:00:00'); _tm.setDate(_tm.getDate()+1);
+    const _tom=_tm.toISOString().slice(0,10);
+    const items=((j && (j.for_date===_t||j.for_date===_tom)) ? (j.items||[]) : [])
+      .filter(it=>!channelBlocked(it) && (clockMin(it.time)==null || clockMin(it.time)>=16*60))
+      .sort((a,b)=>(clockMin(a.time)??9999)-(clockMin(b.time)??9999)); /* a 7 AM anniversary is not "tonight" */
     if(items.length){
       musicOk=true;
       const tag=document.querySelector('#scene-music .tag');
@@ -8240,10 +8577,11 @@ async function loadMusic(){
       for(let p=0;p<items.length;p+=5){
         pagesHtml+=`<div class="muspage${p===0?' on':''}">`+items.slice(p,p+5).map(row).join('')+'</div>';
       }
+      if($('scene-music').classList.contains('on')) return;
       $('muspages').innerHTML=pagesHtml;
       musPageCount=Math.ceil(items.length/5);
       musPageIdx=0; musRenderPage();
-      if(!musFlipTimer) musFlipTimer=setInterval(musFlip, 6000);
+      /* flips are enter-based now (musicEnter) */
     } else {
       musicOk=false;
     }
@@ -8274,7 +8612,7 @@ function gptTimeCell(f){
   return `<div class="gptime"><span class="gpttime-flap">${escW(f.sched||'')}</span></div>`;
 }
 function gptChip(f){
-  const s=(f.status||'Scheduled');
+  let s=(f.status||'Scheduled'); if(f.dir==='DEP' && s==='Arrived') s='Departed';
   let cls='sched';
   if(f.cancelled) cls='cx';
   else if(s==='Departed'||s==='Arrived') cls='done';
@@ -8298,11 +8636,11 @@ function gptFlapPage(p){
   page.querySelectorAll('.gptcol').forEach(col=>{
     col.querySelectorAll('.gptrow').forEach((row,x)=>{
       const fl=row.querySelector('.gptfl-flap');
-      if(fl) flapify(fl, fl.textContent, x);
+      if(fl) flapify(fl, fl.textContent, x, gptFlapTimers);
       const tm=row.querySelector('.gpttime-flap');
-      if(tm) flapifyPlain(tm, tm.textContent, x);
+      if(tm) flapifyPlain(tm, tm.textContent, x, null, gptFlapTimers);
       const ch=row.querySelector('.gptchip-flap');
-      if(ch) flapifyPlain(ch, ch.textContent, x);
+      if(ch) flapifyPlain(ch, ch.textContent, x, null, gptFlapTimers);
     });
   });
 }
@@ -8329,14 +8667,14 @@ function gptEnter(){
 }
 function gptLeave(){
   if(gptFlipTimer){ clearInterval(gptFlipTimer); gptFlipTimer=null; }
-  if(typeof clearFlapTimers==='function') clearFlapTimers();
+  gptFlapTimers.forEach(t=>clearInterval(t)); gptFlapTimers=[];
 }
 async function loadGpt(){
   try{
     const j=await (await fetch('gptflights.json?t='+Date.now())).json();
     const fl=(j && j.flights)||[];
-    if(fl.length){
-      gptOk=true;
+    gptOk=fl.length>0 && j.date===ccChicagoToday();
+    if(gptOk){
       const deps=fl.filter(f=>f.dir==='DEP'), arrs=fl.filter(f=>f.dir==='ARR');
       gptPageCount=Math.max(Math.ceil(deps.length/GPT_PER), Math.ceil(arrs.length/GPT_PER), 1);
       /* Luke, Dec 10 (flights lesson): a data refresh landing mid-scene
@@ -8344,7 +8682,9 @@ async function loadGpt(){
          the viewer — the new data paints on the next visit's opening flip. */
       if($('scene-gpt') && $('scene-gpt').classList.contains('on')) return;
       const col=(list,title,word,p)=>{
-        const slice=list.slice(p*GPT_PER,(p+1)*GPT_PER);
+        const base=Math.floor(list.length/gptPageCount), extra=list.length%gptPageCount;
+        let at=0; for(let k=0;k<p;k++) at+=base+(k<extra?1:0);
+        const slice=list.slice(at, at+base+(p<extra?1:0)); /* balanced: no 1-row last page */
         return `<div class="gptcol"><div class="gptcolhd">${title}</div>`+(slice.length?slice.map(gptRow).join(''):`<div class="gptnone">No more ${word} today</div>`)+`</div>`;
       };
       let html='';
@@ -8451,8 +8791,8 @@ async function loadHourly(){
       }
     }
     if(!idxs.length) throw new Error('no hours to show');
-    const iconFor=(code)=>{
-      if(typeof wxIcon==='function' && typeof icoClass==='function') return wxIcon(icoClass(code));
+    const iconFor=(code, iso)=>{
+      if(typeof wxIcon==='function' && typeof icoClass==='function') return wxIcon(wxClsAt(code, iso, j.daily));
       return `<span class="hric-fallback">${(typeof ico==='function')?ico(code):''}</span>`;
     };
     const COMPASS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
@@ -8472,7 +8812,7 @@ async function loadHourly(){
         ?`<b>${(wdir!=null)?COMPASS[Math.round(wdir/22.5)%16]+' ':''}${Math.round(wspd)}</b>`+((gust!=null&&Math.round(gust)>Math.round(wspd))?`<span class="hrgust">Gust ${Math.round(gust)}</span>`:'')
         :'Wind —';
       const rhTxt=(rh!=null)?`RH <b>${Math.round(rh)}%</b>`:'RH —';
-      html+=`<div class="hrcell${k===0?' now':''}" style="--i:${k}"><div class="hrlab">${hourlyHourLabel(H.time[i])}</div><div class="hric">${iconFor(code)}</div><div class="hrtemp">${Math.round(H.temperature_2m[i])}°</div><div class="hrcond">${cond}</div><div class="hrrain${pop>0?' wet':''}">${rainTxt}</div><div class="hrdet">${feelsTxt}</div><div class="hrdet hrwind">${windTxt}</div><div class="hrdet">${rhTxt}</div></div>`;
+      html+=`<div class="hrcell${k===0?' now':''}" style="--i:${k}"><div class="hrlab">${hourlyHourLabel(H.time[i])}</div><div class="hric">${iconFor(code, H.time[i])}</div><div class="hrtemp">${Math.round(H.temperature_2m[i])}°</div><div class="hrcond">${cond}</div><div class="hrrain${pop>0?' wet':''}">${rainTxt}</div><div class="hrdet">${feelsTxt}</div><div class="hrdet hrwind">${windTxt}</div><div class="hrdet">${rhTxt}</div></div>`;
     });
     /* summary bar: today's hi/lo + sunrise/sunset (daily), warmest and
        wettest of the hours still on the strip */
@@ -8518,7 +8858,7 @@ async function loadHourly(){
       ? 'Hourly forecast for Gulfport, Mississippi • Tonight into early tomorrow • Wind in mph • Updates every 10 minutes'
       : 'Hourly forecast for Gulfport, Mississippi • Wind in mph • Updates every 10 minutes';
     hourlyRendered=true;
-    hourlyOk=true;
+    hourlyOk=true; hourlyAt=Date.now();
   }catch(e){
     /* failure: if a good render exists it stays on screen and the gate
        stays open; hourlyOk is only false when nothing has ever rendered */
@@ -8568,7 +8908,7 @@ function bloodLeave(){
 async function loadBlood(){
   try{
     const j=await (await fetch('blood.json?t='+Date.now())).json();
-    const ds=(j && j.drives)||[];
+    const ds=((j && j.drives)||[]).filter(d=>d.date>=ccChicagoToday() && !channelBlocked(d));
     bloodOk = ds.length>=1;
     if(!ds.length) return;
     const row=(d,x)=>{
@@ -8582,6 +8922,7 @@ async function loadBlood(){
     for(let p=0;p<bloodPageCount;p++){
       pagesHtml+=`<div class="bldpage${p===0?' on':''}">${ds.slice(p*4,p*4+4).map(row).join('')}</div>`;
     }
+    if($('scene-blood').classList.contains('on')) return;
     $('bldpages').innerHTML=pagesHtml;
     bloodPageIdx=0; bloodRenderPage();
     /* flip timer is enter-based (bloodEnter) — no global timer here */
@@ -8665,10 +9006,11 @@ async function loadObits(){
       if(cur.length) pages.push(cur);
       obtPageCount=pages.length;
       const row=e=>`<div class="obtrow"><div class="obtname">${escW(e.name)}</div><div class="obtdates">${escW(e.dates)}${e.city?` &nbsp;•&nbsp; <span class="obtcity">${escW(e.city)}</span>`:''}</div><div class="obtsvc">${String(e.service).split('\n').map(s=>escW(s)).join('<br>')}</div><div class="obthome">${escW(e.home)}</div></div>`;
+      if($('scene-obits').classList.contains('on')) return;
       $('obtpages').innerHTML=pages.map((p,i)=>`<div class="obtpage${i===0?' on':''}">${p.map(row).join('')}</div>`).join('');
       obtPageIdx=0; obtRenderPage();
       /* flip timer is enter-based (obtEnter) — no global timer here */
-    }
+    } else obitsOk=false;
   }catch(e){}
 }
 loadObits(); setInterval(loadObits, 1800000);
@@ -8723,16 +9065,20 @@ async function loadMarkets(){
       marketsOk=true;
       const today=new Date().toLocaleDateString('en-US',{timeZone:'America/Chicago',weekday:'long'});
       const closed=m=>/closed for the season/i.test(m.note||'');
-      const runsToday=m=>!closed(m) && (m.days||[]).includes(today);
+      const _now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
+      const _mins=_now.getHours()*60+_now.getMinutes();
+      const closes=m=>{ const hs=String(m.hours||'').match(/\d{1,2}:\d{2}\s*[AP]M/gi); return hs?clockMin(hs[hs.length-1]):null; };
+      const runsToday=m=>!closed(m) && (m.days||[]).includes(today) && (closes(m)==null || _mins<closes(m)); /* no TODAY badge at 10 PM for a 1 PM close */
       const sorted=mkts.slice().sort((a,b)=>(runsToday(b)?1:0)-(runsToday(a)?1:0));
       const row=(m,x)=>{
         const t=runsToday(m);
         return `<div class="mktrow${t?' today':''}" style="--i:${x}"><div class="mktmain"><div class="mktname">${escW(m.name)}</div><div class="mktwhen">${(m.days||[]).map(d=>escW(d)).join(' &amp; ')} • ${escW(m.hours||'')}</div><div class="mktloc">${escW(m.location||'')}</div>${m.note?`<div class="mktnote">${escW(m.note)}</div>`:''}</div><div class="mktside"><div class="mktcity">${escW(m.city||'')}</div>${t?'<div class="mkttoday">TODAY</div>':''}</div></div>`;
       };
-      $('mktpage1').innerHTML=sorted.slice(0,4).map(row).join('');
-      $('mktpage2').innerHTML=sorted.slice(4,8).map((m,x)=>row(m,x+4)).join('');
-      mktPageIdx=0; mktRenderPage();
-      if(!mktFlipTimer) mktFlipTimer=setInterval(mktFlip, 9000);
+      if($('scene-markets').classList.contains('on')) return;
+      const half=Math.ceil(sorted.length/2);
+      $('mktpage1').innerHTML=sorted.slice(0,half).map(row).join('');
+      $('mktpage2').innerHTML=sorted.slice(half).map((m,x)=>row(m,x+half)).join('');
+      mktPageIdx=0; mktRenderPage(); /* timer belongs to marketsEnter only */
     }
   }catch(e){}
 }
@@ -8764,18 +9110,22 @@ function tnwRender(p){
   const cr=$('tnwcredit');
   if(cr) cr.textContent=p.credit||'';
 }
+let tnwPairs=[], tnwRendered=false;
+function thennowEnter(){
+  if(!tnwPairs.length) return;
+  const i=((tnwIdx%tnwPairs.length)+tnwPairs.length)%tnwPairs.length;
+  tnwRender(tnwPairs[i]); tnwIdx=i+1; tnwRendered=true;
+  try{ localStorage.setItem('cc24_tnw_idx', String(tnwIdx%tnwPairs.length)); }catch(e){}
+}
 async function loadThenNow(){
   try{
     const j=await (await fetch('thennow.json?t='+Date.now())).json();
     const pairs=(j && j.pairs)||[];
     const ok=pairs.filter(p=>p && p.then_img && p.now_img);
     if(ok.length){
-      thennowOk=true;
-      const i=((tnwIdx%ok.length)+ok.length)%ok.length;
-      tnwRender(ok[i]);
-      tnwIdx=i+1;
-      try{ localStorage.setItem('cc24_tnw_idx', String(tnwIdx%ok.length)); }catch(e){}
-    }
+      thennowOk=true; tnwPairs=ok;
+      if(!$('scene-thennow').classList.contains('on') && !tnwRendered){ tnwRender(ok[((tnwIdx%ok.length)+ok.length)%ok.length]); tnwRendered=true; }
+    } else thennowOk=false;
   }catch(e){}
 }
 loadThenNow(); setInterval(loadThenNow, 1800000);
@@ -8792,7 +9142,8 @@ let eatsOk=false;
 async function loadEats(){
   try{
     const j=await (await fetch('eats.json?t='+Date.now())).json();
-    const items=(j.items||[]).filter(x=>x && x.name);
+    if(j.featured_date && j.featured_date!==ccChicagoToday()){ eatsOk=false; return; }
+    const items=(j.items||[]).filter(x=>x && x.name && !channelBlocked(x));
     if(!items.length){ eatsOk=false; return; }
     let idx=(typeof j.featured_index==='number') ? j.featured_index : 0;
     const a=items[((idx%items.length)+items.length)%items.length];
@@ -8860,18 +9211,8 @@ async function loadHistoryDay(){
     const bank=((j && j.bank)||[]).filter(e=>e && e.mmdd && e.fact);
     if(bank.length){
       const today=hdTodayChicago(), tk=hdKey(today);
-      let pick=bank.find(e=>e.mmdd===today)||null;
-      if(!pick){
-        /* nearest prior entry by true day-of-year distance (handles
-           the Dec -> Jan wrap); more than 31 days back = no pick, so
-           the scene stays gated off rather than airing a stale date */
-        let best=32;
-        for(const e of bank){
-          const dist=(hdDoy(today)-hdDoy(e.mmdd)+365)%365;
-          if(dist<best){ best=dist; pick=e; }
-        }
-        if(best>31) pick=null;
-      }
+      const pick=bank.find(e=>e.mmdd===today)||null;
+      historydayOk=!!pick; /* THIS DAY means today — when the bank runs out the scene gates off instead of mislabeling a month-old date */
       if(pick){
         historydayOk=true;
         const a=pick.mmdd.split('-');
@@ -8959,13 +9300,16 @@ async function loadWeekend(){
   try{
     const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const evs=(Array.isArray(ej)?ej:[])
-      .filter(e=>e && e.date>=wk.friIso && e.date<=wk.sunIso)
-      .sort((a,b)=>a.date<b.date?-1:(a.date>b.date?1:0));
+      .filter(e=>e && e.date>=wk.friIso && e.date<=wk.sunIso && eventUseful(e))
+      .sort(eventSort);
     if(evs.length){
       eventsRendered=true;
-      const shown=evs.slice(0,4);
+      const shown=[]; { const byDay={}; evs.forEach(e=>{ (byDay[e.date]=byDay[e.date]||[]).push(e); });
+        const dates=Object.keys(byDay).sort();
+        for(let r=0; shown.length<5 && r<6; r++) for(const d of dates){ if(shown.length<5 && byDay[d][r]) shown.push(byDay[d][r]); }
+        shown.sort(eventSort); } /* round-robin by day: a Fri-Sun scene shows the whole weekend */
       let html=shown.map(e=>{ const d=new Date(e.date+'T12:00:00');
-        return `<div class="wknd-ev"><div class="wknd-evwhen"><span class="wknd-evdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</span><span class="wknd-evtime">${camEsc(e.time||'')}</span></div><div class="wknd-evtitle">${camEsc(e.title||'')}</div>${e.location?`<div class="wknd-evloc">${camEsc(e.location)}</div>`:''}</div>`; }).join('');
+        return `<div class="wknd-ev"><div class="wknd-evwhen"><span class="wknd-evdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</span><span class="wknd-evtime">${camEsc(e.time||'')}</span></div><div class="wknd-evtitle">${camEsc(e.title||'')}</div>${e.location?`<div class="wknd-evloc">${camEsc(cleanLoc(e.location))}</div>`:''}</div>`; }).join('');
       if(evs.length>shown.length) html+=`<div class="wknd-more">Plus <b>${evs.length-shown.length} more</b> out on the Coast this weekend</div>`;
       $('wknd-events').innerHTML=html;
     } else {
@@ -9029,7 +9373,7 @@ async function loadHsGame(){
         `<div id="hsgmeta"><b>${hsgWhen(g.date)}</b> &bull; ${hsgEsc(g.time||'')}<div class="hsgvenue">${hsgEsc(g.venue||'')}</div></div></div>`+
         (also.length ? `<div id="hsgalso"><div id="hsgalsotitle">ALSO THIS WEEK ON THE COAST</div>`+
           also.map((x,i)=>`<div class="hsgrow" style="--i:${i+1}"><span class="hsgwhen">${hsgWhenShort(x.date)} &bull; ${hsgEsc(x.time||'')}</span><span>${hsgEsc(x.away)} at ${hsgEsc(x.home)}</span><span class="hsgwhere">${hsgEsc(x.venue||'')}</span></div>`).join('')+`</div>` : '')+
-        `<div id="hsgfoot">Coast high school schedules from MaxPreps — get out and support your school. Coverage on GulfX TV.</div>`;
+        `<div id="hsgfoot">Coast high school schedules from MaxPreps — get out and support your school.</div>`;
     }
   }catch(e){}
 }
@@ -9060,7 +9404,7 @@ async function loadNonprofit(){
         $('npserves').textContent=o.serves||'';
         $('npweb').textContent=(o.website||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
       }
-    }
+    } else nonprofitOk=false;
   }catch(e){}
 }
 loadNonprofit(); setInterval(loadNonprofit, 1800000);
@@ -9074,12 +9418,12 @@ let kreweOk=false;
 async function loadKrewe(){
   try{
     const j=await (await fetch('krewe.json?t='+Date.now())).json();
-    kreweOk=true;
+    kreweOk=ccChicagoToday()<='2027-02-16'; /* a week after Fat Tuesday the corner rests */
     const now=new Date(); now.setHours(0,0,0,0);
     const horizon=new Date(now); horizon.setDate(horizon.getDate()+45);
     const evs=(j.events||[]).filter(x=>{
       const d=new Date(x.date+'T12:00:00'); return d>=now && d<=horizon;
-    }).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+    }).filter(x=>!channelBlocked(x)).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
     if(evs.length){
       $('kreweevents').innerHTML=evs.map(x=>{ const d=new Date(x.date+'T12:00:00');
         const meta=[x.krewe, x.venue, x.city].filter(Boolean).map(camEsc).join(' • ');
@@ -9125,7 +9469,7 @@ async function loadBeachSafety(){
       if(b.uv_index==null) return `<span class="bschip na">UV &mdash;</span>`;
       const lab=(b.uv_label||'').toLowerCase().replace(/\s+/g,'');
       const cls=lab==='veryhigh'?'uvvhigh':(lab==='moderate'?'uvmod':(lab==='high'?'uvhigh':(lab==='extreme'?'uvext':'uvlow')));
-      return `<span class="bschip ${cls}">UV ${escW(String(b.uv_index))} &middot; ${escW((b.uv_label||'').toUpperCase())}</span>`;
+      return `<span class="bschip ${cls}">TODAY'S UV ${Math.round(b.uv_index)} &middot; ${escW((b.uv_label||'').toUpperCase())}</span>`;
     };
     const wChip=w=>{
       if(!w||!w.status) return `<span class="bschip na">WATER &mdash;</span>`;
@@ -9140,7 +9484,7 @@ async function loadBeachSafety(){
       <div class="bsrow"><span class="bslab">RIP</span>${ripChip(b.rip_risk)}</div>
       <div class="bsrow"><span class="bslab">UV</span>${uvChip(b)}</div>
       ${b.rip_statement?`<div class="bsstmt">${escW(b.rip_statement)}</div>`:''}
-      ${b.water&&b.water.sampled?`<div class="bssamp">Water last sampled ${escW(b.water.sampled)} &middot; MDEQ</div>`:''}
+      ${b.water&&b.water.sampled?`<div class="bssamp">Water last sampled ${escW(isNaN(Date.parse(b.water.sampled))?b.water.sampled:new Date(b.water.sampled).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))} &middot; MDEQ</div>`:''}
     </div>`).join('');
   }catch(e){ beachsafetyOk=false; }
 }
