@@ -108,7 +108,7 @@
   #camstatus { font-size:21px; font-weight:700; letter-spacing:2px; color:#7fe2a0; }
   #camstatus.connecting { color:#f5b921; }
   /* incidents strip REMOVED (Luke's merge): incidents live only in
-     the Coast Wire crawl — the camera scene is all camera now */
+     The Pulse crawl — the camera scene is all camera now */
   /* 3D traffic map scene */
   #scene-map { background:#071426; }
   #map3d { position:absolute; inset:0; background:#0a1e38; }
@@ -1310,6 +1310,17 @@
   #crawltag { background:#f5b921; color:#12233c; font-size:30px; font-weight:800; letter-spacing:2px;
               display:flex; align-items:center; padding:0 26px; white-space:nowrap; }
   #crawl.severe #crawltag { background:#ff5347; color:#fff; }
+  /* THE PULSE mark (Luke, Dec 10): a navy EKG trace on the gold label —
+     faint full line with one solid segment steadily drawing through it,
+     a slow 3.4s loop with no flash or blink, so it can sit on screen 24/7.
+     Hidden in severe mode, where the label reads WEATHER ALERT. */
+  #pulseekg { width:86px; height:44px; margin-right:16px; flex:none; overflow:visible; }
+  #pulseekg path { fill:none; stroke:#12233c; stroke-linecap:round; stroke-linejoin:round; }
+  #pulseekg .ekgbase { stroke-width:2.8; opacity:.30; }
+  #pulseekg .ekgrun { stroke-width:3.4; stroke-dasharray:24 76; animation:pulseTrace 3.4s linear infinite; }
+  @keyframes pulseTrace { from { stroke-dashoffset:24; } to { stroke-dashoffset:-76; } }
+  #crawl.severe #pulseekg { display:none; }
+  @media (prefers-reduced-motion: reduce) { #pulseekg .ekgrun { animation:none; stroke-dasharray:none; opacity:.85; } }
   #crawlwin { flex:1; overflow:hidden; position:relative; display:flex; align-items:center; }
   #crawltrack { white-space:nowrap; font-size:31px; color:#fff; position:absolute; will-change:transform; }
   #crawltrack b { color:#f5b921; }
@@ -2599,7 +2610,7 @@
       <div id="sponsorzone"><div class="szlabel">Brought to you by</div><div id="railcard"></div></div>
     </div>
   </div>
-  <div id="crawl"><div id="crawltag">COAST WIRE</div><div id="crawlwin"><div id="crawltrack">Loading the Coast wire…</div></div></div>
+  <div id="crawl"><div id="crawltag"><svg id="pulseekg" viewBox="0 0 68 36" aria-hidden="true"><path class="ekgbase" pathLength="100" d="M2 18 H16 L20 18 L24 7 L30 30 L35 18 H46 L50 13 L54 18 H66"/><path class="ekgrun" pathLength="100" d="M2 18 H16 L20 18 L24 7 L30 30 L35 18 H46 L50 13 L54 18 H66"/></svg><span id="crawltagtext">THE PULSE</span></div><div id="crawlwin"><div id="crawltrack">Loading The Pulse…</div></div></div>
 </div>
 <script>
 const LAT=30.3674, LON=-89.0928;
@@ -3673,16 +3684,16 @@ function tickSun(){
 }
 setInterval(()=>{ tickSun(); sunCheck(); }, 1000);
 /* =====================================================================
-   ★ EDIT THE COAST WIRE HERE ★
+   ★ EDIT THE PULSE HERE ★
    This built-in config is the FALLBACK. When the page is deployed, it
    first tries to load "wire.json" from the same folder as this page —
    edit THAT file to change the crawl label and add your own messages
    without touching code. Format:
-     { "tag": "COAST WIRE", "messages": ["message one", "message two"] }
+     { "tag": "THE PULSE", "messages": ["message one", "message two"] }
    Custom messages are mixed into the crawl between the live traffic
    and community items; weather alerts still jump the line when severe.
    ===================================================================== */
-const WIRE_BUILTIN={ tag:"COAST WIRE", messages:[
+const WIRE_BUILTIN={ tag:"THE PULSE", messages:[
   "📺 Follow GulfX TV for Coast weather, traffic and news — Storm Viper Weather, always on",
   "🎸 Sound of the Coast — May 15–16, 2027 on the Mississippi Gulf Coast",
   "🦉 COAST BEACON is brought to you by Green Owl Services Pest Control — OwlGreenServices.com"
@@ -3697,7 +3708,7 @@ async function loadWireConfig(){
                messages:(Array.isArray(j.messages)&&j.messages.length?j.messages:WIRE_BUILTIN.messages) }; }
   }catch(e){ /* no wire.json — built-in config stays */ }
 }
-/* alerts + crawl from the Coast wire (ticker-data.json) */
+/* alerts + crawl from The Pulse (ticker-data.json) */
 let crawlItems=[];
 let severeMode=false, severeAlerts=[];
 function interleave(custom, live){
@@ -3707,7 +3718,7 @@ function interleave(custom, live){
   return out;
 }
 /* =====================================================================
-   COAST WIRE — organized CITY BY CITY (Luke's structure): for each
+   THE PULSE — organized CITY BY CITY (Luke's structure): for each
    city a gold ◆ header, then its weather, events, traffic incidents
    and news (best-effort text matching); anything unmatched lands in a
    final ◆ THE COAST block with the wire.json custom messages. Weather
@@ -4152,7 +4163,7 @@ async function loadWire(){
   if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
   else { $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
   $('crawl').classList.toggle('severe', severe);
-  $('crawltag').textContent=severe?'WEATHER ALERT':(WIRE.tag||'COAST WIRE');
+  $('crawltagtext').textContent=severe?'WEATHER ALERT':(WIRE.tag||'THE PULSE');
   if(crawlItems.length) startCrawl();
 }
 let crawlAnim=null;
@@ -5178,7 +5189,7 @@ async function loadFishing(){
 loadFishing(); setInterval(loadFishing, 1800000);
 /* =====================================================================
    COAST HAPPENINGS — events.json (community calendar), events only
-   (headlines live in the Coast Wire crawl, not on this board)
+   (headlines live in The Pulse crawl, not on this board)
    ===================================================================== */
 async function loadHappenings(){
   let evs=[];
