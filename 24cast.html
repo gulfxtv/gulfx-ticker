@@ -1992,6 +1992,15 @@
   #scene-marine .rvchip .rvv small { font-size:16px; }
   #scene-marine .mrrow span:first-child { white-space:nowrap; }
   #tideobs { font-size:19px; }
+  #scene-marine #tidenow { font-size:58px; }
+  #scene-marine #tidesvg { height:34px; }
+  #scene-marine #tidenowrows { gap:6px; margin-top:8px; }
+  #scene-marine .tncell { min-width:0; padding:7px 8px; }
+  #scene-marine .tncell .k { font-size:14px; letter-spacing:0; white-space:nowrap; }
+  #scene-marine .tncell .v { font-size:20px; white-space:nowrap; }
+  #scene-marine #tideobs { margin-top:8px; }
+  #scene-marine .mrrow { font-size:23px; gap:14px; }
+  #scene-marine .mrrow span:last-child { white-space:nowrap; text-align:right; }
   .radtime { position:absolute; right:24px; top:24px; z-index:6; background:rgba(4,12,24,.85); border:1.5px solid rgba(245,185,33,.65);
              border-radius:999px; padding:9px 20px; font-size:22px; font-weight:800; letter-spacing:1px; color:#fff; pointer-events:none; white-space:nowrap; }
   #fctl .fct .hlab { font-size:15px; }
@@ -4433,8 +4442,8 @@ function renderCityNow(idx){
 /* animated condition art — one visual language for the NOW sky,
    the Next Hours icons and the 5-Day icons */
 function wxIcon(cls){
-  if(cls==='night') return `<svg class="wxi" viewBox="0 0 48 48"><path d="M33 6 a18 18 0 1 0 9 36 a15 15 0 1 1 -9 -36 Z" fill="#f3e9c8"/><g fill="#cfe2f5"><circle cx="38" cy="10" r="1.8"/><circle cx="43" cy="20" r="1.4"/><circle cx="35" cy="27" r="1.2"/></g></svg>`;
-  if(cls==='partlynight') return `<svg class="wxi" viewBox="0 0 48 48"><path d="M30 3 a13 13 0 1 0 6.5 26 a11 11 0 1 1 -6.5 -26 Z" fill="#f3e9c8"/><path class="wxc" d="M11 40 a8 8 0 1 1 2-15.8 A10 10 0 0 1 32 27 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/></svg>`;
+  if(cls==='night') return `<svg class="wxi" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="#f3e9c8"/><g fill="#cfe2f5"><circle cx="19" cy="4" r="1"/><circle cx="22" cy="8" r=".8"/></g></svg>`;
+  if(cls==='partlynight') return `<svg class="wxi" viewBox="0 0 48 48"><g transform="translate(16,-2) scale(1.15)"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="#f3e9c8"/></g><path d="M11 42 a8 8 0 1 1 2-15.8 A10 10 0 0 1 32 29 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/></svg>`;
   if(cls==='sun') return `<svg class="wxi" viewBox="0 0 48 48"><g class="wxr" stroke="#f5b921" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.5 9.5l4 4M34.5 34.5l4 4M38.5 9.5l-4 4M13.5 34.5l-4 4"/></g><circle cx="24" cy="24" r="9.5" fill="#f5b921"/></svg>`;
   if(cls==='rain') return `<svg class="wxi" viewBox="0 0 48 48"><path class="wxc" d="M14 29 a8 8 0 1 1 2-15.8 A10 10 0 0 1 35 16 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/><g stroke="#7fd0ff" stroke-width="3.2" stroke-linecap="round"><path class="wxd d1" d="M16 35l-2.4 5"/><path class="wxd d2" d="M25 35l-2.4 5"/><path class="wxd d3" d="M34 35l-2.4 5"/></g></svg>`;
   if(cls==='snow') return `<svg class="wxi" viewBox="0 0 48 48"><path class="wxc" d="M14 29 a8 8 0 1 1 2-15.8 A10 10 0 0 1 35 16 a7.5 7.5 0 0 1-2 13 Z" fill="#9fc2e8"/><g fill="#eaf4ff"><circle class="wxd d1" cx="16" cy="37" r="2.6"/><circle class="wxd d2" cx="25" cy="37" r="2.6"/><circle class="wxd d3" cx="34" cy="37" r="2.6"/></g></svg>`;
@@ -7734,7 +7743,10 @@ function refreshSat(){
   im.onerror=()=>{}; /* last good image stays; the gate ages it out at 3h */
   im.src=url;
 }
-refreshSat(); setInterval(refreshSat, 600000);
+{ const si=$('satimg'); const mark=()=>{ satOkAt=Date.now();
+    const c=$('sattime'); if(c && !c.textContent) c.textContent='GOES EAST · REFRESHED '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'; };
+  if(si.complete && si.naturalWidth) mark(); else si.addEventListener('load', mark); }
+setInterval(refreshSat, 600000); /* first paint is the markup image; no competing 17MB second download at boot */
 
 /* =====================================================================
    WEATHER SAFETY — maintained tips (not scraped), sets activate by
@@ -8572,7 +8584,7 @@ async function loadMusic(){
       let when='';
       if(j.for_date){ const d=new Date(j.for_date+'T12:00:00'); if(!isNaN(d)) when=' — '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase(); }
       const head=$('muspg'); if(head){ head.dataset.base=(tomorrow?'LIVE MUSIC — TOMORROW NIGHT':'LIVE MUSIC TONIGHT')+when; }
-      const row=(it,x)=>`<div class="musrow" style="--i:${x}"><div class="musmain"><div class="mustitle">${escW(it.title)}</div>${it.venue?`<div class="musvenue">${escW(it.venue)}</div>`:''}</div><div class="musside"><div class="mustime">${escW(it.time||'')}</div>${it.city?`<div class="muscity">${escW(it.city)}</div>`:''}</div></div>`;
+      const row=(it,x)=>`<div class="musrow" style="--i:${x}"><div class="musmain"><div class="mustitle">${escW(it.title)}</div>${it.venue?`<div class="musvenue">${escW(cleanLoc(it.venue))}</div>`:''}</div><div class="musside"><div class="mustime">${escW(it.time||'')}</div>${it.city?`<div class="muscity">${escW(it.city)}</div>`:''}</div></div>`;
       let pagesHtml='';
       for(let p=0;p<items.length;p+=5){
         pagesHtml+=`<div class="muspage${p===0?' on':''}">`+items.slice(p,p+5).map(row).join('')+'</div>';
