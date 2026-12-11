@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T01:46:44.029252+00:00",
+ "updated": "2026-12-11T02:16:37.247382+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -60,23 +60,43 @@
    "marked": false
   },
   {
-   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T00:45:03+00:00",
-   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
-   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
-   "breaking": true,
+   "title": "Judge sets $125,000 bond for man accused of stabbing cat",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T02:02:22+00:00",
+   "summary": "A man faces an aggravated animal cruelty charge after Jonesboro police said video showed a cat being stabbed.",
+   "url": "https://www.wlox.com/2026/12/11/judge-sets-125000-bond-man-accused-stabbing-cat/",
+   "breaking": false,
    "marked": false
   },
   {
-   "title": "Mangione's state murder case will continue, judge rules, rejecting double jeopardy argument",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T00:44:21+00:00",
-   "summary": "Luigi Mangione faces sentencing next week after pleading guilty to federal charges in the 2024 killing of the UnitedHealthcare CEO. He has long alleged that he should not also face state charges, but a judge rejected that argument on Thursday. Lilia Luciano has more.",
-   "url": "https://www.cbsnews.com/video/mangiones-state-murder-case-will-continue-judge-rules-rejecting-double-jeopardy-argument/",
-   "breaking": true,
+   "title": "State Office of Highway Safety announces holiday \u2018Drive Sober of Pull Over\u2019 campaign",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T02:00:43+00:00",
+   "summary": "The Mississippi Office of Highway Safety is announced their \u2018Drive Sober or get Pulled Over\u2019 campaign. That campaign starts on December 16 and wraps up on New Year\u2019s Day. This is a statewide campaign, multiple agencies on the Gulf Coast are taking part. During this period, reside",
+   "url": "https://www.wxxv25.com/state-office-of-highway-safety-announces-holiday-drive-sober-of-pull-over-campaign/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Players reject MLB\u2019s proposal to shorten season in first meeting since lockout",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T02:00:39+00:00",
+   "summary": "By RONALD BLUM Players rejected Major League Baseball\u2019s proposal to shorten the regular season from 162 games to 154 on Thursday in the first negotiating session between the sides since the owners\u2019 lockout began last week. MLB\u2019s offer to shorten the regular season also would have",
+   "url": "https://www.wxxv25.com/players-reject-mlbs-proposal-to-shorten-season-in-first-meeting-since-lockout/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Boys & Girls Clubs of the Gulf Coast opens Tommy Gollott Opportunity Center in Biloxi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T01:51:32+00:00",
+   "summary": "Boys & Girls Clubs of the Gulf Coast opens Tommy Gollott Opportunity Center in Biloxi",
+   "url": "https://www.wlox.com/2026/12/11/boys-girls-clubs-gulf-coast-opens-tommy-gollott-opportunity-center-biloxi/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -480,56 +500,6 @@
    "marked": false
   },
   {
-   "title": "Direct messages are the quickest way to get a brand\u2019s response, analysis finds",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T20:26:58+00:00",
-   "summary": "An ICUC co-president says a direct message is the quickest way to get a response from a brand. Her team analyzed about a million social media interactions.",
-   "url": "https://www.wlox.com/2026/12/10/direct-messages-are-quickest-way-get-brands-response-analysis-finds/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "HEADS UP: Marathon weekend brings traffic changes to the Coast",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-10T20:02:11+00:00",
-   "summary": "The Keesler Federal Mississippi Gulf Coast Marathon is this weekend, with approximately 5,500 runners expected to participate.",
-   "url": "https://www.wlox.com/2026/12/10/heads-up-marathon-weekend-brings-traffic-changes-coast/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi Senate approves new redistricting map",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-10T20:01:57+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Mississippi Senate approved their proposed electoral map for redistricting during a special session on December 10, 2026. Twenty-eight state senators voted in favor of the new map, while 18 voted against it. The bill was held on a motion to reconsider.",
-   "url": "https://www.wjtv.com/news/politics/mississippi-politics/mississippi-senate-advances-new-redistricting-map/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Traintastic hosting first ever Conductor\u2019s Ball this weekend",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-10T20:00:34+00:00",
-   "summary": "Get ready to jingle and jam for a cause! The Traintastic Conductor\u2019s Ball, presented by the Mueller Family, is bringing the community together for an unforgettable evening of fun, festivities, and giving back. Traintastic Executive Director Meredith Horn joins us in studio with m",
-   "url": "https://www.wxxv25.com/traintastic-hosting-first-ever-conductors-ball-this-weekend/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump administration strips American Bar Association\u2019s authority to accredit law schools",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-10T20:00:15+00:00",
-   "summary": "WASHINGTON (AP) \u2014 The U.S. Department of Education on Wednesday stripped the American Bar Association\u2019s authority to accredit law schools, claiming the organization lacked independence and failed to comply with federal law. Undersecretary of Education Nicholas Kent informed the a",
-   "url": "https://www.wxxv25.com/trump-administration-strips-american-bar-associations-authority-to-accredit-law-schools/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Lawmakers express disgust, frustration after Jensen Huang's latest congressional testimony",
    "source": "CBS News",
    "scope": "national",
@@ -656,6 +626,26 @@
    "published": "2026-12-11T00:48:15+00:00",
    "summary": "Protesters gathered outside a Brooklyn courthouse on Thursday, chanting \"justice for Jacky,\" while a 15-year-old girl facing charges in connection with the murder of Jacky Liang on a subway platform appeared in court. Shanelle Kaul has more.",
    "url": "https://www.cbsnews.com/video/teen-charged-jacky-liang-case-appears-court-crowd-protests-outside/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Nurse killed by inmate at Tennessee prison, authorities say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T00:45:03+00:00",
+   "summary": "CoreCivic said the nurse died after being assaulted by an inmate at the South Central Correctional Facility in Clifton on Wednesday.",
+   "url": "https://www.cbsnews.com/news/nurse-killed-tennessee-prison-corecivic/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mangione's state murder case will continue, judge rules, rejecting double jeopardy argument",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T00:44:21+00:00",
+   "summary": "Luigi Mangione faces sentencing next week after pleading guilty to federal charges in the 2024 killing of the UnitedHealthcare CEO. He has long alleged that he should not also face state charges, but a judge rejected that argument on Thursday. Lilia Luciano has more.",
+   "url": "https://www.cbsnews.com/video/mangiones-state-murder-case-will-continue-judge-rules-rejecting-double-jeopardy-argument/",
    "breaking": false,
    "marked": false
   },
