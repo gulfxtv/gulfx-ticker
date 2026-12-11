@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T09:16:58.464027+00:00",
+ "updated": "2026-12-11T09:46:40.163469+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Complaint: Nearly $1.5 million transferred from company to credit card accounts, ex-employee charged",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T09:27:41+00:00",
+   "summary": "The criminal complaint alleges nearly $1.5 million was transferred to credit card accounts.",
+   "url": "https://www.wlox.com/2026/12/11/complaint-nearly-15-million-transferred-company-credit-card-accounts-ex-employee-charged/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "\u2018We\u2019re about justice\u2019: Michigan assistant attorney general taken to lockup after yelling at judge",
    "source": "WLOX",
@@ -130,12 +140,12 @@
    "marked": false
   },
   {
-   "title": "Behind the scenes look at the professionals of MS Gulf Coast Ballet Theatre\u2019s The Nutcracker",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T03:20:05+00:00",
-   "summary": "D\u2019IBERVILLE, Miss. (WXXV) \u2014 Just days out from The Nutcracker Ballet\u2019s return to the Biloxi Saenger Theatre, professional dancers from across the country are making their way to the Gulf Coast. For years the Mississippi Gulf Coast Ballet Theatre has welcomed professional dancers ",
-   "url": "https://www.wxxv25.com/behind-the-scenes-look-at-the-professionals-of-ms-gulf-coast-ballet-theatres-the-nutcracker/",
+   "title": "Morning news brief",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-11T09:37:17+00:00",
+   "summary": "Israel has a new government with Gadi Eisenkot as prime minister, Nvidia's CEO answers lawmakers' questions on China chip diversion; Dow and the tech-heavy NASDAQ fell more than 3% on Thursday.",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6064819/morning-news-brief",
    "breaking": false,
    "marked": false
   },
