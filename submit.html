@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a Shout-Out — Coast Beacon · GulfX TV</title>
+<meta name="description" content="Send a birthday, anniversary, or just-because shout-out to Coast Beacon, the Mississippi Gulf Coast's 24/7 channel from GulfX TV.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(165deg,#0b2447,#071426);color:#eef2f7;
+ font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:36px 20px 60px}
+.kick{color:#f5b921;font-weight:900;letter-spacing:4px;font-size:13px;text-align:center}
+h1{text-align:center;font-size:38px;line-height:1.1;margin:8px 0 6px}
+h1 span{color:#f5b921}
+.sub{text-align:center;color:#b9c9dc;margin-bottom:26px}
+.card{background:rgba(10,22,40,.88);border:1px solid #24344a;border-radius:16px;padding:24px}
+label{display:block;color:#93a5ba;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin:18px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;background:#0a101a;color:#eef2f7;border:1px solid #24344a;
+ border-radius:9px;padding:12px;font-size:16px;font-family:inherit}
+textarea{resize:vertical}
+.count{text-align:right;color:#93a5ba;font-size:12.5px;margin-top:4px}
+#photoprev{display:none;margin-top:12px;max-width:220px;border-radius:12px;border:2px solid #f5b921}
+.honest{background:rgba(245,185,33,.1);border:1px solid rgba(245,185,33,.5);border-radius:10px;
+ padding:12px 14px;font-size:14px;color:#ffe9a8;margin-top:20px;line-height:1.55}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14.5px;color:#dbe7f5}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+button{width:100%;border-radius:10px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;margin-top:14px}
+#send{background:#f5b921;color:#12233c;border:0}
+#copy{background:transparent;color:#eef2f7;border:1px solid #3a4f6e}
+#msg{margin-top:14px;font-size:14.5px;color:#7ee787;text-align:center;min-height:22px}
+.foot{text-align:center;color:#7d90a9;font-size:13px;margin-top:26px;line-height:1.6}
+a{color:#f5b921}
+</style></head><body>
+<main>
+  <div class="kick">COAST BEACON &bull; GULFX TV</div>
+  <h1>Send a <span>Shout-Out</span></h1>
+  <p class="sub">Birthdays, anniversaries, welcome-homes, just-because —<br>
+  put somebody you love on Coast TV.</p>
+
+  <div class="card">
+    <label for="occasion">What are we celebrating?</label>
+    <select id="occasion">
+      <option>Birthday</option><option>Anniversary</option>
+      <option>Welcome home</option><option>Congratulations</option>
+      <option>Just because</option><option>Other</option>
+    </select>
+
+    <label for="name">Who is it for?</label>
+    <input id="name" maxlength="80" placeholder="Mawmaw June of Biloxi" autocomplete="name">
+
+    <label for="message">Your message</label>
+    <textarea id="message" rows="4" maxlength="280"
+      placeholder="90 years young and still running Biloxi. We love you!"></textarea>
+    <div class="count"><span id="count">0</span> / 280</div>
+
+    <label for="from">From (optional)</label>
+    <input id="from" maxlength="80" placeholder="The whole family">
+
+    <label for="photo">Photo (optional)</label>
+    <input id="photo" type="file" accept="image/*">
+    <img id="photoprev" alt="Your photo preview">
+
+    <div class="honest"><b>How this really works:</b> this page has no upload button
+    behind it — it writes an email for you. Tap the gold button and your email app
+    opens with everything filled in, addressed to <b>info@gulfxtv.com</b>.
+    <b>If you picked a photo, attach it in your email app before you hit send</b> —
+    email links can't carry the photo for you. Nothing is sent until you send that email.</div>
+
+    <label class="chk"><input type="checkbox" id="consent">
+      <span>I have permission to share this name, message, and photo on Coast Beacon / GulfX TV.</span></label>
+
+    <button id="send">Open my email, ready to send</button>
+    <button id="copy">Copy the text instead</button>
+    <div id="msg" role="status"></div>
+  </div>
+
+  <p class="foot">Shout-outs are reviewed before they air — not every submission can run.<br>
+  Coast Beacon is brought to you by GulfX TV &bull; <a href="https://gulfxtv.com">gulfxtv.com</a></p>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  $('message').addEventListener('input',function(){$('count').textContent=this.value.length;});
+  var photoName='';
+  $('photo').addEventListener('change',function(){
+    var f=this.files&&this.files[0];
+    photoName=f?f.name:'';
+    if(f){$('photoprev').src=URL.createObjectURL(f);$('photoprev').style.display='block';}
+    else{$('photoprev').style.display='none';}
+  });
+  function compose(){
+    var occasion=$('occasion').value, name=$('name').value.trim(),
+        message=$('message').value.trim(), from=$('from').value.trim();
+    if(!name||!message)return{err:'Fill in who it is for and your message first.'};
+    if(!$('consent').checked)return{err:'Check the permission box so we can put it on TV.'};
+    var subject='Coast Beacon shout-out: '+occasion+' — '+name;
+    var body='COAST BEACON SHOUT-OUT\n\n'+
+      'Occasion: '+occasion+'\n'+
+      'For: '+name+'\n'+
+      'Message: '+message+'\n'+
+      (from?'From: '+from+'\n':'')+
+      (photoName?'\nPhoto: I picked "'+photoName+'" — attaching it to this email now.\n'
+                :'\nPhoto: none.\n')+
+      '\nI have permission to share this name, message, and photo on Coast Beacon / GulfX TV.';
+    return{subject:subject,body:body};
+  }
+  $('send').onclick=function(){
+    var c=compose();
+    if(c.err){$('msg').style.color='#ff9d9d';$('msg').textContent=c.err;return;}
+    $('msg').style.color='#7ee787';
+    $('msg').textContent=photoName
+      ?'Opening your email — remember to attach "'+photoName+'" before sending!'
+      :'Opening your email — just hit send there.';
+    location.href='mailto:info@gulfxtv.com?subject='+encodeURIComponent(c.subject)+
+      '&body='+encodeURIComponent(c.body);
+  };
+  $('copy').onclick=function(){
+    var c=compose();
+    if(c.err){$('msg').style.color='#ff9d9d';$('msg').textContent=c.err;return;}
+    var text=c.subject+'\n\n'+c.body;
+    function done(){$('msg').style.color='#7ee787';
+      $('msg').textContent='Copied. Paste it into an email to info@gulfxtv.com'+(photoName?' and attach "'+photoName+'".':'.');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}
+      catch(e){$('msg').style.color='#ff9d9d';$('msg').textContent='Copy failed — email info@gulfxtv.com directly.';}
+      ta.remove();
+    }
+  };
+})();
+</script>
+</body></html>

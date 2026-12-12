@@ -1,0 +1,699 @@
+/* ============================================================
+   Coast Beacon — INSTANT RELAY (control-room side) + program
+   meter + master MUTE. Luke, Dec 12 2026.
+
+   How it hooks in WITHOUT editing control.html logic:
+   it wraps window.writeControl — the single funnel every
+   existing send goes through (TAKE/CUT/hold/resume/video via
+   sendCmd, GFX/audio/settings via sendState, lower third,
+   cues, camera, rundown/overlays savePatch). The wrapper
+   dry-runs the mutation on a draft to see what is being sent,
+   publishes the same command/state to ntfy instantly, then
+   calls the original writeControl so control.json fallback
+   still lands 30-90s later. Channel dedupes by command id:
+   first path wins, no double-apply. If relay is down/topic
+   unset, behaviour is exactly today's control room.
+
+   Topic: generated here (Settings panel injected below),
+   stored in localStorage cb_relay_topic, and written into
+   control.json state.relayTopic so the channel learns it.
+   PUBLIC-REPO TRADEOFF, plainly: control.json is in the public
+   gulfxtv/gulfx-ticker repo, so the topic is readable by
+   anyone who looks. On public ntfy the topic is the password:
+   a stranger who reads it can cut scenes/mute/fire cues until
+   the topic is rotated (Settings -> Rotate; channel relearns
+   on its next poll). They cannot get the GitHub token (never
+   leaves this browser), run code, or change files. Channel
+   validates every command shape strictly and severe/Congress
+   locks still outrank relay. If that tradeoff ever stops
+   being acceptable: self-host ntfy with auth, or drop relay
+   and keep the 30-90s poll. See README.md.
+
+   Quota honesty: free ntfy.sh = 250 messages/day/IP, burst 60
+   refill 1/5s. Manual control (TAKEs, cues, GFX) is nowhere
+   near that. The 2/s program meter is the hungry part, so it
+   runs only while the meter panel is open (lease), channel-
+   side budget-capped. Meter UI labels stale/throttled data
+   instead of pretending. Local cue metering is real WebAudio
+   in this page, no relay involved.
+
+   Lite mode: adds ZERO iframes. One SSE/WS connection for the
+   up-topic (only when a topic exists), canvas meter draws on
+   a 100ms timer paused when the tab is hidden.
+
+   Integration: load AFTER control.html's main script, then
+   CoastBeaconRelayControl.start(). See README.md for DOM ids.
+   ============================================================ */
+(function (global) {
+  'use strict';
+
+  var TOPIC_RE = /^[A-Za-z0-9_-]{16,64}$/;
+  function now() { return Date.now(); }
+  function randHex(bytes) {
+    var a = new Uint8Array(bytes);
+    if (global.crypto && global.crypto.getRandomValues) global.crypto.getRandomValues(a);
+    else for (var i = 0; i < bytes; i++) a[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(a, function (b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('');
+  }
+  function envId() { return now() + '-' + randHex(4); }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function start(opts) {
+    opts = opts || {};
+    var fetchFn = opts.fetch || global.fetch;
+    var ES = opts.EventSource || global.EventSource;
+    var WS = opts.WebSocket || global.WebSocket;
+    var log = opts.log || function () {};
+    var server = String(opts.server || localStorage.getItem('cb_relay_server') || 'https://ntfy.sh')
+      .replace(/\/+$/, '');
+    var topic = opts.topic || localStorage.getItem('cb_relay_topic') || '';
+    if (!TOPIC_RE.test(topic)) topic = '';
+
+    var masterMuted = false;
+    var relayUp = false, transport = null, es = null, ws = null;
+    var backoffMs = 1000, reconnectTimer = null, lastEventAt = 0, sseFailures = 0;
+    var lastLevel = null, lastLevelAt = 0, lastState = null, sponsorLog = [];
+    var pendingAcks = {}; /* envId -> {label, at} */
+    var leaseTimer = null, meterWanted = false;
+    var stats = { sent: 0, sendFail: 0, acks: 0, levels: 0, sponsors: 0 };
+
+    function status(m) {
+      if (typeof global.status === 'function') global.status(m);
+      log('[relay] ' + m);
+    }
+
+    /* ================= publish (down-topic) ================= */
+    function publish(env) {
+      if (!topic) return Promise.resolve(false);
+      env.v = 1; env.id = env.id || envId(); env.at = env.at || now();
+      var body = JSON.stringify(env);
+      if (body.length > 3900) { stats.sendFail++; return Promise.resolve(false); }
+      return fetchFn(server + '/' + topic, {
+        method: 'POST', body: body,
+        headers: { 'Content-Type': 'text/plain' }
+      }).then(function (r) {
+        if (r && r.status === 429) {
+          stats.sendFail++;
+          status('Relay rate-limited (ntfy free quota) — command still going via control.json (30-90s).');
+          return false;
+        }
+        stats.sent++;
+        return true;
+      }).catch(function () {
+        /* Simple-request POST: a CORS-blocked response still means it
+           was sent. Treat as sent-unconfirmed; ack/state confirms. */
+        stats.sent++;
+        return true;
+      });
+    }
+    function publishWithAck(env, label) {
+      env.id = envId();
+      pendingAcks[env.id] = { label: label, at: now() };
+      setTimeout(function () { delete pendingAcks[env.id]; }, 15000);
+      return publish(env);
+    }
+
+    /* ================= wrap writeControl =================
+       Dry-run mut() on a draft seeded from lastKnownState to see
+       the command/state being written, relay it instantly, then
+       run the original (GitHub) write unchanged. Mutations in
+       control.html are pure assignments, safe to dry-run. */
+    function relayFromDraft(draft, known) {
+      if (!topic || !draft) return;
+      if (draft.command && draft.command.type) {
+        publishWithAck({ kind: 'cmd', cmd: draft.command },
+          draft.command.type + (draft.command.scene ? ' ' + draft.command.scene : ''));
+        /* slate writes state+command in one commit: also relay the
+           persistent state half so a channel reload keeps the slate */
+        var sc = {};
+        Object.keys(draft.state || {}).forEach(function (k) {
+          if (JSON.stringify((known || {})[k]) !== JSON.stringify(draft.state[k])) sc[k] = draft.state[k];
+        });
+        if (sc.slate) publish({ kind: 'statePatch', patch: sc });
+        return;
+      }
+      var full = draft.state;
+      if (!full || typeof full !== 'object') return;
+      /* INTEGRATOR FIX: relay only keys the mutation changed vs
+         lastKnownState — publishing the whole seeded draft would
+         re-apply stale overlays/LT/slate over newer channel state */
+      var st = {};
+      Object.keys(full).forEach(function (k) {
+        if (JSON.stringify((known || {})[k]) !== JSON.stringify(full[k])) st[k] = full[k];
+      });
+      if (!Object.keys(st).length) return;
+      /* NEVER relay a topic rotation over the old topic: anyone
+         listening on the old (possibly compromised) topic would
+         learn the new one. Topic/server changes go GitHub-only;
+         channel relearns via poll. */
+      if (st.relayTopic) return;
+      /* cue / lower-third / master-mute get their own kinds so the
+         channel can apply them without a full state repaint */
+      var keys = Object.keys(st);
+      if (st.cue && keys.length <= 3) { publish({ kind: 'cue', cue: st.cue }); return; }
+      if (st.lowerThird && keys.length <= 3) {
+        publish({ kind: 'lt', lowerThird: st.lowerThird }); return;
+      }
+      if (st.masterMute && keys.length <= 3) {
+        publishWithAck({ kind: 'mute', muted: !!st.masterMute.muted },
+          st.masterMute.muted ? 'MUTE' : 'UNMUTE');
+        return;
+      }
+      publish({ kind: 'statePatch', patch: st });
+    }
+    var origWriteControl = global.writeControl;
+    if (typeof origWriteControl === 'function' && !origWriteControl.__cbRelayWrapped) {
+      var wrapped = function (mut, label) {
+        try {
+          var known = {};
+          try { known = eval("typeof lastKnownState !== 'undefined' ? lastKnownState : {}") || {}; }
+          catch (e2) {}
+          var draft = { state: Object.assign({}, known) };
+          mut(draft);
+          relayFromDraft(draft, known);
+        } catch (e) { log('[relay] draft inspect failed: ' + e.message); }
+        return origWriteControl.call(global, mut, label);
+      };
+      wrapped.__cbRelayWrapped = true;
+      global.writeControl = wrapped;
+    } else if (typeof origWriteControl !== 'function') {
+      log('[relay] writeControl not found — relay send disabled, meter/mute still available');
+    }
+
+    /* ================= master mute ================= */
+    function setMuteUI() {
+      var b = $('cb-mute-btn');
+      if (b) {
+        b.textContent = masterMuted ? 'UNMUTE PROGRAM' : 'MUTE PROGRAM';
+        b.style.background = masterMuted ? '#e03a3a' : '';
+        b.style.color = masterMuted ? '#fff' : '';
+        b.setAttribute('aria-pressed', masterMuted ? 'true' : 'false');
+      }
+      var d = $('cb-mute-deck-note');
+      if (d) d.textContent = masterMuted ? 'Program is MUTED' : '';
+      if (typeof global.drawDeck === 'function') { try { global.drawDeck(); } catch (e) {} }
+    }
+    function toggleMute(force) {
+      masterMuted = typeof force === 'boolean' ? force : !masterMuted;
+      setMuteUI();
+      var patch = { masterMute: { muted: masterMuted, at: now() } };
+      /* savePatch -> writeControl wrapper relays instantly + GitHub fallback */
+      if (typeof global.__saveControlState === 'function')
+        return global.__saveControlState(patch, masterMuted ? 'master mute' : 'master unmute');
+      publishWithAck({ kind: 'mute', muted: masterMuted }, masterMuted ? 'MUTE' : 'UNMUTE');
+      return Promise.resolve(true);
+    }
+
+    /* ================= meter lease =================
+       While the meter panel is wanted+visible, renew a 45s lease
+       every 30s (1 relay msg/30s — quota-trivial). Channel then
+       publishes level ~2/s until its per-lease budget runs out
+       or the lease lapses. */
+    function sendLease() {
+      publish({ kind: 'lease', until: now() + 45000 });
+    }
+    function setMeterWanted(want) {
+      meterWanted = !!want;
+      clearInterval(leaseTimer); leaseTimer = null;
+      if (meterWanted && topic) {
+        sendLease();
+        leaseTimer = setInterval(function () {
+          if (!document.hidden) sendLease();
+        }, 30000);
+      }
+      updateMeterNote();
+    }
+
+    /* ================= subscribe up-topic ================= */
+    var relayOnCbs = {};
+    global.__relayOn = function (kind, cb) {
+      if (typeof cb !== 'function') return;
+      (relayOnCbs[kind] = relayOnCbs[kind] || []).push(cb);
+    };
+    function handleUp(env) {
+      if (!env || env.v !== 1) return;
+      if (env.kind === 'proof' && env.entry) {
+        (relayOnCbs.proof || []).forEach(function (cb) {
+          try { cb(env.entry); } catch (e) {}
+        });
+        return;
+      }
+      if (env.kind === 'level') {
+        lastLevel = env; lastLevelAt = now(); stats.levels++;
+        if (typeof env.masterMute === 'boolean' && env.masterMute !== masterMuted) {
+          masterMuted = env.masterMute; setMuteUI();
+        }
+      } else if (env.kind === 'sponsor') {
+        stats.sponsors++;
+        sponsorLog.unshift({ name: String(env.name || ''), at: Number(env.at) || now() });
+        sponsorLog = sponsorLog.slice(0, 30);
+        renderSponsorLog();
+      } else if (env.kind === 'state') {
+        lastState = env; lastEventAt = now();
+        if (typeof env.masterMute === 'boolean' && env.masterMute !== masterMuted) {
+          masterMuted = env.masterMute; setMuteUI();
+        }
+        updateRelayDot();
+      } else if (env.kind === 'ack') {
+        stats.acks++;
+        var p = pendingAcks[env.ackId];
+        if (p) {
+          delete pendingAcks[env.ackId];
+          var ms = now() - p.at;
+          status('On air via relay in ' + (ms / 1000).toFixed(1) + 's: ' + p.label +
+                 ' (' + (env.result || 'applied') + '). control.json copy deduped.');
+          var L = $('landing');
+          if (L) {
+            L.style.display = 'block';
+            L.textContent = 'Relay confirmed: ' + p.label + ' (' + ms + 'ms)';
+            setTimeout(function () { L.style.display = 'none'; }, 5000);
+          }
+        }
+      }
+    }
+    function handleFrame(data) {
+      var frame;
+      try { frame = JSON.parse(data); } catch (e) { return; }
+      lastEventAt = now();
+      if (!frame || frame.event !== 'message' || typeof frame.message !== 'string') return;
+      try { handleUp(JSON.parse(frame.message)); } catch (e) {}
+    }
+    function scheduleReconnect() {
+      if (!topic) return;
+      clearTimeout(reconnectTimer);
+      var wait = backoffMs + Math.floor(Math.random() * 500);
+      backoffMs = Math.min(60000, backoffMs * 2);
+      reconnectTimer = setTimeout(connect, wait);
+    }
+    function disconnect() {
+      clearTimeout(reconnectTimer);
+      if (es) { try { es.onmessage = es.onerror = es.onopen = null; es.close(); } catch (e) {} es = null; }
+      if (ws) { try { ws.onmessage = ws.onerror = ws.onclose = ws.onopen = null; ws.close(); } catch (e) {} ws = null; }
+      relayUp = false; transport = null; updateRelayDot();
+    }
+    function connect() {
+      disconnect();
+      if (!topic) { updateRelayDot(); return; }
+      lastEventAt = now();
+      if (sseFailures < 2 && ES) {
+        transport = 'sse';
+        try { es = new ES(server + '/' + topic + '-up/sse'); }
+        catch (e) { sseFailures++; scheduleReconnect(); return; }
+        var opened = false;
+        es.onopen = function () { opened = true; relayUp = true; backoffMs = 1000;
+          lastEventAt = now(); updateRelayDot(); };
+        es.onmessage = function (e) { handleFrame(e.data); };
+        es.onerror = function () {
+          if (!opened) sseFailures++;
+          relayUp = false; updateRelayDot();
+          try { es.close(); } catch (e) {} es = null;
+          scheduleReconnect();
+        };
+      } else if (WS) {
+        transport = 'ws';
+        try { ws = new WS(server.replace(/^http/, 'ws') + '/' + topic + '-up/ws'); }
+        catch (e) { scheduleReconnect(); return; }
+        ws.onopen = function () { relayUp = true; backoffMs = 1000; lastEventAt = now(); updateRelayDot(); };
+        ws.onmessage = function (e) { handleFrame(e.data); };
+        ws.onerror = function () { try { ws.close(); } catch (e) {} };
+        ws.onclose = function () { relayUp = false; ws = null; updateRelayDot(); scheduleReconnect(); };
+      }
+      updateRelayDot();
+    }
+    setInterval(function () { /* watchdog */
+      if (topic && (es || ws) && now() - lastEventAt > 100000) {
+        sseFailures = 0; connect();
+      }
+    }, 15000);
+
+    /* ================= UI injection ================= */
+    function updateRelayDot() {
+      var d = $('cb-relay-dot'), t = $('cb-relay-text');
+      if (!d) return;
+      d.style.background = !topic ? '#666' : relayUp ? '#2fae57' : '#e03a3a';
+      if (t) t.textContent = !topic ? 'Relay: no topic (Settings)'
+        : relayUp ? 'Relay: instant (' + transport + ')'
+        : 'Relay: connecting… (commands still land in 30-90s)';
+    }
+    function updateMeterNote() {
+      var n = $('cb-meter-note');
+      if (!n) return;
+      if (!topic) n.textContent = 'Set up the relay topic in Settings to get program levels.';
+      else if (!meterWanted) n.textContent = 'Meter off. Turn it on to lease ~2/s levels from the channel (budget-capped on free ntfy).';
+      else n.textContent = 'Meter leasing. Free ntfy quota caps each lease (~55s at 2/s); toggle off/on for a fresh lease. Self-hosted ntfy = continuous.';
+    }
+    function renderSponsorLog() {
+      var box = $('cb-sponsor-log');
+      if (!box) return;
+      if (!sponsorLog.length) {
+        box.innerHTML = '<span class="note">No sponsor airings received yet this session.</span>';
+        return;
+      }
+      box.innerHTML = sponsorLog.map(function (s) {
+        return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--edge)">' +
+          '<b>' + esc(s.name) + '</b><span class="note">' +
+          new Date(s.at).toLocaleTimeString() + '</span></div>';
+      }).join('');
+    }
+
+    function injectUI() {
+      /* menubar relay dot */
+      var conn = $('conn');
+      if (conn && !$('cb-relay-dot')) {
+        var wrap = document.createElement('span');
+        wrap.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)';
+        wrap.innerHTML = '<span id="cb-relay-dot" style="width:11px;height:11px;border-radius:50%;background:#666;display:inline-block"></span>' +
+          '<span id="cb-relay-text">Relay: …</span>';
+        conn.insertBefore(wrap, conn.firstChild);
+      }
+      /* big MUTE in transition bar */
+      var trans = $('transbar');
+      if (trans && !$('cb-mute-btn')) {
+        var b = document.createElement('button');
+        b.id = 'cb-mute-btn';
+        b.textContent = 'MUTE PROGRAM';
+        b.title = 'Master mute: silences all channel video/cue audio (relay instant, control.json fallback)';
+        b.style.cssText = 'font-size:17px;font-weight:900;padding:16px 26px;border-radius:12px';
+        b.onclick = function () { toggleMute(); };
+        trans.appendChild(b);
+        var note = document.createElement('span');
+        note.id = 'cb-mute-deck-note';
+        note.style.cssText = 'color:var(--red);font-weight:800';
+        trans.appendChild(note);
+      }
+      /* meter panel in Cues tab */
+      var cues = $('tab-cues');
+      if (cues && !$('cb-meter-panel')) {
+        var panel = document.createElement('div');
+        panel.id = 'cb-meter-panel';
+        panel.innerHTML =
+          '<h3>Program audio (from channel)</h3>' +
+          '<canvas id="cb-pgm-meter" width="720" height="54" style="width:100%;height:54px;background:#0a101a;border:1px solid var(--edge);border-radius:8px"></canvas>' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px">' +
+          '<span class="note" id="cb-pgm-src">Source: —</span>' +
+          '<span class="note" id="cb-pgm-db">— dB</span></div>' +
+          '<label class="chk"><input type="checkbox" id="cb-meter-on"> Program meter on (leases channel levels)</label>' +
+          '<p class="note" id="cb-meter-note"></p>' +
+          '<h3>Local cue / preview</h3>' +
+          '<canvas id="cb-cue-meter" width="720" height="34" style="width:100%;height:34px;background:#0a101a;border:1px solid var(--edge);border-radius:8px"></canvas>' +
+          '<p class="note" id="cb-cue-src">Cue meter: idle (fires with local cue preview).</p>' +
+          '<h3>Sponsor airings (relay)</h3><div id="cb-sponsor-log"></div>';
+        cues.appendChild(panel);
+        $('cb-meter-on').addEventListener('change', function () {
+          setMeterWanted(this.checked);
+        });
+        renderSponsorLog();
+      }
+      /* settings panel */
+      var settings = $('tab-settings');
+      if (settings && !$('cb-relay-settings')) {
+        var sp = document.createElement('div');
+        sp.id = 'cb-relay-settings';
+        sp.innerHTML =
+          '<h3>Instant relay (ntfy)</h3>' +
+          '<p class="note">Instant TAKE/mute/cues via ntfy.sh; control.json stays as fallback. ' +
+          '<b>Heads-up:</b> the topic is written into control.json in the <b>public</b> repo, and on ntfy the topic is the password — ' +
+          'anyone who reads it could cut/mute until you rotate it. Your GitHub token is never exposed. ' +
+          'Severe warnings + live Congress still outrank relay TAKEs.</p>' +
+          '<label>Relay topic</label>' +
+          '<input id="cb-relay-topic" readonly placeholder="(none — generate one)">' +
+          '<div class="row" style="margin-top:12px;flex-wrap:wrap">' +
+          '<button class="big" id="cb-relay-gen">Generate + save topic</button>' +
+          '<button id="cb-relay-rotate">Rotate topic</button>' +
+          '<button id="cb-relay-test">Test relay (ping)</button>' +
+          '<button id="cb-relay-forget">Forget on this browser</button></div>' +
+          '<label>Relay server (blank = ntfy.sh; self-hosted removes quota)</label>' +
+          '<input id="cb-relay-server" placeholder="https://ntfy.sh">' +
+          '<p class="note" id="cb-relay-state" style="margin-top:8px"></p>';
+        settings.appendChild(sp);
+        $('cb-relay-topic').value = topic || '';
+        $('cb-relay-server').value = server === 'https://ntfy.sh' ? '' : server;
+        $('cb-relay-gen').onclick = function () { saveTopic(topic || ('cb-' + randHex(16))); };
+        $('cb-relay-rotate').onclick = function () {
+          if (confirm('Rotate relay topic? The channel relearns it on its next control.json poll (publish + up to ~90s). Instant control pauses until then; 30-90s fallback keeps working.'))
+            saveTopic('cb-' + randHex(16));
+        };
+        $('cb-relay-test').onclick = function () {
+          if (!topic) { status('Generate a relay topic first.'); return; }
+          publishWithAck({ kind: 'ping' }, 'ping');
+          status('Relay ping sent — channel state reply should land in ~1s (watch the relay dot / sponsor log).');
+        };
+        $('cb-relay-forget').onclick = function () {
+          localStorage.removeItem('cb_relay_topic');
+          topic = ''; disconnect(); setMeterWanted(false);
+          $('cb-relay-topic').value = '';
+          relayStateText();
+          status('Relay topic forgotten on this browser. Channel keeps its last topic until a new one is saved.');
+        };
+        $('cb-relay-server').addEventListener('change', function () {
+          var v = this.value.trim().replace(/\/+$/, '');
+          if (v && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v)) {
+            status('Relay server must be https://host — not saved.'); return;
+          }
+          server = v || 'https://ntfy.sh';
+          localStorage.setItem('cb_relay_server', server);
+          sseFailures = 0; connect();
+          if (typeof global.__saveControlState === 'function')
+            global.__saveControlState({ relayServer: server }, 'relay server');
+          status('Relay server: ' + server + ' (channel picks it up via control.json).');
+        });
+        relayStateText();
+      }
+      updateRelayDot(); updateMeterNote(); setMuteUI();
+    }
+    function relayStateText() {
+      var el = $('cb-relay-state');
+      if (!el) return;
+      el.textContent = topic
+        ? 'Topic saved on this browser + in control.json. Channel learns it within publish+poll (~30-90s) after first save; after that, commands are instant.'
+        : 'No topic yet. Generate one, then wait ~1 minute for the channel to learn it. Everything keeps working at 30-90s meanwhile.';
+    }
+    function saveTopic(t) {
+      if (!TOPIC_RE.test(t)) { status('Bad topic shape.'); return; }
+      topic = t;
+      localStorage.setItem('cb_relay_topic', topic);
+      var inp = $('cb-relay-topic'); if (inp) inp.value = topic;
+      sseFailures = 0; connect();
+      relayStateText();
+      if (typeof global.__saveControlState === 'function') {
+        global.__saveControlState({ relayTopic: topic, relayServer: server }, 'relay topic')
+          .then(function (ok) {
+            status(ok ? 'Relay topic saved. Channel learns it in ~30-90s, then TAKE is instant.'
+                      : 'Topic saved locally, but control.json write failed (token?) — channel cannot learn it yet.');
+          });
+      } else {
+        status('Topic saved locally; save-state hook missing, channel cannot learn it.');
+      }
+    }
+
+    /* adopt topic from published control.json if this browser has none */
+    if (!topic && fetchFn) {
+      fetchFn('control.json?t=' + now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var t = j && j.state && j.state.relayTopic;
+          if (t && TOPIC_RE.test(t) && !topic) {
+            topic = t;
+            localStorage.setItem('cb_relay_topic', topic);
+            var inp = $('cb-relay-topic'); if (inp) inp.value = topic;
+            connect(); relayStateText();
+            status('Relay topic adopted from control.json.');
+          }
+          var mm = j && j.state && j.state.masterMute;
+          if (mm && typeof mm.muted === 'boolean') { masterMuted = mm.muted; setMuteUI(); }
+        }).catch(function () {});
+    }
+
+    /* ================= meters (canvas) ================= */
+    function drawMeter(canvas, db, peakDb, stale, label) {
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var W = canvas.width, H = canvas.height;
+      ctx.fillStyle = '#0a101a'; ctx.fillRect(0, 0, W, H);
+      /* scale -60..0 dB */
+      function x(d) { return Math.max(0, Math.min(1, (d + 60) / 60)) * W; }
+      ctx.fillStyle = 'rgba(255,255,255,.08)';
+      [-40, -30, -20, -12, -6].forEach(function (d) { ctx.fillRect(x(d), 0, 1, H); });
+      ctx.fillStyle = 'rgba(147,165,186,.9)';
+      ctx.font = '11px Arial'; ctx.textAlign = 'center';
+      [-40, -30, -20, -12, -6, 0].forEach(function (d) {
+        ctx.fillText(String(d), Math.min(W - 10, x(d)), H - 4);
+      });
+      if (db == null) {
+        ctx.fillStyle = 'rgba(147,165,186,.95)';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(label || 'no level', W / 2, H / 2);
+        return;
+      }
+      var grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, '#2fae57'); grad.addColorStop(0.78, '#2fae57');
+      grad.addColorStop(0.9, '#f5b921'); grad.addColorStop(1, '#e03a3a');
+      ctx.globalAlpha = stale ? 0.35 : 1;
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 6, x(db), H - 24);
+      if (peakDb != null) {
+        ctx.fillStyle = peakDb > -3 ? '#e03a3a' : '#fff';
+        ctx.fillRect(Math.max(0, x(peakDb) - 2), 4, 3, H - 20);
+      }
+      ctx.globalAlpha = 1;
+      if (stale) {
+        ctx.fillStyle = '#f5b921'; ctx.font = 'bold 13px Arial';
+        ctx.fillText('STALE', W / 2, 16);
+      }
+    }
+    var pgmPeakHold = null, pgmPeakAt = 0;
+    function drawProgram() {
+      var canvas = $('cb-pgm-meter');
+      if (!canvas) return;
+      var stale = !lastLevel || now() - lastLevelAt > 3000;
+      var db = lastLevel ? lastLevel.db : null;
+      var peak = lastLevel ? lastLevel.peakDb : null;
+      if (peak != null && (pgmPeakHold == null || peak >= pgmPeakHold || now() - pgmPeakAt > 2000)) {
+        pgmPeakHold = peak; pgmPeakAt = now();
+      }
+      var label = !topic ? 'relay not set up'
+        : !meterWanted ? 'meter off'
+        : !lastLevel ? 'waiting for channel…'
+        : lastLevel.masterMute ? 'MASTER MUTED'
+        : lastLevel.meter === 'state-only'
+          ? (lastLevel.playing ? 'playing (level unavailable: ' + (lastLevel.src || 'source') + ')' : 'nothing playing')
+          : null;
+      drawMeter(canvas, label && db == null ? null : db, pgmPeakHold, stale, label);
+      var src = $('cb-pgm-src'), dbEl = $('cb-pgm-db');
+      if (src) src.textContent = 'Source: ' + (lastLevel
+        ? ((lastLevel.scene || '—') + ' / ' + (lastLevel.src || '—') +
+           (lastLevel.muted ? ' (muted)' : '') +
+           (lastLevel.meter === 'state-only' ? ' — state only, no analyser for this source' : ''))
+        : '—');
+      if (dbEl) dbEl.textContent = db == null ? '— dB'
+        : db.toFixed(1) + ' dB' + (peak != null ? '  peak ' + peak.toFixed(1) : '') +
+          (stale ? '  (stale ' + Math.round((now() - lastLevelAt) / 1000) + 's)' : '');
+    }
+
+    /* local cue/preview metering: real analyser on the local cue
+       Audio element; preview iframe media attempted same-origin,
+       honest state-only label if attach fails. */
+    var actx = null, cueAnalyser = null, cueMeteredEl = null, cueBuf = null;
+    function ensureCtx() {
+      if (actx) {
+        if (actx.state === 'suspended' && actx.resume) actx.resume().catch(function () {});
+        return actx;
+      }
+      var AC = global.AudioContext || global.webkitAudioContext;
+      if (!AC) return null;
+      try { actx = new AC(); } catch (e) { return null; }
+      if (actx.state === 'suspended' && actx.resume) actx.resume().catch(function () {});
+      return actx;
+    }
+    function localLevel() {
+      var el = null, what = null;
+      try { el = eval("typeof localCue !== 'undefined' ? localCue : null"); } catch (e) {}
+      if (el && !el.paused && !el.ended) what = 'cue';
+      else {
+        el = null;
+        var f = $('pvwframe');
+        try {
+          var d = f && f.contentDocument;
+          if (d) {
+            var vids = d.querySelectorAll('video');
+            for (var i = 0; i < vids.length; i++)
+              if (!vids[i].paused && !vids[i].ended && !vids[i].muted) { el = vids[i]; what = 'preview'; break; }
+          }
+        } catch (e) {}
+      }
+      if (!el) return { db: null, label: 'idle' };
+      var ctx = ensureCtx();
+      if (!ctx || ctx.state !== 'running')
+        return { db: null, label: what + ' playing (tap page to enable meter)' };
+      if (cueMeteredEl !== el) {
+        if (el.__cbRelayMetered) return { db: null, label: what + ' playing (already metered)' };
+        try {
+          var srcNode = ctx.createMediaElementSource(el);
+          cueAnalyser = ctx.createAnalyser(); cueAnalyser.fftSize = 2048;
+          srcNode.connect(cueAnalyser); cueAnalyser.connect(ctx.destination);
+          el.__cbRelayMetered = true; cueMeteredEl = el;
+        } catch (e) {
+          return { db: null, label: what + ' playing (meter attach failed — state only)' };
+        }
+      }
+      if (!cueBuf || cueBuf.length !== cueAnalyser.fftSize) cueBuf = new Float32Array(cueAnalyser.fftSize);
+      cueAnalyser.getFloatTimeDomainData(cueBuf);
+      var sum = 0, peak = 0;
+      for (var j = 0; j < cueBuf.length; j++) {
+        sum += cueBuf[j] * cueBuf[j];
+        var a = Math.abs(cueBuf[j]); if (a > peak) peak = a;
+      }
+      var rms = Math.sqrt(sum / cueBuf.length);
+      return {
+        db: rms > 0 ? Math.max(-60, 20 * Math.log10(rms)) : -60,
+        peakDb: peak > 0 ? Math.max(-60, 20 * Math.log10(peak)) : -60,
+        label: what
+      };
+    }
+    setInterval(function () {
+      if (document.hidden) return;
+      drawProgram();
+      var c = $('cb-cue-meter');
+      if (c) {
+        var lv = localLevel();
+        drawMeter(c, lv.db, lv.peakDb, false, lv.db == null ? lv.label : null);
+        var s = $('cb-cue-src');
+        if (s) s.textContent = 'Local: ' + lv.label +
+          (lv.db != null ? ' ' + lv.db.toFixed(1) + ' dB' : '');
+      }
+    }, 100);
+
+    /* ================= Stream Deck key =================
+       MUTE key appended to Page 1 Scenes (15th slot, was empty)
+       and Page 3 Cues. Label flips MUTE/UNMUTE on redraw;
+       toggleMute() calls drawDeck(). */
+    var muteKey = {
+      get label() { return masterMuted ? 'UNMUTE' : 'MUTE'; },
+      bg: '#a02020',
+      run: function () { toggleMute(); },
+      state: function () { return masterMuted ? 'pgm' : ''; }
+    };
+    if (typeof global.deckActions === 'function' && !global.deckActions.__cbRelayWrapped) {
+      var origDeckActions = global.deckActions;
+      var wrappedDeck = function (page) {
+        var acts = origDeckActions(page);
+        if ((page === 0 || page === 2) && acts.length < 15) acts = acts.concat([muteKey]);
+        return acts;
+      };
+      wrappedDeck.__cbRelayWrapped = true;
+      global.deckActions = wrappedDeck;
+    }
+    /* keyboard: M = master mute (existing hotkeys untouched) */
+    document.addEventListener('keydown', function (e) {
+      var t = (e.target && e.target.tagName) || '';
+      if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+      if (e.key && e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) toggleMute();
+    });
+
+    injectUI();
+    connect();
+
+    return {
+      toggleMute: toggleMute,
+      isMuted: function () { return masterMuted; },
+      publish: publish,
+      setMeterWanted: setMeterWanted,
+      deckKey: muteKey,
+      sponsorLog: function () { return sponsorLog.slice(); },
+      stats: function () {
+        return Object.assign({}, stats, { topic: topic ? 'set' : null,
+          relayUp: relayUp, transport: transport, masterMuted: masterMuted });
+      }
+    };
+  }
+
+  global.CoastBeaconRelayControl = { start: start };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { start: start };
+})(typeof window !== 'undefined' ? window : globalThis);

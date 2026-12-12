@@ -28,7 +28,13 @@ a{color:var(--acc)} .note{color:var(--dim);font-size:13px;line-height:1.55}
 #streamstatus{display:none}
 main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
 /* monitors */
-#monitors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#monitors{display:grid;grid-template-columns:1fr auto 1fr;gap:18px}
+/* RED studio clock between Preview and Live (Luke, Dec 12 2026) */
+#studioclock{align-self:center;text-align:center;padding:6px 2px;min-width:0}
+#studioclock .sc-date{color:#ff5a5a;font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+#studioclock .sc-time{color:#ff2020;font-size:clamp(30px,3.4vw,52px);font-weight:900;line-height:1.05;letter-spacing:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,32,32,.45);white-space:nowrap}
+#studioclock .sc-zone{color:#ff5a5a;font-size:12px;font-weight:800;letter-spacing:3px}
+@media(max-width:760px){#studioclock{padding:2px 0}#studioclock .sc-time{font-size:44px}}
 .monitor .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:12px;border:3px solid #2a3a50}
 .monitor.pvw .screen{border-color:var(--grn)} .monitor.pgm .screen{border-color:var(--red)}
 .monitor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -91,6 +97,13 @@ progress{width:100%;height:16px;display:none;margin-top:8px}
 .sdkey.pvw{background:rgba(47,174,87,.4)} .sdkey.pgm{background:rgba(224,58,58,.45)}
 kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12px}
 /* injected panels: flatten boxes-in-boxes */
+.schedrow{display:grid;grid-template-columns:auto 136px 1fr 1.2fr auto;gap:10px;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--edge)}
+  .schedrow.off{opacity:.45}
+  .schedrow input[type=checkbox]{width:24px;height:24px;min-height:0}
+  .schedrow .del{color:#ff8a8a}
+  @media(max-width:640px){.schedrow{grid-template-columns:auto 104px 1fr auto}
+    .schedrow .schedact{grid-column:2/5}}
 .cbovp section,#rundown-dock section{background:transparent!important;border:0!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;padding:6px 0 18px!important;margin:0 0 18px!important}
 @media(max-width:760px){
  #monitors{grid-template-columns:1fr}
@@ -109,7 +122,7 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
     <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
     <button onclick="tab('settings')">Connect</button></div>
 </div>
-<div id="status">Ready. Pick a scene, then TAKE to put it on air. Commands land in about 30&ndash;90 seconds.</div>
+<div id="status">Ready. Pick a scene, then TAKE to put it on air. Commands land instantly via relay once the topic is set up (Settings), otherwise in about 30&ndash;90 seconds.</div>
 
 <main>
   <div id="monitors">
@@ -118,6 +131,11 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
       <div class="placeholder" id="pvwph"><span id="pvwphtext">Tap a scene or video to load Preview.</span>
       <button class="big" id="pvwload" onclick="loadPreview()" style="display:none">Load Preview</button></div></div>
       <div class="tag"><span class="which">PREVIEW<button class="unload" id="pvwunload" onclick="unloadPreview()" style="display:none">Unload</button></span><span class="scenename" id="pvwname">—</span></div>
+    </div>
+    <div id="studioclock" aria-label="Studio clock, Central time">
+      <div class="sc-date" id="sc-date">—</div>
+      <div class="sc-time" id="sc-time">--:--:--</div>
+      <div class="sc-zone">CENTRAL</div>
     </div>
     <div class="monitor pgm">
       <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay"></iframe>
@@ -144,6 +162,7 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
       <button data-tab="gfx" onclick="tab('gfx')">GFX</button>
       <button data-tab="lower" onclick="tab('lower')">Lower Third</button>
       <button data-tab="rundown" onclick="tab('rundown')">Rundown</button>
+      <button data-tab="director" onclick="tab('director')">Director</button>
       <button data-tab="score" onclick="tab('score')">Score</button>
       <button data-tab="cues" onclick="tab('cues')">Cues</button>
       <button data-tab="camera" onclick="tab('camera')">Camera / Guest</button>
@@ -152,6 +171,19 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
     </div>
 
     <div class="tabpage on" id="tab-scenes">
+      <div id="slatectl" style="border:2px solid var(--red);border-radius:12px;padding:16px;margin-bottom:18px">
+        <h3 style="margin-top:0;color:#ff8a8a">Emergency Slate</h3>
+        <p class="note">Full-screen &ldquo;We&rsquo;ll be right back / Technical difficulties.&rdquo;
+          Overrides rotation. A real NWS warning and a live Congress floor still outrank it.</p>
+        <label for="slatemsg">Message on slate (optional)</label>
+        <input id="slatemsg" maxlength="240" placeholder="e.g. Back in 10 minutes — storm knocked us offline">
+        <div class="row" style="margin-top:14px">
+          <button id="slatetake" style="background:var(--red);color:#fff;font-weight:900;letter-spacing:1px"
+            onclick="slateTake()">TAKE SLATE</button>
+          <button id="slaterelease" onclick="slateRelease()">RELEASE — BACK TO ROTATION</button>
+        </div>
+        <p class="note" id="slatestate" style="margin-top:10px"></p>
+      </div>
       <p class="note">Click = Preview. Double-click = straight to air.</p>
       <div id="scenelist" style="margin-top:14px"></div>
       <h3>Inputs</h3>
@@ -173,6 +205,25 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
     <div class="tabpage" id="tab-gfx">
       <h3>Overlays on air</h3>
       <div id="overlays"></div>
+      <div id="clockctl" style="border:1px solid var(--edge);border-radius:12px;padding:14px 16px;margin:14px 0">
+        <div class="row" style="align-items:center">
+          <b style="flex:2">Clock — date + time (seconds, Central)</b>
+          <button id="clocktoggle" onclick="clockToggle()" style="flex:1">Clock: ON</button>
+        </div>
+        <div class="row">
+          <div><label for="clocksize">Size <span id="clocksizeval">100%</span></label>
+            <input id="clocksize" type="range" min="50" max="180" step="5" value="100"
+              oninput="$('clocksizeval').textContent=this.value+'%'" onchange="clockSave()"></div>
+          <div><label for="clockcorner">Corner</label>
+            <select id="clockcorner" onchange="clockSave()">
+              <option value="tr" selected>Top bar (right)</option>
+              <option value="tl">Top left</option>
+              <option value="bl">Bottom left</option>
+              <option value="br">Bottom right</option>
+            </select></div>
+        </div>
+        <p class="note" id="clockstate" style="margin-top:8px"></p>
+      </div>
       <label>Sponsor card</label>
       <select id="sponsor"><option value="greenowl">Green Owl Services Pest Control</option>
       <option value="sound228">The Sound 228</option><option value="burgerbar">The Burger Bar</option>
@@ -208,6 +259,20 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
       </div>
       <p class="note" style="margin:10px 0 18px">Replay works on buffered play-now/rundown video only — live scenes cannot replay.</p>
       <div id="rundown-dock"></div>
+    </div>
+
+    <div class="tabpage" id="tab-director">
+      <h3>Auto Director — Daily Schedule</h3>
+      <p class="note">The channel fires each enabled entry once a day at its time
+        (Central). A live Congress floor, an NWS warning, the emergency slate, a
+        running rundown, or a manual hold outrank the director — the entry queues
+        up to 5 minutes, then drops for the day.</p>
+      <div id="schedlist"></div>
+      <div class="row" style="margin-top:16px">
+        <button onclick="schedAdd()">+ ADD ENTRY</button>
+        <button class="big" onclick="schedSave()">SAVE SCHEDULE</button>
+      </div>
+      <p class="note" id="schedstate" style="margin-top:10px"></p>
     </div>
 
     <div class="tabpage" id="tab-score">
@@ -292,6 +357,28 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
       <input type="number" id="holdsec" value="0" min="0" max="300">
       <div class="row" style="margin-top:16px"><button class="big" onclick="sendState()">Apply settings</button>
       <button onclick="resetAll()">Reset defaults</button></div>
+      <!-- Coast Beacon BACKUP CHANNEL — Settings tab snippet.
+           Integration: paste inside <div class="tabpage" id="tab-settings"> in
+           control.html (after the Apply settings row). No JS required.
+           Links assume backup.html + the snapshot zip are deployed to
+           gulfxtv.github.io/gulfx-ticker/ alongside control.html. -->
+      <div class="row" style="margin-top:22px;border-top:1px solid #1e3a5f;padding-top:16px">
+        <h3 style="margin:0 0 8px">Backup channel</h3>
+        <p class="note" style="margin:0 0 12px">
+          If GitHub Pages goes down, the watchdog page swaps the channel to a
+          standby slate and brings it back automatically when the live site
+          answers again. Point the OBS Browser source at
+          <b>backup.html</b> instead of 24cast.html. For a full Pages outage,
+          keep the snapshot zip unzipped on the OBS machine and follow its
+          README (local-file / localhost steps).
+        </p>
+        <p style="margin:0">
+          <a class="big" style="display:inline-block;text-decoration:none;margin-right:10px"
+             href="backup.html" target="_blank" rel="noopener">Open backup.html</a>
+          <a class="big" style="display:inline-block;text-decoration:none"
+             href="coast-beacon-backup-2026-12-12.zip" download>Download backup snapshot (.zip)</a>
+        </p>
+      </div>
       <h3>Help</h3>
       <p class="note">Preview shows the exact scene/video full-frame. Live is a monitor of the broadcast page &mdash; it lags OBS by the publish/poll delay, it is not the encoder. REC: not recording here, OBS records. Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops.</p>
     </div>
@@ -346,7 +433,7 @@ const SCENES=[
  ['Destin','scene-flightdeck','KVPS','sub'],['Panama City','scene-flightdeck','KECP','sub'],
  ['Baton Rouge','scene-flightdeck','KBTR','sub'],['Jackson','scene-flightdeck','KJAN','sub'],
  ['Weather','group'],
- ['Radar','scene-radar'],['Forecast','scene-forecast'],['Marine','scene-marine'],['Tides','scene-tides'],
+ ['Radar','scene-radar'],['Radar Loop — Last Hour','scene-radarloop'],['Forecast','scene-forecast'],['Marine','scene-marine'],['Tides','scene-tides'],
  ['Channel','group'],
  ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Flights Board','scene-flights'],['GPT Board','scene-gpt'],
  ['Congress','scene-congress'],['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
@@ -360,7 +447,7 @@ $('scenelist').innerHTML=SCENES.map((s,i)=>{
  return '<button class="sceneitem '+(s[3]||'')+'" id="scene-'+i+'" onclick="previewScene('+i+')" ondblclick="previewScene('+i+');take()">'+s[0]+'</button>';
 }).join('');
 const OVERLAYS=[
- ['logo','Logo bug (Coast Beacon)'],['live','LIVE bug'],['clock','Clock'],
+ ['logo','Logo bug (Coast Beacon)'],['live','LIVE bug'],
  ['weather','Weather bug (Gulfport)'],['sponsor','Sponsor card'],
  ['qr','Advertise QR card'],['breaking','Breaking-news banner'],['ticker','Ticker override']];
 $('overlays').innerHTML=OVERLAYS.map(o=>
@@ -506,7 +593,8 @@ async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);eyeSy
  $('vol').value=100;$('mute').checked=false;volLabel();ltPreview();
  await writeControl(d=>{d.state=Object.assign({},d.state,{overlays:{},lowerThird:{visible:false},
    audio:{volume:1,muted:false},
-   custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},updated:Date.now()});
+   custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},
+   clock:{on:true,size:100,corner:'tr'},updated:Date.now()});
   d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');
  $('pgmname').textContent='Rotation';}
 /* ---- videos ---- */
@@ -633,7 +721,7 @@ async function stopCue(){
   d.state.cue={stop:true,at:Date.now()};d.state.updated=Date.now();},'stop cue');
 }
 /* ---- keyboard hotkeys ---- */
-const HOTSCENES=[1,2,3,10,15,19,20,17,26];
+const HOTSCENES=[1,2,3,10,16,20,21,18,27]; /* +1 after Radar Loop insert */
 document.addEventListener('keydown',e=>{
  const t=(e.target&&e.target.tagName)||'';
  if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
@@ -666,8 +754,8 @@ let deck=null,deckModel=null,deckPageIdx=0,deckPrev=[];
 function deckActions(page){
  const sc=(label,idx)=>({label,run:()=>previewScene(idx),
   state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
- if(page===0)return[sc('GPT',1),sc('MSY',2),sc('PNS',3),sc('Radar',10),sc('Traffic',15),
-  sc('Congress',19),sc('NASA',20),{label:'TAKE',run:()=>take(),bg:'#a02020'},
+ if(page===0)return[sc('GPT',1),sc('MSY',2),sc('PNS',3),sc('Radar',10),sc('Traffic',16),
+  sc('Congress',20),sc('NASA',21),{label:'TAKE',run:()=>take(),bg:'#a02020'},
   {label:'CUT',run:()=>take('cut')},{label:'Resume',run:()=>resumeRotation()},
   {label:'Hold',run:()=>toggleHold()},{label:'GFX >',run:()=>deckPage(1)},
   {label:'Cues >',run:()=>deckPage(2)},{label:'AddAll >',run:()=>deckPage(3)}];
@@ -676,7 +764,7 @@ function deckActions(page){
   {label:'Lower 3rd',run:()=>showLT()},{label:'Hide LT',run:()=>hideLT()},
   {label:'Breaking',run:()=>toggleEye('breaking')},{label:'Sponsor',run:()=>toggleEye('sponsor')},
   {label:'Ticker',run:()=>toggleEye('ticker')},{label:'QR',run:()=>toggleEye('qr')},
-  {label:'Clock',run:()=>toggleEye('clock')},{label:'< Scenes',run:()=>deckPage(0)},
+  {label:'Clock',run:()=>clockToggle()},{label:'< Scenes',run:()=>deckPage(0)},
   {label:'Cues >',run:()=>deckPage(2)}];
  if(page===3){const ov=id=>()=>{if(window.__ovPanel)window.__ovPanel.handleAction(id);};
   const fw=SCENES.findIndex(x=>x[1]==='scene-flightwall');
@@ -689,7 +777,9 @@ function deckActions(page){
    {label:'Cam Hide',run:()=>cameraState(false)},{label:'All GFX Off',run:ov('overlays.alloff')},
    {label:'< Scenes',run:()=>deckPage(0)}];}
  return CUES.map(c=>({label:c[0],run:()=>fireCue(c[0],c[1])}))
-  .concat([{label:'Stop Cue',run:()=>stopCue()},
+  .concat([{label:'SLATE',run:()=>slateTake(),bg:'#a02020'},
+   {label:'Radar Loop',run:()=>previewScene(SCENES.findIndex(x=>x[1]==='scene-radarloop'))},
+   {label:'Stop Cue',run:()=>stopCue()},
    {label:'Vol +',run:()=>{$('cuevol').value=Math.min(100,+$('cuevol').value+10);}},
    {label:'Vol -',run:()=>{$('cuevol').value=Math.max(0,+$('cuevol').value-10);}},
    {label:'< Scenes',run:()=>deckPage(0)},{label:'GFX >',run:()=>deckPage(1)}]);
@@ -840,4 +930,165 @@ try{var _sb=document.querySelector('#overlays-panel section');if(_sb)document.ge
 /* default preview: Flight Deck GPT (desktop only — lite waits for a tap) */
 if(!LITE)previewScene(1);
 else status('Lite mode (phone): tap a scene to load Preview. TAKE/CUT, GFX, lower thirds, videos and cues all work. Live monitor loads only when you tap it.');
-</script></body></html>
+</script>
+<script>
+/* ===== Dec 12 2026 integrator inline: slate / director / clock panels ===== */
+async function slateTake(){
+  const msg=$('slatemsg').value.trim().slice(0,240);
+  const ok=await writeControl(d=>{
+    d.state=d.state||{};
+    d.state.slate={on:true,message:msg};
+    d.state.updated=Date.now();
+    d.command={type:'slate',on:true,message:msg,
+      id:Date.now(),at:Math.floor(Date.now()/1000)};
+  },'slate take');
+  $('slatestate').textContent=ok?'Slate is ON — channel takes it within ~10s.':'Slate take failed — check token/connection.';
+}
+async function slateRelease(){
+  const ok=await writeControl(d=>{
+    d.state=d.state||{};
+    d.state.slate={on:false,message:$('slatemsg').value.trim().slice(0,240)};
+    d.state.updated=Date.now();
+    d.command={type:'slate',on:false,
+      id:Date.now(),at:Math.floor(Date.now()/1000)};
+  },'slate release');
+  $('slatestate').textContent=ok?'Slate released — rotation resumes.':'Slate release failed — check token/connection.';
+}
+/* reflect the slate state already in control.json on load */
+(async()=>{ try{
+  const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
+  const s=j&&j.state&&j.state.slate;
+  if(s){ if(s.message) $('slatemsg').value=s.message;
+    $('slatestate').textContent=s.on?'Slate is currently ON.':'Slate is off.'; }
+}catch(e){} })();
+const SCHED_ACTIONS=[
+  ['video:coastcheck-morning.mp4','Video — Coast Check AM'],
+  ['video:coastcheck-evening.mp4','Video — Coast Check PM'],
+  ['scene:scene-radarloop','Scene — Radar Loop (last hour)'],
+  ['scene:scene-radar','Scene — Radar'],
+  ['scene:scene-forecast','Scene — Forecast'],
+  ['scene:scene-congress','Scene — Congress'],
+  ['scene:scene-nasa','Scene — NASA'],
+  ['scene:scene-sponsor','Scene — Sponsors']
+];
+const SCHED_PRESETS_UI=[
+  {id:'cc-am',time:'06:30',label:'Coast Check AM',enabled:true,action:'video:coastcheck-morning.mp4'},
+  {id:'cc-pm',time:'18:30',label:'Coast Check PM',enabled:true,action:'video:coastcheck-evening.mp4'}
+];
+let schedRows=[];
+function schedEsc(s){return String(s||'').replace(/[&<>"']/g,c=>(
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function schedRender(){
+  $('schedlist').innerHTML=schedRows.map((r,i)=>{
+    const known=SCHED_ACTIONS.some(a=>a[0]===r.action);
+    const opts=SCHED_ACTIONS.map(a=>'<option value="'+schedEsc(a[0])+'"'+
+      (a[0]===r.action?' selected':'')+'>'+schedEsc(a[1])+'</option>').join('')+
+      (known?'':'<option value="'+schedEsc(r.action)+'" selected>'+schedEsc(r.action)+'</option>');
+    return '<div class="schedrow'+(r.enabled?'':' off')+'">'+
+      '<input type="checkbox" '+(r.enabled?'checked':'')+' onchange="schedRows['+i+'].enabled=this.checked;schedRender()" aria-label="Enabled">'+
+      '<input type="time" value="'+schedEsc(r.time)+'" onchange="schedRows['+i+'].time=this.value" aria-label="Time (Central)">'+
+      '<input value="'+schedEsc(r.label)+'" placeholder="Label" onchange="schedRows['+i+'].label=this.value" aria-label="Label">'+
+      '<select class="schedact" onchange="schedRows['+i+'].action=this.value" aria-label="Action">'+opts+'</select>'+
+      '<button class="del" onclick="schedRows.splice('+i+',1);schedRender()">Delete</button></div>';
+  }).join('')||'<p class="note" style="padding:14px 0">No entries — saving now turns the director OFF.</p>';
+}
+function schedAdd(){
+  schedRows.push({id:'s'+Date.now().toString(36),time:'12:00',label:'',
+    enabled:true,action:'scene:scene-radarloop'});
+  schedRender();
+}
+async function schedSave(){
+  const rows=schedRows.filter(r=>/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))
+    .map(r=>({id:r.id||('s'+Math.random().toString(36).slice(2,9)),
+      time:r.time,label:String(r.label||'').slice(0,60),
+      enabled:!!r.enabled,action:r.action}));
+  const ok=await writeControl(d=>{
+    d.state=d.state||{}; d.state.schedule=rows; d.state.updated=Date.now();
+  },'schedule save');
+  $('schedstate').textContent=ok
+    ?('Saved '+rows.length+' entr'+(rows.length===1?'y':'ies')+' — channel picks it up within ~10s.')
+    :'Save failed — check token/connection.';
+}
+(async()=>{ try{
+  const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
+  const s=j&&j.state&&j.state.schedule;
+  schedRows=Array.isArray(s)?s.map(r=>Object.assign({},r)):SCHED_PRESETS_UI.slice();
+  if(!Array.isArray(s)) $('schedstate').textContent=
+    'Showing built-in presets — press SAVE SCHEDULE to make them editable truth.';
+}catch(e){ schedRows=SCHED_PRESETS_UI.slice(); }
+  schedRender(); })();
+let clockCfgUi={on:true,size:100,corner:'tr'};
+function clockPaint(){
+  $('clocktoggle').textContent='Clock: '+(clockCfgUi.on?'ON':'OFF');
+  $('clocksize').value=clockCfgUi.size;
+  $('clocksizeval').textContent=clockCfgUi.size+'%';
+  $('clockcorner').value=clockCfgUi.corner;
+}
+async function clockSave(){
+  clockCfgUi={on:clockCfgUi.on,
+    size:Math.max(50,Math.min(180,+$('clocksize').value||100)),
+    corner:$('clockcorner').value};
+  const cfg=Object.assign({},clockCfgUi);
+  const ok=await writeControl(d=>{
+    d.state=d.state||{}; d.state.clock=cfg; d.state.updated=Date.now();
+    /* kill the legacy overlay-clock flag so it can never double up */
+    if(d.state.overlays) d.state.overlays.clock=false;
+  },'clock '+(cfg.on?'on':'off')+' '+cfg.size+'% '+cfg.corner);
+  clockPaint();
+  $('clockstate').textContent=ok?'Saved — channel applies within ~10s.'
+    :'Save failed — check token/connection.';
+}
+function clockToggle(){ clockCfgUi.on=!clockCfgUi.on; clockSave(); }
+(async()=>{ try{
+  const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
+  const c=j&&j.state&&j.state.clock;
+  if(c) clockCfgUi={on:c.on!==false,
+    size:Math.max(50,Math.min(180,Number(c.size)||100)),
+    corner:['tl','tr','bl','br'].indexOf(c.corner)>=0?c.corner:'tr'};
+}catch(e){} clockPaint(); })();
+
+/* ===== RED STUDIO CLOCK (Luke, Dec 12 2026): date + HH:MM:SS
+   ticking every second, America/Chicago, between the monitors ===== */
+function studioClockTick(){
+  const d=new Date();
+  const t=$('sc-time'), dt=$('sc-date'); if(!t||!dt) return;
+  t.textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  dt.textContent=d.toLocaleDateString('en-US',{timeZone:'America/Chicago',
+    weekday:'short',month:'short',day:'numeric',year:'numeric'});
+}
+studioClockTick(); setInterval(studioClockTick,1000);
+/* ===== clean tab order (integrator): group sensibly, scroll row ===== */
+(function(){
+  const ORDER=['scenes','videos','director','rundown','gfx','graphics','lower','ticker',
+    'sponsors','score','cues','camera','shoutouts','audience','ads','proof','deck','settings'];
+  function reorder(){
+    const bar=document.querySelector('#dock .tabs'); if(!bar) return;
+    ORDER.forEach(id=>{
+      const b=bar.querySelector('button[data-tab="'+id+'"]');
+      if(b) bar.appendChild(b);
+    });
+  }
+  reorder();
+  document.addEventListener('DOMContentLoaded',reorder);
+  setTimeout(reorder,600);
+})();
+
+</script>
+<!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
+<script src="relay-control.js"></script>
+<script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
+<script src="control-proof.js"></script>
+<script src="control-shoutout.js"></script>
+<script src="ticker-lt-templates.js"></script>
+<script src="ticker-lt-control.js"></script>
+<script src="graphics-shared.js"></script>
+<script src="graphics-control.js"></script>
+<script src="control-sponsors.js"></script>
+<script src="control-audience.js"></script>
+<script src="control-alerts.js"></script>
+<script src="control-ads.js"></script>
+<script src="control-record.js"></script>
+<script src="control-backup-plan.js"></script>
+<script src="control-roles.js"></script>
+</body></html>

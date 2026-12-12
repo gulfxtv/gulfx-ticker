@@ -19,6 +19,13 @@
   #clockbox { margin-left:auto; text-align:right; }
   #clock { font-size:54px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
   #dateline { font-size:22px; color:#9fc2e8; margin-top:4px; }
+/* detached clock corners (state.clock.corner tl/bl/br) */
+  #clockbox.clock-detached{position:absolute;z-index:41;margin:0;
+    background:rgba(4,12,24,.82);border:1.5px solid rgba(245,185,33,.65);
+    border-radius:14px;padding:14px 24px;pointer-events:none}
+  #clockbox.clock-tl{top:24px;left:28px;text-align:left}
+  #clockbox.clock-bl{bottom:26px;left:28px;text-align:left}
+  #clockbox.clock-br{bottom:26px;right:28px;text-align:right}
   /* ---------- layout ---------- */
   #main { display:flex; height:896px; }
   #stagebox { flex:1; min-width:0; position:relative; overflow:hidden; background:#02060c; }
@@ -389,6 +396,26 @@
   @keyframes cdsway { from { transform:rotate(-2.4deg); } to { transform:rotate(2.4deg); } }
   /* severe alert takeover scene */
   #scene-alert { background:linear-gradient(165deg,#5c0d08,#2a0503); }
+#scene-slate{background:radial-gradient(120% 90% at 50% 0%,#12325e 0%,#0b2447 45%,#071426 100%);overflow:hidden}
+  #slate-beam{position:absolute;left:50%;top:-46%;width:150%;padding-top:150%;transform:translateX(-50%);
+    background:conic-gradient(from 0deg,transparent 0deg,rgba(245,185,33,.13) 14deg,transparent 30deg,
+      transparent 180deg,rgba(245,185,33,.13) 194deg,transparent 210deg);
+    border-radius:50%;animation:slatebeam 14s linear infinite;pointer-events:none}
+  @keyframes slatebeam{to{transform:translateX(-50%) rotate(360deg)}}
+  #slate-wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:60px 110px}
+  #slate-brand{font-size:40px;font-weight:900;letter-spacing:8px;color:#fff}
+  #slate-brand span{color:#f5b921}
+  #slate-brandsub{font-size:21px;letter-spacing:4px;color:#9fc2e8;text-transform:uppercase;margin-top:8px}
+  #slate-head{font-size:104px;font-weight:900;line-height:1.04;color:#fff;text-transform:uppercase;margin-top:54px}
+  #slate-sub{font-size:40px;font-weight:700;letter-spacing:3px;color:#f5b921;text-transform:uppercase;margin-top:22px}
+  #slate-msg{display:none;font-size:34px;line-height:1.45;color:#eaf4ff;max-width:1150px;margin-top:36px;
+    background:rgba(4,12,24,.55);border:1.5px solid rgba(245,185,33,.5);border-radius:14px;padding:22px 34px}
+  #slate-foot{position:absolute;left:0;right:0;bottom:44px;z-index:2;display:flex;justify-content:center;gap:26px;
+    font-size:23px;letter-spacing:3px;color:#9fc2e8;text-transform:uppercase}
+  #slate-foot b{color:#fff;font-variant-numeric:tabular-nums}
+  .slate-dot{width:15px;height:15px;border-radius:50%;background:#f5b921;display:inline-block;
+    vertical-align:middle;margin-right:12px;animation:ctlblink 1.6s infinite}
   #alertwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:70px 100px; }
   #alertkicker { font-size:34px; font-weight:800; letter-spacing:6px; color:#ffb3ab; text-transform:uppercase; }
   #alertevent { font-size:96px; font-weight:800; color:#fff; line-height:1.05; margin:20px 0 8px; text-transform:uppercase; }
@@ -2057,6 +2084,20 @@
   #scene-marine .mrrow span:last-child { white-space:nowrap; text-align:right; }
   .radtime { position:absolute; right:24px; top:24px; z-index:6; background:rgba(4,12,24,.85); border:1.5px solid rgba(245,185,33,.65);
              border-radius:999px; padding:9px 20px; font-size:22px; font-weight:800; letter-spacing:1px; color:#fff; pointer-events:none; white-space:nowrap; }
+#scene-radarloop{background:#02060c}
+  #radarloop-dry{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:6;display:none;
+    font-size:24px;font-weight:800;letter-spacing:3px;color:#eaf4ff;background:rgba(4,12,24,.78);
+    border:1.5px solid rgba(245,185,33,.65);border-radius:999px;padding:10px 26px;pointer-events:none;white-space:nowrap}
+  #rl-range{position:absolute;right:24px;top:86px;z-index:6;background:rgba(4,12,24,.85);
+    border:1.5px solid rgba(126,231,135,.55);border-radius:999px;padding:7px 18px;font-size:19px;
+    font-weight:800;letter-spacing:2px;color:#7ee787;pointer-events:none;white-space:nowrap}
+  #rl-legend{position:absolute;left:0;bottom:0;z-index:6;display:flex;align-items:center;gap:14px;
+    padding:10px 20px;background:rgba(4,12,24,.88);font-size:19px;font-weight:700;letter-spacing:1px;
+    color:#fff;pointer-events:none}
+  #rl-legend .rl-grad{width:340px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.35);
+    background:linear-gradient(90deg,#04e9e7 0%,#019ff4 14%,#0300f4 28%,#02fd02 42%,#01c501 54%,
+      #008e00 64%,#fdf802 74%,#e5bc00 82%,#fd9500 88%,#fd0000 94%,#d40000 97%,#f800fd 100%)}
+  #rl-legend .rl-lab{color:#9fc2e8;font-size:17px}
   #fctl .fct .hlab { font-size:15px; }
   .mdday .dn { font-size:22px; letter-spacing:0; }
   .mdday { justify-content:space-evenly; }
@@ -2331,6 +2372,17 @@
         <div class="tag">SATELLITE <b>&bull; GOES EAST — THE SOUTH</b></div>
         <img id="satimg" alt="GOES East satellite — Gulf of Mexico">
         <div class="radtime" id="sattime"></div>
+      </div>
+      <div class="scene" id="scene-radarloop">
+        <div class="tag">STORM VIPER RADAR LOOP <b>&bull; GULFPORT / MISSISSIPPI COAST</b></div>
+        <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
+        <img class="rframe" id="radarloopimg" alt="">
+        <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
+        <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
+        <div id="radarloop-dry">RADAR LIVE — NO PRECIPITATION IN RANGE</div>
+        <div class="radtime" id="radarloop-time"></div>
+        <div id="rl-range">LAST 60 MIN &bull; 2-MIN FRAMES</div>
+        <div id="rl-legend"><span class="rl-lab">LIGHT</span><span class="rl-grad"></span><span class="rl-lab">HEAVY</span><span>RAIN RATE</span></div>
       </div>
       <div class="scene" id="scene-forecast">
         <div class="tag" id="fctag">7-DAY FORECAST <b>&bull; GULFPORT</b></div>
@@ -2608,6 +2660,17 @@
           <div id="alerthead">—</div>
           <div id="alertuntil">—</div>
         </div>
+      </div>
+      <div class="scene" id="scene-slate">
+        <div id="slate-beam"></div>
+        <div id="slate-wrap">
+          <div id="slate-brand">COAST <span>BEACON</span></div>
+          <div id="slate-brandsub">GulfX TV &bull; Mississippi Gulf Coast &bull; Always On</div>
+          <div id="slate-head">We&rsquo;ll Be<br>Right Back</div>
+          <div id="slate-sub">Technical Difficulties</div>
+          <div id="slate-msg"></div>
+        </div>
+        <div id="slate-foot"><span><span class="slate-dot"></span>Please stand by</span><b id="slate-clock"></b></div>
       </div>
       <div class="scene" id="scene-breaking">
         <div id="bkwrap">
@@ -3415,11 +3478,44 @@ function fit(){ /* UNIFORM scale (Luke, Dec 9): the stage scales by
   const s=(typeof PREVIEW!=='undefined'&&PREVIEW)?Math.min(innerWidth/1400,innerHeight/896):Math.min(innerWidth/1920, innerHeight/1080);
   $('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize',fit); fit();
-/* clock */
-function tickClock(){ const d=new Date(); let h=d.getHours(), ap=h>=12?'PM':'AM'; h=h%12||12;
-  $('clock').textContent=`${h}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')} ${ap}`;
-  $('dateline').textContent=d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}); }
+/* ===== CLOCK (Luke, Dec 12, 2026) — topbar clock upgraded:
+   America/Chicago HH:MM:SS + date, ticking every second, default ON.
+   state.clock {on,size,corner} from control room; undefined = on/100/tr
+   (today's look). Legacy ctl-clock overlay bug retired in clockApply. */
+let clockCfg={on:true,size:100,corner:'tr'}, clockHome=null;
+function tickClock(){
+  const d=new Date();
+  $('clock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',
+    hour:'numeric',minute:'2-digit',second:'2-digit'})+' CT';
+  $('dateline').textContent=d.toLocaleDateString('en-US',{timeZone:'America/Chicago',
+    weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
 tickClock(); setInterval(tickClock,1000);
+function clockApply(st){
+  const c=(st&&st.clock)||{};
+  clockCfg={
+    on:c.on!==false,
+    size:Math.max(50,Math.min(180,Number(c.size)||100)),
+    corner:['tl','tr','bl','br'].indexOf(c.corner)>=0?c.corner:'tr'
+  };
+  const box=$('clockbox'); if(!box) return;
+  if(!clockHome) clockHome=box.parentNode; /* #topbar */
+  box.style.display=clockCfg.on?'':'none';
+  $('clock').style.fontSize=Math.round(54*clockCfg.size/100)+'px';
+  $('dateline').style.fontSize=Math.round(22*clockCfg.size/100)+'px';
+  if(clockCfg.corner==='tr'){
+    if(box.parentNode!==clockHome) clockHome.appendChild(box);
+    box.className=''; box.style.textAlign='right';
+  }else{
+    const stage=$('stagebox');
+    if(stage&&box.parentNode!==stage) stage.appendChild(box);
+    box.className='clock-detached clock-'+clockCfg.corner;
+    box.style.textAlign='';
+  }
+  /* retire the legacy HH:MM overlay bug — one clock on air, ever */
+  const legacy=$('ctl-clock'); if(legacy) legacy.style.display='none';
+  tickClock();
+}
 /* scene rotation — VIDEOS FIRST (Luke, Dec 10): Coast Checks (when their
    gate opens Dec 14) → NASA → Deep Gulf/NOAA → Congress floor, then the
    slideshows in their existing order (radar → national → satellite →
@@ -3434,7 +3530,7 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3778,7 +3874,7 @@ let rotIdx=0, alertAlt=false, alertVisit=0; /* 0, not 1: the first rotator tick 
    map + Mardi Gras plans keep their own lengths. The forecast's per-visit
    persisted city advance (cc24_fc_city_idx) is unaffected — at 13s the
    old 19.5s mid-scene swap simply never fires mid-visit. */
-const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
+const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 'scene-radarloop':20,
   'scene-forecast':13, 'scene-marine':13, 'scene-tides':13, 'scene-sun':13, 'scene-beaches':13, 'scene-pollen':13, 'scene-pestwatch':13, 'scene-fishing':13,
   'scene-seasons':13, 'scene-model':13, 'scene-futurecast':14, 'scene-spcoutlook':13, 'scene-lightning':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
@@ -3972,6 +4068,8 @@ function ctlCorner(el,corner,stack){
 }
 function ctlApplyState(st){
   if(!st) return;
+  try{ slateApply(st); }catch(e){}
+  try{ clockApply(st); }catch(e){}
   const ov=st.overlays||{}, cu=st.custom||{};
   const acc=/^#[0-9a-f]{6}$/i.test(cu.accent||'')?cu.accent:'#f5b921';
   document.getElementById('ctloverlay').style.setProperty('--ctlacc',acc);
@@ -3999,8 +4097,7 @@ function ctlApplyState(st){
     ctlCorner(logo,corner,stack++); }
   const live=$('ctl-live'); live.style.display=ov.live?'flex':'none';
   if(ov.live) ctlCorner(live,corner==='tr'?'tl':'tr',0);
-  const clock=$('ctl-clock'); clock.style.display=ov.clock?'flex':'none';
-  if(ov.clock){clock.style.top=clock.style.right='';clock.style.left='26px';clock.style.bottom=(ov.weather?104:26)+'px';}
+  const clock=$('ctl-clock'); clock.style.display='none'; /* legacy HH:MM bug retired — topbar clock (state.clock) is the one clock */
   const wx=$('ctl-weather'); wx.style.display=ov.weather?'flex':'none';
   if(ov.weather){ ctlCorner(wx,'bl',0); ctlWx(); }
   const sp=$('ctl-sponsor'); sp.style.display=ov.sponsor?'flex':'none';
@@ -4076,6 +4173,131 @@ function ctlTry(){
   }
   alertAlt=false;
 }
+/* ===== EMERGENCY SLATE (Luke, Dec 12, 2026) — state.slate {on,message}
+   is the persistent truth (survives reload); command {type:'slate'}
+   is the instant take/release. Control room writes BOTH (see
+   slate-control.html) so a reload mid-slate comes back on the slate.
+   Priority: Congress/gov live-lock > NWS warning card > SLATE >
+   rundown / control hold / rotation. The rotator hook (README step 4)
+   sits after govPreemptTick() and before __rdActive, so the lock
+   ticks above it keep the channel; slateTick itself yields to a
+   warning that is due, then alternates 10s slate / 10s warning. */
+let slateOn=false, slateMsg='';
+function slatePaint(){
+  const m=$('slate-msg');
+  if(m){ m.textContent=slateMsg; m.style.display=slateMsg?'block':'none'; }
+}
+function slateApply(st){
+  const s=(st&&st.slate)||{};
+  slateMsg=String(s.message||'').slice(0,240);
+  slatePaint();
+  const was=slateOn;
+  slateOn=!!s.on;
+  if(!slateOn&&was) holdUntil=0; /* released: rotation resumes next tick */
+}
+function slateCommand(cmd){
+  slateApply({slate:{on:!!cmd.on,
+    message:(cmd.message!=null?cmd.message:slateMsg)}});
+  if(slateOn) slateTick(true); /* take now, don't wait for the rotator */
+}
+function slateTick(force){
+  if(!slateOn) return false;
+  /* a warning card already on air finishes its hold; a warning that
+     is due (alertAlt false) breaks in over the slate at once */
+  try{
+    if(severeMode&&severeAlerts.length){
+      if($('scene-alert').classList.contains('on')&&Date.now()<holdUntil) return false;
+      if(!alertAlt){ holdUntil=0; return false; }
+    }
+  }catch(e){}
+  if(force||!$('scene-slate').classList.contains('on')||Date.now()>=holdUntil){
+    showScene('scene-slate'); /* pauses every video scene, like any cut */
+    holdUntil=Date.now()+10000; /* 10s segment, re-armed while slate is on */
+    alertAlt=false; /* a warning may pre-empt again after this segment */
+    const c=$('slate-clock');
+    if(c) c.textContent=new Date().toLocaleTimeString('en-US',
+      {timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT';
+  }
+  return true;
+}
+/* ===== AUTO DIRECTOR (Luke, Dec 12, 2026) — see header in
+   autodirector.html snippet. Reads window.__controlState, which
+   ctlPoll already refreshes every 10s, so no ctlApplyState hook. */
+const SCHED_PRESETS=[
+  {id:'cc-am', time:'06:30', label:'Coast Check AM', enabled:true,
+   action:'video:coastcheck-morning.mp4'},
+  {id:'cc-pm', time:'18:30', label:'Coast Check PM', enabled:true,
+   action:'video:coastcheck-evening.mp4'}
+];
+let schedPending=null; /* {entry, at} queued behind a lock, like pnPending */
+function schedEntries(){
+  const st=window.__controlState;
+  if(!st||st.schedule===undefined) return SCHED_PRESETS;
+  return Array.isArray(st.schedule)?st.schedule:[];
+}
+function schedChicagoNow(){
+  /* channel-local time is America/Chicago (Gulf Coast), regardless of
+     the TV/browser timezone — same convention as ccChicagoToday() */
+  try{
+    const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',
+      year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const g=k=>p.find(x=>x.type===k).value;
+    return {date:g('year')+'-'+g('month')+'-'+g('day'),
+            mins:(+g('hour'))*60+(+g('minute'))};
+  }catch(e){
+    const d=new Date();
+    return {date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+
+            '-'+String(d.getDate()).padStart(2,'0'),
+            mins:d.getHours()*60+d.getMinutes()};
+  }
+}
+function schedFiredMap(){
+  try{ return JSON.parse(localStorage.getItem('cc24_sched_fired')||'{}')||{}; }
+  catch(e){ return {}; }
+}
+function schedMarkFired(id,date){
+  const m=schedFiredMap(); m[id]=date;
+  Object.keys(m).forEach(k=>{ if(m[k]<date) delete m[k]; }); /* prune old days */
+  try{ localStorage.setItem('cc24_sched_fired',JSON.stringify(m)); }catch(e){}
+}
+function schedCheck(){
+  if(typeof PREVIEW!=='undefined'&&PREVIEW) return;
+  const now=schedChicagoNow(), fired=schedFiredMap();
+  schedEntries().forEach(en=>{
+    if(!en||en.enabled===false||!en.id) return;
+    const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(en.time||''));
+    if(!m) return;
+    const at=(+m[1])*60+(+m[2]), late=now.mins-at;
+    if(late<0||late>=5) return; /* fire at the minute, 5-min catch-up */
+    if(fired[en.id]===now.date) return; /* once per entry per day */
+    schedMarkFired(en.id,now.date); /* mark first: never double-fire */
+    schedPending={entry:en, at:Date.now()};
+    schedTry();
+  });
+}
+function schedTry(){
+  if(!schedPending) return;
+  if(Date.now()-schedPending.at>5*60000){ schedPending=null; return; }
+  if(pnLocked()) return; /* Congress/gov live floor keeps the channel */
+  try{ if(severeMode&&severeAlerts.length&&
+    ($('scene-alert').classList.contains('on')||!alertAlt)) return; }catch(e){}
+  if(typeof slateOn!=='undefined'&&slateOn) return; /* slate outranks director */
+  if(window.__rdActive) return; /* rundown playing */
+  if(ctlHold) return; /* Luke is holding a scene by hand */
+  const en=schedPending.entry; schedPending=null;
+  const act=String(en.action||'');
+  if(act.indexOf('video:')===0){
+    ctlPlayVideo({video:act.slice(6), loop:false, muted:false});
+  }else if(act.indexOf('scene:')===0){
+    const id=act.slice(6), ri=rotScenes.indexOf(id);
+    showScene(id,ri>=0?ri:undefined);
+  }
+  alertAlt=false; /* a warning may pre-empt again after this hold */
+}
+setTimeout(schedCheck,4000);
+setInterval(schedCheck,20000); /* check local time each 20s */
+setInterval(schedTry,2000); /* queued entry lands as locks clear */
 async function ctlPoll(){
   if(PREVIEW) return;
   try{
@@ -4094,6 +4316,7 @@ async function ctlPoll(){
     if(cmd.type==='release'||cmd.type==='resume'){
       ctlHold=false; const v=$('ctlvid'); if(v)v.pause();
       holdUntil=0; return; }
+    if(cmd.type==='slate'){ slateCommand(cmd); return; }
     if(cmd.type==='camera'){ try{ cbCameraCommand(cmd); }catch(e){} return; }
     if(cmd.type==='cut'||cmd.type==='video'){ ctlPending=cmd; ctlTry(); }
   }catch(e){}
@@ -4185,7 +4408,7 @@ function showScene(id, idx){
     holdUntil=Date.now()+700;
     return;
   }
-  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo']).forEach(s=>$(s).classList.toggle('on', s===id));
+  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate']).forEach(s=>$(s).classList.toggle('on', s===id));
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
@@ -4229,6 +4452,7 @@ function showScene(id, idx){
   if(id==='scene-beacon') beaconEnter();
   if(id==='scene-pollen') playEnter('scene-pollen');
   if(id==='scene-radar' && RADAR_LOOPS.radarimg) RADAR_LOOPS.radarimg.reset();
+  if(id==='scene-radarloop' && RADAR_LOOPS.radarloopimg) RADAR_LOOPS.radarloopimg.reset();
   if(id==='scene-satellite') satEnter();
   if(id==='scene-national' && RADAR_LOOPS.natimg) RADAR_LOOPS.natimg.reset();
   if(id==='scene-sponsorcta') playEnter('scene-sponsorcta');
@@ -4341,6 +4565,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   /* audit gates — thresholds sit comfortably above each refresh cadence,
      so a 6h cron never darkens a good scene; a dead feed ages out */
   'scene-radar':()=>!!(RADAR_LOOPS.radarimg&&RADAR_LOOPS.radarimg.ok()),
+  'scene-radarloop':()=>!!(RADAR_LOOPS.radarloopimg&&RADAR_LOOPS.radarloopimg.ok()),
   'scene-national':()=>!!(RADAR_LOOPS.natimg&&RADAR_LOOPS.natimg.ok()),
   'scene-satellite':()=>satOkAt>0 && Date.now()-satOkAt<3*36e5,
   'scene-forecast':()=>forecastDataOk(),
@@ -4363,6 +4588,7 @@ setInterval(()=>{
   if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
   if(govLockTick()) return; /* GOV LIVE-LOCK (Luke, Dec 11, 2026): a live White House / MS Legislature / council feed holds the channel until it ends; only a Coast warning breaks in, then straight back */
   if(govPreemptTick()) return; /* GOV GAVEL-IN: a gov feed detected live pre-empts rotation at once — Congress outranks it (checked first, above) */
+  if(slateTick()) return; /* EMERGENCY SLATE: below Congress/gov lock + warning, above rundown/hold/rotation */
   if(window.__rdActive) return; /* rundown playing: executor cuts items; severe/Congress above still break in */
   if(ctlHold && !(severeMode && severeAlerts.length && !alertAlt)) return; /* control-room hold: current scene stays (warning still breaks in) */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
@@ -8913,6 +9139,16 @@ radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
    against the MRMS stack. */
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
   { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime' });
+/* RADAR LOOP scene (Luke, Dec 12, 2026): last 60 min, 30 frames x
+   2 min (MRMS native cadence) at 620ms/frame with the same 300ms
+   crossfades + atomic preload as scene-radar — one full pass in
+   ~18.6s inside the 20s hold, ending on the newest frame (the
+   player never wraps back; showScene resets to frame 0 on enter).
+   Same bbox/basemap as scene-radar, so the two register identically.
+   NEXRAD n0q fallback is inherited from radarLoop() unchanged. */
+radarLoop('radarloopimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
+  { n:30, step:2, ms:620, fade:300, dwell:4, atomic:true,
+    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time' });
 /* STATE BOUNDARIES + LABELS on both radar scenes (Luke, Dec 10):
    bright white state lines + abbreviations drawn from the static
    us-states.json (Natural Earth-derived, coords rounded to 3dp),
@@ -11603,6 +11839,7 @@ window.__sponsorForceHandler=function(name){
 };
 window.__rundownLocked=function(){
   try{ if(severeMode&&severeAlerts.length) return 'severe'; }catch(e){}
+  try{ if(typeof slateOn!=='undefined'&&slateOn) return 'slate'; }catch(e){}
   try{ if(cngLock||govLock) return 'congress'; }catch(e){}
   return false;
 };
@@ -11652,5 +11889,18 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script src="channel-overlays.js"></script>
 <script src="channel-rundown.js"></script>
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
+<!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
+     ticker/LT, graphics, audience heartbeat + ad scheduling -->
+<script src="relay-channel.js"></script>
+<script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
+<script src="channel-proof.js"></script>
+<script src="channel-shoutout.js"></script>
+<script src="ticker-lt-templates.js"></script>
+<script src="ticker-lt-channel.js"></script>
+<script src="graphics-shared.js"></script>
+<script src="graphics-channel.js"></script>
+<script src="channel-heartbeat.js"></script>
+<script>try{window.__presence=CoastBeaconPresence.start();}catch(e){}</script>
+<script src="channel-ads.js"></script>
 </body>
 </html>
