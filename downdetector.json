@@ -1,83 +1,83 @@
 {
  "source": "Official vendor status pages where published (Discord, GitHub, Cloudflare, ChatGPT); direct reachability checks from GulfX TV for the rest. Downdetector has no public API and blocks automated checks, so it is not a source.",
- "updated": "2026-12-12 12:46 AM CT",
- "updated_iso": "2026-12-12T06:46:57.581894+00:00",
+ "updated": "2026-12-12 01:23 AM CT",
+ "updated_iso": "2026-12-12T07:23:10.791555+00:00",
  "checked_from": "GulfX TV \u2014 a DOWN result means unreachable from here, not a confirmed global outage.",
  "counts": {
-  "UP": 13,
-  "SLOW": 1,
-  "DOWN": 0,
+  "UP": 6,
+  "SLOW": 2,
+  "DOWN": 6,
   "UNKNOWN": 0
  },
  "services": [
   {
    "name": "Facebook",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.6s",
+   "status": "DOWN",
+   "detail": "No response (URLError)",
    "url": "https://www.facebook.com"
   },
   {
    "name": "Instagram",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.7s",
+   "status": "DOWN",
+   "detail": "No response (URLError)",
    "url": "https://www.instagram.com"
   },
   {
    "name": "YouTube",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.7s",
+   "status": "DOWN",
+   "detail": "No response (URLError)",
    "url": "https://www.youtube.com"
   },
   {
    "name": "X",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.5s",
+   "status": "DOWN",
+   "detail": "No response (URLError)",
    "url": "https://x.com"
   },
   {
    "name": "Netflix",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.8s",
+   "status": "DOWN",
+   "detail": "No response (URLError)",
    "url": "https://www.netflix.com"
   },
   {
    "name": "Amazon",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.8s",
+   "status": "DOWN",
+   "detail": "No response (URLError)",
    "url": "https://www.amazon.com"
   },
   {
    "name": "Google",
    "kind": "probe",
-   "status": "UP",
-   "detail": "0.5s",
+   "status": "SLOW",
+   "detail": "5.9s to respond",
    "url": "https://www.google.com"
   },
   {
    "name": "C Spire",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.6s",
+   "detail": "1.2s",
    "url": "https://www.cspire.com"
   },
   {
    "name": "Verizon",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.5s",
+   "detail": "3.2s",
    "url": "https://www.verizon.com"
   },
   {
    "name": "T-Mobile",
    "kind": "probe",
    "status": "UP",
-   "detail": "0.8s",
+   "detail": "1.8s",
    "url": "https://www.t-mobile.com"
   },
   {
