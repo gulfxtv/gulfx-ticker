@@ -763,6 +763,11 @@
      in fast (.25s) so the opening flip happens in front of the
      viewer. */
   #scene-flights { transition:opacity .25s ease; }
+  /* COAST FLIGHT DECK (Luke, Dec 12, 2026): full-bleed broadcast iframe,
+     one major airport per pass — GPT/MSY/PNS/MOB/VPS/ECP/BTR/JAN */
+  #scene-flightdeck { background:#04101f; }
+  #scene-flightdeck iframe { position:absolute; inset:0; width:100%; height:100%;
+    border:0; display:block; background:#04101f; }
   @keyframes flglow { from { box-shadow:0 0 0 rgba(239,68,68,0); } to { box-shadow:0 0 34px rgba(239,68,68,.45); } }
   @keyframes flshimmer { 0%,100% { opacity:.82; } 50% { opacity:1; text-shadow:0 0 14px rgba(74,222,128,.65); } }
   @keyframes flfly { from { left:-90px; } to { left:103%; } }
@@ -2560,6 +2565,9 @@
         <div id="flplane">✈</div>
         <div id="flwrap"><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>On time</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK — TYPICAL DRIVE FROM GULFPORT</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status: FAA NAS — no delay program reads “No delays reported.” Drive times: planning estimates, not live traffic. <span id="flasof"></span><span id="flpageind"></span></div></div>
       </div>
+      <div class="scene" id="scene-flightdeck">
+        <iframe id="fdframe" title="Coast Flight Deck — live aircraft" scrolling="no"></iframe>
+      </div>
       <div class="scene" id="scene-trains">
         <div class="tag">COAST TRAINS <b>&bull; AMTRAK MARDI GRAS SERVICE</b></div>
         <div id="trwrap">
@@ -3346,7 +3354,7 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-nasa','scene-noaa','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-nasa','scene-noaa','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3695,7 +3703,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10,
   'scene-seasons':13, 'scene-model':13, 'scene-futurecast':14, 'scene-spcoutlook':13, 'scene-lightning':13, 'scene-skywatch':13, 'scene-almanac':18,
   'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
-  'scene-evac':13, 'scene-flights':18, 'scene-stocks':13, 'scene-sports':13,
+  'scene-evac':13, 'scene-flights':18, 'scene-flightdeck':20, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':26, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
   'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
@@ -3787,6 +3795,32 @@ function marineEnter(){
   const sc=$('scene-marine'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
 }
+/* COAST FLIGHT DECK (Luke, Dec 12, 2026): each rotation pass shows a
+   DIFFERENT major airport — GPT, then MSY, then PNS, etc. The iframe
+   (flightdeck.html, same repo) is preloaded during the scenes before
+   it and switched by postMessage, so it never airs blank/half-loaded.
+   Pointer persists across OBS refreshes. Severe-weather break-in and
+   Congress/gov live-lock outrank it through the normal rotator. */
+const FD_AIRPORTS=['KGPT','KMSY','KPNS','KMOB','KVPS','KECP','KBTR','KJAN'];
+let fdIdx=0, fdLoaded=false;
+try{ const v=parseInt(localStorage.getItem('cc24_fd_idx')||'0',10);
+  if(!isNaN(v)) fdIdx=((v%FD_AIRPORTS.length)+FD_AIRPORTS.length)%FD_AIRPORTS.length; }catch(e){}
+function fdFrame(){ return $('fdframe'); }
+function fdPreload(){
+  const f=fdFrame(); if(!f||fdLoaded) return;
+  fdLoaded=true;
+  f.src='flightdeck.html?airport='+FD_AIRPORTS[fdIdx];
+}
+function flightdeckEnter(){
+  const f=fdFrame(); if(!f) return;
+  const apt=FD_AIRPORTS[fdIdx];
+  if(!fdLoaded){ fdLoaded=true; f.src='flightdeck.html?airport='+apt; }
+  else if(f.contentWindow){
+    try{ f.contentWindow.postMessage({type:'flightdeck-airport',airport:apt},'*'); }catch(e){}
+  }
+  fdIdx=(fdIdx+1)%FD_AIRPORTS.length;
+  try{ localStorage.setItem('cc24_fd_idx',String(fdIdx)); }catch(e){}
+}
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
@@ -3863,6 +3897,8 @@ function showScene(id, idx){
   if(id==='scene-spcoutlook'){ playEnter('scene-spcoutlook'); renderSpOutlook(); }
   if(id==='scene-lightning'){ playEnter('scene-lightning'); renderLightning(); }
   if(id==='scene-flights') flightsEnter(); else flightsLeave();
+  if(id==='scene-flightdeck') flightdeckEnter();
+  if(id==='scene-tfboard' || id==='scene-evac' || id==='scene-flights') fdPreload(); /* warm the flight deck before its pass */
   if(id==='scene-marine') marineEnter();
   if(id==='scene-tides'){ playEnter('scene-tides'); loadTides(); }
   if(id==='scene-sun'){ playEnter('scene-sun'); sunCheck(); }
