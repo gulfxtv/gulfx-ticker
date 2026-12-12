@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T00:16:06.916128+00:00",
+ "updated": "2026-12-12T00:46:31.920033+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -53,9 +53,19 @@
    "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T23:57:09+00:00",
-   "summary": "At least one person was killed and a second was wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
+   "published": "2026-12-12T00:33:00+00:00",
+   "summary": "One person was killed and another wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
    "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "What to know about deadly Milwaukee Islamic center shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T00:07:21+00:00",
+   "summary": "At least one person was killed when a gunman opened fire Friday inside an Islamic center in Milwaukee, Wisconsin. An armed bystander shot the gunman, who later died. CBS News' Anna Schecter reports and Felipe Rodriguez, professor of law and police science at the John Jay College ",
+   "url": "https://www.cbsnews.com/video/what-to-know-about-deadly-milwaukee-islamic-center-shooting/",
    "breaking": true,
    "marked": false
   },
@@ -70,20 +80,30 @@
    "marked": false
   },
   {
-   "title": "Gunman in Milwaukee Islamic center shooting is dead, wore white supremacist symbols, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T22:58:00+00:00",
-   "summary": "The gunman in the Milwaukee Islamic center shooting has died, police say. He was wearing white supremacist symbols. CBS News' Anna Schecter reports.",
-   "url": "https://www.cbsnews.com/video/watch-authorities-hold-press-conference-on-milwaukee-islamic-center-shooting/",
-   "breaking": true,
+   "title": "MGCCC Jackson County Campus donates nearly 300 toys to sheriff\u2019s department",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T00:36:02+00:00",
+   "summary": "MGCCC Jackson County Campus donates nearly 300 toys to sheriff's department",
+   "url": "https://www.wlox.com/2026/12/12/mgccc-jackson-county-campus-donates-nearly-300-toys-sheriffs-department/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Gulfport mayor discusses Channel South progress, potential lodging tax in state of the city",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T00:16:17+00:00",
+   "summary": "Though signs of growth can be seen throughout the city, Keating said funding continues to be hard to come by.",
+   "url": "https://www.wlox.com/2026/12/12/gulfport-mayor-discusses-channel-south-progress-potential-lodging-tax-state-city/",
+   "breaking": false,
    "marked": false
   },
   {
    "title": "Officers seize more than $100,000 from international traveler at Florida airport: Here\u2019s why",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-12T00:01:58+00:00",
+   "published": "2026-12-12T00:11:19+00:00",
    "summary": "Officers with U.S. Customs and Border Protection say they seized more than $100,000 from a traveler in undeclared currency.",
    "url": "https://www.wlox.com/2026/12/11/officers-seize-more-than-100000-international-traveler-florida-airport-heres-why/",
    "breaking": false,
@@ -400,11 +420,11 @@
    "marked": false
   },
   {
-   "title": "Shooting that killed 1 person at a Milwaukee mosque was a \u2018targeted attack,' police say",
+   "title": "19 year-old's deadly shooting at Milwaukee mosque was 'targeted attack,' police say",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-11T20:25:40+00:00",
-   "summary": "One other person was injured.",
+   "summary": "The suspect had race-based grievances and believed demographic changes were harming the \"white race,\" according to a document obtained by AP.",
    "url": "https://www.wjtv.com/news/national/multiple-victims-in-milwaukee-islamic-center-shooting-mayors-office-says/",
    "breaking": false,
    "marked": false
@@ -490,22 +510,12 @@
    "marked": false
   },
   {
-   "title": "You can now apply for a US passport online. Here\u2019s how",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T18:36:01+00:00",
-   "summary": "Select Americans can now apply for their first U.S. passport online. Learn about the digital application and available passport options.",
-   "url": "https://www.wlox.com/2026/12/11/you-can-now-apply-us-passport-online-heres-how/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What to know about the Principal Financial Group outage barring customers from their 401(k) accounts",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T18:21:07+00:00",
-   "summary": "One of the country\u2019s biggest 401(k) providers is experiencing an outage, leaving millions of customers locked out of their accounts.",
-   "url": "https://www.wlox.com/2026/12/11/what-know-about-principal-financial-group-outage-barring-customers-their-401k-accounts/",
+   "title": "Latest on congressional efforts to avoid government shutdown",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T00:22:50+00:00",
+   "summary": "The Senate is expected to pass a House-approved government funding bill to avoid a shutdown. CBS News' Caitlin Huey Burns and Ed O'Keefe have more.",
+   "url": "https://www.cbsnews.com/video/latest-on-congressional-efforts-to-avoid-government-shutdown/",
    "breaking": false,
    "marked": false
   },
@@ -590,10 +600,20 @@
    "marked": false
   },
   {
+   "title": "Gunman in Milwaukee Islamic center shooting is dead, wore white supremacist symbols, police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T22:58:00+00:00",
+   "summary": "The gunman in the Milwaukee Islamic center shooting has died, police say. He was wearing white supremacist symbols. CBS News' Anna Schecter reports.",
+   "url": "https://www.cbsnews.com/video/watch-authorities-hold-press-conference-on-milwaukee-islamic-center-shooting/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Senate expected to pass bill to prevent government shutdown",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T22:44:19+00:00",
+   "published": "2026-12-11T22:44:00+00:00",
    "summary": "The Senate is expected to vote Friday on a bill that would prevent the government from shutting down at midnight, though it would only fund the government through March 19. CBS News' Caitlin Huey-Burns and Ed O'Keefe report.",
    "url": "https://www.cbsnews.com/video/senate-expected-to-pass-bill-to-prevent-government-shutdown-1/",
    "breaking": false,
@@ -720,16 +740,6 @@
    "marked": false
   },
   {
-   "title": "Extended interview: Mike Huckabee on Eisenkot's call with Trump, what's next for Netanyahu",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T20:44:27+00:00",
-   "summary": "Mike Huckabee, the U.S. ambassador to Israel, told CBS News' Trevor Phillips that the new Israeli Prime Minister Gadi Eisenkot will likely visit the White House within \"a matter of weeks.\" Huckabee discussed President Trump's call with Eisenkot, what's next for Benjamin Netanyahu",
-   "url": "https://www.cbsnews.com/video/extended-interview-mike-huckabee-on-gadi-eisenkots-call-with-trump-whats-next-for-netanyahu/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Trump says Putin agreed to holiday ceasefire with Ukraine",
    "source": "CBS News",
    "scope": "national",
@@ -766,26 +776,6 @@
    "published": "2026-12-11T19:02:25+00:00",
    "summary": "Move over free bobbleheads and t-shirts! Teams across men's sports are tapping into fiction \u2014 mostly romance and fantasy \u2014 in the hopes of earning new fans and revenue.",
    "url": "https://www.npr.org/2026/12/11/nx-s1-6060359/sports-romance-books",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Guggenheim Abu Dhabi opens, casting a light on global pop art",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T18:26:52+00:00",
-   "summary": "Guggenheim Abu Dhabi museum opens to the public 20 years after its inception, revealing an architectural marvel with regional pieces alongside the giants of modern art.",
-   "url": "https://www.npr.org/2026/12/11/g-s1-158936/abu-dhabi-guggenheim-uae-art",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump blames the Federal Reserve for stocks slumping. Is he right?",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T18:17:28+00:00",
-   "summary": "The Fed is signaling that policymakers won't come to the stock market's rescue, according to Wall Street analysts. That's rattling investors.",
-   "url": "https://www.cbsnews.com/news/trump-stock-market-selloff-federal-reserve-warsh/",
    "breaking": false,
    "marked": false
   }
