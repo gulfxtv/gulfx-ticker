@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-11T23:46:39.355750+00:00",
+ "updated": "2026-12-12T00:16:06.916128+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,12 +25,12 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 9 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,12 +40,32 @@
  },
  "items": [
   {
+   "title": "13 dogs killed, 2 people injured after trailer fire spreads to home",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-11T23:42:12+00:00",
+   "summary": "Thirteen dogs were found dead after a trailer fire spread to a nearby home Wednesday night.",
+   "url": "https://www.wlox.com/2026/12/11/13-dogs-killed-2-people-injured-after-trailer-fire-spreads-home/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-11T23:06:50+00:00",
+   "published": "2026-12-11T23:57:09+00:00",
    "summary": "At least one person was killed and a second was wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
    "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Armed bystander shot gunman in Milwaukee Islamic center shooting, saving lives, police says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T23:48:02+00:00",
+   "summary": "The gunman in Friday's Islamic center shooting in Milwaukee is dead after being shot by an armed bystander, police say. CBS News' Anna Schecter has more.",
+   "url": "https://www.cbsnews.com/video/armed-bystander-shot-gunman-in-milwaukee-islamic-center-shooting-saving-lives-police-says/",
    "breaking": true,
    "marked": false
   },
@@ -57,6 +77,36 @@
    "summary": "The gunman in the Milwaukee Islamic center shooting has died, police say. He was wearing white supremacist symbols. CBS News' Anna Schecter reports.",
    "url": "https://www.cbsnews.com/video/watch-authorities-hold-press-conference-on-milwaukee-islamic-center-shooting/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Officers seize more than $100,000 from international traveler at Florida airport: Here\u2019s why",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T00:01:58+00:00",
+   "summary": "Officers with U.S. Customs and Border Protection say they seized more than $100,000 from a traveler in undeclared currency.",
+   "url": "https://www.wlox.com/2026/12/11/officers-seize-more-than-100000-international-traveler-florida-airport-heres-why/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "College sports could look to luxury tax now that Congress has stalled on sought-after fixes",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T00:00:46+00:00",
+   "summary": "By EDDIE PELLS LAS VEGAS (AP) \u2014 With Washington\u2019s attempt at overhauling college sports in severe jeopardy, the people who run the multibillion-dollar industry are looking at making their own rules in hopes of keeping hundreds of schools and thousands of athletes satisfied \u2014 some",
+   "url": "https://www.wxxv25.com/college-sports-could-look-to-luxury-tax-now-that-congress-has-stalled-on-sought-after-fixes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "WXXV News 25 speaks with Senator-Elect Scott Colom",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-11T23:55:26+00:00",
+   "summary": "Mississippi\u2019s new senator, Democrat Scott Colom will be sworn in January 3rd after a stunning and historic victory in mid-term elections. Here in the studio with us is Senator-Elect Scott Colom. Categories: Featured, Local News Tags: Scott Colom",
+   "url": "https://www.wxxv25.com/wxxv-news-25-speaks-with-senator-elect-scott-colom/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -220,12 +270,12 @@
    "marked": false
   },
   {
-   "title": "2 dead, including suspected shooter, after shooting at Milwaukee mosque, AP source says",
+   "title": "19-year-old man kills 1 and injures another in a \u2018targeted attack\u2019 at a Milwaukee mosque, police say",
    "source": "WXXV",
    "scope": "local",
    "published": "2026-12-11T22:00:08+00:00",
-   "summary": "By SCOTT BAUER Two are dead, including the suspected attacker, after a shooting Friday at the Islamic Dawa Center in Milwaukee, a law enforcement official briefed on the shooting but not authorized to speak publicly told The Associated Press. A third person was injured, the offic",
-   "url": "https://www.wxxv25.com/2-dead-including-suspected-shooter-after-shooting-at-milwaukee-mosque-ap-source-says/",
+   "summary": "By STEVE MEGARGEE, SCOTT BAUER and ALANNA DURKIN RICHER MILWAUKEE (AP) \u2014 A 19-year-old man armed with multiple weapons and wearing ballistic armor with a swastika on it shot and killed one person and injured a second outside of a Milwaukee mosque in a \u201ctargeted attack\u201d on the Mus",
+   "url": "https://www.wxxv25.com/19-year-old-man-kills-1-and-injures-another-in-a-targeted-attack-at-a-milwaukee-mosque-police-say/",
    "breaking": false,
    "marked": false
   },
@@ -460,62 +510,12 @@
    "marked": false
   },
   {
-   "title": "Gulfport man convicted of double homicide in Harrison County",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T18:11:12+00:00",
-   "summary": "A 54-year-old Gulfport man was convicted of two counts of first-degree murder and one count of unlawful possession of a weapon by a convicted felon Thursday in Harrison County. Christopher Antoine Davis was convicted after a jury trial at the Harrison County Courthouse. During th",
-   "url": "https://www.wxxv25.com/gulfport-man-convicted-of-double-homicide-in-harrison-county/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Academy Sports + Outdoors opens in Pascagoula",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T18:02:07+00:00",
-   "summary": "Academy Sports + Outdoors is now open on Denny Avenue, bringing new jobs and another shopping destination to the Coast.",
-   "url": "https://www.wlox.com/2026/12/11/academy-sports-outdoors-opens-pascagoula/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "The House passes a 5-year farm bill with rare buy-in from both parties. Senate action awaits",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T18:00:52+00:00",
-   "summary": "By KEVIN FREKING WASHINGTON (AP) \u2014 The House passed a five-year farm bill on Friday that aims to shore up the federal safety net for farmers while delaying for two years looming changes to the nation\u2019s nutrition assistance program that were part of the big Republican tax bill las",
-   "url": "https://www.wxxv25.com/the-house-passes-a-5-year-farm-bill-with-rare-buy-in-from-both-parties-senate-action-awaits/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Man arrested in Vicksburg armed robbery",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T17:57:54+00:00",
-   "summary": "VICKSBURG, Miss. (WJTV) - Vicksburg police announced a man was arrested in connection to an armed robbery. The incident occurred near the intersection of Martha Street and Grammar Street around 4:00 p.m. on December 5, 2026. According to investigators, the victim reported being a",
-   "url": "https://www.wjtv.com/news/local-news/man-arrested-in-vicksburg-armed-robbery/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jackson police seek woman in hit-and-run",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T17:52:53+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - Jackson police are working to identify a woman, who was allegedly involved in a hit-and-run. According to police, the woman ran over another woman and left the scene outside Last Call Sports Bar on November 14, 2026. The suspect was wearing an all black ou",
-   "url": "https://www.wjtv.com/news/local-news/jackson-police-seek-woman-in-hit-and-run/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Soaking rain expected along Gulf Coast this weekend",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T17:48:00+00:00",
-   "summary": "Weekend plans may need some flexibility as rain moves in.",
-   "url": "https://www.wlox.com/2026/12/11/soaking-rain-expected-along-gulf-coast-this-weekend/",
+   "title": "West Virginia governor says he was disappointed by AI data center building pause",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-11T23:51:29+00:00",
+   "summary": "West Virginia Governor Patrick Morrisey joins \"The Takeout\" to discuss the pause in development of a major AI data center in his state amid financing concerns.",
+   "url": "https://www.cbsnews.com/video/west-virginia-governor-says-he-was-disappointed-by-ai-data-center-building-pause/",
    "breaking": false,
    "marked": false
   },
@@ -750,16 +750,6 @@
    "marked": false
   },
   {
-   "title": "From the archives: Don McLean on writing \"American Pie\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T20:27:20+00:00",
-   "summary": "Folk singer-songwriter Don McLean, whose 1971 song \"American Pie\" became a cultural touchstone about the end of an era, died on Dec. 10, 2026 at age 81. In this \"Sunday Morning\" profile that originally aired July 6, 2003, McLean talked with correspondent Russ Mitchell about writi",
-   "url": "https://www.cbsnews.com/video/from-the-archives-don-mclean-on-writing-american-pie/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Senate advances bill to avoid shutdown, teeing up final vote",
    "source": "CBS News",
    "scope": "national",
@@ -796,26 +786,6 @@
    "published": "2026-12-11T18:17:28+00:00",
    "summary": "The Fed is signaling that policymakers won't come to the stock market's rescue, according to Wall Street analysts. That's rattling investors.",
    "url": "https://www.cbsnews.com/news/trump-stock-market-selloff-federal-reserve-warsh/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Death on the Stairs: What really happened to Erica Carpenter? | Case by Case | \"48 Hours\" Podcast",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T18:13:00+00:00",
-   "summary": "Erica and Benjamin Carpenter were married for 17 years when she suddenly died in October 2024. Benjamin said a fall down the stairs resulted in her lethal head injury, but investigators say otherwise. Two years later, after evidence of an affair and a possible poisoning, Benjamin",
-   "url": "https://www.cbsnews.com/video/121126-48-hours-case-by-case-episode-34/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Public Square: How a story about an election became a series about community",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T17:55:20+00:00",
-   "summary": "As a presidential election drew national attention to Wisconsin, photojournalist Joe Timmerman saw a different story emerge, one about belonging and the quiet work of building community.",
-   "url": "https://www.npr.org/sections/the-picture-show/2026/12/11/g-s1-156834/how-a-story-about-election-became-series-about-community",
    "breaking": false,
    "marked": false
   }
