@@ -4,159 +4,423 @@
 <title>Coast Beacon Control Room — GulfX TV</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#06101f;color:#eaf2fb;font-family:'Segoe UI',Arial,sans-serif;padding:16px;max-width:1100px;margin:0 auto}
-h1{font-size:30px}h1 span{color:#f5b921}.sub{color:#9fc2e8;margin:4px 0 14px}
-.card{background:#0b1e38;border:1px solid #1d3d68;border-radius:14px;padding:16px;margin:14px 0}
-.card h2{font-size:19px;letter-spacing:1px;color:#f5b921;margin-bottom:12px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-button{background:#123058;color:#fff;border:1px solid #2a528c;border-radius:10px;padding:14px 10px;font-size:16px;font-weight:700;cursor:pointer}
-button:active{background:#f5b921;color:#0b2447}button.big{background:#f5b921;color:#0b2447}
-button.on{background:#1d7a3a;border-color:#2fae57}button.danger{background:#7a1d1d}
-input,select,textarea{width:100%;background:#06101f;color:#fff;border:1px solid #2a528c;border-radius:8px;padding:11px;font-size:16px;margin:5px 0 10px}
-label{font-size:14px;color:#9fc2e8;display:block;margin-top:8px}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-#status{background:#04101f;border-left:5px solid #f5b921;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:15px}
-.note{color:#9fc2e8;font-size:14px;line-height:1.5}.note a{color:#f5b921}
-.vid{display:flex;align-items:center;gap:10px;background:#081831;border-radius:10px;padding:10px;margin:8px 0}
-.vid b{flex:1;font-size:15px;word-break:break-all}.vid button{flex:0 0 auto;padding:10px 16px}
-progress{width:100%;height:20px;display:none}
-#ltprev{background:linear-gradient(160deg,#123058,#06101f);border-radius:10px;height:170px;position:relative;overflow:hidden;margin-top:10px}
-#ltprev .lt{position:absolute;left:22px;bottom:22px;background:rgba(4,12,24,.92);border-left:8px solid var(--acc,#f5b921);padding:12px 20px;border-radius:6px}
-#ltprev .lt b{font-size:26px;display:block}#ltprev .lt span{color:#9fc2e8;font-size:17px}
+:root{--bg:#1b1e24;--panel:#262a31;--panel2:#2e333b;--edge:#14161a;--txt:#e8eaed;--dim:#9aa3ad;--acc:#f5b921;--grn:#2fae57;--red:#e03a3a;--blue:#3a7bd5}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,sans-serif;font-size:14px}
+button{background:#3a4048;color:var(--txt);border:1px solid #4a515a;border-radius:4px;padding:7px 10px;font-size:13px;cursor:pointer}
+button:hover{background:#454d57}button:active{background:var(--acc);color:#111}
+button.big{background:var(--acc);color:#111;font-weight:800}
+input,select,textarea{background:#171a1f;color:var(--txt);border:1px solid #4a515a;border-radius:4px;padding:7px;font-size:14px;width:100%}
+label{color:var(--dim);font-size:12px;display:block;margin:8px 0 3px;text-transform:uppercase;letter-spacing:.5px}
+a{color:var(--acc)}
+/* top menu bar */
+#menubar{display:flex;align-items:center;gap:14px;background:#23272e;border-bottom:1px solid var(--edge);padding:7px 12px;flex-wrap:wrap}
+#menubar .title{font-weight:800;letter-spacing:1px;font-size:15px}
+#menubar .title span{color:var(--acc)}
+#menubar .menu{color:var(--dim);font-size:13px}
+#conn{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+#conndot{width:11px;height:11px;border-radius:50%;background:#666;display:inline-block}
+#conndot.ok{background:var(--grn)}#conndot.bad{background:var(--red)}
+#status{background:#14161a;border-bottom:1px solid var(--edge);padding:6px 12px;font-size:13px;color:#cfd6de;white-space:pre-wrap}
+/* layout */
+#layout{display:grid;grid-template-columns:230px 1fr 330px;gap:6px;padding:6px;align-items:start}
+.dock{background:var(--panel);border:1px solid var(--edge);border-radius:4px;overflow:hidden}
+.dock>h2{background:#2b3038;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-bottom:1px solid var(--edge);display:flex;justify-content:space-between}
+.dock .body{padding:9px}
+#centercol{display:flex;flex-direction:column;gap:6px;min-width:0}
+#monitors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.monitor{background:#101216;border:1px solid var(--edge);border-radius:4px;padding:8px}
+.monitor .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border:3px solid #333}
+.monitor.pvw .screen{border-color:var(--grn)}
+.monitor.pgm .screen{border-color:var(--red)}
+.monitor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.monitor .tag{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 0;font-weight:800;letter-spacing:1px;font-size:13px}
+.monitor.pvw .tag .which{color:var(--grn)} .monitor.pgm .tag .which{color:var(--red)}
+.monitor .scenename{color:var(--txt);font-weight:600;letter-spacing:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#landing{display:none;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:4px;padding:7px 10px;font-size:13px;text-align:center}
+/* transition bar */
+#transbar{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+#transbar .dock{flex:1}
+#transbar .body{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#take{background:var(--red);color:#fff;font-size:20px;font-weight:900;letter-spacing:2px;padding:14px 34px;border-color:#ff6b6b}
+#cutbtn{background:#3a4048;font-size:16px;font-weight:800;padding:14px 22px}
+#transbar select{width:auto}
+#holdbtn.on{background:#1d7a3a;border-color:var(--grn)}
+/* scenes dock */
+.sceneitem{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:3px;padding:7px 9px;font-size:14px;color:var(--txt)}
+.sceneitem:hover{background:#343a43}
+.sceneitem.pvw{background:rgba(47,174,87,.25);box-shadow:inset 3px 0 0 var(--grn)}
+.sceneitem.pgm{background:rgba(224,58,58,.28);box-shadow:inset 3px 0 0 var(--red)}
+.sceneitem.sub{padding-left:24px;font-size:13px;color:#cfd6de}
+.scenegroup{color:var(--dim);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:9px 9px 3px}
+/* sources */
+.srcrow{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #31363f}
+.srcrow .eye{background:transparent;border:0;font-size:16px;padding:2px 4px;color:var(--dim)}
+.srcrow .eye.on{color:var(--txt)}
+.srcrow b{flex:1;font-weight:600;font-size:13px}
+.note{color:var(--dim);font-size:12.5px;line-height:1.5}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);margin:7px 0;text-transform:none;letter-spacing:0}
+.chk input{width:18px;height:18px}
+/* videos */
+.vid{display:flex;align-items:center;gap:7px;padding:6px 4px;border-bottom:1px solid #31363f}
+.vid b{flex:1;font-size:13px;font-weight:600;word-break:break-all}
+.vid button{flex:0 0 auto;padding:5px 10px}
+.vid.pvw{background:rgba(47,174,87,.18)}
+progress{width:100%;height:16px;display:none;margin-top:6px}
+/* lower third preview */
+#ltprev{background:linear-gradient(160deg,#123058,#06101f);border-radius:4px;height:120px;position:relative;overflow:hidden;margin-top:8px}
+#ltprev .lt{position:absolute;left:14px;bottom:14px;background:rgba(4,12,24,.92);border-left:6px solid var(--acc);padding:8px 14px;border-radius:4px;max-width:92%}
+#ltprev .lt b{font-size:19px;display:block}#ltprev .lt span{color:#9fc2e8;font-size:13px}
 #ltprev .lt.viper{border-left-color:#7ee787}#ltprev .lt.gulfx{border-left-color:#ff7ab6}
 #ltprev .lt.minimal{background:rgba(0,0,0,.55);border-left:0}
-.chk{display:flex;align-items:center;gap:10px;font-size:16px;color:#fff;margin:9px 0}
-.chk input{width:24px;height:24px;margin:0}
+/* mixer */
+.mixerrow{display:flex;align-items:center;gap:10px;padding:6px 2px}
+.mixerrow b{width:92px;font-size:13px}
+.mixerrow input[type=range]{flex:1;accent-color:var(--grn)}
+.meter{width:9px;height:44px;background:#171a1f;border:1px solid #4a515a;position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--grn) 60%,#f5b921 82%,var(--red));height:0%}
+.tabs{display:flex;background:#2b3038;border-bottom:1px solid var(--edge)}
+.tabs button{flex:1;background:transparent;border:0;border-radius:0;padding:8px 2px;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+.tabs button.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 2px 0 var(--acc)}
+.tabpage{display:none}.tabpage.on{display:block}
+#rightcol{display:flex;flex-direction:column;gap:6px}
+/* Livestream Studio-style switcher skin */
+body{background:#15171c}
+#menubar{background:linear-gradient(#2a2e35,#1e2127)}
+.monitor{background:#0c0e11}
+.monitor .tag .which{background:#22262d;padding:3px 10px;border-radius:3px}
+#streamstatus{display:flex;gap:16px;align-items:center;background:#101216;border-bottom:1px solid var(--edge);padding:6px 12px;font-size:12.5px;letter-spacing:.6px;flex-wrap:wrap}
+#streamstatus .dot{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+#inputgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.inputtile{background:#101216;border:2px solid #333943;border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--txt)}
+.inputtile .thumb{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.inputtile .thumb iframe{position:absolute;left:0;top:0;width:1400px;height:896px;border:0;transform-origin:0 0;pointer-events:none}
+.inputtile .thumb .tilelabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1px;color:#cfd6de;background:linear-gradient(160deg,#232a36,#101216);text-align:center;padding:6px}
+.inputtile .cap{display:flex;justify-content:space-between;padding:5px 8px;font-size:12.5px;font-weight:700;background:#22262d}
+.inputtile.pvw{border-color:var(--grn)} .inputtile.pgm{border-color:var(--red)}
+.cuegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cuebtn{padding:14px 6px;font-weight:800;letter-spacing:.5px}
+#sdkeys{display:grid;gap:6px;margin-top:8px}
+.sdkey{aspect-ratio:1;border-radius:8px;background:#22262d;border:1px solid #3a4048;color:var(--txt);font-size:11px;font-weight:700;padding:3px;overflow:hidden}
+.sdkey.pvw{background:rgba(47,174,87,.4)} .sdkey.pgm{background:rgba(224,58,58,.45)}
+kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-radius:3px;padding:0 5px;font-size:12px}
+@media(max-width:1100px){#layout{grid-template-columns:200px 1fr}#rightcol{grid-column:1/-1}}
+@media(max-width:760px){
+ #layout{grid-template-columns:1fr}
+ #monitors{grid-template-columns:1fr}
+ #scenedock{order:2}#centercol{order:1}#rightcol{order:3}
+}
 </style></head><body>
-<h1>COAST <span>BEACON</span> CONTROL ROOM</h1>
-<p class="sub">GulfX TV &bull; Commands land on the broadcast in about 30&ndash;90 seconds (GitHub Pages lag). The channel checks every 10 seconds.</p>
-<div id="status">Ready.</div>
 
-<div class="card"><h2>1. Connect (one time)</h2>
-<p class="note">Paste a GitHub token below. It is stored <b>only in this browser</b> &mdash; never in the page or repo. Do not share it with anyone, including Rico.</p>
-<p class="note" style="margin-top:8px">Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens &rarr; Generate</a>. Repository access: <b>Only select repositories &rarr; gulfxtv/gulfx-ticker</b>. Permissions: <b>Contents &rarr; Read and write</b>. Nothing else. Copy the token and paste it here.</p>
-<label>GitHub token</label>
-<input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-<div class="row"><button class="big" onclick="saveToken()">Save token in this browser</button>
-<button onclick="testToken()">Test connection</button>
-<button class="danger" onclick="forgetToken()">Forget token</button></div>
-<p class="note" id="tokstate"></p></div>
+<div id="menubar">
+  <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
+  <div class="menu">GulfX TV &bull; Studio Mode</div>
+  <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
+    <button onclick="document.getElementById('connectdock').scrollIntoView({behavior:'smooth'})">Connect</button></div>
+</div>
+<div id="streamstatus">
+ <span><span class="dot" style="background:var(--red)"></span>STREAM: COAST BEACON (monitor)</span>
+ <span><span class="dot" style="background:#666"></span>REC: not recording here — OBS records</span>
+ <span id="ss-live">PROGRAM: Rotation</span>
+ <span id="ss-pvw">PREVIEW: —</span>
+ <span style="margin-left:auto;color:var(--dim)">Command lag ~30–90s</span>
+</div>
+<div id="status">Ready. Click a scene to load it in Preview, then TAKE to put it on air. Commands land in about 30&ndash;90 seconds (GitHub Pages lag); the channel checks every 10 seconds.</div>
 
-<div class="card"><h2>2. Cut to scene</h2>
-<div class="grid" id="scenes"></div>
-<div class="row" style="margin-top:12px">
-<button class="big" onclick="sendCmd({type:'resume'},'resume rotation')">&#9654; Resume rotation</button>
-<button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold current scene</button>
-</div></div>
+<div id="layout">
+  <!-- SCENES DOCK -->
+  <div class="dock" id="scenedock"><h2>Scenes <span>click = preview</span></h2>
+    <div class="body" id="scenelist" style="padding:4px"></div>
+    <div class="body" style="border-top:1px solid var(--edge)">
+      <button style="width:100%" onclick="resumeRotation()">&#9654; Resume rotation</button>
+    </div>
+  </div>
 
-<div class="card"><h2>3. Videos</h2>
-<label class="chk"><input type="checkbox" id="loop"> Loop video until I resume rotation</label>
-<div id="videos">Loading list&hellip;</div>
-<label>Upload a video (MP4) to the broadcast</label>
-<input type="file" id="upfile" accept="video/mp4,video/*">
-<button class="big" onclick="uploadVideo()">Upload video</button>
-<progress id="upprog" max="100" value="0"></progress>
-<p class="note">Keep uploads under 25 MB if you can &mdash; big files are slow to publish and can stall the channel. Over 90 MB will be refused. Compress first if needed.</p></div>
+  <!-- CENTER: MONITORS + TRANSITION -->
+  <div id="centercol">
+    <div id="monitors">
+      <div class="monitor pvw">
+        <div class="screen"><iframe id="pvwframe" title="Preview" allow="autoplay"></iframe></div>
+        <div class="tag"><span class="which">PREVIEW</span><span class="scenename" id="pvwname">—</span></div>
+      </div>
+      <div class="monitor pgm">
+        <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay"></iframe></div>
+        <div class="tag"><span class="which">LIVE / PROGRAM</span><span class="scenename" id="pgmname">Rotation</span></div>
+      </div>
+    </div>
+    <div id="landing"></div>
+    <div id="transbar">
+      <div class="dock"><h2>Scene Transition</h2><div class="body">
+        <select id="transition" title="Transition">
+          <option value="cut">Cut</option><option value="fade" selected>Fade</option><option value="slide">Slide</option>
+        </select>
+        <button id="take" onclick="take()">TAKE</button>
+        <button id="cutbtn" onclick="take('cut')">CUT</button>
+        <button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold Live</button>
+        <button onclick="resumeRotation()">&#9654; Resume rotation</button>
+      </div></div>
+    </div>
+    <p class="note">Preview shows the exact scene/video full-frame. Live is a monitor of the broadcast page &mdash; it lags your OBS output by the publish/poll delay, it is not the encoder. Double-click a scene or video to take it straight to air.</p>
 
-<div class="card"><h2>4. Overlays</h2>
-<div id="overlays"></div>
-<label>Breaking-news banner text</label>
-<input id="breaktext" placeholder="BREAKING: ...">
-<label>Ticker override text (replaces The Pulse crawl)</label>
-<input id="tickertext" placeholder="Your message scrolling on the bottom...">
-<button class="big" onclick="sendState()">Apply overlays</button></div>
+    <div class="dock"><h2>Inputs <span>click = preview &bull; double-click = take</span></h2>
+      <div class="body"><div id="inputgrid"></div></div></div>
 
-<div class="card"><h2>5. Lower third</h2>
-<label>Name / headline</label><input id="ltname" placeholder="Luke Gray">
-<label>Title / second line</label><input id="lttitle" placeholder="GulfX TV">
-<div class="row"><div><label>Style</label><select id="ltstyle" onchange="ltPreview()">
-<option value="beacon">Coast Beacon navy/gold</option><option value="viper">Storm Viper</option>
-<option value="gulfx">GulfX TV</option><option value="minimal">Minimal</option></select></div>
-<div><label>Auto-hide</label><select id="lthide">
-<option value="5">5 seconds</option><option value="10" selected>10 seconds</option>
-<option value="15">15 seconds</option><option value="0">Manual (until I hide it)</option></select></div></div>
-<div id="ltprev"><div class="lt" id="ltprevbox"><b id="ltprevname">Luke Gray</b><span id="ltprevtitle">GulfX TV</span></div></div>
-<div class="row" style="margin-top:12px">
-<button class="big" onclick="showLT()">Show lower third</button>
-<button onclick="hideLT()">Hide lower third</button></div></div>
+    <!-- VIDEOS / MEDIA DOCK -->
+    <div class="dock"><h2>Media / Videos <span>click = preview &bull; TAKE = air</span></h2><div class="body">
+      <label class="chk"><input type="checkbox" id="loop"> Loop video until I resume rotation</label>
+      <div id="videos">Loading list&hellip;</div>
+      <label>Upload a video (MP4) to the broadcast</label>
+      <div class="row"><input type="file" id="upfile" accept="video/mp4,video/*">
+      <button class="big" style="flex:0 0 auto" onclick="uploadVideo()">Upload</button></div>
+      <progress id="upprog" max="100" value="0"></progress>
+      <p class="note">Keep uploads under 25 MB if you can. Over 90 MB will be refused.</p>
+    </div></div>
+  </div>
 
-<div class="card"><h2>6. Customization</h2>
-<div class="row"><div><label>Accent color</label><input type="color" id="accent" value="#f5b921" style="height:52px"></div>
-<div><label>Logo bug corner</label><select id="bugcorner">
-<option value="tr">Top right</option><option value="tl">Top left</option>
-<option value="br">Bottom right</option><option value="bl">Bottom left</option></select></div>
-<div><label>Bug size</label><select id="bugsize">
-<option value="70">Small</option><option value="100" selected>Medium</option><option value="140">Large</option></select></div></div>
-<label>Scene hold override (seconds, 0 = normal rotation timing)</label>
-<input type="number" id="holdsec" value="0" min="0" max="300">
-<div class="row"><button class="big" onclick="sendState()">Apply customization</button>
-<button onclick="resetAll()">Reset everything to defaults</button></div></div>
+  <!-- RIGHT DOCKS -->
+  <div id="rightcol">
+    <div class="dock"><div class="tabs">
+      <button class="on" data-tab="sources" onclick="tab('sources')">Sources</button>
+      <button data-tab="lower" onclick="tab('lower')">Lower Third</button>
+      <button data-tab="audio" onclick="tab('audio')">Audio</button>
+      <button data-tab="cues" onclick="tab('cues')">Cues</button>
+      <button data-tab="deck" onclick="tab('deck')">Stream Deck</button>
+      <button data-tab="custom" onclick="tab('custom')">Settings</button>
+    </div>
+    <div class="tabpage on" id="tab-sources"><div class="body">
+      <div id="overlays"></div>
+      <label>Sponsor card</label>
+      <select id="sponsor"><option value="greenowl">Green Owl Services Pest Control</option>
+      <option value="sound228">The Sound 228</option><option value="burgerbar">The Burger Bar</option>
+      <option value="shirtshack">Shirt Shack</option><option value="gulfx">GulfX TV (house)</option></select>
+      <label>Breaking-news banner text</label>
+      <input id="breaktext" placeholder="BREAKING: ...">
+      <label>Ticker override text (replaces The Pulse crawl)</label>
+      <input id="tickertext" placeholder="Your message scrolling on the bottom...">
+      <button class="big" style="width:100%;margin-top:10px" onclick="sendState()">Apply sources</button>
+      <p class="note" style="margin-top:6px">Eye = on/off on air. Toggling an eye applies right away (token needed).</p>
+    </div></div>
+    <div class="tabpage" id="tab-lower"><div class="body">
+      <label>Name / headline</label><input id="ltname" placeholder="Luke Gray">
+      <label>Title / second line</label><input id="lttitle" placeholder="GulfX TV">
+      <div class="row"><div><label>Style</label><select id="ltstyle" onchange="ltPreview()">
+      <option value="beacon">Coast Beacon navy/gold</option><option value="viper">Storm Viper</option>
+      <option value="gulfx">GulfX TV</option><option value="minimal">Minimal</option></select></div>
+      <div><label>Auto-hide</label><select id="lthide">
+      <option value="5">5 seconds</option><option value="10" selected>10 seconds</option>
+      <option value="15">15 seconds</option><option value="0">Manual</option></select></div></div>
+      <div id="ltprev"><div class="lt" id="ltprevbox"><b id="ltprevname">Luke Gray</b><span id="ltprevtitle">GulfX TV</span></div></div>
+      <div class="row" style="margin-top:10px">
+      <button class="big" onclick="showLT()">Show on air</button>
+      <button onclick="hideLT()">Hide</button></div>
+    </div></div>
+    <div class="tabpage" id="tab-audio"><div class="body">
+      <div class="mixerrow"><b>Video</b>
+        <input type="range" id="vol" min="0" max="100" value="100" oninput="volLabel()">
+        <span id="volpct" style="width:44px;text-align:right">100%</span>
+        <div class="meter"><i id="volmeter"></i></div></div>
+      <label class="chk"><input type="checkbox" id="mute"> Mute play-now videos</label>
+      <button class="big" style="width:100%" onclick="sendState()">Apply audio</button>
+      <p class="note" style="margin-top:6px">Controls the volume of videos you take to air from Media. Rotation scene audio (Congress, Coast Checks) keeps its own level.</p>
+    </div></div>
+    <div class="tabpage" id="tab-cues"><div class="body">
+      <div class="cuegrid" id="cuegrid"></div>
+      <label>Cue volume</label>
+      <div class="mixerrow"><b style="width:auto">Cues</b>
+        <input type="range" id="cuevol" min="0" max="100" value="90" oninput="$('cuevolpct').textContent=this.value+'%'">
+        <span id="cuevolpct" style="width:44px;text-align:right">90%</span></div>
+      <button style="width:100%" onclick="stopCue()">&#9632; Stop cue on air</button>
+      <p class="note" style="margin-top:6px">Cue plays here instantly as a preview and on the broadcast after the usual ~30–90s lag. In OBS, the browser source must not be muted for cues to air.</p>
+    </div></div>
+    <div class="tabpage" id="tab-deck"><div class="body">
+      <button class="big" style="width:100%" onclick="connectDeck()">Connect Stream Deck (USB)</button>
+      <p class="note" id="deckstate" style="margin-top:6px">WebHID needs Chrome/Edge on desktop. Safari/iPhone cannot — use the hotkeys below.</p>
+      <div class="row" style="margin-top:8px">
+        <button onclick="deckPage(0)">Page 1 Scenes</button>
+        <button onclick="deckPage(1)">Page 2 GFX</button>
+        <button onclick="deckPage(2)">Page 3 Cues</button></div>
+      <div id="sdkeys"></div>
+      <label>Keyboard hotkeys</label>
+      <p class="note"><kbd>1</kbd>–<kbd>9</kbd> preview scene &bull; <kbd>T</kbd>/<kbd>Enter</kbd> TAKE &bull; <kbd>C</kbd> CUT &bull; <kbd>R</kbd> resume &bull; <kbd>H</kbd> hold &bull; <kbd>L</kbd> lower third &bull; <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> cue sting/alert/horn &bull; <kbd>Space</kbd> stop cue</p>
+    </div></div>
+    <div class="tabpage" id="tab-custom"><div class="body">
+      <div class="row"><div><label>Accent color</label><input type="color" id="accent" value="#f5b921" style="height:40px"></div>
+      <div><label>Logo bug corner</label><select id="bugcorner">
+      <option value="tr">Top right</option><option value="tl">Top left</option>
+      <option value="br">Bottom right</option><option value="bl">Bottom left</option></select></div>
+      <div><label>Bug size</label><select id="bugsize">
+      <option value="70">Small</option><option value="100" selected>Medium</option><option value="140">Large</option></select></div></div>
+      <label>Scene hold override (seconds, 0 = normal)</label>
+      <input type="number" id="holdsec" value="0" min="0" max="300">
+      <div class="row" style="margin-top:10px"><button class="big" onclick="sendState()">Apply settings</button>
+      <button onclick="resetAll()">Reset defaults</button></div>
+    </div></div>
+    </div>
 
-<p class="note">Severe-weather warnings and a live Congress/gov floor still outrank control commands &mdash; a cut queues behind them for up to 5 minutes, then drops. Overlay/lower-third changes still apply.</p>
+    <div class="dock" id="connectdock"><h2>Connect <span>one time</span></h2><div class="body">
+      <p class="note">Paste a GitHub token. Stored <b>only in this browser</b> &mdash; never in the page or repo. Do not share it with anyone, including Rico.</p>
+      <p class="note" style="margin-top:6px">Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens</a>. Repository: <b>only gulfxtv/gulfx-ticker</b>. Permission: <b>Contents read/write</b>. Nothing else.</p>
+      <label>GitHub token</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+      <div class="row" style="margin-top:8px"><button class="big" onclick="saveToken()">Save</button>
+      <button onclick="testToken()">Test</button>
+      <button onclick="forgetToken()">Forget</button></div>
+      <p class="note" id="tokstate" style="margin-top:6px"></p>
+    </div></div>
+    <p class="note">Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops. Sources/lower-third still apply.</p>
+  </div>
+</div>
 
 <script>
 const OWNER='gulfxtv',REPO='gulfx-ticker',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const $=id=>document.getElementById(id);
-let hold=false;
+let hold=false, previewSel=null, liveLabel='Rotation', pendingCmd=null;
 const SCENES=[
- ['Flight Deck GPT','scene-flightdeck','KGPT'],['Flight Deck MSY','scene-flightdeck','KMSY'],
- ['Flight Deck PNS','scene-flightdeck','KPNS'],['Flight Deck Mobile','scene-flightdeck','KMOB'],
- ['Flight Deck Destin','scene-flightdeck','KVPS'],['Flight Deck Panama City','scene-flightdeck','KECP'],
- ['Flight Deck Baton Rouge','scene-flightdeck','KBTR'],['Flight Deck Jackson','scene-flightdeck','KJAN'],
- ['Radar','scene-radar'],['Forecast','scene-forecast'],['Traffic','scene-traffic'],['Cameras','scene-cams'],
- ['Flights Board','scene-flights'],['GPT Board','scene-gpt'],['Congress','scene-congress'],
- ['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Sponsors','scene-sponsor'],
- ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening'],
+ ['Flight Deck','group'],
+ ['GPT — Gulfport','scene-flightdeck','KGPT','sub'],['MSY — New Orleans','scene-flightdeck','KMSY','sub'],
+ ['PNS — Pensacola','scene-flightdeck','KPNS','sub'],['Mobile','scene-flightdeck','KMOB','sub'],
+ ['Destin','scene-flightdeck','KVPS','sub'],['Panama City','scene-flightdeck','KECP','sub'],
+ ['Baton Rouge','scene-flightdeck','KBTR','sub'],['Jackson','scene-flightdeck','KJAN','sub'],
+ ['Weather','group'],
+ ['Radar','scene-radar'],['Forecast','scene-forecast'],['Marine','scene-marine'],['Tides','scene-tides'],
+ ['Channel','group'],
+ ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Flights Board','scene-flights'],['GPT Board','scene-gpt'],
+ ['Congress','scene-congress'],['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
  ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
- ['Sports','scene-sports'],['Tides','scene-tides'],['Marine','scene-marine']];
-$('scenes').innerHTML=SCENES.map(s=>'<button onclick="cutScene(\''+s[1]+'\',\''+(s[2]||'')+'\',\''+s[0]+'\')">'+s[0]+'</button>').join('');
+ ['Sports','scene-sports'],['Sponsors','scene-sponsor'],
+ ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening']];
+function sceneKey(s){return s[1]+'|'+(s[2]||'');}
+$('scenelist').innerHTML=SCENES.map((s,i)=>{
+ if(s[1]==='group')return '<div class="scenegroup">'+s[0]+'</div>';
+ return '<button class="sceneitem '+(s[3]||'')+'" id="scene-'+i+'" onclick="previewScene('+i+')" ondblclick="previewScene('+i+');take()">'+s[0]+'</button>';
+}).join('');
 const OVERLAYS=[
  ['logo','Logo bug (Coast Beacon)'],['live','LIVE bug'],['clock','Clock'],
- ['weather','Weather bug (Gulfport temp)'],['sponsor','Sponsor card'],
+ ['weather','Weather bug (Gulfport)'],['sponsor','Sponsor card'],
  ['qr','Advertise QR card'],['breaking','Breaking-news banner'],['ticker','Ticker override']];
-$('overlays').innerHTML=OVERLAYS.map(o=>'<label class="chk"><input type="checkbox" id="ov-'+o[0]+'"> '+o[1]+'</label>').join('')+
- '<label>Sponsor</label><select id="sponsor"><option value="greenowl">Green Owl Services Pest Control</option>'+
- '<option value="sound228">The Sound 228</option><option value="burgerbar">The Burger Bar</option>'+
- '<option value="shirtshack">Shirt Shack</option><option value="gulfx">GulfX TV (house)</option></select>';
+$('overlays').innerHTML=OVERLAYS.map(o=>
+ '<div class="srcrow"><button class="eye" id="eye-'+o[0]+'" title="Toggle on air" onclick="toggleEye(\''+o[0]+'\')">&#128065;</button>'+
+ '<b>'+o[1]+'</b><input type="checkbox" id="ov-'+o[0]+'" style="width:18px;height:18px" onchange="eyeSync()"></div>').join('');
+function eyeSync(){OVERLAYS.forEach(o=>$('eye-'+o[0]).classList.toggle('on',$('ov-'+o[0]).checked));}
+function toggleEye(k){const c=$('ov-'+k);c.checked=!c.checked;eyeSync();sendState();}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+t));}
+/* ---- monitors ---- */
+function previewURL(sel){
+ if(sel.kind==='video')return '24cast.html?preview=video:'+encodeURIComponent(sel.path);
+ return '24cast.html?preview='+encodeURIComponent(sel.scene)+(sel.airport?'&airport='+sel.airport:'');
+}
+function setPreview(sel){
+ previewSel=sel;
+ $('pvwframe').src=previewURL(sel);
+ $('pvwname').textContent=sel.label;
+ document.querySelectorAll('.sceneitem').forEach(el=>el.classList.remove('pvw'));
+ document.querySelectorAll('.vid').forEach(el=>el.classList.remove('pvw'));
+ if(sel.kind==='scene'&&sel.idx!=null){const el=$('scene-'+sel.idx);if(el)el.classList.add('pvw');}
+ if(sel.kind==='video'&&sel.el)sel.el.classList.add('pvw');
+}
+function previewScene(i){const s=SCENES[i];
+ setPreview({kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:i});}
+function markLive(label){
+ liveLabel=label;$('pgmname').textContent=label;
+ document.querySelectorAll('.sceneitem').forEach(el=>el.classList.remove('pgm'));
+ if(previewSel&&previewSel.kind==='scene'&&previewSel.idx!=null){
+  const el=$('scene-'+previewSel.idx);if(el)el.classList.add('pgm');}
+}
+$('pgmframe').src='24cast.html';
+setInterval(()=>{ /* keep program monitor muted; it is a monitor, not speakers */
+ try{const d=$('pgmframe').contentDocument;
+  if(d)d.querySelectorAll('video').forEach(v=>{v.muted=true;});}catch(e){}
+},1500);
+/* ---- token / GitHub ---- */
 function status(m){$('status').textContent=m;}
 function token(){return localStorage.getItem('cb_control_token')||'';}
 function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a token first.');return;}
  localStorage.setItem('cb_control_token',t);$('token').value='';tokState();status('Token saved in this browser only.');}
 function forgetToken(){localStorage.removeItem('cb_control_token');tokState();status('Token forgotten on this browser.');}
-function tokState(){$('tokstate').textContent=token()?'Token saved on this browser.':'No token saved yet — buttons will explain what to do.';}
+function tokState(){const has=!!token();
+ $('tokstate').textContent=has?'Token saved on this browser.':'No token saved yet — TAKE will explain what to do.';
+ $('conndot').className=has?'ok':'';
+ $('conntext').textContent=has?'Token saved':'No token';}
 tokState();
 async function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Accept':'application/vnd.github+json',
  'Authorization':'Bearer '+token(),'X-GitHub-Api-Version':'2022-11-28'},opts.headers||{});
  const r=await fetch(API+path,opts);if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,200));return r.json();}
-async function testToken(){if(!token()){status('No token saved. Paste one above first.');return;}
- try{const j=await gh('control.json');status('Connected. control.json found in the repo. You can send commands.');}
- catch(e){status('Connection test failed: '+e.message+'\nCheck the token is fine-grained, repo gulfxtv/gulfx-ticker, Contents read/write.');}}
+async function testToken(){if(!token()){status('No token saved. Paste one in Connect first.');return;}
+ try{await gh('control.json');$('conndot').className='ok';$('conntext').textContent='Connected';
+  status('Connected. control.json found. TAKE is live.');}
+ catch(e){$('conndot').className='bad';$('conntext').textContent='Connection failed';
+  status('Connection test failed: '+e.message+'\nCheck: fine-grained token, repo gulfxtv/gulfx-ticker, Contents read/write.');}}
 function b64(s){return btoa(unescape(encodeURIComponent(s)));}
 async function readControl(){try{const j=await gh('control.json');
  return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))};}
  catch(e){if(String(e.message).includes('404'))return{sha:null,data:{}};throw e;}}
 async function writeControl(mut,label){
- if(!token()){status('Token needed: paste your GitHub token in section 1, tap Save, then try again. Nothing was sent.');window.scrollTo(0,0);return false;}
+ if(!token()){status('Token needed: Connect dock (bottom right), paste token, Save, then TAKE again. Nothing was sent.');
+  $('connectdock').scrollIntoView({behavior:'smooth'});return false;}
  status('Sending: '+label+' ...');
  try{const cur=await readControl();const d=cur.data||{};mut(d);d.version=1;
   const body={message:'Coast Beacon control: '+label,content:b64(JSON.stringify(d))};
   if(cur.sha)body.sha=cur.sha;
   await gh('control.json',{method:'PUT',body:JSON.stringify(body)});
-  status('Sent: '+label+' at '+new Date().toLocaleTimeString()+'\nWatch the broadcast — it lands in about 30-90 seconds.');return true;}
+  status('Sent: '+label+' at '+new Date().toLocaleTimeString()+' — landing on air in about 30-90 seconds.');
+  return true;}
  catch(e){status('Send failed: '+e.message);return false;}}
+function audioState(){return {volume:+$('vol').value/100,muted:$('mute').checked};}
+function volLabel(){$('volpct').textContent=$('vol').value+'%';
+ $('volmeter').style.height=($('mute').checked?0:$('vol').value)+'%';}
+$('mute').addEventListener('change',volLabel);volLabel();
 function collectState(){const ov={};OVERLAYS.forEach(o=>ov[o[0]]=$('ov-'+o[0]).checked);
  return {overlays:ov,sponsor:$('sponsor').value,breakingText:$('breaktext').value.trim(),
-  tickerText:$('tickertext').value.trim(),
+  tickerText:$('tickertext').value.trim(),audio:audioState(),
   custom:{accent:$('accent').value,bugCorner:$('bugcorner').value,bugSize:+$('bugsize').value,
    holdSec:Math.max(0,+$('holdsec').value||0)},updated:Date.now()};}
 async function sendState(){const st=collectState();
- await writeControl(d=>{d.state=Object.assign({},d.state,st);},'overlays/customization');}
-async function sendCmd(cmd,label){cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
- await writeControl(d=>{d.command=cmd;},label||cmd.type);}
-function cutScene(scene,airport,label){sendCmd({type:'cut',scene:scene,airport:airport||null},'cut to '+label);}
-async function toggleHold(){hold=!hold;$('holdbtn').classList.toggle('on',hold);
- $('holdbtn').innerHTML=hold?'&#9654; Release hold':'&#10073;&#10073; Hold current scene';
- await sendCmd({type:hold?'hold':'release'},hold?'hold current scene':'release hold');}
+ await writeControl(d=>{d.state=Object.assign({},d.state,st);},'sources/settings');}
+async function sendCmd(cmd,label){
+ cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
+ const ok=await writeControl(d=>{d.command=cmd;},label||cmd.type);
+ if(ok&&(cmd.type==='cut'||cmd.type==='video')){
+  pendingCmd={id:cmd.id,label:label,since:Date.now()};
+  const L=$('landing');L.style.display='block';
+  L.textContent='TAKE sent: '+label+' — landing on air in about 30-90s…';
+ }
+ return ok;}
+/* confirm landing by polling published control.json */
+setInterval(async()=>{
+ if(!pendingCmd)return;
+ try{const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
+  if(j&&j.command&&Number(j.command.id)===pendingCmd.id){
+   $('landing').textContent='On air command confirmed: '+pendingCmd.label+' (channel applies within ~10s).';
+   markLive(pendingCmd.label.replace(/^(take|cut) to /i,''));
+   pendingCmd=null;
+   setTimeout(()=>$('landing').style.display='none',6000);
+  }else if(Date.now()-pendingCmd.since>180000){
+   $('landing').textContent='Still not confirmed after 3 minutes — check token/connection, then TAKE again.';
+   pendingCmd=null;
+  }}catch(e){}
+},8000);
+/* ---- TAKE / CUT / hold / resume ---- */
+async function take(force){
+ if(!previewSel){status('Load something in Preview first: click a scene or video.');return;}
+ const tr=force||$('transition').value;
+ const sel=previewSel;
+ if(sel.kind==='video'){
+  await sendCmd({type:'video',video:sel.path,loop:$('loop').checked,transition:tr,
+   volume:+$('vol').value/100,muted:$('mute').checked},'take video '+sel.label);
+ }else{
+  await sendCmd({type:'cut',scene:sel.scene,airport:sel.airport||null,transition:tr},
+   'take to '+sel.label);
+ }
+}
+async function resumeRotation(){hold=false;syncHold();
+ await sendCmd({type:'resume'},'resume rotation');
+ $('pgmname').textContent='Rotation';}
+function syncHold(){$('holdbtn').classList.toggle('on',hold);
+ $('holdbtn').innerHTML=hold?'&#9654; Release Hold':'&#10073;&#10073; Hold Live';}
+async function toggleHold(){hold=!hold;syncHold();
+ await sendCmd({type:hold?'hold':'release'},hold?'hold live scene':'release hold');}
+/* ---- lower third ---- */
 function ltPreview(){$('ltprevbox').className='lt '+$('ltstyle').value;
  $('ltprevbox').style.setProperty('--acc',$('accent').value);
  $('ltprevname').textContent=$('ltname').value||'Name';
@@ -170,10 +434,15 @@ async function showLT(){const lt={name:$('ltname').value.trim(),title:$('lttitle
 async function hideLT(){await writeControl(d=>{d.state=d.state||{};
  d.state.lowerThird=Object.assign({},d.state.lowerThird,{visible:false});d.state.updated=Date.now();},
  'hide lower third');}
-async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);
- $('breaktext').value='';$('tickertext').value='';$('accent').value='#f5b921';$('holdsec').value=0;ltPreview();
- await writeControl(d=>{d.state={overlays:{},lowerThird:{visible:false},custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},updated:Date.now()};
-  d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset to defaults + resume rotation');}
+async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);eyeSync();
+ $('breaktext').value='';$('tickertext').value='';$('accent').value='#f5b921';$('holdsec').value=0;
+ $('vol').value=100;$('mute').checked=false;volLabel();ltPreview();
+ await writeControl(d=>{d.state={overlays:{},lowerThird:{visible:false},
+   audio:{volume:1,muted:false},
+   custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},updated:Date.now()};
+  d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');
+ $('pgmname').textContent='Rotation';}
+/* ---- videos ---- */
 const KNOWN=[
  ['Coast Beacon Opening','coast-beacon-opening-v1.mp4'],
  ['Morning Coast Check','coastcheck-morning.mp4'],['Evening Coast Check','coastcheck-evening.mp4'],
@@ -188,16 +457,28 @@ async function loadVideos(){const box=$('videos');let extra=[];
    extra=list.filter(f=>/\.mp4$/i.test(f.name)&&!KNOWN.some(k=>k[1]==='video/'+f.name))
      .map(f=>[f.name,'video/'+f.name]);}catch(e){}}
  const all=KNOWN.concat(extra);
- box.innerHTML=all.map(v=>'<div class="vid"><b>'+v[0]+'</b>'+
-  '<button onclick="playVideo(\''+v[1]+'\',\''+v[0].replace(/'/g,'')+'\')">&#9654; Play now</button></div>').join('')+
-  '<p class="note">Coast Moments / opening appear once their files finish publishing to the repo; if Play does nothing on air, the file is not live yet.</p>';}
+ box.innerHTML='';
+ all.forEach(v=>{
+  const row=document.createElement('div');row.className='vid';
+  const b=document.createElement('b');b.textContent=v[0];row.appendChild(b);
+  const pv=document.createElement('button');pv.textContent='Preview';
+  pv.onclick=()=>setPreview({kind:'video',path:v[1],label:v[0],el:row});
+  const tk=document.createElement('button');tk.textContent='TAKE';tk.className='big';
+  tk.onclick=()=>{setPreview({kind:'video',path:v[1],label:v[0],el:row});take();};
+  row.appendChild(pv);row.appendChild(tk);
+  row.ondblclick=()=>{setPreview({kind:'video',path:v[1],label:v[0],el:row});take();};
+  box.appendChild(row);
+ });
+ const note=document.createElement('p');note.className='note';
+ note.textContent='Coast Moments / opening play once their files finish publishing; if TAKE does nothing on air, the file is not live yet.';
+ box.appendChild(note);}
 loadVideos();
-function playVideo(path,label){sendCmd({type:'video',video:path,loop:$('loop').checked},'play video '+label);}
 async function uploadVideo(){const f=$('upfile').files[0];
  if(!f){status('Pick an MP4 file first.');return;}
- if(!token()){status('Token needed to upload: section 1 first.');window.scrollTo(0,0);return;}
+ if(!token()){status('Token needed to upload: Connect dock first.');
+  $('connectdock').scrollIntoView({behavior:'smooth'});return;}
  const mb=f.size/1048576;
- if(mb>90){status('Refused: '+mb.toFixed(1)+' MB is too big. Compress it under 25 MB if you can.');return;}
+ if(mb>90){status('Refused: '+mb.toFixed(1)+' MB is too big. Compress under 25 MB if you can.');return;}
  if(mb>25&&!confirm(mb.toFixed(1)+' MB is large and will publish slowly. Upload anyway?'))return;
  const name='video/'+f.name.replace(/[^A-Za-z0-9._-]/g,'-');
  status('Uploading '+name+' ('+mb.toFixed(1)+' MB)... keep this page open.');
@@ -209,7 +490,218 @@ async function uploadVideo(){const f=$('upfile').files[0];
   try{sha=(await gh(name)).sha;}catch(e){}
   const body={message:'Coast Beacon control upload: '+name,content:btoa(bin)};if(sha)body.sha=sha;
   await gh(name,{method:'PUT',body:JSON.stringify(body)});prog.value=100;
-  status('Uploaded '+name+'. It appears in the list after Pages publishes (~1 min), then tap Play now.');
+  status('Uploaded '+name+'. It joins Media after Pages publishes (~1 min).');
   setTimeout(loadVideos,3000);}
  catch(e){status('Upload failed: '+e.message);}finally{setTimeout(()=>prog.style.display='none',2000);}}
+/* ---- input thumbnail grid (Livestream Studio style) ---- */
+const INPUTS=[
+ ['Flight Deck GPT','scene-flightdeck','KGPT',1],['Flight Deck MSY','scene-flightdeck','KMSY',1],
+ ['Radar','scene-radar',null,1],['Congress','scene-congress',null,1],
+ ['Traffic','scene-traffic'],['Flights Board','scene-flights'],['NASA','scene-nasa'],
+ ['NOAA','scene-noaa'],['Forecast','scene-forecast'],['Sponsors','scene-sponsor']];
+$('inputgrid').innerHTML='';
+INPUTS.forEach((inp,i)=>{
+ const b=document.createElement('button');b.className='inputtile';b.id='input-'+i;
+ const th=document.createElement('div');th.className='thumb';
+ if(inp[3]){const f=document.createElement('iframe');
+  f.src='24cast.html?preview='+inp[1]+(inp[2]?'&airport='+inp[2]:'');
+  f.title=inp[0];th.appendChild(f);
+  requestAnimationFrame(()=>{const w=th.clientWidth||150;f.style.transform='scale('+(w/1400)+')';});
+ }else{const d=document.createElement('div');d.className='tilelabel';d.textContent=inp[0].toUpperCase();th.appendChild(d);}
+ const cap=document.createElement('div');cap.className='cap';
+ cap.innerHTML='<span>'+inp[0]+'</span><span style="color:var(--dim)">IN '+(i+1)+'</span>';
+ b.appendChild(th);b.appendChild(cap);
+ const sel=()=>({kind:'scene',scene:inp[1],airport:inp[2]||null,label:inp[0],idx:null});
+ b.onclick=()=>setPreview(sel());
+ b.ondblclick=()=>{setPreview(sel());take();};
+ $('inputgrid').appendChild(b);
+});
+/* keep status bar + input borders in sync */
+const _setPreview=setPreview;
+setPreview=function(sel){_setPreview(sel);
+ $('ss-pvw').textContent='PREVIEW: '+sel.label;
+ document.querySelectorAll('.inputtile').forEach((el,i)=>{
+  el.classList.toggle('pvw',sel.kind==='scene'&&INPUTS[i][1]===sel.scene&&(INPUTS[i][2]||null)===(sel.airport||null));});
+ if(typeof drawDeck==='function')drawDeck();
+};
+const _markLive=markLive;
+markLive=function(label){_markLive(label);
+ $('ss-live').textContent='PROGRAM: '+label;
+ document.querySelectorAll('.inputtile').forEach(el=>el.classList.remove('pgm'));
+ if(previewSel&&previewSel.kind==='scene')INPUTS.forEach((inp,i)=>{
+  if(inp[1]===previewSel.scene&&(inp[2]||null)===(previewSel.airport||null))
+   $('input-'+i).classList.add('pgm');});
+ if(typeof drawDeck==='function')drawDeck();
+};
+/* ---- audio cues ---- */
+const CUES=[['Sting','cues/cue-sting.mp3'],['Alert','cues/cue-alert.mp3'],
+ ['Applause','cues/cue-applause.mp3'],['Drumroll','cues/cue-drumroll.mp3'],
+ ['Air Horn','cues/cue-horn.mp3'],['Whoosh','cues/cue-whoosh.mp3']];
+let localCue=null;
+$('cuegrid').innerHTML='';
+CUES.forEach(c=>{const b=document.createElement('button');b.className='cuebtn';
+ b.textContent='▶ '+c[0];b.onclick=()=>fireCue(c[0],c[1]);$('cuegrid').appendChild(b);});
+async function fireCue(label,file){
+ try{if(localCue)localCue.pause();localCue=new Audio(file);
+  localCue.volume=+$('cuevol').value/100;localCue.play().catch(()=>{});}catch(e){}
+ await writeControl(d=>{d.state=d.state||{};
+  d.state.cue={file:file,at:Date.now(),volume:+$('cuevol').value/100};
+  d.state.updated=Date.now();},'cue '+label);
+}
+async function stopCue(){
+ try{if(localCue)localCue.pause();}catch(e){}
+ await writeControl(d=>{d.state=d.state||{};
+  d.state.cue={stop:true,at:Date.now()};d.state.updated=Date.now();},'stop cue');
+}
+/* ---- keyboard hotkeys ---- */
+const HOTSCENES=[1,2,3,10,15,19,20,17,26];
+document.addEventListener('keydown',e=>{
+ const t=(e.target&&e.target.tagName)||'';
+ if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+ const k=e.key.toLowerCase();
+ if(k>='1'&&k<='9'){const i=HOTSCENES[+k-1];if(i!=null&&SCENES[i])previewScene(i);}
+ else if(k==='t'||k==='enter')take();
+ else if(k==='c')take('cut');
+ else if(k==='r')resumeRotation();
+ else if(k==='h')toggleHold();
+ else if(k==='l')showLT();
+ else if(k==='q')fireCue(CUES[0][0],CUES[0][1]);
+ else if(k==='w')fireCue(CUES[1][0],CUES[1][1]);
+ else if(k==='e')fireCue(CUES[4][0],CUES[4][1]);
+ else if(k===' '){e.preventDefault();stopCue();}
+});
+/* ---- Elgato Stream Deck (WebHID) ----
+   Protocol per Elgato HID docs / community implementations:
+   MK.2 (0x0080, 15 keys, 72px JPEG) + XL (0x006c, 32, 96px JPEG):
+     image = output report 2, header [7,key,last,lenLE16,pageLE16,0]
+   Mini (0x0063, 6, 80px BMP) + Original (0x0060, 15, 72px BMP):
+     image = output report 2, 16-byte header, BMP chunks
+   Input: report 1, key states after a small header (offset varies).
+   NOT tested on physical hardware — mocked-HID tested only. */
+const DECK_MODELS={0x0063:{name:'Stream Deck Mini',keys:6,cols:3,size:80,fmt:'bmp'},
+ 0x0060:{name:'Stream Deck',keys:15,cols:5,size:72,fmt:'bmp'},
+ 0x0080:{name:'Stream Deck MK.2',keys:15,cols:5,size:72,fmt:'jpeg'},
+ 0x006c:{name:'Stream Deck XL',keys:32,cols:8,size:96,fmt:'jpeg'},
+ 0x00a5:{name:'Stream Deck MK.2',keys:15,cols:5,size:72,fmt:'jpeg'}};
+let deck=null,deckModel=null,deckPageIdx=0,deckPrev=[];
+function deckActions(page){
+ const sc=(label,idx)=>({label,run:()=>previewScene(idx),
+  state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
+ if(page===0)return[sc('GPT',1),sc('MSY',2),sc('PNS',3),sc('Radar',10),sc('Traffic',15),
+  sc('Congress',19),sc('NASA',20),{label:'TAKE',run:()=>take(),bg:'#a02020'},
+  {label:'CUT',run:()=>take('cut')},{label:'Resume',run:()=>resumeRotation()},
+  {label:'Hold',run:()=>toggleHold()},{label:'GFX >',run:()=>deckPage(1)},
+  {label:'Cues >',run:()=>deckPage(2)}];
+ if(page===1)return[
+  {label:'Logo',run:()=>toggleEye('logo')},{label:'LIVE',run:()=>toggleEye('live')},
+  {label:'Lower 3rd',run:()=>showLT()},{label:'Hide LT',run:()=>hideLT()},
+  {label:'Breaking',run:()=>toggleEye('breaking')},{label:'Sponsor',run:()=>toggleEye('sponsor')},
+  {label:'Ticker',run:()=>toggleEye('ticker')},{label:'QR',run:()=>toggleEye('qr')},
+  {label:'Clock',run:()=>toggleEye('clock')},{label:'< Scenes',run:()=>deckPage(0)},
+  {label:'Cues >',run:()=>deckPage(2)}];
+ return CUES.map(c=>({label:c[0],run:()=>fireCue(c[0],c[1])}))
+  .concat([{label:'Stop Cue',run:()=>stopCue()},
+   {label:'Vol +',run:()=>{$('cuevol').value=Math.min(100,+$('cuevol').value+10);}},
+   {label:'Vol -',run:()=>{$('cuevol').value=Math.max(0,+$('cuevol').value-10);}},
+   {label:'< Scenes',run:()=>deckPage(0)},{label:'GFX >',run:()=>deckPage(1)}]);
+}
+function deckPage(p){deckPageIdx=p;drawDeck();}
+function renderDeckGrid(){
+ const model=deckModel||{keys:15,cols:5};
+ const acts=deckActions(deckPageIdx);
+ const grid=$('sdkeys');grid.style.gridTemplateColumns='repeat('+model.cols+',1fr)';
+ grid.innerHTML='';
+ for(let i=0;i<model.keys;i++){const a=acts[i];
+  const b=document.createElement('button');b.className='sdkey '+(a&&a.state?a.state():'');
+  b.textContent=a?a.label:'';if(a)b.onclick=a.run;grid.appendChild(b);}
+}
+function keyImage(label,state,bg,size){
+ const c=document.createElement('canvas');c.width=c.height=size;
+ const x=c.getContext('2d');
+ x.fillStyle=state==='pgm'?'#a02020':state==='pvw'?'#1d7a3a':(bg||'#22262d');
+ x.fillRect(0,0,size,size);
+ x.fillStyle='#fff';x.font='bold '+Math.round(size*0.24)+'px Arial';
+ x.textAlign='center';x.textBaseline='middle';
+ const words=String(label||'').split(' ');let lines=[],line='';
+ words.forEach(w=>{if((line+' '+w).trim().length>8&&line){lines.push(line);line=w;}else line=(line+' '+w).trim();});
+ if(line)lines.push(line);
+ lines.slice(0,3).forEach((l,i)=>x.fillText(l,size/2,size/2+(i-(Math.min(lines.length,3)-1)/2)*size*0.28));
+ return c;
+}
+function jpegPackets(key,bytes){
+ const pkts=[];let page=0,off=0;
+ while(off<bytes.length){const chunk=bytes.subarray(off,off+1016);
+  const last=(off+chunk.length>=bytes.length)?1:0;
+  const pkt=new Uint8Array(8+chunk.length);
+  pkt[0]=7;pkt[1]=key;pkt[2]=last;
+  pkt[3]=chunk.length&0xff;pkt[4]=(chunk.length>>8)&0xff;
+  pkt[5]=page&0xff;pkt[6]=(page>>8)&0xff;pkt[7]=0;
+  pkt.set(chunk,8);pkts.push(pkt);off+=chunk.length;page++;}
+ return pkts;
+}
+function bmpBytes(canvas){
+ const size=canvas.width,x=canvas.getContext('2d');
+ const img=x.getImageData(0,0,size,size).data;
+ const row=size*3,pad=(4-(row%4))%4,imgSize=(row+pad)*size;
+ const buf=new ArrayBuffer(54+imgSize),v=new DataView(buf),u=new Uint8Array(buf);
+ u[0]=0x42;u[1]=0x4d;v.setUint32(2,54+imgSize,true);v.setUint32(10,54,true);
+ v.setUint32(14,40,true);v.setInt32(18,size,true);v.setInt32(22,size,true);
+ v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,imgSize,true);
+ let o=54;
+ for(let yy=size-1;yy>=0;yy--){for(let xx=0;xx<size;xx++){
+   const i=(yy*size+xx)*4;u[o++]=img[i+2];u[o++]=img[i+1];u[o++]=img[i];}
+  o+=pad;}
+ return u;
+}
+function bmpPackets(key,bytes){
+ const pkts=[];let off=0;
+ while(off<bytes.length){const chunk=bytes.subarray(off,off+1008);
+  const pkt=new Uint8Array(16+chunk.length);
+  pkt[0]=2;pkt[1]=1;pkt[5]=key+1;
+  pkt.set(chunk,16);pkts.push(pkt);off+=chunk.length;}
+ return pkts;
+}
+async function drawDeck(){
+ renderDeckGrid();
+ if(!deck||!deckModel)return;
+ const acts=deckActions(deckPageIdx);
+ for(let i=0;i<deckModel.keys;i++){const a=acts[i];
+  const canvas=keyImage(a?a.label:'',a&&a.state?a.state():'',a&&a.bg,deckModel.size);
+  try{
+   if(deckModel.fmt==='jpeg'){
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85));
+    const bytes=new Uint8Array(await blob.arrayBuffer());
+    for(const pkt of jpegPackets(i,bytes))await deck.sendReport(2,pkt);
+   }else{
+    for(const pkt of bmpPackets(i,bmpBytes(canvas)))await deck.sendReport(2,pkt);
+   }
+  }catch(e){/* one bad key must not kill the deck */}
+ }
+}
+async function connectDeck(){
+ if(!navigator.hid){$('deckstate').textContent='WebHID not available in this browser. Use Chrome/Edge on desktop, or the hotkeys.';return;}
+ try{
+  const devices=await navigator.hid.requestDevice({filters:[{vendorId:0x0fd9}]});
+  if(!devices.length){$('deckstate').textContent='No Stream Deck picked.';return;}
+  deck=devices[0];
+  deckModel=DECK_MODELS[deck.productId]||{name:deck.productName||'Stream Deck',keys:15,cols:5,size:72,fmt:'jpeg'};
+  if(!deck.opened)await deck.open();
+  deckPrev=new Array(deckModel.keys).fill(0);
+  deck.addEventListener('inputreport',e=>{
+   const d=new Uint8Array(e.data.buffer);
+   /* states sit after a 1-4 byte header depending on model */
+   const off=Math.max(0,d.length-deckModel.keys);
+   const acts=deckActions(deckPageIdx);
+   for(let i=0;i<deckModel.keys;i++){const v=d[off+i]||0;
+    if(v&&!deckPrev[i]&&acts[i])acts[i].run();
+    deckPrev[i]=v;}
+  });
+  $('deckstate').textContent='Connected: '+deckModel.name+' ('+deckModel.keys+' keys). Page '+(deckPageIdx+1)+' loaded.';
+  drawDeck();
+ }catch(e){$('deckstate').textContent='Connect failed: '+e.message;}
+}
+window.__sdTest={jpegPackets,bmpPackets,bmpBytes,keyImage,deckActions,DECK_MODELS};
+renderDeckGrid();
+/* default preview: Flight Deck GPT */
+previewScene(1);
 </script></body></html>

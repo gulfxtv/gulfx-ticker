@@ -1000,7 +1000,7 @@
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
      muted clip, house tag top-left, lower-third title + source credit */
-  #scene-nasa, #scene-noaa { background:#000; }
+  #scene-nasa, #scene-noaa, #scene-coast { background:#000; }
   .pdvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; z-index:1; }
   .pdshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:64px 40px 30px;
              background:linear-gradient(to top, rgba(2,6,12,.92) 55%, rgba(2,6,12,0)); }
@@ -2271,6 +2271,19 @@
     letter-spacing:2px;font-weight:700;text-shadow:0 1px 4px #000}
   #scene-ctlvideo{background:#000}
   #ctlvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  /* OBS CONTROL preview mode (?preview=<scene>&airport=KGPT or
+     ?preview=video:<file>): ONLY that scene/video, full-frame in the
+     control room Preview monitor — no top bar, rail, crawl, rotation */
+  body.preview #topbar,body.preview #rail,body.preview #crawl{display:none}
+  body.preview #stage{width:1400px;height:896px;background:#000}
+  body.preview #main{height:896px;align-items:center;justify-content:center;background:#000}
+  body.preview #stagebox{flex:none;width:1400px;height:896px}
+  body.preview #ctl-conn{display:none!important}
+  /* control-room transitions (TAKE): fade/slide applied to the scene
+     change the command causes; cut = existing clean cut */
+  body.trans-fade .scene{transition:opacity 1s ease}
+  body.trans-slide .scene{transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.3,1);transform:translateX(90px)}
+  body.trans-slide .scene.on{transform:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -2547,6 +2560,13 @@
         <div class="pdshade"><div class="pdtitle" id="noaatitle">—</div>
           <div class="pdsub" id="noaasub"></div>
           <div class="pdcredit" id="noaacredit">VIDEO: NOAA OCEAN EXPLORATION &bull; PUBLIC DOMAIN</div></div>
+      </div>
+      <div class="scene" id="scene-coast"><!-- Coast Moments: Luke's own footage (Dec 12, 2026) — one clip per pass, natural sound, after NOAA in the videos-first block -->
+        <div class="tag">COAST MOMENTS <b>&bull; GULFX TV</b></div>
+        <video class="pdvid" id="coastvid" playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="coasttitle">—</div>
+          <div class="pdsub" id="coastsub"></div>
+          <div class="pdcredit" id="coastcredit">VIDEO: GULFX TV</div></div>
       </div>
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
@@ -3104,6 +3124,9 @@ const WMO={0:'Clear',1:'Mostly Clear',2:'Partly Cloudy',3:'Overcast',45:'Fog',48
 const ICO={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',61:'🌦️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'🌨️',80:'🌦️',81:'🌧️',82:'🌧️',95:'⛈️',96:'⛈️',99:'⛈️'};
 const ico=c=>ICO[c]||'🌡️';
 const $=id=>document.getElementById(id);
+const PREVIEW_Q=new URLSearchParams(location.search);
+const PREVIEW=PREVIEW_Q.get('preview')||'';
+if(PREVIEW) document.body.classList.add('preview');
 /* ===== Dec 10 night audit: shared helpers + gate state =====
    Channel blocklist (Luke): Scarlet Pearl and Raising Cane's are OFF
    Coast Beacon — every venue-bearing loader checks this, including
@@ -3380,7 +3403,7 @@ function fit(){ /* UNIFORM scale (Luke, Dec 9): the stage scales by
    centered. The old code scaled X and Y independently, which
    squished/bunched the whole board on phone-sized viewports. At
    1920\u00D71080 the factor is exactly 1: TV rendering unchanged. */
-  const s=Math.min(innerWidth/1920, innerHeight/1080);
+  const s=(typeof PREVIEW!=='undefined'&&PREVIEW)?Math.min(innerWidth/1400,innerHeight/896):Math.min(innerWidth/1920, innerHeight/1080);
   $('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize',fit); fit();
 /* clock */
@@ -3402,7 +3425,7 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-nasa','scene-noaa','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3898,6 +3921,7 @@ function pnTry(){
   alertAlt=false; /* a warning may pre-empt again after this scene's hold */
 }
 async function pnPoll(){
+  if(PREVIEW) return;
   try{
     const j=await (await fetch('playnow.json?t='+Date.now(),{cache:'no-store'})).json();
     const at=Number(j&&j.at), scene=String((j&&j.scene)||'');
@@ -3924,7 +3948,7 @@ setInterval(pnTry,2000); /* queued jump lands as soon as a lock/warning clears *
    and videos (queue 5min, then drop) — same rule as playnow, which
    keeps working untouched. Missing/stale control.json = normal
    rotation, no overlays forced. ===== */
-let ctlHold=false, ctlHoldSec=0, ctlVidHoldMs=30000, ctlStateAt=0, ctlCmdSeen=0, ctlPending=null, ctlWxAt=0;
+let ctlHold=false, ctlHoldSec=0, ctlVidHoldMs=30000, ctlStateAt=0, ctlCmdSeen=0, ctlPending=null, ctlWxAt=0, ctlCueAt=0, ctlCueAudio=null;
 try{ ctlCmdSeen=parseInt(localStorage.getItem('cc24_ctl_cmd')||'0',10)||0; }catch(e){}
 const CTL_SPONSORS={greenowl:['sponsor-greenowl.jpg','GREEN OWL SERVICES PEST CONTROL'],
  sound228:['sponsor-sound228.jpg','THE SOUND 228'],burgerbar:['sponsor-burgerbar.jpg','THE BURGER BAR'],
@@ -3943,6 +3967,16 @@ function ctlApplyState(st){
   const acc=/^#[0-9a-f]{6}$/i.test(cu.accent||'')?cu.accent:'#f5b921';
   document.getElementById('ctloverlay').style.setProperty('--ctlacc',acc);
   ctlHoldSec=Math.max(0,Math.min(300,Number(cu.holdSec)||0));
+  const cue=st.cue||{};
+  if(cue.at&&cue.at>ctlCueAt){ ctlCueAt=cue.at;
+    if(cue.stop){ if(ctlCueAudio){ctlCueAudio.pause();ctlCueAudio.currentTime=0;} }
+    else if(cue.file){ if(ctlCueAudio)ctlCueAudio.pause();
+      ctlCueAudio=new Audio(cue.file);
+      ctlCueAudio.volume=Math.max(0,Math.min(1,Number(cue.volume==null?0.9:cue.volume)));
+      const cp=ctlCueAudio.play(); if(cp&&cp.catch)cp.catch(()=>{}); } }
+  const au=st.audio||{}, cv=$('ctlvid');
+  if(cv){ if(typeof au.volume==='number') cv.volume=Math.max(0,Math.min(1,au.volume));
+    if(typeof au.muted==='boolean') cv.muted=au.muted; }
   const corner=['tl','tr','bl','br'].indexOf(cu.bugCorner)>=0?cu.bugCorner:'tr';
   const size=Math.max(50,Math.min(180,Number(cu.bugSize)||100));
   let stack=0;
@@ -3997,7 +4031,9 @@ setInterval(()=>{ const c=$('ctl-clock');
 },1000);
 function ctlPlayVideo(cmd){
   const v=$('ctlvid'); if(!v||!cmd.video) return;
-  v.loop=!!cmd.loop; v.muted=false; v.volume=1;
+  v.loop=!!cmd.loop;
+  v.muted=cmd.muted===true;
+  v.volume=(typeof cmd.volume==='number')?Math.max(0,Math.min(1,cmd.volume)):1;
   ctlVidHoldMs=cmd.loop?3600000:180000;
   v.onloadedmetadata=()=>{ if(!cmd.loop&&isFinite(v.duration))
     ctlVidHoldMs=Math.min(600000,Math.max(5000,v.duration*1000+800)); };
@@ -4016,6 +4052,9 @@ function ctlTry(){
   try{ if(severeMode&&severeAlerts.length&&
     ($('scene-alert').classList.contains('on')||!alertAlt)) return; }catch(e){}
   const cmd=ctlPending; ctlPending=null;
+  const tr=['fade','slide'].indexOf(cmd.transition)>=0?cmd.transition:'';
+  if(tr){ document.body.classList.add('trans-'+tr);
+    setTimeout(()=>document.body.classList.remove('trans-'+tr),1400); }
   if(cmd.type==='video'){ ctlPlayVideo(cmd); }
   else if(cmd.type==='cut'&&cmd.scene){
     if(cmd.scene==='scene-flightdeck'&&cmd.airport){
@@ -4027,6 +4066,7 @@ function ctlTry(){
   alertAlt=false;
 }
 async function ctlPoll(){
+  if(PREVIEW) return;
   try{
     const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
     if(j&&j.state&&Number(j.state.updated)>ctlStateAt){
@@ -4048,6 +4088,24 @@ async function ctlPoll(){
 setTimeout(ctlPoll,3000);
 setInterval(ctlPoll,10000);
 setInterval(ctlTry,2000);
+/* preview-monitor init: hold the requested scene/video forever */
+if(PREVIEW){
+  setTimeout(()=>{
+    if(PREVIEW.indexOf('video:')===0){
+      const v=$('ctlvid'); v.muted=true; v.loop=true;
+      v.src=PREVIEW.slice(6); showScene('scene-ctlvideo');
+      const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
+    }else{
+      const apt=(PREVIEW_Q.get('airport')||'').toUpperCase();
+      if(PREVIEW==='scene-flightdeck'&&apt){
+        const ai=FD_AIRPORTS.indexOf(apt);
+        if(ai>=0) fdIdx=ai;
+      }
+      showScene(PREVIEW);
+    }
+    holdUntil=Date.now()+86400000;
+  },600);
+}
 
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
@@ -4119,8 +4177,9 @@ function showScene(id, idx){
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
   const _nv=$('nasavid'); if(_nv && id!=='scene-nasa') _nv.pause();
   const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
+  const _cv=$('coastvid'); if(_cv && id!=='scene-coast') _cv.pause();
   const _tv=$('ntvvid'); if(_tv && id!=='scene-nasatv') _tv.pause();
-  const _cv=$('ctlvid'); if(_cv && id!=='scene-ctlvideo') _cv.pause();
+  const _ctv=$('ctlvid'); if(_ctv && id!=='scene-ctlvideo') _ctv.pause();
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-futurecast') fcEnter();
   if(id==='scene-spcoutlook'){ playEnter('scene-spcoutlook'); renderSpOutlook(); }
@@ -4191,6 +4250,7 @@ function showScene(id, idx){
   if(id==='scene-meetings') meetingsEnter(); else meetingsLeave();
   if(id==='scene-nasa') pdEnter('nasa');
   if(id==='scene-noaa') pdEnter('noaa');
+  if(id==='scene-coast') pdEnter('coast');
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -4225,7 +4285,7 @@ function showScene(id, idx){
   else if(id==='scene-lunch') holdUntil=Date.now()+Math.max(13000, lunchPageCount*6500); /* 6.5s a page, 13s floor — a 9th district earns its own page time */
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
-  else if(id==='scene-nasa' || id==='scene-noaa') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
+  else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-nasatv') holdUntil=Date.now()+ntvHoldMs; /* 90s bounded visit — NASA TV never ends, so an unbounded lock would swallow the channel; Congress still preempts it */
   else if(id==='scene-isslive') holdUntil=Date.now()+issHoldMs; /* 90s bounded visit, same reason */
   else if(id==='scene-livegov') holdUntil=Date.now()+govHoldMs; /* status card 13s; a LIVE gov feed has no clock at all — govLock holds it until the stream ends */
@@ -4258,7 +4318,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-hourly':()=>hourlyOk && Date.now()-hourlyAt<2*36e5, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
-  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-congress':()=>congressOk(),
+  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-congress':()=>congressOk(),
   'scene-nasatv':()=>lfOk() && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live),
   'scene-isslive':()=>lfOk() && !!(livefeedsData&&livefeedsData.iss&&livefeedsData.iss.live),
   'scene-livegov':()=>lfOk() && !!govLiveFeed(),
@@ -4281,6 +4341,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-watertemp':()=>watertempOk, 'scene-drought':()=>droughtOk, 'scene-flu':()=>fluOk,
   'scene-quakespace':()=>quakespaceOk, 'scene-meetings':()=>meetingsOk && mtgUpcoming().length>0 };
 setInterval(()=>{
+  if(PREVIEW) return; /* preview monitor: scene holds, no rotation/preempt */
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
   if(cngLockTick()) return; /* CONGRESS LIVE-LOCK (Luke, Dec 11, 2026): a live floor keeps the channel until it ends; only a Coast warning breaks in, then straight back */
   if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
@@ -8627,8 +8688,19 @@ const PD_CLIPS={
   {f:'video/noaa-wreck.mp4', d:40, t:'A Shipwreck on the Gulf Floor',
    s:'A square-rigged merchant ship, likely built after 1830, resting in the deep Gulf — 2017 expedition', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'},
   {f:'video/noaa-goose.mp4', d:40, t:'Goosefish Takes a Look',
-   s:'Usually they lie in wait — this one turned to check out the submersible first. Gulf of Mexico, December 2017', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'}]};
-let pdOk={nasa:true, noaa:true}, pdHoldMs=40000;
+   s:'Usually they lie in wait — this one turned to check out the submersible first. Gulf of Mexico, December 2017', c:'VIDEO: NOAA OCEAN EXPLORATION \u2022 PUBLIC DOMAIN'}],
+ coast:[
+  {f:'video/luke-coast-01.mp4', d:29, t:'Classic Cars on the Coast', s:'Cruisin\u2019 season chrome, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-02.mp4', d:13, t:'Hoods Up', s:'Classic trucks showing off under the oaks', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-03.mp4', d:15, t:'The Coast from Above', s:'Helicopter view over the water', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-04.mp4', d:14, t:'Car Show Crowd', s:'Folks out enjoying the classics', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-05.mp4', d:14, t:'Freight at Sunset', s:'A train rolls along the Coast at golden hour', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-06.mp4', d:61, t:'The Ball Drop', s:'A Coast crowd rings it in under the lights', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-07.mp4', d:13, t:'Marching Down Main Street', s:'The band brings the parade to life', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-08.mp4', d:38, t:'Parade Day', s:'Crowds line the street for the bands', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-09.mp4', d:85, t:'Cockpit View', s:'Up and away over the Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/luke-coast-10.mp4', d:101, t:'Fireworks over the Water', s:'The Coast lights up the night sky', c:'VIDEO: GULFX TV'}]};
+let pdOk={nasa:true, noaa:true, coast:true}, pdHoldMs=40000;
 function pdEnter(k){
   const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v||!clips.length) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
@@ -8641,9 +8713,9 @@ function pdEnter(k){
   v.onerror=bail;
   if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
   try{ v.currentTime=0; }catch(e){}
-  v.muted=true;
+  v.muted=(k!=='coast'); if(k==='coast') v.volume=0.85;
   v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+900); };
-  const pr=v.play(); if(pr) pr.catch(()=>{});
+  const pr=v.play(); if(pr) pr.catch(()=>{ if(k==='coast' && !v.muted){ v.muted=true; const p2=v.play(); if(p2) p2.catch(()=>{}); } });
   /* stall guard: still at frame zero 12s in means the file never came
      (12, not 7 — a cold GitHub Pages fetch through a slow link can
      legitimately take a few seconds to first frame) */
@@ -8655,7 +8727,7 @@ function pdEnter(k){
 /* prime both players at page load with the clip their cursor is on, so
    the first visit in the rotation starts on a warm cache, not a cold
    fetch (verified need: cold live loads can take >5s to first frame) */
-(function(){ ['nasa','noaa'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
+(function(){ ['nasa','noaa','coast'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
   i=((i%clips.length)+clips.length)%clips.length; v.src=clips[i].f; v.load(); }); })();
 /* =====================================================================
