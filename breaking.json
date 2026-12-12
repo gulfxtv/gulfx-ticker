@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T04:46:50.278767+00:00",
+ "updated": "2026-12-12T05:16:20.740060+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,35 +10,45 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 15 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 24 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Gautier\u2019s Devon Garrett signs with Pearl River Community college",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T05:02:50+00:00",
+   "summary": "One of 6A\u2019s top receivers is set to continue catching passes in the Magnolia state.",
+   "url": "https://www.wlox.com/2026/12/12/gautiers-devon-garrett-signs-with-pearl-river-community-college/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "East Biloxi development to bring hotel, condo units and waterpark",
    "source": "WLOX",
@@ -330,46 +340,6 @@
    "marked": false
   },
   {
-   "title": "200-feet of AT&T copper wire stolen in Adams County",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T23:12:17+00:00",
-   "summary": "ADAMS COUNTY, Miss. (WJTV) - The Adams County Sheriff's Office is working to identify and locate the individual(s) responsible for the theft of 200-feet of copper wire belonging to AT&T in the Cloverdale community. Deputies responded to the theft on Cloverdale Road around 9:45 a.",
-   "url": "https://www.wjtv.com/news/local-news/200-feet-of-att-copper-wire-stolen-in-adams-county/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T23:00:34+00:00",
-   "summary": "By COLLIN BINKLEY and DARLENE SUPERVILLE WASHINGTON (AP) \u2014 President Donald Trump said Russian President Vladimir Putin agreed to a pair of holiday ceasefires in Ukraine and completed arrangements for a prisoner exchange during a Friday phone call between the leaders. Putin separ",
-   "url": "https://www.wxxv25.com/trump-says-putin-agreed-to-2-holiday-ceasefires-with-ukraine-and-finalized-a-prisoner-exchange/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Movers and Shakers Social Club gives back through annual toy giveaway",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-11T23:00:17+00:00",
-   "summary": "The spirit of giving is alive and well this holiday season as the Movers and Shakers Social Club continues its tradition of giving back through its annual toy giveaway. Joining us in studio with more is Lawanda Jones. The giveaway takes place Saturday, December 12 from 1 to 3 p.m",
-   "url": "https://www.wxxv25.com/movers-and-shakers-social-club-gives-back-through-annual-toy-giveaway/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi college board approves new funding formula for public universities",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-11T22:51:18+00:00",
-   "summary": "A new funding formula for Mississippi's public universities will tie state money to graduation rates, student retention and workforce outcomes.",
-   "url": "https://mississippitoday.org/2026/12/11/mississippi-college-board-approves-funding-formula/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Supreme Court halts order reinstating deportation protections for some",
    "source": "CBS News",
    "scope": "national",
@@ -606,36 +576,6 @@
    "published": "2026-12-11T23:30:00+00:00",
    "summary": "1 killed in Milwaukee Islamic center attack; Senate expected to pass government funding bill.",
    "url": "https://www.cbsnews.com/video/121126-cbs-evening-news/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What we know about the Milwaukee Islamic center shooting",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T22:58:23+00:00",
-   "summary": "At least two people \u2014 including the suspected shooter \u2014 are dead after a shooting at the Islamic Da'wa Center in Milwaukee, Wisc., according to local law enforcement.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6076311/two-people-dead-including-suspect-in-shooting-at-a-milwaukee-mosque",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "For nine days, millions of Americans have been locked out of their retirement accounts",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-11T22:58:14+00:00",
-   "summary": "Principal Financial Group hasn't revealed the details behind the outage \u2014 and that's led to some criticism.",
-   "url": "https://www.npr.org/2026/12/11/nx-s1-6076340/principal-retirement-accounts-outage",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gunman in Milwaukee Islamic center shooting is dead, wore white supremacist symbols, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T22:58:00+00:00",
-   "summary": "The gunman in the Milwaukee Islamic center shooting has died, police say. He was wearing white supremacist symbols. CBS News' Anna Schecter reports.",
-   "url": "https://www.cbsnews.com/video/watch-authorities-hold-press-conference-on-milwaukee-islamic-center-shooting/",
    "breaking": false,
    "marked": false
   }
