@@ -3821,6 +3821,50 @@ function flightdeckEnter(){
   fdIdx=(fdIdx+1)%FD_AIRPORTS.length;
   try{ localStorage.setItem('cc24_fd_idx',String(fdIdx)); }catch(e){}
 }
+/* PLAY-NOW trigger (Luke, Dec 12, 2026, 4:32 AM: "Go ahead and play
+   it on the broadcast"): playnow.json {"scene":"scene-flightdeck",
+   "airport":"KGPT","at":<epoch seconds>} is polled every 15s. A
+   trigger newer than the last one seen (persisted in localStorage)
+   jumps the rotation to that scene at once. Severe-weather warning
+   break-in and Congress/gov live-lock outrank it: the jump queues
+   until the warning has aired / the lock releases, and is dropped
+   if it waits more than 5 minutes. Triggers older than 10 minutes
+   are ignored (one-shot, not a standing order). */
+let pnSeen=0, pnPending=null;
+try{ pnSeen=parseInt(localStorage.getItem('cc24_playnow_at')||'0',10)||0; }catch(e){}
+function pnLocked(){ try{ return !!(cngLock||govLock); }catch(e){ return false; } }
+function pnTry(){
+  if(!pnPending) return;
+  if(Date.now()-pnPending.at*1000>5*60000){ pnPending=null; return; } /* waited too long behind a lock/warning — drop it */
+  if(pnLocked()) return; /* live floor/gov feed keeps the channel; queue */
+  try{ if(severeMode && severeAlerts.length &&
+    ($('scene-alert').classList.contains('on') || !alertAlt)) return; }catch(e){}
+  /* warning on air finishes, or airs first if it is due — then we jump */
+  const pn=pnPending; pnPending=null;
+  if(pn.scene==='scene-flightdeck' && pn.airport){
+    const ai=FD_AIRPORTS.indexOf(String(pn.airport).toUpperCase());
+    if(ai>=0){ fdIdx=ai; try{ localStorage.setItem('cc24_fd_idx',String(fdIdx)); }catch(e){} }
+  }
+  const ri=rotScenes.indexOf(pn.scene);
+  showScene(pn.scene, ri>=0?ri:undefined);
+  alertAlt=false; /* a warning may pre-empt again after this scene's hold */
+}
+async function pnPoll(){
+  try{
+    const j=await (await fetch('playnow.json?t='+Date.now(),{cache:'no-store'})).json();
+    const at=Number(j&&j.at), scene=String((j&&j.scene)||'');
+    if(!at || at<=pnSeen) return;
+    pnSeen=at;
+    try{ localStorage.setItem('cc24_playnow_at',String(at)); }catch(e){}
+    if(Date.now()-at*1000>10*60000 || at*1000>Date.now()+60000) return; /* stale/future-dated: seen, not played */
+    if(scenes.indexOf(scene)<0 && CC_SCENES.indexOf(scene)<0) return;
+    pnPending={scene:scene, airport:j.airport||null, at:at};
+    pnTry();
+  }catch(e){}
+}
+setTimeout(pnPoll,2500);
+setInterval(pnPoll,15000);
+setInterval(pnTry,2000); /* queued jump lands as soon as a lock/warning clears */
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
