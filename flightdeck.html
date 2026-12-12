@@ -33,22 +33,37 @@
     background:#08090c;border-left:3px solid #f5b921;
     padding:20px 18px;box-sizing:border-box;
     font-family:"Courier New",ui-monospace,monospace}
-  #board .brow{display:flex;gap:2px;margin-bottom:6px;height:42px}
-  #board .bcell{flex:1;background:linear-gradient(#1d2026,#14161b);
-    border-radius:3px;color:#f2f5f9;font-size:26px;font-weight:700;
-    line-height:42px;text-align:center;position:relative;overflow:hidden}
+  #board .brow{display:flex;gap:2px;margin-bottom:6px;height:42px;
+    perspective:420px}
+  #board .bcell{flex:1;border-radius:3px;color:#f2f5f9;font-size:26px;
+    font-weight:700;text-align:center;position:relative}
+  /* split-flap halves: static top/bottom + two flipping leaves.
+     The leaf falls from the top half, then the bottom leaf swings
+     down into place — the physical Vestaboard roll (Luke, Dec 12). */
+  #board .bhalf{position:absolute;left:0;right:0;height:50%;
+    overflow:hidden;backface-visibility:hidden}
+  #board .bt{top:0;border-radius:3px 3px 0 0;z-index:1;
+    background:linear-gradient(#20232b,#1a1d24)}
+  #board .bb{bottom:0;border-radius:0 0 3px 3px;z-index:1;
+    background:linear-gradient(#15171d,#101218)}
+  #board .bfT{top:0;border-radius:3px 3px 0 0;z-index:2;visibility:hidden;
+    background:linear-gradient(#262a33,#1d2027);
+    transform-origin:50% 100%;box-shadow:0 3px 5px rgba(0,0,0,.55)}
+  #board .bfB{bottom:0;border-radius:0 0 3px 3px;z-index:2;visibility:hidden;
+    background:linear-gradient(#1b1e25,#12141a);
+    transform-origin:50% 0;box-shadow:0 -2px 4px rgba(0,0,0,.5)}
+  #board .bhalf .ch{display:block;height:200%;line-height:42px}
+  #board .bb .ch,#board .bfB .ch{transform:translateY(-50%)}
   #board .bcell::after{content:"";position:absolute;left:0;right:0;top:50%;
-    height:1px;background:rgba(0,0,0,.65)}
+    height:1px;background:rgba(0,0,0,.7);z-index:3}
   #board .brow.gold .bcell{color:#f5b921}
   #board .brow.green .bcell{color:#4ade80}
   #board .brow.red .bcell{color:#f87171}
   #board .brow.dim .bcell{color:#8fa6bd}
   #board .brow.big{height:58px}
-  #board .brow.big .bcell{font-size:38px;line-height:58px}
+  #board .brow.big .bcell{font-size:38px}
+  #board .brow.big .bhalf .ch{line-height:58px}
   #board .bgap{height:14px}
-  @keyframes flap{0%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
-  #board .brow.flip .bcell{animation:flap .45s ease both;
-    animation-delay:calc(var(--i)*22ms)}
 </style>
 </head>
 <body>
@@ -530,26 +545,118 @@ loadDelays(); setInterval(loadDelays,60000);
 const BCOLS=28;
 const boardEl=document.getElementById("board");
 let boardRows=[];
+let boardForce=false; /* pass switch: whole board rolls, even same chars */
+/* Authentic Vestaboard roll (Luke, Dec 12, 2026): every character
+   tile flips FORWARD through the flap sequence — top leaf falls,
+   bottom leaf swings down — one flap at a time, cascading
+   left-to-right/top-to-bottom with mechanical jitter, then settles
+   exactly on the final text. Long trips stride-sample the sequence
+   so a full board settles in ~1-1.5s. No audio (silent rotation). */
+const FLAPS=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\u00b7/.-~+:,'()%=";
+const flapIdx=ch=>{ const i=FLAPS.indexOf(ch); return i<0?0:i; };
+const dispCh=ch=>ch===" "?"\u00a0":ch;
+function makeCell(){
+  const el=document.createElement("span"); el.className="bcell";
+  const mk=cls=>{ const h=document.createElement("span");
+    h.className="bhalf "+cls;
+    const c=document.createElement("span"); c.className="ch";
+    c.textContent="\u00a0"; h.appendChild(c); el.appendChild(h); return c; };
+  return {el,bt:mk("bt"),bb:mk("bb"),bfT:mk("bfT"),bfB:mk("bfB"),
+          ch:" ",target:" ",timer:0,rolling:false,force:false,queue:[]};
+}
+function cellShow(cell,ch){
+  cell.ch=ch;
+  cell.bt.textContent=dispCh(ch); cell.bb.textContent=dispCh(ch);
+}
+function cellPath(cell){
+  /* Plan the roll: forward through the flap sequence, landing
+     EXACTLY on target. Forced (pass-switch) rolls add a full loop
+     when the trip is short so every tile visibly rolls. Long trips
+     stride-sample to at most 12 visible flaps. */
+  const from=flapIdx(cell.ch), to=flapIdx(cell.target);
+  let dist=(to-from+FLAPS.length)%FLAPS.length;
+  if(cell.force&&dist<10) dist+=FLAPS.length;
+  if(dist===0){ cell.queue=[]; return; }
+  const steps=Math.min(dist,12), q=[];
+  for(let i=1;i<=steps;i++)
+    q.push(FLAPS[(from+Math.round(i*dist/steps))%FLAPS.length]);
+  q[q.length-1]=cell.target;
+  cell.queue=q;
+}
+function cellStep(cell){
+  if(!cell.queue||!cell.queue.length) cellPath(cell);
+  const next=cell.queue.shift();
+  if(next===undefined){ cell.rolling=false; cell.force=false; return; }
+  const stepMs=42+Math.random()*14; /* 42-56ms per flap */
+  const half=stepMs/2;
+  cell.bt.textContent=dispCh(next);       /* revealed as top leaf falls */
+  cell.bfT.textContent=dispCh(cell.ch);
+  cell.bfB.textContent=dispCh(next);
+  const leafT=cell.bfT.parentElement, leafB=cell.bfB.parentElement;
+  leafT.style.visibility="visible"; leafB.style.visibility="visible";
+  const aT=leafT.animate([{transform:"rotateX(0deg)"},
+                 {transform:"rotateX(-90deg)"}],
+                {duration:half,easing:"cubic-bezier(.55,0,.85,.4)",
+                 fill:"forwards"});
+  const aB=leafB.animate([{transform:"rotateX(90deg)"},
+                 {transform:"rotateX(0deg)"}],
+                {duration:half,delay:half,
+                 easing:"cubic-bezier(.2,.6,.35,1)",fill:"forwards"});
+  cell.timer=setTimeout(()=>{
+    cellShow(cell,next);
+    leafT.style.visibility="hidden"; leafB.style.visibility="hidden";
+    aT.cancel(); aB.cancel();
+    if(cell.queue.length) cellStep(cell);
+    else if(cell.ch!==cell.target){ cellPath(cell); cellStep(cell); }
+    else{ cell.rolling=false; cell.force=false; }
+  },stepMs);
+}
+function cellRoll(cell,ch,delay,force){
+  const changed=cell.target!==ch;
+  cell.target=ch;
+  /* forced roll only where ink is involved — blank tiles stay blank,
+     which also keeps concurrent rolling tiles sane in OBS */
+  if(force&&(ch!==" "||cell.ch!==" ")) cell.force=true;
+  if(cell.rolling){ if(changed) cell.queue=[]; return; }
+  if(cell.ch===ch&&!cell.force) return;
+  cell.rolling=true; cell.queue=[];
+  cell.timer=setTimeout(()=>cellStep(cell),delay);
+}
 function boardSet(rows){
-  /* rows: [text, cls] — rebuild only changed rows, flip them */
-  if(boardRows.length!==rows.length){ boardEl.innerHTML=""; boardRows=[]; }
+  const force=boardForce; boardForce=false;
+  /* persistent row/cell grid — tiles roll, DOM is never rebuilt */
+  while(boardRows.length<rows.length){
+    const div=document.createElement("div"); boardEl.appendChild(div);
+    const cells=[];
+    for(let j=0;j<BCOLS;j++){ const c=makeCell();
+      div.appendChild(c.el); cells.push(c); }
+    boardRows.push({div,cells,text:"",cls:""});
+  }
+  while(boardRows.length>rows.length){
+    const r=boardRows.pop();
+    r.cells.forEach(c=>clearTimeout(c.timer));
+    r.div.remove();
+  }
   rows.forEach((row,i)=>{
     const text=(row[0]||"").toUpperCase().slice(0,BCOLS).padEnd(BCOLS," ");
     const cls=row[1]||"";
-    if(boardRows[i]&&boardRows[i].text===text&&boardRows[i].cls===cls) return;
-    let div=boardRows[i]&&boardRows[i].div;
-    if(!div){ div=document.createElement("div"); boardEl.appendChild(div); }
-    if(cls==="gap"){ div.className="bgap"; div.innerHTML="";
-      boardRows[i]={text,cls,div}; return; }
-    div.className="brow "+cls;
-    div.innerHTML="";
+    const r=boardRows[i];
+    if(cls==="gap"){ r.div.className="bgap";
+      r.cells.forEach(c=>{ c.el.style.display="none";
+        clearTimeout(c.timer); c.rolling=false; c.force=false; c.queue=[];
+        cellShow(c," "); c.target=" "; });
+      r.text=text; r.cls=cls; return; }
+    r.div.className="brow "+cls;
     [...text].forEach((ch,j)=>{
-      const c=document.createElement("span"); c.className="bcell";
-      c.style.setProperty("--i",j);
-      c.textContent=ch===" "?"\u00a0":ch; div.appendChild(c); });
-    div.classList.remove("flip"); void div.offsetWidth;
-    div.classList.add("flip");
-    boardRows[i]={text,cls,div};
+      const cell=r.cells[j];
+      cell.el.style.display="";
+      /* cascade: left-to-right wave, rows follow, jitter for the
+         mechanical feel; full-board roll spreads wider */
+      const delay=force? j*13+i*20+Math.random()*40
+                       : j*11+i*14+Math.random()*30;
+      cellRoll(cell,FLAPS.includes(ch)?ch:" ",delay,force);
+    });
+    r.text=text; r.cls=cls;
   });
 }
 function distBearing(lat,lon){
@@ -647,7 +754,7 @@ function setAirport(code){
   el("apt").textContent=cur;
   el("aptname").textContent=AIRPORTS[cur].name+" — "+AIRPORTS[cur].city;
   trails.clear(); passStart=performance.now(); fadeStart=passStart;
-  refreshHead(0); boardRows=[]; boardEl.innerHTML=""; refreshBoard();
+  refreshHead(0); boardForce=true; refreshBoard(); /* whole board rolls */
   setTimeout(prefetchNext,2500);
 }
 function refreshHead(onScreen){
@@ -719,6 +826,9 @@ function frame(t){
 setAirport(cur);
 requestAnimationFrame(frame);
 window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
+  boardText:()=>boardRows.map(r=>r.cells.map(c=>c.ch).join("")).join("\n"),
+  boardTarget:()=>boardRows.map(r=>r.text).join("\n"),
+  rolling:()=>boardRows.reduce((n,r)=>n+r.cells.filter(c=>c.rolling).length,0),
   frameNm:()=>W/PPN,ppn:()=>PPN,zoom:()=>Z,
   age:()=>dataAgeS(),fallback:()=>useFallback,tiles:()=>({ok:tileOks,fail:tileFails}),
   ss:()=>SS,zimg:()=>ZIMG,backing:()=>[cv.width,cv.height]};
