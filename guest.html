@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join Coast Beacon — Guest Call-In</title>
+<meta name="description" content="Call in to Coast Beacon from your phone or computer camera.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#07182e;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.brand{text-align:center;padding:10px 0 4px}
+.brand .beacon{font-size:34px;font-weight:900;letter-spacing:2px}
+.brand .beacon span{color:#f5b921}
+.brand .sub{color:#9db8d6;letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-top:2px}
+h1{font-size:24px;text-align:center;margin:14px 0 4px}
+.lede{text-align:center;color:#c7d8ee;margin:0 0 16px}
+.card{background:#0a2342;border:1px solid #1d3f68;border-radius:14px;padding:16px;margin:14px 0}
+.stepnum{display:inline-block;background:#f5b921;color:#07182e;font-weight:900;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;margin-right:8px}
+.card h2{font-size:17px;margin:0 0 10px}
+label{display:block;color:#9db8d6;font-size:13px;margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;background:#07182e;color:#fff;border:1px solid #2a4d7d;border-radius:10px;padding:12px;font-size:16px}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;min-height:74px;resize:vertical}
+button{background:#f5b921;color:#07182e;border:0;border-radius:12px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;width:100%;margin-top:12px}
+button.secondary{background:#12325c;color:#fff;border:1px solid #2a4d7d}
+button.off{background:#7a1f1f;color:#fff}
+button:active{transform:scale(.99)}
+.row{display:flex;gap:10px}.row button{flex:1}
+#previewWrap{display:none;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:12px;position:relative}
+#previewWrap.on{display:block}
+#preview{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#previewWrap.screen #preview{transform:none}
+.status{border-radius:10px;padding:12px;background:#12325c;color:#dbe9fb;margin:14px 0;text-align:center;font-weight:600}
+.status.ok{background:#0e4d2a}.status.err{background:#6e1b1b}
+.limits{color:#8fa9c9;font-size:13px;line-height:1.5;margin-top:18px}
+.dim{opacity:.45;pointer-events:none}
+#step2,#step3{opacity:.45;pointer-events:none}
+#step2.on,#step3.on{opacity:1;pointer-events:auto}
+</style></head><body>
+<div class="wrap">
+  <div class="brand"><div class="beacon">COAST <span>BEACON</span></div><div class="sub">GulfX TV &middot; Guest Call-In</div></div>
+  <h1>You&rsquo;re invited on air 📺</h1>
+  <p class="lede">Three steps. No app, no account — just your camera.</p>
+  <div id="status" class="status">Step 1: enter your name and tap Join.</div>
+
+  <div class="card" id="step1">
+    <h2><span class="stepnum">1</span>Your name &amp; camera</h2>
+    <label for="nameInput">Name shown on screen</label>
+    <input type="text" id="nameInput" placeholder="e.g. Sarah from Biloxi" maxlength="60" autocomplete="name">
+    <div id="previewWrap"><video id="preview" playsinline autoplay muted></video></div>
+    <button id="joinBtn">🎥 Join — turn on camera &amp; mic</button>
+    <div class="row">
+      <button id="micBtn" class="secondary" data-on="1">🎙 Mic on</button>
+      <button id="camBtn" class="secondary" data-on="1">📷 Camera on</button>
+    </div>
+    <div class="row"><button id="flipBtn" class="secondary">🔄 Flip camera</button></div>
+    <select id="deviceSel" style="display:none;margin-top:10px" aria-label="Camera"></select>
+  </div>
+
+  <div class="card" id="step2">
+    <h2><span class="stepnum">2</span>Send your code to the studio</h2>
+    <p style="color:#c7d8ee;margin:0">Tap the button, then text or email the code to Luke / the studio. It&rsquo;s long — that&rsquo;s normal.</p>
+    <button id="makeCodeBtn">Create my code</button>
+    <label for="offerOut">Your code</label>
+    <textarea id="offerOut" readonly placeholder="Your code will appear here"></textarea>
+    <div class="row">
+      <button id="copyOfferBtn" class="secondary">Copy code</button>
+      <button id="shareOfferBtn" class="secondary">Share…</button>
+    </div>
+  </div>
+
+  <div class="card" id="step3">
+    <h2><span class="stepnum">3</span>Paste the studio&rsquo;s reply</h2>
+    <p style="color:#c7d8ee;margin:0">The studio sends a reply code back. Paste it here and you&rsquo;re live.</p>
+    <label for="answerIn">Reply code from the studio</label>
+    <textarea id="answerIn" placeholder="Paste reply code (starts with CB1)"></textarea>
+    <button id="connectBtn">Connect — go live</button>
+    <button id="hangupBtn" class="secondary">Hang up</button>
+  </div>
+
+  <p class="limits" id="limits"></p>
+  <p class="limits">Your camera only turns on when you tap Join, and only the studio sees it once you connect. Closing this page ends the call.</p>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+function setStatus(el,msg,kind){el.textContent=msg;el.className='status '+(kind||'');}
+/* ---- code packing: minify SDP, gzip when available, base64url ---- */
+function minifySDP(sdp){
+  let lines=sdp.split(/\r\n|\n/).filter(Boolean);
+  const hasUdp=lines.some(l=>/^a=candidate:/.test(l)&&/ udp /i.test(l));
+  const seen=new Set(),out=[];
+  for(const l of lines){
+    if(/^a=(ssrc|ssrc-group|msid|msid-semantic|extmap|rtcp-fb|x-google-flag|ice-options|rtcp-rsize|end-of-candidates)/.test(l))continue;
+    if(/^a=rtcp:/.test(l))continue;
+    if(/^a=candidate:/.test(l)){
+      if(hasUdp&&/ tcp /i.test(l))continue;
+      if(seen.has(l))continue; seen.add(l);
+    }
+    out.push(l);
+  }
+  return out.join('\r\n')+'\r\n';
+}
+function b64url(buf){let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64url(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const s=atob(str),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;}
+async function pipe(bytes,stream){const r=new Response(new Blob([bytes]).stream().pipeThrough(stream));return new Uint8Array(await r.arrayBuffer());}
+async function encodeCode(desc){
+  const payload=new TextEncoder().encode(JSON.stringify({t:desc.type,s:minifySDP(desc.sdp)}));
+  if(window.CompressionStream){
+    try{return 'CB1G.'+b64url(await pipe(payload,new CompressionStream('gzip')));}catch(e){}
+  }
+  return 'CB1.'+b64url(payload);
+}
+async function decodeCode(code){
+  code=(code||'').trim().replace(/\s+/g,'');
+  if(!code)throw new Error('Paste a code first.');
+  if(code.startsWith('{')){const j=JSON.parse(code);return{type:j.t||j.type,sdp:j.s||j.sdp};}
+  const m=code.match(/^CB1(G)?\.(.+)$/);
+  if(!m)throw new Error('That does not look like a Coast Beacon code (it should start with CB1).');
+  let bytes=unb64url(m[2]);
+  if(m[1])bytes=await pipe(bytes,new DecompressionStream('gzip'));
+  const j=JSON.parse(new TextDecoder().decode(bytes));
+  if(!j.t||!j.s)throw new Error('Code is damaged — copy the whole thing and try again.');
+  return{type:j.t,sdp:j.s};
+}
+function waitIce(pc,timeoutMs){
+  return new Promise(res=>{
+    if(pc.iceGatheringState==='complete')return res();
+    const done=()=>{clearTimeout(t);pc.removeEventListener('icegatheringstatechange',chk);res();};
+    const chk=()=>{if(pc.iceGatheringState==='complete')done();};
+    const t=setTimeout(done,timeoutMs||4500);
+    pc.addEventListener('icegatheringstatechange',chk);
+  });
+}
+async function copyText(text,btn){
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1600);}
+}
+function shareCode(text,title){
+  if(navigator.share){navigator.share({title:title||'Coast Beacon code',text}).catch(()=>{});return true;}
+  return false;
+}
+function postParent(obj){try{parent.postMessage(Object.assign({source:'cb-camera'},obj),'*');}catch(e){}}
+const LIMITS='Heads up: this connects phone-to-studio directly, no server in the middle. Same Wi-Fi works best. Some networks (strict firewalls, some cell carriers) will not connect without a relay server, which Coast Beacon does not run — if it will not connect, try Wi-Fi or a different network. Codes are one-time: a fresh code is needed for every new session, and an old code will not work twice.';
+
+/* ---- sender (guest.html + camera.html?mode=send) ---- */
+let stream=null,pc=null,dc=null,facing='user',usingScreen=false,connected=false;
+const statusEl=$('status');
+async function startCamera(deviceId){
+  stopTracks();
+  const video=deviceId?{deviceId:{exact:deviceId},width:{ideal:1280},height:{ideal:720}}
+                      :{facingMode:facing,width:{ideal:1280},height:{ideal:720}};
+  stream=await navigator.mediaDevices.getUserMedia({video,audio:{echoCancellation:true,noiseSuppression:true}});
+  usingScreen=false; showPreview(); applyToggles(); await listDevices();
+  if(pc&&connected)await replaceTracks();
+}
+async function startScreen(){
+  const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+  stopTracks(); stream=s; usingScreen=true; showPreview(); applyToggles();
+  s.getVideoTracks()[0].addEventListener('ended',()=>{if(usingScreen)startCamera().catch(()=>{});});
+  if(pc&&connected)await replaceTracks();
+}
+function stopTracks(){if(stream)stream.getTracks().forEach(t=>t.stop());}
+function showPreview(){const v=$('preview');v.srcObject=stream;v.muted=true;v.play().catch(()=>{});$('previewWrap').classList.add('on');}
+function applyToggles(){
+  if(!stream)return;
+  const micOn=$('micBtn').dataset.on!=='0', camOn=$('camBtn').dataset.on!=='0';
+  stream.getAudioTracks().forEach(t=>t.enabled=micOn);
+  stream.getVideoTracks().forEach(t=>t.enabled=camOn);
+  $('micBtn').textContent=micOn?'🎙 Mic on':'🔇 Mic muted';
+  $('camBtn').textContent=camOn?'📷 Camera on':'🚫 Camera off';
+  $('micBtn').classList.toggle('off',!micOn);$('camBtn').classList.toggle('off',!camOn);
+}
+async function listDevices(){
+  const sel=$('deviceSel'); if(!sel)return;
+  try{
+    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+    const cur=stream&&stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings().deviceId;
+    sel.innerHTML=devs.map((d,i)=>'<option value="'+d.deviceId+'"'+(d.deviceId===cur?' selected':'')+'>'+
+      (d.label||('Camera '+(i+1))).replace(/</g,'&lt;')+'</option>').join('');
+    sel.style.display=devs.length>1?'':'none';
+  }catch(e){}
+}
+async function replaceTracks(){
+  for(const sender of pc.getSenders()){
+    const track=stream.getTracks().find(t=>t.kind===sender.track.kind);
+    if(track)await sender.replaceTrack(track);
+  }
+}
+function sendName(){if(dc&&dc.readyState==='open')dc.send(JSON.stringify({type:'name',name:$('nameInput').value.trim()}));}
+async function createCode(){
+  if(!stream){setStatus(statusEl,'Start your camera first.','err');return;}
+  hangup(false);
+  pc=new RTCPeerConnection(ICE);
+  stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+  dc=pc.createDataChannel('cb');
+  dc.onopen=sendName;
+  pc.onconnectionstatechange=()=>{
+    const s=pc.connectionState;
+    if(s==='connected'){connected=true;setStatus(statusEl,'🟢 You are LIVE on Coast Beacon.','ok');postParent({event:'connected'});}
+    else if(s==='disconnected'||s==='failed'||s==='closed'){
+      if(connected)setStatus(statusEl,'Connection lost. Create a fresh code to reconnect.','err');
+      connected=false;postParent({event:'disconnected',state:s});
+    }
+  };
+  setStatus(statusEl,'Making your code… (a few seconds)');
+  await pc.setLocalDescription(await pc.createOffer());
+  await waitIce(pc);
+  const code=await encodeCode(pc.localDescription);
+  $('offerOut').value=code;
+  $('step2').classList.add('on');$('step3').classList.add('on');
+  setStatus(statusEl,'Code ready. Send it to the studio, then paste their reply code below.','ok');
+  postParent({event:'offer',code});
+  return code;
+}
+async function connectWithAnswer(codeText){
+  if(!pc){setStatus(statusEl,'Create your code first (step 2).','err');return;}
+  try{
+    const desc=await decodeCode(codeText!==undefined?codeText:$('answerIn').value);
+    if(desc.type!=='answer')throw new Error('That is not a reply code — it looks like a guest code. Paste the code the studio sent back.');
+    await pc.setRemoteDescription(desc);
+    setStatus(statusEl,'Connecting…');
+    postParent({event:'answer-accepted'});
+  }catch(e){setStatus(statusEl,e.message,'err');}
+}
+function hangup(announce=true){
+  if(dc){try{dc.close();}catch(e){}dc=null;}
+  if(pc){try{pc.close();}catch(e){}pc=null;}
+  connected=false;
+  if(announce){$('offerOut').value='';$('answerIn').value='';setStatus(statusEl,'Hung up. Your camera preview is still on — create a fresh code to go again.');postParent({event:'hungup'});}
+}
+window.__cb={createCode,connectWithAnswer,startCamera,hangup,get connected(){return connected;},get pc(){return pc;}};
+
+$('limits').textContent=LIMITS;
+if(qs.get('name'))$('nameInput').value=qs.get('name');
+$('nameInput').addEventListener('input',sendName);
+$('joinBtn').onclick=async()=>{
+  try{setStatus(statusEl,'Asking for camera & mic…');await startCamera();
+    $('step2').classList.add('on');
+    setStatus(statusEl,'Camera is on. Step 2: create your code.','ok');
+    $('joinBtn').textContent='🎥 Camera on — tap to restart';
+  }catch(e){setStatus(statusEl,'Camera blocked: '+e.message+'. Allow camera & mic for this site, then tap Join again.','err');}
+};
+$('micBtn').onclick=e=>{e.target.dataset.on=e.target.dataset.on==='0'?'1':'0';applyToggles();};
+$('camBtn').onclick=e=>{e.target.dataset.on=e.target.dataset.on==='0'?'1':'0';applyToggles();};
+$('flipBtn').onclick=async()=>{facing=facing==='user'?'environment':'user';try{await startCamera();}catch(e){setStatus(statusEl,'Could not flip: '+e.message,'err');}};
+$('deviceSel').onchange=e=>startCamera(e.target.value).catch(err=>setStatus(statusEl,err.message,'err'));
+$('makeCodeBtn').onclick=()=>createCode().catch(e=>setStatus(statusEl,e.message,'err'));
+$('copyOfferBtn').onclick=e=>{if($('offerOut').value)copyText($('offerOut').value,e.target);};
+$('shareOfferBtn').onclick=()=>{const c=$('offerOut').value;if(c&&!shareCode(c,'My Coast Beacon guest code'))copyText(c,$('shareOfferBtn'));};
+$('connectBtn').onclick=()=>connectWithAnswer();
+$('hangupBtn').onclick=()=>hangup();
+window.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='cb-camera')return;
+  if(d.action==='answer')connectWithAnswer(d.code);
+  if(d.action==='hangup')hangup();});
+</script></body></html>
