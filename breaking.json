@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T13:46:46.763971+00:00",
+ "updated": "2026-12-12T14:16:09.639347+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,12 +15,12 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,15 +30,55 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 11 in 6h window"
+   "note": "30 items in feed, 14 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Factory explosion in Serbia wounds hundreds",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T14:03:34+00:00",
+   "summary": "Hundreds of people were hurt after a massive blast at an explosives factory in Serbia. Local officials say several people were killed, and the small town where the factory is based has been evacuated.",
+   "url": "https://www.cbsnews.com/video/factory-explosion-in-serbia-wounds-hundreds/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Pascagoula Police Department gets in the festive spirit",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T14:00:21+00:00",
+   "summary": "PASCAGOULA, Miss. (WXXV)- The Pascagoula Police Department is getting into the festive spirit! Employees in each department made the department look like a Christmas wonderland with stockings, nutcrackers, and multiple trees being put up. Santa has even made an appearance on the ",
+   "url": "https://www.wxxv25.com/pascagoula-police-department-gets-in-the-festive-spirit/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Michael Jordan gifts $20 million to NBA Players Legacy Fund, creates \u2018The Jordan Assist\u2019",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T14:00:20+00:00",
+   "summary": "By TIM REYNOLDS Michael Jordan\u2019s latest assist might be his biggest one. Jordan has gifted $20 million to the NBA Players Legacy Fund, the NBA and the National Basketball Players Association announced Monday. That money will back a new initiative called \u201cThe Jordan Assist,\u201d anoth",
+   "url": "https://www.wxxv25.com/michael-jordan-gifts-20-million-to-nba-players-legacy-fund-creates-the-jordan-assist/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Study looks at how \u2018agricultural exceptionalism\u2019 harms water quality",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-12T14:00:00+00:00",
+   "summary": "A new publication from Tulane Institute on Water Resources Law and Policy identifies how federal law's special treatment for agriculture creates gaps in water quality and public health protections.",
+   "url": "https://mississippitoday.org/2026/12/12/study-agricultural-harms-water-quality/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
    "source": "WLOX",
@@ -76,6 +116,46 @@
    "published": "2026-12-12T10:40:51+00:00",
    "summary": "Family members said Damon Williams was on his way home from work when he was struck and killed.",
    "url": "https://www.wlox.com/2026/12/12/father-6-killed-way-home-work-driver-faces-murder-charge-100-mph-crash/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T14:05:15+00:00",
+   "summary": "Puigdemont, 63, had been a fugitive from Spanish justice until recently. He fled to Waterloo, Belgium in 2017 after Catalonia's independence referendum was declared unconstitutional.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6076829/catalan-separatist-puigdemont-returns-to-spain",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Who Shot MJ? | Post Mortem",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T14:00:00+00:00",
+   "summary": "\"48 Hours\" correspondents Anne-Marie Green and Erin Moriarty discuss the case of 37-year-old firefighter, MJ Auman, who died from a gunshot wound in 2022. His wife, Heather, claims he shot himself after an argument but authorities believe she pulled the trigger. They discuss unai",
+   "url": "https://www.cbsnews.com/video/121226-48-hours-post-mortem-episode-8/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eye Opener: Multiple blasts reported at explosives factory in Serbia",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T13:58:59+00:00",
+   "summary": "Hundreds are reported injured after multiple blasts at an explosives factory in Serbia. Meanwhile, surfers in Australia set out on a powerful display of unity. All that and all that matters in today's Eye Opener.",
+   "url": "https://www.cbsnews.com/video/eye-opener-multiple-blasts-reported-serbia-explosives-factory/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "We traced the path of a bootleg weight-loss drug. Here's where it led.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T13:47:17+00:00",
+   "summary": "CBS News obtained vials of retatrutide to try to answer an elusive question: Where is it coming from?",
+   "url": "https://www.cbsnews.com/news/weight-loss-drug-retatrutide-source-investigation/",
    "breaking": false,
    "marked": false
   },
@@ -180,22 +260,22 @@
    "marked": false
   },
   {
+   "title": "Milwaukee mosque shooting was a targeted attack; suspect killed at scene, police say",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T12:40:44+00:00",
+   "summary": "A shooting at a mosque in Milwaukee, Wisconsin Friday was a targeted attack according to police. Police say the alleged shooter was killed by someone at the scene.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6076374/milwaukee-mosque-shooting-was-a-targeted-attack-suspect-killed-at-scene-police-say",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Federal prosecutors seek life sentence for Luigi Mangione",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-12T12:26:26+00:00",
    "summary": "In a court filing, federal prosecutors called for a life sentence for the murder of UnitedHealthcare CEO Brian Thompson.",
    "url": "https://www.cbsnews.com/news/luigi-mangione-life-sentence-trial-united-healthcare/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "We traced the path of a bootleg weight-loss drug. Here's where it led.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T12:08:49+00:00",
-   "summary": "CBS News obtained vials of retatrutide to try to answer an elusive question: Where is it coming from?",
-   "url": "https://www.cbsnews.com/news/weight-loss-drug-retatrutide-source-investigation/",
    "breaking": false,
    "marked": false
   },
