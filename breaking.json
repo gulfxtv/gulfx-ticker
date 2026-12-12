@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T15:46:12.181545+00:00",
+ "updated": "2026-12-12T16:16:53.550595+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,13 +40,33 @@
  },
  "items": [
   {
-   "title": "Russian car bomb attack kills civilians, military leaders in Ukraine",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:17:35+00:00",
-   "summary": "Russia carried out a pair of deadly attacks in Ukraine Friday, including a car bombing that killed military leaders and civilians. President Trump continues to say there's hope for peace after speaking with Russia's Vladimir Putin.",
-   "url": "https://www.cbsnews.com/video/russian-car-bomb-attack-kills-civilians-military-leaders-ukraine/",
-   "breaking": true,
+   "title": "American choir\u2019s rendition of 500-year-old Indian song in Swiss church racks up 4M views on YouTube",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T16:00:50+00:00",
+   "summary": "By DEEPA BHARATH LOS ANGELES (AP) \u2014 A recent YouTube video that racked up millions of views showed 11 tuxedo-clad Americans in an a cappella choir performing a song by a 15th century Hindu poet. They were standing under the ornate, baroque arches of a 1,000-year-old Swiss church ",
+   "url": "https://www.wxxv25.com/american-choirs-rendition-of-500-year-old-indian-song-in-swiss-church-racks-up-4m-views-on-youtube/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "MDOT shares tips for drivers to safely transport Christmas tree",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T16:00:20+00:00",
+   "summary": "The Department of Transportation is reminding Mississippians to secure their Christmas tree before heading home. \u201cChristmas trees that are not properly tied down to your vehicle put you and other motorists at risk of a serious accident,\u201d said MDOT Executive Director Brad White. \u201c",
+   "url": "https://www.wxxv25.com/mdot-shares-tips-for-drivers-to-safely-transport-christmas-tree/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Dad didn\u2019t know 9-year-old son took SUV before going on police chase, officials say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T15:49:38+00:00",
+   "summary": "A 9-year-old boy was taken into custody after leading police on a chase in Louisiana early Friday, officials said.",
+   "url": "https://www.wlox.com/2026/12/12/dad-didnt-know-9-year-old-son-took-suv-before-going-police-chase-officials-say/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -240,6 +260,16 @@
    "marked": false
   },
   {
+   "title": "Russian car bomb attack kills civilians, military leaders in Ukraine",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T14:17:35+00:00",
+   "summary": "Russia carried out a pair of deadly attacks in Ukraine Friday, including a car bombing that killed military leaders and civilians. President Trump continues to say there's hope for peace after speaking with Russia's Vladimir Putin.",
+   "url": "https://www.cbsnews.com/video/russian-car-bomb-attack-kills-civilians-military-leaders-ukraine/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Senate votes to avoid government shutdown",
    "source": "CBS News",
    "scope": "national",
@@ -406,26 +436,6 @@
    "published": "2026-12-12T12:00:00+00:00",
    "summary": "From bright blue walls in Virginia to barn-inspired siding in Ohio, developers are trying to make massive data centers more attractive. But experts and neighbors say good design must go beyond cosmetics.",
    "url": "https://www.npr.org/2026/12/12/nx-s1-6068166/ai-data-center-design-architecture",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "When people with eating disorders turn to AI chatbots, 'sick choices' can happen",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T10:00:00+00:00",
-   "summary": "A growing number of people have called the National Alliance for Eating Disorders helpline, saying chatbots reinforced their disordered eating habits.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6068150/eating-disorders-open-ai-chatgpt-gemini-claude",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Women drivers love these autorickshaws. So does Prince William's Earthshot Prize",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T10:00:00+00:00",
-   "summary": "The makers of this electric rickshaw were one of the 2026 Earthshot Prize winners. It doesn't pollute like the gas-powered version. Drivers love saving money on fuel. In a male-dominated profession, women are among the early adopters.",
-   "url": "https://www.npr.org/2026/12/12/g-s1-158133/earthshot-prize-prince-william-india-rickshaws",
    "breaking": false,
    "marked": false
   }
