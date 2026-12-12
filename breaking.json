@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T06:16:54.040845+00:00",
+ "updated": "2026-12-12T06:46:01.972362+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 9 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 19 in 6h window"
+   "note": "30 items in feed, 18 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "School bus driver charged after police say he drove impaired with 17 students aboard",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T06:18:51+00:00",
+   "summary": "Police said none of the students were hurt; additional counts will be added to the case.",
+   "url": "https://www.wlox.com/2026/12/12/school-bus-driver-charged-after-police-say-he-drove-impaired-with-17-students-aboard/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Gautier\u2019s Devon Garrett signs with Pearl River Community college",
    "source": "WLOX",
@@ -206,26 +216,6 @@
    "published": "2026-12-12T00:47:48+00:00",
    "summary": "A dead live oak along Scenic Drive is getting a new life as a sculpture of St. Michael the Archangel, drawing the attention of drivers passing through Pass Christian.",
    "url": "https://www.wlox.com/2026/12/12/dead-live-oak-pass-christian-becomes-sculpture-st-michael/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gulfport police searching for teen wanted for armed robbery, officials say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T00:41:57+00:00",
-   "summary": "Officials said Sanchez should be considered armed and dangerous.",
-   "url": "https://www.wlox.com/2026/12/12/gulfport-police-searching-teen-wanted-armed-robbery-officials-say/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "MGCCC Jackson County Campus donates nearly 300 toys to sheriff\u2019s department",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T00:36:02+00:00",
-   "summary": "MGCCC Jackson County Campus donates nearly 300 toys to sheriff's department",
-   "url": "https://www.wlox.com/2026/12/12/mgccc-jackson-county-campus-donates-nearly-300-toys-sheriffs-department/",
    "breaking": false,
    "marked": false
   },
@@ -406,16 +396,6 @@
    "published": "2026-12-12T01:06:06+00:00",
    "summary": "Georgia voters shared their top priorities for the incoming Congress with Tony Dokoupil after Democrats registered sweeping victories in the midterms.",
    "url": "https://www.cbsnews.com/video/georgia-voters-on-their-priorities-for-the-incoming-democratic-majority-in-congress/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Latest on congressional efforts to avoid government shutdown",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T00:22:50+00:00",
-   "summary": "The Senate is expected to pass a House-approved government funding bill to avoid a shutdown. CBS News' Caitlin Huey Burns and Ed O'Keefe have more.",
-   "url": "https://www.cbsnews.com/video/latest-on-congressional-efforts-to-avoid-government-shutdown/",
    "breaking": false,
    "marked": false
   }
