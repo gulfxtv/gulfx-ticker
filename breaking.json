@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T18:16:21.700822+00:00",
+ "updated": "2026-12-12T18:45:53.136594+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,18 +35,48 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Woman found dead in a wash in 1989 identified nearly 40 years later",
+   "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T18:42:24+00:00",
+   "summary": "One person was killed and another wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
+   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T18:21:24+00:00",
+   "summary": "Community groups across the country will hold a 42-second moment of silence for 42-year-old Liang Jie Cai, known as Jacky. The call to action follows a nationwide outcry surrounding the Chinese immigrant's death.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Single-vehicle fire causes temporary closure on I-59",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-12T18:43:49+00:00",
+   "summary": "JONES COUNTY, Miss. (WHLT) - Emergency crews responded to a single-vehicle fire on Interstate 59 southbound Saturday morning, temporarily closing a portion of the roadway. The Moselle Volunteer Fire Department was dispatched to the scene on December 12, 2026, at 11:16 a.m., where",
+   "url": "https://www.wjtv.com/news/pine-belt/single-vehicle-fire-causes-temporary-closure-on-i-59/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Former firefighter indicted on 80 federal child exploitation charges, authorities say",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-12T17:11:53+00:00",
-   "summary": "A woman whose remains were found nearly four decades ago in an Arizona wash has been identified.",
-   "url": "https://www.wlox.com/2026/12/12/woman-found-dead-wash-1989-identified-nearly-40-years-later/",
-   "breaking": true,
+   "published": "2026-12-12T18:15:37+00:00",
+   "summary": "A firefighter in Missouri has been indicted on 80 federal counts related to the alleged sexual exploitation of minors, according to the U.S. attorney\u2019s office.",
+   "url": "https://www.wlox.com/2026/12/12/former-firefighter-indicted-80-federal-child-exploitation-charges-authorities-say/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -66,6 +96,16 @@
    "published": "2026-12-12T18:00:43+00:00",
    "summary": "Law enforcement agencies across South Mississippi are welcoming meal orders for their Christmas Feed the Needy program. Meals can be requested by calling: Biloxi PD- 228-385-3033 D\u2019Iberville PD-228-396-4254 Gulfport PD-228-868-5703 Harrison County Sheriff Office-228-896-0606 Long",
    "url": "https://www.wxxv25.com/deadline-approaching-to-apply-for-christmas-feed-the-needy/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Woman found dead in a wash in 1989 identified nearly 40 years later",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T17:11:53+00:00",
+   "summary": "A woman whose remains were found nearly four decades ago in an Arizona wash has been identified.",
+   "url": "https://www.wlox.com/2026/12/12/woman-found-dead-wash-1989-identified-nearly-40-years-later/",
    "breaking": false,
    "marked": false
   },
@@ -360,22 +400,22 @@
    "marked": false
   },
   {
-   "title": "12/12: CBS Saturday Morning",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:00:00+00:00",
-   "summary": "A factory explosion in Serbia wounded hundreds. Plus, a shooting at a Milwaukee Islamic center was a targeted attack, police say. All this and more.",
-   "url": "https://www.cbsnews.com/video/121226-cbs-saturday-morning/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Who Shot MJ? | Post Mortem",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-12T14:00:00+00:00",
    "summary": "\"48 Hours\" correspondents Anne-Marie Green and Erin Moriarty discuss the case of 37-year-old firefighter, MJ Auman, who died from a gunshot wound in 2022. His wife, Heather, claims he shot himself after an argument but authorities believe she pulled the trigger. They discuss unai",
    "url": "https://www.cbsnews.com/video/121226-48-hours-post-mortem-episode-8/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "12/12: CBS Saturday Morning",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T14:00:00+00:00",
+   "summary": "A factory explosion in Serbia wounded hundreds. Plus, a shooting at a Milwaukee Islamic center was a targeted attack, police say. All this and more.",
+   "url": "https://www.cbsnews.com/video/121226-cbs-saturday-morning/",
    "breaking": false,
    "marked": false
   },
@@ -440,16 +480,6 @@
    "marked": false
   },
   {
-   "title": "We followed the trail of a bootleg weight-loss drug. Here's where it took us.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T13:00:13+00:00",
-   "summary": "A powerful weight-loss drug still in clinical trials is already being marketed across the U.S. CBS News purchased vials labeled as retatrutide online and at a New York corner store, investigating their origins and what's actually inside.",
-   "url": "https://www.cbsnews.com/video/we-followed-the-trail-of-a-bootleg-weight-loss-drug-heres-where-it-took-us/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Perspective: Let the woman have her lobster salad!",
    "source": "NPR News",
    "scope": "national",
@@ -466,26 +496,6 @@
    "published": "2026-12-12T13:00:00+00:00",
    "summary": "Singer-songwriter Ryan Beatty has become known as one of his generation's most vulnerable and powerful songwriters in the past decade. He performs \"White Lightning\" from his latest album \"Sweet Fortune.\"",
    "url": "https://www.cbsnews.com/video/saturday-sessions-ryan-beatty-performs-white-lightning/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Milwaukee mosque shooting was a targeted attack; suspect killed at scene, police say",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T12:40:44+00:00",
-   "summary": "A shooting at a mosque in Milwaukee, Wisconsin Friday was a targeted attack according to police. Police say the alleged shooter was killed by someone at the scene.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6076374/milwaukee-mosque-shooting-was-a-targeted-attack-suspect-killed-at-scene-police-say",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Federal prosecutors seek life sentence for Luigi Mangione",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T12:26:26+00:00",
-   "summary": "In a court filing, federal prosecutors called for a life sentence for the murder of UnitedHealthcare CEO Brian Thompson.",
-   "url": "https://www.cbsnews.com/news/luigi-mangione-life-sentence-trial-united-healthcare/",
    "breaking": false,
    "marked": false
   }
