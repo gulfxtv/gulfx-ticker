@@ -18,13 +18,13 @@
    "alerts": 0
   },
   "Ocean Springs": {
-   "status": "ok",
-   "note": "Alert Center fetched, 0 on-topic alerts in 45-day window",
+   "status": "blocked",
+   "note": "The read operation timed out",
    "alerts": 0
   },
   "Bay St. Louis": {
    "status": "blocked",
-   "note": "Alert Center page did not render (bot wall / challenge page)",
+   "note": "HTTP Error 403: Forbidden",
    "alerts": 0
   },
   "Long Beach": {
@@ -34,7 +34,7 @@
   },
   "D'Iberville": {
    "status": "ok",
-   "note": "no alert banner currently shown",
+   "note": "banner present (2026-09-25) but off-topic or stale",
    "alerts": 0
   },
   "Gautier": {
