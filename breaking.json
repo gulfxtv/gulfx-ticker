@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T02:16:12.507254+00:00",
+ "updated": "2026-12-12T02:45:52.553635+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 29 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Murder case dropped against freed Oklahoma death row prisoner featured in \u2018The Innocent Man\u2019",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-12T01:00:35+00:00",
-   "summary": "By JAMIE STENGLE A former Oklahoma death row prisoner whose case was featured in John Grisham\u2019s book and television series \u201cThe Innocent Man\u201d returned to a courtroom Friday as a judge agreed to dismiss the charges against him over a 1984 small-town killing. Karl Fontenot, 62, was",
-   "url": "https://www.wxxv25.com/murder-case-dropped-against-freed-oklahoma-death-row-prisoner-featured-in-the-innocent-man/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Punch, the internet's favorite baby monkey, dies in Japan zoo",
    "source": "CBS News",
@@ -86,16 +76,6 @@
    "published": "2026-12-12T01:40:52+00:00",
    "summary": "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine's capital, killing four people, and prosecutors call it a terror attack.",
    "url": "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Ukrainian general among 4 killed in Kyiv car bombing",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T01:10:06+00:00",
-   "summary": "A Ukrainian general was among four people killed in a car bomb attack in Kyiv on Friday. Aidan Stretch has more.",
-   "url": "https://www.cbsnews.com/video/ukrainian-general-among-4-killed-in-kyiv-car-bombing/",
    "breaking": true,
    "marked": false
   },
@@ -146,6 +126,16 @@
    "published": "2026-12-12T01:00:37+00:00",
    "summary": "Some South Mississippi children will have a special surprise waiting under the Christmas tree this year. Employees at Mississippi Power\u2019s Plant Watson are spreading holiday cheer by donating nearly 100 bicycles and helmets to children in need. Employees at Mississippi Power\u2019s Pla",
    "url": "https://www.wxxv25.com/mississippi-power-employees-donate-bicycles-and-helmets-to-salvation-army-angel-tree/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Murder case dropped against freed Oklahoma death row prisoner featured in \u2018The Innocent Man\u2019",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T01:00:35+00:00",
+   "summary": "By JAMIE STENGLE A former Oklahoma death row prisoner whose case was featured in John Grisham\u2019s book and television series \u201cThe Innocent Man\u201d returned to a courtroom Friday as a judge agreed to dismiss the charges against him over a 1984 small-town killing. Karl Fontenot, 62, was",
+   "url": "https://www.wxxv25.com/murder-case-dropped-against-freed-oklahoma-death-row-prisoner-featured-in-the-innocent-man/",
    "breaking": false,
    "marked": false
   },
@@ -530,22 +520,22 @@
    "marked": false
   },
   {
-   "title": "19 year-old's deadly shooting at Milwaukee mosque was 'targeted attack,' police say",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T20:25:40+00:00",
-   "summary": "The suspect had race-based grievances and believed demographic changes were harming the \"white race,\" according to a document obtained by AP.",
-   "url": "https://www.wjtv.com/news/national/multiple-victims-in-milwaukee-islamic-center-shooting-mayors-office-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Senate passes House bill to avoid government shutdown",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-12T02:13:36+00:00",
    "summary": "The Senate approved a House-passed measure late Friday to keep the government funded, eliminating the threat of a shutdown hours ahead of the midnight deadline.",
    "url": "https://www.cbsnews.com/news/government-shutdown-senate-house/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Senate passes House-approved spending bill to avoid government shutdown",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T02:12:59+00:00",
+   "summary": "The Senate on Friday passed a House-approved government funding bill before the shutdown deadline. The legislation now goes to President Trump for signature. Caitlin Huey-Burns reports.",
+   "url": "https://www.cbsnews.com/video/senate-passes-house-approved-spending-bill-to-avoid-government-shutdown/",
    "breaking": false,
    "marked": false
   },
@@ -616,6 +606,16 @@
    "published": "2026-12-12T01:13:11+00:00",
    "summary": "Punch the monkey, a baby macaque who was abandoned by his mother and gained international attention when he clung to a stuffed animal, has died at a zoo in Japan. He was just 16 months old. Tom Hanson has more.",
    "url": "https://www.cbsnews.com/video/tributes-pour-in-after-death-of-punch-the-monkey-in-japan/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ukrainian general among 4 killed in Kyiv car bombing",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T01:10:06+00:00",
+   "summary": "A Ukrainian general was among four people killed in a car bomb attack in Kyiv on Friday. Aidan Stretch has more.",
+   "url": "https://www.cbsnews.com/video/ukrainian-general-among-4-killed-in-kyiv-car-bombing/",
    "breaking": false,
    "marked": false
   },
@@ -706,26 +706,6 @@
    "published": "2026-12-11T23:29:36+00:00",
    "summary": "Nate Soares, co-author of \"If Anyone Builds It, Everyone Dies: Why Superhuman AI Would Kill Us All,\" joins \"The Takeout\" to discuss AI safety and whether the government is doing enough to prevent the technology from causing harm.",
    "url": "https://www.cbsnews.com/video/the-risks-of-building-ai-superintelligence/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "TSA officer says he's still recovering from last government shutdown",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T23:25:07+00:00",
-   "summary": "A TSA officer told CBS News he's still recovering from the latest government shutdown, which left many without money to cover necessities like gas and food. The Senate is currently working to avoid another government shutdown. CBS News' Kris Van Cleave reports.",
-   "url": "https://www.cbsnews.com/video/tsa-officer-still-recovering-from-last-government-shutdown-ahead-of-midnight-deadline/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Appeals court sides with Mark Kelly in legal battle with Pentagon",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T23:22:50+00:00",
-   "summary": "A federal appeals court said the Pentagon's attempt to punish Sen. Mark Kelly is \"incompatible\" with the First Amendment.",
-   "url": "https://www.cbsnews.com/news/appeals-court-sen-mark-kelly-pentagon-downgrade-rank-pay/",
    "breaking": false,
    "marked": false
   },
