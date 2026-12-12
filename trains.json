@@ -29,7 +29,32 @@
      "time": "8:23 AM"
     }
    ],
-   "live": null
+   "live": {
+    "state": "Completed",
+    "msg": " ",
+    "lat": 30.37037,
+    "lon": -89.08964,
+    "speed": 0,
+    "next": "Next Coast stop: Gulfport",
+    "lastDep": {
+     "name": "Biloxi",
+     "time": "7:48 AM",
+     "lateMin": 9
+    },
+    "lateMin": 5,
+    "nextStop": {
+     "name": "Gulfport",
+     "eta": "8:01 AM",
+     "sched": "7:56 AM",
+     "lateMin": 5
+    },
+    "dest": {
+     "name": "New Orleans",
+     "eta": "9:40 AM",
+     "sched": "10:13 AM",
+     "lateMin": -33
+    }
+   }
   },
   {
    "num": "24",
@@ -59,7 +84,31 @@
      "time": "10:10 AM"
     }
    ],
-   "live": null
+   "live": {
+    "state": "Active",
+    "msg": " ",
+    "lat": 30.65263,
+    "lon": -88.06902,
+    "speed": 45,
+    "lastDep": {
+     "name": "Pascagoula",
+     "time": "10:10 AM",
+     "lateMin": 0
+    },
+    "lateMin": 0,
+    "nextStop": {
+     "name": "Mobile",
+     "eta": "11:18 AM",
+     "sched": "11:18 AM",
+     "lateMin": 0
+    },
+    "dest": {
+     "name": "Mobile",
+     "eta": "11:18 AM",
+     "sched": "11:18 AM",
+     "lateMin": 0
+    }
+   }
   },
   {
    "num": "25",
