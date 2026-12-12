@@ -263,28 +263,48 @@
     };
 
     /* ---- 2. github ---- */
+    var TOKEN_FIX = 'Fix: github.com \u2192 Settings \u2192 Developer settings \u2192 Fine-grained tokens \u2192 edit token \u2192 ' +
+      'Repository access: Only select repositories \u2192 gulfxtv/gulfx-ticker \u2192 Permissions \u2192 Contents: Read and write \u2192 Update. ' +
+      'If already set that way, regenerate the token, then re-paste it here.';
     function ghTest(tok) {
-      /* GET the repo file the control room actually writes. Token goes
-         only in the Authorization header to api.github.com. */
-      return fetch('https://api.github.com/repos/gulfxtv/gulfx-ticker/contents/control.json', {
-        headers: { 'Accept': 'application/vnd.github+json',
-                   'Authorization': 'Bearer ' + tok,
-                   'X-GitHub-Api-Version': '2022-11-28' }
-      }).then(function (r) { return r.status; });
+      /* Read + WRITE check (a read-only token passes a GET but TAKE
+         fails 403 on PUT). Write probe uses a bogus sha: writes
+         nothing; write-allowed -> 409/422, read-only -> 403. */
+      var H = { 'Accept': 'application/vnd.github+json',
+                'Authorization': 'Bearer ' + tok,
+                'X-GitHub-Api-Version': '2022-11-28' };
+      return fetch('https://api.github.com/repos/gulfxtv/gulfx-ticker', { headers: H })
+        .then(function (r) {
+          if (!r.ok) return { read: false, write: false, code: r.status };
+          return r.json().then(function (j) {
+            if (j && j.permissions && j.permissions.push === false)
+              return { read: true, write: false, code: 403 };
+            return fetch('https://api.github.com/repos/gulfxtv/gulfx-ticker/contents/control.json', {
+              method: 'PUT', headers: H,
+              body: JSON.stringify({ message: 'Coast Beacon token write check (no change)',
+                content: btoa('{}'), sha: '0000000000000000000000000000000000000000' })
+            }).then(function (pr) {
+              if (pr.status === 403) return { read: true, write: false, code: 403 };
+              if (pr.status === 409 || pr.status === 422 || pr.ok) return { read: true, write: true, code: 200 };
+              return { read: true, write: false, code: pr.status };
+            });
+          });
+        });
     }
     q('gh-test').onclick = function () {
       var tok = q('gh-token').value.trim();
       if (!tok) { setMsg('gh-msg', 'Paste a token first.', 'bad'); return; }
       setMsg('gh-msg', 'Testing against api.github.com…');
-      ghTest(tok).then(function (code) {
+      ghTest(tok).then(function (r) {
         q('gh-token').value = '';
-        if (code === 200) {
+        if (r.read && r.write) {
           lsSet('cb_control_token', tok);
-          mark('github', 'GET control.json 200');
-          setMsg('gh-msg', 'PASS: token works and is saved on this browser only. Reload if the header still says “No token”.', 'ok');
+          mark('github', 'read+write verified');
+          setMsg('gh-msg', 'PASS: token can read AND write. Saved on this browser only. TAKE is live.', 'ok');
+        } else if (r.read) {
+          setMsg('gh-msg', 'READ-ONLY TOKEN: it reads the repo but cannot write, so TAKE would fail with 403. Nothing saved. ' + TOKEN_FIX, 'bad');
         } else {
-          setMsg('gh-msg', 'FAIL: GitHub returned ' + code + '. Nothing saved. Check: fine-grained token, ' +
-            'repo gulfxtv/gulfx-ticker only, Contents read/write, not expired.', 'bad');
+          setMsg('gh-msg', 'FAIL: GitHub returned ' + r.code + '. Nothing saved. ' + TOKEN_FIX, 'bad');
         }
       }).catch(function () {
         q('gh-token').value = '';
@@ -295,9 +315,10 @@
       var tok = lsGet('cb_control_token');
       if (!tok) { setMsg('gh-msg', 'No token saved on this browser yet — paste one above.', 'bad'); return; }
       setMsg('gh-msg', 'Testing saved token…');
-      ghTest(tok).then(function (code) {
-        if (code === 200) { mark('github', 'saved token verified'); setMsg('gh-msg', 'PASS: saved token works.', 'ok'); }
-        else setMsg('gh-msg', 'FAIL: GitHub returned ' + code + ' for the saved token. It may be expired/revoked — paste a fresh one.', 'bad');
+      ghTest(tok).then(function (r) {
+        if (r.read && r.write) { mark('github', 'saved token read+write verified'); setMsg('gh-msg', 'PASS: saved token can read AND write. TAKE is live.', 'ok'); }
+        else if (r.read) { unmark('github'); setMsg('gh-msg', 'READ-ONLY TOKEN: saved token reads but cannot write — TAKE will fail 403. ' + TOKEN_FIX, 'bad'); }
+        else setMsg('gh-msg', 'FAIL: GitHub returned ' + r.code + ' for the saved token. It may be expired/revoked. ' + TOKEN_FIX, 'bad');
       }).catch(function () { setMsg('gh-msg', 'FAIL: could not reach api.github.com (network?).', 'bad'); });
     };
 

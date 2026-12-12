@@ -498,14 +498,37 @@ function tokState(){const has=!!token();
  $('conndot').className=has?'ok':'';
  $('conntext').textContent=has?'Token saved':'No token';}
 tokState();
+window.cbTokenFixText='TOKEN FIX: your token can read but cannot write. On github.com: Settings \u2192 Developer settings \u2192 Fine-grained tokens \u2192 edit your token \u2192 Repository access: Only select repositories \u2192 gulfxtv/gulfx-ticker \u2192 Permissions \u2192 Contents: Read and write \u2192 Update. If Contents is already Read and write, regenerate the token with those settings. Then paste the new token in Setup (or Settings \u2192 Connect), Test + save, and TAKE again.';
+function ghErrText(e){const m=String(e&&e.message||e);
+ if(/GitHub 403|Resource not accessible/.test(m))return 'GitHub said 403: this token is not allowed to write to gulfxtv/gulfx-ticker. Nothing was sent.\n'+window.cbTokenFixText;
+ if(/GitHub 401/.test(m))return 'GitHub said 401: token invalid or expired. Make a fresh fine-grained token (repo gulfxtv/gulfx-ticker, Contents Read and write) and paste it in Setup.';
+ return m;}
 async function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Accept':'application/vnd.github+json',
  'Authorization':'Bearer '+token(),'X-GitHub-Api-Version':'2022-11-28'},opts.headers||{});
  const r=await fetch(API+path,opts);if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,200));return r.json();}
+async function ghWriteCheck(tok){const H={'Accept':'application/vnd.github+json','Authorization':'Bearer '+(tok||token()),'X-GitHub-Api-Version':'2022-11-28'};
+ const rr=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO,{headers:H});
+ if(rr.status===401)return{read:false,write:false,code:401};
+ if(rr.status===403||rr.status===404)return{read:false,write:false,code:rr.status};
+ if(!rr.ok)return{read:false,write:false,code:rr.status};
+ let perms=null;try{perms=(await rr.json()).permissions;}catch(e){}
+ if(perms&&perms.push===false)return{read:true,write:false,code:403};
+ /* write probe: PUT with a bogus sha writes nothing. Write-allowed tokens get 409/422 (sha mismatch); read-only tokens get 403. */
+ const pr=await fetch(API+'control.json',{method:'PUT',headers:H,body:JSON.stringify({message:'Coast Beacon token write check (no change)',content:b64('{}'),sha:'0000000000000000000000000000000000000000'})});
+ if(pr.status===403)return{read:true,write:false,code:403};
+ if(pr.status===409||pr.status===422||pr.ok)return{read:true,write:true,code:200};
+ return{read:true,write:false,code:pr.status};}
 async function testToken(){if(!token()){status('No token saved. Paste one in Connect first.');return;}
- try{await gh('control.json');$('conndot').className='ok';$('conntext').textContent='Connected';
-  status('Connected. control.json found. TAKE is live.');}
+ status('Testing token read + write…');
+ try{const r=await ghWriteCheck();
+  if(r.read&&r.write){$('conndot').className='ok';$('conntext').textContent='Connected';
+   status('Connected. Token can read AND write gulfxtv/gulfx-ticker. TAKE is live.');}
+  else if(r.read){$('conndot').className='bad';$('conntext').textContent='Read-only token';
+   status('READ-ONLY TOKEN: it can read the repo but cannot write, so TAKE will fail.\n'+window.cbTokenFixText);}
+  else{$('conndot').className='bad';$('conntext').textContent='Connection failed';
+   status('Connection test failed: GitHub '+r.code+'.\n'+window.cbTokenFixText);}}
  catch(e){$('conndot').className='bad';$('conntext').textContent='Connection failed';
-  status('Connection test failed: '+e.message+'\nCheck: fine-grained token, repo gulfxtv/gulfx-ticker, Contents read/write.');}}
+  status('Connection test failed: '+ghErrText(e));}}
 function b64(s){return btoa(unescape(encodeURIComponent(s)));}
 async function readControl(){try{const j=await gh('control.json');
  return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))};}
@@ -520,7 +543,7 @@ async function writeControl(mut,label){
   await gh('control.json',{method:'PUT',body:JSON.stringify(body)});
   status('Sent: '+label+' at '+new Date().toLocaleTimeString()+' — landing on air in about 30-90 seconds.');
   return true;}
- catch(e){status('Send failed: '+e.message);return false;}}
+ catch(e){status('Send failed: '+ghErrText(e));if(/403|Resource not accessible/.test(String(e.message)))tab('setup');return false;}}
 function audioState(){return {volume:+$('vol').value/100,muted:$('mute').checked};}
 function volLabel(){$('volpct').textContent=$('vol').value+'%';
  $('volmeter').style.height=($('mute').checked?0:$('vol').value)+'%';}
