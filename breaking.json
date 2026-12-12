@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T19:47:26.979289+00:00",
+ "updated": "2026-12-12T20:16:38.347089+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 9 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,43 +20,73 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 0 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 21 in 6h window"
+   "note": "30 items in feed, 16 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T18:42:24+00:00",
-   "summary": "One person was killed and another wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
-   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "title": "NBA star Dwyane Wade\u2019s son Zaire Wade charged with attempted murder and animal cruelty",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T19:49:50+00:00",
+   "summary": "Former NBA star Dwyane Wade\u2019s son was charged with attempted murder in connection with an alleged altercation involving his girlfriend, according to multiple reports.",
+   "url": "https://www.wlox.com/2026/12/12/nba-star-dwyane-wades-son-zaire-wade-charged-with-attempted-murder-animal-cruelty/",
    "breaking": true,
    "marked": false
   },
   {
-   "title": "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T18:21:24+00:00",
-   "summary": "Community groups across the country will hold a 42-second moment of silence for 42-year-old Liang Jie Cai, known as Jacky. The call to action follows a nationwide outcry surrounding the Chinese immigrant's death.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally",
-   "breaking": true,
+   "title": "More than 200 children run in Chevron-Mississippi Kids Marathon in Gulfport",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T20:13:50+00:00",
+   "summary": "The race at Champions Green opens the Mississippi Gulf Coast Marathon weekend.",
+   "url": "https://www.wlox.com/2026/12/12/more-than-200-children-run-chevron-mississippi-kids-marathon-gulfport/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Three pedestrians die after being struck by cars on I-220",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-12T20:00:56+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - Three men died early Saturday after being struck by multiple vehicles on Interstate 220 in Jackson, police said. Jackson Police Department officers responded around 1:06 a.m. December 12, 2026, to the southbound lanes of I-220 near Industrial Drive followi",
+   "url": "https://www.wjtv.com/news/local-news/three-pedestrians-die-after-being-struck-by-cars-on-i-220/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Say \u2018I do\u2019 at Stonehenge after custodians of the ancient stones open site to wedding ceremonies",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T20:00:44+00:00",
+   "summary": "By DANICA KIRKA LONDON (AP) \u2014 Druids, history buffs and anyone looking for the ultimate destination wedding, take note: Stonehenge is now open for marriage ceremonies. The prehistoric stone circle that is one of England\u2019s biggest tourist attractions will begin taking bookings for",
+   "url": "https://www.wxxv25.com/say-i-do-at-stonehenge-after-custodians-of-the-ancient-stones-open-site-to-wedding-ceremonies/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Changes to federal program could impact local schools",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-12T20:00:21+00:00",
+   "summary": "Gulf Coast schools and libraries could face higher internet costs under potential changes to a federal funding program. Jakira Hunt with the Roy Howard Community Journalism Center explains how those changes could affect local services. The federal program is called E-Rate. Eva Ha",
+   "url": "https://www.wxxv25.com/changes-to-federal-program-could-impact-local-schools/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -200,32 +230,12 @@
    "marked": false
   },
   {
-   "title": "Pascagoula Police Department gets in the festive spirit",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-12T14:00:21+00:00",
-   "summary": "PASCAGOULA, Miss. (WXXV)- The Pascagoula Police Department is getting into the festive spirit! Employees in each department made the department look like a Christmas wonderland with stockings, nutcrackers, and multiple trees being put up. Santa has even made an appearance on the ",
-   "url": "https://www.wxxv25.com/pascagoula-police-department-gets-in-the-festive-spirit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Michael Jordan gifts $20 million to NBA Players Legacy Fund, creates \u2018The Jordan Assist\u2019",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-12T14:00:20+00:00",
-   "summary": "By TIM REYNOLDS Michael Jordan\u2019s latest assist might be his biggest one. Jordan has gifted $20 million to the NBA Players Legacy Fund, the NBA and the National Basketball Players Association announced Monday. That money will back a new initiative called \u201cThe Jordan Assist,\u201d anoth",
-   "url": "https://www.wxxv25.com/michael-jordan-gifts-20-million-to-nba-players-legacy-fund-creates-the-jordan-assist/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Study looks at how \u2018agricultural exceptionalism\u2019 harms water quality",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-12T14:00:00+00:00",
-   "summary": "A new publication from Tulane Institute on Water Resources Law and Policy identifies how federal law's special treatment for agriculture creates gaps in water quality and public health protections.",
-   "url": "https://mississippitoday.org/2026/12/12/study-agricultural-harms-water-quality/?utm_medium=rss",
+   "title": "Jacky Liang's family arrives in U.S. as supporters rally nationwide",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T19:55:04+00:00",
+   "summary": "More than 100 rallies were held across the U.S. Saturday in support of Jacky Liang, the organizing nonprofit said.",
+   "url": "https://www.cbsnews.com/news/jacky-liang-family-arrives-us-subway-attack-rallies/",
    "breaking": false,
    "marked": false
   },
@@ -236,6 +246,26 @@
    "published": "2026-12-12T19:21:21+00:00",
    "summary": "President Trump has signed a bill to keep the government funded for another three months, eliminating the threat of a shutdown.",
    "url": "https://www.cbsnews.com/news/government-shutdown-senate-house/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T18:42:24+00:00",
+   "summary": "One person was killed and another wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
+   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T18:21:24+00:00",
+   "summary": "Community groups across the country will hold a 42-second moment of silence for 42-year-old Liang Jie Cai, known as Jacky. The call to action follows a nationwide outcry surrounding the Chinese immigrant's death.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally",
    "breaking": false,
    "marked": false
   },
@@ -366,76 +396,6 @@
    "published": "2026-12-12T14:17:35+00:00",
    "summary": "Russia carried out a pair of deadly attacks in Ukraine Friday, including a car bombing that killed military leaders and civilians. President Trump continues to say there's hope for peace after speaking with Russia's Vladimir Putin.",
    "url": "https://www.cbsnews.com/video/russian-car-bomb-attack-kills-civilians-military-leaders-ukraine/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate votes to avoid government shutdown",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:14:38+00:00",
-   "summary": "The Senate approved a House-passed measure to keep the government through mid-March late Friday night, avoiding a government shutdown. The measure now heads to President Trump's desk.",
-   "url": "https://www.cbsnews.com/video/senate-votes-to-avoid-government-shutdown/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Shooting at Milwaukee Islamic center was targeted attack, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:07:41+00:00",
-   "summary": "A teenage gunman opened fire at a Milwaukee mosque Friday, killing one person and wounding another, before he was shot and killed. Police say it was a targeted attack on the Muslim community.",
-   "url": "https://www.cbsnews.com/video/shooting-at-milwaukee-islamic-center-was-targeted-attack-police-say/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T14:05:15+00:00",
-   "summary": "Puigdemont, 63, had been a fugitive from Spanish justice until recently. He fled to Waterloo, Belgium in 2017 after Catalonia's independence referendum was declared unconstitutional.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6076829/catalan-separatist-puigdemont-returns-to-spain",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Factory explosion in Serbia wounds hundreds",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:03:34+00:00",
-   "summary": "Hundreds of people were hurt after a massive blast at an explosives factory in Serbia. Local officials say several people were killed, and the small town where the factory is based has been evacuated.",
-   "url": "https://www.cbsnews.com/video/factory-explosion-in-serbia-wounds-hundreds/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Who Shot MJ? | Post Mortem",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:00:00+00:00",
-   "summary": "\"48 Hours\" correspondents Anne-Marie Green and Erin Moriarty discuss the case of 37-year-old firefighter, MJ Auman, who died from a gunshot wound in 2022. His wife, Heather, claims he shot himself after an argument but authorities believe she pulled the trigger. They discuss unai",
-   "url": "https://www.cbsnews.com/video/121226-48-hours-post-mortem-episode-8/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "12/12: CBS Saturday Morning",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T14:00:00+00:00",
-   "summary": "A factory explosion in Serbia wounded hundreds. Plus, a shooting at a Milwaukee Islamic center was a targeted attack, police say. All this and more.",
-   "url": "https://www.cbsnews.com/video/121226-cbs-saturday-morning/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eye Opener: Multiple blasts reported at explosives factory in Serbia",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T13:58:59+00:00",
-   "summary": "Hundreds are reported injured after multiple blasts at an explosives factory in Serbia. Meanwhile, surfers in Australia set out on a powerful display of unity. All that and all that matters in today's Eye Opener.",
-   "url": "https://www.cbsnews.com/video/eye-opener-multiple-blasts-reported-serbia-explosives-factory/",
    "breaking": false,
    "marked": false
   }
