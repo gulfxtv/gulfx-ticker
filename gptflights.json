@@ -1,6 +1,6 @@
 {
  "source": "FlightAware (managed connector CLI: airport-flights KGPT all) \u2014 gate times, America/Chicago",
- "generated": "2026-12-11T21:47:11-06:00",
+ "generated": "2026-12-11T22:16:58-06:00",
  "date": "2026-12-11",
  "airport": "Gulfport-Biloxi International (GPT)",
  "flights": [
@@ -226,22 +226,7 @@
    "est_raw": null,
    "act": null,
    "act_raw": null,
-   "status": "Landed",
-   "cancelled": false
-  },
-  {
-   "dir": "ARR",
-   "flight": "AA 5421",
-   "airline": "American",
-   "city": "Dallas-Fort Worth",
-   "code": "DFW",
-   "sched": "11:30 PM",
-   "sched_raw": "2026-12-11T23:30-06:00",
-   "est": "11:11 PM",
-   "est_raw": "2026-12-11T23:11-06:00",
-   "act": null,
-   "act_raw": null,
-   "status": "Scheduled",
+   "status": "Arrived",
    "cancelled": false
   },
   {
@@ -261,17 +246,32 @@
   },
   {
    "dir": "ARR",
+   "flight": "AA 5421",
+   "airline": "American",
+   "city": "Dallas-Fort Worth",
+   "code": "DFW",
+   "sched": "11:30 PM",
+   "sched_raw": "2026-12-11T23:30-06:00",
+   "est": "11:49 PM",
+   "est_raw": "2026-12-11T23:49-06:00",
+   "act": null,
+   "act_raw": null,
+   "status": "Taxiing",
+   "cancelled": false
+  },
+  {
+   "dir": "ARR",
    "flight": "AA 5533",
    "airline": "American",
    "city": "Charlotte",
    "code": "CLT",
    "sched": "11:55 PM",
    "sched_raw": "2026-12-11T23:55-06:00",
-   "est": "12:08 AM",
-   "est_raw": "2026-12-12T00:08-06:00",
+   "est": "12:03 AM",
+   "est_raw": "2026-12-12T00:03-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Scheduled",
+   "status": "Taxiing",
    "cancelled": false
   },
   {
