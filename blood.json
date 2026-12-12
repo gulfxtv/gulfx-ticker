@@ -4,9 +4,9 @@
  "window_days": 14,
  "sources": {
   "American Red Cross": {
-   "status": "blocked",
-   "note": "Remote end closed connection without response",
-   "drives": 0
+   "status": "ok",
+   "note": "drive API parsed (150 drive listings returned across 10 ZIP searches, before dedup), 148 passed the Coast-county / 14-day filter",
+   "drives": 148
   },
   "LifeSouth": {
    "status": "ok",
@@ -15,6 +15,105 @@
   }
  },
  "drives": [
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-13",
+   "start": "9:00 AM",
+   "end": "3:00 PM",
+   "location": "St. Patrick Catholic High School",
+   "city": "Biloxi",
+   "address": "18300 St. Patrick Road, Biloxi, MS 39532"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-14",
+   "start": "9:00 AM",
+   "end": "2:30 PM",
+   "location": "Holy Family Parish",
+   "city": "Pass Christian",
+   "address": "22342 Evangeline Road, Pass Christian, MS 39571"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-14",
+   "start": "12:00 PM",
+   "end": "6:00 PM",
+   "location": "Edgewater Mall",
+   "city": "Biloxi",
+   "address": "2600 Beach Blvd, Biloxi, MS 39531"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-15",
+   "start": "9:00 AM",
+   "end": "2:00 PM",
+   "location": "Memorial Hospital - Biloxi",
+   "city": "Biloxi",
+   "address": "150 Reynoir Street, Biloxi, MS 39530"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-15",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "location": "St. Martin Public Library",
+   "city": "Biloxi",
+   "address": "15004 Lemoyne Blvd., Biloxi, MS 39532"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-16",
+   "start": "12:00 PM",
+   "end": "5:00 PM",
+   "location": "American Red Cross - South Mississippi Chapter",
+   "city": "Gulfport",
+   "address": "612 E Pass Road, Gulfport, MS 39507"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-16",
+   "start": "12:00 PM",
+   "end": "4:30 PM",
+   "location": "Biloxi Community Center",
+   "city": "Biloxi",
+   "address": "591 Howard Ave, Biloxi, MS 39530"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-17",
+   "start": "7:30 AM",
+   "end": "5:30 PM",
+   "location": "Memorial Hospital Medical Office Building",
+   "city": "Gulfport",
+   "address": "4500 13th Street, Gulfport, MS 39501"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-17",
+   "start": "11:30 AM",
+   "end": "5:00 PM",
+   "location": "Media For Red Cross- Hancock County",
+   "city": "Bay Saint Louis",
+   "address": "Central Bible Church, Bay Saint Louis, MS 39520"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-18",
+   "start": "11:00 AM",
+   "end": "3:00 PM",
+   "location": "Gulf Coast Event Center",
+   "city": "Gulfport",
+   "address": "9475 US 49, Gulfport, MS 39503"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-18",
+   "start": "11:00 AM",
+   "end": "4:00 PM",
+   "location": "Ocean Springs Rotary Booster",
+   "city": "Ocean Springs",
+   "address": "Ocean Springs Civic Center, Ocean Springs, MS 39564"
+  },
   {
    "org": "LifeSouth Community Blood Centers",
    "date": "2026-12-19",
@@ -34,6 +133,51 @@
    "address": "7100 Hwy 614, Moss Point, MS 39562"
   },
   {
+   "org": "American Red Cross",
+   "date": "2026-12-21",
+   "start": "10:00 AM",
+   "end": "3:00 PM",
+   "location": "Orange Grove Public Library",
+   "city": "Gulfport",
+   "address": "12135 Old Hwy. 49, Gulfport, MS 39503"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-21",
+   "start": "12:00 PM",
+   "end": "6:00 PM",
+   "location": "Randolph Senior Center",
+   "city": "Pass Christian",
+   "address": "315 Clark Ave, Pass Christian, MS 39571"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-22",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "location": "The Salvation Army Kroc Center",
+   "city": "Biloxi",
+   "address": "575 Division Street, Biloxi, MS 39530"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-22",
+   "start": "12:00 PM",
+   "end": "6:00 PM",
+   "location": "American Red Cross - South Mississippi Chapter",
+   "city": "Gulfport",
+   "address": "612 E Pass Road, Gulfport, MS 39507"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-22",
+   "start": "1:30 PM",
+   "end": "5:30 PM",
+   "location": "Latimer Community Center",
+   "city": "Ocean Springs",
+   "address": "10908 Tucker Road, Ocean Springs, MS 39565"
+  },
+  {
    "org": "LifeSouth Community Blood Centers",
    "date": "2026-12-23",
    "start": "10:00 AM",
@@ -41,6 +185,15 @@
    "location": "Greer's Market - Hurley",
    "city": "Moss Point",
    "address": "7100 Hwy 614, Moss Point, MS 39562"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-24",
+   "start": "9:30 AM",
+   "end": "2:00 PM",
+   "location": "American Red Cross - South Mississippi Chapter",
+   "city": "Gulfport",
+   "address": "612 E Pass Road, Gulfport, MS 39507"
   }
  ]
 }

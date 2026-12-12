@@ -1,42 +1,46 @@
 {
- "generated": "2026-12-11T13:21:46-06:00",
+ "generated": "2026-12-11T19:21:54-06:00",
  "source": "School lunch menus for the target school day, taken live from each district's own published menu feed: elementary lunch menu via SchoolCafe guest menus (Hancock County School District; no schools/menus published there as of 2026-12-10); North Bay lunch menu via Nutrislice (Bay St. Louis-Waveland School District); Pass Christian Elementary lunch menu via SchoolCafe guest menus (Pass Christian Public School District); Harper McCaughan Elementary lunch menu via Nutrislice (Long Beach School District); Anniston Elementary lunch menu via SchoolCafe guest menus (Gulfport School District); K-8 lunch menu, Harrison County School District (includes D'Iberville) — district menus page; Popp's Ferry Elementary lunch menu via Nutrislice (Biloxi Public Schools); St. Martin East Elementary lunch menu via MealViewer (Jackson County School District); Arlington Elementary lunch menu via SchoolCafe guest menus (Pascagoula-Gautier School District). Elementary menus where a district publishes by level (Harrison County publishes a combined K-8 menu). Menus are subject to change by the districts.",
- "target_date": "2026-12-11",
+ "target_date": "2026-12-14",
  "districts": [
   {
    "name": "Bay St. Louis-Waveland",
    "menu": [
-    "Glazed BBQ Meatballs",
-    "with Cheesy Macaroni",
-    "Brunch Munchable",
-    "Seasoned Potato Wedges",
+    "Red Beans and Rice with Sausage",
+    "Cornbread",
+    "Turkey & Cheese Hoagie",
+    "Southern Turnip Greens",
     "Glazed Carrots",
-    "Fresh Fruit Bowl"
+    "Fresh Fruit Bowl",
+    "Assorted Fruit"
    ],
    "source": "https://bwsd.nutrislice.com/menu/north-bay/lunch/"
   },
   {
    "name": "Pass Christian",
    "menu": [
-    "Chicken Patty Sandwich",
-    "Spicy Chicken Breast Patty on Bun",
-    "Tuna Sandwich",
-    "Seasoned Potato Wedges",
-    "Spinach Salad",
-    "Chilled Blushing Pears",
-    "Chilled Mixed Berries"
+    "Chicken Tenders",
+    "Elementary Chef Salads",
+    "Ham and Cheese Sandwich",
+    "Hot Roll",
+    "Cheesy Broccoli",
+    "Garden Salad",
+    "Chilled Fruit Cocktail",
+    "Fresh Apples",
+    "BBQ Sauce",
+    "Crunchy Crackers"
    ],
    "source": "https://www.schoolcafe.com/PASSCHRISTIANSEPSCHDISTMS"
   },
   {
    "name": "Long Beach",
    "menu": [
-    "Cheese Pizza",
-    "Traditional Pepperoni Pizza",
-    "Italian Chicken Parm Wrap",
-    "Ham Sandwich",
-    "Seasoned Corn",
-    "Fresh Carrots",
+    "Fresh Baked Whole Grain Biscuit",
+    "Mashed Potatoes",
+    "Chicken Biscuit Sandwich",
+    "Turkey Sandwich",
+    "Savory Green Beans",
+    "Sliced Cucumbers",
     "Assorted Chilled Fruit"
    ],
    "source": "https://lbsdk12.nutrislice.com/menu/harper-mccaughan-elementary/lunch/"
@@ -44,24 +48,22 @@
   {
    "name": "Gulfport",
    "menu": [
-    "Meat Lovers Pizza",
-    "Turkey and Cheese Wraps",
-    "Crunchy Cheese Flavored Snacks",
-    "Garden Salad",
-    "Seasoned Potato Wedges",
-    "Fresh Oranges"
+    "Manager Special Entree",
+    "Manager Special Grain",
+    "Manager Special Vegetable",
+    "Assortment of Frozen Fruit Juice Cups",
+    "Fresh Fruit Cups"
    ],
    "source": "https://www.schoolcafe.com/GULFPORTSEPARATESCHOOLDISTMS"
   },
   {
    "name": "Harrison County",
    "menu": [
-    "PIZZA, SHEET, PEPPERONI",
-    "PIZZA, SHEET, CHEESE",
+    "Chicken/Sausage Jambalaya",
+    "Toast, Garlic WW",
     "Ham & Cheese Sub Basket",
     "Grilled Chicken Salad K-8",
-    "Carrots, Baby with Dip",
-    "Celery Sticks with Dip",
+    "Broccoli w/ Cheese Sauce",
     "Chilled Peach Slices",
     "Chilled Pears Diced",
     "Pineapple Tidbits",
@@ -72,30 +74,29 @@
   {
    "name": "Biloxi",
    "menu": [
-    "Classic Cheese Pizza",
-    "BBQ Pork Sandwich",
-    "Pickles",
+    "Fresh Baked Whole Grain Biscuit",
+    "Mashed Potatoes",
+    "Sauteed Peppers & Onions",
+    "Cheese Stuffed Breadsticks",
+    "Marinara Sauce",
     "Sunbutter & Grape Jelly Sandwich",
-    "Seasoned Broccoli",
-    "Carrot & Celery Sticks",
-    "Fresh Whole Fruit",
-    "Strawberry Mango Frozen SideKicks",
-    "Gelatin with Fruit"
+    "Vegetarian Baked Beans",
+    "Savory Green Beans",
+    "Fresh Carrots",
+    "Fresh Whole Fruit"
    ],
    "source": "https://biloxischools.nutrislice.com/menu/popps-ferry/lunch/"
   },
   {
    "name": "St. Martin · Jackson County",
    "menu": [
+    "BBQ Chicken Sandwich",
     "Chef Salad",
-    "Green Beans",
-    "Mashed Potatoes",
+    "Baked Beans",
+    "Tater Tots",
     "Fruit Cocktail",
     "Variety of Fresh Fruit",
-    "Cheese and Yogurt Plate",
-    "Variety of Dipping Sauce",
-    "Chicken Tenders",
-    "Garlic Knot"
+    "Cheese and Yogurt Plate"
    ],
    "source": "https://schools.mealviewer.com/school/StMartinEastElementary"
   }
