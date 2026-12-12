@@ -105,6 +105,11 @@ body{background:#15171c}
 .sdkey.pvw{background:rgba(47,174,87,.4)} .sdkey.pgm{background:rgba(224,58,58,.45)}
 kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-radius:3px;padding:0 5px;font-size:12px}
 @media(max-width:1100px){#layout{grid-template-columns:200px 1fr}#rightcol{grid-column:1/-1}}
+.screen .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:linear-gradient(160deg,#1a2029,#0c0e11);color:var(--dim);text-align:center;padding:14px;font-size:13px}
+.screen .placeholder button{font-size:15px;padding:11px 18px}
+.monitor .unload{font-size:11px;padding:3px 8px;margin-left:8px}
+body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+#litebtn.on{background:var(--acc);color:#111;font-weight:800}
 @media(max-width:760px){
  #layout{grid-template-columns:1fr}
  #monitors{grid-template-columns:1fr}
@@ -115,6 +120,7 @@ kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-r
 <div id="menubar">
   <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
   <div class="menu">GulfX TV &bull; Studio Mode</div>
+  <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
   <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
     <button onclick="document.getElementById('connectdock').scrollIntoView({behavior:'smooth'})">Connect</button></div>
 </div>
@@ -140,12 +146,16 @@ kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-r
   <div id="centercol">
     <div id="monitors">
       <div class="monitor pvw">
-        <div class="screen"><iframe id="pvwframe" title="Preview" allow="autoplay"></iframe></div>
-        <div class="tag"><span class="which">PREVIEW</span><span class="scenename" id="pvwname">—</span></div>
+        <div class="screen"><iframe id="pvwframe" title="Preview" allow="autoplay"></iframe>
+        <div class="placeholder" id="pvwph"><span id="pvwphtext">Tap a scene or video to load Preview.</span>
+        <button class="big" id="pvwload" onclick="loadPreview()" style="display:none">Load Preview</button></div></div>
+        <div class="tag"><span class="which">PREVIEW<button class="unload" id="pvwunload" onclick="unloadPreview()" style="display:none">Unload</button></span><span class="scenename" id="pvwname">—</span></div>
       </div>
       <div class="monitor pgm">
-        <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay"></iframe></div>
-        <div class="tag"><span class="which">LIVE / PROGRAM</span><span class="scenename" id="pgmname">Rotation</span></div>
+        <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay"></iframe>
+        <div class="placeholder" id="pgmph"><span>Live monitor not loaded (saves memory).</span>
+        <button class="big" onclick="loadLive()">Load Live Monitor</button></div></div>
+        <div class="tag"><span class="which">LIVE / PROGRAM<button class="unload" id="pgmunload" onclick="unloadLive()" style="display:none">Unload</button></span><span class="scenename" id="pgmname">Rotation</span></div>
       </div>
     </div>
     <div id="landing"></div>
@@ -163,6 +173,7 @@ kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-r
     <p class="note">Preview shows the exact scene/video full-frame. Live is a monitor of the broadcast page &mdash; it lags your OBS output by the publish/poll delay, it is not the encoder. Double-click a scene or video to take it straight to air.</p>
 
     <div class="dock"><h2>Inputs <span>click = preview &bull; double-click = take</span></h2>
+      <div class="body" style="padding-bottom:0"><label class="chk" style="margin:0"><input type="checkbox" id="thumbtoggle" onchange="setThumbs(this.checked)"> Live thumbnails (off = static tiles, saves memory)</label></div>
       <div class="body"><div id="inputgrid"></div></div></div>
 
     <!-- VIDEOS / MEDIA DOCK -->
@@ -275,6 +286,41 @@ kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-r
 const OWNER='gulfxtv',REPO='gulfx-ticker',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const $=id=>document.getElementById(id);
 let hold=false, previewSel=null, liveLabel='Rotation', pendingCmd=null;
+/* ---- lite mode: iOS Safari dies with several live 24cast iframes ---- */
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function autoLite(){return IS_IOS||Math.min(screen.width,screen.height)<=760||window.innerWidth<=760;}
+let LITE=(()=>{const v=localStorage.getItem('cb_lite');return v==null?autoLite():v==='1';})();
+let thumbsOn=(()=>{const v=localStorage.getItem('cb_thumbs');return v==null?!LITE:v==='1';})();
+let pvwLoaded=false,pgmLoaded=false,pvwWanted=false;
+function applyLiteUI(){
+ document.body.classList.toggle('lite',LITE);
+ $('litebtn').classList.toggle('on',LITE);
+ $('litebtn').textContent=LITE?'Lite: ON':'Lite: OFF';
+ $('thumbtoggle').checked=thumbsOn&&!LITE;
+ $('thumbtoggle').disabled=LITE;
+}
+function toggleLite(){LITE=!LITE;localStorage.setItem('cb_lite',LITE?'1':'0');
+ if(LITE){unloadThumbs();unloadLive();}
+ else{loadLive();if(thumbsOn)lazyThumbs();}
+ applyLiteUI();status(LITE?'Lite mode ON: one monitor at a time, static input tiles.':'Lite mode OFF: dual monitors + thumbnails.');}
+function loadPreview(){if(!previewSel)return;
+ if(LITE)unloadLive();
+ $('pvwframe').src=previewURL(previewSel);pvwLoaded=true;pvwWanted=true;
+ $('pvwph').style.display='none';$('pvwunload').style.display='';}
+function unloadPreview(){const f=$('pvwframe');f.removeAttribute('src');f.src='about:blank';
+ pvwLoaded=false;$('pvwph').style.display='flex';$('pvwunload').style.display='none';
+ $('pvwload').style.display=previewSel?'':'none';
+ $('pvwphtext').textContent=previewSel?('Preview unloaded: '+previewSel.label):'Tap a scene or video to load Preview.';}
+function loadLive(){if(LITE)unloadPreview();
+ $('pgmframe').src='24cast.html';pgmLoaded=true;
+ $('pgmph').style.display='none';$('pgmunload').style.display='';}
+function unloadLive(){const f=$('pgmframe');f.removeAttribute('src');f.src='about:blank';
+ pgmLoaded=false;$('pgmph').style.display='flex';$('pgmunload').style.display='none';}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(pvwLoaded){unloadPreview();pvwWanted=true;}
+  if(LITE&&pgmLoaded)unloadLive();}
+ else if(!LITE&&pvwWanted&&previewSel)loadPreview();
+});
 const SCENES=[
  ['Flight Deck','group'],
  ['GPT — Gulfport','scene-flightdeck','KGPT','sub'],['MSY — New Orleans','scene-flightdeck','KMSY','sub'],
@@ -312,7 +358,7 @@ function previewURL(sel){
 }
 function setPreview(sel){
  previewSel=sel;
- $('pvwframe').src=previewURL(sel);
+ loadPreview();
  $('pvwname').textContent=sel.label;
  document.querySelectorAll('.sceneitem').forEach(el=>el.classList.remove('pvw'));
  document.querySelectorAll('.vid').forEach(el=>el.classList.remove('pvw'));
@@ -327,8 +373,10 @@ function markLive(label){
  if(previewSel&&previewSel.kind==='scene'&&previewSel.idx!=null){
   const el=$('scene-'+previewSel.idx);if(el)el.classList.add('pgm');}
 }
-$('pgmframe').src='24cast.html';
+applyLiteUI();
+if(!LITE)setTimeout(loadLive,250);
 setInterval(()=>{ /* keep program monitor muted; it is a monitor, not speakers */
+ if(!pgmLoaded)return;
  try{const d=$('pgmframe').contentDocument;
   if(d)d.querySelectorAll('video').forEach(v=>{v.muted=true;});}catch(e){}
 },1500);
@@ -502,12 +550,8 @@ const INPUTS=[
 $('inputgrid').innerHTML='';
 INPUTS.forEach((inp,i)=>{
  const b=document.createElement('button');b.className='inputtile';b.id='input-'+i;
- const th=document.createElement('div');th.className='thumb';
- if(inp[3]){const f=document.createElement('iframe');
-  f.src='24cast.html?preview='+inp[1]+(inp[2]?'&airport='+inp[2]:'');
-  f.title=inp[0];th.appendChild(f);
-  requestAnimationFrame(()=>{const w=th.clientWidth||150;f.style.transform='scale('+(w/1400)+')';});
- }else{const d=document.createElement('div');d.className='tilelabel';d.textContent=inp[0].toUpperCase();th.appendChild(d);}
+ const th=document.createElement('div');th.className='thumb';th.id='thumb-'+i;
+ const d=document.createElement('div');d.className='tilelabel';d.textContent=inp[0].toUpperCase();th.appendChild(d);
  const cap=document.createElement('div');cap.className='cap';
  cap.innerHTML='<span>'+inp[0]+'</span><span style="color:var(--dim)">IN '+(i+1)+'</span>';
  b.appendChild(th);b.appendChild(cap);
@@ -516,6 +560,21 @@ INPUTS.forEach((inp,i)=>{
  b.ondblclick=()=>{setPreview(sel());take();};
  $('inputgrid').appendChild(b);
 });
+let thumbTimers=[];
+function unloadThumbs(){thumbTimers.forEach(clearTimeout);thumbTimers=[];
+ document.querySelectorAll('#inputgrid .thumb iframe').forEach(f=>{f.removeAttribute('src');f.remove();});}
+function lazyThumbs(){unloadThumbs();if(LITE||!thumbsOn)return;
+ INPUTS.forEach((inp,i)=>{if(!inp[3])return;
+  thumbTimers.push(setTimeout(()=>{if(LITE||!thumbsOn||document.hidden)return;
+   const th=$('thumb-'+i);if(!th||th.querySelector('iframe'))return;
+   const f=document.createElement('iframe');
+   f.src='24cast.html?preview='+inp[1]+(inp[2]?'&airport='+inp[2]:'');
+   f.title=inp[0];f.loading='lazy';th.appendChild(f);
+   const w=th.clientWidth||150;f.style.transform='scale('+(w/1400)+')';
+  },900+i*700));});}
+function setThumbs(on){thumbsOn=on;localStorage.setItem('cb_thumbs',on?'1':'0');
+ if(on&&!LITE)lazyThumbs();else unloadThumbs();applyLiteUI();}
+applyLiteUI();if(!LITE&&thumbsOn)lazyThumbs();
 /* keep status bar + input borders in sync */
 const _setPreview=setPreview;
 setPreview=function(sel){_setPreview(sel);
@@ -702,6 +761,7 @@ async function connectDeck(){
 }
 window.__sdTest={jpegPackets,bmpPackets,bmpBytes,keyImage,deckActions,DECK_MODELS};
 renderDeckGrid();
-/* default preview: Flight Deck GPT */
-previewScene(1);
+/* default preview: Flight Deck GPT (desktop only — lite waits for a tap) */
+if(!LITE)previewScene(1);
+else status('Lite mode (phone): tap a scene to load Preview. TAKE/CUT, GFX, lower thirds, videos and cues all work. Live monitor loads only when you tap it.');
 </script></body></html>
