@@ -1,19 +1,19 @@
 {
  "source": "Government live feeds only: NASA TV (HLS) + official YouTube live webcasts (NASA/ISS, White House, Mississippi Legislature, Coast city councils). No C-SPAN, no commercial video.",
- "fetched_at": "2026-12-12T01:19:12.129739-06:00",
+ "fetched_at": "2026-12-12T01:44:11.132103-06:00",
  "notes": "Council feeds: only cities with a verified official YouTube channel are listed; unverified cities are left out, never guessed.",
  "nasa_tv": {
   "live": false,
   "stream": null,
   "label": "NASA TV",
-  "detail": "NASA TV probe failed: <urlopen error timed out>",
+  "detail": "NASA TV variant playlist HTTP 404",
   "credit": "Official feed: NASA \u2014 public domain",
   "source": "https://www.nasa.gov/live/"
  },
  "iss": {
-  "live": false,
-  "video_id": null,
-  "title": null,
+  "live": true,
+  "video_id": "zY-ep8L9KGQ",
+  "title": "Live Video from the International Space Station (Official NASA Stream)",
   "label": "ISS Live \u2014 Earth View",
   "detail": null,
   "credit": "Official feed: NASA \u2014 public domain",
@@ -45,7 +45,7 @@
    "video_id": null,
    "title": null,
    "label": "Biloxi City Council",
-   "detail": "YouTube probe failed: <urlopen error timed out>",
+   "detail": null,
    "credit": "Official feed: City of Biloxi \u2014 public webcast",
    "source": "https://www.youtube.com/channel/UCXEvdG-WjaV2VlRzj-ENQVA/live",
    "schedule": "1st Tue 6:00 PM; 3rd & 4th Tue 1:30 PM",
