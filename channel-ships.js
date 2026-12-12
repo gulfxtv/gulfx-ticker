@@ -77,7 +77,7 @@
     '#shipmap .port i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #f5b921;box-shadow:0 0 10px rgba(0,0,0,.8)}' +
     '#shipmap .port b{position:absolute;white-space:nowrap;font-size:25px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 2px 8px #000,0 0 18px rgba(0,0,0,.9)}' +
     '#shipmap .water{position:absolute;z-index:2;font-size:22px;font-weight:800;letter-spacing:5px;color:rgba(207,226,245,.55)}' +
-    '#shiplegend{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:19px;color:#cfe2f5}' +
+    '#shiplegend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:16px;color:#cfe2f5}' +
     '#shiplegend .lg{display:flex;align-items:center;gap:6px;white-space:nowrap}' +
     '#shiplegend .sw{width:26px;height:16px;border-radius:3px;display:inline-block}' +
     '#shipcards{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}' +
