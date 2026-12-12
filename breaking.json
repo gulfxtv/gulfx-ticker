@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T09:17:23.364203+00:00",
+ "updated": "2026-12-12T09:47:54.467471+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 1 in 6h window"
   }
  },
  "items": [
@@ -100,22 +100,12 @@
    "marked": false
   },
   {
-   "title": "Biloxi business owners decorate Howard Avenue trees ahead of Christmas on the Avenue",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T03:41:56+00:00",
-   "summary": "Trees will be donated to families without one after holiday events end in downtown Biloxi",
-   "url": "https://www.wlox.com/2026/12/12/biloxi-business-owners-decorate-howard-avenue-trees-ahead-christmas-avenue/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Participants pick up packets ahead of Keesler Federal Mississippi Gulf Coast Marathon",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T03:41:09+00:00",
-   "summary": "Friday at the Gulfport Transit Center, participants in this year\u2019s Mississippi Gulf Coast Marathon picked up their runners\u2019 packets.",
-   "url": "https://www.wlox.com/2026/12/12/participants-pick-up-packets-ahead-keesler-federal-mississippi-gulf-coast-marathon/",
+   "title": "A huge blast at a Serbian explosives factory causes fatalities and injures hundreds",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T09:18:01+00:00",
+   "summary": "A massive explosion at an explosives factory near Serbia's capital has caused fatalities, injured hundreds, damaged houses and forced evacuations.",
+   "url": "https://www.npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
    "breaking": false,
    "marked": false
   },
@@ -126,16 +116,6 @@
    "published": "2026-12-12T08:31:39+00:00",
    "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia",
    "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Supreme Court halts order reinstating deportation protections for some",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T03:35:00+00:00",
-   "summary": "The Supreme Court on Friday temporarily halted an order that could restore deportation protections for hundreds of thousands of Venezuelan migrants.",
-   "url": "https://www.cbsnews.com/news/supreme-court-halts-venezuelan-tps-deportation-protections/",
    "breaking": false,
    "marked": false
   }
