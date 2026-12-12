@@ -4,239 +4,174 @@
 <title>Coast Beacon Control Room — GulfX TV</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#1b1e24;--panel:#262a31;--panel2:#2e333b;--edge:#14161a;--txt:#e8eaed;--dim:#9aa3ad;--acc:#f5b921;--grn:#2fae57;--red:#e03a3a;--blue:#3a7bd5}
-body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,sans-serif;font-size:14px}
-button{background:#3a4048;color:var(--txt);border:1px solid #4a515a;border-radius:4px;padding:7px 10px;font-size:13px;cursor:pointer}
-button:hover{background:#454d57}button:active{background:var(--acc);color:#111}
-button.big{background:var(--acc);color:#111;font-weight:800}
-input,select,textarea{background:#171a1f;color:var(--txt);border:1px solid #4a515a;border-radius:4px;padding:7px;font-size:14px;width:100%}
-label{color:var(--dim);font-size:12px;display:block;margin:8px 0 3px;text-transform:uppercase;letter-spacing:.5px}
-a{color:var(--acc)}
-/* top menu bar */
-#menubar{display:flex;align-items:center;gap:14px;background:#23272e;border-bottom:1px solid var(--edge);padding:7px 12px;flex-wrap:wrap}
-#menubar .title{font-weight:800;letter-spacing:1px;font-size:15px}
+:root{--bg:#0d1420;--panel:#14202f;--panel2:#1a2a3d;--edge:#24344a;--txt:#eef2f7;--dim:#93a5ba;--acc:#f5b921;--grn:#2fae57;--red:#e03a3a}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.45}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--acc)}button:active{background:var(--acc);color:#111}
+button.big{background:var(--acc);color:#111;font-weight:800;border-color:var(--acc)}
+input,select,textarea{background:#0a101a;color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:10px;font-size:15px;width:100%;min-height:44px}
+label{color:var(--dim);font-size:12px;display:block;margin:14px 0 5px;text-transform:uppercase;letter-spacing:.8px}
+a{color:var(--acc)} .note{color:var(--dim);font-size:13px;line-height:1.55}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--txt);margin:10px 0;text-transform:none;letter-spacing:0}
+.chk input{width:20px;height:20px;min-height:0}
+/* top bar */
+#menubar{display:flex;align-items:center;gap:16px;padding:14px 20px;flex-wrap:wrap;max-width:1500px;margin:0 auto}
+#menubar .title{font-weight:900;letter-spacing:1.5px;font-size:18px}
 #menubar .title span{color:var(--acc)}
 #menubar .menu{color:var(--dim);font-size:13px}
-#conn{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+#conn{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
 #conndot{width:11px;height:11px;border-radius:50%;background:#666;display:inline-block}
 #conndot.ok{background:var(--grn)}#conndot.bad{background:var(--red)}
-#status{background:#14161a;border-bottom:1px solid var(--edge);padding:6px 12px;font-size:13px;color:#cfd6de;white-space:pre-wrap}
-/* layout */
-#layout{display:grid;grid-template-columns:230px 1fr 330px;gap:6px;padding:6px;align-items:start}
-.dock{background:var(--panel);border:1px solid var(--edge);border-radius:4px;overflow:hidden}
-.dock>h2{background:#2b3038;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-bottom:1px solid var(--edge);display:flex;justify-content:space-between}
-.dock .body{padding:9px}
-#centercol{display:flex;flex-direction:column;gap:6px;min-width:0}
-#monitors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.monitor{background:#101216;border:1px solid var(--edge);border-radius:4px;padding:8px}
-.monitor .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border:3px solid #333}
-.monitor.pvw .screen{border-color:var(--grn)}
-.monitor.pgm .screen{border-color:var(--red)}
+#litebtn.on{background:var(--acc);color:#111;font-weight:800}
+#status{max-width:1500px;margin:0 auto;padding:0 20px 6px;font-size:13.5px;color:var(--dim);white-space:pre-wrap}
+#streamstatus{display:none}
+main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
+/* monitors */
+#monitors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.monitor .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:12px;border:3px solid #2a3a50}
+.monitor.pvw .screen{border-color:var(--grn)} .monitor.pgm .screen{border-color:var(--red)}
 .monitor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.monitor .tag{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 0;font-weight:800;letter-spacing:1px;font-size:13px}
-.monitor.pvw .tag .which{color:var(--grn)} .monitor.pgm .tag .which{color:var(--red)}
-.monitor .scenename{color:var(--txt);font-weight:600;letter-spacing:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#landing{display:none;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:4px;padding:7px 10px;font-size:13px;text-align:center}
-/* transition bar */
-#transbar{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
-#transbar .dock{flex:1}
-#transbar .body{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#take{background:var(--red);color:#fff;font-size:20px;font-weight:900;letter-spacing:2px;padding:14px 34px;border-color:#ff6b6b}
-#cutbtn{background:#3a4048;font-size:16px;font-weight:800;padding:14px 22px}
+.monitor .tag{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px 0;font-weight:900;letter-spacing:1.5px;font-size:14px}
+.monitor.pvw .which{color:var(--grn)} .monitor.pgm .which{color:var(--red)}
+.monitor .scenename{font-weight:600;letter-spacing:0;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.monitor .unload{font-size:12px;padding:4px 10px;min-height:32px;margin-left:10px}
+.screen .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(160deg,#16263a,#0a101a);color:var(--dim);text-align:center;padding:18px;font-size:14px}
+#landing{display:none;margin-top:14px;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center}
+/* transition */
+#transbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:20px 0 6px}
 #transbar select{width:auto}
+#take{background:var(--red);color:#fff;font-size:22px;font-weight:900;letter-spacing:3px;padding:16px 52px;border-color:#ff6b6b;border-radius:12px}
+#cutbtn{font-size:17px;font-weight:800;padding:16px 30px;border-radius:12px}
 #holdbtn.on{background:#1d7a3a;border-color:var(--grn)}
-/* scenes dock */
-.sceneitem{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:3px;padding:7px 9px;font-size:14px;color:var(--txt)}
-.sceneitem:hover{background:#343a43}
-.sceneitem.pvw{background:rgba(47,174,87,.25);box-shadow:inset 3px 0 0 var(--grn)}
-.sceneitem.pgm{background:rgba(224,58,58,.28);box-shadow:inset 3px 0 0 var(--red)}
-.sceneitem.sub{padding-left:24px;font-size:13px;color:#cfd6de}
-.scenegroup{color:var(--dim);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:9px 9px 3px}
-/* sources */
-.srcrow{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #31363f}
-.srcrow .eye{background:transparent;border:0;font-size:16px;padding:2px 4px;color:var(--dim)}
-.srcrow .eye.on{color:var(--txt)}
-.srcrow b{flex:1;font-weight:600;font-size:13px}
-.note{color:var(--dim);font-size:12.5px;line-height:1.5}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);margin:7px 0;text-transform:none;letter-spacing:0}
-.chk input{width:18px;height:18px}
-/* videos */
-.vid{display:flex;align-items:center;gap:7px;padding:6px 4px;border-bottom:1px solid #31363f}
-.vid b{flex:1;font-size:13px;font-weight:600;word-break:break-all}
-.vid button{flex:0 0 auto;padding:5px 10px}
-.vid.pvw{background:rgba(47,174,87,.18)}
-progress{width:100%;height:16px;display:none;margin-top:6px}
-/* lower third preview */
-#ltprev{background:linear-gradient(160deg,#123058,#06101f);border-radius:4px;height:120px;position:relative;overflow:hidden;margin-top:8px}
-#ltprev .lt{position:absolute;left:14px;bottom:14px;background:rgba(4,12,24,.92);border-left:6px solid var(--acc);padding:8px 14px;border-radius:4px;max-width:92%}
-#ltprev .lt b{font-size:19px;display:block}#ltprev .lt span{color:#9fc2e8;font-size:13px}
-#ltprev .lt.viper{border-left-color:#7ee787}#ltprev .lt.gulfx{border-left-color:#ff7ab6}
-#ltprev .lt.minimal{background:rgba(0,0,0,.55);border-left:0}
-/* mixer */
-.mixerrow{display:flex;align-items:center;gap:10px;padding:6px 2px}
-.mixerrow b{width:92px;font-size:13px}
-.mixerrow input[type=range]{flex:1;accent-color:var(--grn)}
-.meter{width:9px;height:44px;background:#171a1f;border:1px solid #4a515a;position:relative;overflow:hidden}
-.meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--grn) 60%,#f5b921 82%,var(--red));height:0%}
-.tabs{display:flex;background:#2b3038;border-bottom:1px solid var(--edge)}
-.tabs button{flex:1;background:transparent;border:0;border-radius:0;padding:8px 2px;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
-.tabs button.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 2px 0 var(--acc)}
-.tabpage{display:none}.tabpage.on{display:block}
-#rightcol{display:flex;flex-direction:column;gap:6px}
-/* Livestream Studio-style switcher skin */
-body{background:#15171c}
-#menubar{background:linear-gradient(#2a2e35,#1e2127)}
-.monitor{background:#0c0e11}
-.monitor .tag .which{background:#22262d;padding:3px 10px;border-radius:3px}
-#streamstatus{display:flex;gap:16px;align-items:center;background:#101216;border-bottom:1px solid var(--edge);padding:6px 12px;font-size:12.5px;letter-spacing:.6px;flex-wrap:wrap}
-#streamstatus .dot{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
-#inputgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.inputtile{background:#101216;border:2px solid #333943;border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--txt)}
+/* one bottom dock */
+#dock{margin-top:22px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#0f1a29}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;background:transparent;border:0;border-radius:0;padding:16px 18px;font-size:14px;font-weight:700;letter-spacing:.6px;color:var(--dim);min-height:54px}
+.tabs button.on{color:var(--txt);box-shadow:inset 0 -3px 0 var(--acc);background:var(--panel)}
+.tabpage{display:none;padding:22px}.tabpage.on{display:block}
+.tabpage h3{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:22px 0 10px}
+.tabpage h3:first-child{margin-top:0}
+/* scenes */
+#scenelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.scenegroup{grid-column:1/-1;color:var(--acc);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-top:10px}
+.sceneitem{text-align:left;padding:14px 16px;font-size:15px;border-radius:10px;background:var(--panel2)}
+.sceneitem.sub{font-size:14px;color:#cfd9e6}
+.sceneitem.pvw{box-shadow:inset 0 0 0 2px var(--grn);background:rgba(47,174,87,.18)}
+.sceneitem.pgm{box-shadow:inset 0 0 0 2px var(--red);background:rgba(224,58,58,.2)}
+#inputgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}
+.inputtile{background:#0a101a;border:2px solid var(--edge);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--txt)}
 .inputtile .thumb{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .inputtile .thumb iframe{position:absolute;left:0;top:0;width:1400px;height:896px;border:0;transform-origin:0 0;pointer-events:none}
-.inputtile .thumb .tilelabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1px;color:#cfd6de;background:linear-gradient(160deg,#232a36,#101216);text-align:center;padding:6px}
-.inputtile .cap{display:flex;justify-content:space-between;padding:5px 8px;font-size:12.5px;font-weight:700;background:#22262d}
+.inputtile .thumb .tilelabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1px;color:#cfd9e6;background:linear-gradient(160deg,#1c2f47,#0a101a);text-align:center;padding:8px}
+.inputtile .cap{display:flex;justify-content:space-between;padding:8px 10px;font-size:13px;font-weight:700}
 .inputtile.pvw{border-color:var(--grn)} .inputtile.pgm{border-color:var(--red)}
-.cuegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cuebtn{padding:14px 6px;font-weight:800;letter-spacing:.5px}
-#sdkeys{display:grid;gap:6px;margin-top:8px}
-.sdkey{aspect-ratio:1;border-radius:8px;background:#22262d;border:1px solid #3a4048;color:var(--txt);font-size:11px;font-weight:700;padding:3px;overflow:hidden}
+/* lists */
+.srcrow,.vid{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--edge)}
+.srcrow .eye{background:transparent;border:0;font-size:18px;color:var(--dim);min-height:40px}
+.srcrow .eye.on{color:var(--acc)} .srcrow b,.vid b{flex:1;font-weight:600}
+.vid.pvw{background:rgba(47,174,87,.15);border-radius:8px}
+progress{width:100%;height:16px;display:none;margin-top:8px}
+/* lower third */
+#ltprev{background:linear-gradient(160deg,#123058,#06101f);border-radius:12px;height:150px;position:relative;overflow:hidden;margin-top:14px}
+#ltprev .lt{position:absolute;left:18px;bottom:18px;background:rgba(4,12,24,.92);border-left:6px solid var(--acc);padding:10px 16px;border-radius:6px;max-width:92%}
+#ltprev .lt b{font-size:22px;display:block}#ltprev .lt span{color:#9fc2e8;font-size:14px}
+#ltprev .lt.viper{border-left-color:#7ee787}#ltprev .lt.gulfx{border-left-color:#ff7ab6}
+#ltprev .lt.minimal{background:rgba(0,0,0,.55);border-left:0}
+/* audio/cues/deck */
+.mixerrow{display:flex;align-items:center;gap:14px;padding:10px 0}
+.mixerrow b{min-width:70px}.mixerrow input[type=range]{flex:1;accent-color:var(--grn);min-height:0}
+.meter{width:10px;height:48px;background:#0a101a;border:1px solid var(--edge);position:relative;overflow:hidden;border-radius:4px}
+.meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--grn) 60%,#f5b921 82%,var(--red));height:0%}
+.cuegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.cuebtn{padding:20px 8px;font-weight:800;font-size:16px;border-radius:12px}
+#sdkeys{display:grid;gap:8px;margin-top:14px;max-width:640px}
+.sdkey{aspect-ratio:1;border-radius:10px;background:var(--panel2);border:1px solid var(--edge);color:var(--txt);font-size:12px;font-weight:700;padding:4px;overflow:hidden}
 .sdkey.pvw{background:rgba(47,174,87,.4)} .sdkey.pgm{background:rgba(224,58,58,.45)}
-kbd{background:#171a1f;border:1px solid #4a515a;border-bottom-width:2px;border-radius:3px;padding:0 5px;font-size:12px}
-@media(max-width:1100px){#layout{grid-template-columns:200px 1fr}#rightcol{grid-column:1/-1}}
-.screen .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:linear-gradient(160deg,#1a2029,#0c0e11);color:var(--dim);text-align:center;padding:14px;font-size:13px}
-.screen .placeholder button{font-size:15px;padding:11px 18px}
-.monitor .unload{font-size:11px;padding:3px 8px;margin-left:8px}
-body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
-#litebtn.on{background:var(--acc);color:#111;font-weight:800}
+kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12px}
+/* injected panels: flatten boxes-in-boxes */
+.cbovp section,#rundown-dock section{background:transparent!important;border:0!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;padding:6px 0 18px!important;margin:0 0 18px!important}
 @media(max-width:760px){
- #layout{grid-template-columns:1fr}
  #monitors{grid-template-columns:1fr}
- #scenedock{order:2}#centercol{order:1}#rightcol{order:3}
+ main{padding:6px 12px 32px}#menubar,#status{padding-left:12px;padding-right:12px}
+ .tabpage{padding:16px}
+ #take{padding:16px 40px}
 }
 </style></head><body>
 
 <div id="menubar">
   <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
-  <div class="menu">GulfX TV &bull; Studio Mode</div>
-  <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
+  <div class="menu">GulfX TV</div>
+  <span id="ss-live" style="color:var(--red);font-weight:700;font-size:13px">PROGRAM: Rotation</span>
+  <span id="ss-pvw" style="color:var(--grn);font-weight:700;font-size:13px">PREVIEW: —</span>
   <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
-    <button onclick="document.getElementById('connectdock').scrollIntoView({behavior:'smooth'})">Connect</button></div>
+    <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
+    <button onclick="tab('settings')">Connect</button></div>
 </div>
-<div id="streamstatus">
- <span><span class="dot" style="background:var(--red)"></span>STREAM: COAST BEACON (monitor)</span>
- <span><span class="dot" style="background:#666"></span>REC: not recording here — OBS records</span>
- <span id="ss-live">PROGRAM: Rotation</span>
- <span id="ss-pvw">PREVIEW: —</span>
- <span style="margin-left:auto;color:var(--dim)">Command lag ~30–90s</span>
-</div>
-<div id="status">Ready. Click a scene to load it in Preview, then TAKE to put it on air. Commands land in about 30&ndash;90 seconds (GitHub Pages lag); the channel checks every 10 seconds.</div>
+<div id="status">Ready. Pick a scene, then TAKE to put it on air. Commands land in about 30&ndash;90 seconds.</div>
 
-<div id="layout">
-  <!-- SCENES DOCK -->
-  <div class="dock" id="scenedock"><h2>Scenes <span>click = preview</span></h2>
-    <div class="body" id="scenelist" style="padding:4px"></div>
-    <div class="body" style="border-top:1px solid var(--edge)">
-      <button style="width:100%" onclick="resumeRotation()">&#9654; Resume rotation</button>
+<main>
+  <div id="monitors">
+    <div class="monitor pvw">
+      <div class="screen"><iframe id="pvwframe" title="Preview" allow="autoplay"></iframe>
+      <div class="placeholder" id="pvwph"><span id="pvwphtext">Tap a scene or video to load Preview.</span>
+      <button class="big" id="pvwload" onclick="loadPreview()" style="display:none">Load Preview</button></div></div>
+      <div class="tag"><span class="which">PREVIEW<button class="unload" id="pvwunload" onclick="unloadPreview()" style="display:none">Unload</button></span><span class="scenename" id="pvwname">—</span></div>
+    </div>
+    <div class="monitor pgm">
+      <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay"></iframe>
+      <div class="placeholder" id="pgmph"><span>Live monitor not loaded (saves memory).</span>
+      <button class="big" onclick="loadLive()">Load Live Monitor</button></div></div>
+      <div class="tag"><span class="which">LIVE<button class="unload" id="pgmunload" onclick="unloadLive()" style="display:none">Unload</button></span><span class="scenename" id="pgmname">Rotation</span></div>
     </div>
   </div>
+  <div id="landing"></div>
+  <div id="transbar">
+    <select id="transition" title="Transition">
+      <option value="cut">Cut</option><option value="fade" selected>Fade</option><option value="slide">Slide</option>
+    </select>
+    <button id="take" onclick="take()">TAKE</button>
+    <button id="cutbtn" onclick="take('cut')">CUT</button>
+    <button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold Live</button>
+    <button onclick="resumeRotation()">&#9654; Resume rotation</button>
+  </div>
 
-  <!-- CENTER: MONITORS + TRANSITION -->
-  <div id="centercol">
-    <div id="monitors">
-      <div class="monitor pvw">
-        <div class="screen"><iframe id="pvwframe" title="Preview" allow="autoplay"></iframe>
-        <div class="placeholder" id="pvwph"><span id="pvwphtext">Tap a scene or video to load Preview.</span>
-        <button class="big" id="pvwload" onclick="loadPreview()" style="display:none">Load Preview</button></div></div>
-        <div class="tag"><span class="which">PREVIEW<button class="unload" id="pvwunload" onclick="unloadPreview()" style="display:none">Unload</button></span><span class="scenename" id="pvwname">—</span></div>
-      </div>
-      <div class="monitor pgm">
-        <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay"></iframe>
-        <div class="placeholder" id="pgmph"><span>Live monitor not loaded (saves memory).</span>
-        <button class="big" onclick="loadLive()">Load Live Monitor</button></div></div>
-        <div class="tag"><span class="which">LIVE / PROGRAM<button class="unload" id="pgmunload" onclick="unloadLive()" style="display:none">Unload</button></span><span class="scenename" id="pgmname">Rotation</span></div>
-      </div>
+  <div id="dock">
+    <div class="tabs">
+      <button class="on" data-tab="scenes" onclick="tab('scenes')">Scenes</button>
+      <button data-tab="videos" onclick="tab('videos')">Videos</button>
+      <button data-tab="gfx" onclick="tab('gfx')">GFX</button>
+      <button data-tab="lower" onclick="tab('lower')">Lower Third</button>
+      <button data-tab="rundown" onclick="tab('rundown')">Rundown</button>
+      <button data-tab="score" onclick="tab('score')">Score</button>
+      <button data-tab="cues" onclick="tab('cues')">Cues</button>
+      <button data-tab="camera" onclick="tab('camera')">Camera / Guest</button>
+      <button data-tab="deck" onclick="tab('deck')">Stream Deck</button>
+      <button data-tab="settings" onclick="tab('settings')">Settings</button>
     </div>
-    <div id="landing"></div>
-    <div id="transbar">
-      <div class="dock"><h2>Scene Transition</h2><div class="body">
-        <select id="transition" title="Transition">
-          <option value="cut">Cut</option><option value="fade" selected>Fade</option><option value="slide">Slide</option>
-        </select>
-        <button id="take" onclick="take()">TAKE</button>
-        <button id="cutbtn" onclick="take('cut')">CUT</button>
-        <button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold Live</button>
-        <button onclick="resumeRotation()">&#9654; Resume rotation</button>
-      </div></div>
+
+    <div class="tabpage on" id="tab-scenes">
+      <p class="note">Click = Preview. Double-click = straight to air.</p>
+      <div id="scenelist" style="margin-top:14px"></div>
+      <h3>Inputs</h3>
+      <label class="chk"><input type="checkbox" id="thumbtoggle" onchange="setThumbs(this.checked)"> Live thumbnails (off = static tiles, saves memory)</label>
+      <div id="inputgrid"></div>
     </div>
-    <p class="note">Preview shows the exact scene/video full-frame. Live is a monitor of the broadcast page &mdash; it lags your OBS output by the publish/poll delay, it is not the encoder. Double-click a scene or video to take it straight to air.</p>
 
-    <div class="dock"><h2>Inputs <span>click = preview &bull; double-click = take</span></h2>
-      <div class="body" style="padding-bottom:0"><label class="chk" style="margin:0"><input type="checkbox" id="thumbtoggle" onchange="setThumbs(this.checked)"> Live thumbnails (off = static tiles, saves memory)</label></div>
-      <div class="body"><div id="inputgrid"></div></div></div>
-
-    <!-- VIDEOS / MEDIA DOCK -->
-    <div class="dock"><h2>Media / Videos <span>click = preview &bull; TAKE = air</span></h2><div class="body">
+    <div class="tabpage" id="tab-videos">
+      <p class="note">Click = Preview, then TAKE to air.</p>
       <label class="chk"><input type="checkbox" id="loop"> Loop video until I resume rotation</label>
       <div id="videos">Loading list&hellip;</div>
-      <label>Upload a video (MP4) to the broadcast</label>
+      <h3>Upload</h3>
       <div class="row"><input type="file" id="upfile" accept="video/mp4,video/*">
       <button class="big" style="flex:0 0 auto" onclick="uploadVideo()">Upload</button></div>
       <progress id="upprog" max="100" value="0"></progress>
-      <p class="note">Keep uploads under 25 MB if you can. Over 90 MB will be refused.</p>
-    </div></div>
-
-    <div class="dock" id="rundowndock"><h2>Rundown / Replay / Sponsor Rotation</h2><div class="body">
-      <div class="row" style="margin-bottom:8px">
-        <button onclick="replayNow('restart')">&#8635; Replay video from start</button>
-        <button onclick="replayNow('back30')">&#8635; Replay back 30s</button>
-      </div>
-      <p class="note" style="margin-bottom:8px">Replay works on buffered play-now/rundown video only — live scenes (radar, Congress, cameras, Flight Deck/Wall) cannot replay.</p>
-      <div id="rundown-dock"></div>
-    </div></div>
-
-    <div class="dock" id="overlaysdock"><h2>Overlays Pack <span>scoreboard &bull; alert &bull; countdown &bull; comment &bull; sponsor</span></h2><div class="body">
-      <p class="note" style="margin-bottom:8px">Featured comment is <b>manual paste only</b> — nothing is auto-pulled from Facebook (no Facebook token is used here), so only comments you pick go on air. A real NWS severe warning always covers/suppresses this pack.</p>
-      <div id="overlays-panel"></div>
-    </div></div>
-
-    <div class="dock" id="cameradock"><h2>Camera / Guest Call-In</h2><div class="body">
-      <p class="note"><b>How it really works (no fake seamless TAKE):</b> the call lives in the exact receiver page that accepts the guest code. Two honest routes: <b>(A) OBS:</b> add <code>camera.html?mode=receive</code> as its own OBS Browser Source, use OBS <b>Interact</b> to paste the guest code there, then show/hide that source in OBS. <b>(B) Channel receiver:</b> the broadcast page already carries a persistent hidden receiver — paste the guest code into it via OBS Interact on the channel source (or the receiver preview below to test the code exchange), then Show/Hide here puts that same receiver on/off air. A code exchanged in the preview below does <b>not</b> transfer to the channel receiver — exchange codes in the receiver that will air.</p>
-      <label>Guest link (send this to your guest)</label>
-      <div class="row"><input id="guestlink" readonly value="https://gulfxtv.github.io/gulfx-ticker/guest.html">
-      <button class="big" style="flex:0 0 auto" onclick="copyGuestLink()">Copy</button></div>
-      <div class="row" style="margin-top:8px;flex-wrap:wrap">
-        <button onclick="window.open('camera.html?mode=send','_blank')">Open my camera (send)</button>
-        <button onclick="window.open('camera.html?mode=receive&amp;label=GUEST','_blank')">Open receiver tab</button>
-        <button onclick="loadCamPreview()">Load receiver preview (test codes)</button>
-        <button onclick="unloadCamPreview()">Unload preview</button>
-      </div>
-      <div id="campvwbox" style="display:none;margin-top:8px"><iframe id="campvw" title="Camera receiver preview" allow="autoplay; camera; microphone" style="width:100%;aspect-ratio:16/9;border:1px solid var(--edge);background:#000"></iframe></div>
-      <label>Guest / camera name (lower third)</label>
-      <input id="camname" placeholder="Sarah from Biloxi">
-      <div class="row" style="margin-top:8px;flex-wrap:wrap">
-        <button class="big" onclick="cameraState(true)">Show camera/guest on air</button>
-        <button onclick="cameraState(false)">Hide</button>
-        <button onclick="cameraMute(true)">Mute guest</button>
-        <button onclick="cameraMute(false)">Unmute</button>
-        <button onclick="cameraReset()">Reset receiver</button>
-      </div>
-      <p class="note" style="margin-top:6px">Show/Hide/mute/name land in ~30–90s (Pages lag). Guest codes are never sent through control.json. Same Wi-Fi works best; some cell/firewall networks need a TURN relay Coast Beacon does not run.</p>
-    </div></div>
-  </div>
-
-  <!-- RIGHT DOCKS -->
-  <div id="rightcol">
-    <div class="dock"><div class="tabs">
-      <button class="on" data-tab="sources" onclick="tab('sources')">Sources</button>
-      <button data-tab="lower" onclick="tab('lower')">Lower Third</button>
-      <button data-tab="audio" onclick="tab('audio')">Audio</button>
-      <button data-tab="cues" onclick="tab('cues')">Cues</button>
-      <button data-tab="deck" onclick="tab('deck')">Stream Deck</button>
-      <button data-tab="custom" onclick="tab('custom')">Settings</button>
+      <p class="note" style="margin-top:8px">Keep uploads under 25 MB if you can. Over 90 MB will be refused.</p>
     </div>
-    <div class="tabpage on" id="tab-sources"><div class="body">
+
+    <div class="tabpage" id="tab-gfx">
+      <h3>Overlays on air</h3>
       <div id="overlays"></div>
       <label>Sponsor card</label>
       <select id="sponsor"><option value="greenowl">Green Owl Services Pest Control</option>
@@ -246,10 +181,12 @@ body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
       <input id="breaktext" placeholder="BREAKING: ...">
       <label>Ticker override text (replaces The Pulse crawl)</label>
       <input id="tickertext" placeholder="Your message scrolling on the bottom...">
-      <button class="big" style="width:100%;margin-top:10px" onclick="sendState()">Apply sources</button>
-      <p class="note" style="margin-top:6px">Eye = on/off on air. Toggling an eye applies right away (token needed).</p>
-    </div></div>
-    <div class="tabpage" id="tab-lower"><div class="body">
+      <button class="big" style="width:100%;margin-top:16px" onclick="sendState()">Apply GFX</button>
+      <p class="note" style="margin-top:8px">Eye = on/off on air, applies right away (token needed). Featured comment is manual paste only — nothing auto-pulled from Facebook. A real NWS severe warning always covers this pack.</p>
+      <div id="overlays-panel" style="margin-top:10px"></div>
+    </div>
+
+    <div class="tabpage" id="tab-lower">
       <label>Name / headline</label><input id="ltname" placeholder="Luke Gray">
       <label>Title / second line</label><input id="lttitle" placeholder="GulfX TV">
       <div class="row"><div><label>Style</label><select id="ltstyle" onchange="ltPreview()">
@@ -259,42 +196,93 @@ body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
       <option value="5">5 seconds</option><option value="10" selected>10 seconds</option>
       <option value="15">15 seconds</option><option value="0">Manual</option></select></div></div>
       <div id="ltprev"><div class="lt" id="ltprevbox"><b id="ltprevname">Luke Gray</b><span id="ltprevtitle">GulfX TV</span></div></div>
-      <div class="row" style="margin-top:10px">
+      <div class="row" style="margin-top:16px">
       <button class="big" onclick="showLT()">Show on air</button>
       <button onclick="hideLT()">Hide</button></div>
-    </div></div>
-    <div class="tabpage" id="tab-audio"><div class="body">
+    </div>
+
+    <div class="tabpage" id="tab-rundown">
+      <div class="row" style="flex-wrap:wrap">
+        <button onclick="replayNow('restart')">&#8635; Replay video from start</button>
+        <button onclick="replayNow('back30')">&#8635; Replay back 30s</button>
+      </div>
+      <p class="note" style="margin:10px 0 18px">Replay works on buffered play-now/rundown video only — live scenes cannot replay.</p>
+      <div id="rundown-dock"></div>
+    </div>
+
+    <div class="tabpage" id="tab-score">
+      <div id="score-slot"></div>
+    </div>
+
+    <div class="tabpage" id="tab-cues">
+      <div class="cuegrid" id="cuegrid"></div>
+      <label>Cue volume</label>
+      <div class="mixerrow"><b>Cues</b>
+        <input type="range" id="cuevol" min="0" max="100" value="90" oninput="$('cuevolpct').textContent=this.value+'%'">
+        <span id="cuevolpct" style="width:48px;text-align:right">90%</span></div>
+      <button style="width:100%" onclick="stopCue()">&#9632; Stop cue on air</button>
+      <p class="note" style="margin-top:8px">Cue plays here instantly as a preview and on the broadcast after the usual ~30–90s lag. In OBS, the browser source must not be muted for cues to air.</p>
+      <h3>Video audio</h3>
       <div class="mixerrow"><b>Video</b>
         <input type="range" id="vol" min="0" max="100" value="100" oninput="volLabel()">
-        <span id="volpct" style="width:44px;text-align:right">100%</span>
+        <span id="volpct" style="width:48px;text-align:right">100%</span>
         <div class="meter"><i id="volmeter"></i></div></div>
       <label class="chk"><input type="checkbox" id="mute"> Mute play-now videos</label>
       <button class="big" style="width:100%" onclick="sendState()">Apply audio</button>
-      <p class="note" style="margin-top:6px">Controls the volume of videos you take to air from Media. Rotation scene audio (Congress, Coast Checks) keeps its own level.</p>
-    </div></div>
-    <div class="tabpage" id="tab-cues"><div class="body">
-      <div class="cuegrid" id="cuegrid"></div>
-      <label>Cue volume</label>
-      <div class="mixerrow"><b style="width:auto">Cues</b>
-        <input type="range" id="cuevol" min="0" max="100" value="90" oninput="$('cuevolpct').textContent=this.value+'%'">
-        <span id="cuevolpct" style="width:44px;text-align:right">90%</span></div>
-      <button style="width:100%" onclick="stopCue()">&#9632; Stop cue on air</button>
-      <p class="note" style="margin-top:6px">Cue plays here instantly as a preview and on the broadcast after the usual ~30–90s lag. In OBS, the browser source must not be muted for cues to air.</p>
-    </div></div>
-    <div class="tabpage" id="tab-deck"><div class="body">
+      <p class="note" style="margin-top:8px">Controls videos you take to air. Rotation scene audio (Congress, Coast Checks) keeps its own level.</p>
+    </div>
+
+    <div class="tabpage" id="tab-camera">
+      <p class="note"><b>How it really works:</b> the call lives in the exact receiver page that accepts the guest code. <b>(A) OBS:</b> add <code>camera.html?mode=receive</code> as its own OBS Browser Source, use OBS <b>Interact</b> to paste the guest code there, then show/hide that source in OBS. <b>(B) Channel receiver:</b> paste the guest code into the channel source via OBS Interact, then Show/Hide here. A code exchanged in the preview below does <b>not</b> transfer to the channel receiver.</p>
+      <label>Guest link (send this to your guest)</label>
+      <div class="row"><input id="guestlink" readonly value="https://gulfxtv.github.io/gulfx-ticker/guest.html">
+      <button class="big" style="flex:0 0 auto" onclick="copyGuestLink()">Copy</button></div>
+      <div class="row" style="margin-top:14px;flex-wrap:wrap">
+        <button onclick="window.open('camera.html?mode=send','_blank')">Open my camera (send)</button>
+        <button onclick="window.open('camera.html?mode=receive&amp;label=GUEST','_blank')">Open receiver tab</button>
+        <button onclick="loadCamPreview()">Load receiver preview (test codes)</button>
+        <button onclick="unloadCamPreview()">Unload preview</button>
+      </div>
+      <div id="campvwbox" style="display:none;margin-top:14px"><iframe id="campvw" title="Camera receiver preview" allow="autoplay; camera; microphone" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe></div>
+      <label>Guest / camera name (lower third)</label>
+      <input id="camname" placeholder="Sarah from Biloxi">
+      <div class="row" style="margin-top:14px;flex-wrap:wrap">
+        <button class="big" onclick="cameraState(true)">Show on air</button>
+        <button onclick="cameraState(false)">Hide</button>
+        <button onclick="cameraMute(true)">Mute guest</button>
+        <button onclick="cameraMute(false)">Unmute</button>
+        <button onclick="cameraReset()">Reset receiver</button>
+      </div>
+      <p class="note" style="margin-top:10px">Show/Hide/mute/name land in ~30–90s. Guest codes never go through control.json. Same Wi-Fi works best.</p>
+    </div>
+
+    <div class="tabpage" id="tab-deck">
       <button class="big" style="width:100%" onclick="connectDeck()">Connect Stream Deck (USB)</button>
-      <p class="note" id="deckstate" style="margin-top:6px">WebHID needs Chrome/Edge on desktop. Safari/iPhone cannot — use the hotkeys below.</p>
-      <div class="row" style="margin-top:8px">
+      <p class="note" id="deckstate" style="margin-top:10px">WebHID needs Chrome/Edge on desktop. Safari/iPhone cannot — use the hotkeys below.</p>
+      <div class="row" style="margin-top:14px;flex-wrap:wrap">
         <button onclick="deckPage(0)">Page 1 Scenes</button>
         <button onclick="deckPage(1)">Page 2 GFX</button>
         <button onclick="deckPage(2)">Page 3 Cues</button>
         <button onclick="deckPage(3)">Page 4 Add-All</button></div>
       <div id="sdkeys"></div>
-      <label>Keyboard hotkeys</label>
+      <h3>Keyboard hotkeys</h3>
       <p class="note"><kbd>1</kbd>–<kbd>9</kbd> preview scene &bull; <kbd>T</kbd>/<kbd>Enter</kbd> TAKE &bull; <kbd>C</kbd> CUT &bull; <kbd>R</kbd> resume &bull; <kbd>H</kbd> hold &bull; <kbd>L</kbd> lower third &bull; <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> cue sting/alert/horn &bull; <kbd>Space</kbd> stop cue</p>
-    </div></div>
-    <div class="tabpage" id="tab-custom"><div class="body">
-      <div class="row"><div><label>Accent color</label><input type="color" id="accent" value="#f5b921" style="height:40px"></div>
+    </div>
+
+    <div class="tabpage" id="tab-settings">
+      <h3>Connect (one time)</h3>
+      <div id="connectdock">
+      <p class="note">Paste a GitHub token. Stored <b>only in this browser</b> &mdash; never in the page or repo. Do not share it with anyone, including Rico.</p>
+      <p class="note" style="margin-top:8px">Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens</a>. Repository: <b>only gulfxtv/gulfx-ticker</b>. Permission: <b>Contents read/write</b>. Nothing else.</p>
+      <label>GitHub token</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+      <div class="row" style="margin-top:12px"><button class="big" onclick="saveToken()">Save</button>
+      <button onclick="testToken()">Test</button>
+      <button onclick="forgetToken()">Forget</button></div>
+      <p class="note" id="tokstate" style="margin-top:8px"></p>
+      </div>
+      <h3>Customization</h3>
+      <div class="row"><div><label>Accent color</label><input type="color" id="accent" value="#f5b921" style="height:48px"></div>
       <div><label>Logo bug corner</label><select id="bugcorner">
       <option value="tr">Top right</option><option value="tl">Top left</option>
       <option value="br">Bottom right</option><option value="bl">Bottom left</option></select></div>
@@ -302,24 +290,13 @@ body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
       <option value="70">Small</option><option value="100" selected>Medium</option><option value="140">Large</option></select></div></div>
       <label>Scene hold override (seconds, 0 = normal)</label>
       <input type="number" id="holdsec" value="0" min="0" max="300">
-      <div class="row" style="margin-top:10px"><button class="big" onclick="sendState()">Apply settings</button>
+      <div class="row" style="margin-top:16px"><button class="big" onclick="sendState()">Apply settings</button>
       <button onclick="resetAll()">Reset defaults</button></div>
-    </div></div>
+      <h3>Help</h3>
+      <p class="note">Preview shows the exact scene/video full-frame. Live is a monitor of the broadcast page &mdash; it lags OBS by the publish/poll delay, it is not the encoder. REC: not recording here, OBS records. Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops.</p>
     </div>
-
-    <div class="dock" id="connectdock"><h2>Connect <span>one time</span></h2><div class="body">
-      <p class="note">Paste a GitHub token. Stored <b>only in this browser</b> &mdash; never in the page or repo. Do not share it with anyone, including Rico.</p>
-      <p class="note" style="margin-top:6px">Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens</a>. Repository: <b>only gulfxtv/gulfx-ticker</b>. Permission: <b>Contents read/write</b>. Nothing else.</p>
-      <label>GitHub token</label>
-      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-      <div class="row" style="margin-top:8px"><button class="big" onclick="saveToken()">Save</button>
-      <button onclick="testToken()">Test</button>
-      <button onclick="forgetToken()">Forget</button></div>
-      <p class="note" id="tokstate" style="margin-top:6px"></p>
-    </div></div>
-    <p class="note">Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops. Sources/lower-third still apply.</p>
   </div>
-</div>
+</main>
 
 <script src="control-rundown.js"></script>
 <script src="control-overlays-panel.js"></script>
@@ -447,7 +424,7 @@ async function readControl(){try{const j=await gh('control.json');
  catch(e){if(String(e.message).includes('404'))return{sha:null,data:{}};throw e;}}
 async function writeControl(mut,label){
  if(!token()){status('Token needed: Connect dock (bottom right), paste token, Save, then TAKE again. Nothing was sent.');
-  $('connectdock').scrollIntoView({behavior:'smooth'});return false;}
+  tab('settings');return false;}
  status('Sending: '+label+' ...');
  try{const cur=await readControl();const d=cur.data||{};mut(d);d.version=1;
   const body={message:'Coast Beacon control: '+label,content:b64(JSON.stringify(d))};
@@ -566,7 +543,7 @@ loadVideos();
 async function uploadVideo(){const f=$('upfile').files[0];
  if(!f){status('Pick an MP4 file first.');return;}
  if(!token()){status('Token needed to upload: Connect dock first.');
-  $('connectdock').scrollIntoView({behavior:'smooth'});return;}
+  tab('settings');return;}
  const mb=f.size/1048576;
  if(mb>90){status('Refused: '+mb.toFixed(1)+' MB is too big. Compress under 25 MB if you can.');return;}
  if(mb>25&&!confirm(mb.toFixed(1)+' MB is large and will publish slowly. Upload anyway?'))return;
@@ -859,6 +836,7 @@ try{
    save:(patch,label)=>savePatch(patch,label),
    getState:()=>lastKnownState});
 }catch(e){status('Overlays panel failed to load: '+e.message);}
+try{var _sb=document.querySelector('#overlays-panel section');if(_sb)document.getElementById('score-slot').appendChild(_sb);}catch(e){}
 /* default preview: Flight Deck GPT (desktop only — lite waits for a tap) */
 if(!LITE)previewScene(1);
 else status('Lite mode (phone): tap a scene to load Preview. TAKE/CUT, GFX, lower thirds, videos and cues all work. Live monitor loads only when you tap it.');
