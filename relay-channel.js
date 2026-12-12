@@ -106,6 +106,12 @@
     return out;
   }
 
+  /* Built-in default topic (Dec 12 2026): subscribes on load with
+     zero setup. Same topic in relay-control.js. Obscurity only
+     (public page); cached/learned rotated topic wins. Commands
+     shape-validated below; warning/Congress locks outrank. */
+  var DEFAULT_TOPIC = 'cb-fb7f18ea1aa3c2d61abd253929ece725';
+
   function start(opts) {
     opts = opts || {};
     var doc = opts.document || global.document;
@@ -639,10 +645,9 @@
     }
     if (opts.topic) setTopic(opts.topic);
     else {
-      try {
-        var cached = global.localStorage.getItem('cc24_relay_topic');
-        if (cached) setTopic(cached);
-      } catch (e) {}
+      var cached = null;
+      try { cached = global.localStorage.getItem('cc24_relay_topic'); } catch (e) {}
+      setTopic(cached && TOPIC_RE.test(cached) ? cached : DEFAULT_TOPIC);
     }
     /* poll the state ctlPoll already fetched (no extra network):
        learn/rotate topic, apply masterMute fallback, relay server */

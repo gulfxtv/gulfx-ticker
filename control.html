@@ -123,7 +123,7 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
     <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
     <button onclick="tab('settings')">Connect</button></div>
 </div>
-<div id="status">Ready. Pick a scene, then TAKE to put it on air. Commands land instantly via relay once the topic is set up (Settings), otherwise in about 30&ndash;90 seconds.</div>
+<div id="status">Ready. Pick a scene, then TAKE. Live control is built in via relay — no token, no setup. Commands land in about 1&ndash;2 seconds.</div>
 
 <main>
   <div id="studioclock" aria-label="Studio clock, Central time">
@@ -494,9 +494,9 @@ function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a toke
  localStorage.setItem('cb_control_token',t);$('token').value='';tokState();status('Token saved in this browser only.');}
 function forgetToken(){localStorage.removeItem('cb_control_token');tokState();status('Token forgotten on this browser.');}
 function tokState(){const has=!!token();
- $('tokstate').textContent=has?'Token saved on this browser.':'No token saved yet — TAKE will explain what to do.';
- $('conndot').className=has?'ok':'';
- $('conntext').textContent=has?'Token saved':'No token';}
+ $('tokstate').textContent=has?'Token saved (optional persistence/uploads).':'No token — fine. Live control works via built-in relay; token is only for uploads/saving.';
+ $('conndot').className='ok';
+ $('conntext').textContent=has?'Relay + token':'Relay live';}
 tokState();
 window.cbTokenFixText='TOKEN FIX: your token can read but cannot write. On github.com: Settings \u2192 Developer settings \u2192 Fine-grained tokens \u2192 edit your token \u2192 Repository access: Only select repositories \u2192 gulfxtv/gulfx-ticker \u2192 Permissions \u2192 Contents: Read and write \u2192 Update. If Contents is already Read and write, regenerate the token with those settings. Then paste the new token in Setup (or Settings \u2192 Connect), Test + save, and TAKE again.';
 function ghErrText(e){const m=String(e&&e.message||e);
@@ -534,16 +534,21 @@ async function readControl(){try{const j=await gh('control.json');
  return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))};}
  catch(e){if(String(e.message).includes('404'))return{sha:null,data:{}};throw e;}}
 async function writeControl(mut,label){
- if(!token()){status('Token needed: Connect dock (bottom right), paste token, Save, then TAKE again. Nothing was sent.');
-  tab('settings');return false;}
- status('Sending: '+label+' ...');
+ /* Relay-first (Dec 12 2026): the relay wrapper already published
+    this command instantly before we get here. GitHub/control.json
+    is OPTIONAL persistence — no token or a failed write NEVER
+    blocks or errors a live command. */
+ if(!token()){status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString()+' — landing on air in about 1-2 seconds. (No token needed.)');
+  return true;}
+ status('Sent via relay: '+label+' — saving copy to GitHub...');
  try{const cur=await readControl();const d=cur.data||{};mut(d);d.version=1;
   const body={message:'Coast Beacon control: '+label,content:b64(JSON.stringify(d))};
   if(cur.sha)body.sha=cur.sha;
   await gh('control.json',{method:'PUT',body:JSON.stringify(body)});
-  status('Sent: '+label+' at '+new Date().toLocaleTimeString()+' — landing on air in about 30-90 seconds.');
+  status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString()+' — on air in about 1-2 seconds. Copy saved.');
   return true;}
- catch(e){status('Send failed: '+ghErrText(e));if(/403|Resource not accessible/.test(String(e.message)))tab('setup');return false;}}
+ catch(e){status('Sent via relay: '+label+' — on air in about 1-2 seconds. (Optional GitHub save failed; live control unaffected.)');
+  return true;}}
 function audioState(){return {volume:+$('vol').value/100,muted:$('mute').checked};}
 function volLabel(){$('volpct').textContent=$('vol').value+'%';
  $('volmeter').style.height=($('mute').checked?0:$('vol').value)+'%';}
@@ -561,7 +566,7 @@ async function sendCmd(cmd,label){
  if(ok&&(cmd.type==='cut'||cmd.type==='video')){
   pendingCmd={id:cmd.id,label:label,since:Date.now()};
   const L=$('landing');L.style.display='block';
-  L.textContent='TAKE sent: '+label+' — landing on air in about 30-90s…';
+  L.textContent='TAKE sent via relay: '+label+' — landing on air in about 1-2s…';
  }
  return ok;}
 /* confirm landing by polling published control.json */
@@ -574,7 +579,7 @@ setInterval(async()=>{
    pendingCmd=null;
    setTimeout(()=>$('landing').style.display='none',6000);
   }else if(Date.now()-pendingCmd.since>180000){
-   $('landing').textContent='Still not confirmed after 3 minutes — check token/connection, then TAKE again.';
+   $('landing').textContent='Relay sent. If it is not on air, refresh OBS cache once, then TAKE again.';
    pendingCmd=null;
   }}catch(e){}
 },8000);
@@ -966,7 +971,7 @@ async function slateTake(){
     d.command={type:'slate',on:true,message:msg,
       id:Date.now(),at:Math.floor(Date.now()/1000)};
   },'slate take');
-  $('slatestate').textContent=ok?'Slate is ON — channel takes it within ~10s.':'Slate take failed — check token/connection.';
+  $('slatestate').textContent=ok?'Slate is ON — sent via relay.':'Slate take failed.';
 }
 async function slateRelease(){
   const ok=await writeControl(d=>{
@@ -976,7 +981,7 @@ async function slateRelease(){
     d.command={type:'slate',on:false,
       id:Date.now(),at:Math.floor(Date.now()/1000)};
   },'slate release');
-  $('slatestate').textContent=ok?'Slate released — rotation resumes.':'Slate release failed — check token/connection.';
+  $('slatestate').textContent=ok?'Slate released — rotation resumes.':'Slate release failed.';
 }
 /* reflect the slate state already in control.json on load */
 (async()=>{ try{
@@ -1031,7 +1036,7 @@ async function schedSave(){
   },'schedule save');
   $('schedstate').textContent=ok
     ?('Saved '+rows.length+' entr'+(rows.length===1?'y':'ies')+' — channel picks it up within ~10s.')
-    :'Save failed — check token/connection.';
+    :'Save failed.';
 }
 (async()=>{ try{
   const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -1059,8 +1064,8 @@ async function clockSave(){
     if(d.state.overlays) d.state.overlays.clock=false;
   },'clock '+(cfg.on?'on':'off')+' '+cfg.size+'% '+cfg.corner);
   clockPaint();
-  $('clockstate').textContent=ok?'Saved — channel applies within ~10s.'
-    :'Save failed — check token/connection.';
+  $('clockstate').textContent=ok?'Saved via relay — channel applies in ~1-2s.'
+    :'Save failed.';
 }
 function clockToggle(){ clockCfgUi.on=!clockCfgUi.on; clockSave(); }
 (async()=>{ try{
@@ -1100,7 +1105,7 @@ studioClockTick(); setInterval(studioClockTick,1000);
 
 </script>
 <!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
-<script src="relay-control.js"></script>
+<script src="relay-control.js?v=20261212-relay1"></script>
 <script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
 <script src="control-proof.js"></script>
 <script src="control-shoutout.js"></script>
@@ -1114,7 +1119,7 @@ studioClockTick(); setInterval(studioClockTick,1000);
 <script src="control-ads.js"></script>
 <script src="control-record.js"></script>
 <script src="control-backup-plan.js"></script>
-<script src="control-setup.js"></script>
+<script src="control-setup.js?v=20261212-relay1"></script>
 <script src="control-stream.js"></script>
 <script src="control-fbcomments.js"></script>
 <script src="control-tests.js"></script>

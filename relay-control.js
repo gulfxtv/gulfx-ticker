@@ -48,6 +48,12 @@
   'use strict';
 
   var TOPIC_RE = /^[A-Za-z0-9_-]{16,64}$/;
+  /* Built-in default topic (Dec 12 2026): live control works with
+     ZERO setup / no GitHub token. Same topic embedded in
+     relay-channel.js. Obscurity only (public pages) — rotate in
+     Settings if abused; a stored/rotated topic wins over this. */
+  var DEFAULT_TOPIC = 'cb-fb7f18ea1aa3c2d61abd253929ece725';
+  global.CB_DEFAULT_RELAY_TOPIC = DEFAULT_TOPIC;
   function now() { return Date.now(); }
   function randHex(bytes) {
     var a = new Uint8Array(bytes);
@@ -73,7 +79,7 @@
     var log = opts.log || function () {};
     var server = String(opts.server || localStorage.getItem('cb_relay_server') || 'https://ntfy.sh')
       .replace(/\/+$/, '');
-    var topic = opts.topic || localStorage.getItem('cb_relay_topic') || '';
+    var topic = opts.topic || localStorage.getItem('cb_relay_topic') || DEFAULT_TOPIC;
     if (!TOPIC_RE.test(topic)) topic = '';
 
     var masterMuted = false;
@@ -104,12 +110,12 @@
           status('Relay rate-limited (ntfy free quota) — command still going via control.json (30-90s).');
           return false;
         }
-        stats.sent++;
+        stats.sent++; global.__relayLastSent = now();
         return true;
       }).catch(function () {
         /* Simple-request POST: a CORS-blocked response still means it
            was sent. Treat as sent-unconfirmed; ack/state confirms. */
-        stats.sent++;
+        stats.sent++; global.__relayLastSent = now();
         return true;
       });
     }
@@ -337,15 +343,14 @@
     function updateRelayDot() {
       var d = $('cb-relay-dot'), t = $('cb-relay-text');
       if (!d) return;
-      d.style.background = !topic ? '#666' : relayUp ? '#2fae57' : '#e03a3a';
-      if (t) t.textContent = !topic ? 'Relay: no topic (Settings)'
-        : relayUp ? 'Relay: instant (' + transport + ')'
-        : 'Relay: connecting… (commands still land in 30-90s)';
+      d.style.background = relayUp ? '#2fae57' : '#e03a3a';
+      if (t) t.textContent = relayUp ? 'Relay: instant (' + transport + ') — no token needed'
+        : 'Relay: connecting…';
     }
     function updateMeterNote() {
       var n = $('cb-meter-note');
       if (!n) return;
-      if (!topic) n.textContent = 'Set up the relay topic in Settings to get program levels.';
+      if (!topic) n.textContent = 'Relay topic missing (should not happen — reload).';
       else if (!meterWanted) n.textContent = 'Meter off. Turn it on to lease ~2/s levels from the channel (budget-capped on free ntfy).';
       else n.textContent = 'Meter leasing. Free ntfy quota caps each lease (~55s at 2/s); toggle off/on for a fresh lease. Self-hosted ntfy = continuous.';
     }
@@ -418,14 +423,15 @@
         sp.id = 'cb-relay-settings';
         sp.innerHTML =
           '<h3>Instant relay (ntfy)</h3>' +
-          '<p class="note">Instant TAKE/mute/cues via ntfy.sh; control.json stays as fallback. ' +
-          '<b>Heads-up:</b> the topic is written into control.json in the <b>public</b> repo, and on ntfy the topic is the password — ' +
-          'anyone who reads it could cut/mute until you rotate it. Your GitHub token is never exposed. ' +
+          '<p class="note">Instant TAKE/mute/cues via ntfy.sh — <b>built in, no token or setup needed</b>. ' +
+          'control.json (GitHub token) is optional persistence/fallback only. ' +
+          '<b>Heads-up:</b> the default topic sits in these <b>public</b> pages, and on ntfy the topic is the password — ' +
+          'anyone who reads it could cut/mute until you rotate it (rotating needs a working token so the channel learns the new topic). ' +
           'Severe warnings + live Congress still outrank relay TAKEs.</p>' +
           '<label>Relay topic</label>' +
           '<input id="cb-relay-topic" readonly placeholder="(none — generate one)">' +
           '<div class="row" style="margin-top:12px;flex-wrap:wrap">' +
-          '<button class="big" id="cb-relay-gen">Generate + save topic</button>' +
+          '<button class="big" id="cb-relay-gen">Use built-in topic</button>' +
           '<button id="cb-relay-rotate">Rotate topic</button>' +
           '<button id="cb-relay-test">Test relay (ping)</button>' +
           '<button id="cb-relay-forget">Forget on this browser</button></div>' +
@@ -435,22 +441,22 @@
         settings.appendChild(sp);
         $('cb-relay-topic').value = topic || '';
         $('cb-relay-server').value = server === 'https://ntfy.sh' ? '' : server;
-        $('cb-relay-gen').onclick = function () { saveTopic(topic || ('cb-' + randHex(16))); };
+        $('cb-relay-gen').onclick = function () { saveTopic(DEFAULT_TOPIC); };
         $('cb-relay-rotate').onclick = function () {
           if (confirm('Rotate relay topic? The channel relearns it on its next control.json poll (publish + up to ~90s). Instant control pauses until then; 30-90s fallback keeps working.'))
             saveTopic('cb-' + randHex(16));
         };
         $('cb-relay-test').onclick = function () {
-          if (!topic) { status('Generate a relay topic first.'); return; }
+          if (!topic) topic = DEFAULT_TOPIC;
           publishWithAck({ kind: 'ping' }, 'ping');
           status('Relay ping sent — channel state reply should land in ~1s (watch the relay dot / sponsor log).');
         };
         $('cb-relay-forget').onclick = function () {
           localStorage.removeItem('cb_relay_topic');
-          topic = ''; disconnect(); setMeterWanted(false);
-          $('cb-relay-topic').value = '';
+          topic = DEFAULT_TOPIC; sseFailures = 0; connect();
+          $('cb-relay-topic').value = topic;
           relayStateText();
-          status('Relay topic forgotten on this browser. Channel keeps its last topic until a new one is saved.');
+          status('Back to the built-in relay topic. Live control still works, no token needed.');
         };
         $('cb-relay-server').addEventListener('change', function () {
           var v = this.value.trim().replace(/\/+$/, '');
@@ -471,9 +477,9 @@
     function relayStateText() {
       var el = $('cb-relay-state');
       if (!el) return;
-      el.textContent = topic
-        ? 'Topic saved on this browser + in control.json. Channel learns it within publish+poll (~30-90s) after first save; after that, commands are instant.'
-        : 'No topic yet. Generate one, then wait ~1 minute for the channel to learn it. Everything keeps working at 30-90s meanwhile.';
+      el.textContent = topic === DEFAULT_TOPIC
+        ? 'Built-in topic active on both pages — TAKE is instant with no token and no setup. Rotate only if abused (needs token so channel learns the new topic).'
+        : 'Custom topic active. Channel learns it via control.json poll after a successful token save.';
     }
     function saveTopic(t) {
       if (!TOPIC_RE.test(t)) { status('Bad topic shape.'); return; }
@@ -486,7 +492,7 @@
         global.__saveControlState({ relayTopic: topic, relayServer: server }, 'relay topic')
           .then(function (ok) {
             status(ok ? 'Relay topic saved. Channel learns it in ~30-90s, then TAKE is instant.'
-                      : 'Topic saved locally, but control.json write failed (token?) — channel cannot learn it yet.');
+                      : 'Topic saved locally; GitHub save failed (optional). Built-in topic still works — use "Use built-in topic" to go back.');
           });
       } else {
         status('Topic saved locally; save-state hook missing, channel cannot learn it.');

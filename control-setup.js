@@ -43,7 +43,7 @@
     try { p = JSON.parse(lsGet(LS) || 'null'); } catch (e) {}
     if (!p || typeof p !== 'object' || !p.steps) p = { steps: {} };
     /* reconcile: done steps whose underlying thing vanished un-mark */
-    if (p.steps.relay && p.steps.relay.done && !lsGet('cb_relay_topic')) delete p.steps.relay;
+    /* relay is built-in now: never un-mark for missing stored topic */
     if (p.steps.github && p.steps.github.done && !lsGet('cb_control_token')) delete p.steps.github;
     if (p.steps.alerts && p.steps.alerts.done && !lsGet('cb_alert_topic')) delete p.steps.alerts;
     return p;
@@ -98,20 +98,20 @@
       '<div class="bar"><i data-p="bar"></i></div>' +
       '<p class="note" data-p="count"></p>' +
 
-      '<div class="step" data-step="relay"><h4>1. Instant relay <span class="badge">NOT DONE</span></h4>' +
-      '<p class="note">Makes TAKE / mute / cues land in ~1s instead of 30–90s (ntfy). ' +
-      'The topic is written into control.json in the <b>public</b> repo — on ntfy the topic is the password, ' +
-      'so anyone who reads it could cut/mute until you rotate it (Settings → Instant relay). ' +
-      'Your GitHub token is never exposed. Severe warnings + live Congress still outrank relay.</p>' +
+      '<div class="step" data-step="relay"><h4>1. Instant relay — built in <span class="badge">READY</span></h4>' +
+      '<p class="note"><b>No setup, no token.</b> TAKE / mute / cues land in ~1–2s via the built-in relay topic ' +
+      '(same topic embedded in the channel page). One tap below tests it. Heads-up: the topic sits in these ' +
+      '<b>public</b> pages — anyone who reads it could cut/mute until rotated (Settings → Instant relay). ' +
+      'Severe warnings + live Congress still outrank relay.</p>' +
       '<label>Relay topic</label><input data-p="relay-topic" readonly placeholder="(none yet)">' +
       '<div class="row" style="margin-top:12px;flex-wrap:wrap">' +
-      '<button class="big" data-p="relay-gen">Generate topic</button>' +
+      '<button class="big" data-p="relay-gen">Use built-in topic</button>' +
       '<button data-p="relay-test">Test relay (round-trip)</button></div>' +
       '<p class="msg" data-p="relay-msg"></p></div>' +
 
-      '<div class="step" data-step="github"><h4>2. GitHub token <span class="badge">NOT DONE</span></h4>' +
-      '<p class="note">Lets this control room write control.json (the 30–90s fallback path, and how the channel ' +
-      'learns topics). Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">' +
+      '<div class="step" data-step="github"><h4>2. GitHub token — OPTIONAL <span class="badge">OPTIONAL</span></h4>' +
+      '<p class="note"><b>Not needed for live control.</b> Only for uploads and saving rundowns/graphics ' +
+      'libraries to the repo. Skip it freely. Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">' +
       'github.com → Settings → Developer settings → Fine-grained tokens</a>. Repository: <b>only gulfxtv/gulfx-ticker</b>. ' +
       'Permission: <b>Contents read/write</b>. Nothing else. The token is stored <b>only in this browser</b>, ' +
       'saved only after the test below passes, and never shown again.</p>' +
@@ -189,7 +189,7 @@
         if (b) b.textContent = s.steps[id].done
           ? 'DONE ' + new Date(s.steps[id].at).toLocaleDateString() : 'NOT DONE';
       });
-      q('relay-topic').value = lsGet('cb_relay_topic');
+      q('relay-topic').value = lsGet('cb_relay_topic') || global.CB_DEFAULT_RELAY_TOPIC || '';
       q('alert-topic').value = lsGet('cb_alert_topic');
       var at = lsGet('cb_alert_topic');
       q('alert-link').innerHTML = at
@@ -204,29 +204,15 @@
 
     /* ---- 1. relay ---- */
     q('relay-gen').onclick = function () {
-      var existing = lsGet('cb_relay_topic');
-      if (existing && !global.confirm('A relay topic already exists. Generate a NEW one? ' +
-        'Instant control pauses until the channel relearns it (~30–90s after save) and this page reloads.')) return;
-      var topic = 'cb-' + randHex(16);
-      lsSet('cb_relay_topic', topic);
-      unmark('relay'); paint();
-      if (typeof global.__saveControlState === 'function') {
-        global.__saveControlState({ relayTopic: topic, relayServer: server() }, 'relay topic (setup)')
-          .then(function (ok) {
-            setMsg('relay-msg', ok
-              ? 'Topic generated + saved to control.json. Channel learns it in ~30–90s. ' +
-                'Reload this control room so the relay module picks it up, then run the test.'
-              : 'Topic saved on this browser, but the control.json write failed (token step below?) — ' +
-                'the channel cannot learn it yet. Do step 2, then Generate again or use Settings → Instant relay.', ok ? 'ok' : 'bad');
-          }).catch(function () { setMsg('relay-msg', 'control.json write failed — do step 2 (token) first.', 'bad'); });
-      } else {
-        setMsg('relay-msg', 'Topic saved on this browser. Save-state hook missing (control.html not loaded?) — ' +
-          'the channel cannot learn it from here.', 'bad');
-      }
+      var topic = global.CB_DEFAULT_RELAY_TOPIC || '';
+      try { global.localStorage.removeItem('cb_relay_topic'); } catch (e) {}
+      paint();
+      setMsg('relay-msg', 'Built-in topic active: ' + topic + ' — same topic is embedded in the channel page. ' +
+        'No token, no save, no waiting. Reload this page if you had a custom topic, then run the test.', 'ok');
     };
     q('relay-test').onclick = function () {
-      var topic = lsGet('cb_relay_topic');
-      if (!topic) { setMsg('relay-msg', 'Generate a relay topic first.', 'bad'); return; }
+      var topic = lsGet('cb_relay_topic') || global.CB_DEFAULT_RELAY_TOPIC || '';
+      if (!topic) { setMsg('relay-msg', 'No relay topic (built-in missing — reload).', 'bad'); return; }
       if (!global.EventSource) { setMsg('relay-msg', 'EventSource not supported in this browser — cannot test.', 'bad'); return; }
       /* Round-trip on the UP topic with a nonce: proves publish+subscribe
          work, sends NO command to the channel (unknown kind, ignored). */
@@ -256,7 +242,7 @@
           if (frame.event !== 'message') return;
           var env = JSON.parse(frame.message);
           if (env.kind === 'setup-test' && env.nonce === nonce)
-            finish(true, 'PASS: relay round-trip verified just now. (Channel still needs ~30–90s to learn a brand-new topic.)');
+            finish(true, 'PASS: relay round-trip verified. TAKE works now — no token needed.');
         } catch (err) {}
       };
       es.onerror = function () { if (!done) setMsg('relay-msg', 'Relay connection error — still waiting for the ping until timeout…'); };
