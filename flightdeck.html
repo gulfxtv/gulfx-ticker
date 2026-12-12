@@ -96,14 +96,33 @@ function fit(){ const r=cv.getBoundingClientRect();
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;} }
 window.addEventListener("resize",fit); fit();
 
-/* ---- Web-Mercator projection, zoom 12 at 0.78 scale, vertical squash = 3D tilt ---- */
-const Z=12, TILE=256, WORLD=TILE*Math.pow(2,Z), TILT=0.84, SCALE=0.78;
+/* ---- Web-Mercator projection, TIGHT on the airfield (Luke, Dec 12:
+   "zoom into the airport and show the runways"). Frame fits the runway
+   bounding box with modest margin (~2.8-4.5 nm across), vertical squash
+   = 3D tilt. Airfield center sits right/below frame center so the header
+   card never covers a runway. ---- */
+let Z=16, TILE=256, WORLD=TILE*Math.pow(2,Z), TILT=0.84, SCALE=1, PPN=650;
+const CX=()=>W*0.565, CY=()=>H*0.535;
 function merc(lat,lon){ const s=Math.sin(lat*Math.PI/180);
   return [(lon+180)/360*WORLD,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*WORLD]; }
-let center=merc(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
+let center=[0,0];
 function proj(lat,lon){ const p=merc(lat,lon);
-  return [W/2+(p[0]-center[0])*SCALE, H/2+(p[1]-center[1])*TILT*SCALE]; }
-function pxPerNm(){ return WORLD/360/60/Math.cos(AIRPORTS[cur].lat*Math.PI/180)*SCALE; }
+  return [CX()+(p[0]-center[0])*SCALE, CY()+(p[1]-center[1])*TILT*SCALE]; }
+function pxPerNm(){ return PPN; }
+function fitAirfield(){
+  const a=AIRPORTS[cur], cosLat=Math.cos(a.lat*Math.PI/180);
+  let la0=90,la1=-90,lo0=180,lo1=-180;
+  a.rwys.forEach(rw=>{ [[rw[1],rw[2]],[rw[4],rw[5]]].forEach(q=>{
+    la0=Math.min(la0,q[0]); la1=Math.max(la1,q[0]);
+    lo0=Math.min(lo0,q[1]); lo1=Math.max(lo1,q[1]); }); });
+  const bwNm=Math.max((lo1-lo0)*60*cosLat,0.4), bhNm=Math.max((la1-la0)*60,0.4);
+  /* runways fill ~68% of frame width/height, frame clamped 2.8-5.0 nm wide */
+  PPN=Math.min((W*0.68)/bwNm,(H*0.68)/(bhNm*TILT));
+  PPN=Math.max(W/5.0,Math.min(W/2.8,PPN));
+  Z=PPN>620?16:15; WORLD=TILE*Math.pow(2,Z);
+  SCALE=PPN/(WORLD/360/60/cosLat);
+  center=merc((la0+la1)/2,(lo0+lo1)/2);
+}
 
 /* ---- basemap tiles: Esri satellite + reference labels, CARTO fallback ---- */
 const tileCache=new Map(); let tileFails=0, tileOks=0, useFallback=false;
@@ -113,7 +132,7 @@ function tileUrl(kind,x,y){
   return "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/"+Z+"/"+y+"/"+x;
 }
 function getTile(kind,x,y){
-  const key=(useFallback?"carto":kind)+"/"+x+"/"+y;
+  const key=(useFallback?"carto":kind)+"/"+Z+"/"+x+"/"+y;
   let t=tileCache.get(key);
   if(!t){ t={img:new Image(),ok:false};
     t.img.onload=()=>{t.ok=true;tileOks++;};
@@ -123,12 +142,12 @@ function getTile(kind,x,y){
   return t;
 }
 function drawTiles(kind,alpha){
-  const x0=Math.floor((center[0]-W/2/SCALE)/TILE), x1=Math.floor((center[0]+W/2/SCALE)/TILE);
-  const y0=Math.floor((center[1]-H/2/TILT/SCALE)/TILE), y1=Math.floor((center[1]+H/2/TILT/SCALE)/TILE);
+  const x0=Math.floor((center[0]-CX()/SCALE)/TILE), x1=Math.floor((center[0]+(W-CX())/SCALE)/TILE);
+  const y0=Math.floor((center[1]-CY()/TILT/SCALE)/TILE), y1=Math.floor((center[1]+(H-CY())/TILT/SCALE)/TILE);
   ctx.globalAlpha=alpha;
   for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++){
     const t=getTile(kind,x,y); if(!t.ok) continue;
-    const sx=W/2+(x*TILE-center[0])*SCALE, sy=H/2+(y*TILE-center[1])*TILT*SCALE;
+    const sx=CX()+(x*TILE-center[0])*SCALE, sy=CY()+(y*TILE-center[1])*TILT*SCALE;
     ctx.drawImage(t.img,sx,sy,TILE*SCALE+1,TILE*TILT*SCALE+1);
   }
   ctx.globalAlpha=1;
@@ -164,79 +183,81 @@ function planesNow(){
 
 /* ---- airfield drawing ---- */
 function drawRunway(rw,t){
-  /* runway geometry exaggerated x2.1 around its center, airport-diagram
-     style, so numbers/lights read on TV at this map scale */
-  let a=proj(rw[1],rw[2]), b=proj(rw[4],rw[5]);
-  const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, EX=2.1;
-  a=[mx+(a[0]-mx)*EX,my+(a[1]-my)*EX]; b=[mx+(b[0]-mx)*EX,my+(b[1]-my)*EX];
+  /* true runway geometry at airfield zoom — no length exaggeration;
+     width widened x1.55 only so markings/numbers read on TV */
+  const a=proj(rw[1],rw[2]), b=proj(rw[4],rw[5]);
   const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
   if(len<10) return;
   const ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
-  const halfW=Math.max(10,(rw[7]/6076)*pxPerNm()/2*1.9);
+  const ppn=pxPerNm();
+  const halfW=Math.max(11,(rw[7]/6076)*ppn/2*1.55);
   ctx.beginPath();
   ctx.moveTo(a[0]+nx*halfW,a[1]+ny*halfW); ctx.lineTo(b[0]+nx*halfW,b[1]+ny*halfW);
   ctx.lineTo(b[0]-nx*halfW,b[1]-ny*halfW); ctx.lineTo(a[0]-nx*halfW,a[1]-ny*halfW);
   ctx.closePath();
-  ctx.fillStyle="rgba(28,34,44,.92)"; ctx.fill();
-  ctx.strokeStyle="rgba(220,235,255,.55)"; ctx.lineWidth=1.6; ctx.stroke();
-  ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=2.4;
-  ctx.setLineDash([16,14]); ctx.beginPath();
-  ctx.moveTo(a[0]+ux*len*0.10,a[1]+uy*len*0.10);
-  ctx.lineTo(b[0]-ux*len*0.10,b[1]-uy*len*0.10); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle="rgba(24,30,40,.62)"; ctx.fill();
+  ctx.strokeStyle="rgba(220,235,255,.7)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=3.2;
+  ctx.setLineDash([ppn*0.045,ppn*0.035]); ctx.beginPath();
+  ctx.moveTo(a[0]+ux*ppn*0.15,a[1]+uy*ppn*0.15);
+  ctx.lineTo(b[0]-ux*ppn*0.15,b[1]-uy*ppn*0.15); ctx.stroke(); ctx.setLineDash([]);
   [[a,ux,uy,rw[0]],[b,-ux,-uy,rw[3]]].forEach(([e,ex,ey,ident])=>{
-    ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=3;
-    for(let i=-3;i<=3;i++){ if(!i) continue;
-      const ox=nx*i*halfW/3.6, oy=ny*i*halfW/3.6;
-      ctx.beginPath(); ctx.moveTo(e[0]+ox+ex*4,e[1]+oy+ey*4);
-      ctx.lineTo(e[0]+ox+ex*Math.min(24,len*0.2),e[1]+oy+ey*Math.min(24,len*0.2)); ctx.stroke(); }
-    ctx.fillStyle="rgba(255,255,255,.9)";
-    [-1,1].forEach(s=>{ const cx=e[0]+ex*len*0.16+nx*s*halfW*0.45,
-      cy=e[1]+ey*len*0.16+ny*s*halfW*0.45;
+    const keyLen=Math.max(26,Math.min(56,ppn*0.065));
+    ctx.fillStyle="rgba(255,255,255,.95)";
+    [-2.5,-1.5,-0.5,0.5,1.5,2.5].forEach(i=>{
+      const cxk=e[0]+nx*i*halfW/3.1+ex*(5+keyLen/2),
+            cyk=e[1]+ny*i*halfW/3.1+ey*(5+keyLen/2);
+      ctx.save(); ctx.translate(cxk,cyk); ctx.rotate(Math.atan2(ey,ex));
+      ctx.fillRect(-keyLen/2,-halfW*0.11,keyLen,halfW*0.22); ctx.restore(); });
+    ctx.fillStyle="rgba(255,255,255,.92)";
+    [-1,1].forEach(s=>{ const cx=e[0]+ex*ppn*0.17+nx*s*halfW*0.45,
+      cy=e[1]+ey*ppn*0.17+ny*s*halfW*0.45;
       ctx.save(); ctx.translate(cx,cy); ctx.rotate(Math.atan2(ey,ex));
-      ctx.fillRect(-10,-2.8,20,5.6); ctx.restore(); });
+      ctx.fillRect(-ppn*0.028,-3.4,ppn*0.056,6.8); ctx.restore(); });
     ctx.save();
-    ctx.translate(e[0]+ex*(len*0.2+16),e[1]+ey*(len*0.2+16));
+    ctx.translate(e[0]+ex*(keyLen+ppn*0.045),e[1]+ey*(keyLen+ppn*0.045));
     ctx.rotate(Math.atan2(ey,ex)+Math.PI/2);
-    ctx.fillStyle="#fff"; ctx.font="800 "+Math.max(16,Math.min(24,halfW*1.5))+"px Arial";
+    ctx.fillStyle="#fff"; ctx.font="800 "+Math.max(19,Math.min(36,halfW*1.7))+"px Arial";
     ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillText(ident,0,0); ctx.restore();
     ctx.fillStyle="#22ff88"; ctx.shadowColor="#22ff88"; ctx.shadowBlur=9;
     [-1,1].forEach(s=>{ ctx.beginPath();
-      ctx.arc(e[0]+nx*s*halfW,e[1]+ny*s*halfW,3.6,0,7); ctx.fill(); });
+      ctx.arc(e[0]+nx*s*halfW,e[1]+ny*s*halfW,4.4,0,7); ctx.fill(); });
     ctx.shadowBlur=0;
-    for(let i=1;i<=5;i++){
-      const fx=e[0]-ex*i*24, fy=e[1]-ey*i*24;
-      const ph=((t/1100)+(5-i)/5)%1, on=ph<0.16;
-      ctx.fillStyle=on?"#ffffff":"rgba(255,240,200,.55)";
-      ctx.shadowColor="#fff"; ctx.shadowBlur=on?16:0;
-      ctx.beginPath(); ctx.arc(fx,fy,on?4.6:3,0,7); ctx.fill(); ctx.shadowBlur=0;
+    for(let i=1;i<=7;i++){
+      const fx=e[0]-ex*i*ppn*0.033, fy=e[1]-ey*i*ppn*0.033;
+      const ph=((t/1100)+(7-i)/7)%1, on=ph<0.14;
+      ctx.fillStyle=on?"#ffffff":"rgba(255,240,200,.5)";
+      ctx.shadowColor="#fff"; ctx.shadowBlur=on?18:0;
+      ctx.beginPath(); ctx.arc(fx,fy,on?5.2:3.4,0,7); ctx.fill(); ctx.shadowBlur=0;
     }
     for(let i=0;i<4;i++){
-      const px2=e[0]+ex*len*0.13-nx*(halfW+9+i*8),
-            py2=e[1]+ey*len*0.13-ny*(halfW+9+i*8);
+      const px2=e[0]+ex*ppn*0.15-nx*(halfW+10+i*9.5),
+            py2=e[1]+ey*ppn*0.15-ny*(halfW+10+i*9.5);
       ctx.fillStyle=i<2?"#ffffff":"#ff3b30";
-      ctx.fillRect(px2-2.6,py2-2.6,5.2,5.2);
+      ctx.fillRect(px2-2.8,py2-2.8,5.6,5.6);
     }
   });
   const pulse=0.55+0.45*Math.sin(t/420);
   ctx.fillStyle="rgba(255,246,214,"+pulse.toFixed(2)+")";
-  const n=Math.max(6,Math.floor(len/46));
+  const n=Math.max(8,Math.floor(len/(ppn*0.055)));
   for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
     [-1,1].forEach(s=>{ ctx.beginPath();
-      ctx.arc(cx+nx*s*(halfW+3),cy+ny*s*(halfW+3),2.8,0,7); ctx.fill(); }); }
-  ctx.fillStyle="rgba(70,150,255,.9)";
+      ctx.arc(cx+nx*s*(halfW+4),cy+ny*s*(halfW+4),3.4,0,7); ctx.fill(); }); }
+  ctx.fillStyle="rgba(70,150,255,.38)";
   for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
-    ctx.beginPath(); ctx.arc(cx+nx*(halfW+18),cy+ny*(halfW+18),2.4,0,7); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(cx+nx*(halfW+ppn*0.038),cy+ny*(halfW+ppn*0.038),2.7,0,7); ctx.fill(); }
 }
 function drawBeacon(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   const ang=t/900;
   [[ang,"rgba(60,255,140,"],[ang+Math.PI,"rgba(255,255,255,"]].forEach(([a,col])=>{
-    const g=ctx.createRadialGradient(c[0],c[1],0,c[0]+Math.cos(a)*150,c[1]+Math.sin(a)*60,150);
-    g.addColorStop(0,col+"0.30)"); g.addColorStop(1,col+"0)");
+    const R=pxPerNm()*0.34;
+    const g=ctx.createRadialGradient(c[0],c[1],0,c[0]+Math.cos(a)*R,c[1]+Math.sin(a)*R*0.4,R);
+    g.addColorStop(0,col+"0.16)"); g.addColorStop(1,col+"0)");
     ctx.fillStyle=g; ctx.beginPath();
     ctx.moveTo(c[0],c[1]);
-    ctx.arc(c[0],c[1],150,a-0.16,a+0.16); ctx.closePath(); ctx.fill();
+    ctx.arc(c[0],c[1],R,a-0.13,a+0.13); ctx.closePath(); ctx.fill();
   });
   ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(c[0],c[1],3.4,0,7); ctx.fill();
 }
@@ -244,11 +265,11 @@ function drawBeacon(t){
 /* ---- planes ---- */
 function planeSize(p){
   const c=p.category||"";
-  if(c==="A5"||c==="A6") return 30;
-  if(c==="A3"||c==="A4") return 24;
-  if(c==="A7") return 17;
-  if(c==="A1"||c==="A2") return 16;
-  return 21;
+  if(c==="A5"||c==="A6") return 38;
+  if(c==="A3"||c==="A4") return 31;
+  if(c==="A7") return 22;
+  if(c==="A1"||c==="A2") return 20;
+  return 26;
 }
 function drawPlane(p,x,y,t,ghost){
   const s=planeSize(p), trk=(p.track==null?0:p.track)*Math.PI/180;
@@ -315,10 +336,16 @@ function altTxt(p){
 }
 function drawPlanes(t){
   const age=dataAgeS(), ghost=age>180;
-  const list=planesNow().map(p=>{
+  const all=planesNow().map(p=>{
     const xy=proj(p.dlat,p.dlon);
-    return {p,x:xy[0],y:xy[1]};
-  }).filter(o=>o.x>-90&&o.x<W+90&&o.y>-90&&o.y<H+90);
+    const dNm=Math.hypot((xy[0]-CX())/PPN,(xy[1]-CY())/(PPN*TILT));
+    return {p,x:xy[0],y:xy[1],dNm};
+  });
+  const list=all.filter(o=>o.x>-90&&o.x<W+90&&o.y>-90&&o.y<H+90);
+  /* pattern/approach traffic just outside the tight frame rides the edge
+     as a marker — distant cruise never forces a zoom-out */
+  const edge=all.filter(o=>!(o.x>-40&&o.x<W+40&&o.y>-40&&o.y<H+40)&&o.dNm<14)
+    .sort((a,b)=>a.dNm-b.dNm).slice(0,6);
   const now=Date.now();
   list.forEach(o=>{
     if(o.p.alt_baro==="ground") return;
@@ -339,14 +366,36 @@ function drawPlanes(t){
   if(trails.size>400) trails.clear();
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   list.sort((a,b)=>Math.hypot(a.x-c[0],a.y-c[1])-Math.hypot(b.x-c[0],b.y-c[1]));
+  edge.forEach(o=>{
+    let ex=Math.max(64,Math.min(W-64,o.x)), ey=Math.max(120,Math.min(H-118,o.y));
+    if(ex<720&&ey<275) ey=285; /* keep clear of the header card */
+    ctx.save(); ctx.globalAlpha=ghost?0.4:0.8;
+    ctx.strokeStyle="rgba(125,200,255,.75)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(ex,ey,17,0,7); ctx.stroke(); ctx.restore();
+    drawPlane(o.p,ex,ey,t,ghost);
+    const nm2=(o.p.flight||"").trim()||o.p.r||o.p.hex||"";
+    ctx.font="700 18px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    const tw=ctx.measureText(nm2).width+18;
+    const lx=Math.max(10,Math.min(W-tw-10,ex-tw/2)), ly=ey+34;
+    ctx.globalAlpha=ghost?0.55:0.9; ctx.fillStyle="rgba(4,14,28,.82)";
+    ctx.beginPath(); ctx.roundRect(lx,ly-14,tw,28,8); ctx.fill();
+    ctx.fillStyle="#cfe4fb"; ctx.fillText(nm2,lx+tw/2,ly+1); ctx.globalAlpha=1;
+  });
   list.forEach(o=>drawPlane(o.p,o.x,o.y,t,ghost));
   ctx.font="700 21px Arial"; ctx.textBaseline="middle";
+  const placed=[];
   list.filter(o=>o.y>70&&o.y<H-80&&o.x>-40&&o.x<W-40).slice(0,14).forEach(o=>{
     const name=(o.p.flight||"").trim()||o.p.r||o.p.hex||"";
     const line2=[o.p.t||"",altTxt(o.p),
       o.p.gs?Math.round(o.p.gs)+" kt":""].filter(Boolean).join("  ");
     const w=Math.max(ctx.measureText(name).width,ctx.measureText(line2).width)+22;
-    const lx=Math.min(o.x+26,W-w-14), ly=Math.min(Math.max(96,o.y-8),H-116);
+    let lx=Math.min(Math.max(12,o.x+30),W-w-14), ly=Math.min(Math.max(96,o.y-8),H-116);
+    if(lx<720&&ly<275) lx=Math.max(lx,Math.min(o.x+30,W-w-14)), ly=Math.max(ly,290);
+    for(let k=0;k<4;k++){
+      const hit=placed.some(r=>lx<r[0]+r[2]&&lx+w>r[0]&&ly-26<r[1]+r[3]&&ly+26>r[1]);
+      if(!hit) break; ly=Math.min(ly+56,H-116);
+    }
+    placed.push([lx,ly-26,w,52]);
     ctx.globalAlpha=ghost?0.55:0.92;
     ctx.fillStyle="rgba(4,14,28,.8)";
     ctx.strokeStyle="rgba(125,180,240,.45)"; ctx.lineWidth=1.2;
@@ -365,7 +414,7 @@ function drawPlanes(t){
 const el=id=>document.getElementById(id);
 let passStart=performance.now();
 function setAirport(code){
-  cur=code; center=merc(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
+  cur=code; fitAirfield();
   el("apt").textContent=cur;
   el("aptname").textContent=AIRPORTS[cur].name+" — "+AIRPORTS[cur].city;
   trails.clear(); passStart=performance.now(); refreshHead(0);
@@ -390,23 +439,25 @@ function frame(t){
   const g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,"#0a2038"); g.addColorStop(0.55,"#071426"); g.addColorStop(1,"#04101f");
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  const k=1+0.025*Math.sin(Math.min((t-passStart)/20000,1)*Math.PI);
+  const k=1+0.018*Math.sin(Math.min((t-passStart)/20000,1)*Math.PI);
   ctx.save(); ctx.translate(W/2,H/2); ctx.scale(k,k); ctx.translate(-W/2,-H/2);
-  drawTiles("img",0.96);
-  ctx.fillStyle="rgba(4,12,24,.38)"; ctx.fillRect(-60,-60,W+120,H+120);
-  if(!useFallback) drawTiles("ref",0.9);
-  const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon), ppn=pxPerNm();
-  ctx.strokeStyle="rgba(125,200,255,.30)"; ctx.lineWidth=1.6;
-  ctx.fillStyle="rgba(169,203,242,.85)"; ctx.font="700 18px Arial"; ctx.textAlign="left";
-  [10,20].forEach(nm=>{ ctx.beginPath();
-    ctx.ellipse(c[0],c[1],nm*ppn,nm*ppn*TILT,0,0,7); ctx.stroke();
-    ctx.fillText(nm+" nm",c[0]+nm*ppn*0.72,c[1]-nm*ppn*TILT*0.72); });
+  drawTiles("img",1);
+  ctx.fillStyle="rgba(4,12,24,.20)"; ctx.fillRect(-60,-60,W+120,H+120);
+  if(!useFallback) drawTiles("ref",0.5);
+  /* scale bar, bottom right above the footer */
+  const ppn=pxPerNm(), sb=ppn*0.5, sx2=W-46-sb, sy2=H-92;
+  ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(sx2,sy2); ctx.lineTo(sx2+sb,sy2);
+  ctx.moveTo(sx2,sy2-7); ctx.lineTo(sx2,sy2+7);
+  ctx.moveTo(sx2+sb,sy2-7); ctx.lineTo(sx2+sb,sy2+7); ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.9)"; ctx.font="700 18px Arial";
+  ctx.textAlign="center"; ctx.fillText("0.5 nm",sx2+sb/2,sy2-16);
   AIRPORTS[cur].rwys.forEach(rw=>drawRunway(rw,t));
   drawBeacon(t);
   const onScreen=drawPlanes(t);
   ctx.restore();
   const v=ctx.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,H*0.95);
-  v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.42)");
+  v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.28)");
   ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
   if(!frame.headAt||t-frame.headAt>1000){ frame.headAt=t; refreshHead(onScreen); }
   requestAnimationFrame(frame);
@@ -414,6 +465,7 @@ function frame(t){
 setAirport(cur);
 requestAnimationFrame(frame);
 window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
+  frameNm:()=>W/PPN,ppn:()=>PPN,zoom:()=>Z,
   age:()=>dataAgeS(),fallback:()=>useFallback,tiles:()=>({ok:tileOks,fail:tileFails})};
 </script>
 </body>
