@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coast Beacon — Backup Channel (watchdog)</title>
+<!--
+  Coast Beacon BACKUP CHANNEL watchdog — for OBS.
+  Point an OBS Browser source at this page instead of 24cast.html directly:
+    https://gulfxtv.github.io/gulfx-ticker/backup.html
+  It iframes the live channel and watches it. If the live channel stops
+  answering, it swaps to a branded standby slate and keeps retrying;
+  when the live channel answers again it reloads it and swaps back.
+
+  WHAT IT CHECKS (honest limits):
+  - Every 20s it fetches control.json + playnow.json from the live site
+    (8s timeout, cache bypassed). Both must return HTTP 200 + valid JSON.
+  - It also watches the iframe's load event on (re)load.
+  - 2 failed heartbeats in a row (~40s) = down -> standby slate.
+    While down it retries every 30s; first good heartbeat reloads the
+    channel and returns to air automatically.
+  WHAT IT CANNOT SEE:
+  - Cross-origin, it cannot inspect inside the iframe. If 24cast.html
+    loads but a scene inside it is frozen/broken while the JSON files
+    still answer, this page will NOT catch it.
+  - An iframe load event fires even for a 404 error page, so the JSON
+    heartbeat — not the load event — is the real health signal.
+  - If backup.html itself is served from GitHub Pages and Pages is fully
+    down, OBS can't load this page either. For that case use the local
+    snapshot zip (coast-beacon-backup-2026-12-12.zip): unzip it and point
+    OBS at the local backup.html / 24cast.html. Run locally, this page
+    still heartbeats the live site and auto-returns when it recovers.
+  Query overrides (testing): ?src=<channel url>  ?base=<site base url>
+                             ?beat=<sec>  ?retry=<sec>  ?debug=1
+-->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#071426;
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#e8f2ff}
+  #live{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#071426}
+  #slate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;gap:18px;padding:40px;
+    background:radial-gradient(ellipse 90% 70% at 50% 38%,#0b2447 0%,#0a1e38 55%,#071426 100%)}
+  .beam{width:150px;height:150px}
+  .beam .sweep{transform-origin:75px 62px;animation:sweep 7s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .pulse{animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:76px;font-weight:800;letter-spacing:2px;line-height:1.05}
+  h1 .gold{color:#f5b921}
+  #standby{font-size:34px;font-weight:600;letter-spacing:8px;text-transform:uppercase;color:#9fc2e8}
+  #clock{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+  #date{font-size:26px;color:#cfe2f5;margin-top:-12px}
+  #status{font-size:24px;color:#ffe9a8;min-height:32px}
+  #lastknown{font-size:21px;color:#9fc2e8;line-height:1.5;min-height:32px}
+  #retryBtn{margin-top:6px;background:#f5b921;color:#071426;border:0;border-radius:10px;
+    font-size:22px;font-weight:700;padding:14px 34px;cursor:pointer}
+  #retryBtn:hover{background:#ffd34d}
+  #foot{position:fixed;left:0;right:0;bottom:22px;text-align:center;
+    font-size:17px;color:#8fb8e8;letter-spacing:1px}
+  #debug{position:fixed;top:14px;left:14px;z-index:9;display:none;max-width:560px;
+    background:rgba(4,12,26,.88);border:1px solid #38bdf8;border-radius:10px;
+    padding:12px 16px;font:15px/1.55 Consolas,monospace;color:#cfe2f5;white-space:pre-wrap}
+  body.debug #debug{display:block}
+  body.live #slate{display:none}
+  body.live #live{display:block}
+</style>
+</head>
+<body>
+<iframe id="live" title="Coast Beacon live channel" allow="autoplay; fullscreen"></iframe>
+
+<div id="slate">
+  <svg class="beam" viewBox="0 0 150 150" aria-hidden="true">
+    <g class="sweep"><polygon points="75,62 148,30 148,94" fill="#f5b921" opacity="0.20"/></g>
+    <polygon points="63,140 69,66 81,66 87,140" fill="#e8f2ff"/>
+    <polygon points="66,112 84,112 85.5,126 64.5,126" fill="#0b2447"/>
+    <polygon points="67.5,88 82.5,88 83.5,100 66.5,100" fill="#0b2447"/>
+    <rect x="66" y="52" width="18" height="14" rx="2" fill="#071426"/>
+    <circle class="pulse" cx="75" cy="59" r="5.5" fill="#f5b921"/>
+    <polygon points="62,52 88,52 75,40" fill="#f5b921"/>
+    <rect x="48" y="140" width="54" height="5" rx="2" fill="#38bdf8"/>
+  </svg>
+  <h1>COAST <span class="gold">BEACON</span></h1>
+  <div id="standby">Standby</div>
+  <div id="clock">--:--:--</div>
+  <div id="date"></div>
+  <div id="status">Connecting to the live channel…</div>
+  <div id="lastknown"></div>
+  <button id="retryBtn" type="button">Retry now</button>
+  <div id="foot">Mississippi Gulf Coast &nbsp;·&nbsp; We&rsquo;ll be right back — the channel returns automatically.</div>
+</div>
+<div id="debug"></div>
+
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var BASE = qs.get('base') || 'https://gulfxtv.github.io/gulfx-ticker/';
+  if (BASE.slice(-1) !== '/') BASE += '/';
+  var SRC = qs.get('src') || (BASE + '24cast.html');
+  var BEAT_MS  = Math.max(3, parseInt(qs.get('beat')  || '20', 10)) * 1000;
+  var RETRY_MS = Math.max(3, parseInt(qs.get('retry') || '30', 10)) * 1000;
+  var TIMEOUT_MS = 8000, FAIL_LIMIT = 2;
+  if (qs.get('debug')) document.body.classList.add('debug');
+
+  var frame = document.getElementById('live');
+  var statusEl = document.getElementById('status');
+  var lastEl = document.getElementById('lastknown');
+  var debugEl = document.getElementById('debug');
+  var state = 'connecting';           // connecting | live | down
+  var fails = 0, timer = null, nextRetryAt = 0, lastOkAt = 0, checking = false;
+  var LS_KEY = 'coast-beacon-backup-lastknown';
+
+  function log(msg){
+    debugEl.textContent = (new Date().toLocaleTimeString() + ' ' + msg + '\n' +
+      debugEl.textContent).split('\n').slice(0, 14).join('\n');
+    if (window.console) console.log('[backup]', msg);
+  }
+  function fmtTime(ts){
+    return new Date(ts).toLocaleTimeString('en-US',
+      {hour:'numeric', minute:'2-digit', second:'2-digit', timeZone:'America/Chicago'}) + ' CT';
+  }
+  function showLastKnown(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) { lastEl.textContent = ''; return; }
+      var k = JSON.parse(raw), bits = [];
+      if (k.playnow && k.playnow.scene) bits.push('Last on air: ' + k.playnow.scene +
+        (k.playnow.airport ? ' (' + k.playnow.airport + ')' : ''));
+      if (k.at) bits.push('Live channel last answered ' + fmtTime(k.at));
+      lastEl.textContent = bits.join('  ·  ');
+    } catch (e) { lastEl.textContent = ''; }
+  }
+  function saveLastKnown(control, playnow){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(
+      {at: Date.now(), control: control, playnow: playnow})); } catch (e) {}
+  }
+
+  function fetchJson(name){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS) : null;
+    return fetch(BASE + name + '?hb=' + Date.now(),
+        {cache:'no-store', signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){
+        if (to) clearTimeout(to);
+        if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
+        return r.json();
+      })
+      .catch(function(e){ if (to) clearTimeout(to); throw e; });
+  }
+  function heartbeat(){
+    return Promise.all([fetchJson('control.json'), fetchJson('playnow.json')])
+      .then(function(v){ return {control: v[0], playnow: v[1]}; });
+  }
+
+  function loadChannel(){
+    // cache-bust so a recovered Pages deploy is picked up, not a stale copy
+    frame.src = SRC + (SRC.indexOf('?') < 0 ? '?' : '&') + 'backup=' + Date.now();
+    log('iframe load requested: ' + frame.src);
+  }
+  frame.addEventListener('load', function(){
+    log('iframe load event (fires even on a 404 page — heartbeat decides)');
+  });
+
+  function goLive(why){
+    if (state !== 'live') loadChannel();
+    state = 'live'; fails = 0;
+    document.body.classList.add('live');
+    log('LIVE (' + why + ')');
+    schedule(BEAT_MS);
+  }
+  function goDown(why){
+    var wasLive = (state === 'live');
+    state = 'down';
+    document.body.classList.remove('live');
+    if (wasLive) frame.src = 'about:blank';   // stop audio from a dead frame
+    statusEl.textContent = 'Live channel isn’t answering — retrying automatically.';
+    showLastKnown();
+    log('DOWN (' + why + ') — standby slate up');
+    schedule(RETRY_MS);
+  }
+  function schedule(ms){
+    clearTimeout(timer);
+    nextRetryAt = Date.now() + ms;
+    timer = setTimeout(check, ms);
+  }
+  function check(){
+    if (checking) return;
+    checking = true;
+    heartbeat().then(function(v){
+      checking = false; fails = 0; lastOkAt = Date.now();
+      saveLastKnown(v.control, v.playnow);
+      log('heartbeat OK');
+      if (state !== 'live') goLive('heartbeat recovered');
+      else schedule(BEAT_MS);
+    }).catch(function(e){
+      checking = false; fails++;
+      log('heartbeat FAIL #' + fails + ': ' + (e && e.message || e));
+      if (state === 'live' && fails < FAIL_LIMIT) {
+        schedule(BEAT_MS);                    // one blip ≠ down
+      } else if (state === 'connecting' && fails < FAIL_LIMIT) {
+        statusEl.textContent = 'Still trying to reach the live channel…';
+        schedule(Math.min(RETRY_MS, 10000));
+      } else {
+        goDown(e && e.message || 'heartbeat failed');
+      }
+    });
+  }
+
+  document.getElementById('retryBtn').addEventListener('click', function(){
+    statusEl.textContent = 'Retrying now…'; check();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'r' || e.key === 'R') check();
+  });
+
+  // Clock (Central) + retry countdown on the slate
+  setInterval(function(){
+    var now = new Date();
+    document.getElementById('clock').textContent = now.toLocaleTimeString('en-US',
+      {hour:'numeric', minute:'2-digit', second:'2-digit', timeZone:'America/Chicago'});
+    document.getElementById('date').textContent = now.toLocaleDateString('en-US',
+      {weekday:'long', month:'long', day:'numeric', year:'numeric', timeZone:'America/Chicago'});
+    if (state === 'down' && nextRetryAt) {
+      var s = Math.max(0, Math.round((nextRetryAt - Date.now()) / 1000));
+      statusEl.textContent = 'Live channel isn’t answering — next retry in ' + s + 's.';
+    }
+  }, 500);
+
+  showLastKnown();
+  log('watchdog start — src=' + SRC + ' base=' + BASE +
+      ' beat=' + (BEAT_MS/1000) + 's retry=' + (RETRY_MS/1000) + 's');
+  check();
+})();
+</script>
+</body>
+</html>
