@@ -2236,7 +2236,42 @@
   .mtgrow .m b{display:block;font-size:31px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mtgrow .m span{display:block;font-size:22px;color:#9fc2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mtgcity{flex:none;font-size:24px;font-weight:800;letter-spacing:1px;color:#ffe9a8;text-align:right}
-  </style>
+  
+  /* CONTROL ROOM layer (Luke, Dec 12, 2026) — overlays + lower third
+     above scenes, below nothing else in stagebox; alert scene is a
+     scene so break-in replaces picture under the layer */
+  #ctloverlay{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+  #ctloverlay .ctlbug{position:absolute;display:none;align-items:center;gap:12px;
+    background:rgba(4,12,24,.78);border:1.5px solid var(--ctlacc,#f5b921);border-radius:12px;
+    padding:10px 16px;color:#fff;font-weight:800}
+  #ctl-logo img{object-fit:contain}
+  #ctl-live{color:#fff;background:rgba(160,20,20,.92);border-color:#ff5a5a;letter-spacing:3px;font-size:26px}
+  #ctl-live i{width:16px;height:16px;border-radius:50%;background:#fff;display:inline-block;animation:ctlblink 1.2s infinite}
+  @keyframes ctlblink{50%{opacity:.25}}
+  #ctl-clock{font-size:34px;font-variant-numeric:tabular-nums}
+  #ctl-weather{font-size:30px}
+  #ctl-sponsor{flex-direction:column;text-align:center;max-width:340px}
+  #ctl-sponsor img{max-width:300px;max-height:150px;object-fit:contain;border-radius:8px}
+  #ctl-sponsor span{font-size:21px;letter-spacing:1px}
+  #ctl-qr{flex-direction:column;text-align:center}
+  #ctl-qr img{width:170px;height:170px;background:#fff;border-radius:8px}
+  #ctl-qr span{font-size:20px;letter-spacing:1px}
+  #ctl-breaking{position:absolute;left:0;right:0;top:0;display:none;background:linear-gradient(90deg,#8f1414,#c81e1e);
+    color:#fff;font-size:36px;font-weight:800;letter-spacing:1px;padding:16px 30px;
+    border-bottom:5px solid var(--ctlacc,#f5b921)}
+  #ctl-lt{position:absolute;left:44px;bottom:52px;max-width:72%;background:rgba(4,12,24,.93);
+    border-left:10px solid var(--ctlacc,#f5b921);border-radius:8px;padding:20px 34px 22px;
+    transform:translateX(-120%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.3,1),opacity .4s}
+  #ctl-lt.on{transform:none;opacity:1}
+  #ctl-lt b{display:block;font-size:54px;line-height:1.05;color:#fff}
+  #ctl-lt span{display:block;font-size:31px;color:#9fc2e8;margin-top:6px}
+  #ctl-lt.viper{border-left-color:#7ee787}#ctl-lt.gulfx{border-left-color:#ff7ab6}
+  #ctl-lt.minimal{background:rgba(0,0,0,.55);border-left:0}
+  #ctl-conn{position:absolute;right:18px;bottom:14px;display:none;color:#7ee787;font-size:17px;
+    letter-spacing:2px;font-weight:700;text-shadow:0 1px 4px #000}
+  #scene-ctlvideo{background:#000}
+  #ctlvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -3031,6 +3066,19 @@
           <div id="mtgpages"></div>
           <div class="nfoot" id="mtgfoot"></div>
         </div>
+      </div>
+
+      <div class="scene" id="scene-ctlvideo"><video id="ctlvid" playsinline></video></div>
+      <div id="ctloverlay">
+        <div class="ctlbug" id="ctl-logo"><img alt="Coast Beacon"><span>COAST BEACON</span></div>
+        <div class="ctlbug" id="ctl-live"><i></i>LIVE</div>
+        <div class="ctlbug" id="ctl-clock">--:--</div>
+        <div class="ctlbug" id="ctl-weather">Gulfport --&deg;</div>
+        <div class="ctlbug" id="ctl-sponsor"><img alt=""><span></span></div>
+        <div class="ctlbug" id="ctl-qr"><img src="qr-sponsor.png" alt="Advertise QR"><span>ADVERTISE ON COAST BEACON<br>info@gulfxtv.com</span></div>
+        <div id="ctl-breaking"></div>
+        <div id="ctl-lt"><b></b><span></span></div>
+        <div id="ctl-conn">&#9679; CONTROL CONNECTED</div>
       </div>
     </div>
     <div id="rail">
@@ -3865,6 +3913,142 @@ async function pnPoll(){
 setTimeout(pnPoll,2500);
 setInterval(pnPoll,15000);
 setInterval(pnTry,2000); /* queued jump lands as soon as a lock/warning clears */
+/* ===== CONTROL ROOM (Luke, Dec 12, 2026: "Create a control room
+   program where I can put videos and control the broadcast. Add in
+   overlays lower thirds and customization.") control.html writes
+   control.json via the GitHub API with Luke's own browser token;
+   this page polls it every 10s. state{} = overlays/lower-third/
+   customization (applied whenever updated changes); command{} =
+   one-shot cut/video/hold/resume (applied once, fresh <10min).
+   Severe-warning break-in and Congress/gov live-lock outrank cuts
+   and videos (queue 5min, then drop) — same rule as playnow, which
+   keeps working untouched. Missing/stale control.json = normal
+   rotation, no overlays forced. ===== */
+let ctlHold=false, ctlHoldSec=0, ctlVidHoldMs=30000, ctlStateAt=0, ctlCmdSeen=0, ctlPending=null, ctlWxAt=0;
+try{ ctlCmdSeen=parseInt(localStorage.getItem('cc24_ctl_cmd')||'0',10)||0; }catch(e){}
+const CTL_SPONSORS={greenowl:['sponsor-greenowl.jpg','GREEN OWL SERVICES PEST CONTROL'],
+ sound228:['sponsor-sound228.jpg','THE SOUND 228'],burgerbar:['sponsor-burgerbar.jpg','THE BURGER BAR'],
+ shirtshack:['sponsor-shirtshack.jpg','SHIRT SHACK'],gulfx:[null,'GULFX TV']};
+function ctlCorner(el,corner,stack){
+  const off=26+(stack||0)*118;
+  el.style.top=el.style.bottom=el.style.left=el.style.right='';
+  if(corner==='tl'){el.style.top=off+'px';el.style.left='26px';}
+  else if(corner==='bl'){el.style.bottom=off+'px';el.style.left='26px';}
+  else if(corner==='br'){el.style.bottom=off+'px';el.style.right='26px';}
+  else{el.style.top=off+'px';el.style.right='26px';}
+}
+function ctlApplyState(st){
+  if(!st) return;
+  const ov=st.overlays||{}, cu=st.custom||{};
+  const acc=/^#[0-9a-f]{6}$/i.test(cu.accent||'')?cu.accent:'#f5b921';
+  document.getElementById('ctloverlay').style.setProperty('--ctlacc',acc);
+  ctlHoldSec=Math.max(0,Math.min(300,Number(cu.holdSec)||0));
+  const corner=['tl','tr','bl','br'].indexOf(cu.bugCorner)>=0?cu.bugCorner:'tr';
+  const size=Math.max(50,Math.min(180,Number(cu.bugSize)||100));
+  let stack=0;
+  const logo=$('ctl-logo');
+  logo.style.display=ov.logo?'flex':'none';
+  if(ov.logo){ const img=logo.querySelector('img');
+    const topLogo=document.querySelector('#topbar img.logo');
+    if(topLogo&&!img.src) img.src=topLogo.src;
+    img.style.width=img.style.height=size+'px';
+    logo.querySelector('span').style.fontSize=Math.round(size*0.28)+'px';
+    ctlCorner(logo,corner,stack++); }
+  const live=$('ctl-live'); live.style.display=ov.live?'flex':'none';
+  if(ov.live) ctlCorner(live,corner==='tr'?'tl':'tr',0);
+  const clock=$('ctl-clock'); clock.style.display=ov.clock?'flex':'none';
+  if(ov.clock){clock.style.top=clock.style.right='';clock.style.left='26px';clock.style.bottom=(ov.weather?104:26)+'px';}
+  const wx=$('ctl-weather'); wx.style.display=ov.weather?'flex':'none';
+  if(ov.weather){ ctlCorner(wx,'bl',0); ctlWx(); }
+  const sp=$('ctl-sponsor'); sp.style.display=ov.sponsor?'flex':'none';
+  if(ov.sponsor){ const d=CTL_SPONSORS[st.sponsor]||CTL_SPONSORS.gulfx;
+    const img=sp.querySelector('img');
+    if(d[0]){ img.src=d[0]; img.style.display=''; } else img.style.display='none';
+    sp.querySelector('span').textContent='BROUGHT TO YOU BY\n'+d[1];
+    sp.style.top=sp.style.left='';sp.style.right='26px';sp.style.bottom=(ov.qr?360:26)+'px'; }
+  const qr=$('ctl-qr'); qr.style.display=ov.qr?'flex':'none';
+  if(ov.qr) ctlCorner(qr,'br',0);
+  const br=$('ctl-breaking');
+  br.style.display=(ov.breaking&&st.breakingText)?'block':'none';
+  br.textContent=st.breakingText||'';
+  ctlTicker=(ov.ticker&&st.tickerText)?String(st.tickerText):null;
+  const lt=st.lowerThird||{}, box=$('ctl-lt');
+  const fresh=lt.shownAt&&(Date.now()-lt.shownAt<12*3600e3);
+  const show=!!(lt.visible&&fresh&&(lt.name||lt.title));
+  box.className=show?('on '+(lt.style||'beacon')):(lt.style||'beacon');
+  box.querySelector('b').textContent=lt.name||'';
+  box.querySelector('span').textContent=lt.title||'';
+  if(show&&lt.hideSec>0){ const remain=lt.shownAt+lt.hideSec*1000-Date.now();
+    clearTimeout(ctlLtTimer);
+    if(remain<=0) box.classList.remove('on');
+    else ctlLtTimer=setTimeout(()=>box.classList.remove('on'),remain); }
+}
+let ctlLtTimer=null, ctlTicker=null;
+async function ctlWx(){
+  if(Date.now()-ctlWxAt<600000) return; ctlWxAt=Date.now();
+  try{ const j=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.3674&longitude=-89.0928&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago',{cache:'no-store'})).json();
+    $('ctl-weather').textContent='Gulfport '+Math.round(j.current.temperature_2m)+'\u00B0 '+(WMO[j.current.weather_code]||'');
+  }catch(e){}
+}
+setInterval(()=>{ const c=$('ctl-clock');
+  if(c&&c.style.display!=='none') c.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  if(ctlTicker){ const t=$('crawltrack');
+    if(t&&t.dataset.ctl!==ctlTicker){ t.dataset.ctl=ctlTicker; t.textContent=ctlTicker; } }
+},1000);
+function ctlPlayVideo(cmd){
+  const v=$('ctlvid'); if(!v||!cmd.video) return;
+  v.loop=!!cmd.loop; v.muted=false; v.volume=1;
+  ctlVidHoldMs=cmd.loop?3600000:180000;
+  v.onloadedmetadata=()=>{ if(!cmd.loop&&isFinite(v.duration))
+    ctlVidHoldMs=Math.min(600000,Math.max(5000,v.duration*1000+800)); };
+  v.onended=()=>{ if(!cmd.loop){ holdUntil=0; } };
+  v.onerror=()=>{ holdUntil=0; };
+  if(v.getAttribute('src')!==cmd.video) v.src=cmd.video;
+  showScene('scene-ctlvideo');
+  v.currentTime=0;
+  const pr=v.play();
+  if(pr&&pr.catch) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+}
+function ctlTry(){
+  if(!ctlPending) return;
+  if(Date.now()-ctlPending.at*1000>5*60000){ ctlPending=null; return; }
+  if(pnLocked()) return;
+  try{ if(severeMode&&severeAlerts.length&&
+    ($('scene-alert').classList.contains('on')||!alertAlt)) return; }catch(e){}
+  const cmd=ctlPending; ctlPending=null;
+  if(cmd.type==='video'){ ctlPlayVideo(cmd); }
+  else if(cmd.type==='cut'&&cmd.scene){
+    if(cmd.scene==='scene-flightdeck'&&cmd.airport){
+      const ai=FD_AIRPORTS.indexOf(String(cmd.airport).toUpperCase());
+      if(ai>=0){ fdIdx=ai; try{localStorage.setItem('cc24_fd_idx',String(fdIdx));}catch(e){} } }
+    const ri=rotScenes.indexOf(cmd.scene);
+    showScene(cmd.scene,ri>=0?ri:undefined);
+  }
+  alertAlt=false;
+}
+async function ctlPoll(){
+  try{
+    const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
+    if(j&&j.state&&Number(j.state.updated)>ctlStateAt){
+      ctlStateAt=Number(j.state.updated); ctlApplyState(j.state); }
+    const cmd=j&&j.command, id=Number(cmd&&cmd.id)||0;
+    $('ctl-conn').style.display=(j&&(Date.now()-(Number(j.state&&j.state.updated)||0)<3600e3||Date.now()-(Number(cmd&&cmd.at)||0)*1000<3600e3))?'block':'none';
+    if(!cmd||id<=ctlCmdSeen) return;
+    ctlCmdSeen=id;
+    try{ localStorage.setItem('cc24_ctl_cmd',String(id)); }catch(e){}
+    const at=Number(cmd.at)||0;
+    if(!at||Date.now()-at*1000>10*60000||at*1000>Date.now()+60000) return;
+    if(cmd.type==='hold'){ ctlHold=true; return; }
+    if(cmd.type==='release'||cmd.type==='resume'){
+      ctlHold=false; const v=$('ctlvid'); if(v)v.pause();
+      holdUntil=0; return; }
+    if(cmd.type==='cut'||cmd.type==='video'){ ctlPending=cmd; ctlTry(); }
+  }catch(e){}
+}
+setTimeout(ctlPoll,3000);
+setInterval(ctlPoll,10000);
+setInterval(ctlTry,2000);
+
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
@@ -3928,7 +4112,7 @@ function showScene(id, idx){
     holdUntil=Date.now()+700;
     return;
   }
-  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking']).forEach(s=>$(s).classList.toggle('on', s===id));
+  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo']).forEach(s=>$(s).classList.toggle('on', s===id));
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
@@ -3936,6 +4120,7 @@ function showScene(id, idx){
   const _nv=$('nasavid'); if(_nv && id!=='scene-nasa') _nv.pause();
   const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
   const _tv=$('ntvvid'); if(_tv && id!=='scene-nasatv') _tv.pause();
+  const _cv=$('ctlvid'); if(_cv && id!=='scene-ctlvideo') _cv.pause();
   if(id==='scene-forecast') forecastEnter();
   if(id==='scene-futurecast') fcEnter();
   if(id==='scene-spcoutlook'){ playEnter('scene-spcoutlook'); renderSpOutlook(); }
@@ -4045,6 +4230,8 @@ function showScene(id, idx){
   else if(id==='scene-isslive') holdUntil=Date.now()+issHoldMs; /* 90s bounded visit, same reason */
   else if(id==='scene-livegov') holdUntil=Date.now()+govHoldMs; /* status card 13s; a LIVE gov feed has no clock at all — govLock holds it until the stream ends */
   else if(id==='scene-congress') holdUntil=Date.now()+congressHoldMs; /* status card 13s; a LIVE floor has no clock at all — cngLock holds it until the stream ends (Luke, Dec 11, 2026; the old 45s visit is superseded) */
+  else if(id==='scene-ctlvideo') holdUntil=Date.now()+ctlVidHoldMs;
+  else if(ctlHoldSec>0) holdUntil=Date.now()+ctlHoldSec*1000;
   else if(SCENE_HOLD[id]) holdUntil=Date.now()+SCENE_HOLD[id]*1000;
   else holdUntil=0;
   /* lottery airs twice per rotation (Luke, Dec 10): with a duplicate
@@ -4099,6 +4286,7 @@ setInterval(()=>{
   if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
   if(govLockTick()) return; /* GOV LIVE-LOCK (Luke, Dec 11, 2026): a live White House / MS Legislature / council feed holds the channel until it ends; only a Coast warning breaks in, then straight back */
   if(govPreemptTick()) return; /* GOV GAVEL-IN: a gov feed detected live pre-empts rotation at once — Congress outranks it (checked first, above) */
+  if(ctlHold && !(severeMode && severeAlerts.length && !alertAlt)) return; /* control-room hold: current scene stays (warning still breaks in) */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
   /* severe weather: the alert card airs every OTHER scene. The old tick
      re-armed the alert's 10s hold every 2s, so holdUntil never expired,

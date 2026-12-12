@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coast Beacon Control Room — GulfX TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06101f;color:#eaf2fb;font-family:'Segoe UI',Arial,sans-serif;padding:16px;max-width:1100px;margin:0 auto}
+h1{font-size:30px}h1 span{color:#f5b921}.sub{color:#9fc2e8;margin:4px 0 14px}
+.card{background:#0b1e38;border:1px solid #1d3d68;border-radius:14px;padding:16px;margin:14px 0}
+.card h2{font-size:19px;letter-spacing:1px;color:#f5b921;margin-bottom:12px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button{background:#123058;color:#fff;border:1px solid #2a528c;border-radius:10px;padding:14px 10px;font-size:16px;font-weight:700;cursor:pointer}
+button:active{background:#f5b921;color:#0b2447}button.big{background:#f5b921;color:#0b2447}
+button.on{background:#1d7a3a;border-color:#2fae57}button.danger{background:#7a1d1d}
+input,select,textarea{width:100%;background:#06101f;color:#fff;border:1px solid #2a528c;border-radius:8px;padding:11px;font-size:16px;margin:5px 0 10px}
+label{font-size:14px;color:#9fc2e8;display:block;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+#status{background:#04101f;border-left:5px solid #f5b921;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:15px}
+.note{color:#9fc2e8;font-size:14px;line-height:1.5}.note a{color:#f5b921}
+.vid{display:flex;align-items:center;gap:10px;background:#081831;border-radius:10px;padding:10px;margin:8px 0}
+.vid b{flex:1;font-size:15px;word-break:break-all}.vid button{flex:0 0 auto;padding:10px 16px}
+progress{width:100%;height:20px;display:none}
+#ltprev{background:linear-gradient(160deg,#123058,#06101f);border-radius:10px;height:170px;position:relative;overflow:hidden;margin-top:10px}
+#ltprev .lt{position:absolute;left:22px;bottom:22px;background:rgba(4,12,24,.92);border-left:8px solid var(--acc,#f5b921);padding:12px 20px;border-radius:6px}
+#ltprev .lt b{font-size:26px;display:block}#ltprev .lt span{color:#9fc2e8;font-size:17px}
+#ltprev .lt.viper{border-left-color:#7ee787}#ltprev .lt.gulfx{border-left-color:#ff7ab6}
+#ltprev .lt.minimal{background:rgba(0,0,0,.55);border-left:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px;color:#fff;margin:9px 0}
+.chk input{width:24px;height:24px;margin:0}
+</style></head><body>
+<h1>COAST <span>BEACON</span> CONTROL ROOM</h1>
+<p class="sub">GulfX TV &bull; Commands land on the broadcast in about 30&ndash;90 seconds (GitHub Pages lag). The channel checks every 10 seconds.</p>
+<div id="status">Ready.</div>
+
+<div class="card"><h2>1. Connect (one time)</h2>
+<p class="note">Paste a GitHub token below. It is stored <b>only in this browser</b> &mdash; never in the page or repo. Do not share it with anyone, including Rico.</p>
+<p class="note" style="margin-top:8px">Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens &rarr; Generate</a>. Repository access: <b>Only select repositories &rarr; gulfxtv/gulfx-ticker</b>. Permissions: <b>Contents &rarr; Read and write</b>. Nothing else. Copy the token and paste it here.</p>
+<label>GitHub token</label>
+<input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+<div class="row"><button class="big" onclick="saveToken()">Save token in this browser</button>
+<button onclick="testToken()">Test connection</button>
+<button class="danger" onclick="forgetToken()">Forget token</button></div>
+<p class="note" id="tokstate"></p></div>
+
+<div class="card"><h2>2. Cut to scene</h2>
+<div class="grid" id="scenes"></div>
+<div class="row" style="margin-top:12px">
+<button class="big" onclick="sendCmd({type:'resume'},'resume rotation')">&#9654; Resume rotation</button>
+<button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold current scene</button>
+</div></div>
+
+<div class="card"><h2>3. Videos</h2>
+<label class="chk"><input type="checkbox" id="loop"> Loop video until I resume rotation</label>
+<div id="videos">Loading list&hellip;</div>
+<label>Upload a video (MP4) to the broadcast</label>
+<input type="file" id="upfile" accept="video/mp4,video/*">
+<button class="big" onclick="uploadVideo()">Upload video</button>
+<progress id="upprog" max="100" value="0"></progress>
+<p class="note">Keep uploads under 25 MB if you can &mdash; big files are slow to publish and can stall the channel. Over 90 MB will be refused. Compress first if needed.</p></div>
+
+<div class="card"><h2>4. Overlays</h2>
+<div id="overlays"></div>
+<label>Breaking-news banner text</label>
+<input id="breaktext" placeholder="BREAKING: ...">
+<label>Ticker override text (replaces The Pulse crawl)</label>
+<input id="tickertext" placeholder="Your message scrolling on the bottom...">
+<button class="big" onclick="sendState()">Apply overlays</button></div>
+
+<div class="card"><h2>5. Lower third</h2>
+<label>Name / headline</label><input id="ltname" placeholder="Luke Gray">
+<label>Title / second line</label><input id="lttitle" placeholder="GulfX TV">
+<div class="row"><div><label>Style</label><select id="ltstyle" onchange="ltPreview()">
+<option value="beacon">Coast Beacon navy/gold</option><option value="viper">Storm Viper</option>
+<option value="gulfx">GulfX TV</option><option value="minimal">Minimal</option></select></div>
+<div><label>Auto-hide</label><select id="lthide">
+<option value="5">5 seconds</option><option value="10" selected>10 seconds</option>
+<option value="15">15 seconds</option><option value="0">Manual (until I hide it)</option></select></div></div>
+<div id="ltprev"><div class="lt" id="ltprevbox"><b id="ltprevname">Luke Gray</b><span id="ltprevtitle">GulfX TV</span></div></div>
+<div class="row" style="margin-top:12px">
+<button class="big" onclick="showLT()">Show lower third</button>
+<button onclick="hideLT()">Hide lower third</button></div></div>
+
+<div class="card"><h2>6. Customization</h2>
+<div class="row"><div><label>Accent color</label><input type="color" id="accent" value="#f5b921" style="height:52px"></div>
+<div><label>Logo bug corner</label><select id="bugcorner">
+<option value="tr">Top right</option><option value="tl">Top left</option>
+<option value="br">Bottom right</option><option value="bl">Bottom left</option></select></div>
+<div><label>Bug size</label><select id="bugsize">
+<option value="70">Small</option><option value="100" selected>Medium</option><option value="140">Large</option></select></div></div>
+<label>Scene hold override (seconds, 0 = normal rotation timing)</label>
+<input type="number" id="holdsec" value="0" min="0" max="300">
+<div class="row"><button class="big" onclick="sendState()">Apply customization</button>
+<button onclick="resetAll()">Reset everything to defaults</button></div></div>
+
+<p class="note">Severe-weather warnings and a live Congress/gov floor still outrank control commands &mdash; a cut queues behind them for up to 5 minutes, then drops. Overlay/lower-third changes still apply.</p>
+
+<script>
+const OWNER='gulfxtv',REPO='gulfx-ticker',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+const $=id=>document.getElementById(id);
+let hold=false;
+const SCENES=[
+ ['Flight Deck GPT','scene-flightdeck','KGPT'],['Flight Deck MSY','scene-flightdeck','KMSY'],
+ ['Flight Deck PNS','scene-flightdeck','KPNS'],['Flight Deck Mobile','scene-flightdeck','KMOB'],
+ ['Flight Deck Destin','scene-flightdeck','KVPS'],['Flight Deck Panama City','scene-flightdeck','KECP'],
+ ['Flight Deck Baton Rouge','scene-flightdeck','KBTR'],['Flight Deck Jackson','scene-flightdeck','KJAN'],
+ ['Radar','scene-radar'],['Forecast','scene-forecast'],['Traffic','scene-traffic'],['Cameras','scene-cams'],
+ ['Flights Board','scene-flights'],['GPT Board','scene-gpt'],['Congress','scene-congress'],
+ ['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Sponsors','scene-sponsor'],
+ ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening'],
+ ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
+ ['Sports','scene-sports'],['Tides','scene-tides'],['Marine','scene-marine']];
+$('scenes').innerHTML=SCENES.map(s=>'<button onclick="cutScene(\''+s[1]+'\',\''+(s[2]||'')+'\',\''+s[0]+'\')">'+s[0]+'</button>').join('');
+const OVERLAYS=[
+ ['logo','Logo bug (Coast Beacon)'],['live','LIVE bug'],['clock','Clock'],
+ ['weather','Weather bug (Gulfport temp)'],['sponsor','Sponsor card'],
+ ['qr','Advertise QR card'],['breaking','Breaking-news banner'],['ticker','Ticker override']];
+$('overlays').innerHTML=OVERLAYS.map(o=>'<label class="chk"><input type="checkbox" id="ov-'+o[0]+'"> '+o[1]+'</label>').join('')+
+ '<label>Sponsor</label><select id="sponsor"><option value="greenowl">Green Owl Services Pest Control</option>'+
+ '<option value="sound228">The Sound 228</option><option value="burgerbar">The Burger Bar</option>'+
+ '<option value="shirtshack">Shirt Shack</option><option value="gulfx">GulfX TV (house)</option></select>';
+function status(m){$('status').textContent=m;}
+function token(){return localStorage.getItem('cb_control_token')||'';}
+function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a token first.');return;}
+ localStorage.setItem('cb_control_token',t);$('token').value='';tokState();status('Token saved in this browser only.');}
+function forgetToken(){localStorage.removeItem('cb_control_token');tokState();status('Token forgotten on this browser.');}
+function tokState(){$('tokstate').textContent=token()?'Token saved on this browser.':'No token saved yet — buttons will explain what to do.';}
+tokState();
+async function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Accept':'application/vnd.github+json',
+ 'Authorization':'Bearer '+token(),'X-GitHub-Api-Version':'2022-11-28'},opts.headers||{});
+ const r=await fetch(API+path,opts);if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,200));return r.json();}
+async function testToken(){if(!token()){status('No token saved. Paste one above first.');return;}
+ try{const j=await gh('control.json');status('Connected. control.json found in the repo. You can send commands.');}
+ catch(e){status('Connection test failed: '+e.message+'\nCheck the token is fine-grained, repo gulfxtv/gulfx-ticker, Contents read/write.');}}
+function b64(s){return btoa(unescape(encodeURIComponent(s)));}
+async function readControl(){try{const j=await gh('control.json');
+ return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))};}
+ catch(e){if(String(e.message).includes('404'))return{sha:null,data:{}};throw e;}}
+async function writeControl(mut,label){
+ if(!token()){status('Token needed: paste your GitHub token in section 1, tap Save, then try again. Nothing was sent.');window.scrollTo(0,0);return false;}
+ status('Sending: '+label+' ...');
+ try{const cur=await readControl();const d=cur.data||{};mut(d);d.version=1;
+  const body={message:'Coast Beacon control: '+label,content:b64(JSON.stringify(d))};
+  if(cur.sha)body.sha=cur.sha;
+  await gh('control.json',{method:'PUT',body:JSON.stringify(body)});
+  status('Sent: '+label+' at '+new Date().toLocaleTimeString()+'\nWatch the broadcast — it lands in about 30-90 seconds.');return true;}
+ catch(e){status('Send failed: '+e.message);return false;}}
+function collectState(){const ov={};OVERLAYS.forEach(o=>ov[o[0]]=$('ov-'+o[0]).checked);
+ return {overlays:ov,sponsor:$('sponsor').value,breakingText:$('breaktext').value.trim(),
+  tickerText:$('tickertext').value.trim(),
+  custom:{accent:$('accent').value,bugCorner:$('bugcorner').value,bugSize:+$('bugsize').value,
+   holdSec:Math.max(0,+$('holdsec').value||0)},updated:Date.now()};}
+async function sendState(){const st=collectState();
+ await writeControl(d=>{d.state=Object.assign({},d.state,st);},'overlays/customization');}
+async function sendCmd(cmd,label){cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
+ await writeControl(d=>{d.command=cmd;},label||cmd.type);}
+function cutScene(scene,airport,label){sendCmd({type:'cut',scene:scene,airport:airport||null},'cut to '+label);}
+async function toggleHold(){hold=!hold;$('holdbtn').classList.toggle('on',hold);
+ $('holdbtn').innerHTML=hold?'&#9654; Release hold':'&#10073;&#10073; Hold current scene';
+ await sendCmd({type:hold?'hold':'release'},hold?'hold current scene':'release hold');}
+function ltPreview(){$('ltprevbox').className='lt '+$('ltstyle').value;
+ $('ltprevbox').style.setProperty('--acc',$('accent').value);
+ $('ltprevname').textContent=$('ltname').value||'Name';
+ $('ltprevtitle').textContent=$('lttitle').value||'Title';}
+['ltname','lttitle','accent'].forEach(id=>$(id).addEventListener('input',ltPreview));ltPreview();
+async function showLT(){const lt={name:$('ltname').value.trim(),title:$('lttitle').value.trim(),
+ style:$('ltstyle').value,hideSec:+$('lthide').value,shownAt:Date.now(),visible:true};
+ if(!lt.name&&!lt.title){status('Type a name or headline first.');return;}
+ await writeControl(d=>{d.state=d.state||{};d.state.lowerThird=lt;d.state.updated=Date.now();},
+  'show lower third "'+lt.name+'"');}
+async function hideLT(){await writeControl(d=>{d.state=d.state||{};
+ d.state.lowerThird=Object.assign({},d.state.lowerThird,{visible:false});d.state.updated=Date.now();},
+ 'hide lower third');}
+async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);
+ $('breaktext').value='';$('tickertext').value='';$('accent').value='#f5b921';$('holdsec').value=0;ltPreview();
+ await writeControl(d=>{d.state={overlays:{},lowerThird:{visible:false},custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},updated:Date.now()};
+  d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset to defaults + resume rotation');}
+const KNOWN=[
+ ['Coast Beacon Opening','coast-beacon-opening-v1.mp4'],
+ ['Morning Coast Check','coastcheck-morning.mp4'],['Evening Coast Check','coastcheck-evening.mp4'],
+ ['NASA Artemis','video/nasa-artemis.mp4'],['NASA Stennis RS-25','video/nasa-stennis.mp4'],
+ ['NASA Earth from ISS','video/nasa-earth.mp4'],['NASA Hurricane Helene','video/nasa-helene.mp4'],
+ ['NOAA Jellyfish','video/noaa-jelly.mp4'],['NOAA Comb Jelly','video/noaa-cteno.mp4'],
+ ['NOAA Giant Isopod','video/noaa-isopod.mp4'],['NOAA Shipwreck','video/noaa-wreck.mp4'],
+ ['NOAA Goosefish','video/noaa-goose.mp4']];
+for(let i=1;i<=10;i++)KNOWN.push(['Coast Moments '+i,'video/luke-coast-'+String(i).padStart(2,'0')+'.mp4']);
+async function loadVideos(){const box=$('videos');let extra=[];
+ if(token()){try{const list=await gh('video');
+   extra=list.filter(f=>/\.mp4$/i.test(f.name)&&!KNOWN.some(k=>k[1]==='video/'+f.name))
+     .map(f=>[f.name,'video/'+f.name]);}catch(e){}}
+ const all=KNOWN.concat(extra);
+ box.innerHTML=all.map(v=>'<div class="vid"><b>'+v[0]+'</b>'+
+  '<button onclick="playVideo(\''+v[1]+'\',\''+v[0].replace(/'/g,'')+'\')">&#9654; Play now</button></div>').join('')+
+  '<p class="note">Coast Moments / opening appear once their files finish publishing to the repo; if Play does nothing on air, the file is not live yet.</p>';}
+loadVideos();
+function playVideo(path,label){sendCmd({type:'video',video:path,loop:$('loop').checked},'play video '+label);}
+async function uploadVideo(){const f=$('upfile').files[0];
+ if(!f){status('Pick an MP4 file first.');return;}
+ if(!token()){status('Token needed to upload: section 1 first.');window.scrollTo(0,0);return;}
+ const mb=f.size/1048576;
+ if(mb>90){status('Refused: '+mb.toFixed(1)+' MB is too big. Compress it under 25 MB if you can.');return;}
+ if(mb>25&&!confirm(mb.toFixed(1)+' MB is large and will publish slowly. Upload anyway?'))return;
+ const name='video/'+f.name.replace(/[^A-Za-z0-9._-]/g,'-');
+ status('Uploading '+name+' ('+mb.toFixed(1)+' MB)... keep this page open.');
+ const prog=$('upprog');prog.style.display='block';prog.value=10;
+ try{const buf=await f.arrayBuffer();prog.value=40;
+  let bin='';const bytes=new Uint8Array(buf);
+  for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+  prog.value=70;let sha=null;
+  try{sha=(await gh(name)).sha;}catch(e){}
+  const body={message:'Coast Beacon control upload: '+name,content:btoa(bin)};if(sha)body.sha=sha;
+  await gh(name,{method:'PUT',body:JSON.stringify(body)});prog.value=100;
+  status('Uploaded '+name+'. It appears in the list after Pages publishes (~1 min), then tap Play now.');
+  setTimeout(loadVideos,3000);}
+ catch(e){status('Upload failed: '+e.message);}finally{setTimeout(()=>prog.style.display='none',2000);}}
+</script></body></html>
