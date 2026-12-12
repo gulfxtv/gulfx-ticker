@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T22:46:14.123968+00:00",
+ "updated": "2026-12-12T23:16:01.732234+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,12 +40,12 @@
  },
  "items": [
   {
-   "title": "Milwaukee Islamic center comes together after targeted shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T21:24:20+00:00",
-   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
-   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
+   "title": "Five shot, two dead after Tennessee shooting",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T23:05:24+00:00",
+   "summary": "Two people are dead and three others injured following a mass shooting in North Memphis on Friday.",
+   "url": "https://www.wlox.com/2026/12/12/five-shot-two-dead-after-tennessee-shooting/",
    "breaking": true,
    "marked": false
   },
@@ -230,12 +230,52 @@
    "marked": false
   },
   {
-   "title": "Woman found dead in a wash in 1989 identified nearly 40 years later",
+   "title": "Soaking rain expected along Gulf Coast this weekend",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-12T17:11:53+00:00",
-   "summary": "A woman whose remains were found nearly four decades ago in an Arizona wash has been identified.",
-   "url": "https://www.wlox.com/2026/12/12/woman-found-dead-wash-1989-identified-nearly-40-years-later/",
+   "published": "2026-12-12T17:48:00+00:00",
+   "summary": "Weekend plans may need some flexibility as rain moves in.",
+   "url": "https://www.wlox.com/2026/12/11/soaking-rain-expected-along-gulf-coast-this-weekend/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Canada, India announce deal to reduce or eliminate nearly all tariffs",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T22:53:44+00:00",
+   "summary": "The deal comes just two years after the two countries expelled each other's diplomats over allegations of killings and intimidation on Canadian soil.",
+   "url": "https://www.cbsnews.com/news/canada-india-free-trade-deal-tariffs/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "How poetry can help you when you have a beauty emergency",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T22:35:43+00:00",
+   "summary": "NPR's Felix Contreras speaks with Maggie Smith, co-host of You Could Make This Beautiful from WBUR, a podcast about making life more beautiful through poetry.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6070981/how-poetry-can-help-you-when-you-have-a-beauty-emergency",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Why AOC's Senate bid didn't come as a surprise to those who were watching",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T22:33:45+00:00",
+   "summary": "NPR's Felix Contreras speaks with political reporters, including the Wall Street Journal's Sabrina Rodriguez and Holly Otterbein of Axios, about the impact of Alexandria Ocasio-Cortez's Senate bid.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6076323/why-aocs-senate-bid-didnt-come-as-a-surprise-to-those-who-were-watching",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Milwaukee Islamic center comes together after targeted shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T21:24:00+00:00",
+   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
+   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
    "breaking": false,
    "marked": false
   },
@@ -296,16 +336,6 @@
    "published": "2026-12-12T18:21:24+00:00",
    "summary": "Community groups across the country will hold a 42-second moment of silence for 42-year-old Liang Jie Cai, known as Jacky. The call to action follows a nationwide outcry surrounding the Chinese immigrant's death.",
    "url": "https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "This week on \"Sunday Morning\" (Dec. 13)",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T17:01:22+00:00",
-   "summary": "A look at the features for this week's broadcast of the Emmy-winning program, hosted by Jane Pauley.",
-   "url": "https://www.cbsnews.com/news/this-week-on-sunday-morning-dec-13-2026/",
    "breaking": false,
    "marked": false
   }
