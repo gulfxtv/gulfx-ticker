@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-12T03:52:18.548015Z",
+ "fetched_at": "2026-12-12T05:52:18.439009Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -32,18 +32,26 @@
  "days": [
   {
    "day": 1,
-   "label": "Today",
-   "date": "2026-12-11",
-   "category": "NONE",
-   "category_label": "No risk",
-   "dn": 0,
-   "valid": "2026-12-12T01:00:00+00:00",
-   "valid_end": "2026-12-12T12:00:00+00:00",
-   "issue": "2026-12-12T00:48:00+00:00",
+   "label": "Tomorrow",
+   "date": "2026-12-12",
+   "category": "TSTM",
+   "category_label": "General Thunderstorms",
+   "dn": 1,
+   "valid": "2026-12-12T12:00:00+00:00",
+   "valid_end": "2026-12-13T12:00:00+00:00",
+   "issue": "2026-12-12T05:30:00+00:00",
    "forecaster": "Mead",
    "areas": {
     "TSTM": [
-     "Houston"
+     "Baton Rouge",
+     "Houston",
+     "Jackson",
+     "Mobile",
+     "New Orleans"
+    ],
+    "MRGL": [
+     "Houston",
+     "New Orleans"
     ]
    }
   },
@@ -98,9 +106,9 @@
  "highest": {
   "category": "TSTM",
   "category_label": "General Thunderstorms",
-  "day": 3,
-  "label": "Sun",
-  "date": "2026-12-13"
+  "day": 1,
+  "label": "Tomorrow",
+  "date": "2026-12-12"
  },
  "map_day": 3,
  "map": {
