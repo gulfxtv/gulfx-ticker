@@ -186,6 +186,44 @@ body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
       <progress id="upprog" max="100" value="0"></progress>
       <p class="note">Keep uploads under 25 MB if you can. Over 90 MB will be refused.</p>
     </div></div>
+
+    <div class="dock" id="rundowndock"><h2>Rundown / Replay / Sponsor Rotation</h2><div class="body">
+      <div class="row" style="margin-bottom:8px">
+        <button onclick="replayNow('restart')">&#8635; Replay video from start</button>
+        <button onclick="replayNow('back30')">&#8635; Replay back 30s</button>
+      </div>
+      <p class="note" style="margin-bottom:8px">Replay works on buffered play-now/rundown video only — live scenes (radar, Congress, cameras, Flight Deck/Wall) cannot replay.</p>
+      <div id="rundown-dock"></div>
+    </div></div>
+
+    <div class="dock" id="overlaysdock"><h2>Overlays Pack <span>scoreboard &bull; alert &bull; countdown &bull; comment &bull; sponsor</span></h2><div class="body">
+      <p class="note" style="margin-bottom:8px">Featured comment is <b>manual paste only</b> — nothing is auto-pulled from Facebook (no Facebook token is used here), so only comments you pick go on air. A real NWS severe warning always covers/suppresses this pack.</p>
+      <div id="overlays-panel"></div>
+    </div></div>
+
+    <div class="dock" id="cameradock"><h2>Camera / Guest Call-In</h2><div class="body">
+      <p class="note"><b>How it really works (no fake seamless TAKE):</b> the call lives in the exact receiver page that accepts the guest code. Two honest routes: <b>(A) OBS:</b> add <code>camera.html?mode=receive</code> as its own OBS Browser Source, use OBS <b>Interact</b> to paste the guest code there, then show/hide that source in OBS. <b>(B) Channel receiver:</b> the broadcast page already carries a persistent hidden receiver — paste the guest code into it via OBS Interact on the channel source (or the receiver preview below to test the code exchange), then Show/Hide here puts that same receiver on/off air. A code exchanged in the preview below does <b>not</b> transfer to the channel receiver — exchange codes in the receiver that will air.</p>
+      <label>Guest link (send this to your guest)</label>
+      <div class="row"><input id="guestlink" readonly value="https://gulfxtv.github.io/gulfx-ticker/guest.html">
+      <button class="big" style="flex:0 0 auto" onclick="copyGuestLink()">Copy</button></div>
+      <div class="row" style="margin-top:8px;flex-wrap:wrap">
+        <button onclick="window.open('camera.html?mode=send','_blank')">Open my camera (send)</button>
+        <button onclick="window.open('camera.html?mode=receive&amp;label=GUEST','_blank')">Open receiver tab</button>
+        <button onclick="loadCamPreview()">Load receiver preview (test codes)</button>
+        <button onclick="unloadCamPreview()">Unload preview</button>
+      </div>
+      <div id="campvwbox" style="display:none;margin-top:8px"><iframe id="campvw" title="Camera receiver preview" allow="autoplay; camera; microphone" style="width:100%;aspect-ratio:16/9;border:1px solid var(--edge);background:#000"></iframe></div>
+      <label>Guest / camera name (lower third)</label>
+      <input id="camname" placeholder="Sarah from Biloxi">
+      <div class="row" style="margin-top:8px;flex-wrap:wrap">
+        <button class="big" onclick="cameraState(true)">Show camera/guest on air</button>
+        <button onclick="cameraState(false)">Hide</button>
+        <button onclick="cameraMute(true)">Mute guest</button>
+        <button onclick="cameraMute(false)">Unmute</button>
+        <button onclick="cameraReset()">Reset receiver</button>
+      </div>
+      <p class="note" style="margin-top:6px">Show/Hide/mute/name land in ~30–90s (Pages lag). Guest codes are never sent through control.json. Same Wi-Fi works best; some cell/firewall networks need a TURN relay Coast Beacon does not run.</p>
+    </div></div>
   </div>
 
   <!-- RIGHT DOCKS -->
@@ -249,7 +287,8 @@ body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
       <div class="row" style="margin-top:8px">
         <button onclick="deckPage(0)">Page 1 Scenes</button>
         <button onclick="deckPage(1)">Page 2 GFX</button>
-        <button onclick="deckPage(2)">Page 3 Cues</button></div>
+        <button onclick="deckPage(2)">Page 3 Cues</button>
+        <button onclick="deckPage(3)">Page 4 Add-All</button></div>
       <div id="sdkeys"></div>
       <label>Keyboard hotkeys</label>
       <p class="note"><kbd>1</kbd>–<kbd>9</kbd> preview scene &bull; <kbd>T</kbd>/<kbd>Enter</kbd> TAKE &bull; <kbd>C</kbd> CUT &bull; <kbd>R</kbd> resume &bull; <kbd>H</kbd> hold &bull; <kbd>L</kbd> lower third &bull; <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> cue sting/alert/horn &bull; <kbd>Space</kbd> stop cue</p>
@@ -282,6 +321,8 @@ body.lite #inputgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
   </div>
 </div>
 
+<script src="control-rundown.js"></script>
+<script src="control-overlays-panel.js"></script>
 <script>
 const OWNER='gulfxtv',REPO='gulfx-ticker',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const $=id=>document.getElementById(id);
@@ -334,7 +375,8 @@ const SCENES=[
  ['Congress','scene-congress'],['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
  ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
  ['Sports','scene-sports'],['Sponsors','scene-sponsor'],
- ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening']];
+ ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening'],
+ ['Flight Wall','scene-flightwall']];
 function sceneKey(s){return s[1]+'|'+(s[2]||'');}
 $('scenelist').innerHTML=SCENES.map((s,i)=>{
  if(s[1]==='group')return '<div class="scenegroup">'+s[0]+'</div>';
@@ -419,7 +461,7 @@ function volLabel(){$('volpct').textContent=$('vol').value+'%';
  $('volmeter').style.height=($('mute').checked?0:$('vol').value)+'%';}
 $('mute').addEventListener('change',volLabel);volLabel();
 function collectState(){const ov={};OVERLAYS.forEach(o=>ov[o[0]]=$('ov-'+o[0]).checked);
- return {overlays:ov,sponsor:$('sponsor').value,breakingText:$('breaktext').value.trim(),
+ return {overlays:ov,sponsorPick:$('sponsor').value,breakingText:$('breaktext').value.trim(),
   tickerText:$('tickertext').value.trim(),audio:audioState(),
   custom:{accent:$('accent').value,bugCorner:$('bugcorner').value,bugSize:+$('bugsize').value,
    holdSec:Math.max(0,+$('holdsec').value||0)},updated:Date.now()};}
@@ -485,9 +527,9 @@ async function hideLT(){await writeControl(d=>{d.state=d.state||{};
 async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);eyeSync();
  $('breaktext').value='';$('tickertext').value='';$('accent').value='#f5b921';$('holdsec').value=0;
  $('vol').value=100;$('mute').checked=false;volLabel();ltPreview();
- await writeControl(d=>{d.state={overlays:{},lowerThird:{visible:false},
+ await writeControl(d=>{d.state=Object.assign({},d.state,{overlays:{},lowerThird:{visible:false},
    audio:{volume:1,muted:false},
-   custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},updated:Date.now()};
+   custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},updated:Date.now()});
   d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');
  $('pgmname').textContent='Rotation';}
 /* ---- videos ---- */
@@ -546,7 +588,8 @@ const INPUTS=[
  ['Flight Deck GPT','scene-flightdeck','KGPT',1],['Flight Deck MSY','scene-flightdeck','KMSY',1],
  ['Radar','scene-radar',null,1],['Congress','scene-congress',null,1],
  ['Traffic','scene-traffic'],['Flights Board','scene-flights'],['NASA','scene-nasa'],
- ['NOAA','scene-noaa'],['Forecast','scene-forecast'],['Sponsors','scene-sponsor']];
+ ['NOAA','scene-noaa'],['Forecast','scene-forecast'],['Sponsors','scene-sponsor'],
+ ['Flight Wall','scene-flightwall']];
 $('inputgrid').innerHTML='';
 INPUTS.forEach((inp,i)=>{
  const b=document.createElement('button');b.className='inputtile';b.id='input-'+i;
@@ -650,7 +693,7 @@ function deckActions(page){
   sc('Congress',19),sc('NASA',20),{label:'TAKE',run:()=>take(),bg:'#a02020'},
   {label:'CUT',run:()=>take('cut')},{label:'Resume',run:()=>resumeRotation()},
   {label:'Hold',run:()=>toggleHold()},{label:'GFX >',run:()=>deckPage(1)},
-  {label:'Cues >',run:()=>deckPage(2)}];
+  {label:'Cues >',run:()=>deckPage(2)},{label:'AddAll >',run:()=>deckPage(3)}];
  if(page===1)return[
   {label:'Logo',run:()=>toggleEye('logo')},{label:'LIVE',run:()=>toggleEye('live')},
   {label:'Lower 3rd',run:()=>showLT()},{label:'Hide LT',run:()=>hideLT()},
@@ -658,6 +701,16 @@ function deckActions(page){
   {label:'Ticker',run:()=>toggleEye('ticker')},{label:'QR',run:()=>toggleEye('qr')},
   {label:'Clock',run:()=>toggleEye('clock')},{label:'< Scenes',run:()=>deckPage(0)},
   {label:'Cues >',run:()=>deckPage(2)}];
+ if(page===3){const ov=id=>()=>{if(window.__ovPanel)window.__ovPanel.handleAction(id);};
+  const fw=SCENES.findIndex(x=>x[1]==='scene-flightwall');
+  return[{label:'Home +1',run:ov('scoreboard.home+1')},{label:'Away +1',run:ov('scoreboard.away+1')},
+   {label:'Scorebug',run:ov('scoreboard.toggle')},{label:'Alert Fire',run:ov('wxalert.fire'),bg:'#a02020'},
+   {label:'Alert Clear',run:ov('wxalert.clear')},{label:'Count 5:00',run:ov('countdown.start5')},
+   {label:'Comment',run:ov('comment.show')},{label:'Sponsor Next',run:ov('sponsor.next')},
+   {label:'Flight Wall',run:()=>previewScene(fw)},{label:'Replay',run:()=>replayNow('restart')},
+   {label:'Back 30s',run:()=>replayNow('back30')},{label:'Cam Show',run:()=>cameraState(true)},
+   {label:'Cam Hide',run:()=>cameraState(false)},{label:'All GFX Off',run:ov('overlays.alloff')},
+   {label:'< Scenes',run:()=>deckPage(0)}];}
  return CUES.map(c=>({label:c[0],run:()=>fireCue(c[0],c[1])}))
   .concat([{label:'Stop Cue',run:()=>stopCue()},
    {label:'Vol +',run:()=>{$('cuevol').value=Math.min(100,+$('cuevol').value+10);}},
@@ -761,6 +814,51 @@ async function connectDeck(){
 }
 window.__sdTest={jpegPackets,bmpPackets,bmpBytes,keyImage,deckActions,DECK_MODELS};
 renderDeckGrid();
+/* ---- ADD-ALL modules (Dec 12): rundown/replay/sponsor, overlays pack,
+   camera/guest. save() MERGES patches — other modules' keys
+   (rundown/overlays/camera/sponsorCard/sponsor) are never clobbered. ---- */
+let lastKnownState={};
+fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())
+ .then(j=>{if(j&&j.state)lastKnownState=j.state;}).catch(()=>{});
+async function savePatch(patch,label){
+ const ok=await writeControl(d=>{d.state=Object.assign({},d.state,patch);
+  d.state.updated=Date.now();},label||'add-all');
+ if(ok)lastKnownState=Object.assign({},lastKnownState,patch,{updated:Date.now()});
+ return ok;}
+window.__saveControlState=savePatch;
+function replayNow(mode){return savePatch({replay:{at:Date.now(),mode:mode}},'replay '+mode);}
+let camMuted=false;
+function cameraState(vis){return savePatch({camera:{visible:!!vis,
+ name:$('camname').value.trim(),label:$('camname').value.trim()||'GUEST',muted:camMuted}},
+ vis?'show camera/guest':'hide camera/guest');}
+function cameraMute(m){camMuted=!!m;return savePatch({camera:{visible:true,
+ name:$('camname').value.trim(),muted:camMuted}},m?'mute guest':'unmute guest');}
+async function cameraReset(){
+ await sendCmd({type:'camera',action:'reset'},'reset camera receiver');
+ return savePatch({camera:{visible:false,name:'',muted:false}},'camera off');}
+function copyGuestLink(){const i=$('guestlink');i.select();
+ if(navigator.clipboard)navigator.clipboard.writeText(i.value).catch(()=>{});
+ status('Guest link copied: '+i.value);}
+function loadCamPreview(){
+ if(LITE){unloadPreview();unloadLive();} /* lite: max 1 live iframe */
+ $('campvwbox').style.display='block';
+ $('campvw').src='camera.html?mode=receive&label=GUEST';
+ status('Receiver preview loaded for code-exchange testing. A call connected HERE does not transfer to the channel — exchange codes in the receiver that will air (OBS Interact).');}
+function unloadCamPreview(){const f=$('campvw');f.removeAttribute('src');f.src='about:blank';
+ $('campvwbox').style.display='none';}
+try{
+ if(window.CoastBeaconRundownControl)CoastBeaconRundownControl.mount(
+  document.getElementById('rundown-dock'),{
+   save:(patch,label)=>savePatch(patch,label),
+   getState:()=>lastKnownState,
+   scenes:SCENES.filter(x=>x[1]!=='group').map(x=>({label:x[0],sceneId:x[1],airport:x[2]||null}))});
+}catch(e){status('Rundown panel failed to load: '+e.message);}
+try{
+ if(window.CoastBeaconOverlaysPanel)window.__ovPanel=CoastBeaconOverlaysPanel.mount(
+  document.getElementById('overlays-panel'),{
+   save:(patch,label)=>savePatch(patch,label),
+   getState:()=>lastKnownState});
+}catch(e){status('Overlays panel failed to load: '+e.message);}
 /* default preview: Flight Deck GPT (desktop only — lite waits for a tap) */
 if(!LITE)previewScene(1);
 else status('Lite mode (phone): tap a scene to load Preview. TAKE/CUT, GFX, lower thirds, videos and cues all work. Live monitor loads only when you tap it.');
