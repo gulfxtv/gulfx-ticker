@@ -89,11 +89,20 @@ window.addEventListener("message",e=>{
     setAirport(String(d.airport).toUpperCase());
   }
 });
-const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const cv=document.getElementById("cv");
+let ctx=cv.getContext("2d");
 let W=1920,H=1080;
+/* Supersample: render at 2x backing store, browser scales down to the
+   1920x1080 TV frame — smooth anti-aliased edges, no shimmer (Luke,
+   Dec 12: "Make the image smoother"). Static layer (tiles+runways) is
+   pre-rendered offscreen so per-frame cost stays low in OBS. */
+const SS=2;
+const staticCv=document.createElement("canvas");
+let staticDirty=true,lastStatic=0;
 function fit(){ const r=cv.getBoundingClientRect();
   W=Math.max(640,Math.round(r.width)); H=Math.max(360,Math.round(r.height));
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;} }
+  if(cv.width!==W*SS||cv.height!==H*SS){cv.width=W*SS;cv.height=H*SS;staticDirty=true;}
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high"; }
 window.addEventListener("resize",fit); fit();
 
 /* ---- Web-Mercator projection, TIGHT on the airfield (Luke, Dec 12:
@@ -109,48 +118,86 @@ let center=[0,0];
 function proj(lat,lon){ const p=merc(lat,lon);
   return [CX()+(p[0]-center[0])*SCALE, CY()+(p[1]-center[1])*TILT*SCALE]; }
 function pxPerNm(){ return PPN; }
-function fitAirfield(){
-  const a=AIRPORTS[cur], cosLat=Math.cos(a.lat*Math.PI/180);
+function computeView(code){
+  const a=AIRPORTS[code], cosLat=Math.cos(a.lat*Math.PI/180);
   let la0=90,la1=-90,lo0=180,lo1=-180;
   a.rwys.forEach(rw=>{ [[rw[1],rw[2]],[rw[4],rw[5]]].forEach(q=>{
     la0=Math.min(la0,q[0]); la1=Math.max(la1,q[0]);
     lo0=Math.min(lo0,q[1]); lo1=Math.max(lo1,q[1]); }); });
   const bwNm=Math.max((lo1-lo0)*60*cosLat,0.4), bhNm=Math.max((la1-la0)*60,0.4);
   /* runways fill ~68% of frame width/height, frame clamped 2.8-5.0 nm wide */
-  PPN=Math.min((W*0.68)/bwNm,(H*0.68)/(bhNm*TILT));
-  PPN=Math.max(W/5.0,Math.min(W/2.8,PPN));
-  Z=PPN>620?16:15; WORLD=TILE*Math.pow(2,Z);
-  SCALE=PPN/(WORLD/360/60/cosLat);
-  center=merc((la0+la1)/2,(lo0+lo1)/2);
+  let ppn=Math.min((W*0.68)/bwNm,(H*0.68)/(bhNm*TILT));
+  ppn=Math.max(W/5.0,Math.min(W/2.8,ppn));
+  const world=TILE*Math.pow(2,16);
+  const s=Math.sin(((la0+la1)/2)*Math.PI/180);
+  return {ppn,scale:ppn/(world/360/60/cosLat),
+    center:[(((lo0+lo1)/2)+180)/360*world,
+            (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*world]};
+}
+function fitAirfield(){
+  const v=computeView(cur);
+  PPN=v.ppn; Z=16; WORLD=TILE*Math.pow(2,Z); SCALE=v.scale; center=v.center;
+  staticDirty=true;
 }
 
 /* ---- basemap tiles: Esri satellite + reference labels, CARTO fallback ---- */
+/* Imagery at tile zoom 17 (verified available at all 8 fields Dec 12,
+   2026) drawn downscaled — sharp, never upscaled. Labels stay z16 so
+   they read at TV size without clutter. CARTO fallback uses @2x retina. */
+const ZIMG=17, ZREF=16;
 const tileCache=new Map(); let tileFails=0, tileOks=0, useFallback=false;
-function tileUrl(kind,x,y){
-  if(useFallback) return "https://basemaps.cartocdn.com/dark_all/"+Z+"/"+x+"/"+y+".png";
-  if(kind==="ref") return "https://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/"+Z+"/"+y+"/"+x;
-  return "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/"+Z+"/"+y+"/"+x;
+function tileUrl(kind,x,y,z){
+  if(useFallback) return "https://basemaps.cartocdn.com/dark_all/"+z+"/"+x+"/"+y+"@2x.png";
+  if(kind==="ref") return "https://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/"+z+"/"+y+"/"+x;
+  return "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/"+z+"/"+y+"/"+x;
 }
-function getTile(kind,x,y){
-  const key=(useFallback?"carto":kind)+"/"+Z+"/"+x+"/"+y;
+function getTile(kind,x,y,z,prefetch){
+  const key=(useFallback?"carto":kind)+"/"+z+"/"+x+"/"+y;
   let t=tileCache.get(key);
-  if(!t){ t={img:new Image(),ok:false};
-    t.img.onload=()=>{t.ok=true;tileOks++;};
+  if(!t){ t={img:new Image(),ok:false,prefetch:!!prefetch};
+    t.img.onload=()=>{t.ok=true;tileOks++; if(!t.prefetch) staticDirty=true;};
     t.img.onerror=()=>{ t.dead=true; tileFails++;
-      if(!useFallback && tileFails>6 && tileOks===0){ useFallback=true; tileCache.clear(); } };
-    t.img.src=tileUrl(kind,x,y); tileCache.set(key,t); }
+      if(!useFallback && tileFails>6 && tileOks===0){
+        useFallback=true; tileCache.clear(); staticDirty=true; } };
+    t.img.src=tileUrl(kind,x,y,z); tileCache.set(key,t); }
   return t;
 }
+function tileRange(view,z){
+  const f=Math.pow(2,z-16), cz=[view.center[0]*f,view.center[1]*f],
+        sc=view.scale/f;
+  return {cz,sc,
+    x0:Math.floor((cz[0]-CX()/sc)/TILE), x1:Math.floor((cz[0]+(W-CX())/sc)/TILE),
+    y0:Math.floor((cz[1]-CY()/TILT/sc)/TILE), y1:Math.floor((cz[1]+(H-CY())/TILT/sc)/TILE)};
+}
 function drawTiles(kind,alpha){
-  const x0=Math.floor((center[0]-CX()/SCALE)/TILE), x1=Math.floor((center[0]+(W-CX())/SCALE)/TILE);
-  const y0=Math.floor((center[1]-CY()/TILT/SCALE)/TILE), y1=Math.floor((center[1]+(H-CY())/TILT/SCALE)/TILE);
+  const z=useFallback?16:(kind==="ref"?ZREF:ZIMG);
+  const r=tileRange({center,scale:SCALE},z);
   ctx.globalAlpha=alpha;
-  for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++){
-    const t=getTile(kind,x,y); if(!t.ok) continue;
-    const sx=CX()+(x*TILE-center[0])*SCALE, sy=CY()+(y*TILE-center[1])*TILT*SCALE;
-    ctx.drawImage(t.img,sx,sy,TILE*SCALE+1,TILE*TILT*SCALE+1);
+  for(let x=r.x0;x<=r.x1;x++) for(let y=r.y0;y<=r.y1;y++){
+    const t=getTile(kind,x,y,z); if(!t.ok) continue;
+    const sx=CX()+(x*TILE-r.cz[0])*r.sc, sy=CY()+(y*TILE-r.cz[1])*TILT*r.sc;
+    ctx.drawImage(t.img,sx,sy,TILE*r.sc+0.75,TILE*TILT*r.sc+0.75);
   }
   ctx.globalAlpha=1;
+}
+/* Warm the next airport's tiles during this pass so the switch never
+   pops in tile by tile. */
+const ORDER=["KGPT","KMSY","KPNS","KMOB","KVPS","KECP","KBTR","KJAN"];
+function prefetchNext(){
+  if(useFallback) return;
+  const next=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];
+  const view=computeView(next);
+  [["img",ZIMG],["ref",ZREF]].forEach(([kind,z])=>{
+    const r=tileRange(view,z);
+    for(let x=r.x0;x<=r.x1;x++) for(let y=r.y0;y<=r.y1;y++)
+      getTile(kind,x,y,z,true);
+  });
+}
+/* Soft radial glow — replaces shadowBlur (hard-edged + slow). */
+function glow(x,y,r,color){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color); g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
 }
 
 /* ---- live data ---- */
@@ -182,7 +229,7 @@ function planesNow(){
 }
 
 /* ---- airfield drawing ---- */
-function drawRunway(rw,t){
+function drawRunwayStatic(rw){
   /* true runway geometry at airfield zoom — no length exaggeration;
      width widened x1.55 only so markings/numbers read on TV */
   const a=proj(rw[1],rw[2]), b=proj(rw[4],rw[5]);
@@ -217,20 +264,11 @@ function drawRunway(rw,t){
     ctx.save();
     ctx.translate(e[0]+ex*(keyLen+ppn*0.045),e[1]+ey*(keyLen+ppn*0.045));
     ctx.rotate(Math.atan2(ey,ex)+Math.PI/2);
-    ctx.fillStyle="#fff"; ctx.font="800 "+Math.max(19,Math.min(36,halfW*1.7))+"px Arial";
+    ctx.font="800 "+Math.max(19,Math.min(36,halfW*1.7))+"px Arial";
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(ident,0,0); ctx.restore();
-    ctx.fillStyle="#22ff88"; ctx.shadowColor="#22ff88"; ctx.shadowBlur=9;
-    [-1,1].forEach(s=>{ ctx.beginPath();
-      ctx.arc(e[0]+nx*s*halfW,e[1]+ny*s*halfW,4.4,0,7); ctx.fill(); });
-    ctx.shadowBlur=0;
-    for(let i=1;i<=7;i++){
-      const fx=e[0]-ex*i*ppn*0.033, fy=e[1]-ey*i*ppn*0.033;
-      const ph=((t/1100)+(7-i)/7)%1, on=ph<0.14;
-      ctx.fillStyle=on?"#ffffff":"rgba(255,240,200,.5)";
-      ctx.shadowColor="#fff"; ctx.shadowBlur=on?18:0;
-      ctx.beginPath(); ctx.arc(fx,fy,on?5.2:3.4,0,7); ctx.fill(); ctx.shadowBlur=0;
-    }
+    ctx.strokeStyle="rgba(8,16,28,.55)"; ctx.lineWidth=3; ctx.lineJoin="round";
+    ctx.strokeText(ident,0,0);
+    ctx.fillStyle="#fff"; ctx.fillText(ident,0,0); ctx.restore();
     for(let i=0;i<4;i++){
       const px2=e[0]+ex*ppn*0.15-nx*(halfW+10+i*9.5),
             py2=e[1]+ey*ppn*0.15-ny*(halfW+10+i*9.5);
@@ -238,15 +276,39 @@ function drawRunway(rw,t){
       ctx.fillRect(px2-2.8,py2-2.8,5.6,5.6);
     }
   });
-  const pulse=0.55+0.45*Math.sin(t/420);
-  ctx.fillStyle="rgba(255,246,214,"+pulse.toFixed(2)+")";
+  ctx.fillStyle="rgba(70,150,255,.38)";
   const n=Math.max(8,Math.floor(len/(ppn*0.055)));
   for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
-    [-1,1].forEach(s=>{ ctx.beginPath();
-      ctx.arc(cx+nx*s*(halfW+4),cy+ny*s*(halfW+4),3.4,0,7); ctx.fill(); }); }
-  ctx.fillStyle="rgba(70,150,255,.38)";
-  for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
     ctx.beginPath(); ctx.arc(cx+nx*(halfW+ppn*0.038),cy+ny*(halfW+ppn*0.038),2.7,0,7); ctx.fill(); }
+}
+/* Animated lights only — drawn per frame over the static layer with
+   soft gradient glows, smooth sine pulse, sequenced ALS flash. */
+function drawRunwayLights(rw,t){
+  const a=proj(rw[1],rw[2]), b=proj(rw[4],rw[5]);
+  const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
+  if(len<10) return;
+  const ux=dx/len, uy=dy/len, nx=-uy, ny=ux, ppn=pxPerNm();
+  const halfW=Math.max(11,(rw[7]/6076)*ppn/2*1.55);
+  [[a,ux,uy],[b,-ux,-uy]].forEach(([e,ex,ey])=>{
+    [-1,1].forEach(sd=>{
+      glow(e[0]+nx*sd*halfW,e[1]+ny*sd*halfW,17,"rgba(34,255,136,.55)");
+      ctx.fillStyle="#22ff88"; ctx.beginPath();
+      ctx.arc(e[0]+nx*sd*halfW,e[1]+ny*sd*halfW,4.2,0,7); ctx.fill(); });
+    for(let i=1;i<=7;i++){
+      const fx=e[0]-ex*i*ppn*0.033, fy=e[1]-ey*i*ppn*0.033;
+      const ph=((t/1100)+(7-i)/7)%1;
+      const on=ph<0.14?1:Math.max(0,1-(ph-0.14)/0.22); /* smooth decay */
+      if(on>0.02) glow(fx,fy,13+15*on,"rgba(255,255,255,"+(0.75*on).toFixed(2)+")");
+      ctx.fillStyle="rgba(255,244,214,"+(0.45+0.55*on).toFixed(2)+")";
+      ctx.beginPath(); ctx.arc(fx,fy,3.2+2*on,0,7); ctx.fill();
+    }
+  });
+  const pulse=0.6+0.4*Math.sin(t/420);
+  const n=Math.max(8,Math.floor(len/(ppn*0.055)));
+  ctx.fillStyle="rgba(255,246,214,"+pulse.toFixed(2)+")";
+  for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
+    [-1,1].forEach(sd=>{ ctx.beginPath();
+      ctx.arc(cx+nx*sd*(halfW+4),cy+ny*sd*(halfW+4),3.3,0,7); ctx.fill(); }); }
 }
 function drawBeacon(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
@@ -299,22 +361,25 @@ function drawPlane(p,x,y,t,ghost){
     ctx.quadraticCurveTo(-s*0.13,-s*0.3,0,-s*0.62);
     ctx.closePath(); ctx.fill(); ctx.stroke();
   }
-  ctx.shadowBlur=10;
-  ctx.fillStyle="#ff3b30"; ctx.shadowColor="#ff3b30";
+  glow(-s*0.62,s*0.34,13,"rgba(255,59,48,.6)");
+  ctx.fillStyle="#ff3b30";
   ctx.beginPath(); ctx.arc(-s*0.62,s*0.34,3.2,0,7); ctx.fill();
-  ctx.fillStyle="#22ff88"; ctx.shadowColor="#22ff88";
+  glow(s*0.62,s*0.34,13,"rgba(34,255,136,.6)");
+  ctx.fillStyle="#22ff88";
   ctx.beginPath(); ctx.arc(s*0.62,s*0.34,3.2,0,7); ctx.fill();
   const phase=((p.hex||"0").charCodeAt(0)*37)%1000;
   const bp=0.5+0.5*Math.sin((t+phase)/240);
+  glow(0,0,10+13*bp,"rgba(255,45,45,"+(0.55*bp).toFixed(2)+")");
   ctx.fillStyle="rgba(255,45,45,"+(0.35+0.65*bp).toFixed(2)+")";
-  ctx.shadowColor="#ff2d2d"; ctx.shadowBlur=12*bp;
   ctx.beginPath(); ctx.arc(0,0,3.6,0,7); ctx.fill();
   if(!ground){
     const st=((t+phase)%1400);
-    if(st<70||(st>150&&st<220)){
-      ctx.fillStyle="#fff"; ctx.shadowColor="#fff"; ctx.shadowBlur=18;
-      [-1,1].forEach(sd=>{ ctx.beginPath();
-        ctx.arc(sd*s*0.62,s*0.34,4.4,0,7); ctx.fill(); });
+    const strobe=(st<70||(st>150&&st<220))?1:0;
+    if(strobe){
+      ctx.fillStyle="#fff";
+      [-1,1].forEach(sd=>{ glow(sd*s*0.62,s*0.34,24,"rgba(255,255,255,.85)");
+        ctx.beginPath(); ctx.arc(sd*s*0.62,s*0.34,4.4,0,7); ctx.fill(); });
+      glow(0,s*0.7,18,"rgba(255,255,255,.8)");
       ctx.beginPath(); ctx.arc(0,s*0.7,3.6,0,7); ctx.fill();
     }
     if(typeof p.alt_baro==="number"&&p.alt_baro<4000&&(p.gs||0)>60){
@@ -325,7 +390,7 @@ function drawPlane(p,x,y,t,ghost){
       ctx.closePath(); ctx.fill();
     }
   }
-  ctx.shadowBlur=0; ctx.restore();
+  ctx.restore();
 }
 function altTxt(p){
   if(p.alt_baro==="ground") return "GND";
@@ -357,7 +422,7 @@ function drawPlanes(t){
     }
     if(tr.length>1){
       ctx.strokeStyle=ghost?"rgba(150,190,235,.25)":"rgba(125,200,255,.5)";
-      ctx.lineWidth=2.2; ctx.beginPath();
+      ctx.lineWidth=2.2; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.beginPath();
       tr.forEach((q,i)=>{ const xy=proj(q.lat,q.lon);
         i?ctx.lineTo(xy[0],xy[1]):ctx.moveTo(xy[0],xy[1]); });
       ctx.stroke();
@@ -412,12 +477,14 @@ function drawPlanes(t){
 
 /* ---- header / footer state ---- */
 const el=id=>document.getElementById(id);
-let passStart=performance.now();
+let passStart=performance.now(), fadeStart=0;
 function setAirport(code){
   cur=code; fitAirfield();
   el("apt").textContent=cur;
   el("aptname").textContent=AIRPORTS[cur].name+" — "+AIRPORTS[cur].city;
-  trails.clear(); passStart=performance.now(); refreshHead(0);
+  trails.clear(); passStart=performance.now(); fadeStart=passStart;
+  refreshHead(0);
+  setTimeout(prefetchNext,2500);
 }
 function refreshHead(onScreen){
   const a=airportFeed(), age=dataAgeS();
@@ -434,16 +501,28 @@ function refreshHead(onScreen){
       {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit"})
     +" CT • ":"")+"Not for navigation";
 }
-function frame(t){
-  fit();
+function renderStatic(){
+  if(staticCv.width!==W*SS||staticCv.height!==H*SS){
+    staticCv.width=W*SS; staticCv.height=H*SS; }
+  const main=ctx, sctx=staticCv.getContext("2d");
+  ctx=sctx;
+  ctx.setTransform(SS,0,0,SS,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   const g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,"#0a2038"); g.addColorStop(0.55,"#071426"); g.addColorStop(1,"#04101f");
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  const k=1+0.018*Math.sin(Math.min((t-passStart)/20000,1)*Math.PI);
-  ctx.save(); ctx.translate(W/2,H/2); ctx.scale(k,k); ctx.translate(-W/2,-H/2);
   drawTiles("img",1);
-  ctx.fillStyle="rgba(4,12,24,.20)"; ctx.fillRect(-60,-60,W+120,H+120);
+  ctx.fillStyle="rgba(4,12,24,.20)"; ctx.fillRect(0,0,W,H);
   if(!useFallback) drawTiles("ref",0.5);
+  AIRPORTS[cur].rwys.forEach(rw=>drawRunwayStatic(rw));
+  ctx=main; staticDirty=false; lastStatic=performance.now();
+}
+function frame(t){
+  fit();
+  ctx.setTransform(SS,0,0,SS,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+  if(staticDirty&&t-lastStatic>140) renderStatic();
+  ctx.drawImage(staticCv,0,0,W,H);
   /* scale bar, bottom right above the footer */
   const ppn=pxPerNm(), sb=ppn*0.5, sx2=W-46-sb, sy2=H-92;
   ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=3;
@@ -452,13 +531,16 @@ function frame(t){
   ctx.moveTo(sx2+sb,sy2-7); ctx.lineTo(sx2+sb,sy2+7); ctx.stroke();
   ctx.fillStyle="rgba(255,255,255,.9)"; ctx.font="700 18px Arial";
   ctx.textAlign="center"; ctx.fillText("0.5 nm",sx2+sb/2,sy2-16);
-  AIRPORTS[cur].rwys.forEach(rw=>drawRunway(rw,t));
+  AIRPORTS[cur].rwys.forEach(rw=>drawRunwayLights(rw,t));
   drawBeacon(t);
   const onScreen=drawPlanes(t);
-  ctx.restore();
   const v=ctx.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,H*0.95);
   v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.28)");
   ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  /* eased fade-in on airport switch — no hard cut, no tile pop */
+  const fp=Math.min((t-fadeStart)/700,1);
+  if(fp<1){ const e=1-Math.pow(1-fp,3);
+    ctx.fillStyle="rgba(4,16,31,"+(1-e).toFixed(3)+")"; ctx.fillRect(0,0,W,H); }
   if(!frame.headAt||t-frame.headAt>1000){ frame.headAt=t; refreshHead(onScreen); }
   requestAnimationFrame(frame);
 }
@@ -466,7 +548,8 @@ setAirport(cur);
 requestAnimationFrame(frame);
 window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
   frameNm:()=>W/PPN,ppn:()=>PPN,zoom:()=>Z,
-  age:()=>dataAgeS(),fallback:()=>useFallback,tiles:()=>({ok:tileOks,fail:tileFails})};
+  age:()=>dataAgeS(),fallback:()=>useFallback,tiles:()=>({ok:tileOks,fail:tileFails}),
+  ss:()=>SS,zimg:()=>ZIMG,backing:()=>[cv.width,cv.height]};
 </script>
 </body>
 </html>
