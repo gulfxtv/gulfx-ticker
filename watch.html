@@ -47,6 +47,7 @@ footer a{color:var(--acc)}
     <div class="tap" id="tap"><div class="play">&#9654;</div>
       <div><b>Tap to watch Coast Beacon live</b><br><span style="color:var(--dim);font-size:14px">Weather, radar, flights, events &mdash; from GulfX TV.</span></div></div>
   </div>
+  <div class="bar" id="streamlinks" style="display:none"></div>
   <div class="bar">
     <span class="note" id="msg">Live channel loading&hellip; sound starts muted in most browsers &mdash; tap the video / unmute if you want audio.</span>
     <span id="hb"><span id="hbdot"></span><span id="hbtext">viewer counting: checking&hellip;</span></span>
@@ -173,6 +174,14 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden&&to
 topic=qs.get('topic')||''; server=(qs.get('server')||'').replace(/\/+$/,'')||server;
 try{ if(!topic)topic=localStorage.getItem('cb_relay_topic')||'';
      var ls=localStorage.getItem('cb_relay_server'); if(ls&&!qs.get('server'))server=ls.replace(/\/+$/,''); }catch(e){}
+/* stream watch buttons from control state (Dec 12 add-em) */
+fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
+.then(function(j){ var sl=((j&&j.state)||{}).streamLinks||{}; var box=$('streamlinks'); if(!box)return;
+  var html='';
+  if(sl.youtube)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+sl.youtube+'">Watch on YouTube</a> ';
+  if(sl.facebook)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+sl.facebook+'">Watch on Facebook</a>';
+  if(html){box.innerHTML=html;box.style.display='';}
+}).catch(function(){});
 if(topic||hbOff)startCounting();
 else{
   fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})

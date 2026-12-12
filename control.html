@@ -1060,8 +1060,8 @@ function studioClockTick(){
 studioClockTick(); setInterval(studioClockTick,1000);
 /* ===== clean tab order (integrator): group sensibly, scroll row ===== */
 (function(){
-  const ORDER=['scenes','videos','director','rundown','gfx','graphics','lower','ticker',
-    'sponsors','score','cues','camera','shoutouts','audience','ads','proof','deck','settings'];
+  const ORDER=['setup','scenes','videos','director','rundown','gfx','graphics','lower','ticker',
+    'sponsors','score','cues','music','camera','shoutouts','audience','fbcomments','ads','proof','ships','stream','deck','tests','settings'];
   function reorder(){
     const bar=document.querySelector('#dock .tabs'); if(!bar) return;
     ORDER.forEach(id=>{
@@ -1090,5 +1090,11 @@ studioClockTick(); setInterval(studioClockTick,1000);
 <script src="control-ads.js"></script>
 <script src="control-record.js"></script>
 <script src="control-backup-plan.js"></script>
-<script src="control-roles.js"></script>
+<script src="control-setup.js"></script>
+<script src="control-stream.js"></script>
+<script src="control-fbcomments.js"></script>
+<script src="control-tests.js"></script>
+<script src="control-music.js"></script>
+<script src="control-ships.js"></script>
+<script src="control-security.js"></script>
 </body></html>
