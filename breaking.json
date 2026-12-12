@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T04:16:29.214016+00:00",
+ "updated": "2026-12-12T04:46:50.278767+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,12 +20,12 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 3 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "East Biloxi development to bring hotel, condo units and waterpark",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T04:23:13+00:00",
+   "summary": "Now, a project which would bring a new condo/hotel and waterpark has been announced for East Biloxi.",
+   "url": "https://www.wlox.com/2026/12/12/east-biloxi-development-bring-hotel-condo-units-waterpark/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Youth Skate Clinic in Biloxi Saturday",
    "source": "WXXV",
@@ -360,36 +370,6 @@
    "marked": false
   },
   {
-   "title": "A man found severed boars\u2019 heads at a northern Mississippi mosque construction site. He says it\u2019s a hate crime",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-11T22:32:56+00:00",
-   "summary": "Two several boars' heads were left outside a mosque that is being built in northern Mississippi's DeSoto County. A member of the mosque says he believes it is a hate crime.",
-   "url": "https://mississippitoday.org/2026/12/11/severed-boars-heads-northern-mississippi-mosque/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Three arrested after guns found on Simpson County school property",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-11T22:30:14+00:00",
-   "summary": "SIMPSON COUNTY, Miss. (WJTV) - The Simpson County Sheriff's Office announced an 18-year-old and two juveniles were arrested for allegedly bringing firearms onto Simpson County School District property. On December 10, 2026, just before 8:00 a.m., investigators said school adminis",
-   "url": "https://www.wjtv.com/news/local-news/three-arrested-after-guns-found-on-simpson-county-school-property/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\u2018We take these matters seriously\u2019: Eighth-grade history teacher arrested, accused of child torture",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-11T22:28:56+00:00",
-   "summary": "A middle school staff member in Alabama has been arrested on a child abuse charge.",
-   "url": "https://www.wlox.com/2026/12/11/we-take-these-matters-seriously-eighth-grade-history-teacher-arrested-accused-child-torture/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Supreme Court halts order reinstating deportation protections for some",
    "source": "CBS News",
    "scope": "national",
@@ -656,16 +636,6 @@
    "published": "2026-12-11T22:58:00+00:00",
    "summary": "The gunman in the Milwaukee Islamic center shooting has died, police say. He was wearing white supremacist symbols. CBS News' Anna Schecter reports.",
    "url": "https://www.cbsnews.com/video/watch-authorities-hold-press-conference-on-milwaukee-islamic-center-shooting/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate expected to pass bill to prevent government shutdown",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-11T22:44:00+00:00",
-   "summary": "The Senate is expected to vote Friday on a bill that would prevent the government from shutting down at midnight, though it would only fund the government through March 19. CBS News' Caitlin Huey-Burns and Ed O'Keefe report.",
-   "url": "https://www.cbsnews.com/video/senate-expected-to-pass-bill-to-prevent-government-shutdown-1/",
    "breaking": false,
    "marked": false
   }
