@@ -17,7 +17,7 @@
   .glass{background:rgba(4,14,28,.86);border:1px solid rgba(125,180,240,.35);
     border-radius:14px} /* no backdrop-filter: blur over an animated
     canvas forces a full-frame re-blur every frame — motion killer */
-  #head{position:absolute;left:26px;top:22px;padding:14px 22px 12px;z-index:5;
+   #head{display:none;position:absolute;left:26px;top:22px;padding:14px 22px 12px;z-index:5;
     border-left:6px solid #f5b921}
   #kick{font-size:19px;font-weight:800;letter-spacing:4px;color:#f5b921}
   #apt{font-size:52px;font-weight:800;line-height:1.05;letter-spacing:1px}
@@ -29,19 +29,19 @@
   .delayed{color:#f5b921}.delayed .dot{background:#f5b921;box-shadow:0 0 12px #f5b921}
   .down{color:#f87171}.down .dot{background:#f87171;box-shadow:0 0 12px #f87171}
   #count{font-size:21px;color:#cfe4fb;margin-top:4px;font-weight:600}
-  #foot{position:absolute;left:26px;right:602px;bottom:18px;z-index:5;
+  #foot{position:absolute;left:26px;right:calc(40% + 26px);bottom:18px;z-index:5;
     display:flex;justify-content:space-between;align-items:center;
     padding:9px 18px;font-size:16px;color:#b9c9dd;white-space:nowrap;overflow:hidden}
   #foot b{color:#fff;letter-spacing:2px}
   #upd{font-variant-numeric:tabular-nums}
   /* Vestaboard sidebar (Luke, Dec 12): split-flap tiles, right 30% */
   #board{position:absolute;right:0;top:0;width:576px;height:100%;z-index:6;
-    background:#08090c;border-left:3px solid #f5b921;
-    padding:20px 18px;box-sizing:border-box;
+    background:#08090c;border-left:3px solid #f5b921;overflow:hidden;
+    padding:12px 12px;box-sizing:border-box;
     font-family:"Courier New",ui-monospace,monospace}
-  #board .brow{display:flex;gap:2px;margin-bottom:6px;height:42px;
+  #board .brow{display:flex;gap:2px;margin-bottom:5px;height:var(--rowh,42px);
     perspective:420px}
-  #board .bcell{flex:1;border-radius:3px;color:#f2f5f9;font-size:26px;
+  #board .bcell{flex:1;border-radius:3px;color:#f2f5f9;font-size:var(--bfont,32px);
     font-weight:700;text-align:center;position:relative}
   /* split-flap halves: static top/bottom + two flipping leaves.
      The leaf falls from the top half, then the bottom leaf swings
@@ -58,7 +58,7 @@
   #board .bfB{bottom:0;border-radius:0 0 3px 3px;z-index:2;visibility:hidden;
     background:linear-gradient(#1b1e25,#12141a);
     transform-origin:50% 0;box-shadow:0 -2px 4px rgba(0,0,0,.5)}
-  #board .bhalf .ch{display:block;height:200%;line-height:42px}
+  #board .bhalf .ch{display:block;height:200%;line-height:var(--rowh,42px)}
   #board .bb .ch,#board .bfB .ch{transform:translateY(-50%)}
   #board .bcell::after{content:"";position:absolute;left:0;right:0;top:50%;
     height:1px;background:rgba(0,0,0,.7);z-index:3}
@@ -66,10 +66,10 @@
   #board .brow.green .bcell{color:#4ade80}
   #board .brow.red .bcell{color:#f87171}
   #board .brow.dim .bcell{color:#8fa6bd}
-  #board .brow.big{height:58px}
-  #board .brow.big .bcell{font-size:38px}
-  #board .brow.big .bhalf .ch{line-height:58px}
-  #board .bgap{height:14px}
+  #board .brow.big{height:var(--bigh,54px)}
+  #board .brow.big .bcell{font-size:var(--bigfont,36px)}
+  #board .brow.big .bhalf .ch{line-height:var(--bigh,54px)}
+  #board .bgap{height:10px}
 </style>
 </head>
 <body>
@@ -83,6 +83,7 @@
   <div id="state" class="delayed"><span class="dot"></span><span id="statetxt">LOADING</span></div>
   <div id="count"></div>
 </div>
+<div id="livepill" class="glass" style="position:absolute;left:20px;top:18px;z-index:5;padding:8px 16px;font-size:20px;font-weight:800;letter-spacing:2px"><span id="pilldot" style="display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:9px;background:#f5b921"></span><span id="pilltxt">LOADING</span></div>
 <div id="board"></div>
 <div id="foot" class="glass">
   <span><b>COAST BEACON</b> &nbsp;Aircraft: adsb.lol (ODbL) &bull; Map: OpenFreeMap &copy; OpenMapTiles &copy; OpenStreetMap &bull; Runways: OurAirports</span>
@@ -138,7 +139,7 @@ window.addEventListener("message",e=>{
 const cv=document.getElementById("cv");
 let ctx=cv.getContext("2d");
 let W=1920,H=1080, SS=1.25;
-const SBW=()=>Math.min(576,Math.round(W*0.3));
+const SBW=()=>Math.min(720,Math.round(W*0.4));
 const MAPW=()=>W-SBW();
 const CX=()=>MAPW()/2, CY=()=>H/2;
 let map=null, mapReady=false, mapIdle=false, mapFailed=false;
@@ -157,7 +158,13 @@ function updatePPN(){
 }
 function fit(){
   W=Math.max(640,window.innerWidth); H=Math.max(360,window.innerHeight);
-  document.getElementById("board").style.width=SBW()+"px";
+  const bd=document.getElementById("board");
+  bd.style.width=SBW()+"px";
+  const cellW=(SBW()-24-46)/24, sc=Math.min(1,H/900);
+  bd.style.setProperty("--rowh",Math.round(42*sc)+"px");
+  bd.style.setProperty("--bigh",Math.round(54*sc)+"px");
+  bd.style.setProperty("--bfont",Math.min(32*sc,cellW*1.5)+"px");
+  bd.style.setProperty("--bigfont",Math.min(36*sc,cellW*1.55)+"px");
   const mw=MAPW()+"px";
   document.getElementById("map").style.width=mw;
   document.getElementById("mapfail").style.width=mw;
@@ -639,7 +646,7 @@ async function loadDelays(){
     if(r.ok) delayFeed=await r.json(); }catch(e){}
 }
 loadDelays(); setInterval(loadDelays,60000);
-const BCOLS=28;
+const BCOLS=24;
 const boardEl=document.getElementById("board");
 let boardRows=[];
 let boardForce=false; /* pass switch: whole board rolls, even same chars */
@@ -676,7 +683,7 @@ function cellPath(cell){
   let dist=(to-from+FLAPS.length)%FLAPS.length;
   if(cell.force&&dist<10) dist+=FLAPS.length;
   if(dist===0){ cell.queue=[]; return; }
-  const steps=Math.min(dist,6), q=[];
+  const steps=Math.min(dist,4), q=[];
   for(let i=1;i<=steps;i++)
     q.push(FLAPS[(from+Math.round(i*dist/steps))%FLAPS.length]);
   q[q.length-1]=cell.target;
@@ -686,7 +693,7 @@ function cellStep(cell){
   if(!cell.queue||!cell.queue.length) cellPath(cell);
   const next=cell.queue.shift();
   if(next===undefined){ cell.rolling=false; cell.force=false; return; }
-  const stepMs=28+Math.random()*6; /* 30-38ms per flap: snappy roll */
+  const stepMs=22+Math.random()*4; /* 30-38ms per flap: snappy roll */
   const half=stepMs/2;
   cell.bt.textContent=dispCh(next);       /* revealed as top leaf falls */
   cell.bfT.textContent=dispCh(cell.ch);
@@ -753,8 +760,7 @@ function boardSet(rows){
       cell.el.style.display="";
       /* cascade: left-to-right wave, rows follow, jitter for the
          mechanical feel; full-board roll spreads wider */
-      const delay=rowForce? j*5+i*7+Math.random()*14
-                       : j*5+i*6+Math.random()*12;
+      const delay=j*3+i*4+Math.random()*8;
       if(instant){ clearTimeout(cell.timer); cell.rolling=false;
         cell.force=false; cell.queue=[]; cell.target=ch;
         cellShow(cell,FLAPS.includes(ch)?ch:" "); }
@@ -786,16 +792,19 @@ function trafficRows(){
       outbound.push({p,nm});
   }
   inbound.sort((a,b)=>a.nm-b.nm); outbound.sort((a,b)=>a.nm-b.nm);
-  return {inbound:inbound.slice(0,5),outbound:outbound.slice(0,5),ground};
+  return {inbound:inbound.slice(0,4),outbound:outbound.slice(0,4),ground};
 }
 function planeRow(o,eta){
+  /* Fixed 24-col layout, big readable tiles (Luke, Dec 12: flight
+     numbers cut off, then "can't hardly read it"): callsign full 8
+     cols, every field width-capped, row can never overflow:
+     name(8) sp type(4) sp alt(5) sp dist(4) = 24. */
   const p=o.p, name=((p.flight||"").trim()||p.r||p.hex||"").slice(0,8);
   const alt=p.alt_baro==="ground"?"GND":
-    (typeof p.alt_baro==="number"?Math.round(p.alt_baro/100)+"00":"");
-  let tail=Math.round(o.nm)+"NM";
-  if(eta&&p.gs>80) tail+=" ~"+Math.max(1,Math.round(o.nm/p.gs*60))+"M";
-  return (name.padEnd(9)+(p.t||"").slice(0,4).padEnd(5)+
-          String(alt).padStart(6)+" "+tail).slice(0,BCOLS);
+    (typeof p.alt_baro==="number"?String(Math.round(p.alt_baro/100)*100):"");
+  const dist=Math.min(999,Math.round(o.nm))+"NM";
+  return (name.padEnd(8)+" "+(p.t||"").slice(0,4).padEnd(4)+" "+
+          alt.padStart(5)+" "+dist.padStart(4)).slice(0,BCOLS);
 }
 function delayRows(){
   const code=cur.slice(1);
@@ -827,26 +836,21 @@ function refreshBoard(){
     ["","gap"],
     ...delayRows(),
     ["","gap"],
-    ["INCOMING · LIVE TRAFFIC","gold"],
+    ["INCOMING","gold"],
   ];
   if(t.inbound.length) t.inbound.forEach(o=>rows.push([planeRow(o,true),""]));
-  else rows.push(["NO INBOUND TRAFFIC","dim"]);
-  rows.push(["","gap"],["OUTGOING · LIVE TRAFFIC","gold"]);
+  else rows.push(["NO INBOUND","dim"]);
+  rows.push(["","gap"],["OUTGOING","gold"]);
   if(t.outbound.length) t.outbound.forEach(o=>rows.push([planeRow(o,false),""]));
-  else rows.push(["NO OUTBOUND TRAFFIC","dim"]);
+  else rows.push(["NO OUTBOUND","dim"]);
   rows.push(["","gap"],
-    ["ON GROUND "+t.ground+" AIRCRAFT","dim"],
+    ["ON GROUND "+t.ground,"dim"],
     weatherRow(),
-    ["ETA = EST FROM LIVE POS","dim"],
-    ["","gap"],["RUNWAYS","gold"]);
-  a.rwys.forEach(rw=>rows.push(
-    [rw[0]+"/"+rw[3]+"  "+rw[6].toLocaleString()+" FT",""]));
+    ["RWY "+a.rwys.map(rw=>rw[0]+"/"+rw[3]).join(" "),"dim"]);
   const next=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];
   const clock=new Date().toLocaleTimeString("en-US",
     {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"});
-  rows.push(["","gap"],
-    ["NEXT "+next+" "+AIRPORTS[next].city.split(",")[0],"dim"],
-    [clock+" CT","dim"]);
+  rows.push(["NEXT "+next+"  "+clock+" CT","dim"]);
   boardSet(rows);
 }
 setInterval(refreshBoard,5000);
@@ -874,6 +878,11 @@ function refreshHead(onScreen){
   const total=a&&a.planes?a.planes.length:0;
   el("count").textContent=a?
     total+" aircraft within 60 nm"+(onScreen?" • "+onScreen+" on screen":""):"";
+  const pill=el("pilltxt"), dot=el("pilldot");
+  if(pill){ pill.textContent=txt.textContent;
+    pill.style.color=st.className==="live"?"#4ade80":
+      st.className==="delayed"?"#f5b921":"#f87171";
+    dot.style.background=pill.style.color; }
   el("upd").textContent=(a?"Updated "+
     new Date(a.fetched_at).toLocaleTimeString("en-US",
       {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit"})
