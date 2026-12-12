@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:26:49.066485-06:00",
+ "updated": "2026-12-11T19:26:36.722959-06:00",
  "window_days": 14,
  "window": [
   "2026-12-11",
@@ -8,14 +8,14 @@
  "note": "Official government calendars and dated agenda posts only; no schedule-rule dates inferred. Times exactly as published.",
  "sources": {
   "Gulfport": "ok, 1 in window",
-  "Biloxi": "ok, 2 in window",
+  "Biloxi": "ok, 3 in window",
   "Ocean Springs": "ok, 0 in window",
   "Gautier": "ok, 1 in window",
   "Pascagoula": "ok, 1 in window",
   "Pearl River County": "ok, 0 in window",
   "Picayune": "ok, 0 in window",
   "Pass Christian": "ok, 1 in window",
-  "D'Iberville": "FAILED (Expecting value: line 1 column 1 (char 0)); kept 0 previous",
+  "D'Iberville": "ok, 0 in window",
   "Long Beach": "ok, 0 in window"
  },
  "blocked_not_evaded": [
@@ -84,6 +84,19 @@
    "basis": "dated_calendar",
    "source": "Gautier",
    "url": ""
+  },
+  {
+   "name": "DRC Meeting",
+   "body": "DRC",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "date": "2026-12-16",
+   "time": "",
+   "location": "",
+   "canceled": false,
+   "basis": "dated_agenda_post",
+   "source": "Biloxi",
+   "url": "https://biloxi.ms.us/drc-agenda-wednesday-december-16-2026/"
   },
   {
    "name": "Planning Commission Meeting",
