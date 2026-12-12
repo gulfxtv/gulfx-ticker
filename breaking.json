@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T12:16:12.008905+00:00",
+ "updated": "2026-12-12T12:45:46.366203+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Several killed, 700 injured in Serbian explosives factory blast",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T10:48:08+00:00",
-   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia.",
-   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Father of 6 killed on way home from work; driver faces murder charge in 100 mph crash",
    "source": "WLOX",
@@ -70,12 +60,22 @@
    "marked": false
   },
   {
-   "title": "School bus driver charged after police say he drove impaired with 17 students aboard",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T06:18:51+00:00",
-   "summary": "Police said none of the students were hurt; additional counts will be added to the case.",
-   "url": "https://www.wlox.com/2026/12/12/school-bus-driver-charged-after-police-say-he-drove-impaired-with-17-students-aboard/",
+   "title": "More than 1,000 injured in Serbian explosives factory blast",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T12:42:15+00:00",
+   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia.",
+   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Federal prosecutors seek life sentence for Luigi Mangione",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T12:26:26+00:00",
+   "summary": "In a court filing, federal prosecutors called for a life sentence for the murder of UnitedHealthcare CEO Brian Thompson.",
+   "url": "https://www.cbsnews.com/news/luigi-mangione-life-sentence-trial-united-healthcare/",
    "breaking": false,
    "marked": false
   },
