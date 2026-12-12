@@ -4,10 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coast Flight Deck — Coast Beacon</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#04101f;
     font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#fff}
-  #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #map{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 576px);background:#06182e}
+  #map .maplibregl-ctrl-attrib{display:none}
+  #cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:3}
+  #mapfail{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 576px);z-index:2;
+    display:none;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(#0a2038,#04101f);font-size:30px;font-weight:700;color:#cfe4fb;padding:40px;box-sizing:border-box}
   .glass{background:rgba(4,14,28,.86);border:1px solid rgba(125,180,240,.35);
     border-radius:14px} /* no backdrop-filter: blur over an animated
     canvas forces a full-frame re-blur every frame — motion killer */
@@ -67,6 +74,8 @@
 </style>
 </head>
 <body>
+<div id="map"></div>
+<div id="mapfail">3D MAP UNAVAILABLE ON THIS DISPLAY<br><span style="font-size:22px;color:#8fa6bd">Airport board is live — check WebGL in OBS</span></div>
 <canvas id="cv" width="1920" height="1080"></canvas>
 <div id="head" class="glass">
   <div id="kick">COAST FLIGHT DECK</div>
@@ -77,7 +86,7 @@
 </div>
 <div id="board"></div>
 <div id="foot" class="glass">
-  <span><b>COAST BEACON</b> &nbsp;Aircraft: adsb.lol (ODbL) &bull; Imagery: Esri &bull; &copy; OpenStreetMap &bull; Runways: OurAirports</span>
+  <span><b>COAST BEACON</b> &nbsp;Aircraft: adsb.lol (ODbL) &bull; Map: OpenFreeMap &copy; OpenMapTiles &copy; OpenStreetMap &bull; Runways: OurAirports</span>
   <span id="upd">Not for navigation</span>
 </div>
 <script>
@@ -129,121 +138,253 @@ window.addEventListener("message",e=>{
 });
 const cv=document.getElementById("cv");
 let ctx=cv.getContext("2d");
-let W=1920,H=1080;
-/* Supersample: render at 2x backing store, browser scales down to the
-   1920x1080 TV frame — smooth anti-aliased edges, no shimmer (Luke,
-   Dec 12: "Make the image smoother"). Static layer (tiles+runways) is
-   pre-rendered offscreen so per-frame cost stays low in OBS. */
-let SS=1.5; /* adaptive: steps down to 1 if frame times sag */
-const SBW=()=>Math.min(576,Math.round(W*0.3)); /* Vestaboard sidebar */
+let W=1920,H=1080, SS=1.25;
+const SBW=()=>Math.min(576,Math.round(W*0.3));
 const MAPW=()=>W-SBW();
-const staticCv=document.createElement("canvas");
-let staticDirty=true,lastStatic=0;
-function fit(){ const r=cv.getBoundingClientRect();
-  document.getElementById("board").style.width=SBW()+"px";
-  W=Math.max(640,Math.round(r.width)); H=Math.max(360,Math.round(r.height));
-  if(cv.width!==W*SS||cv.height!==H*SS){cv.width=W*SS;cv.height=H*SS;staticDirty=true;}
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high"; }
-window.addEventListener("resize",fit); fit();
-
-/* ---- Web-Mercator projection, TIGHT on the airfield (Luke, Dec 12:
-   "zoom into the airport and show the runways"). Frame fits the runway
-   bounding box with modest margin (~2.8-4.5 nm across), vertical squash
-   = 3D tilt. Airfield center sits right/below frame center so the header
-   card never covers a runway. ---- */
-let Z=16, TILE=256, WORLD=TILE*Math.pow(2,Z), TILT=0.84, SCALE=1, PPN=650;
-const CX=()=>MAPW()*0.545, CY=()=>H*0.535;
-function merc(lat,lon){ const s=Math.sin(lat*Math.PI/180);
-  return [(lon+180)/360*WORLD,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*WORLD]; }
-let center=[0,0];
-function proj(lat,lon){ const p=merc(lat,lon);
-  return [CX()+(p[0]-center[0])*SCALE, CY()+(p[1]-center[1])*TILT*SCALE]; }
+const CX=()=>MAPW()/2, CY=()=>H/2;
+let map=null, mapReady=false, mapIdle=false, mapFailed=false;
+let PPN=650; const TILT=0.82;
+function proj(lat,lon){
+  if(!map) return [-9999,-9999];
+  const q=map.project([lon,lat]); return [q.x,q.y];
+}
 function pxPerNm(){ return PPN; }
-function computeView(code){
-  const a=AIRPORTS[code], cosLat=Math.cos(a.lat*Math.PI/180);
-  let la0=90,la1=-90,lo0=180,lo1=-180;
-  a.rwys.forEach(rw=>{ [[rw[1],rw[2]],[rw[4],rw[5]]].forEach(q=>{
-    la0=Math.min(la0,q[0]); la1=Math.max(la1,q[0]);
-    lo0=Math.min(lo0,q[1]); lo1=Math.max(lo1,q[1]); }); });
-  const bwNm=Math.max((lo1-lo0)*60*cosLat,0.4), bhNm=Math.max((la1-la0)*60,0.4);
-  /* runways fill ~68% of frame width/height, frame clamped 2.8-5.0 nm wide */
-  let ppn=Math.min((MAPW()*0.72)/bwNm,(H*0.68)/(bhNm*TILT));
-  ppn=Math.max(MAPW()/4.2,Math.min(MAPW()/2.4,ppn));
-  const world=TILE*Math.pow(2,16);
-  const s=Math.sin(((la0+la1)/2)*Math.PI/180);
-  return {ppn,scale:ppn/(world/360/60/cosLat),
-    center:[(((lo0+lo1)/2)+180)/360*world,
-            (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*world]};
+function updatePPN(){
+  if(!map) return;
+  const a=AIRPORTS[cur];
+  const p1=map.project([a.lon,a.lat]);
+  const p2=map.project([a.lon+1/(60*Math.cos(a.lat*Math.PI/180)),a.lat]);
+  PPN=Math.max(80,Math.abs(p2.x-p1.x));
 }
-function fitAirfield(){
-  const v=computeView(cur);
-  PPN=v.ppn; Z=16; WORLD=TILE*Math.pow(2,Z); SCALE=v.scale; center=v.center;
-  staticDirty=true;
+function fit(){
+  W=Math.max(640,window.innerWidth); H=Math.max(360,window.innerHeight);
+  document.getElementById("board").style.width=SBW()+"px";
+  const mw=MAPW()+"px";
+  document.getElementById("map").style.width=mw;
+  document.getElementById("mapfail").style.width=mw;
+  if(cv.width!==Math.round(W*SS)||cv.height!==Math.round(H*SS)){
+    cv.width=Math.round(W*SS); cv.height=Math.round(H*SS); }
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+  if(map) map.resize();
 }
+window.addEventListener("resize",fit);
 
-/* ---- basemap tiles: Esri satellite + reference labels, CARTO fallback ---- */
-/* Imagery at tile zoom 17 (verified available at all 8 fields Dec 12,
-   2026) drawn downscaled — sharp, never upscaled. Labels stay z16 so
-   they read at TV size without clutter. CARTO fallback uses @2x retina. */
-const ZIMG=17, ZREF=16;
-const tileCache=new Map(); let tileFails=0, tileOks=0, useFallback=false;
-function tileUrl(kind,x,y,z){
-  if(useFallback) return "https://basemaps.cartocdn.com/dark_all/"+z+"/"+x+"/"+y+"@2x.png";
-  if(kind==="ref") return "https://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/"+z+"/"+y+"/"+x;
-  return "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/"+z+"/"+y+"/"+x;
+/* ---- MapLibre GL 3D vector map (Luke, Dec 12, 2026: "Use a 3d map
+   something that loads faster"). OpenFreeMap vector tiles (free, no
+   key) restyled Coast Beacon dark navy/gold. Vector tiles are a few
+   KB vs ~30 Esri raster tiles per pass — no tile pop-in. Pitch 55,
+   bearing aligned to the longest runway's axis (normalized so north
+   stays roughly up), 3D building extrusion, eased flyTo on switch. */
+function runwayBearing(rw){
+  const dLat=rw[4]-rw[1], dLon=(rw[5]-rw[2])*Math.cos(rw[1]*Math.PI/180);
+  let h=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;
+  return ((h+90)%180)-90; /* axis bearing, north roughly up */
 }
-function getTile(kind,x,y,z,prefetch){
-  const key=(useFallback?"carto":kind)+"/"+z+"/"+x+"/"+y;
-  let t=tileCache.get(key);
-  if(!t){ t={img:new Image(),ok:false,prefetch:!!prefetch};
-    t.img.onload=()=>{t.ok=true;tileOks++;
-      /* dirty if this tile belongs to the current view — prefetched
-         tiles for the NEXT airport must still paint once we switch */
-      const zz=useFallback?16:(kind==="ref"?ZREF:ZIMG);
-      if(z===zz){ const r=tileRange({center,scale:SCALE},z);
-        if(x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1) staticDirty=true; } };
-    t.img.onerror=()=>{ t.dead=true; tileFails++;
-      if(!useFallback && tileFails>6 && tileOks===0){
-        useFallback=true; tileCache.clear(); staticDirty=true; } };
-    t.img.src=tileUrl(kind,x,y,z); tileCache.set(key,t); }
-  return t;
+function airportCamera(code){
+  const a=AIRPORTS[code];
+  let la0=90,la1=-90,lo0=180,lo1=-180,main=a.rwys[0];
+  a.rwys.forEach(rw=>{ if(rw[6]>main[6]) main=rw;
+    [[rw[1],rw[2]],[rw[4],rw[5]]].forEach(q=>{
+      la0=Math.min(la0,q[0]); la1=Math.max(la1,q[0]);
+      lo0=Math.min(lo0,q[1]); lo1=Math.max(lo1,q[1]); }); });
+  return {bounds:[[lo0,la0],[lo1,la1]],bearing:runwayBearing(main),
+          center:[a.lon,a.lat]};
 }
-function tileRange(view,z){
-  const f=Math.pow(2,z-16), cz=[view.center[0]*f,view.center[1]*f],
-        sc=view.scale/f;
-  return {cz,sc,
-    x0:Math.floor((cz[0]-CX()/sc)/TILE), x1:Math.floor((cz[0]+(MAPW()-CX())/sc)/TILE),
-    y0:Math.floor((cz[1]-CY()/TILT/sc)/TILE), y1:Math.floor((cz[1]+(H-CY())/TILT/sc)/TILE)};
+function dest(lat,lon,brgDeg,nm){
+  const b=brgDeg*Math.PI/180;
+  return [lat+nm*Math.cos(b)/60,
+          lon+nm*Math.sin(b)/(60*Math.cos(lat*Math.PI/180))];
 }
-function drawTiles(kind,alpha){
-  const z=useFallback?16:(kind==="ref"?ZREF:ZIMG);
-  const r=tileRange({center,scale:SCALE},z);
-  ctx.globalAlpha=alpha;
-  for(let x=r.x0;x<=r.x1;x++) for(let y=r.y0;y<=r.y1;y++){
-    const t=getTile(kind,x,y,z); if(!t.ok) continue;
-    const sx=CX()+(x*TILE-r.cz[0])*r.sc, sy=CY()+(y*TILE-r.cz[1])*TILT*r.sc;
-    ctx.drawImage(t.img,sx,sy,TILE*r.sc+0.75,TILE*TILT*r.sc+0.75);
-  }
-  ctx.globalAlpha=1;
-}
-/* Warm the next airport's tiles during this pass so the switch never
-   pops in tile by tile. */
-const ORDER=["KGPT","KMSY","KPNS","KMOB","KVPS","KECP","KBTR","KJAN"];
-function prefetchNext(){
-  if(useFallback) return;
-  const next=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];
-  const view=computeView(next);
-  [["img",ZIMG],["ref",ZREF]].forEach(([kind,z])=>{
-    const r=tileRange(view,z);
-    for(let x=r.x0;x<=r.x1;x++) for(let y=r.y0;y<=r.y1;y++)
-      getTile(kind,x,y,z,true);
+function runwayGeoJSON(code){
+  const feats=[];
+  AIRPORTS[code].rwys.forEach(rw=>{
+    const dLat=rw[4]-rw[1], dLon=(rw[5]-rw[2])*Math.cos(rw[1]*Math.PI/180);
+    const hdg=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;
+    const halfNm=(rw[7]/6076)/2*1.55;
+    const corners=[
+      dest(rw[1],rw[2],hdg-90,halfNm),dest(rw[4],rw[5],hdg-90,halfNm),
+      dest(rw[4],rw[5],hdg+90,halfNm),dest(rw[1],rw[2],hdg+90,halfNm)];
+    feats.push({type:"Feature",properties:{kind:"rwy"},
+      geometry:{type:"Polygon",coordinates:[[...corners.map(c=>[c[1],c[0]]),
+        [corners[0][1],corners[0][0]]] ]}});
+    feats.push({type:"Feature",properties:{kind:"center"},
+      geometry:{type:"LineString",coordinates:[
+        (()=>{const q=dest(rw[1],rw[2],hdg,0.15);return[q[1],q[0]];})(),
+        (()=>{const q=dest(rw[4],rw[5],hdg+180,0.15);return[q[1],q[0]];})()]}});
+    [[rw[1],rw[2],hdg,rw[0]],[rw[4],rw[5],hdg+180,rw[3]]].forEach(([la,lo,hin,ident])=>{
+      for(let i=0;i<6;i++){
+        const off=(i-2.5)/3.1*halfNm*0.92;
+        const c0=dest(la,lo,hin+90,off);
+        const k1=dest(c0[0],c0[1],hin,0.012), k2=dest(c0[0],c0[1],hin,0.075);
+        const kw=halfNm*0.07;
+        const kc=[dest(k1[0],k1[1],hin-90,kw),dest(k2[0],k2[1],hin-90,kw),
+                  dest(k2[0],k2[1],hin+90,kw),dest(k1[0],k1[1],hin+90,kw)];
+        feats.push({type:"Feature",properties:{kind:"key"},
+          geometry:{type:"Polygon",coordinates:[[...kc.map(c=>[c[1],c[0]]),
+            [kc[0][1],kc[0][0]]] ]}});
+      }
+      [-0.45,0.45].forEach(f=>{
+        const c0=dest(la,lo,hin+90,f*halfNm);
+        const a1=dest(c0[0],c0[1],hin,0.14), a2=dest(c0[0],c0[1],hin,0.20);
+        feats.push({type:"Feature",properties:{kind:"aim"},
+          geometry:{type:"LineString",coordinates:[[a1[1],a1[0]],[a2[1],a2[0]]]}});
+      });
+      const np=dest(la,lo,hin,0.115);
+      feats.push({type:"Feature",
+        properties:{kind:"num",ident,rot:((hin+180)%360)},
+        geometry:{type:"Point",coordinates:[np[1],np[0]]}});
+    });
   });
+  return {type:"FeatureCollection",features:feats};
 }
-/* Soft radial glow — replaces shadowBlur (hard-edged + slow). */
+const MAP_STYLE={
+  version:8,
+  glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  sources:{ofm:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},
+  layers:[
+    {id:"bg",type:"background",paint:{"background-color":"#06182e"}},
+    {id:"water",type:"fill",source:"ofm","source-layer":"water",
+     paint:{"fill-color":"#0a2e4a"}},
+    {id:"landcover",type:"fill",source:"ofm","source-layer":"landcover",
+     paint:{"fill-color":"#0c2236","fill-opacity":0.7}},
+    {id:"landuse",type:"fill",source:"ofm","source-layer":"landuse",
+     paint:{"fill-color":"#0b1f33","fill-opacity":0.8}},
+    {id:"aeroway-fill",type:"fill",source:"ofm","source-layer":"aeroway",
+     filter:["==",["geometry-type"],"Polygon"],
+     paint:{"fill-color":"#122a44"}},
+    {id:"aeroway-line",type:"line",source:"ofm","source-layer":"aeroway",
+     paint:{"line-color":"#2a4a6e","line-width":["interpolate",["linear"],["zoom"],12,1,16,7]}},
+    {id:"roads-minor",type:"line",source:"ofm","source-layer":"transportation",
+     filter:["in",["get","class"],["literal",["minor","service","track","path"]]],
+     paint:{"line-color":"#1d3a58","line-width":["interpolate",["linear"],["zoom"],12,0.6,16,4]}},
+    {id:"roads-major",type:"line",source:"ofm","source-layer":"transportation",
+     filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary","tertiary"]]],
+     paint:{"line-color":"#7d6230","line-width":["interpolate",["linear"],["zoom"],12,1.2,16,8]}},
+    {id:"buildings",type:"fill-extrusion",source:"ofm","source-layer":"building",
+     minzoom:13.5,
+     paint:{"fill-extrusion-color":"#1c3d61",
+            "fill-extrusion-height":["coalesce",["get","render_height"],8],
+            "fill-extrusion-base":["coalesce",["get","render_min_height"],0],
+            "fill-extrusion-opacity":0.92}},
+    {id:"road-names",type:"symbol",source:"ofm","source-layer":"transportation_name",
+     minzoom:13,
+     layout:{"text-field":["get","name"],"text-size":13,
+             "text-font":["Noto Sans Regular"],"symbol-placement":"line",
+             "text-rotation-alignment":"map"},
+     paint:{"text-color":"#8fb0d0","text-halo-color":"#06182e","text-halo-width":1.2}},
+    {id:"place-names",type:"symbol",source:"ofm","source-layer":"place",
+     filter:["in",["get","class"],["literal",["city","town","suburb","neighbourhood"]]],
+     layout:{"text-field":["get","name"],
+             "text-size":["match",["get","class"],"city",24,"town",19,15],
+             "text-font":["Noto Sans Bold"],"text-allow-overlap":false},
+     paint:{"text-color":"#cfe4fb","text-halo-color":"#06182e","text-halo-width":1.6}},
+    {id:"water-names",type:"symbol",source:"ofm","source-layer":"water_name",
+     layout:{"text-field":["get","name"],"text-size":16,
+             "text-font":["Noto Sans Italic"]},
+     paint:{"text-color":"#5f93bd","text-halo-color":"#06182e","text-halo-width":1.2}}
+  ]
+};
+const AIRFIELD_LAYERS=[
+    {id:"rwy",type:"fill",source:"airfield",filter:["==",["get","kind"],"rwy"],
+     paint:{"fill-color":"#2e3a49","fill-outline-color":"rgba(220,235,255,.75)"}},
+    {id:"rwy-keys",type:"fill",source:"airfield",filter:["==",["get","kind"],"key"],
+     paint:{"fill-color":"rgba(255,255,255,.95)"}},
+    {id:"rwy-center",type:"line",source:"airfield",filter:["==",["get","kind"],"center"],
+     paint:{"line-color":"rgba(255,255,255,.95)","line-width":3,
+            "line-dasharray":[3.2,2.4]}},
+    {id:"rwy-aim",type:"line",source:"airfield",filter:["==",["get","kind"],"aim"],
+     paint:{"line-color":"rgba(255,255,255,.92)","line-width":7,"line-cap":"butt"}},
+    {id:"rwy-num",type:"symbol",source:"airfield",filter:["==",["get","kind"],"num"],
+     layout:{"text-field":["get","ident"],"text-size":34,
+             "text-font":["Noto Sans Bold"],
+             "text-rotate":["get","rot"],"text-rotation-alignment":"map",
+             "text-pitch-alignment":"map","text-allow-overlap":true,
+             "text-ignore-placement":true},
+     paint:{"text-color":"#ffffff","text-halo-color":"rgba(8,16,28,.6)",
+            "text-halo-width":1.4}}
+];
+function mapFail(){
+  mapFailed=true;
+  document.getElementById("mapfail").style.display="flex";
+}
+function initMap(){
+  if(typeof maplibregl==="undefined"){
+    /* load MapLibre async so the Vestaboard paints first (Luke 4:19) */
+    const lk=document.createElement("link"); lk.rel="stylesheet";
+    lk.href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css";
+    document.head.appendChild(lk);
+    const sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+    sc.onload=()=>initMap();
+    sc.onerror=()=>mapFail();
+    document.head.appendChild(sc);
+    setTimeout(()=>{ if(!mapReady) mapFail(); },15000);
+    return;
+  }
+  try{
+    const cam=airportCamera(cur);
+    map=new maplibregl.Map({container:"map",style:MAP_STYLE,
+      center:cam.center,zoom:14.6,pitch:55,bearing:cam.bearing,
+      interactive:false,attributionControl:false,fadeDuration:120,
+      maxPitch:62});
+  }catch(e){ mapFail(); return; }
+  map.on("error",e=>{ /* tile errors are non-fatal; slate only on timeout */ });
+  map.on("load",()=>{
+    map.addSource("airfield",{type:"geojson",data:runwayGeoJSON(cur)});
+    /* airfield layers were declared in style before source existed:
+       MapLibre drops layers with missing source, so re-add on top */
+    AIRFIELD_LAYERS.forEach(spec=>{
+      const id=spec.id;
+      if(!map.getLayer(id)){
+        const before=id==="rwy-num"?undefined:
+          (map.getLayer("road-names")?"road-names":undefined);
+        map.addLayer(spec,before);
+      }
+    });
+    mapReady=true; frameAirfield(false); updatePPN();
+  });
+  map.on("idle",()=>{ mapIdle=true; updatePPN(); });
+  map.on("move",()=>{ mapIdle=false; updatePPN(); });
+}
+function frameAirfield(animate){
+  if(!map||!mapReady) return;
+  const cam=airportCamera(cur);
+  const target=map.cameraForBounds(cam.bounds,
+    {padding:{top:235,bottom:105,left:70,right:70},bearing:cam.bearing});
+  const zoom=Math.min(target?target.zoom:14.8,15.8);
+  const center=target?target.center:cam.center;
+  if(animate){
+    map.flyTo({center,zoom,pitch:55,bearing:cam.bearing,
+      duration:2100,curve:1.3,essential:true});
+  }else{
+    map.jumpTo({center,zoom,pitch:55,bearing:cam.bearing});
+  }
+  const src=map.getSource("airfield");
+  if(src) src.setData(runwayGeoJSON(cur));
+  updatePPN();
+}
+/* Prefetch next airport's vector tiles into HTTP cache during pass */
+const ORDER=["KGPT","KMSY","KPNS","KMOB","KVPS","KECP","KBTR","KJAN"];
+let tileTpl=null;
+async function prefetchNext(){
+  try{
+    if(!tileTpl){
+      const tj=await (await fetch("https://tiles.openfreemap.org/planet")).json();
+      tileTpl=tj.tiles&&tj.tiles[0];
+    }
+    if(!tileTpl) return;
+    const next=AIRPORTS[ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]];
+    const z=14,n=Math.pow(2,z);
+    const x=Math.floor((next.lon+180)/360*n);
+    const s=Math.sin(next.lat*Math.PI/180);
+    const y=Math.floor((0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n);
+    for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++)
+      fetch(tileTpl.replace("{z}",z).replace("{x}",x+dx).replace("{y}",y+dy),
+        {cache:"force-cache"}).catch(()=>{});
+  }catch(e){}
+}
 const glowSprites=new Map();
 function glow(x,y,r,color){
-  /* cached sprite per color — far cheaper than a fresh gradient
-     for every light every frame */
   let sp=glowSprites.get(color);
   if(!sp){ sp=document.createElement("canvas"); sp.width=sp.height=128;
     const c=sp.getContext("2d");
@@ -283,58 +424,6 @@ function planesNow(){
 }
 
 /* ---- airfield drawing ---- */
-function drawRunwayStatic(rw){
-  /* true runway geometry at airfield zoom — no length exaggeration;
-     width widened x1.55 only so markings/numbers read on TV */
-  const a=proj(rw[1],rw[2]), b=proj(rw[4],rw[5]);
-  const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
-  if(len<10) return;
-  const ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
-  const ppn=pxPerNm();
-  const halfW=Math.max(11,(rw[7]/6076)*ppn/2*1.55);
-  ctx.beginPath();
-  ctx.moveTo(a[0]+nx*halfW,a[1]+ny*halfW); ctx.lineTo(b[0]+nx*halfW,b[1]+ny*halfW);
-  ctx.lineTo(b[0]-nx*halfW,b[1]-ny*halfW); ctx.lineTo(a[0]-nx*halfW,a[1]-ny*halfW);
-  ctx.closePath();
-  ctx.fillStyle="rgba(24,30,40,.62)"; ctx.fill();
-  ctx.strokeStyle="rgba(220,235,255,.7)"; ctx.lineWidth=2; ctx.stroke();
-  ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=3.2;
-  ctx.setLineDash([ppn*0.045,ppn*0.035]); ctx.beginPath();
-  ctx.moveTo(a[0]+ux*ppn*0.15,a[1]+uy*ppn*0.15);
-  ctx.lineTo(b[0]-ux*ppn*0.15,b[1]-uy*ppn*0.15); ctx.stroke(); ctx.setLineDash([]);
-  [[a,ux,uy,rw[0]],[b,-ux,-uy,rw[3]]].forEach(([e,ex,ey,ident])=>{
-    const keyLen=Math.max(26,Math.min(56,ppn*0.065));
-    ctx.fillStyle="rgba(255,255,255,.95)";
-    [-2.5,-1.5,-0.5,0.5,1.5,2.5].forEach(i=>{
-      const cxk=e[0]+nx*i*halfW/3.1+ex*(5+keyLen/2),
-            cyk=e[1]+ny*i*halfW/3.1+ey*(5+keyLen/2);
-      ctx.save(); ctx.translate(cxk,cyk); ctx.rotate(Math.atan2(ey,ex));
-      ctx.fillRect(-keyLen/2,-halfW*0.11,keyLen,halfW*0.22); ctx.restore(); });
-    ctx.fillStyle="rgba(255,255,255,.92)";
-    [-1,1].forEach(s=>{ const cx=e[0]+ex*ppn*0.17+nx*s*halfW*0.45,
-      cy=e[1]+ey*ppn*0.17+ny*s*halfW*0.45;
-      ctx.save(); ctx.translate(cx,cy); ctx.rotate(Math.atan2(ey,ex));
-      ctx.fillRect(-ppn*0.028,-3.4,ppn*0.056,6.8); ctx.restore(); });
-    ctx.save();
-    ctx.translate(e[0]+ex*(keyLen+ppn*0.045),e[1]+ey*(keyLen+ppn*0.045));
-    ctx.rotate(Math.atan2(ey,ex)+Math.PI/2);
-    ctx.font="800 "+Math.max(19,Math.min(36,halfW*1.7))+"px Arial";
-    ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.strokeStyle="rgba(8,16,28,.55)"; ctx.lineWidth=3; ctx.lineJoin="round";
-    ctx.strokeText(ident,0,0);
-    ctx.fillStyle="#fff"; ctx.fillText(ident,0,0); ctx.restore();
-    for(let i=0;i<4;i++){
-      const px2=e[0]+ex*ppn*0.15-nx*(halfW+10+i*9.5),
-            py2=e[1]+ey*ppn*0.15-ny*(halfW+10+i*9.5);
-      ctx.fillStyle=i<2?"#ffffff":"#ff3b30";
-      ctx.fillRect(px2-2.8,py2-2.8,5.6,5.6);
-    }
-  });
-  ctx.fillStyle="rgba(70,150,255,.38)";
-  const n=Math.max(8,Math.floor(len/(ppn*0.055)));
-  for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
-    ctx.beginPath(); ctx.arc(cx+nx*(halfW+ppn*0.038),cy+ny*(halfW+ppn*0.038),2.7,0,7); ctx.fill(); }
-}
 /* Animated lights only — drawn per frame over the static layer with
    soft gradient glows, smooth sine pulse, sequenced ALS flash. */
 function drawRunwayLights(rw,t){
@@ -348,6 +437,12 @@ function drawRunwayLights(rw,t){
       glow(e[0]+nx*sd*halfW,e[1]+ny*sd*halfW,17,"rgba(34,255,136,.55)");
       ctx.fillStyle="#22ff88"; ctx.beginPath();
       ctx.arc(e[0]+nx*sd*halfW,e[1]+ny*sd*halfW,4.2,0,7); ctx.fill(); });
+    for(let i=0;i<4;i++){
+      const px2=e[0]+ex*ppn*0.15-nx*(halfW+10+i*9.5),
+            py2=e[1]+ey*ppn*0.15-ny*(halfW+10+i*9.5);
+      ctx.fillStyle=i<2?"#ffffff":"#ff3b30";
+      ctx.fillRect(px2-2.8,py2-2.8,5.6,5.6);
+    }
     for(let i=1;i<=7;i++){
       const fx=e[0]-ex*i*ppn*0.033, fy=e[1]-ey*i*ppn*0.033;
       const ph=((t/1100)+(7-i)/7)%1;
@@ -362,7 +457,10 @@ function drawRunwayLights(rw,t){
   ctx.fillStyle="rgba(255,246,214,"+pulse.toFixed(2)+")";
   for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
     [-1,1].forEach(sd=>{ ctx.beginPath();
-      ctx.arc(cx+nx*sd*(halfW+4),cy+ny*sd*(halfW+4),3.3,0,7); ctx.fill(); }); }
+      ctx.arc(cx+nx*sd*(halfW+4),cy+ny*sd*(halfW+4),2.4,0,7); ctx.fill(); }); }
+  ctx.fillStyle="rgba(70,150,255,.5)";
+  for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
+    ctx.beginPath(); ctx.arc(cx+nx*(halfW+ppn*0.038),cy+ny*(halfW+ppn*0.038),2.7,0,7); ctx.fill(); }
 }
 function drawBeacon(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
@@ -457,7 +555,7 @@ function drawPlanes(t){
   const age=dataAgeS(), ghost=age>180;
   const all=planesNow().map(p=>{
     const xy=proj(p.dlat,p.dlon);
-    const dNm=Math.hypot((xy[0]-CX())/PPN,(xy[1]-CY())/(PPN*TILT));
+    const dNm=distBearing(p.dlat,p.dlon).nm;
     return {p,x:xy[0],y:xy[1],dNm};
   });
   const list=all.filter(o=>o.x>-90&&o.x<MAPW()+90&&o.y>-90&&o.y<H+90);
@@ -546,6 +644,8 @@ const BCOLS=28;
 const boardEl=document.getElementById("board");
 let boardRows=[];
 let boardForce=false; /* pass switch: whole board rolls, even same chars */
+let boardInstant=true; /* first paint: settled text immediately, no roll */
+let boardReadableAt=0;
 /* Authentic Vestaboard roll (Luke, Dec 12, 2026): every character
    tile flips FORWARD through the flap sequence — top leaf falls,
    bottom leaf swings down — one flap at a time, cascading
@@ -577,7 +677,7 @@ function cellPath(cell){
   let dist=(to-from+FLAPS.length)%FLAPS.length;
   if(cell.force&&dist<10) dist+=FLAPS.length;
   if(dist===0){ cell.queue=[]; return; }
-  const steps=Math.min(dist,12), q=[];
+  const steps=Math.min(dist,6), q=[];
   for(let i=1;i<=steps;i++)
     q.push(FLAPS[(from+Math.round(i*dist/steps))%FLAPS.length]);
   q[q.length-1]=cell.target;
@@ -587,7 +687,7 @@ function cellStep(cell){
   if(!cell.queue||!cell.queue.length) cellPath(cell);
   const next=cell.queue.shift();
   if(next===undefined){ cell.rolling=false; cell.force=false; return; }
-  const stepMs=42+Math.random()*14; /* 42-56ms per flap */
+  const stepMs=28+Math.random()*6; /* 30-38ms per flap: snappy roll */
   const half=stepMs/2;
   cell.bt.textContent=dispCh(next);       /* revealed as top leaf falls */
   cell.bfT.textContent=dispCh(cell.ch);
@@ -624,6 +724,7 @@ function cellRoll(cell,ch,delay,force){
 }
 function boardSet(rows){
   const force=boardForce; boardForce=false;
+  const instant=boardInstant; boardInstant=false;
   /* persistent row/cell grid — tiles roll, DOM is never rebuilt */
   while(boardRows.length<rows.length){
     const div=document.createElement("div"); boardEl.appendChild(div);
@@ -647,17 +748,22 @@ function boardSet(rows){
         cellShow(c," "); c.target=" "; });
       r.text=text; r.cls=cls; return; }
     r.div.className="brow "+cls;
+    const rowForce=force&&(i===0||r.text!==text);
     [...text].forEach((ch,j)=>{
       const cell=r.cells[j];
       cell.el.style.display="";
       /* cascade: left-to-right wave, rows follow, jitter for the
          mechanical feel; full-board roll spreads wider */
-      const delay=force? j*13+i*20+Math.random()*40
-                       : j*11+i*14+Math.random()*30;
-      cellRoll(cell,FLAPS.includes(ch)?ch:" ",delay,force);
+      const delay=rowForce? j*5+i*7+Math.random()*14
+                       : j*5+i*6+Math.random()*12;
+      if(instant){ clearTimeout(cell.timer); cell.rolling=false;
+        cell.force=false; cell.queue=[]; cell.target=ch;
+        cellShow(cell,FLAPS.includes(ch)?ch:" "); }
+      else cellRoll(cell,FLAPS.includes(ch)?ch:" ",delay,rowForce);
     });
     r.text=text; r.cls=cls;
   });
+  if(instant&&!boardReadableAt) boardReadableAt=performance.now();
 }
 function distBearing(lat,lon){
   const a=AIRPORTS[cur], dLat=(a.lat-lat)*60,
@@ -749,13 +855,15 @@ setInterval(refreshBoard,5000);
 /* ---- header / footer state ---- */
 const el=id=>document.getElementById(id);
 let passStart=performance.now(), fadeStart=0;
+let firstAirport=true, airportSets=0;
 function setAirport(code){
-  cur=code; fitAirfield();
+  cur=code;
+  frameAirfield(!firstAirport); firstAirport=false; airportSets++;
   el("apt").textContent=cur;
   el("aptname").textContent=AIRPORTS[cur].name+" — "+AIRPORTS[cur].city;
   trails.clear(); passStart=performance.now(); fadeStart=passStart;
-  refreshHead(0); boardForce=true; refreshBoard(); /* whole board rolls */
-  setTimeout(prefetchNext,2500);
+  refreshHead(0); if(airportSets>1) boardForce=true; /* no roll on initial load */ refreshBoard();
+  setTimeout(prefetchNext,4000);
 }
 function refreshHead(onScreen){
   const a=airportFeed(), age=dataAgeS();
@@ -772,35 +880,11 @@ function refreshHead(onScreen){
       {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit"})
     +" CT • ":"")+"Not for navigation";
 }
-function renderStatic(){
-  if(staticCv.width!==W*SS||staticCv.height!==H*SS){
-    staticCv.width=W*SS; staticCv.height=H*SS; }
-  const main=ctx, sctx=staticCv.getContext("2d");
-  ctx=sctx;
-  ctx.setTransform(SS,0,0,SS,0,0);
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-  const g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,"#0a2038"); g.addColorStop(0.55,"#071426"); g.addColorStop(1,"#04101f");
-  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  drawTiles("img",1);
-  ctx.fillStyle="rgba(4,12,24,.20)"; ctx.fillRect(0,0,W,H);
-  if(!useFallback) drawTiles("ref",0.5);
-  AIRPORTS[cur].rwys.forEach(rw=>drawRunwayStatic(rw));
-  const ppn=pxPerNm(), sb=ppn*0.5, sx2=MAPW()-46-sb, sy2=H-92;
-  ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=3; ctx.lineCap="round";
-  ctx.beginPath(); ctx.moveTo(sx2,sy2); ctx.lineTo(sx2+sb,sy2);
-  ctx.moveTo(sx2,sy2-7); ctx.lineTo(sx2,sy2+7);
-  ctx.moveTo(sx2+sb,sy2-7); ctx.lineTo(sx2+sb,sy2+7); ctx.stroke();
-  ctx.fillStyle="rgba(255,255,255,.9)"; ctx.font="700 18px Arial";
-  ctx.textAlign="center"; ctx.fillText("0.5 nm",sx2+sb/2,sy2-16);
-  ctx=main; staticDirty=false; lastStatic=performance.now();
-}
 function frame(t){
-  fit();
   ctx.setTransform(SS,0,0,SS,0,0);
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-  if(staticDirty&&t-lastStatic>350) renderStatic();
-  ctx.drawImage(staticCv,0,0,W,H);
+  ctx.clearRect(0,0,W,H);
+  if(mapReady) updatePPN();
   AIRPORTS[cur].rwys.forEach(rw=>drawRunwayLights(rw,t));
   drawBeacon(t);
   const onScreen=drawPlanes(t);
@@ -808,9 +892,10 @@ function frame(t){
   v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.28)");
   ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
   /* eased fade-in on airport switch — no hard cut, no tile pop */
-  const fp=Math.min((t-fadeStart)/700,1);
-  if(fp<1){ const e=1-Math.pow(1-fp,3);
-    ctx.fillStyle="rgba(4,16,31,"+(1-e).toFixed(3)+")"; ctx.fillRect(0,0,W,H); }
+  const fp=Math.min((t-fadeStart)/500,1);
+  if(fp<1&&passStart>1000){ const e=1-Math.pow(1-fp,3);
+    ctx.fillStyle="rgba(4,16,31,"+((1-e)*0.55).toFixed(3)+")";
+    ctx.fillRect(0,0,MAPW(),H); }
   if(!frame.headAt||t-frame.headAt>1000){ frame.headAt=t; refreshHead(onScreen); }
   /* adaptive supersample: protect motion smoothness on weaker GPUs */
   if(frame.lastT){ const dt=t-frame.lastT;
@@ -818,20 +903,24 @@ function frame(t){
   frame.lastT=t;
   if(t>20000&&(!frame.ssAt||t-frame.ssAt>5000)){ frame.ssAt=t;
     if(frame.ema>34&&SS>1){ SS=Math.max(1,SS-0.25);
-      frame.ema=0; staticDirty=true; }
+      frame.ema=0; fit(); }
     else if(frame.ema>0&&frame.ema<19&&SS<1.5){ SS=Math.min(1.5,SS+0.25);
-      frame.ema=0; staticDirty=true; } }
+      frame.ema=0; fit(); } }
   requestAnimationFrame(frame);
 }
+fit(); initMap();
+refreshBoard(); /* board readable immediately, data fills in */
 setAirport(cur);
 requestAnimationFrame(frame);
 window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
   boardText:()=>boardRows.map(r=>r.cells.map(c=>c.ch).join("")).join("\n"),
   boardTarget:()=>boardRows.map(r=>r.text).join("\n"),
   rolling:()=>boardRows.reduce((n,r)=>n+r.cells.filter(c=>c.rolling).length,0),
-  frameNm:()=>W/PPN,ppn:()=>PPN,zoom:()=>Z,
-  age:()=>dataAgeS(),fallback:()=>useFallback,tiles:()=>({ok:tileOks,fail:tileFails}),
-  ss:()=>SS,zimg:()=>ZIMG,backing:()=>[cv.width,cv.height]};
+  frameNm:()=>MAPW()/PPN,ppn:()=>PPN,zoom:()=>map?map.getZoom():0,
+  age:()=>dataAgeS(),mapReady:()=>mapReady,mapIdle:()=>mapIdle,
+  mapFailed:()=>mapFailed,bearing:()=>map?map.getBearing():0,
+  pitch:()=>map?map.getPitch():0,boardReadableAt:()=>boardReadableAt,
+  ss:()=>SS,backing:()=>[cv.width,cv.height]};
 </script>
 </body>
 </html>
