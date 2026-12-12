@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-12T11:46:14.878609+00:00",
+ "updated": "2026-12-12T12:16:12.008905+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,25 +30,15 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 1 in 6h window"
+   "note": "30 items in feed, 2 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Father of 6 killed on way home from work; driver faces murder charge in 100 mph crash",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T10:40:51+00:00",
-   "summary": "Family members said Damon Williams was on his way home from work when he was struck and killed.",
-   "url": "https://www.wlox.com/2026/12/12/father-6-killed-way-home-work-driver-faces-murder-charge-100-mph-crash/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Several killed, 700 injured in Serbian explosives factory blast",
    "source": "CBS News",
@@ -57,6 +47,16 @@
    "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia.",
    "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Father of 6 killed on way home from work; driver faces murder charge in 100 mph crash",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T10:40:51+00:00",
+   "summary": "Family members said Damon Williams was on his way home from work when he was struck and killed.",
+   "url": "https://www.wlox.com/2026/12/12/father-6-killed-way-home-work-driver-faces-murder-charge-100-mph-crash/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -76,6 +76,26 @@
    "published": "2026-12-12T06:18:51+00:00",
    "summary": "Police said none of the students were hurt; additional counts will be added to the case.",
    "url": "https://www.wlox.com/2026/12/12/school-bus-driver-charged-after-police-say-he-drove-impaired-with-17-students-aboard/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "We traced the path of a bootleg weight-loss drug. Here's where it led.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-12T12:08:49+00:00",
+   "summary": "CBS News obtained vials of retatrutide to try to answer an elusive question: Where is it coming from?",
+   "url": "https://www.cbsnews.com/news/weight-loss-drug-retatrutide-source-investigation/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Data centers are eyesores. Better design could help more than just their looks",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-12T12:00:00+00:00",
+   "summary": "From bright blue walls in Virginia to barn-inspired siding in Ohio, developers are trying to make massive data centers more attractive. But experts and neighbors say good design must go beyond cosmetics.",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6068166/ai-data-center-design-architecture",
    "breaking": false,
    "marked": false
   },
