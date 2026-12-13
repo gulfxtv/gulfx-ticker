@@ -149,8 +149,9 @@
    data older than 5 min reads DELAYED and ghosts — never invented. */
 /* Airport + runway data: OurAirports (verified Dec 12, 2026).
    rwy: [le_ident, le_lat, le_lon, he_ident, he_lat, he_lon, length_ft, width_ft]
-   Closed runways omitted (KGPT 04/22, KMSY 06/24). KBTR 04L/22R suffix
-   cross-checked against FAA-derived sources Dec 12, 2026. */
+   Closed runways omitted (KGPT 04/22, KMSY 06/24, KBTR 04R/22L —
+   permanently closed per FAA KBTR pilot handbook, re-verified
+   Dec 13, 2026 final audit; it was drawn active before). */
 const AIRPORTS={
  KGPT:{name:"Gulfport Biloxi International",city:"Gulfport, Mississippi",lat:30.405582,lon:-89.069836,rwys:[
    ["14",30.415001,-89.082298,"32",30.397499,-89.062103,9002,150],
@@ -171,7 +172,6 @@ const AIRPORTS={
    ["16",30.371105,-85.801193,"34",30.345377,-85.790013,10000,150]]},
  KBTR:{name:"Baton Rouge Metropolitan",city:"Baton Rouge, Louisiana",lat:30.533199,lon:-91.149597,rwys:[
    ["04L",30.524543,-91.157418,"22R",30.539499,-91.140999,7500,150],
-   ["04R",30.528601,-91.149902,"22L",30.536200,-91.141602,3799,75],
    ["13",30.540701,-91.160896,"31",30.527500,-91.144798,7005,150]]},
  KJAN:{name:"Jackson–Medgar Wiley Evers Intl",city:"Jackson, Mississippi",lat:32.311199,lon:-90.075897,rwys:[
    ["16L",32.328201,-90.077698,"34R",32.306499,-90.067398,8500,150],
@@ -392,7 +392,10 @@ function initMap(){
     sc.onload=()=>initMap();
     sc.onerror=()=>mapFail();
     document.head.appendChild(sc);
-    setTimeout(()=>{ if(!mapReady) mapFail(); },15000);
+    /* a slow tile load is not a failed map: only fail if MapLibre
+       never even constructed (Dec 13 audit: mapfail stayed up over a
+       live map when load took >15s) */
+    setTimeout(()=>{ if(!map&&!mapReady) mapFail(); },15000);
     return;
   }
   try{
@@ -415,7 +418,9 @@ function initMap(){
         map.addLayer(spec,before);
       }
     });
-    mapReady=true; frameAirfield(false); updatePPN(); updateQuiet();
+    mapReady=true; mapFailed=false;
+    document.getElementById("mapfail").style.display="none";
+    frameAirfield(false); updatePPN(); updateQuiet();
     maybeHideSlate();
   });
   map.on("idle",()=>{ mapIdle=true; updatePPN(); });
@@ -523,8 +528,10 @@ function planesNow(){
   for(const p of a.planes){
     let lat=p.lat, lon=p.lon;
     const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
+    /* position was already seen_pos seconds old when fetched */
+    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),240);
     if(gs>0 && p.alt_baro!=="ground"){
-      const nm=gs*age/3600;
+      const nm=gs*pAge/3600;
       lat+=nm*Math.cos(trk)/60;
       lon+=nm*Math.sin(trk)/(60*Math.cos(lat*Math.PI/180));
     }
@@ -606,11 +613,12 @@ function drawRegional(t){
     ctx.setLineDash([7,7]);
     ctx.beginPath(); ctx.ellipse(c[0],c[1],nm*ppn,nm*ppn*0.86,0,0,7); ctx.stroke();
     ctx.setLineDash([]);
-    /* SW diagonal + opaque plate: NE labels collided with plane
-       labels and town names in the audit shot */
+    /* opaque plate so town/plane labels cannot bleed through */
     ctx.font="800 18px Arial"; ctx.textBaseline="middle";
     const rlab=nm+" NM", rtw=ctx.measureText(rlab).width+16;
-    const rx=c[0]-nm*ppn*0.72-rtw/2, ry=c[1]+nm*ppn*0.86*0.72;
+    /* west point of each ring: SW labels hid under the airport
+       plate (10 NM label in Dec 13 audit shot) */
+    const rx=c[0]-nm*ppn-rtw/2, ry=c[1];
     ctx.shadowBlur=0; ctx.fillStyle="rgba(4,14,28,.94)";
     ctx.beginPath(); ctx.roundRect(rx,ry-14,rtw,28,8); ctx.fill();
     ctx.strokeStyle="rgba(140,205,255,.55)"; ctx.lineWidth=1.2; ctx.stroke();
@@ -940,7 +948,11 @@ function angDiff(x,y){ const d=Math.abs(x-y)%360; return d>180?360-d:d; }
 function trafficRows(){
   const inbound=[],outbound=[]; let ground=0;
   for(const p of planesNow()){
-    if(p.alt_baro==="ground"){ ground++; continue; }
+    /* on-ground = on THIS field (<=3 nm), not every ground return
+       in the 60 nm feed radius (wall already did this) */
+    if(p.alt_baro==="ground"){
+      if(distBearing(p.dlat,p.dlon).nm<=3) ground++;
+      continue; }
     const alt=typeof p.alt_baro==="number"?p.alt_baro:99999;
     const {nm,brg}=distBearing(p.dlat,p.dlon);
     const toward=p.track!=null&&angDiff(p.track,brg)<60;
@@ -982,16 +994,23 @@ function delayRows(){
 }
 function weatherRow(){
   const m=(airportFeed()||{}).metar;
-  if(!m||!m.fltCat) return ["NO WEATHER DATA","dim"];
-  const wind=(m.wspd===0||m.wdir===0)?"CALM":
-    String(m.wdir).padStart(3,"0")+"/"+String(m.wspd).padStart(2,"0")+
-    (m.wgst?"G"+m.wgst:"")+"KT";
+  if(!m) return ["NO WEATHER DATA","dim"];
+  if(m.obsTime&&(Date.now()/1000-m.obsTime)>3*3600)
+    return ["OLD METAR - NO WX","dim"];
+  /* KECP AUTO METARs can carry wind/temp with no fltCat/visib:
+     show what exists, never "NO WEATHER DATA" / "VISnull" */
+  const wind=(m.wspd==null)?"":
+    (m.wspd===0||m.wdir===0)?"CALM":
+    String(m.wdir==null?"VRB":m.wdir).padStart(3,"0")+"/"+
+    String(m.wspd).padStart(2,"0")+(m.wgst?"G"+m.wgst:"")+"KT";
   const temp=m.temp!=null?" "+Math.round(m.temp*9/5+32)+"F":"";
-  let wrow=m.fltCat+" "+wind+" VIS"+m.visib+temp;
+  let wrow=(m.fltCat||"WX")+" "+wind+
+    (m.visib!=null?" VIS"+m.visib:"")+temp;
   if(wrow.length>BCOLS) wrow=wrow.replace("KT "," ");
   if(wrow.length>BCOLS) wrow=wrow.replace(" VIS"," V");
   return [wrow.slice(0,BCOLS),
-          m.fltCat==="VFR"?"green":(m.fltCat==="MVFR"?"gold":"red")];
+          m.fltCat==="VFR"?"green":(m.fltCat==="MVFR"?"gold":
+          (m.fltCat?"red":"dim"))];
 }
 function refreshBoard(){
   const a=AIRPORTS[cur], t=trafficRows();
@@ -1007,10 +1026,19 @@ function refreshBoard(){
   rows.push(["","gap"],["OUTGOING","gold"]);
   if(t.outbound.length) t.outbound.forEach(o=>rows.push([planeRow(o,false),""]));
   else rows.push(["NO OUTBOUND","dim"]);
-  rows.push(["","gap"],
-    ["ON GROUND "+t.ground,"dim"],
-    weatherRow(),
-    ["RWY "+a.rwys.map(rw=>rw[0]+"/"+rw[3]).join(" "),"dim"]);
+  rows.push(["","gap"],["ON GROUND "+t.ground,"dim"],weatherRow());
+  /* runway summary wraps, never truncates (KBTR read "13/3") */
+  let rwyRow="RWY";
+  a.rwys.forEach(rw=>{ const seg=rw[0]+"/"+rw[3];
+    if((rwyRow+" "+seg).length>BCOLS){ rows.push([rwyRow,"dim"]);
+      rwyRow="RWY "+seg; } else rwyRow+=" "+seg; });
+  rows.push([rwyRow,"dim"]);
+  /* board-only viewers get the stale label too, not just the pill */
+  if(!airportFeed())
+    rows.splice(2,0,["NO TRAFFIC DATA","red"]);
+  else if(dataAgeS()>300)
+    rows.splice(2,0,["TRAFFIC DELAYED "+
+      Math.round(dataAgeS()/60)+" MIN","red"]);
   if(regional){
     const near=planesNow().filter(p=>p.alt_baro!=="ground")
       .map(p=>({p,nm:distBearing(p.dlat,p.dlon).nm}))

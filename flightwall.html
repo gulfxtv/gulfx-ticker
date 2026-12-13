@@ -37,6 +37,7 @@
     border:1px solid rgba(125,180,240,.35);border-top:4px solid #f5b921;
     border-radius:14px;padding:1.3vh 1vw 1.1vh}
   .tile.changed{animation:pulse 1.1s ease-out}
+  .tile.stale .counts,.tile.stale .nearest{opacity:.55}
   @keyframes pulse{0%{border-color:#f5b921;box-shadow:0 0 0 3px rgba(245,185,33,.85),0 0 34px rgba(245,185,33,.45)}
     100%{box-shadow:0 0 0 0 rgba(245,185,33,0)}}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.7vw;min-height:0}
@@ -152,7 +153,7 @@
 /* Airport + runway data: OurAirports (verified Dec 12, 2026), copied from
    flightdeck.html. rwy: [le_ident, le_lat, le_lon, he_ident, he_lat,
    he_lon, length_ft, width_ft]. Closed runways omitted (KGPT 04/22,
-   KMSY 06/24). */
+   KMSY 06/24, KBTR 04R/22L permanently closed per FAA, Dec 13 audit). */
 const ORDER=["KGPT","KMSY","KPNS","KMOB","KVPS","KECP","KBTR","KJAN"];
 const AIRPORTS={
  KGPT:{city:"Gulfport–Biloxi, MS",name:"Gulfport Biloxi Intl",lat:30.405582,lon:-89.069836,rwys:[
@@ -174,7 +175,6 @@ const AIRPORTS={
    ["16",30.371105,-85.801193,"34",30.345377,-85.790013,10000,150]]},
  KBTR:{city:"Baton Rouge, LA",name:"Baton Rouge Metropolitan",lat:30.533199,lon:-91.149597,rwys:[
    ["04L",30.524543,-91.157418,"22R",30.539499,-91.140999,7500,150],
-   ["04R",30.528601,-91.149902,"22L",30.536200,-91.141602,3799,75],
    ["13",30.540701,-91.160896,"31",30.527500,-91.144798,7005,150]]},
  KJAN:{city:"Jackson, MS",name:"Medgar Wiley Evers Intl",lat:32.311199,lon:-90.075897,rwys:[
    ["16L",32.328201,-90.077698,"34R",32.306499,-90.067398,8500,150],
@@ -256,8 +256,11 @@ async function loadJSON(url){
   return r.json();
 }
 async function poll(){
-  try{ feed=await loadJSON("flightdeck.json"); }catch(e){ /* keep last; age labels it */ }
-  try{ delayFeed=await loadJSON("flights.json"); }catch(e){ /* keep last; age labels it */ }
+  /* parallel: a hung flights.json must not stall traffic render */
+  const [f,d]=await Promise.allSettled(
+    [loadJSON("flightdeck.json"),loadJSON("flights.json")]);
+  if(f.status==="fulfilled") feed=f.value; /* else keep last; age labels it */
+  if(d.status==="fulfilled") delayFeed=d.value;
   render();
   /* first settled poll (data or honest FEED DOWN tiles) ends the slate */
   el("loadslate").classList.add("hide");
@@ -280,8 +283,9 @@ function traffic(code){
     if(p.lat==null||p.lon==null) continue;
     let lat=p.lat,lon=p.lon;
     const gs=p.gs||0,trk=(p.track==null?0:p.track)*Math.PI/180;
+    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),240);
     if(gs>0&&p.alt_baro!=="ground"){
-      const nm=gs*age/3600;
+      const nm=gs*pAge/3600;
       lat+=nm*Math.cos(trk)/60;
       lon+=nm*Math.sin(trk)/(60*Math.cos(lat*Math.PI/180));
     }
@@ -294,8 +298,12 @@ function traffic(code){
     const toward=p.track!=null&&angDiff(p.track,brg)<60;
     const away=p.track!=null&&angDiff(p.track,brg)>120;
     const rate=p.baro_rate||0;
-    if(toward&&alt<18000&&(rate<-200||alt<10000)&&nm<60) inbound.push({p,nm,alt});
-    else if((rate>500||(away&&alt<10000))&&nm<40&&alt<18000) outbound.push({p,nm,alt});
+    /* identical rules to flightdeck.html trafficRows() — counts
+       must agree between wall and deck for the same airport */
+    if(alt<18000&&nm<60&&((toward&&(rate<-200||alt<10000))||
+        (rate<-500&&alt<10000&&nm<25))) inbound.push({p,nm,alt});
+    else if((rate>500||(away&&alt<10000&&rate>-300))&&nm<40&&alt<18000)
+      outbound.push({p,nm,alt});
   }
   inbound.sort((x,y)=>x.nm-y.nm);
   return {inbound,outbound,ground,ageS,metar:a.metar||null,total:a.planes.length};
@@ -310,14 +318,20 @@ function delayState(code){
   return {cls:"bad",main:"⚠ DELAYS IN EFFECT",why};
 }
 function wxState(m){
-  if(!m||!m.fltCat) return {cat:"WX",cls:"none",txt:"no weather data",dim:true};
+  if(!m) return {cat:"WX",cls:"none",txt:"no weather data",dim:true};
   const stale=m.obsTime&&(Date.now()/1000-m.obsTime)>3*3600;
-  const wind=(m.wspd===0||m.wdir===0)?"calm":
-    ((typeof m.wdir==="number"?String(m.wdir).padStart(3,"0")+"°":String(m.wdir))+
+  /* KECP AUTO METARs may have wind/temp but no fltCat/visib:
+     show what exists instead of "no weather data" */
+  const wind=m.wspd==null?"":
+    (m.wspd===0||m.wdir===0)?"calm":
+    ((typeof m.wdir==="number"?String(m.wdir).padStart(3,"0")+"°":
+      String(m.wdir==null?"VRB":m.wdir))+
      " at "+m.wspd+(m.wgst?" G"+m.wgst:"")+" kt");
   const temp=m.temp!=null?Math.round(m.temp*9/5+32)+"°F":"";
-  const txt=[wind,"vis "+(m.visib==null?"—":m.visib)+" mi",temp].filter(Boolean).join(" · ");
-  return {cat:m.fltCat,cls:m.fltCat,txt:(stale?"old METAR · ":"")+txt,dim:!!stale};
+  const txt=[wind,m.visib==null?"":"vis "+m.visib+" mi",temp]
+    .filter(Boolean).join(" · ")||"no weather data";
+  return {cat:m.fltCat||"WX",cls:m.fltCat||"none",
+          txt:(stale?"old METAR · ":"")+txt,dim:!!stale||!m.fltCat};
 }
 function setText(node,txt,flip){
   if(node.textContent===txt) return;
@@ -335,14 +349,24 @@ function render(){
     const counts=tr?[tr.inbound.length,tr.outbound.length,tr.ground]:null;
     counts?counts.forEach((n,i)=>setText(t.nums[i],String(n),true))
           :t.nums.forEach(n=>setText(n,"–"));
+    /* per-tile stale label: header LIVE only means SOME airport is
+       fresh — a 403-starved tile must say so on the tile itself */
+    const staleTile=tr&&tr.ageS>300;
+    t.root.classList.toggle("stale",!!staleTile);
+    const staleTag=staleTile?
+      '<span style="color:#f5b921;font-weight:800">DELAYED '+
+      Math.round(tr.ageS/60)+'M · </span>':"";
     let nearHTML;
     if(!tr) nearHTML='<span class="dim">no traffic data</span>';
-    else if(!tr.inbound.length) nearHTML='<span class="dim">none inferred</span>';
+    else if(!tr.inbound.length)
+      nearHTML=staleTag+'<span class="dim">none inferred</span>';
     else{
       const o=tr.inbound[0],p=o.p;
       const name=((p.flight||"").trim()||p.r||p.hex||"unknown");
-      nearHTML='<b>'+esc(name)+'</b>'+(p.t?' <span class="dim">'+esc(p.t)+'</span>':"")+
-        ' · '+Math.round(o.nm)+' nm · '+(o.alt>=1000?(o.alt/1000).toFixed(1)+'k':Math.round(o.alt))+' ft';
+      /* compact: full form ellipsized the altitude on TV */
+      nearHTML=staleTag+'<b>'+esc(name)+'</b>'+
+        ' · '+Math.round(o.nm)+' nm · '+
+        (o.alt>=1000?(o.alt/1000).toFixed(1)+'k ft':Math.round(o.alt)+' ft');
     }
     if(t.nval.innerHTML!==nearHTML) t.nval.innerHTML=nearHTML;
     t.cat.className="cat "+wx.cls; setText(t.cat,wx.cat);
