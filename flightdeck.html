@@ -429,17 +429,17 @@ async function loadFeed(){
   try{ const r=await fetch("flightdeck.json?t="+Date.now(),{cache:"no-store"});
     if(r.ok){ feed=await r.json(); feedAt=Date.now(); updateQuiet(); } }catch(e){}
 }
-function nearTraffic(){
+function nearTraffic(radius){ radius=radius||15;
   /* traffic that would actually show in the tight airfield frame */
   return planesNow().filter(p=>{
     if(p.alt_baro==="ground") return true;
     const alt=typeof p.alt_baro==="number"?p.alt_baro:99999;
-    return alt<20000&&distBearing(p.dlat,p.dlon).nm<15;
+    return alt<20000&&distBearing(p.dlat,p.dlon).nm<radius;
   }).length;
 }
 function updateQuiet(){
   if(!airportFeed()) return;
-  const q=nearTraffic()===0;
+  const q=nearTraffic(regional?10:15)===0; /* hysteresis, no flap */
   if(q!==regional){ regional=q; frameAirfield(true); refreshBoard(); }
   if(map&&mapReady)["rwy-num","rwy-keys","rwy-center","rwy-aim"].forEach(id=>{
     if(map.getLayer(id)) map.setLayoutProperty(id,"visibility",
