@@ -2468,8 +2468,8 @@
   .isshow .row b { color:#fff; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link href="maplibre-gl.css?v=20261213a" rel="stylesheet">
+<script src="maplibre-gl.js?v=20261213a"></script>
 </head>
 <body>
 <div id="stage">
@@ -2768,6 +2768,7 @@
       <div class="scene" id="scene-traffic">
         <div class="tag">LIVE TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
         <video id="camvideo" muted playsinline autoplay></video>
+        <div id="camoffslate" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(160deg,#0d1b30,#071426);color:#f5b921;font-size:34px;font-weight:800;letter-spacing:3px;text-align:center;z-index:3">CAMERA OFFLINE</div>
         <div id="camshade">
           <div id="camname">—</div>
           <div id="cammeta"><span id="camcount">CAM — OF —</span><span id="camstatus" class="connecting">CONNECTING…</span></div>
@@ -3355,6 +3356,28 @@ async function fetchJSONT(url,ms,opts){ const r=await fetchT(url,ms,opts);
 function cacheSet(k,v){ try{ localStorage.setItem('cc24_'+k,JSON.stringify({at:Date.now(),v})); }catch(e){} }
 function cacheGet(k,maxMs){ try{ const j=JSON.parse(localStorage.getItem('cc24_'+k)||'null');
   if(j&&j.v!=null&&(!maxMs||Date.now()-j.at<maxMs)) return j; }catch(e){} return null; }
+/* Open-Meteo boot stagger (Dec 13): every Open-Meteo call (forecast +
+   marine) goes through ONE serialized queue, >=1.2s apart, rail
+   (loadCities, priority 0) first. The old boot fired loadWx +
+   loadCities + loadHourly + marine together and a single 429 gated
+   forecast/hourly/sun/pestwatch/weekend at once. Cache-first paints
+   (wx_gpt / cities / hourly / marine) cover the wait; the rail also
+   paints NWS obs first (loadCities). */
+const _omQ=[]; let _omBusy=false, _omLast=0;
+function omFetchJSON(url,ms,opts,prio){
+  return new Promise((resolve,reject)=>{
+    _omQ.push({url,ms,opts,prio:prio==null?5:prio,resolve,reject});
+    _omQ.sort((a,b)=>a.prio-b.prio);
+    if(_omBusy) return; _omBusy=true;
+    (async()=>{ while(_omQ.length){ const job=_omQ.shift();
+      const wait=Math.max(0,1200-(Date.now()-_omLast));
+      if(wait) await new Promise(r=>setTimeout(r,wait));
+      _omLast=Date.now();
+      try{ job.resolve(await fetchJSONT(job.url,job.ms,job.opts)); }
+      catch(e){ job.reject(e); } }
+      _omBusy=false; })();
+  });
+}
 function ctParts(d){ const p={};
   new Intl.DateTimeFormat('en-US',{timeZone:CT_TZ,year:'numeric',month:'2-digit',day:'2-digit',
     hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
@@ -3555,9 +3578,13 @@ function renderSponsorScene(){
        1→10 across successive spots; the scene lasts the video's
        duration; any failure falls back to the static card */
     goAdIdx++;
-    const n=((goAdIdx-1)%10)+1;
+    /* winter spot joins the rotation Dec-Feb as the 11th spot
+       (channel copy with VO, green-owl-winter-channel.mp4) */
+    const _mo=+ctParts(new Date()).month;
+    const _pool=(_mo===12||_mo<=2)?11:10;
+    const n=((goAdIdx-1)%_pool)+1;
     wrap.classList.add('gowl'); /* big-video side-by-side layout (round 25) */
-    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto"${s.logo?` poster="${escAttr(s.logo)}"`:''} src="green-owl-ad-${n}.mp4"></video>`+
+    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto"${s.logo?` poster="${escAttr(s.logo)}"`:''} src="${n===11?'green-owl-winter-channel.mp4':'green-owl-ad-'+n+'.mp4'}"></video>`+
       `<div class="sptext"><div class="spname">${escAttr(s.name)}</div>`+
       (contact?`<div class="spcontact">${contact}</div>`:'')+
       (s.social?`<div class="spsocial">${escAttr(s.social)}</div>`:'')+`</div>`;
@@ -3569,7 +3596,7 @@ function renderSponsorScene(){
          video ENDS, so the commercial always plays complete */
       /* WITH SOUND — same policy as the promo video: unmuted first,
          muted fallback only if the browser rejects the play. */
-      v.muted=false; v.volume=0.85; /* final audit: ad masters peak +0.6 dBTP at full volume */
+      v.muted=false; v.volume=1; /* Dec 13: channel copies renormalized to ~-16 LUFS / <=-1 dBTP */
       const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
     }
     return;
@@ -3821,7 +3848,7 @@ const SPC_CAT_FULL={NONE:'No risk',TSTM:'General thunderstorms',MRGL:'Marginal r
    stays prominent while the Day 3 risk areas fit whole inside
    the frame instead of being sliced by the frame edge. */
 const SPC_MAP_W=[-98.0,26.3,-86.5,35.36]; /* display window lon/lat */
-const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95,'end',-11,6],['MOBILE',-88.04,30.69,'start',10,6],['PENSACOLA',-87.22,30.42,'end',-10,44],['BILOXI',-88.885,30.396,'start',10,24]]; /* Pensacola drops below its dot: its label would otherwise run through the Gulfport star */
+const SPC_CITIES=[['NEW ORLEANS',-90.07,29.95,'end',-11,6],['MOBILE',-88.04,30.69,'start',10,6],['PENSACOLA',-87.22,30.42,'end',-8,50],['BILOXI',-88.885,30.396,'start',12,26]]; /* Pensacola drops below its dot: its label would otherwise run through the Gulfport star */
 const SPC_STATE_LABELS=[['LA',-92.35,31.55],['MS',-89.28,31.80],['AL',-87.20,31.60]]; /* FL is east of this window -- Esri reference names it */
 /* bright state boundaries, drawn from the repo's us-states.json (same
    file the radar scenes use); fetched once, the scene falls back to
@@ -3876,7 +3903,7 @@ function drawSpcMap(){
   const SPC_ESRI='https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray';
   const SPC_BBOX=SPC_MAP_W.join(',');
   const base=SPC_ESRI+'_Base/MapServer/export?bbox='+SPC_BBOX+'&bboxSR=4326&imageSR=4326&size=1360,1120&format=png32&transparent=false&f=image';
-  const ref=SPC_ESRI+'_Reference/MapServer/export?bbox='+SPC_BBOX+'&bboxSR=4326&imageSR=4326&size=1360,1120&format=png32&transparent=true&f=image';
+  const ref=''; /* Dec 13: Esri reference labels duplicated our city labels and overlapped (Gulfport/Biloxi/Pensacola) — our labels + state boundaries carry the map */
   let h='<defs><clipPath id="spcclip"><rect x="0" y="0" width="680" height="560" rx="16"/></clipPath></defs>';
   h+='<rect x="0" y="0" width="680" height="560" fill="#0a1e38"/>';
   h+='<g clip-path="url(#spcclip)">';
@@ -3892,7 +3919,7 @@ function drawSpcMap(){
     });
   });
   /* Esri reference labels/boundaries, over the risk fills */
-  h+='<image href="'+ref+'" x="0" y="0" width="680" height="560" preserveAspectRatio="none" opacity="0.92"/>';
+  if(ref) h+='<image href="'+ref+'" x="0" y="0" width="680" height="560" preserveAspectRatio="none" opacity="0.92"/>';
   /* bright state boundaries from us-states.json (same file as the radar
      scenes) -- the Esri reference lines are faint gray on TV */
   if(spcStates&&Array.isArray(spcStates.features)){
@@ -3935,7 +3962,7 @@ function drawSpcMap(){
   const gp=spcProj(-89.093,30.367,W,H);
   h+='<circle cx="'+gp[0].toFixed(1)+'" cy="'+gp[1].toFixed(1)+'" r="20" fill="none" stroke="#f5b921" stroke-width="2" stroke-opacity=".55"/>';
   h+='<g transform="translate('+gp[0].toFixed(1)+','+gp[1].toFixed(1)+')"><path d="M0 -13 L3.8 -4.2 L13 -4 L5.8 2.2 L8.2 11.5 L0 6 L-8.2 11.5 L-5.8 2.2 L-13 -4 L-3.8 -4.2 Z" fill="#f5b921" stroke="#fff" stroke-width="1.5"/></g>';
-  h+='<text x="'+gp[0].toFixed(0)+'" y="'+(gp[1]-26).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="middle" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
+  h+='<text x="'+(gp[0]-30).toFixed(0)+'" y="'+(gp[1]-18).toFixed(0)+'" fill="#f5b921" font-size="17" font-weight="800" letter-spacing="1" text-anchor="end" stroke="#0b2447" stroke-width="4" paint-order="stroke">GULFPORT</text>';
   h+='</g>';
   svg.innerHTML=h;
 }
@@ -4323,7 +4350,7 @@ function ctlApplyState(st){
 let ctlLtTimer=null, ctlTicker=null;
 async function ctlWx(){
   if(Date.now()-ctlWxAt<600000) return; ctlWxAt=Date.now();
-  try{ const j=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.3674&longitude=-89.0928&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago',{cache:'no-store'})).json();
+  try{ const j=await omFetchJSON('https://api.open-meteo.com/v1/forecast?latitude=30.3674&longitude=-89.0928&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago',7000,{cache:'no-store'},9);
     $('ctl-weather').textContent='Gulfport '+Math.round(j.current.temperature_2m)+'\u00B0 '+(WMO[j.current.weather_code]||'');
   }catch(e){}
 }
@@ -4764,7 +4791,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-openings':()=>openingsOk, 'scene-tournaments':()=>tournamentsOk,
   'scene-boilwater':()=>boilwaterOk, 'scene-health':()=>healthOk, 'scene-downdetector':()=>ddOk, 'scene-church':()=>churchOk,
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
-  'scene-hourly':()=>hourlyOk && Date.now()-hourlyAt<2*36e5, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
+  'scene-hourly':()=>hourlyOk && Date.now()-hourlyAt<6*36e5, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
   'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
   'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-congress':()=>congressOk(),
@@ -4776,7 +4803,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-radar':()=>!!(RADAR_LOOPS.radarimg&&RADAR_LOOPS.radarimg.ok()),
   'scene-radarloop':()=>!!(RADAR_LOOPS.radarloopimg&&RADAR_LOOPS.radarloopimg.ok()),
   'scene-national':()=>!!(RADAR_LOOPS.natimg&&RADAR_LOOPS.natimg.ok()),
-  'scene-satellite':()=>satOkAt>0 && Date.now()-satOkAt<3*36e5,
+  'scene-satellite':()=>satOkAt>0 && Date.now()-satOkAt<90*60000,
   'scene-forecast':()=>forecastDataOk(),
   'scene-marine':()=>marineAt>0 && Date.now()-marineAt<6*36e5,
   'scene-fishing':()=>fishingAt>0 && Date.now()-fishingAt<12*36e5,
@@ -4787,6 +4814,25 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-lottery':()=>lotteryOk,
   /* Dec 11 nine scenes — gates set by their loaders (season/staleness/content) */
   'scene-launches':()=>launchesOk && lnchUpcoming().length>0, 'scene-iss':()=>issOk,
+  /* Dec 13 thin-scene gates: no ungated blank/stale scene airs.
+     Static designed scenes (beacon/countdown/connect/safety/
+     sponsor/sponsorcta/history) gate on their real content being
+     present/in-date; data scenes gate on their loader's data. */
+  'scene-happenings':()=>hapOk,
+  'scene-mardigras':()=>MG_PARADES.some(p=>p.date>=ccChicagoToday()),
+  'scene-poll':()=>pollOk,
+  'scene-beacon':()=>ccChicagoToday()<='2028-12-31',
+  'scene-history':()=>HISTORY.length>0,
+  'scene-countdown':()=>Date.now()<CD_TARGET,
+  'scene-traffic':()=>trafficOk,
+  'scene-cams':()=>camWallOk,
+  'scene-map':()=>!!window.maplibregl,
+  'scene-ships':()=>!!document.getElementById('scene-ships'),
+  'scene-trains':()=>!!(trData&&Array.isArray(trData.trains)&&trData.trains.length),
+  'scene-safety':()=>true,
+  'scene-connect':()=>true,
+  'scene-sponsor':()=>SPONSORS.length>0,
+  'scene-sponsorcta':()=>true,
   'scene-crawfish':()=>crawfishOk, 'scene-kingcake':()=>kingcakeOk,
   'scene-watertemp':()=>watertempOk, 'scene-drought':()=>droughtOk, 'scene-flu':()=>fluOk,
   'scene-quakespace':()=>quakespaceOk, 'scene-meetings':()=>meetingsOk && mtgUpcoming().length>0 };
@@ -4854,7 +4900,7 @@ async function loadWx(){
     /* 7s cap + r.ok check: an Open-Meteo 429 (or a hung socket) fails
        FAST instead of leaving the rail blank ~a minute; the rail NOW
        panel then falls back to NWS in loadCities() */
-    const j=await fetchJSONT(u,7000,{cache:'no-store',priority:'high'});
+    const j=await omFetchJSON(u,7000,{cache:'no-store'},1);
     if(!j||!j.current) throw new Error('bad wx payload');
     cacheSet('wx_gpt',j); apply(j);
   }catch(e){ /* cached paint (if any) stays; audit Dec 12: one transient
@@ -4892,11 +4938,13 @@ async function fetchHilo(station, back, fwd){
 }
 const fmtClock=d=>ctFmt(d); /* tides always Central (Dec 12) */
 async function loadMarine(){
+  const paintWaves=j=>{ const ft=j.current.wave_height*3.281; $('waveht').textContent=ft.toFixed(1)+' ft';
+    $('marinerows').innerHTML=`<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div><div class="mrrow"><span>Max waves today</span><span>${(j.daily.wave_height_max[0]*3.281).toFixed(1)} ft</span></div>`; };
+  { const c=cacheGet('marine',6*36e5); if(c) try{ paintWaves(c.v); }catch(e){} }
   try{
-    const u=`https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period&daily=wave_height_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=1&_=${Date.now()}`;
-    const j=await (await fetch(u)).json();
-    const ft=j.current.wave_height*3.281; $('waveht').textContent=ft.toFixed(1)+' ft';
-    $('marinerows').innerHTML=`<div class="mrrow"><span>Wave period</span><span>${j.current.wave_period.toFixed(0)} sec</span></div><div class="mrrow"><span>Max waves today</span><span>${(j.daily.wave_height_max[0]*3.281).toFixed(1)} ft</span></div>`;
+    const u=`https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period&daily=wave_height_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=1`;
+    const j=await omFetchJSON(u,7000,{cache:'no-store'},4);
+    cacheSet('marine',j); paintWaves(j);
   }catch(e){}
   try{
     const evs=await fetchHilo('8745557', 1, 2);
@@ -6147,7 +6195,9 @@ function renderEconomy(j){
   if(un.source) bits.push(un.source);
   if(gdp.source) bits.push(gdp.source);
   if(gas && gas.source) bits.push(gas.source);
-  $('econfoot').textContent='Sources: '+(bits.join(' · ')||'BLS · BEA · EIA')+' — figures as published by each agency.';
+  { const upd=j.updated?new Date(j.updated):null;
+    const stamp=(upd&&!isNaN(upd))?' · Updated '+upd.toLocaleDateString('en-US',{timeZone:CT_TZ,month:'short',day:'numeric',year:'numeric'}):'';
+    $('econfoot').textContent='Sources: '+(bits.join(' · ')||'BLS · BEA · EIA')+' — figures as published by each agency.'+stamp; }
   econItems=[];
   if(inf.yoy_pct!=null)
     econItems.push(`📈 INFLATION <b>${pct(inf.yoy_pct)}</b> vs a year ago (${escW(inf.period||'')}) — core ${pct(inf.core_yoy_pct)}, South ${pct(inf.south_yoy_pct)}${inf.yoy_pct_year_ago!=null?` · a year ago (${escW(shortMY(inf.year_ago_period||''))}): ${pct(inf.yoy_pct_year_ago)}`:''} · BLS CPI`);
@@ -6221,7 +6271,7 @@ function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } 
    WAS — the old toggle wrapped 1-2-1 inside a single visit, so page 1
    aired twice. The flip now only moves forward, and the timer clears
    itself once the last page is up.) */
-let hapTimer=null, hapPageIdx=0;
+let hapTimer=null, hapPageIdx=0, hapOk=false;
 function hapFlip(){ const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2||!p2.children.length) return;
   if(hapPageIdx>=1){ if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } return; }
   hapPageIdx=1;
@@ -6246,13 +6296,18 @@ async function loadCities(){
   if(!cityData.length){ const c=cacheGet('cities',6*36e5);
     if(c&&Array.isArray(c.v)&&c.v.length){ try{ apply(c.v);
       const nc=$('nowcond'); if(nc) nc.textContent+=' • updating…'; }catch(e){} } }
+  /* NWS-first rail (Dec 13): real KGPT obs paint NOW while the
+     Open-Meteo cities fetch waits its turn in the stagger queue —
+     a 429 can no longer leave the rail on dashes. */
+  if(!cityData.length){ try{ loadKgptObs(); }catch(e){}
+    try{ nwsRailFallback(); }catch(e){} }
   try{
     const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+
             '&longitude='+CITIES.map(c=>c.lon).join(',')+
             '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,dew_point_2m,pressure_msl'+
             '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset'+
             '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7';
-    const j=await fetchJSONT(u,7000,{cache:'no-store',priority:'high'});
+    const j=await omFetchJSON(u,7000,{cache:'no-store'},0);
     const arr=Array.isArray(j)?j:[j];
     if(!arr.some(r=>r&&r.current)) throw new Error('bad cities payload');
     cacheSet('cities',arr); apply(arr);
@@ -6884,6 +6939,24 @@ function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; }
    by the cam inventory pass: every URL verified hotlinkable with a
    plain GET; cameras that 404 at check time are skipped live). */
 let camWall=[], camPage=0, camSnapTimer=null, camHlsList=[], camWallActive=false;
+let camWallOk=false, trafficOk=false;
+/* Cams gate (Dec 13): probe a stride sample of snapshot URLs; the
+   wall airs only if at least one sampled camera answers. All fail
+   (MDOT down wholesale) = scene skips instead of 6 offline slates.
+   Re-probed every 10 min so recovery re-opens the gate. */
+function probeCams(){
+  if(!camWall.length){ camWallOk=false; return; }
+  const N=camWall.length, stride=Math.max(1,Math.floor(N/12));
+  const sample=[]; for(let i=0;i<N&&sample.length<12;i+=stride) sample.push(camWall[i]);
+  let done=0, ok=0;
+  sample.forEach(c=>{ const im=new Image(); let settled=false;
+    const fin=good=>{ if(settled) return; settled=true; if(good) ok++;
+      if(++done>=sample.length) camWallOk=ok>0; };
+    im.onload=()=>fin(true); im.onerror=()=>fin(false);
+    setTimeout(()=>fin(false),15000);
+    im.src=c.image_url+'&t='+Date.now(); });
+}
+setInterval(probeCams,600000);
 /* COAST-WIDE CAMERA ROTATION (Luke, Dec 9): both camera scenes share
    one persisted cursor (localStorage, so it survives OBS reloads).
    The wall page is STRIDE-SAMPLED across the full 182-camera
@@ -6897,6 +6970,7 @@ async function loadCamWall(){
   try{
     const j=await (await fetch('cams-inventory.json?t='+Date.now())).json();
     camWall=j.cams||[];
+    probeCams();
     camWallOffset=camCursorGet();
     if(!camWallActive) renderCamPage();
   }catch(e){}
@@ -6967,7 +7041,7 @@ function renderCamPage(){
   }, 2500);
 }
 function camCellOk(img){ const cell=img.parentElement; if(!cell) return;
-  cell.dataset.snapok='1';
+  camWallOk=true; cell.dataset.snapok='1';
   if(cell.dataset.mode==='off'){ cell.dataset.mode='snap';
     const b=cell.querySelector('.cammode'); if(b) b.textContent='SNAPSHOT'; } }
 function camCellError(img){
@@ -7007,6 +7081,18 @@ setInterval(loadFishingReport, 1800000); setInterval(loadSeasons, 1800000);
    ===================================================================== */
 const CAMS=[{"host":"streaminglym3.mdottraffic.com","stream":"051404.stream","title":"I-10 E at Canal Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051906.stream","title":"I-10 E at Cedar Lake Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051406.stream","title":"I-10 E at County Farm Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051006.stream","title":"I-10 E at Gautier Vancleave Rd"},{"host":"streaminglym2.mdottraffic.com","stream":"050408.stream","title":"I-10 E at Lamey Bridge Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050602.stream","title":"I-10 E at MM 49"},{"host":"streaminglym2.mdottraffic.com","stream":"050706.stream","title":"I-10 E at MM 53"},{"host":"streaminglym2.mdottraffic.com","stream":"050804.stream","title":"I-10 E at MM 56"},{"host":"streaminglym2.mdottraffic.com","stream":"050905.stream","title":"I-10 E at MM 59"},{"host":"streaminglym2.mdottraffic.com","stream":"050908.stream","title":"I-10 E at MM 60"},{"host":"streaminglym1.mdottraffic.com","stream":"052208.stream","title":"I-10 E at MM 72"},{"host":"streaminglym2.mdottraffic.com","stream":"050901.stream","title":"I-10 E at MS 57 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051704.stream","title":"I-10 E at MS 605"},{"host":"streaminglym2.mdottraffic.com","stream":"050605.stream","title":"I-10 E at MS 609"},{"host":"streaminglym1.mdottraffic.com","stream":"051202.stream","title":"I-10 E at Pascagoula River Bridge East"},{"host":"streaminglym1.mdottraffic.com","stream":"051105.stream","title":"I-10 E at Pascagoula River Bridge West PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052401.stream","title":"I-10 E at Welcome Center"},{"host":"streaminglym3.mdottraffic.com","stream":"051405.stream","title":"I-10 W at Canal Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"051905.stream","title":"I-10 W at Cedar Lake Rd"},{"host":"streaminglym2.mdottraffic.com","stream":"051005.stream","title":"I-10 W at Gautier Vancleave Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050508.stream","title":"I-10 W at MM 48"},{"host":"streaminglym2.mdottraffic.com","stream":"050506.stream","title":"I-10 W at MM 48 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050603.stream","title":"I-10 W at MM 49"},{"host":"streaminglym2.mdottraffic.com","stream":"050601.stream","title":"I-10 W at MM 49 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050701.stream","title":"I-10 W at MM 51"},{"host":"streaminglym2.mdottraffic.com","stream":"050607.stream","title":"I-10 W at MM 51 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050705.stream","title":"I-10 W at MM 53 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050805.stream","title":"I-10 W at MM 56"},{"host":"streaminglym2.mdottraffic.com","stream":"050803.stream","title":"I-10 W at MM 56 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050806.stream","title":"I-10 W at MM 57 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050904.stream","title":"I-10 W at MM 59 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"D6-0043.stream","title":"I-10 W at MM 60"},{"host":"streaminglym2.mdottraffic.com","stream":"050907.stream","title":"I-10 W at MM 60 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051003.stream","title":"I-10 W at MM 60.5"},{"host":"streaminglym1.mdottraffic.com","stream":"052301.stream","title":"I-10 W at MM 72"},{"host":"streaminglym1.mdottraffic.com","stream":"052207.stream","title":"I-10 W at MM 72 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050902.stream","title":"I-10 W at MS 57"},{"host":"streaminglym3.mdottraffic.com","stream":"051705.stream","title":"I-10 W at MS 605"},{"host":"streaminglym2.mdottraffic.com","stream":"050604.stream","title":"I-10 W at MS 609 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051203.stream","title":"I-10 W at MS 613 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051201.stream","title":"I-10 W at Pascagoula River Bridge East"},{"host":"streaminglym1.mdottraffic.com","stream":"051108.stream","title":"I-10 W at Pascagoula River Bridge East PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051106.stream","title":"I-10 W at Pascagoula River Bridge West"},{"host":"streaminglym1.mdottraffic.com","stream":"052402.stream","title":"I-10 W at Welcome Center"},{"host":"streaminglym1.mdottraffic.com","stream":"052308.stream","title":"I-10 W at Welcome Center PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052628.stream","title":"US 90 E at 14th St"},{"host":"streaminglym1.mdottraffic.com","stream":"052627.stream","title":"US 90 E at 14th St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052609.stream","title":"US 90 E at Arnold St"},{"host":"streaminglym3.mdottraffic.com","stream":"D6-0028.stream","title":"US 90 E at Bayview St"},{"host":"streaminglym3.mdottraffic.com","stream":"052612.stream","title":"US 90 E at Beach Blvd"},{"host":"streaminglym3.mdottraffic.com","stream":"050106.stream","title":"US 90 E at Beauvoir Rd PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052641.stream","title":"US 90 E at Chevron Dr"},{"host":"streaminglym1.mdottraffic.com","stream":"052632.stream","title":"US 90 E at Chicot Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"050107.stream","title":"US 90 E at Cleveland Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050201.stream","title":"US 90 E at Debuys Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052619.stream","title":"US 90 E at Dunbar Ave PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"052203.stream","title":"US 90 E at Gautier Vancleave Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050207.stream","title":"US 90 E at I-110"},{"host":"streaminglym3.mdottraffic.com","stream":"052608.stream","title":"US 90 E at MS 603"},{"host":"streaminglym3.mdottraffic.com","stream":"052008.stream","title":"US 90 E at MS 605 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052639.stream","title":"US 90 E at MS 63 NB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052636.stream","title":"US 90 E at MS 63 SB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052634.stream","title":"US 90 E at MS 63 SB Ramp PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052618.stream","title":"US 90 E at Main St (Bay St. Louis) PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052626.stream","title":"US 90 E at Market St"},{"host":"streaminglym3.mdottraffic.com","stream":"050203.stream","title":"US 90 E at Market St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050404.stream","title":"US 90 E at Porter Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050204.stream","title":"US 90 E at US 49 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050504.stream","title":"US 90 E at Veterans Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052614.stream","title":"US 90 E at Waveland Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052615.stream","title":"US 90 E to MS 603 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052633.stream","title":"US 90 E to MS 63 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052629.stream","title":"US 90 W at 14th St"},{"host":"streaminglym3.mdottraffic.com","stream":"052617.stream","title":"US 90 W at Arnold St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050205.stream","title":"US 90 W at Bayview St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052611.stream","title":"US 90 W at Beach Blvd"},{"host":"streaminglym1.mdottraffic.com","stream":"052640.stream","title":"US 90 W at Chevron Dr PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052631.stream","title":"US 90 W at Chicot Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050505.stream","title":"US 90 W at Courthouse Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050301.stream","title":"US 90 W at I-110"},{"host":"streaminglym3.mdottraffic.com","stream":"052607.stream","title":"US 90 W at MS 603"},{"host":"streaminglym1.mdottraffic.com","stream":"052638.stream","title":"US 90 W at MS 63 NB Ramp"},{"host":"streaminglym1.mdottraffic.com","stream":"052637.stream","title":"US 90 W at MS 63 NB Ramp PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052610.stream","title":"US 90 W at Main St (Bay St. Louis)"},{"host":"streaminglym2.mdottraffic.com","stream":"050405.stream","title":"US 90 W at Main St (Biloxi) PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052625.stream","title":"US 90 W at Market St"},{"host":"streaminglym1.mdottraffic.com","stream":"052622.stream","title":"US 90 W at Pascagoula River Bridge PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051508.stream","title":"US 90 W at Rodenburg Ave PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052606.stream","title":"US 90 W to Waveland Ave"},{"host":"streaminglym3.mdottraffic.com","stream":"051603.stream","title":"US 49 N at Dedeaux Rd"},{"host":"streaminglym3.mdottraffic.com","stream":"050304.stream","title":"US 49 N at MS 53 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052006.stream","title":"US 49 N at MS 67"},{"host":"streaminglym3.mdottraffic.com","stream":"050305.stream","title":"US 49 N at School Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"D6-0042.stream","title":"US 49 N at US 90 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051503.stream","title":"US 49 S at 28th St PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051605.stream","title":"US 49 S at Dedeaux Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052007.stream","title":"US 49 S at MS 67 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051402.stream","title":"I-110 N at Division St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051401.stream","title":"I-110 N at Rodriguez St PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050303.stream","title":"I-110 N at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050407.stream","title":"I-110 S at Popps Ferry Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052620.stream","title":"Beach Blvd S at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051008.stream","title":"Gautier Vancleave Rd N at I-10"},{"host":"streaminglym4.mdottraffic.com","stream":"052002.stream","title":"I-59 N of Weigh Station PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0026.stream","title":"I-59 S at MS 43S"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0025.stream","title":"I-59 S at MS 43S PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"052003.stream","title":"I-59 S of Weigh Station"},{"host":"streaminglym1.mdottraffic.com","stream":"051805.stream","title":"Jerry St. Pe Hwy N of MS 619"},{"host":"streaminglym1.mdottraffic.com","stream":"051806.stream","title":"Jerry St. Pe Hwy S of MS 619"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0010.stream","title":"MS 43 N at Highland Pkwy"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0023.stream","title":"MS 43 N at I-59 NB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0021.stream","title":"MS 43 N at I-59 NB Ramp PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0024.stream","title":"MS 43 N to I-59 PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0009.stream","title":"MS 43 S at Highland Pkwy"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0008.stream","title":"MS 43 S at Highland Pkwy PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0022.stream","title":"MS 43 S at I-59 NB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0020.stream","title":"MS 43 S at I-59 SB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0018.stream","title":"MS 43 S at I-59 SB Ramp PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0004.stream","title":"MS 43 S at US 11"},{"host":"streaminglym2.mdottraffic.com","stream":"052507.stream","title":"MS 57 N at US 90"},{"host":"streaminglym2.mdottraffic.com","stream":"052503.stream","title":"MS 57 N at US 90 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"050503.stream","title":"MS 57 N to I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052616.stream","title":"MS 603 N at US 90 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052621.stream","title":"MS 603 N to I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"050102.stream","title":"MS 603 S at I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"052613.stream","title":"MS 603 S to US 90"},{"host":"streaminglym3.mdottraffic.com","stream":"051706.stream","title":"MS 605 N at I-10 PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051707.stream","title":"MS 605 S at I-10 PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"052105.stream","title":"MS 609 N at I-10"},{"host":"streaminglym2.mdottraffic.com","stream":"052107.stream","title":"MS 609 S at I-10"},{"host":"streaminglym2.mdottraffic.com","stream":"052605.stream","title":"MS 609 S at Ponce De Leon PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052646.stream","title":"MS 611 N to US 90 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052647.stream","title":"MS 611 S to Old Mobile Ave"},{"host":"streaminglym1.mdottraffic.com","stream":"051204.stream","title":"MS 613 N at I-10"},{"host":"streaminglym1.mdottraffic.com","stream":"051501.stream","title":"MS 613 S at I-10"},{"host":"streaminglym1.mdottraffic.com","stream":"051804.stream","title":"MS 619 S of Jerry St. Pe Hwy PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052642.stream","title":"MS 63 N at Frederick St PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052645.stream","title":"MS 63 N at Grierson St"},{"host":"streaminglym1.mdottraffic.com","stream":"052508.stream","title":"MS 63 N to I-10 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052643.stream","title":"MS 63 S at Frederick St"},{"host":"streaminglym1.mdottraffic.com","stream":"052644.stream","title":"MS 63 S at Grierson St PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"051206.stream","title":"MS 63 S at I-10 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052601.stream","title":"MS 63 S at Old Saracennia Rd PTZ"},{"host":"streaminglym3.mdottraffic.com","stream":"051601.stream","title":"MS 67 N at Lickskillet Rd PTZ"},{"host":"streaminglym2.mdottraffic.com","stream":"051602.stream","title":"MS 67 S at Lickskillet Rd"},{"host":"streaminglym1.mdottraffic.com","stream":"052649.stream","title":"Market St N at Ingalls Ave PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052623.stream","title":"Market St N at US 90 PTZ"},{"host":"streaminglym1.mdottraffic.com","stream":"052624.stream","title":"Market St S at US 90"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0019.stream","title":"Memorial Blvd W at I-59 SB Ramp"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0012.stream","title":"US 11 N at 2nd St"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0016.stream","title":"US 11 N at Memorial Blvd"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0013.stream","title":"US 11 S at 2nd St"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0011.stream","title":"US 11 S at 2nd St PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0014.stream","title":"US 11 S at Bruce St PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0006.stream","title":"US 11 S at Highland Pkwy PTZ"},{"host":"streaminghat3.mdottraffic.com","stream":"D6-0007.stream","title":"US 11 S at Lakeshore Dr PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0003.stream","title":"US 11 S at MS 43"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0001.stream","title":"US 11 S at MS 43 PTZ"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0017.stream","title":"US 11 S at Memorial Blvd"},{"host":"streaminglym4.mdottraffic.com","stream":"D6-0015.stream","title":"US 11 S at Memorial Blvd PTZ"}];
 let camNext=0, camHls=null, camDwell=null, camWatch=null, camFails=0, camActive=false, camGen=0;
+/* Traffic gate (Dec 13): sample 8 playlists; all fail = skip scene.
+   Any playing camera also proves the gate (onPlaying below). */
+function probeTraffic(){
+  if(!CAMS.length){ trafficOk=false; return; }
+  const stride=Math.max(1,Math.floor(CAMS.length/8)); const sample=[];
+  for(let i=0;i<CAMS.length&&sample.length<8;i+=stride) sample.push(CAMS[i]);
+  let done=0, ok=0;
+  sample.forEach(c=>{ fetchT('https://'+c.host+'/rtplive/'+c.stream+'/playlist.m3u8',12000,{cache:'no-store'})
+    .then(r=>{ if(r.ok) ok++; }).catch(()=>{})
+    .finally(()=>{ if(++done>=sample.length) trafficOk=ok>0; }); });
+}
+setTimeout(probeTraffic,4000); setInterval(probeTraffic,600000);
 const camEsc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function camStatus(txt, live){ const el=$('camstatus'); el.textContent=txt;
   el.classList.toggle('connecting', !live); }
@@ -7020,7 +7106,8 @@ function camTeardown(){
 function camFail(gen){
   if(!camActive || gen!==camGen) return;
   camFails++;
-  if(camFails>=CAMS.length){ camStatus('CAMERAS OFFLINE', false); camTeardown(); return; }
+  { const sl=$('camoffslate'); if(sl) sl.style.display='flex'; }
+  if(camFails>=CAMS.length){ camStatus('CAMERAS OFFLINE', false); trafficOk=false; camTeardown(); return; }
   camStatus('CAMERA OFFLINE — SKIPPING…', false);
   const g=camGen;
   setTimeout(()=>{ if(camActive && g===camGen) showCam(); }, 600);
@@ -7032,13 +7119,14 @@ function showCam(){
   const i=camNext % CAMS.length; camNext++;
   const c=CAMS[i];
   camCursorSet(camNext);
+  { const sl=$('camoffslate'); if(sl) sl.style.display='none'; }
   $('camname').textContent=String(c.title||'').replace(/\s+PTZ\b/gi,'').replace(/\bMM\s*(\d+)/gi,'Mile $1');
   $('camcount').textContent='CAM '+(i+1)+' OF '+CAMS.length;
   camStatus('CONNECTING…', false);
   const v=$('camvideo');
   const url='https://'+c.host+'/rtplive/'+c.stream+'/playlist.m3u8';
   let started=false;
-  const onPlaying=()=>{ if(started || gen!==camGen) return; started=true; camFails=0;
+  const onPlaying=()=>{ if(started || gen!==camGen) return; started=true; camFails=0; trafficOk=true;
     if(camWatch){ clearTimeout(camWatch); camWatch=null; }
     camStatus('● LIVE — MDOT', true);
     camDwell=setTimeout(()=>{ if(camActive && gen===camGen) showCam(); }, 10000); };
@@ -7751,7 +7839,9 @@ async function loadFishing(){
     `<div class="mrrow"><span>Minor feeding</span><span>${s.minor2}</span></div>`+
     `<div style="font-size:19px;color:#9fc2e8;margin-top:10px">Best fishing times — solunar estimate</div>`;
   try{
-    const j=await (await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period,sea_surface_temperature&timezone=America%2FChicago')).json();
+    let j=null; { const c=cacheGet('fishmarine',6*36e5); if(c) j=c.v; }
+    try{ const fresh=await omFetchJSON('https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period,sea_surface_temperature&timezone=America%2FChicago',7000,{cache:'no-store'},6);
+      j=fresh; cacheSet('fishmarine',j); }catch(e){ if(!j) throw e; }
     $('watertemp').textContent=Math.round(j.current.sea_surface_temperature*9/5+32)+'°F';
     const ft=j.current.wave_height*3.281;
     const surf= ft<0.7?'Calm — glassy to a light ripple' : ft<1.5?'Light chop — small surf' : ft<2.5?'Moderate surf — choppy' : ft<4?'Rough surf — whitecaps likely' : 'Heavy surf — use caution';
@@ -7782,11 +7872,28 @@ function eventUseful(e){
   const t=ccChicagoToday();
   if(e.date<t) return false;
   if(e.date>t) return true;
-  const m=clockMin(e.time); if(m==null) return true; /* all-day / unstated stays */
   const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
-  return m >= (now.getHours()*60+now.getMinutes())-60; /* finished today is not "happening" */
+  const nowMin=now.getHours()*60+now.getMinutes();
+  const m=clockMin(e.time);
+  if(m==null) return nowMin<1260; /* all-day today rests after 9 PM */
+  if(m>=1410) return nowMin<1260; /* 11:55 PM placeholder never leads late night */
+  return m >= nowMin-60; /* finished today is not "happening" */
 }
-function eventSort(a,b){ return a.date<b.date?-1:a.date>b.date?1:((clockMin(a.time)??9999)-(clockMin(b.time)??9999)); }
+/* Sort key (Dec 13): all-day (no time) sorts before timed events;
+   a >=11:30 PM 'start' is a placeholder/end-time in the source data
+   (e.g. 11:55 PM) and sorts AFTER the day's real events instead of
+   leading Happenings at 11:51 PM. */
+function eventSortMin(e){ const m=clockMin(e.time); if(m==null) return -1;
+  return m>=1410 ? 2000+m : m; }
+function eventSort(a,b){ return a.date<b.date?-1:a.date>b.date?1:(eventSortMin(a)-eventSortMin(b)); }
+/* Coliseum double-list dedupe (Dec 13): same date + same normalized
+   title (venue-name variants collapse) keeps the first row only. */
+function eventDedupe(evs){ const seen=new Set(), out=[];
+  for(const e of evs){ const key=e.date+'|'+String(e.title||'').toLowerCase()
+      .replace(/mississippi coast coliseum( and convention center)?/g,'coliseum')
+      .replace(/[^a-z0-9]+/g,' ').trim();
+    if(seen.has(key)) continue; seen.add(key); out.push(e); }
+  return out; }
 /* Dec 10, 2026: events.json now merges city + venue calendars with
    Facebook (150+ events), so "7 soonest" meant this morning only.
    Round-robin across the next five days instead, one card per
@@ -7814,16 +7921,17 @@ async function loadHappenings(){
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=eventPick((Array.isArray(ej)?ej:(ej&&Array.isArray(ej.events)?ej.events:[])).filter(eventUseful).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
+    evs=eventPick(eventDedupe((Array.isArray(ej)?ej:(ej&&Array.isArray(ej.events)?ej.events:[])).filter(eventUseful)).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
   /* cards are built as a pool, then split across two crossfading
      pages with breathing room (Luke, Dec 9): events spread over
      both pages; the cruise card is spliced mid-pool and the lights
      + submit cards land late, so the specials distribute between
      the pages instead of stacking into one */
+  hapOk=evs.length>0;
   const cards=[], cardDates=[];
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
     cardDates.push(e.date);
-    cards.push(`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(cleanLoc(e.location||''))}</div></div></div>`); }); }
+    cards.push(`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'All day')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(cleanLoc(e.location||''))}</div></div></div>`); }); }
   else { cards.push(`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`); }
   try{ const cj=await (await fetch('cruise.json?t='+Date.now())).json();
     const tIso2=ccChicagoToday();
@@ -8969,6 +9077,9 @@ const HISTORY=[
  { m:9, d:16, y:2004, n:"Hurricane Ivan", f:"Category 3 Ivan came ashore near Gulf Shores, Alabama on September 16, 2004, battering the Alabama coast and pushing storm surge west into Mississippi." },
  { m:9, d:16, y:2020, n:"Hurricane Sally", f:"Slow-moving Sally crawled ashore near Gulf Shores, Alabama on September 16, 2020, drenching the Alabama–Mississippi coast with flooding rains." },
  { m:10, d:8, y:2017, n:"Hurricane Nate", f:"Nate came ashore near Biloxi on October 8, 2017 after a first landfall at the mouth of the Mississippi River, bringing surge and heavy rain to the Coast." },
+ { m:12, d:31, y:1963, n:"New Year's Eve Snow 1963", f:"A rare Gulf Coast snowstorm on December 31, 1963 left about seven inches at Gulfport-Biloxi — the Coast's snowiest day on record until the January 2025 storm tied it." },
+ { m:1, d:21, y:2025, n:"The January 2025 Snowstorm", f:"On January 21, 2025 a historic snowstorm buried the Mississippi Gulf Coast: seven inches at Gulfport-Biloxi International Airport tied the all-time record, with nine inches reported in Ocean Springs." },
+ { m:2, d:12, y:1899, n:"The Great Blizzard of 1899", f:"The Great Blizzard of February 1899 drove Gulfport to 1 degree on February 12 — still the coldest temperature in the Coast's official record, kept since 1893." },
  { m:10, d:10, y:2018, n:"Hurricane Michael", f:"Category 5 Michael devastated the Florida Panhandle near Mexico Beach on October 10, 2018; the Mississippi Coast caught its outer rain bands." }
 ];
 function renderHistory(){
@@ -9356,8 +9467,14 @@ function pollPick(data, now){
   const ms=(data && data.rotation_ms) || 172800000;
   return { entry:qs[Math.floor((now || Date.now())/ms) % qs.length], votable:qs.length };
 }
+let pollOk=false;
 function renderPollQuestion(){
   const pick=pollPick(POLL_DATA) || pollPick(POLL_FALLBACK);
+  /* Dec 13: the only votable question is the snowball stand — it
+     rests Dec-Feb instead of airing mid-winter; a winter Strawpoll
+     id in poll.json re-opens the scene automatically */
+  { const mo=+ctParts(new Date()).month;
+    pollOk=!!pick && !(pick.votable===1 && /snowball/i.test(pick.entry.question) && (mo===12||mo<=2)); }
   if(!pick) return;
   const pq=$('pollq'); if(pq) pq.textContent=pick.entry.question;
   const ph=$('phoneq'); if(ph) ph.textContent=pick.entry.question;
@@ -11141,10 +11258,7 @@ function hourlyHourLabel(iso){
   const h=parseInt(iso.slice(11,13),10), ap=h>=12?'PM':'AM';
   return (h%12||12)+' '+ap;
 }
-async function loadHourly(){
-  try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,weather_code,precipitation_probability,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,precipitation&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=2`;
-    const j=await (await fetch(u, {cache:'no-store'})).json();
+function renderHourly(j){
     const H=j && j.hourly;
     if(!H || !Array.isArray(H.time) || !H.time.length || !Array.isArray(H.temperature_2m)) throw new Error('no hourly data');
     /* current hour in America/Chicago (the forecast's own timezone),
@@ -11237,9 +11351,17 @@ async function loadHourly(){
       : 'Hourly forecast for Gulfport, Mississippi • Wind in mph • Updates every 10 minutes';
     hourlyRendered=true;
     hourlyOk=true; hourlyAt=Date.now();
+}
+async function loadHourly(){
+  /* cache-first (Dec 13): last good hourly board paints at boot; a
+     boot 429 no longer gates the scene while retries run */
+  if(!hourlyRendered){ const c=cacheGet('hourly',6*36e5);
+    if(c) try{ renderHourly(c.v); hourlyAt=c.at; }catch(e){} }
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,weather_code,precipitation_probability,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,precipitation&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=2`;
+    const j=await omFetchJSON(u,7000,{cache:'no-store'},2);
+    renderHourly(j); cacheSet('hourly',j);
   }catch(e){
-    /* failure: if a good render exists it stays on screen and the gate
-       stays open; hourlyOk is only false when nothing has ever rendered */
     if(!hourlyRendered){ hourlyOk=false;
       if((loadHourly._r=(loadHourly._r||0)+1)<=12) setTimeout(loadHourly, 45000); }
   }
@@ -11309,7 +11431,13 @@ async function loadBlood(){
       return `<div class="bldrow" style="--i:${x%4}"><div class="bldmain"><div class="bldloc">${escW(d.location)}</div><div class="bldwhen">${when}</div><div class="bldorg">${orgLine}</div></div></div>`;
     };
     if($('scene-blood').classList.contains('on') && $('bldpages').children.length) return; /* mid-visit reload applies next visit, count included */
-    const bPages=packPagesMeasured($('bldpages'), ds.map(row), 4, 14);
+    let bPages=packPagesMeasured($('bldpages'), ds.map(row), 4, 14);
+    /* cap 4 pages (Dec 13): remainder is counted honestly, not aired
+       as a 60s+ page marathon */
+    if(bPages.length>4){ const shown=bPages.slice(0,4).reduce((a,p)=>a+p.length,0);
+      bPages=bPages.slice(0,4);
+      const bf=$('bldfoot');
+      if(bf) bf.textContent='+'+(ds.length-shown)+' more drives in the next 14 days — appointments & details at redcrossblood.org and lifesouth.org'; }
     bloodPageCount=bPages.length;
     $('bldpages').innerHTML=bPages.map((p,x)=>`<div class="bldpage${x===0?' on':''}">${p.join('')}</div>`).join('');
     bloodPageIdx=0; bloodRenderPage();
@@ -11394,9 +11522,12 @@ async function loadObits(){
       /* measured packing, cap 3: fewer per page rather than ever
          truncating a service line, and the count adapts to the font
          the TV actually renders with */
-      const pages=packPagesMeasured($('obtpages'), es.map(row), 3, 14);
+      let pages=packPagesMeasured($('obtpages'), es.map(row), 3, 14);
+      let obtMore=0;
+      if(pages.length>4){ const shown=pages.slice(0,4).reduce((a,p)=>a+p.length,0);
+        obtMore=es.length-shown; pages=pages.slice(0,4); }
       obtPageCount=pages.length;
-      { const of=$('obtfoot'); if(of) of.textContent=es.length+' Coast neighbors remembered this week \u2014 as published by Bradford-O\u2019Keefe, Riemann Family and Edmond Fahey funeral homes; full obituaries & guest books there'; }
+      { const of=$('obtfoot'); if(of) of.textContent=(obtMore?('+'+obtMore+' more — '):'')+es.length+' Coast neighbors remembered this week \u2014 as published by Bradford-O\u2019Keefe, Riemann Family and Edmond Fahey funeral homes; full obituaries & guest books there'; }
       $('obtpages').innerHTML=pages.map((p,i)=>`<div class="obtpage${i===0?' on':''}">${p.join('')}</div>`).join('');
       obtPageIdx=0; obtRenderPage();
       /* flip timer is enter-based (obtEnter) — no global timer here */
@@ -11466,6 +11597,9 @@ async function loadMarkets(){
       };
       if($('scene-markets').classList.contains('on') && $('mktpage1').children.length) return;
       const half=Math.ceil(sorted.length/2);
+      { const mf=$('mktfoot');
+        if(mf) mf.textContent='Days & hours from each market and city — schedules can change, check before you go'
+          +(j.generated?' · Verified '+new Date(j.generated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''); }
       $('mktpage1').innerHTML=sorted.slice(0,half).map(row).join('');
       $('mktpage2').innerHTML=sorted.slice(half).map((m,x)=>row(m,x+half)).join('');
       mktPageIdx=0; mktRenderPage(); /* timer belongs to marketsEnter only */
@@ -11703,6 +11837,7 @@ async function loadWeekend(){
     const evs=(Array.isArray(ej)?ej:(ej&&ej.events)||[])
       .filter(e=>e && e.date>=wk.todayIso && e.date<=wk.sunIso && eventUseful(e))
       .sort(eventSort);
+    evs.splice(0,evs.length,...eventDedupe(evs));
     if(evs.length){
       eventsRendered=true;
       const shown=[]; { const byDay={}; evs.forEach(e=>{ (byDay[e.date]=byDay[e.date]||[]).push(e); });
@@ -11719,10 +11854,12 @@ async function loadWeekend(){
   }catch(e){}
   try{
     let D=(typeof GPT_DAILY!=='undefined' && GPT_DAILY && Array.isArray(GPT_DAILY.time) && GPT_DAILY.time.includes(days[0].iso)) ? GPT_DAILY : null;
+    if(!D){ const c=cacheGet('wx_gpt',6*36e5);
+      if(c&&c.v&&c.v.daily&&Array.isArray(c.v.daily.time)&&c.v.daily.time.includes(days[0].iso)) D=c.v.daily; }
     if(!D){
       const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
-      const j=await fetchJSONT(u,7000,{cache:'no-store'});
-      D=j.daily;
+      const j=await omFetchJSON(u,7000,{cache:'no-store'},3);
+      D=j.daily; cacheSet('wx_gpt',j);
     }
     if(D && Array.isArray(D.time)){
       const blocks=[];
@@ -12535,6 +12672,19 @@ setInterval(()=>{
    behind Congress/gov live-lock, severe warning, rundown, camera;
    dropped if still blocked 15 min past the hour. */
 let openingPendingHour='';
+/* Clock skew (Dec 13): OBS box clock vs server time via the Date
+   header of a same-origin HEAD; openingTick uses corrected time. */
+let serverSkewMs=0;
+async function syncServerClock(){
+  try{ const t0=Date.now();
+    const r=await fetch(location.pathname+'?clock='+t0,{method:'HEAD',cache:'no-store'});
+    const dh=r.headers.get('date'); if(!dh) return;
+    const server=Date.parse(dh); if(!isFinite(server)) return;
+    serverSkewMs=server+Math.round((Date.now()-t0)/2)-Date.now();
+  }catch(e){}
+}
+syncServerClock(); setInterval(syncServerClock,3600000);
+function serverNow(){ return new Date(Date.now()+serverSkewMs); }
 function openingParts(d){
   try{ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d||new Date());
     const o={}; parts.forEach(x=>o[x.type]=x.value); return o;
@@ -12542,7 +12692,7 @@ function openingParts(d){
 }
 function openingTick(fakeDate){
   if(PREVIEW&&!fakeDate) return 'preview';
-  const o=openingParts(fakeDate);
+  const o=openingParts(fakeDate||serverNow());
   const hourKey=o.year+'-'+o.month+'-'+o.day+'-'+o.hour;
   let done=''; try{ done=localStorage.getItem('cc24_opening_hour')||''; }catch(e){}
   if(done===hourKey){ openingPendingHour=''; return 'done'; }
@@ -12566,22 +12716,22 @@ window.__openingTick=openingTick;
 setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 
 </script>
-<script src="channel-overlays.js"></script>
-<script src="channel-rundown.js"></script>
+<script src="channel-overlays.js?v=20261213a"></script>
+<script src="channel-rundown.js?v=20261213a"></script>
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
 <script src="relay-channel.js?v=20261212-relay1"></script>
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
-<script src="channel-proof.js"></script>
-<script src="channel-shoutout.js"></script>
-<script src="ticker-lt-templates.js"></script>
-<script src="ticker-lt-channel.js"></script>
-<script src="graphics-shared.js"></script>
-<script src="graphics-channel.js"></script>
-<script src="channel-heartbeat.js"></script>
+<script src="channel-proof.js?v=20261213a"></script>
+<script src="channel-shoutout.js?v=20261213a"></script>
+<script src="ticker-lt-templates.js?v=20261213a"></script>
+<script src="ticker-lt-channel.js?v=20261213a"></script>
+<script src="graphics-shared.js?v=20261213a"></script>
+<script src="graphics-channel.js?v=20261213a"></script>
+<script src="channel-heartbeat.js?v=20261213a"></script>
 <script>try{window.__presence=CoastBeaconPresence.start();}catch(e){}</script>
-<script src="channel-ads.js"></script>
-<script src="channel-ships.js"></script>
+<script src="channel-ads.js?v=20261213a"></script>
+<script src="channel-ships.js?v=20261213a"></script>
 </body>
 </html>
