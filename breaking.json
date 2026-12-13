@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T18:16:39.666804+00:00",
+ "updated": "2026-12-13T18:47:59.971938+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,16 +39,6 @@
   }
  },
  "items": [
-  {
-   "title": "Suspect turns himself in after fatal parking lot shooting",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-13T17:09:07+00:00",
-   "summary": "UPDATE: JACKSON, Miss. (WJTV) - Police have identified the victim as Joseph Davis and the suspect as Corleon Jones in Saturday evening's fatal shooting around 6:07 p.m. in the 1000 block of East County Line Road. According to investigators, Davis and Jones had a verbal altercatio",
-   "url": "https://www.wjtv.com/news/local-news/one-dead-after-being-shot-over-seven-times-during-family-reunion-dispute/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Mom of U.S. soldier killed in Iran war: \"I just want them to be honest with me about what happened\"",
    "source": "CBS News",
@@ -60,13 +50,13 @@
    "marked": false
   },
   {
-   "title": "Milwaukee Islamic center comes together after targeted shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T16:50:54+00:00",
-   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
-   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
-   "breaking": true,
+   "title": "WLOX and Red Cross hold Annual Year End Blood Drive",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T18:16:34+00:00",
+   "summary": "The drive will begin Thursday, Dec. 17, at Central Bible Church in Hancock County.",
+   "url": "https://www.wlox.com/2026/12/13/wlox-red-cross-hold-annual-year-end-blood-drive/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -86,6 +76,16 @@
    "published": "2026-12-13T18:00:23+00:00",
    "summary": "MOSS POINT, Miss. (WXXV)- The City of Moss Point is seeking public feedback regarding a proposal for a storm shelter. The city is considering applying for up to $2.5 million from the Mississippi Development Authority\u2019s Safety First Mitigation program to build a dual use community",
    "url": "https://www.wxxv25.com/city-of-moss-point-holding-public-hearing-on-storm-shelter-proposal/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Suspect turns himself in after fatal parking lot shooting",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-13T17:09:07+00:00",
+   "summary": "UPDATE: JACKSON, Miss. (WJTV) - Police have identified Joseph Davis as the victim and Corleon Jones as the suspect in Saturday evening\u2019s fatal shooting outside Kids Korner JXN. According to investigators, Davis and Jones had a verbal altercation during a large family gathering, D",
+   "url": "https://www.wjtv.com/news/local-news/one-dead-after-being-shot-over-seven-times-during-family-reunion-dispute/",
    "breaking": false,
    "marked": false
   },
@@ -200,6 +200,46 @@
    "marked": false
   },
   {
+   "title": "Face the Nation: Crenshaw, Kashkari",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T18:45:36+00:00",
+   "summary": "Missed the second half of the show? Rep. Dan Crenshaw and Minneapolis Fed President and CEO Neel Kashkari join Margaret Brennan.",
+   "url": "https://www.cbsnews.com/video/face-the-nation-crenshaw-kashkari/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Himes says Democrats will subpoena Rubio for memo on Jensen Huang",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T18:40:48+00:00",
+   "summary": "Democratic Rep. Jim Himes of Connecticut, the top Democrat on the House Intelligence Committee, said that the panel will seek a memo from Secretary of State Marco Rubio.",
+   "url": "https://www.cbsnews.com/news/jim-himes-marco-rubio-subpoena-jensen-huang-memo/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "CDC says 8,000 cases of measles have been reported in the U.S. in 2026",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T18:39:04+00:00",
+   "summary": "The Centers for Disease Control said Friday that there have been 8,000 confirmed cases of measles in 2026, the most since 1991. The World Health Organization declared measles eliminated in the U.S. in 2000, but the U.S. lost that designation in November amid a sustained caseload ",
+   "url": "https://www.cbsnews.com/video/cdc-says-8000-cases-of-measles-have-been-reported-in-the-us-in-2026/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "At least 14 dead, more than 1,700 injured in blasts at explosives factory",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T18:38:07+00:00",
+   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
+   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Gold Star family wants answers on Iran attack that hit strategic U.S. position",
    "source": "CBS News",
    "scope": "national",
@@ -310,6 +350,16 @@
    "marked": false
   },
   {
+   "title": "Milwaukee Islamic center comes together after targeted shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T16:50:54+00:00",
+   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
+   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Lee Majors, star of \"The Six Million Dollar Man,\" dies at 87",
    "source": "CBS News",
    "scope": "national",
@@ -386,56 +436,6 @@
    "published": "2026-12-13T15:13:00+00:00",
    "summary": "For the gadget lovers on your holiday list, David Pogue has returned with his annual tech tips!",
    "url": "https://www.cbsnews.com/news/2026-holiday-gift-ideas-from-techno-claus/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jessica Lange on being \"haunted\" by the complicated women she plays",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T15:09:48+00:00",
-   "summary": "The two-time Oscar-winner, who stars in a new film of Eugene O'Neill's masterpiece, \"Long Day's Journey Into Night,\" has thrived playing complicated women throughout her career.",
-   "url": "https://www.cbsnews.com/news/jessica-lange-on-being-haunted-by-the-complicated-women-she-plays/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Extended interview: Jessica Lange",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T15:08:19+00:00",
-   "summary": "In this web exclusive, two-time Academy Award-winner Jessica Lange talks with correspondent Anthony Mason about the difficulties of completing production of the new film of Eugene O'Neill's \"Long Day's Journey Into Night,\" and returning to the character of Mary Tyrone. She also d",
-   "url": "https://www.cbsnews.com/video/extended-interview-jessica-lange/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jessica Lange on \"Long Day's Journey Into Night\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T15:06:09+00:00",
-   "summary": "Jessica Lange, who stars in a new film of Eugene O'Neill's masterpiece, \"Long Day's Journey Into Night,\" has thrived playing complicated women throughout her career. The two-time Academy Award-winner talks with correspondent Anthony Mason about why she loved entering the world of",
-   "url": "https://www.cbsnews.com/video/jessica-lange-on-long-days-journey-into-night/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "DUI driver thanks Ohio state trooper who arrested her",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T14:58:04+00:00",
-   "summary": "December 5, 2015, was the worst night for Kim Slavens, when she was stopped by Sgt. Brett Lee, an Ohio State Highway Patrol trooper, and arrested for driving under the influence. But Slavens says it turned out to be the best night, for the arrest catapulted her towards sobriety. ",
-   "url": "https://www.cbsnews.com/video/dui-driver-thanks-ohio-state-trooper-who-arrested-her/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pope announces 7 new cardinals, including the archbishop of New York",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T14:53:19+00:00",
-   "summary": "The seven new cardinals include Ronald Hicks, the archbishop of New York City.",
-   "url": "https://www.cbsnews.com/news/pope-leo-xiv-announces-7-new-cardinals-including-american/",
    "breaking": false,
    "marked": false
   }
