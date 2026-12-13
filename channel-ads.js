@@ -86,7 +86,7 @@
     if (!doc) return null;
     var qs = ''; try { qs = global.location.search || ''; } catch (e) {}
     var framed = false; try { framed = global.top !== global.self; } catch (e) { framed = true; }
-    if ((/[?&]preview=/.test(qs) || framed) && !opts.force)
+    if ((/[?&]preview=/.test(qs) || (framed && !/[?&]backup=/.test(qs))) && !opts.force) /* backup.html OBS iframe IS program */
       return { disabled: 'preview-or-iframe' };
     var lastAdAt = 0, showing = false;
 

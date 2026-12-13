@@ -87,16 +87,16 @@
   #raddry { position:absolute; top:96px; left:50%; transform:translateX(-50%); z-index:6; display:none; font-size:24px; font-weight:800; letter-spacing:3px; color:#eaf4ff; background:rgba(4,12,24,.78); border:1.5px solid rgba(245,185,33,.65); border-radius:999px; padding:10px 26px; pointer-events:none; white-space:nowrap; }
   #fcvalid .fvrow { display:flex; align-items:baseline; gap:16px; }
   #fcvalidlab { font-size:30px; font-weight:800; letter-spacing:2px; color:#f5b921; }
-  #fccyc { font-size:17px; letter-spacing:1px; color:#9fc2e8; }
-  #fcvalidfull { font-size:19px; color:#fff; margin-top:2px; }
+  #fccyc { font-size:19px; letter-spacing:1px; color:#9fc2e8; }
+  #fcvalidfull { font-size:22px; color:#fff; margin-top:2px; }
   #fcbar { height:6px; background:rgba(255,255,255,.15); border-radius:3px; margin-top:9px; }
   #fcfill { height:100%; width:0%; background:#f5b921; border-radius:3px; transition:width .3s linear; }
   #fctl { display:flex; gap:3px; margin-top:10px; }
   #fctl .fct { flex:1; text-align:center; min-width:0; }
-  #fctl .fct .tick { height:8px; background:rgba(255,255,255,.22); border-radius:2px; }
+  #fctl .fct .tick { height:11px; background:rgba(255,255,255,.22); border-radius:2px; }
   #fctl .fct.past .tick { background:rgba(245,185,33,.55); }
   #fctl .fct.on .tick { background:#f5b921; height:12px; margin-top:-2px; box-shadow:0 0 8px rgba(245,185,33,.8); }
-  #fctl .fct .hlab { font-size:13px; letter-spacing:1px; color:#9fc2e8; margin-top:3px; white-space:nowrap; }
+  #fctl .fct .hlab { font-size:17px;font-weight:700; letter-spacing:1px; color:#9fc2e8; margin-top:3px; white-space:nowrap; }
   #fctl .fct.on .hlab { color:#f5b921; font-weight:800; }
   /* (regional radar uses the same .rbase/.rframe/.rref stack as the
      local scene — its bbox spans the whole South) */
@@ -1524,7 +1524,7 @@
   #scene-weekend .wknd-hilo { display:flex; gap:22px; margin-top:8px; font-size:24px; color:#9fc2e8; }
   #scene-weekend .wknd-hilo b { color:#fff; font-size:30px; }
   #scene-weekend .wknd-rain { font-size:22px; color:#7fd0ff; margin-top:5px; }
-  #scene-weekend .wknd-trow { display:flex; justify-content:space-between; align-items:baseline; font-size:25px; padding:8px 0 2px; color:#cfe2f5; }
+  #scene-weekend .wknd-trow { display:flex; justify-content:space-between; gap:12px; align-items:baseline; font-size:23px; padding:8px 0 2px; color:#cfe2f5; }
   #scene-weekend .wknd-trow span:last-child { font-weight:700; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap; }
   #scene-weekend .wknd-trow .wknd-thi { color:#4ade80; }
   #scene-weekend .wknd-trow .wknd-tlo { color:#7fd0ff; }
@@ -2392,6 +2392,64 @@
   body.trans-fade .scene{transition:opacity 1s ease}
   body.trans-slide .scene{transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.3,1);transform:translateX(90px)}
   body.trans-slide .scene.on{transform:none}
+
+  /* ===== r4 dead-space fills (Dec 12): larger type, real-data cards,
+     designed empty states — bottom halves no longer sit blank ===== */
+  .lotpend { font-size:30px; font-weight:800; letter-spacing:1px; color:#f5b921; padding:16px 4px 8px; line-height:1.25; }
+  .skycol { display:flex; flex-direction:column; }
+  .skybig { font-size:72px; }
+  .skyrow { font-size:29px; padding:15px 0; }
+  .skycount { margin-top:auto; background:rgba(245,185,33,.10); border:1px solid rgba(245,185,33,.45); border-radius:14px; padding:18px 22px; font-size:27px; color:#eaf2fb; line-height:1.4; }
+  .skycount b { color:#f5b921; font-size:44px; }
+  .kpbar { position:relative; height:22px; border-radius:11px; margin:16px 0 8px;
+           background:linear-gradient(90deg,#4ade80 0%,#a3e635 33%,#facc15 55%,#fb923c 72%,#f87171 100%); }
+  .kpbar .kpmark { position:absolute; top:-7px; width:6px; height:36px; background:#fff; border-radius:3px; box-shadow:0 0 10px rgba(0,0,0,.7); }
+  .kpbar .kpaur { position:absolute; top:-4px; width:3px; height:30px; background:#12233c; }
+  .kplab { display:flex; justify-content:space-between; font-size:19px; color:#9fc2e8; font-weight:700; }
+  .tidecurve svg { height:215px; }
+  .tideevs .te { font-size:24px; padding:10px 0; }
+  .tidecome { margin-top:14px; background:rgba(56,189,248,.07); border:1px solid rgba(56,189,248,.28); border-radius:12px; padding:12px 18px; }
+  .tidecome .k { font-size:17px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:4px; }
+  .sznrow { padding:16px 0; } .sznname { font-size:33px; } .sznmeta { font-size:24px; }
+  #sznsummary { font-size:25px; color:#eaf2fb; text-align:center; background:rgba(255,255,255,.05);
+                border:1px solid rgba(159,194,232,.25); border-radius:14px; padding:14px 22px; }
+  #sznsummary b { color:#4ade80; } #sznsummary .nx { color:#f5b921; font-weight:800; }
+  #scene-obits .obtname { font-size:43px; } #scene-obits .obtsvc { font-size:26px; }
+  #scene-obits .obtrow { padding:18px 30px; } /* r4: 47px pushed measured packing to 1/page (12 pages) — 43 keeps 2/page */
+  .spcscale { margin-top:auto; padding-top:20px; }
+  .spcscale .k { font-size:18px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:9px; }
+  .spcscale .row { display:flex; gap:6px; }
+  .spcscale .seg { flex:1; text-align:center; font-size:17px; font-weight:800; color:#12233c; border-radius:8px; padding:9px 2px; }
+  #ltstrikes { font-size:22px; }
+  .ltsafety { margin-top:16px; background:rgba(245,185,33,.10); border:1px solid rgba(245,185,33,.5);
+              border-radius:14px; padding:18px 22px; font-size:25px; color:#eaf2fb; line-height:1.4; }
+  .ltsafety b { color:#ffe9a8; }
+  #eatnext { margin-top:34px; display:flex; gap:20px; }
+  .eatnextcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28);
+                 border-left:7px solid #f5b921; border-radius:14px; padding:18px 24px; }
+  .eatnextcard .k { font-size:18px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; }
+  .eatnextcard .n { font-size:34px; font-weight:800; color:#fff; margin-top:5px; line-height:1.15; }
+  .eatnextcard .m { font-size:23px; color:#cfe2f5; margin-top:4px; }
+  #pollsteps { display:flex; gap:18px; margin-top:34px; }
+  .pollstep { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28);
+              border-left:7px solid #f5b921; border-radius:14px; padding:16px 20px;
+              font-size:24px; color:#eaf2fb; line-height:1.35; }
+  .pollstep b { color:#f5b921; display:block; font-size:27px; margin-bottom:3px; }
+  #shoformat { margin-top:26px; background:rgba(255,255,255,.05); border:1px dashed rgba(245,185,33,.55);
+               border-radius:14px; padding:18px 26px; font-size:27px; color:#eaf2fb; line-height:1.45; }
+  #shoformat b { color:#f5b921; letter-spacing:1px; }
+  .shostept { font-size:27px; } .shostep { padding:26px 28px; }
+  .issstats2 { display:flex; gap:14px; margin-top:26px; }
+  .issstats2 > div { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25);
+                     border-radius:14px; padding:16px 18px; text-align:center; }
+  .issstats2 b { display:block; font-size:38px; color:#fff; line-height:1.1; }
+  .issstats2 span { font-size:17px; letter-spacing:1.5px; color:#9fc2e8; font-weight:800; text-transform:uppercase; }
+  .isslive { margin-top:18px; background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.35);
+             border-radius:14px; padding:18px 22px; font-size:25px; color:#eaf2fb; line-height:1.45; }
+  .isslive b { color:#7fd0ff; }
+  .isshow { margin-top:20px; }
+  .isshow .row { font-size:26px; color:#e6f0fa; line-height:1.35; padding:13px 0; border-bottom:1px solid rgba(159,194,232,.14); }
+  .isshow .row b { color:#fff; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -2536,6 +2594,7 @@
             <div class="szncol"><h3 class="open">Open Now</h3><div class="sznpages" id="sznopen"><div class="frnote">Loading seasons…</div></div></div>
             <div class="szncol"><h3 class="next">Coming Up &amp; Season Notes</h3><div class="sznpages" id="sznnext"><div class="frnote">Loading seasons…</div></div></div>
           </div>
+          <div id="sznsummary"></div>
           <div id="sznfoot">Seasons per MDWFP &amp; MS DMR published calendars — always confirm current rules, zones and limits before you go.</div>
         </div>
       </div>
@@ -2623,7 +2682,7 @@
             <div id="pollkick">🗳️ The Coast Poll</div>
             <div id="pollq">The Coast Poll question is live now</div>
             <div id="pollctarow"><div id="pollcta">SCAN TO<br>VOTE</div><div id="qrbox"><img src="qr-poll.png" alt="QR code — scan to open the Coast Poll voting page"><div id="qrlabel">SCAN TO VOTE</div></div></div>
-            <div id="pollsub">Scan the code, or go to gulfxtv.github.io/gulfx-ticker/poll.html on your phone or computer, and cast your vote.</div>          </div>
+            <div id="pollsub">Scan the code, or go to gulfxtv.github.io/gulfx-ticker/poll.html on your phone or computer, and cast your vote.</div><div id="pollsteps"><div class="pollstep"><b>1 &middot; SCAN</b>Point your phone camera at the code</div><div class="pollstep"><b>2 &middot; PICK</b>Choose your Coast favorite</div><div class="pollstep"><b>3 &middot; VOTE</b>One tap — your vote counts on the Coast Poll</div></div>          </div>
           <div id="phone"><div class="notch"></div><div class="pq" id="phoneq">The Coast Poll question is live now</div><div class="popt">🗳 &nbsp;Cast your vote</div><div class="popt">🌐 &nbsp;Coast Poll online</div><div class="popt">📱 &nbsp;Scan the code</div><div class="pbtn">VOTE</div><div class="parrow">➜</div></div>
         </div>
       </div>
@@ -2641,7 +2700,7 @@
         </div>
       </div>
       <div class="scene" id="scene-history">
-        <div class="tag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
+        <div class="tag" id="histtag">WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b></div>
         <div id="histwrap"><svg class="motif" style="right:2px;top:120px;width:320px;opacity:.17" viewBox="0 0 400 400"><polygon points="196,128 404,66 404,120" fill="#f5b921" fill-opacity=".5"/><polygon points="196,128 404,196 404,250" fill="#f5b921" fill-opacity=".35"/><rect x="182" y="104" width="30" height="26" fill="#d9a441"/><polygon points="176,130 218,130 240,392 154,392" fill="#d9a441"/><rect x="166" y="196" width="62" height="16" fill="#8a6a2f"/><rect x="160" y="286" width="74" height="16" fill="#8a6a2f"/><path d="M40 392 q30-16 60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#d9a441" stroke-width="7"/></svg><div id="histpanel"><div id="histdate">—</div><div id="histname">—</div><div id="histfact">—</div><div id="histnote">Mississippi Gulf Coast Weather History</div><div id="histmore"></div></div></div>
       </div>
       <div class="scene" id="scene-countdown">
@@ -2840,6 +2899,7 @@
           <div id="eatmeta"></div>
           <div id="eatknown">Today's featured Coast restaurant is loading…</div>
           <div id="eatspecial"></div>
+          <div id="eatnext"></div>
           <div id="eatfoot"></div>
         </div>
       </div>
@@ -2967,6 +3027,7 @@
             <div class="shostep"><div class="shostepn">&#128141;</div><div class="shostept">Anniversaries &mdash; tell us the couple and how many years</div></div>
             <div class="shostep"><div class="shostepn">&#128250;</div><div class="shostept">Watch Coast Beacon &mdash; shout-outs air on the big day, right here</div></div>
           </div>
+          <div id="shoformat"><b>WHAT TO SEND:</b> their name &middot; birthday or anniversary &middot; the date &middot; who it\u2019s from &mdash; send it in at <b>gulfxtv.com</b> and it airs on the big day.</div>
           <div id="shoctafoot">Send it in at gulfxtv.com &bull; One celebration board, every day</div>
         </div>
       </div>
@@ -3243,7 +3304,8 @@
         <div id="nowtemp">—°</div><div id="nowcond">Loading Gulfport weather…</div>
         <div class="nowgrid">
           <div>Feels like <b id="nfeel">—</b></div><div>Wind <b id="nwind">—</b></div>
-          <div>Humidity <b id="nhum">—</b></div><div>Pressure <b id="npres">—</b></div>
+          <div>Humidity <b id="nhum">—</b></div><div>Dewpoint <b id="ndew">—</b></div>
+          <div>Pressure <b id="npres">—</b></div><div>Gusts <b id="ngust">—</b></div>
           <div>Sunrise <b id="nsunr">—</b></div><div>Sunset <b id="nsuns">—</b></div>
           <div>Air Quality <b id="naqi">—</b></div><div>UV Today <b id="nuv">—</b></div>
         </div>
@@ -3879,7 +3941,11 @@ function renderSpOutlook(){
   const md=days.find(d=>d.day===spcData.map_day)||days[2];
   const bits=[];
   Object.keys(md.areas||{}).forEach(lab=>{ bits.push((SPC_CAT_FULL[lab]||lab)+' over '+md.areas[lab].join(', ')); });
-  $('spcnote').innerHTML=bits.length?'<b>Where the risk is:</b> '+escW(bits.join('; '))+'.':'';
+  $('spcnote').innerHTML=(bits.length?'<b>Where the risk is:</b> '+escW(bits.join('; '))+'.':'<b>Where the risk is:</b> no SPC risk area touches the Coast in the next three days.')+
+    '<div class="spcscale"><div class="k">SPC risk scale — where the Coast sits</div><div class="row">'+
+    [['NONE','NONE','#7fe2a0'],['TSTM','T-STORMS','#c1e9c1'],['MRGL','MARGINAL','#66a366'],['SLGT','SLIGHT','#f5c542'],['ENH','ENHANCED','#f08a1d'],['MDT','MODERATE','#e5484d'],['HIGH','HIGH','#d63384']]
+      .map(([c,l,col])=>'<div class="seg" style="background:'+col+((h.category===c)?';outline:4px solid #fff;outline-offset:-4px':'')+'">'+l+'</div>').join('')+
+    '</div></div>';
   $('spcmaptitle').textContent='SPC Day '+spcData.map_day+' outlook \u2014 '+md.label+' '+spcDate(md.date);
   drawSpcMap();
   const seen={};
@@ -3926,7 +3992,8 @@ function renderLightning(){
   $('ltalerts').innerHTML = al.length
     ? al.map(a=>'<div class="ltalert"><div class="la-ev">'+escW(a.event)+'</div><div class="la-hd">'+escW(a.headline)+'</div><div class="la-meta">'+escW(a.areas)+'</div></div>').join('')
     : '<div class="ltallclear">&#10003; NO LIGHTNING ALERTS &mdash; no Severe Thunderstorm or Tornado Watch or Warning is in effect for the six Coast counties right now.</div>';
-  $('ltstrikes').innerHTML = d.strikes_available ? '' : '<b>LIVE STRIKES:</b> Live strike maps are not licensed for broadcast, so no strike dots are plotted here. The National Weather Service alerts and Storm Prediction Center outlook above are the live lightning picture for the Coast.';
+  $('ltstrikes').innerHTML = (d.strikes_available ? '' : '<b>LIVE STRIKES:</b> Live strike maps are not licensed for broadcast, so no strike dots are plotted here. The National Weather Service alerts and Storm Prediction Center outlook above are the live lightning picture for the Coast.')+
+    '<div class="ltsafety"><b>THE 30-30 RULE:</b> if thunder follows lightning by 30 seconds or less, go indoors — and stay in until 30 minutes after the last thunder. <span style="color:#9fc2e8">— National Weather Service lightning safety</span></div>';
   $('ltfoot').innerHTML='Source: <b>National Weather Service</b> &middot; <b>NOAA Storm Prediction Center</b> &middot; Updated '+escW(d.as_of_ct||'');
 }
 
@@ -4925,7 +4992,10 @@ function tideRenderPanel(st){
     `<div class="tidecurve">${svg}</div>`+
     `<div class="tidegrid"><div class="tidecell"><div class="k">Next high</div><div class="v">${nextHigh?tideFmtT(nextHigh.t):'—'} <small>${nextHigh?nextHigh.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell"><div class="k">Next low</div><div class="v">${nextLow?tideFmtT(nextLow.t):'—'} <small>${nextLow?nextLow.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell hot"><div class="k">Next tide in</div><div class="v" data-tidecd="${escW(st.id)}">—</div></div></div>`+
     `<div class="tideevs">${todayEvs.map(e=>`<div class="te"><span><span class="thl">${e.type==='H'?'High tide':'Low tide'}</span> — today</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')||'<div class="te"><span>No tide events today</span></div>'}</div>`+
-    `<div class="tsub" style="margin-top:10px">${range!==null?`Today's range ${range} ft &middot; `:''}Datum MLLW</div>`;
+    `<div class="tsub" style="margin-top:10px">${range!==null?`Today's range ${range} ft &middot; `:''}Datum MLLW</div>`+
+    (()=>{ const up=evs.filter(e=>e.t>now).slice(0,3);
+      return up.length?`<div class="tidecome"><div class="k">Coming up — ${escW(st.name)}</div>`+
+        up.map(e=>`<div class="te" style="display:flex;justify-content:space-between;font-size:24px;padding:7px 0;color:#eaf2fb"><span><span class="thl" style="color:#f5b921;font-weight:800">${e.type==='H'?'High tide':'Low tide'}</span> — ${e.t.toLocaleDateString('en-US',{weekday:'short',timeZone:CT_TZ})}</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')+'</div>':''; })();
   TIDE_PANELS[st.id]={ evs, nextT:next?next.t.getTime():0, t0, t1, mn, mx };
 }
 async function loadTides(){
@@ -5073,7 +5143,7 @@ async function loadSports(){
     const j=await (await fetch('sports.json?t='+Date.now())).json();
     sportItems=(j.items||[]).map(t=>escW(t));
     sportsTeams=j.teams||[]; sportsUpdated=j.updated||''; sportsOk=sportsTeams.length>0 && stampAgeH(j.updated)<=36;
-  }catch(e){}
+  }catch(e){ sportsOk=false; }
   try{ renderSportsScene(); }catch(e){}
   loadWire();
 }
@@ -5093,7 +5163,30 @@ const LOT_SCHED={ 'Powerball':{ days:[1,3,6], time:'9:59 PM CT', cls:'pb' },
   'Cash 4':{ days:[0,1,2,3,4,5,6], time:'Midday 2:30 PM \u2022 Eve 9:30 PM CT', cls:'c4' } };
 function lotDate(ds){ const m=String(ds||'').split('/'); if(m.length!==3) return null;
   const d=new Date(+m[2], +m[0]-1, +m[1]); return isNaN(d)?null:d; }
+const LOT_TIMES={'Powerball':[[21,59]],'Mega Millions':[[22,0]],'Mississippi Match 5':[[21,30]],'Lotto America':[[21,15]],'Cash 3':[[14,30],[21,30]],'Cash 4':[[14,30],[21,30]]};
+function lotNowCT(){ const P={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(p=>P[p.type]=p.value);
+  return new Date(+P.year,+P.month-1,+P.day,+P.hour,+P.minute); }
+/* r4 stale gate: a draw has happened SINCE the numbers in the file —
+   those numbers are no longer "latest" and must not air as if they
+   were. Returns the missed draw's Date (CT wall) or null. */
+function lotPendingDraw(g){
+  const s=LOT_SCHED[g.name]; if(!s) return null;
+  const drawn=lotDate(g.date); if(!drawn) return null;
+  const times=LOT_TIMES[g.name]||[[21,30]];
+  let drawnAt=null;
+  if(g.draw){ const t=/midday/i.test(g.draw)?times[0]:times[times.length-1];
+    drawnAt=new Date(drawn); drawnAt.setHours(t[0],t[1],0,0); }
+  else { const t=times[times.length-1]; drawnAt=new Date(drawn); drawnAt.setHours(t[0],t[1],0,0); }
+  const now=lotNowCT();
+  for(let k=0;k<10;k++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-k);
+    if(!s.days.includes(d.getDay())) continue;
+    for(const [h,m] of times){ const t=new Date(d); t.setHours(h,m,0,0);
+      if(t<=now && t>drawnAt) return t; } }
+  return null;
+}
+let lotLastJson=null;
 function renderLotteryScene(j){
+  lotLastJson=j;
   const grid=$('lotgrid'); if(!grid) return;
   const games=(j.games||[]).filter(g=>LOT_SCHED[g.name]);
   grid.innerHTML=games.map((g,x)=>{ const s=LOT_SCHED[g.name];
@@ -5106,6 +5199,9 @@ function renderLotteryScene(j){
         if(!s.days.includes(d.getDay())) continue;
         for(const [h,m] of (TIMES[g.name]||[[21,30]])){ const t=new Date(d); t.setHours(h,m,0,0);
           if(t>now){ next='Next draw: '+t.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})+' \u2022 '+t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' CT'; break outer; } } } }
+    const pend=lotPendingDraw(g);
+    if(pend){ const tonight=pend.toDateString()===lotNowCT().toDateString();
+      return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span><span class="lotdate">${tonight?'Draw tonight':'Latest draw'} \u2022 ${pend.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} CT</span></div><div class="lotpend">${tonight?'DRAW TONIGHT \u2014 RESULTS PENDING':'RESULTS PENDING \u2014 CHECKING FOR THE LATEST DRAWING'}</div><div class="lotmeta"><span>Numbers post here as soon as the Mississippi Lottery publishes them.</span><span>${next}</span></div></div>`; }
     const balls=(g.numbers||[]).map((n,k)=>`<span class="lball" style="--b:${k}">${escW(n)}</span>`).join('')+
       (g.special!=null&&g.special!==''?`<span class="lball sp" style="--b:${(g.numbers||[]).length}">${escW(g.special)}</span><span class="lotsp">${escW(g.specialLabel||'Bonus')}</span>`:'');
     return `<div class="lotcard ${s.cls}" style="--i:${x}"><div class="lothead"><span class="lotname">${escW(g.name)}</span>${g.draw?`<span class="lotdraw">${escW(g.draw)}</span>`:''}<span class="lotdate">${drawn?'Drawn '+drawn.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'}):''}</span></div><div class="lotballs">${balls}</div><div class="lotmeta">${g.jackpot?`<span>Jackpot <b>${escW(g.jackpot)}</b></span>`:''}<span>${next}</span></div></div>`;
@@ -5159,8 +5255,9 @@ async function loadLottery(){
   try{
     const j=await (await fetch('lottery.json?t='+Date.now())).json();
     lotteryOk=(j.games||[]).length>0 && (j.games||[]).some(g=>{ const d=lotDate(g.date); return d && (Date.now()-d)<8*864e5; });
-    try{ renderLotteryScene(j); }catch(e){}
+    try{ renderLotteryScene(j); }catch(e){ lotteryOk=false; }
     lotteryItems=(j.games||[]).map(g=>{
+      if(lotPendingDraw(g)) return `🎟 ${escW(g.name)}: draw results pending — checking for the latest drawing`;
       const nums=(g.numbers||[]).join(' · ');
       const sp=g.special?` + ${escW(g.specialLabel||'Bonus')} ${escW(g.special)}`:'';
       const jk=g.jackpot?` — next est. ${escW(g.jackpot)}`:'';
@@ -5182,7 +5279,7 @@ async function loadStocks(){
     });
     stocksOk=(j.items||[]).length>0 && dateAgeDays(j.date)<=10;
     renderStocks(j);
-  }catch(e){}
+  }catch(e){ stocksOk=false; }
   loadWire();
 }
 /* =====================================================================
@@ -5197,8 +5294,8 @@ async function loadStocks(){
 async function loadEconomy(){
   try{
     const j=await (await fetch('economy.json?t='+Date.now())).json();
-    if(j && j.inflation && j.unemployment && j.gdp){ renderEconomy(j); econOk=true; }
-  }catch(e){}
+    if(j && j.inflation && j.unemployment && j.gdp){ renderEconomy(j); econOk=stampAgeH(j.updated)<=75*24 /* monthly data; idempotent updater only restamps on change */; }
+  }catch(e){ econOk=false; }
   loadWire();
 }
 loadEconomy(); setInterval(loadEconomy, 1800000);
@@ -6100,7 +6197,7 @@ async function loadCities(){
   try{
     const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+
             '&longitude='+CITIES.map(c=>c.lon).join(',')+
-            '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl'+
+            '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,dew_point_2m,pressure_msl'+
             '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset'+
             '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7';
     const j=await fetchJSONT(u,7000,{cache:'no-store',priority:'high'});
@@ -6121,9 +6218,11 @@ async function nwsRailFallback(){
     const p=j&&j.properties;
     if(!p||!p.temperature||p.temperature.value==null) throw new Error('no obs');
     const f=c=>Math.round(c*9/5+32), dirs=['N','NE','E','SE','S','SW','W','NW'];
-    $('nowcity').textContent='NOW — Gulfport';
+    $('nowcity').textContent='NOW — Gulfport • OBS KGPT';
     $('nowtemp').textContent=f(p.temperature.value)+'°';
-    $('nowcond').textContent=(p.textDescription||'—')+' • NWS';
+    $('nowcond').textContent=(p.textDescription||'—')+' • OBS'+(p.timestamp?' '+new Date(p.timestamp).toLocaleTimeString('en-US',{timeZone:CT_TZ,hour:'numeric',minute:'2-digit'})+' CT':'');
+    if(p.dewpoint&&p.dewpoint.value!=null) $('ndew').textContent=f(p.dewpoint.value)+'°';
+    $('ngust').textContent=(p.windGust&&p.windGust.value!=null)?Math.round(p.windGust.value*0.621371)+' mph':'—';
     const feels=(p.heatIndex&&p.heatIndex.value!=null)?p.heatIndex.value
       :((p.windChill&&p.windChill.value!=null)?p.windChill.value:p.temperature.value);
     $('nfeel').textContent=f(feels)+'°';
@@ -6149,12 +6248,49 @@ let nowCityIdx=1, nowCityStarted=false; /* start on Gulfport */
 /* fmtTOD formats the America/Chicago WALL time in the ISO string
    itself — never the display device's timezone (Dec 12) */
 const fmtTOD=s=>{ const m=/T(\d{2}):(\d{2})/.exec(String(s||'')); if(!m) return '—'; const h=+m[1]; return (h%12||12)+':'+m[2]+' '+(h>=12?'PM':'AM'); };
+/* KGPT OBSERVED override (r4): the Gulfport NOW panel shows the real
+   airport observation — wind/gust/temp/dewpoint from the METAR
+   (AviationWeather, NWS latest-obs fallback), labeled OBS with its
+   time. Every other city stays model. A stale obs (>90 min) falls
+   back to model rather than airing old numbers as now. */
+let kgptObs=null;
+const WX_DECODE={'-RA':'Light Rain','RA':'Rain','+RA':'Heavy Rain','-DZ':'Light Drizzle','DZ':'Drizzle','TSRA':'Thunderstorms','TS':'Thunderstorms','-TSRA':'Thunderstorms','BR':'Mist','FG':'Fog','HZ':'Haze','-SN':'Light Snow','SN':'Snow'};
+async function loadKgptObs(){
+  try{
+    const j=await fetchJSONT('https://aviationweather.gov/api/data/metar?ids=KGPT&format=json',6000,{cache:'no-store'});
+    const m=Array.isArray(j)?j[0]:null;
+    if(!m||m.temp==null) throw new Error('no metar');
+    const kt=v=>v==null?null:Math.round(v*1.15078);
+    kgptObs={ at:(m.obsTime?m.obsTime*1000:Date.parse(m.reportTime||''))||Date.now(),
+      tempF:Math.round(m.temp*9/5+32), dewF:m.dewp!=null?Math.round(m.dewp*9/5+32):null,
+      windDir:(typeof m.wdir==='number')?m.wdir:null, windMph:kt(m.wspd), gustMph:kt(m.wgst),
+      presIn:m.altim!=null?(m.altim*0.02953).toFixed(2):null,
+      cond:WX_DECODE[String(m.wxString||'').trim()]||null };
+  }catch(e){
+    try{
+      const j=await fetchJSONT('https://api.weather.gov/stations/KGPT/observations/latest',6000,{headers:{Accept:'application/geo+json'}});
+      const p=j&&j.properties; if(!p||!p.temperature||p.temperature.value==null) throw new Error('no obs');
+      const f=c=>c==null?null:Math.round(c*9/5+32), mph=v=>v==null?null:Math.round(v*0.621371);
+      kgptObs={ at:Date.parse(p.timestamp||'')||Date.now(), tempF:f(p.temperature.value),
+        dewF:p.dewpoint?f(p.dewpoint.value):null,
+        windDir:p.windDirection?p.windDirection.value:null,
+        windMph:p.windSpeed?mph(p.windSpeed.value):null,
+        gustMph:p.windGust?mph(p.windGust.value):null,
+        presIn:(p.barometricPressure&&p.barometricPressure.value!=null)?(p.barometricPressure.value/3386.39).toFixed(2):null,
+        cond:p.textDescription||null };
+    }catch(e2){ /* keep last obs; staleness gate in renderCityNow */ }
+  }
+  if(cityData.length && CITIES[nowCityIdx] && CITIES[nowCityIdx].name==='GULFPORT') renderCityNow(nowCityIdx);
+}
+loadKgptObs(); setInterval(loadKgptObs, 300000);
+function kgptObsFresh(){ return !!(kgptObs && Date.now()-kgptObs.at<90*60000); }
 function renderCityNow(idx){
   const r=cityData[idx], city=CITIES[idx]; if(!r||!r.current) return;
   const c=r.current, dirs=['N','NE','E','SE','S','SW','W','NW'];
-  $('nowcity').textContent='NOW — '+city.name.charAt(0)+city.name.slice(1).toLowerCase().replace(/ \w/g, m=>m.toUpperCase());
-  $('nowtemp').textContent=Math.round(c.temperature_2m)+'°';
-  $('nowcond').textContent=WMO[c.weather_code]||'—';
+  const _obs=(city.name==='GULFPORT'&&kgptObsFresh())?kgptObs:null;
+  $('nowcity').textContent='NOW — '+city.name.charAt(0)+city.name.slice(1).toLowerCase().replace(/ \w/g, m=>m.toUpperCase())+(_obs?' • OBS KGPT':'');
+  $('nowtemp').textContent=(_obs?_obs.tempF:Math.round(c.temperature_2m))+'°';
+  $('nowcond').textContent=(_obs&&_obs.cond?_obs.cond:(WMO[c.weather_code]||'—'))+(_obs?' • OBS '+new Date(_obs.at).toLocaleTimeString('en-US',{timeZone:CT_TZ,hour:'numeric',minute:'2-digit'})+' CT':'');
   /* day/night from the displayed city's own sunrise/sunset, so a
      clear night renders moon + stars instead of a sun */
   let skyCls=c.weather_code===2?'partly':icoClass(c.weather_code);
@@ -6164,9 +6300,12 @@ function renderCityNow(idx){
   }
   $('nowsky').innerHTML=skyHTML(skyCls);
   $('nfeel').textContent=Math.round(c.apparent_temperature)+'°';
-  $('nwind').textContent=`${dirs[Math.round(c.wind_direction_10m/45)%8]} ${Math.round(c.wind_speed_10m)} mph`;
+  $('nwind').textContent=_obs?(_obs.windMph==null?'—':(_obs.windMph===0?'Calm':((_obs.windDir!=null?dirs[Math.round(_obs.windDir/45)%8]+' ':'')+_obs.windMph+' mph')))
+    :`${dirs[Math.round(c.wind_direction_10m/45)%8]} ${Math.round(c.wind_speed_10m)} mph`;
   $('nhum').textContent=c.relative_humidity_2m+'%';
-  $('npres').textContent=(c.pressure_msl*0.02953).toFixed(2)+' in';
+  $('ndew').textContent=(_obs&&_obs.dewF!=null)?_obs.dewF+'°':(c.dew_point_2m!=null?Math.round(c.dew_point_2m)+'°':'—');
+  $('ngust').textContent=_obs?(_obs.gustMph!=null?_obs.gustMph+' mph':'—'):(c.wind_gusts_10m!=null?Math.round(c.wind_gusts_10m)+' mph':'—');
+  $('npres').textContent=(_obs&&_obs.presIn)?_obs.presIn+' in':(c.pressure_msl*0.02953).toFixed(2)+' in';
   if(r.daily){ $('nsunr').textContent=fmtTOD(r.daily.sunrise[0]); $('nsuns').textContent=fmtTOD(r.daily.sunset[0]); }
   if(window.__air){ $('naqi').textContent=window.__air; }
   if(r.daily && r.daily.uv_index_max){ $('nuv').textContent=Math.round(r.daily.uv_index_max[0]); }
@@ -6415,6 +6554,7 @@ function startCrawl(){
 loadCities(); loadWire();
 loadWireConfig().then(()=>loadWire());
 loadStocks(); loadSports(); loadLottery();
+setInterval(()=>{ if(lotLastJson) try{ renderLotteryScene(lotLastJson); }catch(e){} }, 60000); /* r4: crossing a draw time flips stale numbers to RESULTS PENDING within a minute, no reload */
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
 setInterval(loadCities, 600000);
 setInterval(loadStocks, 300000);
@@ -6597,6 +6737,11 @@ async function loadSeasons(){
     if($('sznopen')) $('sznopen').innerHTML=sznPaginate(openRows,'<div class="frnote">No dated seasons are open today.</div>');
     if($('sznnext')) $('sznnext').innerHTML=sznPaginate(nextRows,'');
     seasonsOk=(openRows.length+nextRows.length)>0;
+    { const sm=$('sznsummary');
+      if(sm){ const nx=all.filter(x=>x.opens&&x.opens>tIso).sort((a,b)=>a.opens<b.opens?-1:1)[0];
+        sm.innerHTML=`<b>${openRows.length} season${openRows.length===1?'':'s'} open</b> in Mississippi today`+
+          (nx?` &middot; next opener: <span class="nx">${escW(nx.name)}</span> ${fmtDY(nx.opens)}`:'')+
+          ` &middot; ${nextRows.length} coming up / closed notes on the board`; } }
     if(!$('scene-seasons').classList.contains('on')) sznPageReset();
   }catch(e){}
 }
@@ -7579,18 +7724,22 @@ async function loadHappenings(){
      both pages; the cruise card is spliced mid-pool and the lights
      + submit cards land late, so the specials distribute between
      the pages instead of stacking into one */
-  const cards=[];
+  const cards=[], cardDates=[];
   if(evs.length){ evs.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
+    cardDates.push(e.date);
     cards.push(`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${camEsc(e.time||'')}</div></div><div><div class="htitle">${camEsc(e.title)}</div><div class="hvenue">${camEsc(cleanLoc(e.location||''))}</div></div></div>`); }); }
   else { cards.push(`<div class="hap"><div><div class="htitle">No upcoming events on the calendar right now</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`); }
   try{ const cj=await (await fetch('cruise.json?t='+Date.now())).json();
-    const t2=new Date(); const tIso2=`${t2.getFullYear()}-${String(t2.getMonth()+1).padStart(2,'0')}-${String(t2.getDate()).padStart(2,'0')}`;
+    const tIso2=ccChicagoToday();
     const nx=(cj.sailings||[]).filter(x=>x.departure>=tIso2).sort((a,b)=>a.departure<b.departure?-1:1)[0];
     if(nx){ const d=new Date(nx.departure+'T12:00:00');
-      cards.splice(Math.min(3,cards.length),0,`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${nx.nights} nights</div></div><div><div class="htitle">\u{1F6F3} ${camEsc(nx.ship)} sails from Mobile</div><div class="hvenue">${camEsc(nx.itinerary)} \u2014 the Coast's cruise port, about an hour east</div></div></div>`); }
+      /* r4: cruise card lands in DATE order among the events — a
+         Dec 20 sailing no longer sits between Dec 13 events */
+      let ci=cardDates.findIndex(dt=>dt>nx.departure); if(ci<0) ci=cards.length;
+      cards.splice(ci,0,`<div class="hap"><div class="hd"><div class="hdate">${d.toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'})}</div><div class="htime">${nx.nights} nights</div></div><div><div class="htitle">\u{1F6F3} ${camEsc(nx.ship)} sails from Mobile</div><div class="hvenue">${camEsc(nx.itinerary)} \u2014 the Coast's cruise port, about an hour east</div></div></div>`); }
   }catch(e){}
   try{ const lj=await (await fetch('lights.json?t='+Date.now())).json();
-    const t3=new Date(); const tIso3=`${t3.getFullYear()}-${String(t3.getMonth()+1).padStart(2,'0')}-${String(t3.getDate()).padStart(2,'0')}`;
+    const tIso3=ccChicagoToday();
     if(lj.season_end && tIso3<=lj.season_end && (lj.displays||[]).length){
       const dl=lj.displays[0];
       cards.push(`<div class="hap"><div class="hd"><div class="hdate">${camEsc(dl.dates)}</div><div class="htime">${camEsc(dl.hours||'')}</div></div><div><div class="htitle">\u{1F384} ${camEsc(dl.name)}</div><div class="hvenue">${camEsc(dl.place||'')} \u2014 ${camEsc(dl.note||'')}</div></div></div>`);
@@ -7644,6 +7793,7 @@ loadBeaches(); setInterval(loadBeaches, 600000);
    rotation instead of airing yesterday's count.
    ===================================================================== */
 let pollenOk=false;
+const POLLEN_CHIP={'Low':'#4ade80','Low-Medium':'#a3e635','Medium':'#facc15','Medium-High':'#fb923c','High':'#f87171'}; /* r4: Pollen.com's own Low color #03672a under near-black text was unreadable on the dark scene — bright chips, dark text, every level */
 const POLLEN_LEVEL_TXT={ 'Low':'Low', 'Low-Medium':'Low–Medium', 'Medium':'Medium', 'Medium-High':'Medium–High', 'High':'High' };
 async function loadPollen(){
   try{
@@ -7657,7 +7807,7 @@ async function loadPollen(){
     if(!fresh) return;
     const t=j.today;
     $('polnum').innerHTML=`${(+t.index).toFixed(1)} <small>/ 12</small>`;
-    const lv=$('pollevel'); lv.textContent=POLLEN_LEVEL_TXT[t.level]||t.level||''; lv.style.background=t.color||'#8dc300'; lv.style.color=(t.level==='Low'||t.level==='Low-Medium')?'#0b1c08':'#fff';
+    const lv=$('pollevel'); lv.textContent=POLLEN_LEVEL_TXT[t.level]||t.level||''; lv.style.background=POLLEN_CHIP[t.level]||'#a3e635'; lv.style.color='#0b1c08';
     $('poldesc').textContent=t.description||'';
     const ty=j.types_today;
     const card=(icon,label,names,sub,i)=>`<div class="poltype" style="--i:${i}"><div class="pi">${icon}</div><div><div class="pt">${label}</div><div class="pn">${escW((names||[]).join(', ')||'—')}</div>${sub?`<div class="ps">${escW(sub)}</div>`:''}</div></div>`;
@@ -7668,7 +7818,7 @@ async function loadPollen(){
     const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     $('polstrip').innerHTML=j.forecast.slice(0,5).map((d,i)=>{
       const dt=new Date(d.date+'T12:00:00');
-      return `<div class="polday${i===0?' today':''}" style="--i:${i+3}"><div class="pd">${i===0?'Today':dn[dt.getDay()]}</div><div class="pv">${(+d.index).toFixed(1)}</div><div class="pl" style="background:${d.color||'#8dc300'};color:${(d.level==='Low'||d.level==='Low-Medium')?'#0b1c08':'#fff'}">${escW(POLLEN_LEVEL_TXT[d.level]||d.level||'')}</div></div>`;
+      return `<div class="polday${i===0?' today':''}" style="--i:${i+3}"><div class="pd">${i===0?'Today':dn[dt.getDay()]}</div><div class="pv">${(+d.index).toFixed(1)}</div><div class="pl" style="background:${POLLEN_CHIP[d.level]||'#a3e635'};color:#0b1c08">${escW(POLLEN_LEVEL_TXT[d.level]||d.level||'')}</div></div>`;
     }).join('');
     if(fetched) $('polfoot').innerHTML=`Pollen count from Pollen.com (IQVIA) for Gulfport, MS 39501 &middot; Updated ${fetched.toLocaleString('en-US',{timeZone:CT_TZ,weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})} &middot; Index 0&ndash;12: Low 0&ndash;2.4, Low&ndash;Medium 2.5&ndash;4.8, Medium 4.9&ndash;7.2, Medium&ndash;High 7.3&ndash;9.6, High 9.7&ndash;12`;
   }catch(e){ pollenOk=false; }
@@ -8195,6 +8345,9 @@ function trainsLeave(){
 async function loadTrains(){
   try{
     const j=await (await fetch('trains.json?t='+Date.now())).json();
+    /* stale-gate (systems audit Dec 12): >6h-old file = timetable only,
+       never a stale LIVE badge */
+    if(stampAgeH(j.updated)>6) (j.trains||[]).forEach(t=>{ t.live=null; });
     trData=j;
     const cardFor=(t,i)=>{
       const L=t.live;
@@ -8731,13 +8884,20 @@ function renderHistory(){
   const td=doy(now);
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const ranked=HISTORY.map(h=>{ const hd=doy(new Date(now.getFullYear(), h.m-1, h.d));
-    let dist=Math.abs(hd-td); dist=Math.min(dist, 365-dist); return { h, dist }; })
+    let signed=hd-td; if(signed>182) signed-=365; if(signed<-182) signed+=365;
+    return { h, dist:Math.abs(signed), signed }; })
     .sort((a,b)=>a.dist-b.dist);
-  const best=ranked[0].h, bestDist=ranked[0].dist;
+  const best=ranked[0].h, bestDist=ranked[0].dist, bestSigned=ranked[0].signed;
+  /* r4: "THIS DATE" only when it IS this date — a 46-day-old
+     anniversary (Oct 28 Zeta airing Dec 12) is labeled honestly */
+  const htag=$('histtag');
+  if(htag) htag.innerHTML=bestDist===0?'WEATHER HISTORY <b>&bull; THIS DATE ON THE COAST</b>'
+    :'WEATHER HISTORY <b>&bull; NEAREST ANNIVERSARY</b>';
   $('histdate').textContent=`${months[best.m-1]} ${best.d}, ${best.y}`;
   $('histname').textContent=best.n;
   $('histfact').textContent=best.f;
-  $('histnote').textContent= bestDist===0 ? 'On this date in Coast weather history' : `Nearest anniversary — ${bestDist} day${bestDist===1?'':'s'} from today`;
+  $('histnote').textContent= bestDist===0 ? 'On this date in Coast weather history'
+    : `Nearest anniversary — ${bestDist} day${bestDist===1?'':'s'} ${bestSigned<0?'ago':'from now'} (no Coast weather anniversary falls on today's date)`;
   const more=ranked.slice(1,4);
   $('histmore').innerHTML=`<div class="hmh">More Coast weather history</div>`+
     more.map(({h})=>`<div class="hmrow"><div class="hmd">${months[h.m-1].slice(0,3)} ${h.d}, ${h.y}</div><div class="hmn">${h.n}</div><div class="hmf">${h.f.split(' — ')[0]}</div></div>`).join('');
@@ -9067,11 +9227,14 @@ function stopFlDots(){ if(flDotRAF){ cancelAnimationFrame(flDotRAF); flDotRAF=nu
 function renderFlMap(list){ updateFlPins(list); }
 setTimeout(()=>{ try{ initFlMap(); }catch(e){} }, 6000);
 async function loadFlights(){
-  try{ const r=await fetch('flights.json?t='+Date.now());
-    if(r.ok){ FL_DATA=await r.json(); } }catch(e){}
-  try{ const td=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
-    TRAVEL_ALERTS=td.alerts||[]; }catch(e){}
+  /* r4: render (and open the gate) the moment flights.json lands —
+     the old sequential traffic fetch, with no timeout, could hold
+     the scene out of the first pass indefinitely. Traffic joins
+     when it answers and re-renders. */
+  try{ FL_DATA=await fetchJSONT('flights.json?t='+Date.now(),6000); }catch(e){}
   renderFlights(FL_DATA);
+  try{ const td=await fetchJSONT('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now(),6000);
+    TRAVEL_ALERTS=td.alerts||[]; renderFlights(FL_DATA); }catch(e){}
 }
 loadFlights(); setInterval(loadFlights, 300000);
 /* =====================================================================
@@ -9120,8 +9283,45 @@ renderPollQuestion(); loadPollQuestion(); setInterval(loadPollQuestion, 1800000)
    WITH SOUND, rotation holds for the video's real duration (~2 min).
    The overlay card names the edition + its date from coastcheck.json. */
 let ccHoldMs=150000;
+function ccPoster(ed,show){
+  const scene=$(ed==='morning'?'scene-ccmorning':'scene-ccevening');
+  if(!scene) return;
+  let p=scene.querySelector('.cc-poster');
+  if(!show){ if(p) p.style.display='none'; return; }
+  if(!p){
+    p=document.createElement('div'); p.className='cc-poster';
+    p.setAttribute('style','position:absolute;inset:0;z-index:5;display:flex;'+
+      'flex-direction:column;align-items:center;justify-content:center;gap:18px;'+
+      'background:linear-gradient(160deg,#123058,#06101f);color:#eef2f7;text-align:center;padding:40px');
+    const img=document.createElement('img'); img.src='coast-beacon-logo.png'; img.alt='';
+    img.setAttribute('style','width:220px;height:220px;object-fit:contain');
+    img.onerror=()=>{img.style.display='none';};
+    const h=document.createElement('div');
+    h.setAttribute('style','font-size:54px;font-weight:900;letter-spacing:3px');
+    h.textContent=(ed==='morning'?'MORNING':'EVENING')+' COAST CHECK';
+    const sub=document.createElement('div');
+    sub.setAttribute('style','font-size:34px;font-weight:800;letter-spacing:2px;color:#f5b921');
+    sub.textContent='JOINS ROTATION MON DEC 14';
+    const note=document.createElement('div');
+    note.setAttribute('style','font-size:22px;color:#93a5ba;max-width:900px');
+    note.textContent='Preview poster only — the Coast Checks join the Coast Beacon rotation Monday, December 14, 2026.';
+    p.appendChild(img); p.appendChild(h); p.appendChild(sub); p.appendChild(note);
+    scene.appendChild(p);
+  }
+  p.style.display='flex';
+}
 function ccEnter(ed){
   const v=$(ed==='morning'?'ccvidm':'ccvide'); if(!v){ ccHoldMs=4000; return; }
+  /* Preview before the Dec 14 gate: poster slate, not black video.
+     Rotation gate unchanged; a manual TAKE to air still plays. */
+  if(PREVIEW && !ccGateOpen()){
+    ccPoster(ed,true); ccHoldMs=86400000;
+    try{ v.pause(); }catch(e){}
+    const card=$(ed==='morning'?'cccardm':'cccarde');
+    if(card) card.textContent=(ed==='morning'?'MORNING':'EVENING')+' COAST CHECK — JOINS ROTATION MON DEC 14';
+    return;
+  }
+  ccPoster(ed,false);
   const sceneId=ed==='morning'?'scene-ccmorning':'scene-ccevening';
   const info=ccInfo[ed]||{};
   const card=$(ed==='morning'?'cccardm':'cccarde');
@@ -9385,15 +9585,15 @@ function radarLoop(imgId, bbox, W, H, opts){
     const finish=()=>{ if(installed || loaded.length<3) return; installed=true; installedCount=loaded.length; install(loaded,gen); };
     for(let k=opts.n-1;k>=0;k--){ const t=new Date(base.getTime()-k*opts.step*60000); const im=new Image();
       im.onload=()=>{ loaded.push({ t:t.getTime(), img:im }); settled++; mrmsOK++;
-        if(opts.atomic){ if(!installed){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
+        if(opts.atomic){ if(!installed){ if(loaded.length>=Math.min(10,opts.n) || settled>=opts.n || Date.now()-t0>8000) finish(); } /* r4: progressive install — gate opens on the first 10 frames during the video block, rest stream in */
           else if(loaded.length>installedCount){ installedCount=loaded.length; install(loaded,gen); } }
         else if(loaded.length>=3) install(loaded,gen); };
       im.onerror=()=>{ if(im.crossOrigin){ im.crossOrigin=null; im.src=mrmsURL(bbox, t, W, H); return; }
-        settled++; if(opts.atomic && (settled>=opts.n || Date.now()-t0>12000)) finish(); };
+        settled++; if(opts.atomic && (loaded.length>=Math.min(10,opts.n) || settled>=opts.n || Date.now()-t0>8000)) finish(); };
       im.crossOrigin='anonymous';
-      try{ im.fetchPriority='low'; }catch(e){} /* rail/Pulse first at boot */
+      try{ im.fetchPriority=stack.length?'low':'high'; }catch(e){} /* r4: first build is the boot preload (video block is on air); rebuilds stay low */
       im.src=mrmsURL(bbox, t, W, H); }
-    if(opts.atomic){ setTimeout(finish, 15000); setTimeout(finish, 30000); }
+    if(opts.atomic){ setTimeout(finish, 7000); setTimeout(finish, 15000); }
     setTimeout(()=>{ if(stack.length<3) useFallback(); }, 12000);
   }
   /* boot stagger (Dec 12): 70 radar frames no longer fight the rail
@@ -9408,7 +9608,7 @@ function radarLoop(imgId, bbox, W, H, opts){
    frame-set install, and a short dwell on the newest frame before
    the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime', bootDelay:6000 });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime', bootDelay:1200 });
 /* NATIONAL radar (Luke, Dec 9): same MRMS stack, same treatment as
    the local fix — 2 min x 20 frames, atomic preload, 420ms steps
    with 300ms crossfades and a dwell on the newest frame. The old
@@ -9418,7 +9618,7 @@ radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
    big CONUS frames were still loading, racing NEXRAD n0q requests
    against the MRMS stack. */
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime', bootDelay:18000 });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime', bootDelay:3500 });
 /* RADAR LOOP scene (Luke, Dec 12, 2026): last 60 min, 30 frames x
    2 min (MRMS native cadence) at 620ms/frame with the same 300ms
    crossfades + atomic preload as scene-radar — one full pass in
@@ -9428,7 +9628,7 @@ radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
    NEXRAD n0q fallback is inherited from radarLoop() unchanged. */
 radarLoop('radarloopimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
   { n:30, step:2, ms:620, fade:300, dwell:4, atomic:true,
-    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time', bootDelay:30000 });
+    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time', bootDelay:6000 });
 /* STATE BOUNDARIES + LABELS on both radar scenes (Luke, Dec 10):
    bright white state lines + abbreviations drawn from the static
    us-states.json (Natural Earth-derived, coords rounded to 3dp),
@@ -9567,10 +9767,10 @@ async function loadFuturecast(){
       if(fcTwin) fcTwin.style.opacity='0'; fcTwinFront=false;
       fcSetLabel(0); };
     list.forEach(o=>{ const im=new Image();
-      im.onload=()=>{ loaded++; settled++; if(settled>=list.length) install(); };
+      im.onload=()=>{ loaded++; settled++; if(loaded>=6 || settled>=list.length) install(); }; /* r4: gate opens at 6 frames, not all 24 */
       im.onerror=()=>{ settled++; if(settled>=list.length) install(); };
       im.src=o.src; });
-    setTimeout(install, 12000);
+    setTimeout(install, 8000);
   }catch(e){
     const lab=$('fcvalidlab'); if(lab && !fcFrames.length) lab.textContent='MODEL DATA UNAVAILABLE';
   }
@@ -9867,12 +10067,12 @@ async function loadSky(){
        scene (iss.json) is the one home, so the lists can never disagree */
     const mt=j.meteor||{};
     $('skymet').innerHTML='<h3>\u2604 METEOR SHOWERS</h3>'+(mt.name
-      ?`<div class="skybig">${escW(mt.name)}</div><div class="skyrow">Peak nights: <b>${escW(mt.peak)}</b></div><div class="skyrow">Up to <b>${mt.zhr} meteors an hour</b> under dark skies at the peak</div><div class="skyrow"><b>${mt.nights_until} night${mt.nights_until===1?'':'s'}</b> to the peak — find a dark spot away from city lights</div>`
-      :'<div class="skyrow">Shower calendar unavailable.</div>');
+      ?`<div class="skybig">${escW(mt.name)}</div><div class="skyrow">Peak nights: <b>${escW(mt.peak)}</b></div><div class="skyrow">Up to <b>${mt.zhr} meteors an hour</b> under dark skies at the peak</div><div class="skyrow">Best viewing: after midnight, away from city lights — give your eyes 20 minutes to adjust, no telescope needed.</div><div class="skycount"><b>${mt.nights_until}</b> night${mt.nights_until===1?'':'s'} to the peak — find a dark spot away from city lights</div>`
+      :'<div class="skyrow">Shower calendar unavailable.</div><div class="skycount">The next shower peak posts here as soon as the calendar updates.</div>');
     const sw=j.space_weather||{};
     const kpCls=v=>v>=5?'dn':(v>=4?'':'up');
     $('skysw').innerHTML='<h3>\u{1F30C} SPACE WEATHER</h3>'+(sw.kp_now!=null
-      ?`<div class="skyrow">Planetary K-index right now: <b class="${kpCls(sw.kp_now)}" style="font-size:34px">${Math.round(sw.kp_now*10)/10}</b> <span class="dim">(0 = quiet, 9 = severe storm)</span></div>`+
+      ?`<div class="skyrow">Planetary K-index right now: <b class="${kpCls(sw.kp_now)}" style="font-size:38px">${Math.round(sw.kp_now*10)/10}</b> <span class="dim">(0 = quiet, 9 = severe storm)</span><div class="kpbar"><div class="kpmark" style="left:calc(${Math.min(100,Math.max(0,sw.kp_now/9*100)).toFixed(1)}% - 3px)"></div><div class="kpaur" style="left:${(7/9*100).toFixed(1)}%"></div></div><div class="kplab"><span>0 QUIET</span><span>Kp 7 = Coast aurora possible</span><span>9 SEVERE</span></div></div>`+
        (sw.forecast||[]).map(f=>{ const d=new Date(f.date+'T12:00:00'); return `<div class="skyrow">${d.toLocaleDateString('en-US',{weekday:'long'})} — up to <b>Kp ${Math.round(f.max_kp)}</b></div>`; }).join('')+
        `<div class="skyrow">${escW(sw.aurora_note||'')}</div>`
       :'<div class="skyrow">Space weather unavailable.</div>');
@@ -10395,7 +10595,7 @@ async function loadTournaments(){
       return `<div class="trow"><div class="tdate"><div class="tdow">${sd.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="tday">${fmtD(t.start)}${ed?' – '+(ed.getMonth()!==sd.getMonth()?fmtD(t.end):ed.getDate()):''}</div></div><div class="tmain"><div class="ttitle">${escW(t.name)}</div><div class="tmeta">${escW(t.location)} • ${escW(range)}</div>${t.weighin?`<div class="tweigh">⚖ ${escW(t.weighin)}</div>`:''}</div>${away}</div>`;
     }).join('');
     $('tournfoot').innerHTML='Dates &amp; weigh-in times straight from the tournament organizers — check the organizer before you haul the boat.';
-  }catch(e){}
+  }catch(e){ tournamentsOk=false; }
 }
 loadTournaments(); setInterval(loadTournaments, 1800000);
 /* =====================================================================
@@ -10608,7 +10808,7 @@ async function loadChurch(){
       churchPageIdx=0; churchRenderPage();
       /* flip timer is enter-based (churchEnter) — no global timer here */
     } else churchOk=false;
-  }catch(e){}
+  }catch(e){ churchOk=false; }
 }
 loadChurch(); setInterval(loadChurch, 1800000);
 /* =====================================================================
@@ -10670,7 +10870,7 @@ async function loadMusic(){
     } else {
       musicOk=false;
     }
-  }catch(e){}
+  }catch(e){ musicOk=false; }
 }
 loadMusic(); setInterval(loadMusic, 1800000);
 /* =====================================================================
@@ -11021,7 +11221,7 @@ async function loadBlood(){
     $('bldpages').innerHTML=bPages.map((p,x)=>`<div class="bldpage${x===0?' on':''}">${p.join('')}</div>`).join('');
     bloodPageIdx=0; bloodRenderPage();
     /* flip timer is enter-based (bloodEnter) — no global timer here */
-  }catch(e){}
+  }catch(e){ bloodOk=false; }
 }
 loadBlood(); setInterval(loadBlood, 1800000);
 /* =====================================================================
@@ -11103,11 +11303,12 @@ async function loadObits(){
          the TV actually renders with */
       const pages=packPagesMeasured($('obtpages'), es.map(row), 3, 14);
       obtPageCount=pages.length;
+      { const of=$('obtfoot'); if(of) of.textContent=es.length+' Coast neighbors remembered this week \u2014 as published by Bradford-O\u2019Keefe, Riemann Family and Edmond Fahey funeral homes; full obituaries & guest books there'; }
       $('obtpages').innerHTML=pages.map((p,i)=>`<div class="obtpage${i===0?' on':''}">${p.join('')}</div>`).join('');
       obtPageIdx=0; obtRenderPage();
       /* flip timer is enter-based (obtEnter) — no global timer here */
     } else obitsOk=false;
-  }catch(e){}
+  }catch(e){ obitsOk=false; }
 }
 loadObits(); setInterval(loadObits, 1800000);
 /* =====================================================================
@@ -11176,7 +11377,7 @@ async function loadMarkets(){
       $('mktpage2').innerHTML=sorted.slice(half).map((m,x)=>row(m,x+half)).join('');
       mktPageIdx=0; mktRenderPage(); /* timer belongs to marketsEnter only */
     }
-  }catch(e){}
+  }catch(e){ marketsOk=false; }
 }
 loadMarkets(); setInterval(loadMarkets, 1800000);
 /* =====================================================================
@@ -11222,7 +11423,7 @@ async function loadThenNow(){
       thennowOk=true; tnwPairs=ok;
       if(!$('scene-thennow').classList.contains('on') && !tnwRendered){ tnwRender(ok[((tnwIdx%ok.length)+ok.length)%ok.length]); tnwRendered=true; }
     } else thennowOk=false;
-  }catch(e){}
+  }catch(e){ thennowOk=false; }
 }
 loadThenNow(); setInterval(loadThenNow, 1800000);
 /* =====================================================================
@@ -11257,6 +11458,9 @@ async function loadEats(){
       (a.address ? `<span class="eataddr">${camEsc(a.address)}</span>` : '')+
       (a.website ? `<span class="eatweb">${camEsc(String(a.website).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</span>` : '')+
       '<span class="eatnote">A different Coast restaurant featured every day — menus change, so check with the restaurant for today\'s offerings.</span>';
+    { const nx=[1,2].map(k=>items[(((idx+k)%items.length)+items.length)%items.length]).filter(x=>x&&x!==a);
+      const en=$('eatnext');
+      if(en) en.innerHTML=nx.map(x=>`<div class="eatnextcard"><div class="k">Next in the rotation</div><div class="n">${camEsc(x.name)}</div><div class="m">${camEsc(x.cuisine||'')}${x.city?' &middot; '+camEsc(x.city)+', Mississippi':''}</div></div>`).join(''); }
     eatsOk=true;
   }catch(e){}
 }
@@ -11375,9 +11579,10 @@ function wkndWeekend(){
   else if(dow===6) fri=new Date(base.getTime()-DAY);
   else if(dow===0) fri=new Date(base.getTime()-2*DAY);
   else fri=new Date(base.getTime()+(5-dow)*DAY);
-  const sat=new Date(fri.getTime()+DAY), sun=new Date(fri.getTime()+2*DAY);
+  const sat=new Date(fri.getTime()+DAY), sun=new Date(fri.getTime()+2*DAY), mon=new Date(fri.getTime()+3*DAY);
   const iso=d=>d.toISOString().slice(0,10);
-  return { fri, sat, sun, friIso:iso(fri), satIso:iso(sat), sunIso:iso(sun),
+  return { fri, sat, sun, mon, dow, today:base, friIso:iso(fri), satIso:iso(sat), sunIso:iso(sun),
+           monIso:iso(mon), todayIso:iso(base),
            isWeekendDay:(dow===5||dow===6||dow===0) };
 }
 async function wkndFetchHilo(beginIso, endIso){
@@ -11390,14 +11595,18 @@ async function wkndFetchHilo(beginIso, endIso){
 }
 async function loadWeekend(){
   const wk=wkndWeekend();
-  const days=[{d:wk.fri, iso:wk.friIso}, {d:wk.sat, iso:wk.satIso}, {d:wk.sun, iso:wk.sunIso}];
+  /* r4: only the REMAINING weekend airs — Saturday night no longer
+     shows Friday weather/tides. Sat/Sun add a Monday lookahead
+     card (real forecast/tides) so the columns stay full. */
+  const allDays=[{d:wk.fri, iso:wk.friIso}, {d:wk.sat, iso:wk.satIso}, {d:wk.sun, iso:wk.sunIso}, {d:wk.mon, iso:wk.monIso, look:true}];
+  const days=allDays.filter(x=>x.iso>=wk.todayIso && (x.iso<=wk.sunIso || wk.dow!==5)).slice(0,3);
   const dayLab=d=>d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long'});
   const dayShort=d=>d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short', month:'short', day:'numeric'});
   let eventsRendered=false, weatherRendered=false;
   try{
     const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const evs=(Array.isArray(ej)?ej:(ej&&ej.events)||[])
-      .filter(e=>e && e.date>=wk.friIso && e.date<=wk.sunIso && eventUseful(e))
+      .filter(e=>e && e.date>=wk.todayIso && e.date<=wk.sunIso && eventUseful(e))
       .sort(eventSort);
     if(evs.length){
       eventsRendered=true;
@@ -11414,7 +11623,7 @@ async function loadWeekend(){
     }
   }catch(e){}
   try{
-    let D=(typeof GPT_DAILY!=='undefined' && GPT_DAILY && Array.isArray(GPT_DAILY.time) && GPT_DAILY.time.includes(wk.friIso)) ? GPT_DAILY : null;
+    let D=(typeof GPT_DAILY!=='undefined' && GPT_DAILY && Array.isArray(GPT_DAILY.time) && GPT_DAILY.time.includes(days[0].iso)) ? GPT_DAILY : null;
     if(!D){
       const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
       const j=await (await fetch(u, {cache:'no-store'})).json();
@@ -11425,23 +11634,24 @@ async function loadWeekend(){
       for(const day of days){
         const i=D.time.indexOf(day.iso); if(i<0) continue;
         const code=D.weather_code[i];
-        blocks.push(`<div class="wknd-day"><div class="wknd-dn">${dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div><div class="wknd-wxmain"><span class="ic ${icoClass(code)}">${ico(code)}</span><span class="wknd-cond">${escW(WMO[code]||'')}</span></div><div class="wknd-hilo"><span>HI <b>${Math.round(D.temperature_2m_max[i])}&deg;</b></span><span>LO <b>${Math.round(D.temperature_2m_min[i])}&deg;</b></span></div><div class="wknd-rain">\u{1F4A7} Rain chance ${D.precipitation_probability_max[i]??0}%</div></div>`);
+        blocks.push(`<div class="wknd-day"><div class="wknd-dn">${day.look?'MONDAY LOOKAHEAD':dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div><div class="wknd-wxmain"><span class="ic ${icoClass(code)}">${ico(code)}</span><span class="wknd-cond">${escW(WMO[code]||'')}</span></div><div class="wknd-hilo"><span>HI <b>${Math.round(D.temperature_2m_max[i])}&deg;</b></span><span>LO <b>${Math.round(D.temperature_2m_min[i])}&deg;</b></span></div><div class="wknd-rain">\u{1F4A7} Rain chance ${D.precipitation_probability_max[i]??0}%</div></div>`);
       }
       if(blocks.length){ weatherRendered=true; $('wknd-weather').innerHTML=blocks.join(''); }
     }
   }catch(e){}
   try{
-    const evs=await wkndFetchHilo(wk.friIso, wk.sunIso);
+    const evs=await wkndFetchHilo(days[0].iso, days[days.length-1].iso);
     if(evs.length){
       $('wknd-tides').innerHTML=days.map(day=>{
         const rows=evs.filter(e=>e.date===day.iso).map(e=>
           `<div class="wknd-trow"><span class="${e.type==='H'?'wknd-thi':'wknd-tlo'}">${e.type==='H'?'\u25B2 High tide':'\u25BC Low tide'}</span><span>${fmtClock(e.t)} &middot; ${e.v.toFixed(1)} ft</span></div>`).join('');
-        return `<div class="wknd-day"><div class="wknd-dn">${dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div>${rows||'<div class="wknd-trow"><span>No prediction in window</span><span>&mdash;</span></div>'}</div>`;
+        return `<div class="wknd-day"><div class="wknd-dn">${day.look?'MONDAY LOOKAHEAD':dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div>${rows||'<div class="wknd-trow"><span>No prediction in window</span><span>&mdash;</span></div>'}</div>`;
       }).join('');
     }
   }catch(e){}
   const fd=$('wknd-dates');
-  if(fd) fd.textContent=`${dayShort(wk.fri)} \u2013 ${dayShort(wk.sun)} \u2022 Your Coast weekend, Friday through Sunday`;
+  if(fd) fd.textContent=wk.dow===5?`${dayShort(wk.fri)} \u2013 ${dayShort(wk.sun)} \u2022 Your Coast weekend, Friday through Sunday`
+    :`${dayShort(wk.today)} \u2013 ${dayShort(wk.sun)} \u2022 The rest of your Coast weekend`;
   weekendOk = wk.isWeekendDay && (eventsRendered || weatherRendered);
 }
 loadWeekend(); setInterval(loadWeekend, 1800000);
@@ -11596,7 +11806,7 @@ async function loadBeachSafety(){
 loadBeachSafety(); setInterval(loadBeachSafety, 1800000);
 
 /* boot retries for the round-3 loaders (idempotent renders) */
-setTimeout(()=>{ loadSky(); loadAlmanac(); loadCasinos(); loadShelter(); loadEvac(); loadGas(); loadNeeds(); loadRip(); }, 25000);
+setTimeout(()=>{ loadSky(); loadAlmanac(); loadCasinos(); loadShelter(); loadEvac(); loadGas(); loadNeeds(); loadRip(); }, 5000); /* r4: preload during the video block, not 25s in */
 setTimeout(()=>{ loadAlmanac(); loadCasinos(); loadShelter(); }, 75000);
 
 /* =====================================================================
@@ -11707,10 +11917,21 @@ function issArcSVG(p){
 function renderIss(){
   const ps=issFuture();
   if(!ps.length){
+    const gen=issData&&issData.generated?new Date(issData.generated):null;
     $('isshero').innerHTML=`<div class="nlab">🛰️ INTERNATIONAL SPACE STATION</div>`+
       `<div class="when">No visible passes<br>this stretch</div>`+
-      `<div class="sub">${nEsc((issData&&issData.note)||'No pass over Gulfport in the next '+(issData&&issData.windowDays||10)+' days is both sunlit and high enough after dark. New ones come around every few weeks — we check daily.')}</div>`;
-    $('isslist').innerHTML='<div class="nlab">WHY THE GAP?</div><div class="nbody" style="margin-top:12px">The station only shows when it is still in sunlight while Gulfport is in the dark, and high enough to clear the trees. That window opens and closes through the month.</div>';
+      `<div class="sub">${nEsc((issData&&issData.note)||'No pass over Gulfport in the next '+(issData&&issData.windowDays||10)+' days is both sunlit and high enough after dark. New ones come around every few weeks — we check daily.')}</div>`+
+      `<div class="issstats2"><div><b>${issData&&issData.windowDays||10} days</b><span>Checked ahead</span></div>`+
+      `<div><b>20°+</b><span>Min. height to air</span></div>`+
+      `<div><b>${gen?gen.toLocaleDateString('en-US',{timeZone:CT_TZ,month:'short',day:'numeric'}):'Daily'}</b><span>Last checked</span></div></div>`+
+      `<div class="isslive" id="isslivepos">Locating the station right now\u2026</div>`;
+    $('isslist').innerHTML='<div class="nlab">WHY THE GAP?</div><div class="nbody" style="margin-top:12px">The station only shows when it is still in sunlight while Gulfport is in the dark, and high enough to clear the trees. That window opens and closes through the month.</div>'+
+      '<div class="isshow"><div class="nlab">HOW TO SPOT IT WHEN IT\u2019S BACK</div>'+
+      '<div class="row"><b>A steady bright star</b> — it does not blink like a plane</div>'+
+      '<div class="row"><b>Crosses the whole sky</b> in about 6 minutes, horizon to horizon</div>'+
+      '<div class="row"><b>Best right after sunset</b> or before sunrise, when the station is still in sunlight</div>'+
+      '<div class="row">New pass windows are checked <b>daily</b> — the next one posts here first</div></div>';
+    loadIssLive();
     return;
   }
   const p=ps[0];
@@ -11720,7 +11941,7 @@ function renderIss(){
     `<div class="sub">Look <b style="color:#fff">${nEsc(p.maxCompass||'')}</b> at its highest — it travels ${nEsc(p.direction||'')}, a steady bright star that does not blink.`+
     (p.brightSky?' <b style="color:#ffe9a8">The sky will still be bright</b> — this one may be hard to pick out.':'')+'</div>'+
     `<div id="issarc">${issArcSVG(p)}</div>`+
-    `<div class="issstats"><div><b>${p.maxElevDeg}°</b><span>HIGHEST POINT</span></div>`+
+    `<div class="issstats"><div><b>${(()=>{ const ms=Date.parse(p.max.iso)-Date.now(); if(!(ms>0)) return 'NOW'; const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4); return d?d+'d '+h+'h':h?h+'h '+String(mi).padStart(2,'0')+'m':mi+' min'; })()}</b><span>UNTIL HIGHEST POINT</span></div><div><b>${p.maxElevDeg}°</b><span>HIGHEST POINT</span></div>`+
     `<div><b>${Math.round(p.durationMin)} min</b><span>IN VIEW</span></div>`+
     `<div><b>${nEsc(p.brightness||'')}</b><span>BRIGHTNESS (EST.)</span></div></div>`;
   $('isslist').innerHTML='<div class="nlab">COMING UP — NEXT '+(issData.windowDays||10)+' DAYS</div>'+
@@ -11728,6 +11949,22 @@ function renderIss(){
       `<span>${x.maxElevDeg}° high · ${nEsc(x.direction||'')} · ${nEsc(String(x.brightness||'').toLowerCase())}${x.brightSky?' · bright sky':''}</span></div>`).join('')
       :'<div class="issrow"><span>That is the only qualifying pass in the window.</span></div>')+
     `<div class="nfoot" style="margin-top:auto">Times for Gulfport. Predictions drift a little as the station maneuvers — refreshed daily.</div>`;
+}
+/* live station position (wheretheiss.at, NORAD 25544) — real
+   telemetry for the no-passes stretch; fails quiet to a designed
+   line, never invented numbers */
+async function loadIssLive(){
+  const el=$('isslivepos'); if(!el) return;
+  try{
+    const j=await fetchJSONT('https://api.wheretheiss.at/v1/satellites/25544',6000,{cache:'no-store'});
+    if(!j||j.latitude==null) throw new Error('no fix');
+    const lat=Math.abs(j.latitude).toFixed(1)+'° '+(j.latitude>=0?'N':'S');
+    const lon=Math.abs(j.longitude).toFixed(1)+'° '+(j.longitude>=0?'E':'W');
+    const altMi=Math.round(j.altitude*0.621371), velMph=Math.round(j.velocity*0.621371).toLocaleString('en-US');
+    const el2=$('isslivepos'); if(!el2) return;
+    el2.innerHTML=`<b>THE STATION RIGHT NOW:</b> over ${lat}, ${lon} &middot; ${altMi} miles up &middot; traveling ${velMph} mph &middot; currently ${j.visibility==='eclipsed'?'in Earth\\u2019s shadow':'in sunlight'} <span style="color:#9fc2e8">(live position: wheretheiss.at)</span>`;
+  }catch(e){ const el2=$('isslivepos');
+    if(el2) el2.innerHTML='<b>THE STATION RIGHT NOW:</b> live position unavailable — pass predictions above are checked daily from CelesTrak elements.'; }
 }
 async function loadIss(){
   try{ issData=await nFetch('iss.json');
@@ -12059,6 +12296,67 @@ function cbCameraCommand(cmd){
   else if(cmd.action==='reset'){ cbCameraPost({action:'reset'}); }
 }
 if(!PREVIEW) cbCameraEnsure(); /* persistent from boot so OBS Interact paste flow works anytime */
+/* ===== IFRAME LIFECYCLE (round 4): flightdeck/flightwall/camera do
+   not stay loaded forever. Each unloads after an idle pass (scene
+   not on, not in its approach window) and reloads on approach:
+   fd approach = tfboard/evac/flights preload + its own enter;
+   fw approach = flightdeck pass (fwPreload) + its own enter;
+   camera reloads on Show (cbCameraEnsure). Camera NEVER unloads
+   while visible or while a guest call is connected, and its idle
+   window is long (15 min) so the OBS-Interact code-paste flow
+   keeps working in normal use. Preview instances hold their scene
+   by design — the control room unloads the whole preview instead.
+   ?cb_iframe_idle_ms= overrides the fd/fw idle window (tests). */
+let cbCamConnected=false;
+window.addEventListener('message',e=>{
+  const d=e.data||{};
+  if(d.source!=='cb-camera') return;
+  if(d.event==='connected') cbCamConnected=true;
+  else if(d.event==='disconnected') cbCamConnected=false;
+});
+const CB_IFRAME_IDLE_MS=(()=>{ try{
+  const v=Number(new URLSearchParams(location.search).get('cb_iframe_idle_ms'));
+  return (v>=1000&&v<=900000)?v:90000; }catch(e){ return 90000; } })();
+const CB_CAM_IDLE_MS=Math.max(CB_IFRAME_IDLE_MS,900000);
+let fdIdleSince=0, fwIdleSince=0, camIdleSince=Date.now();
+function cbUnloadFrame(id){
+  const f=$(id); if(!f||!f.getAttribute('src')) return false;
+  f.removeAttribute('src'); f.src='about:blank';
+  return true;
+}
+function cbIframeTick(){
+  if(PREVIEW) return;
+  const on=id=>{const el=$(id);return !!(el&&el.classList.contains('on'));};
+  const now=Date.now();
+  /* flight deck */
+  if(on('scene-flightdeck')||on('scene-tfboard')||on('scene-evac')||on('scene-flights')) fdIdleSince=0;
+  else if(fdLoaded){
+    if(!fdIdleSince) fdIdleSince=now;
+    else if(now-fdIdleSince>=CB_IFRAME_IDLE_MS){ cbUnloadFrame('fdframe'); fdLoaded=false; fdIdleSince=0; }
+  }
+  /* flight wall */
+  if(on('scene-flightwall')||on('scene-flightdeck')) fwIdleSince=0;
+  else if(fwLoaded){
+    if(!fwIdleSince) fwIdleSince=now;
+    else if(now-fwIdleSince>=CB_IFRAME_IDLE_MS){ cbUnloadFrame('fwframe'); fwLoaded=false; fwIdleSince=0; }
+  }
+  /* camera/guest receiver */
+  const cf=$('cb-camera');
+  if(cbCamVisible||cbCamConnected) camIdleSince=now;
+  else if(cf&&cf.getAttribute('src')&&cf.getAttribute('src')!=='about:blank'){
+    if(now-camIdleSince>=CB_CAM_IDLE_MS){ cbUnloadFrame('cb-camera'); camIdleSince=now; }
+  }
+}
+setInterval(cbIframeTick,5000);
+window.__iframeLifecycle={
+  state:()=>({fdLoaded:!!fdLoaded,fwLoaded:!!fwLoaded,
+    fdSrc:($('fdframe')||{}).getAttribute?$('fdframe').getAttribute('src'):null,
+    fwSrc:($('fwframe')||{}).getAttribute?$('fwframe').getAttribute('src'):null,
+    camSrc:($('cb-camera')||{}).getAttribute?$('cb-camera').getAttribute('src'):null,
+    camVisible:!!cbCamVisible,camConnected:!!cbCamConnected,
+    idleMs:CB_IFRAME_IDLE_MS,camIdleMs:CB_CAM_IDLE_MS}),
+  tick:cbIframeTick
+};
 /* --- sponsorNext (overlays panel Force Next) --- */
 let cbSponsorNextSeen='';
 function cbSponsorNextApply(st){

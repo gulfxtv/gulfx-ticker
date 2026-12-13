@@ -36,7 +36,7 @@
     if (global.__adScheduleUI && !opts.force) return global.__adScheduleUI;
     var doc = global.document;
     if (!doc || !doc.getElementById('dock')) return null;
-    var entries = [];
+    var entries = [], dirty = false; /* unsaved edits must survive tab clicks / late load */
     var tabs = doc.querySelector('#dock .tabs');
     var btn = doc.createElement('button');
     btn.dataset.tab = 'ads'; btn.textContent = 'Ad Schedule';
@@ -106,9 +106,9 @@
         row.querySelector('span').textContent = slots + ' CT · ' + e.durationSec + 's';
         var t = row.querySelector('[data-act=toggle]');
         t.textContent = e.enabled === false ? 'Enable' : 'Disable';
-        t.onclick = function () { e.enabled = e.enabled === false; render(); };
+        t.onclick = function () { e.enabled = e.enabled === false; dirty = true; render(); };
         row.querySelector('[data-act=del]').onclick = function () {
-          entries.splice(i, 1); render();
+          entries.splice(i, 1); dirty = true; render();
         };
         box.appendChild(row);
       });
@@ -118,14 +118,14 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           var st = (j && j.state) || {};
-          if (Array.isArray(st.adSchedule)) { entries = st.adSchedule; render(); }
+          if (Array.isArray(st.adSchedule) && !dirty) { entries = st.adSchedule; render(); }
         }).catch(function () {});
     }
     $('ads-add').onclick = function () {
       var d = draft();
       if (!d.sponsor) { $('ads-msg').textContent = 'Pick a sponsor or type a custom name.'; return; }
       if (!slotsFor(d).length) { $('ads-msg').textContent = 'No valid slots — check hours.'; return; }
-      entries.push(d); render();
+      entries.push(d); dirty = true; render();
       $('ads-msg').textContent = 'Added. Hit "Save schedule to channel" to make it live.';
     };
     $('ads-save').onclick = function () {
@@ -134,6 +134,7 @@
       }
       global.__saveControlState({ adSchedule: entries }, 'ad schedule')
         .then(function (ok) {
+          if (ok) dirty = false;
           $('ads-msg').textContent = ok
             ? 'Saved. Channel picks it up on its next poll (~30–90s).'
             : 'Save failed — token needed? See Settings → Connect.';

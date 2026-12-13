@@ -48,7 +48,7 @@
   }
   function norm(e) {
     if (!e || !e.sponsor || !e.ts) return null;
-    var type = ['scene', 'rail', 'overlay'].indexOf(e.type) >= 0 ? e.type : 'scene';
+    var type = ['scene', 'rail', 'overlay', 'ad-schedule'].indexOf(e.type) >= 0 ? e.type : 'scene';
     return {
       id: String(e.id || (Date.parse(e.ts) + '|' + type + '|' + e.sponsor)),
       ts: new Date(e.ts).toISOString(),
@@ -85,7 +85,7 @@
   function totals() {
     var by = {};
     entries.forEach(function (e) {
-      var t = by[e.sponsor] || (by[e.sponsor] = { sponsor: e.sponsor, n: 0, sec: 0, scene: 0, rail: 0, overlay: 0 });
+      var t = by[e.sponsor] || (by[e.sponsor] = { sponsor: e.sponsor, n: 0, sec: 0, scene: 0, rail: 0, overlay: 0, 'ad-schedule': 0 });
       t.n++; t.sec += e.durationSec; t[e.type]++;
     });
     return Object.keys(by).map(function (k) { return by[k]; })
@@ -101,7 +101,7 @@
       return '<div class="srcrow" style="display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--edge,#24344a)">' +
         '<b style="flex:1">' + esc(x.sponsor) + '</b>' +
         '<span>' + x.n + ' airings</span><span>' + fmtDur(x.sec) + ' total</span>' +
-        '<span style="color:var(--dim,#93a5ba)">scene ' + x.scene + ' &middot; rail ' + x.rail + ' &middot; overlay ' + x.overlay + '</span></div>';
+        '<span style="color:var(--dim,#93a5ba)">scene ' + x.scene + ' &middot; rail ' + x.rail + ' &middot; overlay ' + x.overlay + ' &middot; scheduled ' + (x['ad-schedule'] || 0) + '</span></div>';
     }).join('') : '<p class="note">No sponsor airings on file yet.</p>';
     var latest = entries.slice(-200).reverse();
     rows.innerHTML = latest.map(function (e) {

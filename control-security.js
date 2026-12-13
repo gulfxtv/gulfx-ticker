@@ -65,7 +65,10 @@
   var TAB_ROLE = { scenes: 'operator', videos: 'operator', gfx: 'operator',
     lower: 'operator', rundown: 'operator', score: 'operator', cues: 'operator',
     camera: 'operator', deck: 'operator', ads: 'operator', proof: 'operator',
-    shoutouts: 'operator', music: 'operator', audience: 'viewer', settings: 'admin' };
+    shoutouts: 'operator', music: 'operator', audience: 'viewer', settings: 'admin',
+    setup: 'admin', director: 'operator', ticker: 'operator', graphics: 'operator',
+    sponsors: 'operator', fbcomments: 'operator', ships: 'operator', stream: 'operator',
+    tests: 'operator' }; /* setup holds the GitHub token: admin, not operator (audit Dec 12) */
   var STORE_KEY = 'cb_security_v2', LEGACY_KEY = 'cb_roles_v1',
       AUDIT_KEY = 'cb_security_audit_v1', AUDIT_CAP = 500,
       DEFAULT_TIMEOUT_MIN = 30;
@@ -219,7 +222,11 @@
     var role = hasPins ? 'viewer' : 'admin';
     try {
       var savedRole = global.sessionStorage.getItem('cb_role');
-      if (hasPins && savedRole && RANK[savedRole] != null) role = savedRole;
+      var savedAt = Number(global.sessionStorage.getItem('cb_role_at')) || 0;
+      var idleMs = store.timeoutMin ? store.timeoutMin * 60000 : 0;
+      /* a restored tab days later must not resurrect an unlocked session */
+      if (hasPins && savedRole && RANK[savedRole] != null &&
+          (!idleMs || (savedAt && Date.now() - savedAt < idleMs))) role = savedRole;
     } catch (e) {}
     var listeners = [], idleTimer = null, lastActivity = Date.now();
 
@@ -335,7 +342,8 @@
         if (el.getAttribute('data-cb-gate') === 'hide') el.style.display = ok ? '' : 'none';
         else if ('disabled' in el) el.disabled = !ok;
       });
-      try { global.sessionStorage.setItem('cb_role', role); } catch (e) {}
+      try { global.sessionStorage.setItem('cb_role', role);
+            global.sessionStorage.setItem('cb_role_at', String(Date.now())); } catch (e) {}
       sessionNote();
     }
     function setRole(r, why) {
@@ -367,6 +375,12 @@
 
     function tryPin(pin) {
       pin = String(pin || '').trim();
+      var lo = store.lockout || {};
+      if (lo.until && Date.now() < lo.until) {
+        audit.log('login-locked', role, 'PIN entry locked out after repeated failures');
+        renderAudit();
+        return Promise.resolve('locked:' + Math.ceil((lo.until - Date.now()) / 1000));
+      }
       return migrationDone.then(function () {
         return Promise.all([
           verifyPin(pin, store.pins.admin),
@@ -375,10 +389,16 @@
       }).then(function (res) {
         var matched = res[0].ok ? 'admin' : (res[1].ok ? 'operator' : null);
         if (!matched) {
-          audit.log('login-fail', role, 'wrong PIN entered');
+          var lo2 = store.lockout || { fails: 0, until: 0 };
+          lo2.fails = (lo2.fails || 0) + 1;
+          if (lo2.fails >= 5) { lo2.until = Date.now() + 60000; lo2.fails = 0; }
+          store.lockout = lo2; saveStore();
+          audit.log('login-fail', role, 'wrong PIN entered' +
+            (lo2.until > Date.now() ? ' — locked out 60s' : ''));
           renderAudit();
-          return null;
+          return lo2.until > Date.now() ? 'locked:60' : null;
         }
+        if (store.lockout) { store.lockout = { fails: 0, until: 0 }; saveStore(); }
         var idx = matched === 'admin' ? 0 : 1;
         var finish = function () {
           audit.log('login-success', matched, 'PIN accepted');
@@ -407,7 +427,9 @@
       if (pin == null) return;
       if (!pin.trim()) { lock('blank PIN'); return; }
       tryPin(pin).then(function (matched) {
-        if (!matched) alert('Wrong PIN. Staying ' + role + '.');
+        if (typeof matched === 'string' && matched.indexOf('locked:') === 0)
+          alert('Too many wrong PINs — locked out for ' + matched.slice(7) + 's. Staying ' + role + '.');
+        else if (!matched) alert('Wrong PIN. Staying ' + role + '.');
       });
     };
     lockBtn.onclick = function () { lock('manual Lock button'); };

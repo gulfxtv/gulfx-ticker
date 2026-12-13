@@ -308,10 +308,14 @@
     setInterval(function () { lease(false); }, 25 * 60000);
 
     /* ---- control-room presence: sparse (5 min), budgeted ---- */
-    var ctlSid = 'ctl-' + Math.random().toString(36).slice(2, 10), ctlSent = 0;
+    var ctlSid = 'ctl-' + Math.random().toString(36).slice(2, 10);
     function ctlBeat() {
-      if (!topic || doc.hidden || ctlSent >= 60) return; /* 60/day cap, shared IP */
-      ctlSent++;
+      var rec = { day: dayKey(Date.now()), n: 0 };
+      try { var r = JSON.parse(global.localStorage.getItem('cb_ctl_beat_day') || '{}');
+            if (r.day === rec.day) rec.n = r.n | 0; } catch (e) {}
+      if (!topic || doc.hidden || rec.n >= 60) return; /* 60/day cap, shared IP, survives reload */
+      rec.n++;
+      try { global.localStorage.setItem('cb_ctl_beat_day', JSON.stringify(rec)); } catch (e) {}
       fetch(server + '/' + topic + '-up', { method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ v: 1, kind: 'presence', sid: ctlSid, type: 'control',

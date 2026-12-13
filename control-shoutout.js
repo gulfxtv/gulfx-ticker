@@ -66,7 +66,15 @@
       d.state.shoutQueue = snapshot;
       if (mutState) mutState(d.state);
       d.state.updated = Date.now();
-    }, label).then(function (ok) { render(); return ok; });
+    }, label).then(function (ok) {
+      render();
+      setMsg(ok ? label + ' — saved.'
+                : 'FAILED to save (' + label + ') — nothing reached the channel. Check token/relay, then retry.');
+      return ok;
+    }).catch(function () {
+      render(); setMsg('FAILED to save (' + label + ') — nothing reached the channel.');
+      return false;
+    });
   }
   function refresh() {
     if (!hasWriter()) {

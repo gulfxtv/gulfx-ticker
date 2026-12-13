@@ -73,6 +73,7 @@
     if (draft && Array.isArray(draft.items)) ticker = draft;
   } catch (e) {}
   var tickerDirty = false;
+  try { tickerDirty = !!(draft && draft._dirty); } catch (e) {}
 
   function tickerTabHTML() {
     return '<h3>The Pulse ticker editor</h3>' +
@@ -114,7 +115,8 @@
     return true;
   }
   function saveDraft() {
-    try { localStorage.setItem('cb_ticker_draft', JSON.stringify(ticker)); } catch (e) {}
+    try { localStorage.setItem('cb_ticker_draft',
+      JSON.stringify(Object.assign({}, ticker, { _dirty: tickerDirty }))); } catch (e) {}
   }
   function markDirty() {
     tickerDirty = true; saveDraft(); renderTickerList(); startPreview();
@@ -226,7 +228,9 @@
         d.state = d.state || {}; d.state.ticker = payload; d.state.updated = Date.now();
       }, 'ticker ' + payload.mode + ' (' + payload.items.length + ' msgs, ' + payload.speed + 'px/s)')
       .then(function (ok) {
-        if (ok) { tickerDirty = false; renderTickerList(); startPreview();
+        if (ok) { tickerDirty = false;
+          try { localStorage.removeItem('cb_ticker_draft'); } catch (e) {}
+          renderTickerList(); startPreview();
           $('cbtick-note').textContent = 'Sent. The Pulse picks it up live.'; }
       });
     };
@@ -446,7 +450,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var st = (j && j.state) || {};
-        if (st.ticker && !tickerDirty && !localStorage.getItem('cb_ticker_draft')) {
+        if (st.ticker && !tickerDirty) { /* sent draft cleared; only unsent edits block sync */
           ticker = { on: st.ticker.on !== false, mode: st.ticker.mode || 'mix',
             speed: Math.max(40, Math.min(400, Number(st.ticker.speed) || 168)),
             items: Array.isArray(st.ticker.items) ? st.ticker.items.slice(0, 30) : [] };

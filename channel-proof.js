@@ -40,7 +40,14 @@
 (function () {
   'use strict';
   if (window.__proofLog) return; /* load once */
-  if (/[?&]preview=/.test(location.search)) { window.__proofLog = { preview: true, entries: function () { return []; } }; return; }
+  var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  /* audit Dec 12: watch.html + control program monitor iframe the channel
+     with no preview flag — every viewer/monitor was logging (and relay-
+     publishing) sponsor airings, inflating proof totals. Only the real
+     program counts: top-level (OBS) or backup.html's iframe (?backup=). */
+  if (/[?&]preview=/.test(location.search) ||
+      (framed && !/[?&]backup=/.test(location.search) && !/[?&]proof=1/.test(location.search))) {
+    window.__proofLog = { preview: true, entries: function () { return []; } }; return; }
 
   var KEY = 'cb_proof_log_v1', CAP = 1000;
   var open = {}; /* type -> {sponsor, startMs} */

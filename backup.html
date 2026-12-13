@@ -148,7 +148,11 @@
       .catch(function(e){ if (to) clearTimeout(to); throw e; });
   }
   function heartbeat(){
-    return Promise.all([fetchJson('control.json'), fetchJson('playnow.json')])
+    /* control.json is the health signal; playnow.json is last-known
+       decoration — a missing/stale playnow must not slate a healthy
+       channel (audit Dec 12). */
+    return Promise.all([fetchJson('control.json'),
+        fetchJson('playnow.json').catch(function(){ return null; })])
       .then(function(v){ return {control: v[0], playnow: v[1]}; });
   }
 

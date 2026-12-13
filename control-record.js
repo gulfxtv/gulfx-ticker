@@ -51,8 +51,8 @@
       if (!d) return { error: 'Cannot reach inside that monitor (cross-origin or not loaded). Load it first; if it is a cross-origin embed, use OBS.' };
       var vids = Array.prototype.slice.call(d.querySelectorAll('video'));
       var playing = vids.filter(function (v) { return !v.paused && v.readyState >= 2; });
-      var v = playing[0] || vids.filter(function (x) { return x.readyState >= 2; })[0];
-      if (!v) return { error: 'No playing video in that monitor right now (graphics/radar scene?). Nothing to record here — OBS captures everything.' };
+      var v = playing[0];
+      if (!v) return { error: 'No PLAYING video in that monitor right now (paused/graphics/radar scene?). Nothing to record here — OBS captures everything.' };
       return { video: v };
     }
     function begin(frameId, lbl) {
@@ -73,7 +73,11 @@
       catch (e) { msg('Recorder failed to start: ' + e.message); rec = null; return; }
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = finish;
+      rec.onerror = function (e) { msg('Recorder error: ' + ((e.error && e.error.message) || 'unknown')); };
+      try { stream.getVideoTracks().forEach(function (t) {
+        t.addEventListener('ended', function () { if (rec) rec.stop(); }); }); } catch (e) {}
       rec.start(1000);
+      setTimeout(function () { if (rec) { msg('10-minute cap reached — stopping + downloading.'); rec.stop(); } }, 600000);
       $('cb-rec-stop').disabled = false;
       $('cb-rec-start').disabled = true; $('cb-rec-live').disabled = true;
       tick = setInterval(function () {

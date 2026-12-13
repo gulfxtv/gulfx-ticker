@@ -190,10 +190,10 @@ const LIMITS='Heads up: this connects phone-to-studio directly, no server in the
 let stream=null,pc=null,dc=null,facing='user',usingScreen=false,connected=false;
 const statusEl=$('status');
 async function startCamera(deviceId){
-  stopTracks();
   const video=deviceId?{deviceId:{exact:deviceId},width:{ideal:1280},height:{ideal:720}}
                       :{facingMode:facing,width:{ideal:1280},height:{ideal:720}};
-  stream=await navigator.mediaDevices.getUserMedia({video,audio:{echoCancellation:true,noiseSuppression:true}});
+  const next=await navigator.mediaDevices.getUserMedia({video,audio:{echoCancellation:true,noiseSuppression:true}});
+  stopTracks(); stream=next; /* old camera survives a failed flip/switch */
   usingScreen=false; showPreview(); applyToggles(); await listDevices();
   if(pc&&connected)await replaceTracks();
 }
@@ -240,9 +240,15 @@ async function createCode(){
   dc.onopen=sendName;
   pc.onconnectionstatechange=()=>{
     const s=pc.connectionState;
-    if(s==='connected'){connected=true;setStatus(statusEl,'🟢 You are LIVE on Coast Beacon.','ok');postParent({event:'connected'});}
-    else if(s==='disconnected'||s==='failed'||s==='closed'){
-      if(connected)setStatus(statusEl,'Connection lost. Create a fresh code to reconnect.','err');
+    if(s==='connected'){connected=true;clearTimeout(pc._cbConnTimer);
+      setStatus(statusEl,'🟢 You are LIVE on Coast Beacon.','ok');postParent({event:'connected'});}
+    else if(s==='disconnected'){ /* transient: ICE may recover on its own */
+      if(connected)setStatus(statusEl,'Connection wobbling… give it a few seconds.');
+      postParent({event:'disconnected',state:s});
+    }
+    else if(s==='failed'||s==='closed'){
+      clearTimeout(pc._cbConnTimer);
+      if(connected||s==='failed')setStatus(statusEl,'Connection failed/lost. Create a fresh code to reconnect (try Wi-Fi — some networks need a relay Coast Beacon does not run).','err');
       connected=false;postParent({event:'disconnected',state:s});
     }
   };
@@ -261,8 +267,12 @@ async function connectWithAnswer(codeText){
   try{
     const desc=await decodeCode(codeText!==undefined?codeText:$('answerIn').value);
     if(desc.type!=='answer')throw new Error('That is not a reply code — it looks like a guest code. Paste the code the studio sent back.');
+    if(pc.remoteDescription)throw new Error('Already connecting/connected with a reply code. Hang up and create a fresh code to start over.');
     await pc.setRemoteDescription(desc);
     setStatus(statusEl,'Connecting…');
+    clearTimeout(pc._cbConnTimer);
+    pc._cbConnTimer=setTimeout(()=>{ if(!connected)
+      setStatus(statusEl,'Still not connected after 30s — the network likely blocked the direct connection. Try Wi-Fi / a different network, then create a fresh code.','err'); },30000);
     postParent({event:'answer-accepted'});
   }catch(e){setStatus(statusEl,e.message,'err');}
 }
@@ -306,12 +316,17 @@ function initReceive(){
       const desc=await decodeCode(codeText!==undefined?codeText:$('offerIn').value);
       if(desc.type!=='offer')throw new Error('That is a reply code, not a guest/camera code. Paste the code they sent you.');
       if(rpc){try{rpc.close();}catch(e){}}
+      const oldV=$('remote'); if(oldV.srcObject){oldV.srcObject.getTracks().forEach(t=>t.stop());oldV.srcObject=null;}
       rpc=new RTCPeerConnection(ICE);
       rpc.ontrack=e=>{
         const v=$('remote');
         if(!v.srcObject)v.srcObject=new MediaStream();
         if(!v.srcObject.getTracks().includes(e.track))v.srcObject.addTrack(e.track);
-        v.style.display='block'; $('slate').style.display='none'; $('liveBug').style.display='block';
+        /* audit Dec 12: ontrack fires from SDP before any frame flows —
+           LIVE/video only once actually playing or ICE-connected */
+        const showLive=()=>{ v.style.display='block'; $('slate').style.display='none'; $('liveBug').style.display='block'; };
+        if(rpc.connectionState==='connected')showLive();
+        else v.addEventListener('playing',showLive,{once:true});
         v.muted=qs.get('muted')==='1';
         v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{});
           if(qs.get('muted')!=='1')$('soundBtn').style.display='block'; });
@@ -323,8 +338,10 @@ function initReceive(){
       rpc.onconnectionstatechange=()=>{
         const s=rpc.connectionState;
         postParent({event:'connection',state:s});
-        if(s==='connected'){ setStatus(rStatus,'🟢 Connected.','ok'); postParent({event:'connected'}); }
-        else if(s==='disconnected'||s==='failed'||s==='closed'){
+        if(s==='connected'){ setStatus(rStatus,'🟢 Connected.','ok'); postParent({event:'connected'});
+          if($('remote').srcObject){$('remote').style.display='block';$('slate').style.display='none';$('liveBug').style.display='block';} }
+        else if(s==='disconnected'){ setStatus(rStatus,'Connection wobbling…','err'); }
+        else if(s==='failed'||s==='closed'){
           slate('Guest disconnected','The call ended or the network dropped it. Reset and use a fresh code to reconnect.');
           $('resetBtn').style.display=''; $('lowerThird').style.display=gotName&&qs.get('name')?'block':'none';
           setStatus(rStatus,'Disconnected ('+s+').','err');
@@ -344,6 +361,8 @@ function initReceive(){
   }
   function reset(){
     if(rpc){try{rpc.close();}catch(e){} rpc=null;}
+    const rv=$('remote'); if(rv.srcObject){rv.srcObject.getTracks().forEach(t=>t.stop());rv.srcObject=null;}
+    $('soundBtn').style.display='none';
     $('offerIn').value='';$('answerOut').value='';$('resetBtn').style.display='none';
     if(!qs.get('name'))$('lowerThird').style.display='none';
     slate(label?('Waiting for '+label+'…'):'Waiting for camera…',
@@ -380,7 +399,9 @@ if((new URLSearchParams(location.search).get('mode')||'send').toLowerCase()!=='r
   };
   $('micBtn').onclick=e=>{e.target.dataset.on=e.target.dataset.on==='0'?'1':'0';applyToggles();};
   $('camBtn').onclick=e=>{e.target.dataset.on=e.target.dataset.on==='0'?'1':'0';applyToggles();};
-  $('flipBtn').onclick=async()=>{facing=facing==='user'?'environment':'user';try{await startCamera();}catch(e){setStatus(statusEl,'Could not flip: '+e.message,'err');}};
+  $('flipBtn').onclick=async()=>{facing=facing==='user'?'environment':'user';try{await startCamera();
+  $('step2').classList.add('on');setStatus(statusEl,'Camera is on. Step 2: create your code.','ok');
+}catch(e){setStatus(statusEl,'Could not flip: '+e.message,'err');}};
   $('screenBtn').onclick=async()=>{try{await startScreen();$('previewWrap').classList.add('screen');
     $('step2').classList.add('on');setStatus(statusEl,'Sharing screen. Create a code for the receiver.','ok');
   }catch(e){setStatus(statusEl,'Screen share cancelled or blocked: '+e.message,'err');}};

@@ -159,8 +159,9 @@ function send(){
   .then(function(r){
     if(r&&r.status===429){ backoffUntil=Date.now()+600000;
       hbUi(false,'viewer counting: relay busy, retrying slowly — video unaffected'); }
-    else hbUi(true,'counted as 1 watching page (anonymous)');
-  }).catch(function(){ hbUi(true,'counted as 1 watching page (anonymous)'); /* simple POST: sent even if response hidden */ });
+    else if(r&&r.ok)hbUi(true,'counted as 1 watching page (anonymous)');
+    else hbUi(false,'viewer counting: relay error — not counted right now, video unaffected');
+  }).catch(function(){ hbUi(false,'viewer counting: relay unreachable — not counted right now, video unaffected'); });
   var iv=intervalMs(), jitter=Math.floor(Math.random()*16000)-8000;
   timer=setTimeout(send,Math.max(20000,iv+jitter));
 }
@@ -178,8 +179,10 @@ try{ if(!topic)topic=localStorage.getItem('cb_relay_topic')||'';
 fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
 .then(function(j){ var sl=((j&&j.state)||{}).streamLinks||{}; var box=$('streamlinks'); if(!box)return;
   var html='';
-  if(sl.youtube)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+sl.youtube+'">Watch on YouTube</a> ';
-  if(sl.facebook)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+sl.facebook+'">Watch on Facebook</a>';
+  var okUrl=function(u){return typeof u==='string'&&/^https:\/\/[A-Za-z0-9.-]+(?::\d+)?(?:\/[^\s"'<>]*)?$/.test(u)?u:'';};
+  var yt=okUrl(sl.youtube), fb=okUrl(sl.facebook);
+  if(yt)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+yt+'">Watch on YouTube</a> ';
+  if(fb)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+fb+'">Watch on Facebook</a>';
   if(html){box.innerHTML=html;box.style.display='';}
 }).catch(function(){});
 if(topic||hbOff)startCounting();

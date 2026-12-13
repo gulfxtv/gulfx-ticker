@@ -66,7 +66,7 @@
     var fetchFn = opts.fetch || global.fetch;
     var qs = ''; try { qs = global.location.search || ''; } catch (e) {}
     var framed = false; try { framed = global.top !== global.self; } catch (e) { framed = true; }
-    if ((/[?&]preview=/.test(qs) || framed) && !/[?&]presence=1/.test(qs))
+    if ((/[?&]preview=/.test(qs) || (framed && !/[?&]backup=/.test(qs))) && !/[?&]presence=1/.test(qs)) /* backup.html OBS iframe IS program */
       return { disabled: 'preview-or-iframe', stop: function () {} };
 
     var type = (global.obsstudio || /[?&]obs=1/.test(qs)) ? 'obs' : 'channel';

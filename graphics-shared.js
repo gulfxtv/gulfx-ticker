@@ -607,7 +607,14 @@
         blocks.push({ t: 'bullets', h: bh - 22 });
       }
       var totalH = blocks.reduce(function (a, b) { return a + b.h; }, 0);
-      var y = Math.max(120, (1080 - 190 - totalH) / 2 + 40);
+      /* audit Dec 12: long headline+bullets ran off the bottom silently.
+         Shrink the text block to fit the safe area instead. */
+      var fit = totalH > 800 ? Math.max(0.45, 800 / totalH) : 1;
+      if (fit < 1) warnings.push('text was long — shrunk to ' + Math.round(fit * 100) + '% to fit the frame');
+      var y = fit < 1 ? (1080 - 190 - totalH) / 2 + 40
+                      : Math.max(120, (1080 - 190 - totalH) / 2 + 40);
+      ctx.save();
+      if (fit < 1) { ctx.translate(960, 500); ctx.scale(fit, fit); ctx.translate(-960, -500); }
       blocks.forEach(function (b) {
         if (b.t === 'kicker') {
           ctx.font = '800 ' + Math.round(36 * scale) + 'px "Segoe UI",Arial,sans-serif';
@@ -652,6 +659,7 @@
           y -= 22;
         }
       });
+      ctx.restore();
       /* logo */
       if (logo && logo.file) {
         if (imgs[1]) {
