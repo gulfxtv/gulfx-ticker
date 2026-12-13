@@ -47,11 +47,11 @@
     if (host && card.parentNode !== host) host.appendChild(card);
   }
 
-  var shownKey = '', hideTimer = null;
+  var shownKey = '', hideTimer = null, firstSeen = {}, expiredKeys = {};
   function photoOK(u) {
     u = String(u || '').trim();
     if (!u) return '';
-    if (/^data:image\//i.test(u)) return u;
+    if (/^data:image\/(png|jpe?g|gif|webp);/i.test(u)) return u; /* r5: no SVG data URIs */
     if (/^https?:\/\//i.test(u)) return u;
     if (/^[a-z0-9._\-/]+$/i.test(u) && u.indexOf('..') < 0) return u; /* relative file */
     return '';
@@ -70,19 +70,27 @@
     mount();
     if (!so || !(so.name || so.message)) { if (shownKey) hide(); return; }
     var until = Number(so.until) || 0;
-    var remain = until - Date.now();
-    if (remain <= 0) { if (shownKey) hide(); return; }
     var key = String(so.id || '') + '|' + until + '|' + (so.name || '');
+    /* r5: hard cap is from FIRST SIGHT and a capped card never re-shows —
+       a far-future until used to cycle back on every 120s forever */
+    if (!firstSeen[key]) firstSeen[key] = Date.now();
+    var capUntil = Math.min(until, firstSeen[key] + 120000);
+    var remain = capUntil - Date.now();
+    if (remain <= 0 || expiredKeys[key]) {
+      expiredKeys[key] = 1;
+      if (shownKey === key) hide();
+      return;
+    }
     if (key === shownKey) return;
     shownKey = key;
-    card.querySelector('.cbso-name').textContent = String(so.name || '');
-    card.querySelector('.cbso-msg').textContent = String(so.message || '');
+    card.querySelector('.cbso-name').textContent = String(so.name || '').slice(0, 80);
+    card.querySelector('.cbso-msg').textContent = String(so.message || '').slice(0, 240);
     var img = card.querySelector('img'), src = photoOK(so.photo);
     if (src) { img.src = src; img.style.display = ''; }
     else { img.removeAttribute('src'); img.style.display = 'none'; }
     if (!suppressed()) card.classList.add('on');
     if (hideTimer) clearTimeout(hideTimer);
-    hideTimer = setTimeout(hide, Math.min(remain, 120000));
+    hideTimer = setTimeout(function () { expiredKeys[key] = 1; hide(); }, remain);
   }
   function tick() {
     if (suppressed() && card.classList.contains('on')) card.classList.remove('on');

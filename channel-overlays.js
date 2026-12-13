@@ -126,7 +126,7 @@
     return e;
   }
   function num(v, d) { var n = Number(v); return isFinite(n) ? n : (d || 0); }
-  function str(v) { return v == null ? '' : String(v); }
+  function str(v, max) { return v == null ? '' : String(v).slice(0, max || 400); } /* r5: unbounded text blew the layout */
   function color(v, d) { return /^#[0-9a-f]{6}$/i.test(str(v)) ? v : d; }
   function fmtClock(totalSec) {
     var s = Math.max(0, Math.ceil(totalSec));
@@ -208,11 +208,13 @@
     ui.alert = al;
   }
 
-  function fresh(o) { /* visible + not auto-expired */
+  function fresh(o, maxAgeH) { /* visible + not auto-expired */
     if (!o || !o.visible) return false;
     var now = Date.now();
     if (o.expiresAt && now >= num(o.expiresAt)) return false;
     if (o.hideSec > 0 && o.shownAt && now >= num(o.shownAt) + num(o.hideSec) * 1000) return false;
+    /* r5: a stale control.json must not resurrect a takeover/comment on reload */
+    if (maxAgeH && o.shownAt && now - num(o.shownAt) > maxAgeH * 3600e3) return false;
     return true;
   }
 
@@ -226,13 +228,13 @@
     var sbOn = fresh(sb);
     ui.score.classList.toggle('cbov-on', sbOn);
     if (sbOn) {
-      ui.home.name.textContent = str(sb.homeName) || 'HOME';
-      ui.away.name.textContent = str(sb.awayName) || 'AWAY';
+      ui.home.name.textContent = str(sb.homeName, 24) || 'HOME';
+      ui.away.name.textContent = str(sb.awayName, 24) || 'AWAY';
       ui.home.score.textContent = String(num(sb.homeScore));
       ui.away.score.textContent = String(num(sb.awayScore));
       ui.home.chip.style.background = color(sb.homeColor, '#f5b921');
       ui.away.chip.style.background = color(sb.awayColor, '#38bdf8');
-      ui.period.textContent = str(sb.period);
+      ui.period.textContent = str(sb.period, 16);
       ui.period.style.display = sb.period ? '' : 'none';
       var base = num(sb.clockBaseSec), elapsed = sb.clockRunning && sb.clockStartedAt
         ? (now - num(sb.clockStartedAt)) / 1000 : 0;
@@ -243,15 +245,15 @@
 
     /* 2 — weather alert takeover */
     var wa = state.wxAlert || {};
-    var waOn = fresh(wa) && !!(wa.headline || wa.text);
+    var waOn = fresh(wa, 2) && !!(wa.headline || wa.text);
     ui.alert.classList.toggle('cbov-on', waOn);
     if (waOn) {
       var sev = ['warning', 'watch', 'advisory'].indexOf(wa.severity) >= 0 ? wa.severity : 'warning';
       ui.alert.className = 'cbov-card cbov-on cbov-sev-' + sev;
       ui.asev.textContent = sev.toUpperCase();
-      ui.atitle.textContent = str(wa.headline);
-      ui.abody.textContent = str(wa.text);
-      var crawl = str(wa.crawl) || str(wa.headline);
+      ui.atitle.textContent = str(wa.headline, 160);
+      ui.abody.textContent = str(wa.text, 600);
+      var crawl = str(wa.crawl, 240) || str(wa.headline, 160);
       var crawlText = (crawl + '   •   ').repeat(4);
       if (ui.acrawl.textContent !== crawlText) ui.acrawl.textContent = crawlText;
     }
@@ -267,25 +269,25 @@
     ui.count.classList.toggle('cbov-full', cd.mode === 'full');
     ui.count.classList.toggle('cbov-ended', ended);
     if (cdOn) {
-      ui.kmsg.textContent = str(cd.message) || 'STARTING SOON';
+      ui.kmsg.textContent = str(cd.message, 80) || 'STARTING SOON';
       ui.ktime.textContent = fmtCount(remain);
-      ui.kend.textContent = str(cd.endMessage) || 'WE ARE LIVE';
+      ui.kend.textContent = str(cd.endMessage, 80) || 'WE ARE LIVE';
     }
 
     /* 4 — featured comment (manual paste only, never auto-pulled) */
     var fc = state.featuredComment || {};
-    var fcOn = fresh(fc) && !!(fc.name || fc.message);
+    var fcOn = fresh(fc, 2) && !!(fc.name || fc.message);
     ui.comment.classList.toggle('cbov-on', fcOn);
     if (fcOn) {
-      ui.ckick.textContent = (str(fc.source) || 'FEATURED COMMENT').toUpperCase();
-      ui.cname.textContent = str(fc.name);
-      ui.cmsg.textContent = str(fc.message);
+      ui.ckick.textContent = (str(fc.source, 40) || 'FEATURED COMMENT').toUpperCase();
+      ui.cname.textContent = str(fc.name, 80);
+      ui.cmsg.textContent = str(fc.message, 400);
     }
 
     /* 5 — sponsor card (state, or local __sponsorForce fallback) */
     var card = state.sponsorCard || {};
     var key = null;
-    if (fresh(card) && SPONSORS[card.sponsor]) key = card.sponsor;
+    if (fresh(card) && Object.prototype.hasOwnProperty.call(SPONSORS, card.sponsor)) key = card.sponsor;
     else if (localSponsor && now < localSponsor.until) key = localSponsor.key;
     ui.sponsor.classList.toggle('cbov-on', !!key);
     if (key && ui.sponsor.dataset.key !== key) {
@@ -332,7 +334,7 @@
      state.sponsorNext (written by the control panel) is consumed by
      integration's rotation the same way. */
   window.__sponsorForce = function (name) {
-    if (!SPONSORS[name]) return false;
+    if (!Object.prototype.hasOwnProperty.call(SPONSORS, name)) return false;
     window.__sponsorNext = name;
     try {
       document.dispatchEvent(new CustomEvent('cbov:sponsor-force', { detail: { sponsor: name } }));

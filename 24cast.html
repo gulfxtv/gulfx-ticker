@@ -3378,11 +3378,13 @@ if(PREVIEW) document.body.classList.add('preview');
    the Red Cross blood-drive list (a drive AT a blocked venue still
    puts the name and address on air). Reverse by editing this regex. */
 const CHANNEL_BLOCK=/scarlet\s*pearl|raising\s*cane/i;
-function channelBlocked(x){
+function channelBlocked(x,depth){ /* r5: deep — a nested venue object must not slip the blocklist */
   if(x==null) return false;
   if(typeof x==='string') return CHANNEL_BLOCK.test(x);
-  try{ return CHANNEL_BLOCK.test(Object.values(x).filter(v=>typeof v==='string').join(' ')); }catch(e){ return false; }
+  if(typeof x!=='object' || (depth||0)>4) return false;
+  try{ return Object.values(x).some(v=>channelBlocked(v,(depth||0)+1)); }catch(e){ return false; }
 }
+const escAttr=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function cleanLoc(s){ /* raw Facebook location tails off the TV */
   return String(s||'').replace(/,\s*United States\b.*$/i,'').replace(/,\s*Mississippi\s+\d{5}(-\d{4})?\s*$/i,'').replace(/\s{2,}/g,' ').trim();
 }
@@ -3496,7 +3498,7 @@ async function loadSponsors(){
 let railIdx=0;
 function flipHTML(s){
   if(s.images && s.images.length>1)
-    return `<span class="flipstack"><img src="${s.images[0]}" alt="" onload="this.parentElement.classList.add('ld')"><img class="flipb" src="${s.images[1]}" alt=""></span>`;
+    return `<span class="flipstack"><img src="${escAttr(s.images[0])}" alt="" onload="this.parentElement.classList.add('ld')"><img class="flipb" src="${escAttr(s.images[1])}" alt=""></span>`;
   return '';
 }
 /* The advertise card is a RAIL-ONLY card appended after the sponsors —
@@ -3517,8 +3519,8 @@ function railCardHTML(s){
       `<div class="advscan">SCAN &bull; info@gulfxtv.com</div></div>`;
   /* JUST the logo and the name — nothing else (Luke, Dec 9). Tagline,
      site, phone and social live on the full-screen sponsor scene. */
-  const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt="" onload="this.parentElement.classList.add('ld')" onerror="this.parentElement.style.display='none'"></span>`:'');
-  return media+`<div><div class="sbname">${s.name}</div></div>`;
+  const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${escAttr(s.logo)}" alt="" onload="this.parentElement.classList.add('ld')" onerror="this.parentElement.style.display='none'"></span>`:'');
+  return media+`<div><div class="sbname">${escAttr(s.name)}</div></div>`;
 }
 function renderRailCard(first){
   const card=$('railcard'); if(!SPONSORS.length) return;
@@ -3547,7 +3549,7 @@ function renderSponsorScene(){
   const wrap=$('spwrap'); wrap.style.background=s.bg||''; wrap.style.color=s.text||'#fff';
   /* the credit chip keeps its own high-contrast CSS styling — it is
      never re-tinted per sponsor (readability, Luke Dec 9) */
-  const contact=[s.site,s.phone].filter(Boolean).map(x=>`<span>${x}</span>`).join('  •  ');
+  const contact=[s.site,s.phone].filter(Boolean).map(x=>`<span>${escAttr(x)}</span>`).join('  •  ');
   if(/green owl/i.test(s.name||'')){
     /* Green Owl's spot plays their commercial (with sound), cycling
        1→10 across successive spots; the scene lasts the video's
@@ -3555,10 +3557,10 @@ function renderSponsorScene(){
     goAdIdx++;
     const n=((goAdIdx-1)%10)+1;
     wrap.classList.add('gowl'); /* big-video side-by-side layout (round 25) */
-    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto"${s.logo?` poster="${s.logo}"`:''} src="green-owl-ad-${n}.mp4"></video>`+
-      `<div class="sptext"><div class="spname">${s.name}</div>`+
+    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto"${s.logo?` poster="${escAttr(s.logo)}"`:''} src="green-owl-ad-${n}.mp4"></video>`+
+      `<div class="sptext"><div class="spname">${escAttr(s.name)}</div>`+
       (contact?`<div class="spcontact">${contact}</div>`:'')+
-      (s.social?`<div class="spsocial">${s.social}</div>`:'')+`</div>`;
+      (s.social?`<div class="spsocial">${escAttr(s.social)}</div>`:'')+`</div>`;
     const v=$('spvid');
     v.addEventListener('error', ()=>renderSponsorCard(s, wrap, contact), { once:true });
     if($('scene-sponsor').classList.contains('on')){
@@ -3577,11 +3579,11 @@ function renderSponsorScene(){
 function renderSponsorCard(s, wrap, contact){
   wrap.classList.remove('gowl'); /* static cards keep the classic centered layout */
   const flip=flipHTML(s);
-  $('spbody').innerHTML=(flip || (s.logo?`<img class="splogo" src="${s.logo}" alt="">`:`<div class="spname">${s.name}</div>`))+
-    ((s.logo||flip)&&s.name?`<div class="spname" style="font-size:64px">${s.name}</div>`:'')+
-    (s.tagline?`<div class="sptag">${s.tagline}</div>`:'')+
+  $('spbody').innerHTML=(flip || (s.logo?`<img class="splogo" src="${escAttr(s.logo)}" alt="">`:`<div class="spname">${escAttr(s.name)}</div>`))+
+    ((s.logo||flip)&&s.name?`<div class="spname" style="font-size:64px">${escAttr(s.name)}</div>`:'')+
+    (s.tagline?`<div class="sptag">${escAttr(s.tagline)}</div>`:'')+
     (contact?`<div class="spcontact">${contact}</div>`:'')+
-    (s.social?`<div class="spsocial">${s.social}</div>`:'');
+    (s.social?`<div class="spsocial">${escAttr(s.social)}</div>`:'');
 }
 /* Sponsor pass driver (Luke, Dec 9 evening, round 22 — TWO fixes):
    (1) Green Owl's commercial was CHOPPED at 8s by the old fixed
@@ -3635,7 +3637,7 @@ function spAdvance(){
        whole slot (no error ever fired). Still at frame zero 7s in = the
        file is not coming: fall back to the static card for this slot. */
     setTimeout(()=>{ if(!settled && $('scene-sponsor').classList.contains('on') && v.isConnected && v.currentTime<0.15 && !v.ended){
-      renderSponsorCard(s, $('spwrap'), [s.site,s.phone].filter(Boolean).map(x=>`<span>${x}</span>`).join('  \u2022  '));
+      renderSponsorCard(s, $('spwrap'), [s.site,s.phone].filter(Boolean).map(x=>`<span>${escAttr(x)}</span>`).join('  \u2022  '));
       go(8000); } }, 7000);
     spScheduleNext(30000); /* absolute safety net until an event above refines it */
   } else {
@@ -4053,7 +4055,7 @@ function breakingEnter(){
 function breakingLeave(){
   if(bkTimer){ clearInterval(bkTimer); bkTimer=null; }
 }
-let rotIdx=0, alertAlt=false, alertVisit=0; /* 0, not 1: the first rotator tick must land on the opening video scene, not skip past it (videos-first, Luke Dec 10) */
+let rotIdx=0, alertAlt=false, alertVisit=0, alertBreakIn=false, alertSeenKeys=new Set(); /* r5: a NEW warning breaks in at once, cadence after */ /* 0, not 1: the first rotator tick must land on the opening video scene, not skip past it (videos-first, Luke Dec 10) */
 /* per-scene hold seconds (see showScene) — RETIMED Dec 9 evening, round 3
    (Luke's final numbers: shorter slides 10s, longer slides 13s; he first
    said 15–17s for everything, then corrected to 10 / 13). Weather Almanac
@@ -4201,6 +4203,7 @@ function pnLocked(){ try{ return !!(cngLock||govLock); }catch(e){ return false; 
 function pnTry(){
   if(!pnPending) return;
   if(Date.now()-pnPending.at*1000>5*60000){ pnPending=null; return; } /* waited too long behind a lock/warning — drop it */
+  if(typeof slateOn!=='undefined'&&slateOn) return; /* r5: emergency slate outranks queued jumps */
   if(pnLocked()) return; /* live floor/gov feed keeps the channel; queue */
   try{ if(severeMode && severeAlerts.length &&
     ($('scene-alert').classList.contains('on') || !alertAlt)) return; }catch(e){}
@@ -4220,9 +4223,10 @@ async function pnPoll(){
     const j=await (await fetch('playnow.json?t='+Date.now(),{cache:'no-store'})).json();
     const at=Number(j&&j.at), scene=String((j&&j.scene)||'');
     if(!at || at<=pnSeen) return;
+    if(at*1000>Date.now()+60000) return; /* r5: future-dated (clock skew) — do NOT mark seen, it may be legit in a minute */
     pnSeen=at;
     try{ localStorage.setItem('cc24_playnow_at',String(at)); }catch(e){}
-    if(Date.now()-at*1000>10*60000 || at*1000>Date.now()+60000) return; /* stale/future-dated: seen, not played */
+    if(Date.now()-at*1000>10*60000) return; /* stale: seen, not played */
     if(scenes.indexOf(scene)<0 && CC_SCENES.indexOf(scene)<0) return;
     pnPending={scene:scene, airport:j.airport||null, at:at};
     pnTry();
@@ -4266,7 +4270,7 @@ function ctlApplyState(st){
   const cue=st.cue||{};
   if(cue.at&&cue.at>ctlCueAt){ ctlCueAt=cue.at;
     if(cue.stop){ if(ctlCueAudio){ctlCueAudio.pause();ctlCueAudio.currentTime=0;} }
-    else if(cue.file){ if(ctlCueAudio)ctlCueAudio.pause();
+    else if(cue.file&&/^cues\/[a-z0-9-]+\.mp3$/i.test(String(cue.file))){ if(ctlCueAudio)ctlCueAudio.pause();
       ctlCueAudio=new Audio(cue.file);
       ctlCueAudio.volume=Math.max(0,Math.min(1,Number(cue.volume==null?0.9:cue.volume)));
       const cp=ctlCueAudio.play(); if(cp&&cp.catch)cp.catch(()=>{}); } }
@@ -4290,7 +4294,8 @@ function ctlApplyState(st){
   const wx=$('ctl-weather'); wx.style.display=ov.weather?'flex':'none';
   if(ov.weather){ ctlCorner(wx,'bl',0); ctlWx(); }
   const sp=$('ctl-sponsor'); sp.style.display=ov.sponsor?'flex':'none';
-  if(ov.sponsor){ const d=CTL_SPONSORS[st.sponsorPick||(typeof st.sponsor==='string'?st.sponsor:null)]||CTL_SPONSORS.gulfx;
+  if(ov.sponsor){ const _spk=st.sponsorPick||(typeof st.sponsor==='string'?st.sponsor:null);
+    const d=(Object.prototype.hasOwnProperty.call(CTL_SPONSORS,_spk)?CTL_SPONSORS[_spk]:null)||CTL_SPONSORS.gulfx;
     const img=sp.querySelector('img');
     if(d[0]){ img.src=d[0]; img.style.display=''; } else img.style.display='none';
     sp.querySelector('span').textContent='BROUGHT TO YOU BY\n'+d[1];
@@ -4299,14 +4304,15 @@ function ctlApplyState(st){
   if(ov.qr) ctlCorner(qr,'br',0);
   const br=$('ctl-breaking');
   br.style.display=(ov.breaking&&st.breakingText)?'block':'none';
-  br.textContent=st.breakingText||'';
-  ctlTicker=(ov.ticker&&st.tickerText)?String(st.tickerText):null;
+  br.textContent=String(st.breakingText||'').slice(0,240);
+  ctlTicker=(ov.ticker&&st.tickerText)?String(st.tickerText).slice(0,240):null;
   const lt=st.lowerThird||{}, box=$('ctl-lt');
   const fresh=lt.shownAt&&(Date.now()-lt.shownAt<12*3600e3);
   const show=!!(lt.visible&&fresh&&(lt.name||lt.title));
-  box.className=show?('on '+(lt.style||'beacon')):(lt.style||'beacon');
-  box.querySelector('b').textContent=lt.name||'';
-  box.querySelector('span').textContent=lt.title||'';
+  const _lts=['beacon','viper','gulfx','minimal'].indexOf(lt.style)>=0?lt.style:'beacon';
+  box.className=show?('on '+_lts):_lts;
+  box.querySelector('b').textContent=String(lt.name||'').slice(0,120);
+  box.querySelector('span').textContent=String(lt.title||'').slice(0,180);
   try{ cbCameraApply(st.camera||{}); }catch(e){}
   try{ cbSponsorNextApply(st); }catch(e){}
   if(show&&lt.hideSec>0){ const remain=lt.shownAt+lt.hideSec*1000-Date.now();
@@ -4345,6 +4351,7 @@ function ctlPlayVideo(cmd){
 function ctlTry(){
   if(!ctlPending) return;
   if(Date.now()-ctlPending.at*1000>5*60000){ ctlPending=null; return; }
+  if(typeof slateOn!=='undefined'&&slateOn) return; /* r5: emergency slate outranks a queued TAKE */
   if(pnLocked()) return;
   try{ if(severeMode&&severeAlerts.length&&
     ($('scene-alert').classList.contains('on')||!alertAlt)) return; }catch(e){}
@@ -4503,10 +4510,17 @@ async function ctlPoll(){
     const cmd=j&&j.command, id=Number(cmd&&cmd.id)||0;
     $('ctl-conn').style.display=(j&&(Date.now()-(Number(j.state&&j.state.updated)||0)<3600e3||Date.now()-(Number(cmd&&cmd.at)||0)*1000<3600e3))?'block':'none';
     if(!cmd||id<=ctlCmdSeen) return;
+    const at=Number(cmd.at)||0;
+    /* r5: validate BEFORE marking seen — a future-dated (clock-skew) or
+       malformed command must not poison dedupe for every later TAKE */
+    if(!Number.isInteger(id)||id>Date.now()+60000) return;
+    if(!at||at*1000>Date.now()+60000) return;
+    if(['hold','release','resume','slate','camera','cut','video'].indexOf(cmd.type)<0) return;
+    if(cmd.type==='cut'&&scenes.indexOf(cmd.scene)<0&&CC_SCENES.indexOf(cmd.scene)<0) return;
+    if(cmd.type==='video'&&!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(String(cmd.video||''))) return;
     ctlCmdSeen=id;
     try{ localStorage.setItem('cc24_ctl_cmd',String(id)); }catch(e){}
-    const at=Number(cmd.at)||0;
-    if(!at||Date.now()-at*1000>10*60000||at*1000>Date.now()+60000) return;
+    if(Date.now()-at*1000>10*60000) return;
     if(cmd.type==='hold'){ ctlHold=true; return; }
     if(cmd.type==='release'||cmd.type==='resume'){
       ctlHold=false; const v=$('ctlvid'); if(v)v.pause();
@@ -4779,11 +4793,18 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
 setInterval(()=>{
   if(PREVIEW) return; /* preview monitor: scene holds, no rotation/preempt */
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
+  if(severeAlerts.length){ /* r5: an expired warning never parks the channel */
+    const _now=Date.now();
+    severeAlerts=severeAlerts.filter(f=>{ const p=(f&&f.properties)||{};
+      const e=Date.parse(p.ends||p.expires||''); return !isFinite(e)||e>_now; });
+    if(!severeAlerts.length){ severeMode=false; alertBreakIn=false; } }
   if(cngLockTick()) return; /* CONGRESS LIVE-LOCK (Luke, Dec 11, 2026): a live floor keeps the channel until it ends; only a Coast warning breaks in, then straight back */
   if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
   if(govLockTick()) return; /* GOV LIVE-LOCK (Luke, Dec 11, 2026): a live White House / MS Legislature / council feed holds the channel until it ends; only a Coast warning breaks in, then straight back */
   if(govPreemptTick()) return; /* GOV GAVEL-IN: a gov feed detected live pre-empts rotation at once — Congress outranks it (checked first, above) */
   if(slateTick()) return; /* EMERGENCY SLATE: below Congress/gov lock + warning, above rundown/hold/rotation */
+  if(alertBreakIn&&severeMode&&severeAlerts.length&&!$('scene-alert').classList.contains('on')){
+    alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; } /* r5: NEW warning > rundown/hold/scene hold */
   if(window.__rdActive) return; /* rundown playing: executor cuts items; severe/Congress above still break in */
   if(ctlHold && !(severeMode && severeAlerts.length && !alertAlt)) return; /* control-room hold: current scene stays (warning still breaks in) */
   if(Date.now()<holdUntil) return; /* the scene on air (alert included) keeps its full hold */
@@ -4802,6 +4823,7 @@ setInterval(()=>{
   if(!$('scene-alert').classList.contains('on')) alertAlt=false; /* a real scene aired — alert may pre-empt next */
 },1000);
 function renderAlertScene(){
+  alertBreakIn=false;
   if(!severeAlerts.length) return;
   const f=severeAlerts[alertVisit % severeAlerts.length]; alertVisit++;
   const pr=f.properties||{};
@@ -5154,12 +5176,26 @@ let needsItems=[];
 let sportItems=[];
 let lotteryItems=[];
 let sportsTeams=[], sportsUpdated='';
+function sportsAgeH(){ /* updated is naive Chicago wall time from the updater */
+  if(!sportsUpdated) return Infinity;
+  const t=ctWallIso(sportsUpdated).getTime();
+  return isFinite(t)?(Date.now()-t)/36e5:Infinity; }
+function sportsGate(){ /* r5 (E): stale/failed harvest never airs as live or current */
+  const age=sportsAgeH();
+  sportsOk=sportsTeams.length>0 && age<=36 && age>=-1;
+  if(!sportsOk){ sportItems=[]; }
+  if(age>0.5) sportsTeams.forEach(tm=>{ if(tm) tm.live=false; }); /* LIVE badge only on a fresh harvest */
+  return sportsOk; }
 async function loadSports(){
   try{
-    const j=await (await fetch('sports.json?t='+Date.now())).json();
-    sportItems=(j.items||[]).map(t=>escW(t));
-    sportsTeams=j.teams||[]; sportsUpdated=j.updated||''; sportsOk=sportsTeams.length>0 && stampAgeH(j.updated)<=36;
-  }catch(e){}
+    const r=await fetch('sports.json?t='+Date.now());
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    if(!j||typeof j!=='object'||!Array.isArray(j.items)||!Array.isArray(j.teams)) throw new Error('bad shape');
+    sportItems=j.items.slice(0,12).map(t=>escW(t));
+    sportsTeams=j.teams.slice(0,12); sportsUpdated=j.updated||'';
+  }catch(e){ /* keep last good ONLY while it is still fresh — gate below decides */ }
+  sportsGate();
   try{ renderSportsScene(); }catch(e){}
   loadWire();
 }
@@ -5230,7 +5266,7 @@ function renderLotteryScene(j){
 function renderSportsScene(){
   const grid=$('sptgrid'); if(!grid) return;
   const rows=[]; let i=0;
-  const logoImg=(src,cls)=>`<img class="${cls}" src="${escW(src)}" alt="" onerror="this.style.display='none'">`;
+  const logoImg=(src,cls)=>`<img class="${cls}" src="${escAttr(src)}" alt="" onerror="this.style.display='none'">`;
   if(shuckersLine) rows.push(`<div class="sptrow shuck" style="--i:${i++}">${logoImg('spt-shuckers.png','sptlogo')}<div class="sptmain">${shuckersLine}</div></div>`);
   /* LIVE games first (Luke, Dec 9 addendum): an in-progress game
      sorts ahead of finals and upcoming games and carries a pulsing
@@ -6407,7 +6443,7 @@ async function loadWire(){
      five sequential fetches crawl. Fresh data replaces it below. */
   if(!crawlItems.length){ const c=cacheGet('pulse',12*36e5);
     if(c&&c.v&&Array.isArray(c.v.items)&&c.v.items.length){
-      crawlItems=c.v.items; startCrawl();
+      crawlItems=c.v.items.filter(x=>!channelBlocked(x)); startCrawl();
       if(c.v.alertPaint){ $('alertlist').innerHTML=c.v.alertPaint+
         '<div class="al" style="font-size:17px;color:#9fc2e8">Updating alerts…</div>';
         $('alertpanel').classList.toggle('ok',!!c.v.alertOk); } } }
@@ -6428,16 +6464,24 @@ async function loadWire(){
       if(!aj||_gen!==wireGen) return aj;
       nwsOk=true;
       const _seen=new Set();
-      const feats=(aj.features||[]).filter(f=>{ const id=f.id||(f.properties||{}).id; if(!id||_seen.has(id)) return false; _seen.add(id); return true; })
+      const feats=(Array.isArray(aj.features)?aj.features:[]).filter(f=>{ if(!f||typeof f!=='object') return false;
+          const id=f.id||(f.properties||{}).id; if(!id||_seen.has(id)) return false; _seen.add(id);
+          const e=Date.parse((f.properties||{}).ends||(f.properties||{}).expires||'');
+          return !isFinite(e)||e>Date.now(); })
         .sort((a,b)=>(/Warning|Emergency/.test((b.properties||{}).event||'')?1:0)-(/Warning|Emergency/.test((a.properties||{}).event||'')?1:0));
       severeAlerts=feats.filter(f=>/Warning|Emergency/.test((f.properties||{}).event||''));
       severeMode=severeAlerts.length>0;
+      { const keys=severeAlerts.map(f=>String(f.id||(f.properties||{}).id||''));
+        const fresh=keys.findIndex(k=>k&&!alertSeenKeys.has(k));
+        if(fresh>=0){ alertBreakIn=true; alertVisit=fresh; } /* NEW warning airs at once */
+        alertSeenKeys=new Set(keys); }
       /* NWS answered, so it is authoritative — ticker wx is only a fallback */
       severe=severeMode; alertHtml=''; alertItems.length=0;
       if(feats.length){
         alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${escW(f.properties.event)}</b> — ${escW(f.properties.areaDesc||'')}</div>`).join('')
           +(feats.length>3?`<div class="al"><b>+${feats.length-3} more</b> Coast alert${feats.length-3===1?'':'s'} in The Pulse</div>`:'');
-        alertItems.unshift(...feats.map(f=>'⚠ '+escW(f.properties.event)+': '+escW(f.properties.headline||f.properties.areaDesc||''))); }
+        alertItems.unshift(...feats.slice(0,12).map(f=>'⚠ '+escW(f.properties.event)+': '+escW(f.properties.headline||f.properties.areaDesc||'')),
+          ...(feats.length>12?['⚠ +'+(feats.length-12)+' more Coast alerts — see the alert panel']:[])); }
       /* early paint — the full crawl rebuild lands when pools resolve */
       if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
       else { $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
@@ -6455,17 +6499,17 @@ async function loadWire(){
     get('mardigras.json?t='+Date.now())]);
   if(_gen!==wireGen) return;
   if(j){ tickerOk=true;
-    const wx=j.wx||j.alerts||[];
+    const wx=Array.isArray(j.wx)?j.wx:(Array.isArray(j.alerts)?j.alerts:[]);
     if(!nwsOk){ /* ticker wx only speaks when NWS didn't */
       wx.forEach(a=>{ const t=itemText(a); if(t){ alertItems.push('⚠ '+escW(t)); if(/warning/i.test(t)) severe=true; } });
       if(wx.length){ alertHtml=wx.slice(0,3).map(a=>`<div class="al"><b>${escW(itemText(a))}</b></div>`).join(''); } }
-    tickerTraffic=(j.traffic||[]).map(itemText).filter(x=>x&&!channelBlocked(x));
-    tickerNews=(j.info||j.local||[]).map(itemText).filter(x=>x&&!channelBlocked(x));
+    tickerTraffic=(Array.isArray(j.traffic)?j.traffic:[]).map(itemText).filter(x=>x&&!channelBlocked(x));
+    tickerNews=(Array.isArray(j.info)?j.info:(Array.isArray(j.local)?j.local:[])).map(itemText).filter(x=>x&&!channelBlocked(x));
   }
   /* pools: incidents (traffic-data.json), events (events.json), news */
   const incPool=[], evPool=[], newsPool=[];
   if(td){
-    (stampAgeH(td.updated)<=3?(td.alerts||[]):[]).forEach(a=>{ if(channelBlocked(a)) return; const mt=`${a.title||''} ${a.detail||''} ${a.impact||''} ${a.lanes||''}`;
+    (stampAgeH(td.updated)<=3?(Array.isArray(td.alerts)?td.alerts:[]):[]).forEach(a=>{ if(!a||channelBlocked(a)) return; const mt=`${a.title||''} ${a.detail||''} ${a.impact||''} ${a.lanes||''}`;
       const lanes=(a.lanes||'').replace(/[\s ]+/g,' ').trim();
       /* FULL road condition on the Wire: title + lane status + the complete
          detail text. The old build aired title + impact only, so items read
@@ -6474,14 +6518,14 @@ async function loadWire(){
   }
   if(ej){
     const t0=new Date(); t0.setHours(0,0,0,0);
-    (Array.isArray(ej)?ej:(ej&&ej.events)||[]).filter(e=>eventUseful(e))
+    (Array.isArray(ej)?ej:(ej&&Array.isArray(ej.events)?ej.events:[])).filter(e=>eventUseful(e))
       .sort(eventSort).slice(0,12) /* audit Dec 12: finished-today events drop, same as Happenings */.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
         evPool.push({ city:matchCity(`${e.title} ${e.location||''}`),
           html:'📅 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(e.title)+(e.location?' · '+escW(cleanLoc(e.location)):'') }); });
   }
   if(mj){
     const mgT0=new Date(); mgT0.setHours(0,0,0,0);
-    (mj.parades||[]).forEach(p=>{ if(channelBlocked(p)) return; const d=new Date(p.date+'T12:00:00');
+    (Array.isArray(mj.parades)?mj.parades:[]).forEach(p=>{ if(!p||channelBlocked(p)) return; const d=new Date(p.date+'T12:00:00');
       if(!isNaN(d)&&d>=mgT0) evPool.push({ city:matchCity(p.city+' '+p.name),
         html:'🎭 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(p.name)+' · '+escW(p.city) }); });
   }
@@ -6531,7 +6575,7 @@ async function loadWire(){
   (WIRE.messages||[]).filter(m=>m&&!channelBlocked(m)).forEach(m=>coast.push(escW(m)));
   blocks.push(...coast);
   if(_gen!==wireGen) return;
-  const items=[...alertItems, ...breakingCrawlItems, ...blocks];
+  const items=[...alertItems, ...breakingCrawlItems, ...blocks].filter(x=>!channelBlocked(x)); /* r5: final Pulse blocklist sweep, any source */
   if(items.length) crawlItems=items;
   if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
   else if(nwsOk||tickerOk){ $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
@@ -7725,7 +7769,8 @@ loadFishing(); setInterval(loadFishing, 1800000);
    (headlines live in The Pulse crawl, not on this board)
    ===================================================================== */
 function eventUseful(e){
-  if(!e || channelBlocked(e)) return false;
+  if(!e || typeof e!=='object' || channelBlocked(e)) return false;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||'')) || !String(e.title||'').trim()) return false;
   const t=ccChicagoToday();
   if(e.date<t) return false;
   if(e.date>t) return true;
@@ -7761,7 +7806,7 @@ async function loadHappenings(){
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=eventPick((Array.isArray(ej)?ej:(ej&&ej.events)||[]).filter(eventUseful).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
+    evs=eventPick((Array.isArray(ej)?ej:(ej&&Array.isArray(ej.events)?ej.events:[])).filter(eventUseful).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
   /* cards are built as a pool, then split across two crossfading
      pages with breathing room (Luke, Dec 9): events spread over
      both pages; the cruise card is spliced mid-pool and the lights
@@ -12501,7 +12546,9 @@ function openingTick(fakeDate){
     openingPendingHour=''; return 'dropped'; }
   let blocked=false;
   try{ blocked=!!(cngLock||govLock||(severeMode&&severeAlerts.length)); }catch(e){}
-  if(blocked||window.__rdActive||cbCamVisible||ctlHold) return 'queued';
+  /* r5 priority: severe > Congress > control queue > opening */
+  if(blocked||window.__rdActive||cbCamVisible||ctlHold||slateOn||ctlPending||pnPending||schedPending) return 'queued';
+  if($('scene-ctlvideo')&&$('scene-ctlvideo').classList.contains('on')&&Date.now()<holdUntil) return 'queued';
   try{ localStorage.setItem('cc24_opening_hour',hourKey); }catch(e){}
   openingPendingHour='';
   ctlPlayVideo({video:'coast-beacon-opening-v1.mp4',loop:false});

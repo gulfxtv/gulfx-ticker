@@ -96,7 +96,9 @@
   function envId() { return now() + '-' + rand6(); }
   /* strip prototype-polluting keys from relayed state patches */
   function sanitize(obj, depth) {
-    if (!obj || typeof obj !== 'object' || depth > 6) return obj;
+    if (typeof obj === 'string') return obj.slice(0, 20000); /* r5: oversize strings capped */
+    if (!obj || typeof obj !== 'object') return obj;
+    if (depth > 6) return null; /* r5: was returning the raw subtree unsanitized */
     if (Array.isArray(obj)) return obj.slice(0, 50).map(function (v) { return sanitize(v, depth + 1); });
     var out = {};
     Object.keys(obj).slice(0, 60).forEach(function (k) {
@@ -416,9 +418,12 @@
       return now() - t <= 10 * 60000 && t - now() <= 60000;
     }
     function validateCmd(cmd) {
-      if (!cmd || typeof cmd !== 'object' || !CMD_TYPES[cmd.type]) return null;
+      if (!cmd || typeof cmd !== 'object' ||
+          !Object.prototype.hasOwnProperty.call(CMD_TYPES, cmd.type)) return null;
       var id = Number(cmd.id);
-      if (!isFinite(id) || id <= 0) return null;
+      /* r5: id is a Date.now() ms stamp — a huge/future id would poison
+         ctlCmdSeen and dedupe every later legit TAKE forever */
+      if (!Number.isInteger(id) || id <= 0 || id > now() + 60000) return null;
       if (!fresh(cmd.at)) return null;
       var out = { type: cmd.type, id: id, at: Number(cmd.at) > 1e12 ? Math.floor(cmd.at / 1000) : Number(cmd.at) };
       if (cmd.type === 'cut') {
@@ -442,7 +447,7 @@
         out.on = !!cmd.on;
         if (cmd.message != null) out.message = cleanText(cmd.message, 240);
       } else if (cmd.type === 'camera') {
-        if (!CAM_ACTIONS[cmd.action]) return null;
+        if (!Object.prototype.hasOwnProperty.call(CAM_ACTIONS, cmd.action)) return null;
         out.action = cmd.action;
         if (cmd.name != null) out.name = cleanText(cmd.name, 80);
       }
@@ -495,7 +500,7 @@
       if (!lt || typeof lt !== 'object') return false;
       var box = doc.getElementById('ctl-lt');
       if (!box) return false;
-      var style = LT_STYLES[lt.style] ? lt.style : 'beacon';
+      var style = Object.prototype.hasOwnProperty.call(LT_STYLES, lt.style) ? lt.style : 'beacon';
       var name = cleanText(lt.name, 80), title = cleanText(lt.title, 80);
       var show = !!(lt.visible && (name || title));
       box.className = show ? ('on ' + style) : style;
