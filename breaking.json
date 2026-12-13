@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T04:17:20.080665+00:00",
+ "updated": "2026-12-13T04:47:48.377508+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,23 +30,33 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 7 in 6h window"
+   "note": "30 items in feed, 9 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-13T03:02:46+00:00",
-   "summary": "In the wake of a Friday \"targeted attack\" by a gunman, leaders of a Milwaukee mosque praised the 21-year-old volunteer security guard who they said saved lives by sacrificing himself.",
-   "url": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
-   "breaking": true,
+   "title": "D\u2019Iberville Historical Society hosts fifth annual Old Town Village Tour",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T04:27:23+00:00",
+   "summary": "Replicas of city hall, churches and stores line sidewalk on Town Green",
+   "url": "https://www.wlox.com/2026/12/13/diberville-historical-society-hosts-fifth-annual-old-town-village-tour/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Rotary Club of Gulfport-Orange Grove hosts Christmas for Kids shopping event",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T04:26:09+00:00",
+   "summary": "The Rotary Club of Gulfport-Orange Grove hosted its annual Christmas for Kids event at the Gulfport Walmart Supercenter, where each child received $125 to spend on clothes, school supplies and a toy.",
+   "url": "https://www.wlox.com/2026/12/13/rotary-club-gulfport-orange-grove-hosts-christmas-kids-shopping-event/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -150,22 +160,52 @@
    "marked": false
   },
   {
-   "title": "Police say man used a suitcase to conceal missing fianc\u00e9e's body",
+   "title": "GOP win last 2 House seats of midterms in Louisiana runoffs, CBS News projects",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-13T04:15:00+00:00",
-   "summary": "After Laura Costa, a 22-year-old soldier from New Jersey disappeared during a holiday vacation in Hollywood, her fianc\u00e9 Luis Akay said she'd gotten mad at him and walked off. Everything changed when police discovered a startling surveillance video that became key to the case.",
-   "url": "https://www.cbsnews.com/news/laura-costa-luis-akay-nj-woman-vanishes-suitcase-to-conceal-body-48-hours/",
+   "published": "2026-12-13T04:47:12+00:00",
+   "summary": "Democrats will enter the new Congress in January with 260 seats, compared to 175 for Republicans.",
+   "url": "https://www.cbsnews.com/news/louisiana-house-runoffs-republicans-win-midterm-seats/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "GOP win last 2 House seats of midterms in Louisiana runoffs, CBS News projects",
+   "title": "Democrats flipped 49 House seats. Here's the breakdown.",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-13T04:11:41+00:00",
-   "summary": "Republicans won the last two congressional contests of the midterms Saturday, CBS News projects, coming up victorious in House runoffs in Louisiana.",
-   "url": "https://www.cbsnews.com/news/louisiana-house-runoffs-republicans-win-midterm-seats/",
+   "published": "2026-12-13T04:37:06+00:00",
+   "summary": "Democrats won control of the House by flipping dozens of Republican-held seats, picking up perennial swing districts and seats that were once considered deep red.",
+   "url": "https://www.cbsnews.com/news/house-districts-flipped-2026-midterm-elections/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\"48 Hours\" show schedule",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T04:36:18+00:00",
+   "summary": "\"48 Hours\" uncovers the narrative behind true crime cases with unmatched reporting and suspense.",
+   "url": "https://www.cbsnews.com/48-hours/episode-schedule/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "L.A. home of The Killers guitarist hit by burglars while wife, baby were inside",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T04:31:32+00:00",
+   "summary": "The L.A. home of The Killers guitarist Dave Keuning was targeted by burglars late Friday night while his wife and infant child were inside.",
+   "url": "https://www.cbsnews.com/news/brentwood-los-angeles-the-killers-dave-keuning-wife-baby-home-burglary/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Police say man used a suitcase to conceal missing fianc\u00e9e's body",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T04:20:00+00:00",
+   "summary": "After Laura Costa, a 22-year-old soldier from New Jersey disappeared during a holiday vacation in Hollywood, her fianc\u00e9 Luis Akay said she'd gotten mad at him and walked off. Everything changed when police discovered a startling surveillance video that became key to the case.",
+   "url": "https://www.cbsnews.com/news/laura-costa-luis-akay-nj-woman-vanishes-suitcase-to-conceal-body-48-hours/",
    "breaking": false,
    "marked": false
   },
@@ -176,6 +216,16 @@
    "published": "2026-12-13T03:20:37+00:00",
    "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
    "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T03:02:46+00:00",
+   "summary": "In the wake of a Friday \"targeted attack\" by a gunman, leaders of a Milwaukee mosque praised the 21-year-old volunteer security guard who they said saved lives by sacrificing himself.",
+   "url": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
    "breaking": false,
    "marked": false
   },
@@ -206,36 +256,6 @@
    "published": "2026-12-13T00:12:32+00:00",
    "summary": "The deal comes just two years after the two countries expelled each other's diplomats over allegations of killings and intimidation on Canadian soil.",
    "url": "https://www.cbsnews.com/news/canada-india-free-trade-deal-tariffs/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "L.A. home of The Killers guitarist hit by burglars while wife, baby were inside",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T23:50:09+00:00",
-   "summary": "The L.A. home of The Killers guitarist Dave Keuning was targeted by burglars late Friday night while his wife and infant child were inside.",
-   "url": "https://www.cbsnews.com/news/brentwood-los-angeles-the-killers-dave-keuning-wife-baby-home-burglary/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "How poetry can help you when you have a beauty emergency",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T22:35:43+00:00",
-   "summary": "NPR's Felix Contreras speaks with Maggie Smith, co-host of You Could Make This Beautiful from WBUR, a podcast about making life more beautiful through poetry.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6070981/how-poetry-can-help-you-when-you-have-a-beauty-emergency",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Why AOC's Senate bid didn't come as a surprise to those who were watching",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T22:33:45+00:00",
-   "summary": "NPR's Felix Contreras speaks with political reporters, including the Wall Street Journal's Sabrina Rodriguez and Holly Otterbein of Axios, about the impact of Alexandria Ocasio-Cortez's Senate bid.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6076323/why-aocs-senate-bid-didnt-come-as-a-surprise-to-those-who-were-watching",
    "breaking": false,
    "marked": false
   }
