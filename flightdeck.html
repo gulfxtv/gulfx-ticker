@@ -734,27 +734,37 @@ function drawRunwayLights(rw,t,rwIdx,active){
    trailing fade) is the classic scope look and makes the scene
    visibly live without exaggerating any aircraft speed. Decorative
    scope element only — traffic positions stay true-scale. */
+let sweepSprite=null;
+function makeSweepSprite(){
+  /* pre-rendered once: redrawing 36 large wedge fills per frame
+     cost ~2/3 of the frame budget headless (38 -> 10 fps under
+     capture, Dec 13, 2026); rotating one sprite is near-free */
+  const S=1024, cv2=document.createElement("canvas");
+  cv2.width=cv2.height=S;
+  const g=cv2.getContext("2d"), c=S/2, R=S/2-4;
+  const slices=48, trail=1.15; /* radians of afterglow */
+  for(let i=slices;i>=1;i--){
+    const a1=-trail*i/slices, a0=-trail*(i-1)/slices;
+    const f=1-i/slices;
+    g.fillStyle="rgba(74,222,128,"+(0.015+0.13*f*f).toFixed(3)+")";
+    g.beginPath(); g.moveTo(c,c);
+    g.arc(c,c,R,a1,a0); g.closePath(); g.fill();
+  }
+  g.strokeStyle="rgba(134,255,180,.8)"; g.lineWidth=3;
+  g.beginPath(); g.moveTo(c,c); g.lineTo(c+R,c); g.stroke();
+  return cv2;
+}
 function drawSweep(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   if(c[0]<-9000) return;
+  if(!sweepSprite) sweepSprite=makeSweepSprite();
   const R=regional?Math.min(30*pxPerNm(),Math.max(MAPW(),H)*0.72)
                  :Math.min(MAPW(),H)*0.52;
   const ang=(t/6000)*Math.PI*2-Math.PI/2;
   ctx.save();
   ctx.beginPath(); ctx.rect(0,0,MAPW(),H); ctx.clip();
-  /* trailing wedge: 36 slices fading behind the leading edge */
-  const slices=36, trail=1.15; /* radians of afterglow */
-  for(let i=slices;i>=1;i--){
-    const a1=ang-trail*i/slices, a0=ang-trail*(i-1)/slices;
-    const f=1-i/slices;
-    ctx.fillStyle="rgba(74,222,128,"+(0.015+0.13*f*f).toFixed(3)+")";
-    ctx.beginPath(); ctx.moveTo(c[0],c[1]);
-    ctx.ellipse(c[0],c[1],R,R*0.86,0,a1,a0); ctx.closePath(); ctx.fill();
-  }
-  /* leading edge */
-  ctx.strokeStyle="rgba(134,255,180,.75)"; ctx.lineWidth=2.4;
-  ctx.beginPath(); ctx.moveTo(c[0],c[1]);
-  ctx.lineTo(c[0]+Math.cos(ang)*R,c[1]+Math.sin(ang)*R*0.86); ctx.stroke();
+  ctx.translate(c[0],c[1]); ctx.scale(1,0.86); ctx.rotate(ang);
+  ctx.drawImage(sweepSprite,-R,-R,R*2,R*2);
   ctx.restore();
 }
 function drawBeacon(t){
