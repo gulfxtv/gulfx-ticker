@@ -3146,7 +3146,7 @@
         <div class="tag">COAST CONNECTION <b>• GULFX TV</b></div>
         <div id="cnwrap">
           <div id="cnmain">
-            <div id="cnhead">You&rsquo;re <span class="gold">Local Connection</span></div>
+            <div id="cnhead">Your <span class="gold">Local Connection</span></div>
             <div id="cnsub">Be part of what&rsquo;s happening on the Coast &mdash; here&rsquo;s how:</div>
             <div class="cnrow" style="--i:0"><div class="cnlab">SUBMIT A COMMUNITY EVENT</div><div class="cnhow">Tell us what&rsquo;s happening &mdash; gulfxtv.com</div></div>
             <div class="cnrow" style="--i:1"><div class="cnlab">SEND US YOUR COAST PHOTO</div><div class="cnhow">Via the GulfX TV Facebook page &mdash; your shot could be our Viewer Photo of the Day</div></div>
@@ -3569,7 +3569,7 @@ function renderSponsorScene(){
          video ENDS, so the commercial always plays complete */
       /* WITH SOUND — same policy as the promo video: unmuted first,
          muted fallback only if the browser rejects the play. */
-      v.muted=false; v.volume=1;
+      v.muted=false; v.volume=0.85; /* final audit: ad masters peak +0.6 dBTP at full volume */
       const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
     }
     return;
@@ -6290,7 +6290,11 @@ async function nwsRailFallback(){
     if(!cityData.length)
       $('hours').innerHTML='<div class="hrload">Hourly forecast unavailable right now — showing NWS current conditions. Retrying…</div>';
   }catch(e){
-    if(!cityData.length) $('nowcond').textContent='Weather unavailable — retrying…';
+    /* final audit: a fresh KGPT obs may have painted while this
+       fallback was in flight — never overwrite it with 'unavailable' */
+    if(!cityData.length && kgptObsFresh()) paintObsPanel();
+    else if(!cityData.length){ $('nowcond').textContent='Weather unavailable — retrying…';
+      $('hours').innerHTML='<div class="hrload">Hourly forecast unavailable right now — retrying…</div>'; }
   }
 }
 /* NOW panel city rotation — NOW and Next Hours swap in the SAME
@@ -6358,6 +6362,8 @@ async function paintObsPanel(){
   if(o.dewF!=null){ /* RH from obs temp/dewpoint (Magnus) */
     const T=(o.tempF-32)*5/9, D=(o.dewF-32)*5/9;
     $('nhum').textContent=Math.round(100*Math.exp(17.625*D/(243.04+D)-17.625*T/(243.04+T)))+'%'; }
+  if(!cityData.length && /Loading hourly/.test($('hours').textContent))
+    $('hours').innerHTML='<div class="hrload">Hourly forecast unavailable right now — showing NWS current conditions. Retrying…</div>';
   try{ const am=await (await fetch('almanac.json?t='+Date.now())).json();
     if(am&&am.date===ccChicagoToday()&&am.sunrise){ $('nsunr').textContent=am.sunrise; $('nsuns').textContent=am.sunset; } }catch(e){}
 }
@@ -6478,7 +6484,9 @@ async function loadWire(){
       /* NWS answered, so it is authoritative — ticker wx is only a fallback */
       severe=severeMode; alertHtml=''; alertItems.length=0;
       if(feats.length){
-        alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${escW(f.properties.event)}</b> — ${escW(f.properties.areaDesc||'')}</div>`).join('')
+        const coastArea=s=>{ const keep=String(s||'').split(';').map(x=>x.trim()).filter(x=>/^(Hancock|Harrison|Jackson|Pearl River|Stone|George)\b/.test(x));
+          return keep.length?keep.join('; '):String(s||''); }; /* final audit: NWS areaDesc lists LA parishes first; the rail is Coast Counties and the Coast names were clipped off */
+        alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${escW(f.properties.event)}</b> — ${escW(coastArea(f.properties.areaDesc))}</div>`).join('')
           +(feats.length>3?`<div class="al"><b>+${feats.length-3} more</b> Coast alert${feats.length-3===1?'':'s'} in The Pulse</div>`:'');
         alertItems.unshift(...feats.slice(0,12).map(f=>'⚠ '+escW(f.properties.event)+': '+escW(f.properties.headline||f.properties.areaDesc||'')),
           ...(feats.length>12?['⚠ +'+(feats.length-12)+' more Coast alerts — see the alert panel']:[])); }
@@ -9500,7 +9508,7 @@ function pdEnter(k){
   v.onplaying=()=>v.classList.add('playing');
   if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
   try{ v.currentTime=0; }catch(e){}
-  v.muted=(k!=='coast'); if(k==='coast') v.volume=0.85;
+  v.muted=(k!=='coast'); if(k==='coast') v.volume=1; /* final audit: coast clips measure ~-19.5 LUFS, quietest thing on channel */
   v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+900); };
   const pr=v.play(); if(pr) pr.catch(()=>{ if(k==='coast' && !v.muted){ v.muted=true; const p2=v.play(); if(p2) p2.catch(()=>{}); } });
   /* stall guard: still at frame zero 12s in means the file never came
