@@ -131,6 +131,64 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
  .tabpage{padding:16px}
  #take{padding:16px 40px}
 }
+/* uniform button sizing (Luke, Dec 13 2026): same size within each group */
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ text-align:center;line-height:1.2;min-height:52px;padding:8px 16px}
+.tabpage button{min-height:52px!important}
+.tabpage .sceneitem{min-height:52px!important}
+.tabpage .inputtile{min-height:0!important}
+.vid button{flex:0 0 96px;width:96px;height:52px}
+.cbovp-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.cbovp-btns>button{width:100%;min-width:0}
+.cbg-tpls{grid-auto-rows:1fr}
+.cbg-tpls>button{height:100%}
+.cbtick-mode,.cbtick-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cbtick-mode>button,.cbtick-seg>button{width:100%;min-width:0;padding:8px 6px}
+.row{align-items:stretch}
+.row>button{flex:1 1 0;min-width:0}
+#conn button{flex:0 0 116px;width:116px;height:48px;padding:8px 10px}
+.placeholder button{width:210px;height:52px}
+.monitor .unload{width:88px;height:48px;padding:8px 10px}
+.srcrow .eye{flex:0 0 48px;width:48px;height:48px;padding:0}
+#transbar{display:grid;grid-template-columns:110px repeat(5,176px);
+ justify-content:center;align-items:stretch;padding:20px 0 6px}
+#transbar select{width:110px;height:60px;min-height:60px}
+#transbar button{width:176px;height:60px;padding:8px 12px;font-size:15px;white-space:nowrap}
+#transbar #take{font-size:22px}
+#transbar #cutbtn{font-size:17px}
+.tabs button{flex:0 0 132px;width:132px;height:54px;padding:8px 10px}
+#scenelist{grid-auto-rows:52px}
+.scenegroup{align-self:end;padding-bottom:2px}
+.sceneitem{justify-content:flex-start;height:52px;padding:8px 16px}
+#inputgrid{grid-auto-rows:1fr}
+.inputtile{display:block;height:100%;padding:0;min-height:0}
+.cuegrid{grid-auto-rows:64px}
+.cuebtn{height:64px;padding:8px}
+#sdkeys{grid-auto-rows:1fr}
+.sdkey{width:100%;height:100%;min-height:64px;padding:6px}
+.cbovp-btns>button{flex:1 1 150px;min-width:0}
+.cbg-seg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.cbg-seg>button{width:100%;height:48px;padding:8px 6px}
+.cbg-send{grid-auto-rows:1fr}
+.cbg-send>button{height:100%}
+.cblt-grid{grid-auto-rows:1fr}
+.cblt-grid>button{height:100%}
+.cbtick-row button{min-width:88px;height:48px}
+@media(max-width:1120px){
+ #transbar{grid-template-columns:repeat(3,1fr);width:100%}
+ #transbar select,#transbar button{width:100%}
+}
+@media(max-width:760px){
+ #transbar{grid-template-columns:1fr 1fr}
+ #transbar select,#transbar button{height:56px;min-height:56px}
+ #take{padding:8px 12px}
+ .tabs button{flex-basis:124px;width:124px}
+ #conn button{flex-basis:108px;width:108px}
+ .row{flex-wrap:wrap}
+ .row>button{flex:1 1 140px!important}
+ .row>input,.row>select{flex:1 1 160px;min-width:0}
+ .sdkey{font-size:11px;padding:4px;word-break:break-word}
+}
 </style></head><body>
 
 <div id="menubar">
