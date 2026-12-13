@@ -787,6 +787,15 @@ let deck=null,deckModel=null,deckPageIdx=0,deckPrev=[];
 function deckActions(page){
  const sc=(label,idx)=>({label,run:()=>previewScene(idx),
   state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
+ /* Stream Deck Mini has 6 keys: TAKE/CUT/Resume/Hold sit at keys
+    8-11 on page 0 and page-nav keys are equally unreachable, so a
+    Mini could only preview scenes and never take (audit Dec 12).
+    Compact page 0 for small decks; no page nav (it would strand
+    the Mini on a page whose '< Scenes' key it cannot reach). */
+ if(deckModel&&deckModel.keys<=6)return[
+  {label:'TAKE',run:()=>take(),bg:'#a02020'},{label:'CUT',run:()=>take('cut')},
+  {label:'Resume',run:()=>resumeRotation()},{label:'Hold',run:()=>toggleHold()},
+  sc('Radar',10),sc('Congress',20)];
  if(page===0)return[sc('GPT',1),sc('MSY',2),sc('PNS',3),sc('Radar',10),sc('Traffic',16),
   sc('Congress',20),sc('NASA',21),{label:'TAKE',run:()=>take(),bg:'#a02020'},
   {label:'CUT',run:()=>take('cut')},{label:'Resume',run:()=>resumeRotation()},

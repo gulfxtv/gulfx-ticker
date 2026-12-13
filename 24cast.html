@@ -4308,6 +4308,12 @@ function slateCommand(cmd){
 }
 function slateTick(force){
   if(!slateOn) return false;
+  /* audit Dec 12: an instant slate TAKE during a Congress/gov live
+     lock called showScene('scene-slate'), whose leave path tore
+     down the locked feed and killed the lock. The slate queues
+     (slateOn stays true) and takes over when the lock releases;
+     the warning alternation below still applies then. */
+  try{ if(cngLock||govLock) return false; }catch(e){}
   /* a warning card already on air finishes its hold; a warning that
      is due (alertAlt false) breaks in over the slate at once */
   try{
@@ -5706,8 +5712,23 @@ function ytSrc(videoId){
   return 'https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&mute=1&cc_load_policy=0&rel=0&playsinline=1&enablejsapi=1';
 }
 function ytAttach(iframeId, videoId, setPlayer, onState){
-  const fr=$(iframeId);
-  if(!fr) return;
+  let fr=$(iframeId);
+  if(!fr){
+    /* audit Dec 12 (verified headless with the real API):
+       YT.Player.destroy() REMOVES the iframe element, so after the
+       first gov/ISS leave the frame was gone forever and every
+       later visit (incl. warning break-in resume) aired black.
+       Recreate it in its scene, before the bar/card overlays. */
+    const scene=$(iframeId==='issframe'?'scene-isslive':'scene-livegov');
+    if(!scene) return;
+    fr=document.createElement('iframe');
+    fr.className='lfvid'; fr.id=iframeId;
+    fr.setAttribute('allow','autoplay; fullscreen');
+    fr.setAttribute('allowfullscreen','');
+    fr.title=iframeId==='issframe'?'ISS live view':'Live government feed';
+    const bar=scene.querySelector('.lfbar');
+    scene.insertBefore(fr, bar||null);
+  }
   const want=ytSrc(videoId);
   if(fr.getAttribute('src')!==want) fr.setAttribute('src', want);
   let tries=0;
@@ -9203,7 +9224,9 @@ function pdEnter(k){
   setTimeout(()=>{ if($('scene-'+k).classList.contains('on') && v.currentTime<0.15) bail(); }, 12000);
   /* warm the next clip so the next visit starts clean */
   const nx=clips[(i+1)%clips.length];
-  try{ const p=document.createElement('link'); p.rel='prefetch'; p.as='video'; p.href=nx.f; document.head.appendChild(p); }catch(e){}
+  try{ let p=document.getElementById('pd-prefetch-'+k);
+    if(!p){ p=document.createElement('link'); p.id='pd-prefetch-'+k; p.rel='prefetch'; p.as='video'; document.head.appendChild(p); }
+    if(p.getAttribute('href')!==nx.f) p.href=nx.f; }catch(e){} /* reuse one link per scene — a fresh element every visit grew the DOM forever (audit Dec 12) */
 }
 /* prime both players at page load with the clip their cursor is on, so
    the first visit in the rotation starts on a warm cache, not a cold

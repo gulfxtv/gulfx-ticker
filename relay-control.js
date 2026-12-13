@@ -100,7 +100,10 @@
       if (!topic) return Promise.resolve(false);
       env.v = 1; env.id = env.id || envId(); env.at = env.at || now();
       var body = JSON.stringify(env);
-      if (body.length > 3900) { stats.sendFail++; return Promise.resolve(false); }
+      if (body.length > 3900) { stats.sendFail++;
+        status('Relay message too large to send instantly (' + body.length +
+          ' bytes) — it will land via control.json instead (needs token).');
+        return Promise.resolve(false); }
       return fetchFn(server + '/' + topic, {
         method: 'POST', body: body,
         headers: { 'Content-Type': 'text/plain' }
@@ -136,13 +139,18 @@
       if (draft.command && draft.command.type) {
         publishWithAck({ kind: 'cmd', cmd: draft.command },
           draft.command.type + (draft.command.scene ? ' ' + draft.command.scene : ''));
-        /* slate writes state+command in one commit: also relay the
-           persistent state half so a channel reload keeps the slate */
+        /* slate/reset write state+command in one commit: also relay
+           EVERY changed state key (audit Dec 12: resetAll's overlays/
+           LT/audio/clock reset never reached the channel without a
+           token — only slate was relayed). Topic rotation still
+           never rides the old topic. */
         var sc = {};
         Object.keys(draft.state || {}).forEach(function (k) {
+          if (k === 'relayTopic') return;
           if (JSON.stringify((known || {})[k]) !== JSON.stringify(draft.state[k])) sc[k] = draft.state[k];
         });
-        if (sc.slate) publish({ kind: 'statePatch', patch: sc });
+        if (Object.keys(sc).some(function (k) { return k !== 'updated'; }))
+          publish({ kind: 'statePatch', patch: sc });
         return;
       }
       var full = draft.state;
@@ -155,6 +163,11 @@
         if (JSON.stringify((known || {})[k]) !== JSON.stringify(full[k])) st[k] = full[k];
       });
       if (!Object.keys(st).length) return;
+      /* an updated-only diff is a no-op (audit Dec 12: Hide LT after
+         Show LT relayed {updated} alone and the LT stayed on air);
+         the baseline advance in the wrapper below is what makes the
+         NEXT diff honest, so suppress the empty patch itself */
+      if (Object.keys(st).every(function (k) { return k === 'updated'; })) return;
       /* NEVER relay a topic rotation over the old topic: anyone
          listening on the old (possibly compromised) topic would
          learn the new one. Topic/server changes go GitHub-only;
@@ -184,6 +197,11 @@
           var draft = { state: Object.assign({}, known) };
           mut(draft);
           relayFromDraft(draft, known);
+          /* advance the diff baseline to what was just sent (audit
+             Dec 12): lastKnownState was only updated by savePatch,
+             so a toggle back to the value control.json held at page
+             load diffed to nothing and never reached the channel */
+          try { eval('lastKnownState = draft.state'); } catch (e3) {}
         } catch (e) { log('[relay] draft inspect failed: ' + e.message); }
         return origWriteControl.call(global, mut, label);
       };
