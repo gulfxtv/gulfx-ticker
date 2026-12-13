@@ -1,6 +1,6 @@
 {
  "source": "WLOX/WXXV closings pages + Coast school district websites (see sources map)",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "sources": {
   "WLOX closings page": {
    "status": "ok",
@@ -24,12 +24,12 @@
   },
   "Biloxi Public School District": {
    "status": "ok",
-   "note": "homepage fetched (20425 chars), 0 current closing announcements",
+   "note": "homepage fetched (8185 chars), 0 current closing announcements",
    "closings": 0
   },
   "Jackson County School District": {
-   "status": "ok",
-   "note": "homepage fetched (58 chars), 0 current closing announcements",
+   "status": "blocked",
+   "note": "HTTP Error 403: Forbidden",
    "closings": 0
   },
   "Hancock County School District": {
@@ -49,7 +49,7 @@
   },
   "Pass Christian School District": {
    "status": "ok",
-   "note": "homepage fetched (6814 chars), 0 current closing announcements",
+   "note": "homepage fetched (6803 chars), 0 current closing announcements",
    "closings": 0
   },
   "Ocean Springs School District": {
@@ -78,8 +78,8 @@
    "closings": 0
   },
   "Hattiesburg Public School District": {
-   "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "status": "ok",
+   "note": "homepage fetched (58 chars), 0 current closing announcements",
    "closings": 0
   }
  },
