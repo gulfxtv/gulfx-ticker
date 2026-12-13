@@ -50,6 +50,8 @@
   #state .dot{display:inline-block;width:14px;height:14px;border-radius:50%;
     margin-right:9px;vertical-align:-1px}
   .live{color:#4ade80}.live .dot{background:#4ade80;box-shadow:0 0 12px #4ade80}
+  #pilldot{animation:pillpulse 1.6s ease-in-out infinite}
+  @keyframes pillpulse{0%,100%{opacity:1}50%{opacity:.35}}
   .delayed{color:#f5b921}.delayed .dot{background:#f5b921;box-shadow:0 0 12px #f5b921}
   .down{color:#f87171}.down .dot{background:#f87171;box-shadow:0 0 12px #f87171}
   #count{font-size:21px;color:#cfe4fb;margin-top:4px;font-weight:600}
@@ -725,6 +727,36 @@ function drawRunwayLights(rw,t,rwIdx,active){
   for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
     ctx.beginPath(); ctx.arc(cx+nx*(halfW+ppn*0.038),cy+ny*(halfW+ppn*0.038),2.7,0,7); ctx.fill(); }
 }
+/* Radar sweep (Luke, Dec 13, 2026: "everything freezes"): in the
+   quiet regional view the only motion was a plane at ~1.5 px/s and
+   a subtle pulse — true, but it read as a frozen frame on TV and
+   in recordings. A rotating sweep around the field (6 s/rev,
+   trailing fade) is the classic scope look and makes the scene
+   visibly live without exaggerating any aircraft speed. Decorative
+   scope element only — traffic positions stay true-scale. */
+function drawSweep(t){
+  const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
+  if(c[0]<-9000) return;
+  const R=regional?Math.min(30*pxPerNm(),Math.max(MAPW(),H)*0.72)
+                 :Math.min(MAPW(),H)*0.52;
+  const ang=(t/6000)*Math.PI*2-Math.PI/2;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0,0,MAPW(),H); ctx.clip();
+  /* trailing wedge: 36 slices fading behind the leading edge */
+  const slices=36, trail=1.15; /* radians of afterglow */
+  for(let i=slices;i>=1;i--){
+    const a1=ang-trail*i/slices, a0=ang-trail*(i-1)/slices;
+    const f=1-i/slices;
+    ctx.fillStyle="rgba(74,222,128,"+(0.015+0.13*f*f).toFixed(3)+")";
+    ctx.beginPath(); ctx.moveTo(c[0],c[1]);
+    ctx.ellipse(c[0],c[1],R,R*0.86,0,a1,a0); ctx.closePath(); ctx.fill();
+  }
+  /* leading edge */
+  ctx.strokeStyle="rgba(134,255,180,.75)"; ctx.lineWidth=2.4;
+  ctx.beginPath(); ctx.moveTo(c[0],c[1]);
+  ctx.lineTo(c[0]+Math.cos(ang)*R,c[1]+Math.sin(ang)*R*0.86); ctx.stroke();
+  ctx.restore();
+}
 function drawBeacon(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   const ang=t/900;
@@ -1223,12 +1255,20 @@ function refreshBoard(){
       ["RWY "+rw[0]+"/"+rw[3]+" "+rw[6]+"FT","dim"]));
   }
   const next=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];
-  const clock=new Date().toLocaleTimeString("en-US",
-    {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"});
-  rows.push(["NEXT "+next+"  "+clock+" CT","dim"]);
+  /* seconds on the board clock, refreshed every second (Luke,
+     Dec 13, 2026: "everything freezes" — a minute-only clock gave
+     no visible tick). A/P suffix keeps it honest in 24 cols:
+     "NEXT KBTR 12:49:07A CT" = 22. */
+  const parts=new Intl.DateTimeFormat("en-US",
+    {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",
+     second:"2-digit",hour12:true}).formatToParts(new Date());
+  const pv={}; parts.forEach(p=>pv[p.type]=p.value);
+  const clock=pv.hour+":"+pv.minute+":"+pv.second+
+    (pv.dayPeriod==="AM"?"A":"P");
+  rows.push(["NEXT "+next+" "+clock+" CT","dim"]);
   boardSet(rows);
 }
-setInterval(refreshBoard,5000);
+setInterval(refreshBoard,1000);
 
 /* ---- header / footer state ---- */
 const el=id=>document.getElementById(id);
@@ -1278,6 +1318,7 @@ function frame(t){
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   ctx.clearRect(0,0,W,H);
   if(mapReady) updatePPN();
+  if(mapReady) drawSweep(t);
   if(regional) drawRegional(t);
   else{ const act=activeEnds();
         AIRPORTS[cur].rwys.forEach((rw,i)=>drawRunwayLights(rw,t,i,act));
