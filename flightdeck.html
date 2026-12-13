@@ -433,11 +433,25 @@ function frameAirfield(animate){
   if(!map||!mapReady) return;
   const cam=airportCamera(cur);
   if(regional){
-    /* quiet field: pull back ~35nm radius so regional traffic shows;
-       north-up, flatter pitch so planes/labels read on TV */
-    const a=AIRPORTS[cur], dLa=0.58, dLo=0.58/Math.cos(a.lat*Math.PI/180);
+    /* Quiet field: frame the airport AND its nearest traffic as
+       tight as that allows (Luke, Dec 13, 2026 — the old fixed
+       ~83 nm-wide frame made a 532 kt jet crawl 1.4 px/s and read
+       as frozen). Center midway to the nearest plane, radius
+       half its distance + margin, clamped 20-34 nm; no traffic
+       at all = 28 nm on the field. North-up, flatter pitch. */
+    const a=AIRPORTS[cur];
+    let cLat=a.lat, cLon=a.lon, radiusNm=28;
+    const near=planesNow()
+      .filter(p=>p.alt_baro!=="ground")
+      .map(p=>({p,d:distBearing(p.dlat,p.dlon).nm}))
+      .filter(o=>o.d<55).sort((x,y)=>x.d-y.d)[0];
+    if(near){
+      cLat=(a.lat+near.p.dlat)/2; cLon=(a.lon+near.p.dlon)/2;
+      radiusNm=Math.max(20,Math.min(34,near.d/2+13));
+    }
+    const dLa=radiusNm/60, dLo=dLa/Math.cos(cLat*Math.PI/180);
     const target=map.cameraForBounds(
-      [[a.lon-dLo,a.lat-dLa],[a.lon+dLo,a.lat+dLa]],
+      [[cLon-dLo,cLat-dLa],[cLon+dLo,cLat+dLa]],
       {padding:{top:120,bottom:80,left:50,right:50},bearing:0});
     const zoom=target?target.zoom:9, center=target?target.center:cam.center;
     if(animate) map.flyTo({center,zoom,pitch:28,bearing:0,
@@ -494,7 +508,6 @@ function glow(x,y,r,color){
 
 /* ---- live data ---- */
 let feed=null, feedAt=0;
-const trails=new Map();
 async function loadFeed(){
   try{ const r=await fetch("flightdeck.json?t="+Date.now(),{cache:"no-store"});
     if(r.ok){ feed=await r.json(); feedAt=Date.now(); updateQuiet(); } }catch(e){}
@@ -524,22 +537,99 @@ setInterval(()=>{ if(typeof refreshBoard==='function') refreshBoard(); },20000);
 function airportFeed(){ return feed&&feed.airports?feed.airports[cur]:null; }
 function dataAgeS(){ const a=airportFeed(); if(!a) return Infinity;
   return (Date.now()-Date.parse(a.fetched_at))/1000; }
+/* ---- persistent dead-reckoning motion state (Luke, Dec 13, 2026:
+   "The planes are not moving"). The feed only refreshes every ~4 min
+   (quota-safe), and at regional zoom a 532 kt jet crosses just
+   ~1.4 px/s — under one icon length per 20 s pass, so it read as
+   frozen. Each aircraft now has a displayed position integrated
+   every animation frame from its groundspeed/track (altitude from
+   baro_rate), so motion never freezes between fixes. When a new
+   fix lands, the displayed position eases onto the new
+   dead-reckoned target over a few seconds — no teleport, no
+   sawtooth jump back to the raw fix. Speed is never exaggerated:
+   the velocity vector + seeded trail (drawPlanes) make the true
+   motion readable instead. */
+const motion=new Map(); /* hex -> displayed state */
+function targetPos(p,age){
+  let lat=p.lat, lon=p.lon;
+  const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
+  /* position was already seen_pos seconds old when fetched */
+  const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),360);
+  let alt=typeof p.alt_baro==="number"?p.alt_baro:null;
+  if(gs>0 && p.alt_baro!=="ground"){
+    const nm=gs*pAge/3600;
+    lat+=nm*Math.cos(trk)/60;
+    lon+=nm*Math.sin(trk)/(60*Math.cos(lat*Math.PI/180));
+    if(alt!==null) alt=Math.max(0,alt+(p.baro_rate||0)*pAge/60);
+  }
+  return {lat,lon,alt};
+}
 function planesNow(){
   const a=airportFeed(); if(!a||!a.planes) return [];
   const age=Math.min(Math.max(dataAgeS(),0),360);
-  const out=[];
+  const now=performance.now(), out=[];
   for(const p of a.planes){
-    let lat=p.lat, lon=p.lon;
-    const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
-    /* position was already seen_pos seconds old when fetched */
-    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),360);
-    if(gs>0 && p.alt_baro!=="ground"){
-      const nm=gs*pAge/3600;
-      lat+=nm*Math.cos(trk)/60;
-      lon+=nm*Math.sin(trk)/(60*Math.cos(lat*Math.PI/180));
+    if(p.lat==null||p.lon==null) continue;
+    const tgt=targetPos(p,age);
+    const key=p.hex||((p.flight||"").trim()+"|"+p.r);
+    let st=motion.get(key);
+    if(!st){
+      st={lat:tgt.lat,lon:tgt.lon,alt:tgt.alt,lastT:now,seenAt:now,
+          hist:[],histAt:0};
+      /* seed trail by back-projecting along track (same estimate
+         as the position itself) so the trail is full-length on the
+         first frame of a pass instead of growing from nothing */
+      const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
+      if(gs>0&&p.alt_baro!=="ground")
+        for(let s=120;s>=15;s-=15){
+          const nm=gs*s/3600;
+          st.hist.push({lat:tgt.lat-nm*Math.cos(trk)/60,
+            lon:tgt.lon-nm*Math.sin(trk)/
+              (60*Math.cos(tgt.lat*Math.PI/180)),t:now-s*1000});
+        }
+      motion.set(key,st);
     }
-    out.push(Object.assign({},p,{dlat:lat,dlon:lon}));
+    st.seenAt=now;
+    const dt=(now-st.lastT)/1000; st.lastT=now;
+    const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
+    if(p.alt_baro==="ground"||dt>2||dt<0){
+      /* on the ground, or rAF was paused (hidden iframe / pass
+         switch): snap to target — catching up off-screen is not
+         a visible teleport */
+      st.lat=tgt.lat; st.lon=tgt.lon; st.alt=tgt.alt;
+    }else if(dt>0){
+      /* advance at true groundspeed along track... */
+      const nm=gs*dt/3600;
+      st.lat+=nm*Math.cos(trk)/60;
+      st.lon+=nm*Math.sin(trk)/(60*Math.cos(st.lat*Math.PI/180));
+      if(st.alt!==null&&tgt.alt!==null)
+        st.alt=Math.max(0,st.alt+(p.baro_rate||0)*dt/60);
+      /* ...plus a capped exponential correction toward the latest
+         dead-reckoned fix, so a new fix blends in over ~4 s */
+      const eLat=(tgt.lat-st.lat)*60,
+            eLon=(tgt.lon-st.lon)*60*Math.cos(st.lat*Math.PI/180);
+      const err=Math.hypot(eLat,eLon);
+      if(err>3){ st.lat=tgt.lat; st.lon=tgt.lon; st.alt=tgt.alt; }
+      else if(err>0.001){
+        const cap=Math.max(0.02,gs*0.6/3600); /* nm/s correction cap */
+        const step=Math.min(err,Math.min(err*0.45*dt,cap*dt));
+        st.lat+=eLat/err*step/60;
+        st.lon+=eLon/err*step/(60*Math.cos(st.lat*Math.PI/180));
+      }
+      if(st.alt!==null&&tgt.alt!==null)
+        st.alt+=(tgt.alt-st.alt)*Math.min(1,0.45*dt);
+    }
+    if(now-st.histAt>2000&&p.alt_baro!=="ground"){
+      st.histAt=now;
+      st.hist.push({lat:st.lat,lon:st.lon,t:now});
+      while(st.hist.length&&now-st.hist[0].t>150000) st.hist.shift();
+    }
+    out.push(Object.assign({},p,{dlat:st.lat,dlon:st.lon,
+      dalt:st.alt,hist:st.hist}));
   }
+  if(motion.size>300)
+    for(const [k,st] of motion)
+      if(now-st.seenAt>600000) motion.delete(k);
   return out;
 }
 
@@ -653,6 +743,7 @@ function drawRegional(t){
   const a=AIRPORTS[cur], c=proj(a.lat,a.lon), ppn=pxPerNm();
   ctx.save();
   [10,20,30].forEach(nm=>{
+    if(c[0]-nm*ppn<76) return; /* ring label would clip off-frame */
     ctx.strokeStyle="rgba(140,205,255,.7)"; ctx.lineWidth=2.4;
     ctx.setLineDash([7,7]);
     ctx.beginPath(); ctx.ellipse(c[0],c[1],nm*ppn,nm*ppn*0.86,0,0,7); ctx.stroke();
@@ -755,8 +846,9 @@ function drawPlane(p,x,y,t,ghost){
 }
 function altTxt(p){
   if(p.alt_baro==="ground") return "GND";
-  if(typeof p.alt_baro!=="number") return "";
-  const a=p.alt_baro>=18000?"FL"+Math.round(p.alt_baro/100):p.alt_baro.toLocaleString()+" ft";
+  const alt=typeof p.dalt==="number"?p.dalt:p.alt_baro;
+  if(typeof alt!=="number") return "";
+  const a=alt>=18000?"FL"+Math.round(alt/100):(Math.round(alt/10)*10).toLocaleString()+" ft";
   const r=p.baro_rate||0;
   return a+(r>300?" ▲":r<-300?" ▼":"");
 }
@@ -772,24 +864,52 @@ function drawPlanes(t){
      as a marker — distant cruise never forces a zoom-out */
   const edge=regional?[]:all.filter(o=>!(o.x>-40&&o.x<MAPW()+40&&o.y>-40&&o.y<H+40)&&o.dNm<14)
     .sort((a,b)=>a.dNm-b.dNm).slice(0,6);
-  const now=Date.now();
+  /* Trail (past ~2 min, dots every ~15 s) + ATC-style velocity
+     vector (60 s ahead, 30 s tick): at regional zoom true motion
+     is ~1.5 px/s, so these make direction/speed readable on TV
+     without exaggerating the speed itself (Luke, Dec 13, 2026). */
   list.forEach(o=>{
     if(o.p.alt_baro==="ground") return;
-    let tr=trails.get(o.p.hex);
-    if(!tr){ tr=[]; trails.set(o.p.hex,tr); }
-    if(!tr.length||now-tr[tr.length-1].t>2500){
-      tr.push({lat:o.p.dlat,lon:o.p.dlon,t:now});
-      while(tr.length&&now-tr[0].t>75000) tr.shift();
-    }
-    if(tr.length>1){
-      ctx.strokeStyle=ghost?"rgba(150,190,235,.25)":"rgba(125,200,255,.5)";
-      ctx.lineWidth=2.2; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.beginPath();
-      tr.forEach((q,i)=>{ const xy=proj(q.lat,q.lon);
+    const hist=o.p.hist||[];
+    if(hist.length>1){
+      ctx.strokeStyle=ghost?"rgba(150,190,235,.3)":"rgba(125,200,255,.55)";
+      ctx.lineWidth=2.4; ctx.lineJoin="round"; ctx.lineCap="round";
+      ctx.beginPath();
+      hist.forEach((q,i)=>{ const xy=proj(q.lat,q.lon);
         i?ctx.lineTo(xy[0],xy[1]):ctx.moveTo(xy[0],xy[1]); });
+      ctx.lineTo(o.x,o.y); ctx.stroke();
+      hist.forEach((q,i)=>{
+        const xy=proj(q.lat,q.lon);
+        const f=hist.length>1?i/(hist.length-1):1;
+        ctx.fillStyle="rgba(160,215,255,"+(ghost?0.2+0.3*f:0.3+0.6*f).toFixed(2)+")";
+        ctx.beginPath(); ctx.arc(xy[0],xy[1],2+2.4*f,0,7); ctx.fill();
+      });
+    }
+    const gs=o.p.gs||0;
+    if(gs>40&&o.p.track!=null){
+      const trk=o.p.track*Math.PI/180;
+      /* 60 s of travel, capped so the tight airfield frame does
+         not shoot the vector off-screen; tick stays at half */
+      const nm60=Math.min(gs*60/3600,240/Math.max(PPN,1));
+      const eLat=o.p.dlat+nm60*Math.cos(trk)/60;
+      const eLon=o.p.dlon+nm60*Math.sin(trk)/
+        (60*Math.cos(o.p.dlat*Math.PI/180));
+      const exy=proj(eLat,eLon);
+      ctx.save();
+      ctx.strokeStyle=ghost?"rgba(245,185,33,.35)":"rgba(245,185,33,.85)";
+      ctx.lineWidth=2.6; ctx.setLineDash([9,7]); ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(o.x,o.y); ctx.lineTo(exy[0],exy[1]);
+      ctx.stroke(); ctx.setLineDash([]);
+      const mx=(o.x+exy[0])/2, my=(o.y+exy[1])/2;
+      const dx=exy[0]-o.x, dy=exy[1]-o.y, dl=Math.hypot(dx,dy)||1;
+      ctx.beginPath();
+      ctx.moveTo(mx-dy/dl*8,my+dx/dl*8); ctx.lineTo(mx+dy/dl*8,my-dx/dl*8);
       ctx.stroke();
+      ctx.fillStyle=ghost?"rgba(245,185,33,.4)":"rgba(245,185,33,.95)";
+      ctx.beginPath(); ctx.arc(exy[0],exy[1],4,0,7); ctx.fill();
+      ctx.restore();
     }
   });
-  if(trails.size>400) trails.clear();
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   list.sort((a,b)=>Math.hypot(a.x-c[0],a.y-c[1])-Math.hypot(b.x-c[0],b.y-c[1]));
   edge.forEach(o=>{
@@ -815,7 +935,12 @@ function drawPlanes(t){
     const line2=[o.p.t||"",altTxt(o.p),
       o.p.gs?Math.round(o.p.gs)+" kt":""].filter(Boolean).join("  ");
     const w=Math.max(ctx.measureText(name).width,ctx.measureText(line2).width)+22;
-    let lx=Math.min(Math.max(12,o.x+30),MAPW()-w-14), ly=Math.min(Math.max(96,o.y-8),H-116);
+    /* label on the side opposite travel so it never covers the
+       velocity vector ahead of the plane */
+    const eastbound=o.p.track!=null&&Math.sin(o.p.track*Math.PI/180)>0.3;
+    let lx=eastbound?o.x-30-w:o.x+30;
+    lx=Math.min(Math.max(12,lx),MAPW()-w-14);
+    let ly=Math.min(Math.max(96,o.y-8),H-116);
     if(lx<720&&ly<275) lx=Math.max(lx,Math.min(o.x+30,MAPW()-w-14)), ly=Math.max(ly,290);
     for(let k=0;k<4;k++){
       const hit=placed.some(r=>lx<r[0]+r[2]&&lx+w>r[0]&&ly-26<r[1]+r[3]&&ly+26>r[1]);
@@ -997,7 +1122,8 @@ function trafficRows(){
     if(p.alt_baro==="ground"){
       if(distBearing(p.dlat,p.dlon).nm<=3) ground++;
       continue; }
-    const alt=typeof p.alt_baro==="number"?p.alt_baro:99999;
+    const alt=typeof (p.dalt!=null?p.dalt:p.alt_baro)==="number"?
+      (p.dalt!=null?p.dalt:p.alt_baro):99999;
     const {nm,brg}=distBearing(p.dlat,p.dlon);
     const toward=p.track!=null&&angDiff(p.track,brg)<60;
     const away=p.track!=null&&angDiff(p.track,brg)>120;
@@ -1018,7 +1144,8 @@ function planeRow(o,eta){
      name(8) sp type(4) sp alt(5) sp dist(4) = 24. */
   const p=o.p, name=((p.flight||"").trim()||p.r||p.hex||"").slice(0,8);
   const alt=p.alt_baro==="ground"?"GND":
-    (typeof p.alt_baro==="number"?String(Math.round(p.alt_baro/100)*100):"");
+    (typeof (p.dalt!=null?p.dalt:p.alt_baro)==="number"?
+      String(Math.round((p.dalt!=null?p.dalt:p.alt_baro)/100)*100):"");
   const dist=Math.min(999,Math.round(o.nm))+"NM";
   return (name.padEnd(8)+" "+(p.t||"----").slice(0,4).padEnd(4)+" "+
           alt.padStart(5)+" "+dist.padStart(4)).slice(0,BCOLS);
@@ -1120,7 +1247,7 @@ function setAirport(code){
   updateQuiet();
   el("apt").textContent=cur;
   el("aptname").textContent=AIRPORTS[cur].name+" — "+AIRPORTS[cur].city;
-  trails.clear(); passStart=performance.now(); fadeStart=passStart;
+  passStart=performance.now(); fadeStart=passStart;
   refreshHead(0); if(airportSets>1) boardForce=true; /* no roll on initial load */ refreshBoard();
   setTimeout(prefetchNext,4000);
 }
@@ -1181,6 +1308,8 @@ refreshBoard(); /* board readable immediately, data fills in */
 setAirport(cur);
 requestAnimationFrame(frame);
 window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
+  planePos:()=>planesNow().map(p=>({f:(p.flight||"").trim(),hex:p.hex,
+    lat:p.dlat,lon:p.dlon,alt:p.dalt,gs:p.gs,xy:proj(p.dlat,p.dlon)})),
   boardText:()=>boardRows.map(r=>r.cells.map(c=>c.ch).join("")).join("\n"),
   boardTarget:()=>boardRows.map(r=>r.text).join("\n"),
   rolling:()=>boardRows.reduce((n,r)=>n+r.cells.filter(c=>c.rolling).length,0),

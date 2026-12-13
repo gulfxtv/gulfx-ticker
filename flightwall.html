@@ -290,12 +290,16 @@ function traffic(code){
       lat+=nm*Math.cos(trk)/60;
       lon+=nm*Math.sin(trk)/(60*Math.cos(lat*Math.PI/180));
     }
+    /* altitude dead-reckons too, so the tile visibly ticks between
+       ~4-min fixes instead of looking frozen (Luke, Dec 13, 2026) */
+    const dalt=typeof p.alt_baro==="number"&&p.alt_baro!=="ground"?
+      Math.max(0,p.alt_baro+(p.baro_rate||0)*pAge/60):p.alt_baro;
     const dLat=(apt.lat-lat)*60,
           dLon=(apt.lon-lon)*60*Math.cos(apt.lat*Math.PI/180);
     const nm=Math.hypot(dLat,dLon),
           brg=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;
     if(p.alt_baro==="ground"){ if(nm<=3) ground++; continue; }
-    const alt=typeof p.alt_baro==="number"?p.alt_baro:99999;
+    const alt=typeof dalt==="number"?dalt:99999;
     const toward=p.track!=null&&angDiff(p.track,brg)<60;
     const away=p.track!=null&&angDiff(p.track,brg)>120;
     const rate=p.baro_rate||0;
@@ -366,7 +370,7 @@ function render(){
       const name=((p.flight||"").trim()||p.r||p.hex||"unknown");
       /* compact: full form ellipsized the altitude on TV */
       nearHTML=staleTag+'<b>'+esc(name)+'</b>'+
-        ' · '+Math.round(o.nm)+' nm · '+
+        ' · '+o.nm.toFixed(1)+' nm · '+
         (o.alt>=1000?(o.alt/1000).toFixed(1)+'k ft':Math.round(o.alt)+' ft');
     }
     if(t.nval.innerHTML!==nearHTML) t.nval.innerHTML=nearHTML;
@@ -398,7 +402,8 @@ function clock(){
 clock(); setInterval(clock,1000);
 render();
 poll(); setInterval(poll,20000);
-setInterval(render,5000); /* ages LIVE->DELAYED honestly if polling stalls */
+setInterval(render,1000); /* 1 s: dead-reckoned nm/alt visibly tick;
+  also ages LIVE->DELAYED honestly if polling stalls */
 window.__fw={tiles:()=>ORDER.map(c=>tiles[c].root.innerText),
   state:()=>el("statetxt").textContent};
 </script>
