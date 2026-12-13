@@ -1,7 +1,9 @@
 {
- "generated": "2026-12-13T15:16:13-06:00",
+ "generated": "2026-12-13T15:46:34-06:00",
  "source": "MDEQ Beach Monitoring (water) + NWS Surf Zone Forecast (rip risk) + Open-Meteo (UV); no beach flag data published for the Mississippi Coast",
- "notes": [],
+ "notes": [
+  "MDEQ fetch failed: only 0 MDEQ stations returned"
+ ],
  "beaches": [
   {
    "name": "Bay St. Louis",
@@ -15,27 +17,10 @@
    "uv_label": "Moderate",
    "uv_source": "Open-Meteo daily uv_index_max (api.open-meteo.com)",
    "water": {
-    "status": "Open",
+    "status": null,
     "source": "Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov",
-    "stations": [
-     {
-      "station": "1",
-      "name": "Lakeshore Beach",
-      "location": "near Lakeshore Drive, Bay St. Louis",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 09:14:00"
-     },
-     {
-      "station": "4",
-      "name": "Bay St. Louis Beach",
-      "location": "near St. Charles Street, Bay St. Louis",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 10:08:00"
-     }
-    ],
-    "sampled": "12/8/2026 10:08:00"
+    "stations": [],
+    "sampled": ""
    },
    "flag": null,
    "flag_source": "none — no published flag-status source exists for Mississippi Coast beaches (probed 2026-12-09: city, county, MDEQ and NWS publish none; third-party flag displays are explicitly estimated/modelled, not used)"
@@ -52,27 +37,10 @@
    "uv_label": "Moderate",
    "uv_source": "Open-Meteo daily uv_index_max (api.open-meteo.com)",
    "water": {
-    "status": "Open",
+    "status": null,
     "source": "Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov",
-    "stations": [
-     {
-      "station": "2",
-      "name": "Buccaneer State Park Beach",
-      "location": "near State Park Road, Waveland",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 09:35:00"
-     },
-     {
-      "station": "3",
-      "name": "Waveland Beach",
-      "location": "near Vacation Lane, Waveland",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 09:54:00"
-     }
-    ],
-    "sampled": "12/8/2026 09:54:00"
+    "stations": [],
+    "sampled": ""
    },
    "flag": null,
    "flag_source": "none — no published flag-status source exists for Mississippi Coast beaches (probed 2026-12-09: city, county, MDEQ and NWS publish none; third-party flag displays are explicitly estimated/modelled, not used)"
@@ -89,51 +57,10 @@
    "uv_label": "Moderate",
    "uv_source": "Open-Meteo daily uv_index_max (api.open-meteo.com)",
    "water": {
-    "status": "Open",
+    "status": null,
     "source": "Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov",
-    "stations": [
-     {
-      "station": "8",
-      "name": "Gulfport West Beach",
-      "location": "near Fournier Avenue, Gulfport",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 11:20:00"
-     },
-     {
-      "station": "9",
-      "name": "Gulfport Harbor Beach",
-      "location": "near Pratt Avenue, Gulfport",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 11:34:00"
-     },
-     {
-      "station": "10",
-      "name": "Gulfport Central Beach",
-      "location": "one quarter mile east of Oak Avenue, Gulfport",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 11:46:00"
-     },
-     {
-      "station": "10B",
-      "name": "East Courthouse Road Beach",
-      "location": "near Courthouse Road Pier, Gulfport",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 08:21:00"
-     },
-     {
-      "station": "11",
-      "name": "Gulfport East Beach",
-      "location": "near Cowan/Lorraine Road, Gulfport",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 08:38:00"
-     }
-    ],
-    "sampled": "12/8/2026 11:46:00"
+    "stations": [],
+    "sampled": ""
    },
    "flag": null,
    "flag_source": "none — no published flag-status source exists for Mississippi Coast beaches (probed 2026-12-09: city, county, MDEQ and NWS publish none; third-party flag displays are explicitly estimated/modelled, not used)"
@@ -150,43 +77,10 @@
    "uv_label": "Moderate",
    "uv_source": "Open-Meteo daily uv_index_max (api.open-meteo.com)",
    "water": {
-    "status": "Open",
+    "status": null,
     "source": "Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov",
-    "stations": [
-     {
-      "station": "11A",
-      "name": "Edgewater Beach",
-      "location": "near Eisenhower Drive, Biloxi",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 08:50:00"
-     },
-     {
-      "station": "12A",
-      "name": "Biloxi West Central Beach",
-      "location": "near Rodenberg Avenue, Biloxi",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/8/2026 12:05:00"
-     },
-     {
-      "station": "12B",
-      "name": "Biloxi East Central Beach",
-      "location": "near Porter Avenue, Biloxi",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 09:25:00"
-     },
-     {
-      "station": "13A",
-      "name": "Biloxi East Beach",
-      "location": "near Holley Street, Biloxi",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 09:35:00"
-     }
-    ],
-    "sampled": "12/8/2026 12:05:00"
+    "stations": [],
+    "sampled": ""
    },
    "flag": null,
    "flag_source": "none — no published flag-status source exists for Mississippi Coast beaches (probed 2026-12-09: city, county, MDEQ and NWS publish none; third-party flag displays are explicitly estimated/modelled, not used)"
@@ -203,27 +97,10 @@
    "uv_label": "Moderate",
    "uv_source": "Open-Meteo daily uv_index_max (api.open-meteo.com)",
    "water": {
-    "status": "Open",
+    "status": null,
     "source": "Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov",
-    "stations": [
-     {
-      "station": "14",
-      "name": "Front Beach",
-      "location": "near Martin Ave., Ocean Springs",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 09:48:00"
-     },
-     {
-      "station": "15",
-      "name": "Shearwater Beach",
-      "location": "near Holcomb Blvd., Ocean Springs",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 10:01:00"
-     }
-    ],
-    "sampled": "12/2/2026 10:01:00"
+    "stations": [],
+    "sampled": ""
    },
    "flag": null,
    "flag_source": "none — no published flag-status source exists for Mississippi Coast beaches (probed 2026-12-09: city, county, MDEQ and NWS publish none; third-party flag displays are explicitly estimated/modelled, not used)"
@@ -240,27 +117,10 @@
    "uv_label": "Moderate",
    "uv_source": "Open-Meteo daily uv_index_max (api.open-meteo.com)",
    "water": {
-    "status": "Open",
+    "status": null,
     "source": "Mississippi Beach Monitoring Program (MDEQ) — beaches.mdeq.ms.gov",
-    "stations": [
-     {
-      "station": "19",
-      "name": "Pascagoula Beach West",
-      "location": "near Oliver St., Pascagoula",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 10:40:00"
-     },
-     {
-      "station": "20",
-      "name": "Pascagoula Beach East",
-      "location": "near Grand Oaks Dr., Pascagoula",
-      "advisory": false,
-      "closed": false,
-      "sampled": "12/2/2026 10:49:00"
-     }
-    ],
-    "sampled": "12/2/2026 10:49:00"
+    "stations": [],
+    "sampled": ""
    },
    "flag": null,
    "flag_source": "none — no published flag-status source exists for Mississippi Coast beaches (probed 2026-12-09: city, county, MDEQ and NWS publish none; third-party flag displays are explicitly estimated/modelled, not used)"
