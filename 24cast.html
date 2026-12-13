@@ -4408,7 +4408,7 @@ function showScene(id, idx){
     holdUntil=Date.now()+700;
     return;
   }
-  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate']).forEach(s=>$(s).classList.toggle('on', s===id));
+  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate']).forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();

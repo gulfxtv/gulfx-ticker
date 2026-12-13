@@ -29,9 +29,9 @@
   .delayed{color:#f5b921}.delayed .dot{background:#f5b921;box-shadow:0 0 12px #f5b921}
   .down{color:#f87171}.down .dot{background:#f87171;box-shadow:0 0 12px #f87171}
   #count{font-size:21px;color:#cfe4fb;margin-top:4px;font-weight:600}
-  #foot{position:absolute;left:26px;right:calc(40% + 26px);bottom:18px;z-index:5;
+  #foot{position:absolute;left:26px;right:602px;bottom:18px;z-index:5;
     display:flex;justify-content:space-between;align-items:center;
-    padding:9px 18px;font-size:16px;color:#b9c9dd;white-space:nowrap;overflow:hidden}
+    padding:9px 18px;font-size:15px;color:#b9c9dd;white-space:nowrap;overflow:hidden}
   #foot b{color:#fff;letter-spacing:2px}
   #upd{font-variant-numeric:tabular-nums}
   /* Vestaboard sidebar (Luke, Dec 12): split-flap tiles, right 30% */
@@ -168,6 +168,7 @@ function fit(){
   const mw=MAPW()+"px";
   document.getElementById("map").style.width=mw;
   document.getElementById("mapfail").style.width=mw;
+  document.getElementById("foot").style.right=(SBW()+26)+"px";
   if(cv.width!==Math.round(W*SS)||cv.height!==Math.round(H*SS)){
     cv.width=Math.round(W*SS); cv.height=Math.round(H*SS); }
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
@@ -729,6 +730,15 @@ function cellRoll(cell,ch,delay,force){
   cell.timer=setTimeout(()=>cellStep(cell),delay);
 }
 function boardSet(rows){
+  /* scale rows to fill board height — no dead black third */
+  const gaps=rows.filter(r=>r[1]==="gap").length;
+  const units=(rows.length-gaps)+0.35;
+  const rowh=Math.max(40,Math.min(68,Math.floor((H-28-gaps*15-rows.length*5)/units)));
+  boardEl.style.setProperty("--rowh",rowh+"px");
+  boardEl.style.setProperty("--bigh",Math.round(rowh*1.28)+"px");
+  const cellW=(SBW()-24-46)/24;
+  boardEl.style.setProperty("--bfont",Math.min(rowh*0.76,cellW*1.5)+"px");
+  boardEl.style.setProperty("--bigfont",Math.min(rowh*0.85,cellW*1.55)+"px");
   const force=boardForce; boardForce=false;
   const instant=boardInstant; boardInstant=false;
   /* persistent row/cell grid — tiles roll, DOM is never rebuilt */
@@ -786,9 +796,10 @@ function trafficRows(){
     const toward=p.track!=null&&angDiff(p.track,brg)<60;
     const away=p.track!=null&&angDiff(p.track,brg)>120;
     const rate=p.baro_rate||0;
-    if(toward&&alt<18000&&(rate<-200||alt<10000)&&nm<60)
+    if(alt<18000&&nm<60&&((toward&&(rate<-200||alt<10000))||
+        (rate<-500&&alt<10000&&nm<25)))
       inbound.push({p,nm});
-    else if((rate>500||(away&&alt<10000))&&nm<40&&alt<18000)
+    else if((rate>500||(away&&alt<10000&&rate>-300))&&nm<40&&alt<18000)
       outbound.push({p,nm});
   }
   inbound.sort((a,b)=>a.nm-b.nm); outbound.sort((a,b)=>a.nm-b.nm);
@@ -826,7 +837,10 @@ function weatherRow(){
     String(m.wdir).padStart(3,"0")+"/"+String(m.wspd).padStart(2,"0")+
     (m.wgst?"G"+m.wgst:"")+"KT";
   const temp=m.temp!=null?" "+Math.round(m.temp*9/5+32)+"F":"";
-  return [(m.fltCat+" "+wind+" VIS"+m.visib+temp).slice(0,BCOLS),
+  let wrow=m.fltCat+" "+wind+" VIS"+m.visib+temp;
+  if(wrow.length>BCOLS) wrow=wrow.replace("KT "," ");
+  if(wrow.length>BCOLS) wrow=wrow.replace(" VIS"," V");
+  return [wrow.slice(0,BCOLS),
           m.fltCat==="VFR"?"green":(m.fltCat==="MVFR"?"gold":"red")];
 }
 function refreshBoard(){
