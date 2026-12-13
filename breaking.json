@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T16:16:49.048344+00:00",
+ "updated": "2026-12-13T16:46:48.829818+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,20 +25,30 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "19-year-old dies in Walthall County single-vehicle crash",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-13T16:25:02+00:00",
+   "summary": "WALTHALL COUNTY, Miss. (WHLT) - A 19-year-old was killed in a single-vehicle crash Saturday afternoon in Walthall County, according to the Mississippi Highway Patrol. Troopers responded at about 1 p.m. on December 12, 2026, to a report of a fatal crash on Mississippi Highway 27 n",
+   "url": "https://www.wjtv.com/news/pine-belt/19-year-old-dies-in-walthall-county-single-vehicle-crash/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Father and child killed by train in suspected murder-suicide, police say",
    "source": "WLOX",
@@ -140,22 +150,42 @@
    "marked": false
   },
   {
-   "title": "Lee Majors, star of \u2018The Six Million Dollar Man\u2019 and \u2018The Fall Guy,\u2019 dies at 87, reports say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T13:55:21+00:00",
-   "summary": "Lee Majors, known for \u201cThe Six Million Dollar Man\u201d and \u201cThe Fall Guy,\u201d has died at 87, according to reports. His wife, Faith, confirmed his death.",
-   "url": "https://www.wlox.com/2026/12/13/lee-majors-star-six-million-dollar-man-fall-guy-dies-87-reports-say/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Give the Legislature and Gov. Reeves credit for making voting a little easier",
    "source": "Mississippi Today",
    "scope": "local",
    "published": "2026-12-13T12:00:00+00:00",
    "summary": "The slow vote counting experienced during Mississippi's U.S. Senate election would have been slower if not for bipartisan legislation that became law in 2026.",
    "url": "https://mississippitoday.org/2026/12/13/voting-restrictive-mississippi-senate-election/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Lee Majors, star of \"The Six Million Dollar Man,\" dies at 87",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T16:19:15+00:00",
+   "summary": "Lee Majors, who was among the biggest names in television and American pop culture in the 1970s and '80s, has died.",
+   "url": "https://www.cbsnews.com/news/lee-majors-actor-six-million-dollar-man-fall-guy-dies-87/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eisenkot vows to establish inquiry on Oct. 7 attack security failures",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T16:18:54+00:00",
+   "summary": "The Oct. 7, 2023, attack by Hamas-led militants killed more than 1,200 people, mainly civilians, and took 251 others hostage.",
+   "url": "https://www.cbsnews.com/news/eisenkot-prime-minister-israel-inquiry-october-7-attack/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Lee Majors, who starred in 'The Fall Guy' and 'The Six Million Dollar Man,' has died",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T16:15:09+00:00",
+   "summary": "In The Six Million Dollar Man , Majors played Steve Austin, an astronaut who receives bionic implants that give him superhuman strength. At first, he wasn't sure he wanted the role.",
+   "url": "https://www.npr.org/2026/12/13/nx-s1-105577/lee-majors-six-million-dollar-man-actor-died",
    "breaking": false,
    "marked": false
   },
@@ -400,42 +430,12 @@
    "marked": false
   },
   {
-   "title": "\"Man-eater\" tiger captured in India after 8-day search",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T13:52:02+00:00",
-   "summary": "The tiger, known by its tag as T37, escaped from the Arignar Anna Zoological Park in Vandalur, near the southern Indian city of Chennai, on Dec. 5.",
-   "url": "https://www.cbsnews.com/news/man-eater-bengal-tiger-captured-india/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "A 116-year-old Pennsylvania woman has been named the world's oldest person",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-13T12:45:12+00:00",
    "summary": "Naomi Whitehead becomes the first American to be named the world's oldest person in over a decade.",
    "url": "https://www.npr.org/2026/12/13/nx-s1-6076865/oldest-person-in-world-american-naomi-whitehead-116",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Judge blocks Trump's DC golf course redo, in latest setback for the president's Washington revamp",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-13T12:04:23+00:00",
-   "summary": "A federal judge issued a preliminary injunction to halt potential work the Trump administration planned for Washington's historic East Potomac Park golf course, citing recent administration actions",
-   "url": "https://www.npr.org/2026/12/13/nx-s1-6077377/judge-blocks-trumps-dc-golf-course-redo",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Protest against Israel's new government leads to arrests",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-13T11:52:27+00:00",
-   "summary": "Police in Israel arrested people blocking Tel Aviv's main highway during protest against Gadi Eisenkot's new government, while pro-government rally expressed relief at Benjamin Netanyahu's departure.",
-   "url": "https://www.npr.org/2026/12/13/nx-s1-6077374/protest-against-israels-new-government",
    "breaking": false,
    "marked": false
   }
