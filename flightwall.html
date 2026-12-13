@@ -145,7 +145,8 @@
    All 8 major airports at once, lightweight tiles only: no map, no WebGL,
    nothing that can crash the channel. Iframe-able like flightdeck.html.
    Data: flightdeck.json (adsb.lol traffic + METAR, refreshed server-side
-   every ~2 min) and flights.json (FAA NAS delay status), polled every
+   every ~4 min, quota-safe) and flights.json (FAA NAS delay status),
+   polled every
    20 s cache-busted. Inbound/outbound/on-ground are INFERRED from live
    ADS-B position/track/climb — same rules as the Flight Deck board —
    never a published schedule. Stale or missing data is labeled as such,
@@ -271,19 +272,19 @@ function angDiff(x,y){ const d=Math.abs(x-y)%360; return d>180?360-d:d; }
 /* Same inference rules as flightdeck.html trafficRows(), counts unsliced.
    On-ground counts only aircraft on the field (within 3 nm), not every
    ground return inside the 60 nm feed radius. Positions dead-reckon up
-   to 4 min between server refreshes, like the Flight Deck. */
+   to 6 min between server refreshes, like the Flight Deck. */
 function traffic(code){
   const a=feed&&feed.airports?feed.airports[code]:null;
   if(!a||!Array.isArray(a.planes)) return null;
   const apt=AIRPORTS[code];
   const ageS=a.fetched_at?(Date.now()-Date.parse(a.fetched_at))/1000:Infinity;
-  const age=Math.min(Math.max(ageS,0),240);
+  const age=Math.min(Math.max(ageS,0),360);
   const inbound=[],outbound=[]; let ground=0;
   for(const p of a.planes){
     if(p.lat==null||p.lon==null) continue;
     let lat=p.lat,lon=p.lon;
     const gs=p.gs||0,trk=(p.track==null?0:p.track)*Math.PI/180;
-    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),240);
+    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),360);
     if(gs>0&&p.alt_baro!=="ground"){
       const nm=gs*pAge/3600;
       lat+=nm*Math.cos(trk)/60;
@@ -351,7 +352,7 @@ function render(){
           :t.nums.forEach(n=>setText(n,"–"));
     /* per-tile stale label: header LIVE only means SOME airport is
        fresh — a 403-starved tile must say so on the tile itself */
-    const staleTile=tr&&tr.ageS>300;
+    const staleTile=tr&&tr.ageS>480;
     t.root.classList.toggle("stale",!!staleTile);
     const staleTag=staleTile?
       '<span style="color:#f5b921;font-weight:800">DELAYED '+
@@ -380,9 +381,11 @@ function render(){
   });
   const st=el("state"),txt=el("statetxt");
   if(!any){ st.className="down"; txt.textContent="FEED DOWN"; }
-  else if(newest>180){ st.className="delayed";
+  else if(newest>480){ st.className="delayed";
     txt.textContent="DELAYED "+Math.max(1,Math.round(newest/60))+" MIN"; }
-  else{ st.className="live"; txt.textContent="LIVE"; }
+  else{ st.className="live";
+    txt.textContent=newest<90?"LIVE \u00b7 UPDATED JUST NOW":
+      "LIVE \u00b7 UPDATED "+Math.round(newest/60)+"M AGO"; }
   el("upd").textContent=any?
     "traffic updated "+new Date(Date.now()-newest*1000).toLocaleTimeString("en-US",
       {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit"})+" CT":

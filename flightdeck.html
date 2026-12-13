@@ -62,9 +62,10 @@
   #board{position:absolute;right:0;top:0;width:576px;height:100%;z-index:6;
     background:#08090c;border-left:3px solid #f5b921;overflow:hidden;
     padding:12px 12px;box-sizing:border-box;
+    display:flex;flex-direction:column;justify-content:space-between;
     font-family:"Courier New",ui-monospace,monospace}
   #board .brow{display:flex;gap:2px;margin-bottom:5px;height:var(--rowh,42px);
-    perspective:420px}
+    flex:none;perspective:420px}
   #board .bcell{flex:1;border-radius:3px;color:#f2f5f9;font-size:var(--bfont,32px);
     font-weight:700;text-align:center;position:relative}
   /* split-flap halves: static top/bottom + two flipping leaves.
@@ -93,7 +94,7 @@
   #board .brow.big{height:var(--bigh,54px)}
   #board .brow.big .bcell{font-size:var(--bigfont,36px)}
   #board .brow.big .bhalf .ch{line-height:var(--bigh,54px)}
-  #board .bgap{height:10px}
+  #board .bgap{height:10px;flex:none}
 </style>
 </head>
 <body>
@@ -144,9 +145,11 @@
 /* Coast Flight Deck — broadcast page for Coast Beacon (Luke, Dec 12, 2026).
    One airport per rotation pass; the channel page switches airports via
    postMessage {type:'flightdeck-airport', airport:'KMSY'} (or ?airport=).
-   Data: flightdeck.json, refreshed server-side from adsb.lol every 2 min
-   (~/workspace/update_flightdeck.py). Planes dead-reckon between updates;
-   data older than 5 min reads DELAYED and ghosts — never invented. */
+   Data: flightdeck.json, refreshed server-side from adsb.lol every
+   ~4 min (quota-safe alternate-skip in ~/workspace/update_flightdeck.py:
+   ~360 req/day vs the ~500/day no-key quota). Pill reads LIVE with the
+   real age; data older than 8 min reads DELAYED and ghosts — never
+   invented. */
 /* Airport + runway data: OurAirports (verified Dec 12, 2026).
    rwy: [le_ident, le_lat, le_lon, he_ident, he_lat, he_lon, length_ft, width_ft]
    Closed runways omitted (KGPT 04/22, KMSY 06/24, KBTR 04R/22L —
@@ -301,24 +304,24 @@ const MAP_STYLE={
   glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
   sources:{ofm:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},
   layers:[
-    {id:"bg",type:"background",paint:{"background-color":"#0a2138"}},
+    {id:"bg",type:"background",paint:{"background-color":"#0d2a47"}},
     {id:"water",type:"fill",source:"ofm","source-layer":"water",
-     paint:{"fill-color":"#10405f"}},
+     paint:{"fill-color":"#15537f"}},
     {id:"landcover",type:"fill",source:"ofm","source-layer":"landcover",
-     paint:{"fill-color":"#14324d","fill-opacity":0.75}},
+     paint:{"fill-color":"#1c4468","fill-opacity":0.8}},
     {id:"landuse",type:"fill",source:"ofm","source-layer":"landuse",
-     paint:{"fill-color":"#122c46","fill-opacity":0.85}},
+     paint:{"fill-color":"#193d61","fill-opacity":0.85}},
     {id:"aeroway-fill",type:"fill",source:"ofm","source-layer":"aeroway",
      filter:["==",["geometry-type"],"Polygon"],
-     paint:{"fill-color":"#1b3a5c"}},
+     paint:{"fill-color":"#234c74"}},
     {id:"aeroway-line",type:"line",source:"ofm","source-layer":"aeroway",
-     paint:{"line-color":"#43709e","line-width":["interpolate",["linear"],["zoom"],12,1,16,7]}},
+     paint:{"line-color":"#5b8cbd","line-width":["interpolate",["linear"],["zoom"],9,0.8,12,1.4,16,7]}},
     {id:"roads-minor",type:"line",source:"ofm","source-layer":"transportation",
      filter:["in",["get","class"],["literal",["minor","service","track","path"]]],
-     paint:{"line-color":"#33597f","line-width":["interpolate",["linear"],["zoom"],12,0.9,16,5]}},
+     paint:{"line-color":"#527fae","line-width":["interpolate",["linear"],["zoom"],8,0.5,10,0.9,12,1.3,16,5],"line-opacity":0.9}},
     {id:"roads-major",type:"line",source:"ofm","source-layer":"transportation",
      filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary","tertiary"]]],
-     paint:{"line-color":"#c39a45","line-width":["interpolate",["linear"],["zoom"],12,1.6,16,9]}},
+     paint:{"line-color":"#e3b959","line-width":["interpolate",["linear"],["zoom"],8,1.3,10,2.0,12,2.8,16,9],"line-opacity":0.95}},
     {id:"buildings",type:"fill-extrusion",source:"ofm","source-layer":"building",
      minzoom:13.5,
      paint:{"fill-extrusion-color":"#2c5682",
@@ -335,10 +338,10 @@ const MAP_STYLE={
     {id:"place-names",type:"symbol",source:"ofm","source-layer":"place",
      filter:["in",["get","class"],["literal",["city","town","suburb","neighbourhood"]]],
      layout:{"text-field":["get","name"],
-             "text-size":["interpolate",["linear"],["zoom"],8,["match",["get","class"],"city",17,"town",14,11],13,["match",["get","class"],"city",30,"town",24,18]],
+             "text-size":["interpolate",["linear"],["zoom"],8,["match",["get","class"],"city",21,"town",17,13],13,["match",["get","class"],"city",30,"town",24,18]],
              "text-font":["Noto Sans Bold"],"text-allow-overlap":false,
              "text-padding":6},
-     paint:{"text-color":"#e6f1fd","text-halo-color":"#081c30","text-halo-width":1.9}},
+     paint:{"text-color":"#f2f8ff","text-halo-color":"#06182c","text-halo-width":2.2}},
     {id:"water-names",type:"symbol",source:"ofm","source-layer":"water_name",
      layout:{"text-field":["get","name"],"text-size":19,
              "text-font":["Noto Sans Italic"]},
@@ -523,13 +526,13 @@ function dataAgeS(){ const a=airportFeed(); if(!a) return Infinity;
   return (Date.now()-Date.parse(a.fetched_at))/1000; }
 function planesNow(){
   const a=airportFeed(); if(!a||!a.planes) return [];
-  const age=Math.min(Math.max(dataAgeS(),0),240);
+  const age=Math.min(Math.max(dataAgeS(),0),360);
   const out=[];
   for(const p of a.planes){
     let lat=p.lat, lon=p.lon;
     const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
     /* position was already seen_pos seconds old when fetched */
-    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),240);
+    const pAge=Math.min(age+(typeof p.seen_pos==="number"?p.seen_pos:0),360);
     if(gs>0 && p.alt_baro!=="ground"){
       const nm=gs*pAge/3600;
       lat+=nm*Math.cos(trk)/60;
@@ -543,20 +546,60 @@ function planesNow(){
 /* ---- airfield drawing ---- */
 /* Animated lights only — drawn per frame over the static layer with
    soft gradient glows, smooth sine pulse, sequenced ALS flash. */
-function drawRunwayLights(rw,t){
+/* PAPI + ALS belong to the approach end in use, not every runway
+   end as decoration (Luke, Dec 13, 2026). Active end = landing
+   heading closest to the METAR wind (planes land into the wind);
+   calm/no wind falls back to inbound descending traffic's track,
+   then to the longest runway only. A runway whose best end is
+   >45 deg off the wind is not the active runway and gets no PAPI;
+   the single best end always shows so the field never reads bare. */
+function activeEnds(){
+  const a=AIRPORTS[cur], m=(airportFeed()||{}).metar;
+  let ref=null;
+  if(m&&typeof m.wdir==="number"&&m.wdir>0&&(m.wspd||0)>=3) ref=m.wdir;
+  else{
+    const inb=planesNow().filter(p=>p.alt_baro!=="ground"&&
+      typeof p.alt_baro==="number"&&p.alt_baro<8000&&
+      (p.baro_rate||0)<-300&&p.track!=null&&
+      distBearing(p.dlat,p.dlon).nm<25);
+    if(inb.length){ let sx=0,sy=0;
+      inb.forEach(p=>{ const r=p.track*Math.PI/180;
+        sx+=Math.sin(r); sy+=Math.cos(r); });
+      ref=(Math.atan2(sx,sy)*180/Math.PI+360)%360; }
+  }
+  const out=new Set(); let best=null;
+  a.rwys.forEach((rw,i)=>{
+    const dLat=rw[4]-rw[1],
+          dLon=(rw[5]-rw[2])*Math.cos(rw[1]*Math.PI/180);
+    const hdg=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;
+    /* end 0 = le threshold, landing heading hdg; end 1 = he, hdg+180 */
+    if(ref===null){
+      if(!best||rw[6]>a.rwys[best[0]][6]) best=[i,0,0];
+      return;
+    }
+    const d0=angDiff(hdg,ref), d1=angDiff(hdg+180,ref);
+    const end=d0<=d1?0:1, diff=Math.min(d0,d1);
+    if(diff<=45) out.add(i+"-"+end);
+    if(!best||diff<best[2]) best=[i,end,diff];
+  });
+  if(!out.size&&best) out.add(best[0]+"-"+best[1]);
+  return out;
+}
+function drawRunwayLights(rw,t,rwIdx,active){
   const a=proj(rw[1],rw[2]), b=proj(rw[4],rw[5]);
   const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
   if(len<10) return;
   const ux=dx/len, uy=dy/len, nx=-uy, ny=ux, ppn=pxPerNm();
   const halfW=Math.max(16,(rw[7]/6076)*ppn/2*2.7);
-  [[a,ux,uy],[b,-ux,-uy]].forEach(([e,ex,ey])=>{
+  [[a,ux,uy,0],[b,-ux,-uy,1]].forEach(([e,ex,ey,endIdx])=>{
+    const isActive=active&&active.has(rwIdx+"-"+endIdx);
     [-1,1].forEach(sd=>{
       glow(e[0]+nx*sd*halfW,e[1]+ny*sd*halfW,17,"rgba(34,255,136,.55)");
       ctx.fillStyle="#22ff88"; ctx.beginPath();
       ctx.arc(e[0]+nx*sd*halfW,e[1]+ny*sd*halfW,4.2,0,7); ctx.fill(); });
     /* PAPI: one grouped bar on a dark plate, labeled — intentional,
-       not stray pixels (Luke, Dec 12) */
-    {
+       not stray pixels (Luke, Dec 12); active approach end only */
+    if(isActive){
       const bx=e[0]+ex*ppn*0.15-nx*(halfW+42),
             by=e[1]+ey*ppn*0.15-ny*(halfW+42);
       ctx.save(); ctx.translate(bx,by); /* plate stays horizontal: label readable */
@@ -572,7 +615,8 @@ function drawRunwayLights(rw,t){
       ctx.fillText("PAPI",0,9);
       ctx.restore();
     }
-    for(let i=1;i<=7;i++){
+    /* sequenced ALS flashers: approach end only, like the PAPI */
+    for(let i=1;isActive&&i<=7;i++){
       const fx=e[0]-ex*i*ppn*0.033, fy=e[1]-ey*i*ppn*0.033;
       const ph=((t/1100)+(7-i)/7)%1;
       const on=ph<0.14?1:Math.max(0,1-(ph-0.14)/0.22); /* smooth decay */
@@ -717,7 +761,7 @@ function altTxt(p){
   return a+(r>300?" ▲":r<-300?" ▼":"");
 }
 function drawPlanes(t){
-  const age=dataAgeS(), ghost=age>300;
+  const age=dataAgeS(), ghost=age>480;
   const all=planesNow().map(p=>{
     const xy=proj(p.dlat,p.dlon);
     const dNm=distBearing(p.dlat,p.dlon).nm;
@@ -891,7 +935,7 @@ function boardSet(rows){
   /* scale rows to fill board height — no dead black third */
   const gaps=rows.filter(r=>r[1]==="gap").length;
   const units=(rows.length-gaps)+0.35;
-  const rowh=Math.max(30,Math.min(68,Math.floor((H-28-gaps*15-rows.length*5)/units)));
+  const rowh=Math.max(30,Math.min(80,Math.floor((H-28-gaps*15-rows.length*5)/units)));
   boardEl.style.setProperty("--rowh",rowh+"px");
   boardEl.style.setProperty("--bigh",Math.round(rowh*1.28)+"px");
   const cellW=(SBW()-24-46)/24;
@@ -1036,7 +1080,7 @@ function refreshBoard(){
   /* board-only viewers get the stale label too, not just the pill */
   if(!airportFeed())
     rows.splice(2,0,["NO TRAFFIC DATA","red"]);
-  else if(dataAgeS()>300)
+  else if(dataAgeS()>480)
     rows.splice(2,0,["TRAFFIC DELAYED "+
       Math.round(dataAgeS()/60)+" MIN","red"]);
   if(regional){
@@ -1084,10 +1128,10 @@ function refreshHead(onScreen){
   const a=airportFeed(), age=dataAgeS();
   const st=el("state"), txt=el("statetxt");
   if(!a){ st.className="down"; txt.textContent="FEED DOWN"; }
-  else if(age>300){ st.className="delayed";
+  else if(age>480){ st.className="delayed";
     txt.textContent="DELAYED "+Math.round(age/60)+" MIN"; }
   else{ st.className="live";
-    txt.textContent=age<75?"LIVE \u00b7 UPDATED JUST NOW":
+    txt.textContent=age<90?"LIVE \u00b7 UPDATED JUST NOW":
       "LIVE \u00b7 UPDATED "+Math.round(age/60)+"M AGO"; }
   const total=a&&a.planes?a.planes.length:0;
   el("count").textContent=a?
@@ -1108,7 +1152,8 @@ function frame(t){
   ctx.clearRect(0,0,W,H);
   if(mapReady) updatePPN();
   if(regional) drawRegional(t);
-  else{ AIRPORTS[cur].rwys.forEach(rw=>drawRunwayLights(rw,t));
+  else{ const act=activeEnds();
+        AIRPORTS[cur].rwys.forEach((rw,i)=>drawRunwayLights(rw,t,i,act));
         drawBeacon(t); }
   const onScreen=drawPlanes(t);
   const v=ctx.createRadialGradient(MAPW()/2,H/2,H*0.42,MAPW()/2,H/2,H*0.95);
@@ -1140,7 +1185,7 @@ window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
   boardTarget:()=>boardRows.map(r=>r.text).join("\n"),
   rolling:()=>boardRows.reduce((n,r)=>n+r.cells.filter(c=>c.rolling).length,0),
   frameNm:()=>MAPW()/PPN,ppn:()=>PPN,zoom:()=>map?map.getZoom():0,
-  age:()=>dataAgeS(),regional:()=>regional,near:()=>nearTraffic(),mapReady:()=>mapReady,mapIdle:()=>mapIdle,
+  age:()=>dataAgeS(),activeEnds:()=>[...activeEnds()],regional:()=>regional,near:()=>nearTraffic(),mapReady:()=>mapReady,mapIdle:()=>mapIdle,
   mapFailed:()=>mapFailed,bearing:()=>map?map.getBearing():0,
   pitch:()=>map?map.getPitch():0,boardReadableAt:()=>boardReadableAt,
   ss:()=>SS,backing:()=>[cv.width,cv.height]};
