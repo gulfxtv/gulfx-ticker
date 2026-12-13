@@ -534,8 +534,11 @@ function updateQuiet(){
   if(qb){ qb.style.display=regional?"block":"none";
     qb.textContent="NO TRAFFIC NEAR "+cur+" \u2014 REGIONAL TRAFFIC SHOWN"; }
 }
-loadFeed(); setInterval(loadFeed,20000);
-setInterval(()=>{ if(typeof refreshBoard==='function') refreshBoard(); },20000);
+loadFeed();
+/* stagger the 20 s feed refresh off the board/clock timers so the
+   fetch+parse never lands on the same frame as a board roll
+   (Dec 13, 2026 freeze hunt: aligned timers = visible hitch) */
+setTimeout(()=>setInterval(loadFeed,20000),7000);
 function airportFeed(){ return feed&&feed.airports?feed.airports[cur]:null; }
 function dataAgeS(){ const a=airportFeed(); if(!a) return Infinity;
   return (Date.now()-Date.parse(a.fetched_at))/1000; }
@@ -746,7 +749,7 @@ function makeSweepSprite(){
   for(let i=slices;i>=1;i--){
     const a1=-trail*i/slices, a0=-trail*(i-1)/slices;
     const f=1-i/slices;
-    g.fillStyle="rgba(74,222,128,"+(0.015+0.13*f*f).toFixed(3)+")";
+    g.fillStyle="rgba(74,222,128,"+(0.02+0.18*f*f).toFixed(3)+")";
     g.beginPath(); g.moveTo(c,c);
     g.arc(c,c,R,a1,a0); g.closePath(); g.fill();
   }
