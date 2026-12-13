@@ -2023,6 +2023,20 @@
   .lfstat.live { color:#fff; background:#b91c1c; }
   .lfnext { font-size:26px; font-weight:700; color:#e8c56e; white-space:nowrap; }
   .lffoot { font-size:22px; color:#b9c9dd; border-top:2px solid rgba(185,201,221,.35); padding-top:12px; text-align:center; }
+  /* audit Dec 12: ships scene mounts at stage level (channel-ships.js) —
+     pin it to the stagebox rect so it cannot cover topbar/rail/Pulse */
+  #stage>#scene-ships { left:0; top:104px; right:auto; bottom:auto; width:1400px; height:896px; overflow:hidden; }
+  /* audit Dec 12: gov status card carries 9 feed rows — compact rows so
+     head/sub/rows/foot all fit the 896px stage (was overflowing both ways) */
+  #scene-livegov .lfcard { padding:96px 56px 28px; gap:12px; }
+  #scene-livegov .lfhead { font-size:50px; }
+  #scene-livegov .lfsub { font-size:24px; }
+  #scene-livegov .lfrows { gap:9px; justify-content:flex-start; }
+  #scene-livegov .lfrow { padding:9px 30px; border-top-width:6px; border-radius:12px; }
+  #scene-livegov .lfname { font-size:28px; }
+  #scene-livegov .lfstat { font-size:19px; padding:5px 18px; }
+  #scene-livegov .lfnext { font-size:22px; }
+  #scene-livegov .lffoot { font-size:20px; padding-top:9px; }
   /* then & now scene — photo-forward, house navy + gold */
   #scene-thennow { background:linear-gradient(165deg,#16283f,#0a1728 72%); }
   #scene-thennow #tnwwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px;
@@ -2598,11 +2612,11 @@
       </div>
       <div class="scene" id="scene-ccmorning">
         <div class="tag" id="cccardm">MORNING COAST CHECK</div>
-        <div class="ccwrap"><video class="ccvid" id="ccvidm" playsinline preload="metadata" src="coastcheck-morning.mp4"></video></div>
+        <div class="ccwrap"><video class="ccvid" id="ccvidm" playsinline preload="none" src="coastcheck-morning.mp4"></video></div>
       </div>
       <div class="scene" id="scene-ccevening">
         <div class="tag" id="cccarde">EVENING COAST CHECK</div>
-        <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="metadata" src="coastcheck-evening.mp4"></video></div>
+        <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="none" src="coastcheck-evening.mp4"></video></div>
       </div>
       <div class="scene on" id="scene-nasa"><!-- videos first (Luke Dec 10): NASA is the boot scene; the first rotator tick formally enters rotScenes[0] (a Coast Check once that gate opens and its JSON is in) -->
         <div class="tag">NASA <b>&bull; FROM THE COAST TO SPACE</b></div>
@@ -3377,7 +3391,7 @@ function renderSponsorScene(){
     goAdIdx++;
     const n=((goAdIdx-1)%10)+1;
     wrap.classList.add('gowl'); /* big-video side-by-side layout (round 25) */
-    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto" src="green-owl-ad-${n}.mp4"></video>`+
+    $('spbody').innerHTML=`<video id="spvid" playsinline preload="auto"${s.logo?` poster="${s.logo}"`:''} src="green-owl-ad-${n}.mp4"></video>`+
       `<div class="sptext"><div class="spname">${s.name}</div>`+
       (contact?`<div class="spcontact">${contact}</div>`:'')+
       (s.social?`<div class="spsocial">${s.social}</div>`:'')+`</div>`;
@@ -3453,6 +3467,12 @@ function spAdvance(){
     v.addEventListener('ended', ()=>go(400), { once:true });       /* full commercial, then a beat on the end card */
     v.addEventListener('error', ()=>go(8000), { once:true });      /* fell back to the static card — card-length slot */
     v.addEventListener('loadedmetadata', ()=>{ if(isFinite(v.duration)&&v.duration>0) go(v.duration*1000+1500); }, { once:true });
+    /* audit Dec 12: a stalled commercial sat on a black rectangle for the
+       whole slot (no error ever fired). Still at frame zero 7s in = the
+       file is not coming: fall back to the static card for this slot. */
+    setTimeout(()=>{ if(!settled && $('scene-sponsor').classList.contains('on') && v.isConnected && v.currentTime<0.15 && !v.ended){
+      renderSponsorCard(s, $('spwrap'), [s.site,s.phone].filter(Boolean).map(x=>`<span>${x}</span>`).join('  \u2022  '));
+      go(8000); } }, 7000);
     spScheduleNext(30000); /* absolute safety net until an event above refines it */
   } else {
     spScheduleNext(8000); /* static card slot */
