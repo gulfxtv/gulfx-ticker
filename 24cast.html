@@ -316,6 +316,10 @@
   #mgmaprow { flex:0 0 190px; display:flex; flex-direction:column; }
   #mgmaplab { font-size:19px; font-weight:800; letter-spacing:1px; color:#d8b4fe; margin-bottom:8px; }
   #mgmap3d { flex:1; min-height:0; border-radius:12px; overflow:hidden; border:1px solid rgba(216,180,254,.35); background:#0a0f24; }
+  /* audit Dec 12: liberty-style canvas is near-white until tiles land —
+     keep it hidden over the dark container until the map loads */
+  #mgmap3d:not(.mapready) canvas, #trmap3d:not(.mapready) canvas { opacity:0; }
+  #mgmap3d canvas, #trmap3d canvas { transition:opacity .4s ease; }
   #mgmapcap { font-size:17px; color:#9fc2e8; margin-top:7px; }
   .mgmark { font-size:11px; font-weight:800; color:#fff; background:rgba(10,6,24,.92); border:1px solid #d8b4fe; padding:2px 8px; border-radius:6px; white-space:nowrap; text-align:center; line-height:1.15; pointer-events:none; }
   /* Board rows are SOLID (Dec 10 declutter): the bead/confetti canvas
@@ -1624,7 +1628,7 @@
 #scene-lunch .lunchpage .lcard:nth-child(3){border-left-color:#38bdf8}
 #scene-lunch .lunchpage .lcard:nth-child(4){border-left-color:#f472b6}
 #scene-lunch .lname{font-size:31px;font-weight:800;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#scene-lunch .litems{margin-top:10px;font-size:24px;color:#eaf2fb;line-height:1.34}
+#scene-lunch .litems{margin-top:10px;font-size:21px;color:#eaf2fb;line-height:1.26} /* audit Dec 12: 9-item menus clipped at card bottom */
 #scene-lunch .litems div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #scene-lunch #lunchfoot{font-size:20px;color:#8fb8e8;text-align:center}
 #scene-lunch.play .lcard{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both}
@@ -1683,8 +1687,8 @@
   #shoctafoot { margin-top:36px; font-size:24px; letter-spacing:2px; color:#9fc2e8; text-transform:uppercase; }
   #scene-shoutouts.play #showrap-cta, #scene-shoutouts.play #showrap-cele { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
   #scene-shoutouts.play .shocard { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*120ms); }
-#scene-openings #openwrap{padding:118px 64px 40px;display:flex;flex-direction:column;gap:12px;height:100%;box-sizing:border-box;background:radial-gradient(900px 520px at 85% -10%, rgba(74,222,128,.13), transparent 55%),linear-gradient(165deg,#0a2417,#071426)}
-#scene-openings .orow{display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.30);border-left:10px solid #4ade80;border-radius:14px;padding:14px 28px}
+#scene-openings #openwrap{padding:118px 64px 26px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;background:radial-gradient(900px 520px at 85% -10%, rgba(74,222,128,.13), transparent 55%),linear-gradient(165deg,#0a2417,#071426)}
+#scene-openings .orow{display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(159,194,232,.30);border-left:10px solid #4ade80;border-radius:14px;padding:11px 28px} /* audit Dec 12: footer clipped below stage */
 #scene-openings .orow.cut{border-left-color:#f5b921}
 #scene-openings .odate{min-width:172px;text-align:center}
 #scene-openings .odow{font-size:24px;font-weight:700;letter-spacing:2px;color:#4ade80;text-transform:uppercase}
@@ -2131,7 +2135,7 @@
   #scene-marine .tncell .k { font-size:14px; letter-spacing:0; white-space:nowrap; }
   #scene-marine .tncell .v { font-size:20px; white-space:nowrap; }
   #scene-marine #tideobs { margin-top:8px; }
-  #scene-marine .mrrow { font-size:23px; gap:14px; }
+  #scene-marine .mrrow { font-size:21px; gap:10px; } /* audit Dec 12: 23px clipped '1.5 ft' at the card edge */
   #scene-marine .mrrow span:last-child { white-space:nowrap; text-align:right; }
   .radtime { position:absolute; right:24px; top:24px; z-index:6; background:rgba(4,12,24,.85); border:1.5px solid rgba(245,185,33,.65);
              border-radius:999px; padding:9px 20px; font-size:22px; font-weight:800; letter-spacing:1px; color:#fff; pointer-events:none; white-space:nowrap; }
@@ -2177,13 +2181,13 @@
   #scene-health .hpage { justify-content:center; }
   #scene-health .hvio { padding:11px 22px; }
   /* GPT: balanced pages, rows flex to fill, status is no longer the smallest type */
-  #scene-gpt .gptrow { flex:1; grid-template-columns:108px 1fr 100px 132px; }
+  #scene-gpt .gptrow { flex:1; grid-template-columns:108px 1fr 120px 132px; } /* audit Dec 12: SUN COUNTRY clipped at 100px */
   #scene-gpt .gptime { font-size:23px; }
   #scene-gpt .gptime .gptmark { font-size:15px; }
   #scene-gpt .gptcity { font-size:21px; }
   #scene-gpt .gptcode { font-size:16px; }
   #scene-gpt .gptfl { font-size:22px; }
-  #scene-gpt .gptal { font-size:15px; }
+  #scene-gpt .gptal { font-size:14px; letter-spacing:0; }
   #scene-gpt .gptchip { font-size:17px; padding:6px 8px; }
   /* trains: station pills readable; offsets are per-station in initTrMap */
   .trstn .slab { font-size:17px; padding:2px 9px; }
@@ -2376,6 +2380,13 @@
   body.preview #main{height:896px;align-items:center;justify-content:center;background:#000}
   body.preview #stagebox{flex:none;width:1400px;height:896px}
   body.preview #ctl-conn{display:none!important}
+  /* audit Dec 12: preview stage is 1400x896 — ships mounts at top:104
+     (bottom 104px cut) and forecast is designed 1920 wide (cards clip) */
+  body.preview #stage>#scene-ships{top:0}
+  body.preview .fcday .dn{font-size:21px} body.preview .fcday .tm{gap:8px}
+  body.preview .fcday .tm b{font-size:33px} body.preview .fcday .tm .tlo b{font-size:27px}
+  body.preview .fcday .gu{font-size:18px} body.preview .fcday .xr{font-size:19px}
+  body.preview #fcstrip{font-size:20px;gap:18px}
   /* control-room transitions (TAKE): fade/slide applied to the scene
      change the command causes; cut = existing clean cut */
   body.trans-fade .scene{transition:opacity 1s ease}
@@ -4723,7 +4734,7 @@ async function loadWx(){
     try{ wxSnapshotFromLoadWx(j); }catch(e){}
     try{ renderPestWatch(); }catch(e){}
     try{ sunCheck(); }catch(e){}
-    if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx); };
+    if(!$('scene-forecast').classList.contains('on') || fcShownIdx<0) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx); };
   /* cache-first paint: last good Gulfport forecast shows at boot
      instead of a blank board while Open-Meteo answers */
   if(!GPT_DAILY){ const c=cacheGet('wx_gpt',6*36e5); if(c) try{ apply(c.v); }catch(e){} }
@@ -4735,7 +4746,10 @@ async function loadWx(){
     const j=await fetchJSONT(u,7000,{cache:'no-store',priority:'high'});
     if(!j||!j.current) throw new Error('bad wx payload');
     cacheSet('wx_gpt',j); apply(j);
-  }catch(e){ /* cached paint (if any) stays; next 10-min tick retries */ }
+  }catch(e){ /* cached paint (if any) stays; audit Dec 12: one transient
+       failure darkened forecast/hourly/sun/pestwatch/weekend for the
+       full 10-min interval — retry fast until first good data */
+    if(!GPT_DAILY && (loadWx._r=(loadWx._r||0)+1)<=12) setTimeout(loadWx, 45000); }
 }
 loadWx(); setInterval(loadWx, 600000);
 /* marine — waves + the full tide engine (verified NOAA stations:
@@ -4885,16 +4899,17 @@ function tideRenderPanel(st){
   const rising=next?next.type==='H':false;
   const nextHigh=evs.find(e=>e.t>now&&e.type==='H'), nextLow=evs.find(e=>e.t>now&&e.type==='L');
   const todayEvs=evs.filter(e=>ctDateStr(e.t)===ctDateStr(now));
-  const range=todayEvs.length>1?(Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1):'—';
+  let range=todayEvs.length>1?(Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1):null;
   /* today's full curve, midnight to midnight */
   const _tp=ctParts(now);
   const t0=ctWall(+_tp.year,+_tp.month,+_tp.day,0,0), t1=new Date(t0.getTime()+864e5); /* Central midnight */
   const pts=[]; for(let k=0;k<=96;k++){ const t=new Date(t0.getTime()+(t1-t0)*k/96); const h=tideHAt(evs,t); if(h!=null) pts.push([t,h]); }
   let mn=Infinity, mx=-Infinity; pts.forEach(p=>{ mn=Math.min(mn,p[1]); mx=Math.max(mx,p[1]); });
+  if(range===null && isFinite(mn) && isFinite(mx)) range=(mx-mn).toFixed(1); /* diurnal day: range of today's predicted curve */
   const pad=(mx-mn)*0.25+0.1; mn-=pad; mx+=pad;
   const W=620, H=180, X=t=>((t-t0)/(t1-t0)*W).toFixed(1), Y=h=>(H-14-(h-mn)/(mx-mn)*(H-28)).toFixed(1);
   const line=pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
-  const marks=todayEvs.map(e=>{ const tx=Math.min(Math.max(parseFloat(X(e.t)),58),W-58); return `<circle cx="${X(e.t)}" cy="${Y(e.v)}" r="5.5" fill="${e.type==='H'?'#4ade80':'#7fd0ff'}" stroke="#fff" stroke-width="1.6"/><text class="tcev" x="${tx.toFixed(1)}" y="${(parseFloat(Y(e.v))-12).toFixed(1)}" text-anchor="middle">${e.type==='H'?'HIGH':'LOW'} ${tideFmtT(e.t)}</text>`; }).join('');
+  const marks=todayEvs.map(e=>{ const tx=Math.min(Math.max(parseFloat(X(e.t)),72),W-72); /* audit Dec 12: HIGH label clipped at chart edge */ return `<circle cx="${X(e.t)}" cy="${Y(e.v)}" r="5.5" fill="${e.type==='H'?'#4ade80':'#7fd0ff'}" stroke="#fff" stroke-width="1.6"/><text class="tcev" x="${tx.toFixed(1)}" y="${(parseFloat(Y(e.v))-12).toFixed(1)}" text-anchor="middle">${e.type==='H'?'HIGH':'LOW'} ${tideFmtT(e.t)}</text>`; }).join('');
   const nowX=X(now), nowY=hNow!=null?Y(hNow):null;
   const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><text class="tclab" x="0" y="12">TODAY — MIDNIGHT TO MIDNIGHT</text><path d="${line} L${W} ${H} L0 ${H} Z" fill="rgba(56,189,248,.20)"/><path d="${line}" fill="none" stroke="#38bdf8" stroke-width="3"/>${marks}${nowY!=null?`<circle id="tidedot-${escW(st.id)}" cx="${nowX}" cy="${nowY}" r="7" fill="#f5b921" stroke="#fff" stroke-width="2.5"/>`:''}</svg>`;
   col.innerHTML=
@@ -4904,7 +4919,7 @@ function tideRenderPanel(st){
     `<div class="tidecurve">${svg}</div>`+
     `<div class="tidegrid"><div class="tidecell"><div class="k">Next high</div><div class="v">${nextHigh?tideFmtT(nextHigh.t):'—'} <small>${nextHigh?nextHigh.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell"><div class="k">Next low</div><div class="v">${nextLow?tideFmtT(nextLow.t):'—'} <small>${nextLow?nextLow.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell hot"><div class="k">Next tide in</div><div class="v" data-tidecd="${escW(st.id)}">—</div></div></div>`+
     `<div class="tideevs">${todayEvs.map(e=>`<div class="te"><span><span class="thl">${e.type==='H'?'High tide':'Low tide'}</span> — today</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')||'<div class="te"><span>No tide events today</span></div>'}</div>`+
-    `<div class="tsub" style="margin-top:10px">Today's range ${range} ft &middot; Datum MLLW</div>`;
+    `<div class="tsub" style="margin-top:10px">${range!==null?`Today's range ${range} ft &middot; `:''}Datum MLLW</div>`;
   TIDE_PANELS[st.id]={ evs, nextT:next?next.t.getTime():0, t0, t1, mn, mx };
 }
 async function loadTides(){
@@ -5132,7 +5147,7 @@ function renderSportsScene(){
     stats.innerHTML=parts.join('');
     panel.style.display=parts.length?'':'none';
   }
-  const f=$('sptfoot'); if(f) f.textContent=(sportsUpdated?'Updated '+new Date(sportsUpdated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' \u2022 ':'')+'Scores and records from ESPN \u2022 Saints \u2022 Pelicans \u2022 LSU \u2022 Ole Miss \u2022 Mississippi State \u2022 Southern Miss \u2022 Alabama \u2022 Biloxi Shuckers';
+  const f=$('sptfoot'); if(f) f.textContent=(sportsUpdated?'Updated '+new Date(sportsUpdated).toLocaleString('en-US',{timeZone:CT_TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' \u2022 ':'')+'Scores and records from ESPN \u2022 Saints \u2022 Pelicans \u2022 LSU \u2022 Ole Miss \u2022 Mississippi State \u2022 Southern Miss \u2022 Alabama \u2022 Biloxi Shuckers';
 }
 async function loadLottery(){
   try{
@@ -7436,7 +7451,7 @@ async function loadModel(){
       const iconHtml=code!=null?`<div class="ic ${icoClass(code)}">${ico(code)}</div><div class="cd">${escW(cond)}</div>`:'';
       return `<div class="mdday"><div class="dn">${i===0?'Today':dn[dt.getDay()]}</div>${iconHtml}<div class="hl">${d.hi}° <span>/ ${d.lo}°</span></div><div class="rn">💧 ${d.rain_chance_pct??'—'}% · ${(d.rain_in_median??0).toFixed(2)} in</div></div>`;
     }).join('');
-    const gen=j.generated_utc?new Date(j.generated_utc).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+    const gen=j.generated_utc?new Date(j.generated_utc).toLocaleString('en-US',{timeZone:CT_TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
     $('modelmeta').innerHTML=`<b>${camEsc(j.model||'Storm Viper Model')}</b> &nbsp;•&nbsp; ${camEsc(loc.location)} &nbsp;•&nbsp; ${loc.members??'—'} ensemble members${gen?` &nbsp;•&nbsp; Run ${camEsc(gen)}`:''}`;
   }catch(e){}
 }
@@ -7634,7 +7649,7 @@ async function loadPollen(){
       const dt=new Date(d.date+'T12:00:00');
       return `<div class="polday${i===0?' today':''}" style="--i:${i+3}"><div class="pd">${i===0?'Today':dn[dt.getDay()]}</div><div class="pv">${(+d.index).toFixed(1)}</div><div class="pl" style="background:${d.color||'#8dc300'};color:${(d.level==='Low'||d.level==='Low-Medium')?'#0b1c08':'#fff'}">${escW(POLLEN_LEVEL_TXT[d.level]||d.level||'')}</div></div>`;
     }).join('');
-    if(fetched) $('polfoot').innerHTML=`Pollen count from Pollen.com (IQVIA) for Gulfport, MS 39501 &middot; Updated ${fetched.toLocaleString('en-US',{weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})} &middot; Index 0&ndash;12: Low 0&ndash;2.4, Low&ndash;Medium 2.5&ndash;4.8, Medium 4.9&ndash;7.2, Medium&ndash;High 7.3&ndash;9.6, High 9.7&ndash;12`;
+    if(fetched) $('polfoot').innerHTML=`Pollen count from Pollen.com (IQVIA) for Gulfport, MS 39501 &middot; Updated ${fetched.toLocaleString('en-US',{timeZone:CT_TZ,weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})} &middot; Index 0&ndash;12: Low 0&ndash;2.4, Low&ndash;Medium 2.5&ndash;4.8, Medium 4.9&ndash;7.2, Medium&ndash;High 7.3&ndash;9.6, High 9.7&ndash;12`;
   }catch(e){ pollenOk=false; }
 }
 loadPollen(); setInterval(loadPollen, 600000);
@@ -7946,7 +7961,7 @@ function initTrMap(){
   trMap=new maplibregl.Map({ container:'trmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
     center:[-89.1,30.35], zoom:8.2, pitch:38, bearing:0,
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
-  trMap.on('load', ()=>{ trMapReady=true;
+  trMap.on('load', ()=>{ trMapReady=true; el.classList.add('mapready');
     if(trMap.getLayer('building-3d')) trMap.setLayoutProperty('building-3d','visibility','visible');
     trMap.addSource('rail',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:RAIL.route } } });
     trMap.addLayer({ id:'rail-casing', type:'line', source:'rail',
@@ -8246,7 +8261,7 @@ function renderMardiGras(){
     if(mrow) mrow.style.display='';
     const mlab=$('mgmaplab'); if(mlab) mlab.innerHTML=`\u{1F5FA}\uFE0F 3D ROUTE MAP \u2014 ${escW(rp.name)} \u2022 ${new Date(rp.date+'T12:00:00').toLocaleDateString('en-US',{month:'short', day:'numeric'})}${rp.time?' \u2022 '+escW(rp.time):''}`;
     const mcap=$('mgmapcap'); if(mcap) mcap.textContent=rp.routeNote?`Route \u2014 ${rp.routeNote}`:'';
-    if(mgMap && mgMapRoute!==rp){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; mgProfile=null; mgMapRoute=null; }
+    if(mgMap && mgMapRoute!==rp){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; mgProfile=null; mgMapRoute=null; const _mm=$('mgmap3d'); if(_mm) _mm.classList.remove('mapready'); }
   } else {
     if(mrow) mrow.style.display='none';
     if(mgMap){ try{ mgMap.remove(); }catch(e){} mgMap=null; mgMapReady=false; mgMarks=[]; mgProfile=null; mgMapRoute=null; }
@@ -8362,7 +8377,7 @@ function initMgMap(){
     center:mgCalc.center, zoom:14, pitch:45, bearing:0,
     attributionControl:false, interactive:false, fadeDuration:0, maxTileCacheSize:300 });
   mgMapRoute=MG_ROUTE;
-  mgMap.on('load', ()=>{ mgMapReady=true;
+  mgMap.on('load', ()=>{ mgMapReady=true; el.classList.add('mapready');
     if(mgMap.getLayer('building-3d')) mgMap.setLayoutProperty('building-3d','visibility','visible');
     mgMap.addSource('mgroute',{ type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:MG_ROUTE.routeGeo } } });
     mgMap.addLayer({ id:'mgroute-casing', type:'line', source:'mgroute',
@@ -10789,7 +10804,7 @@ async function loadOutages(){
       return `<div class="outcard${out>0?' lit':''}" style="--i:${x}"><div class="outcounty">${escW(n)} County</div><div class="outnum">${out.toLocaleString()}</div><div class="outsub">${escW(sub)} • ${Number(c.customers_served||0).toLocaleString()} served</div></div>`;
     }).join('');
     const st=$('outstamp');
-    if(st) st.textContent='Updated '+new Date(stamp).toLocaleString('en-US',{hour:'numeric',minute:'2-digit',month:'short',day:'numeric'});
+    if(st) st.textContent='Updated '+new Date(stamp).toLocaleString('en-US',{timeZone:CT_TZ,hour:'numeric',minute:'2-digit',month:'short',day:'numeric'});
   }catch(e){ outagesOk=false; }
 }
 loadOutages(); setInterval(loadOutages, 900000);
@@ -10909,7 +10924,8 @@ async function loadHourly(){
   }catch(e){
     /* failure: if a good render exists it stays on screen and the gate
        stays open; hourlyOk is only false when nothing has ever rendered */
-    if(!hourlyRendered) hourlyOk=false;
+    if(!hourlyRendered){ hourlyOk=false;
+      if((loadHourly._r=(loadHourly._r||0)+1)<=12) setTimeout(loadHourly, 45000); }
   }
 }
 loadHourly(); setInterval(loadHourly, 600000);
