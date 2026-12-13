@@ -2740,7 +2740,7 @@
       <div class="scene" id="scene-flights">
         <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
         <div id="flplane">✈</div>
-        <div id="flwrap"><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>On time</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK — TYPICAL DRIVE FROM GULFPORT</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status: FAA NAS — no delay program reads “No delays reported.” Drive times: planning estimates, not live traffic. <span id="flasof"></span><span id="flpageind"></span></div></div>
+        <div id="flwrap"><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No FAA delay</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK — TYPICAL DRIVE FROM GULFPORT</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status: FAA NAS — no delay program reads “No delays reported.” Drive times: planning estimates, not live traffic. <span id="flasof"></span><span id="flpageind"></span></div></div>
       </div>
       <div class="scene" id="scene-flightdeck">
         <iframe id="fdframe" title="Coast Flight Deck — live aircraft" scrolling="no"></iframe>
@@ -3392,7 +3392,8 @@ async function loadSponsors(){
   try{
     const r=await fetch('sponsors.json?t='+Date.now());
     if(r.ok){ const j=await r.json(); const list=Array.isArray(j)?j:j.sponsors;
-      if(Array.isArray(list)&&list.length) SPONSORS=list; }
+      const clean=(Array.isArray(list)?list:[]).filter(s=>s&&!channelBlocked(s));
+      if(clean.length) SPONSORS=clean; }
   }catch(e){ /* no sponsors.json — built-in list stays */ }
   /* preload every rail logo/QR so rotation never shows a blank pill */
   SPONSORS.forEach(sp=>{ [sp.logo].concat(sp.images||[]).filter(Boolean)
@@ -5150,11 +5151,13 @@ async function loadLottery(){
 async function loadStocks(){
   try{
     const j=await (await fetch('stocks.json?t='+Date.now())).json();
+    const _stkDay=j.date?new Date(j.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'}):'';
+    const _stkLab=(String(j.status||'').includes('CLOSED')&&_stkDay)?` (${_stkDay} close)`:'';
     stockItems=(j.items||[]).map(i=>{
       const down=String(i.change||'').trim().startsWith('-');
       const arrow=down?'▼':'▲';
       const col=down?'#f87171':'#4ade80';
-      return `📈 ${escW(i.label)} ${escW(i.value)} <span style="color:${col}">${arrow}${escW(String(i.change||'').replace(/^[+-]/,''))}</span>`;
+      return `📈 ${escW(i.label)} ${escW(i.value)} <span style="color:${col}">${arrow}${escW(String(i.change||'').replace(/^[+-]/,''))}</span>${_stkLab}`;
     });
     stocksOk=(j.items||[]).length>0 && dateAgeDays(j.date)<=10;
     renderStocks(j);
@@ -6238,13 +6241,13 @@ async function loadWire(){
     if(!nwsOk){ /* ticker wx only speaks when NWS didn't */
       wx.forEach(a=>{ const t=itemText(a); if(t){ alertItems.push('⚠ '+escW(t)); if(/warning/i.test(t)) severe=true; } });
       if(wx.length){ alertHtml=wx.slice(0,3).map(a=>`<div class="al"><b>${escW(itemText(a))}</b></div>`).join(''); } }
-    tickerTraffic=(j.traffic||[]).map(itemText).filter(Boolean);
-    tickerNews=(j.info||j.local||[]).map(itemText).filter(Boolean);
+    tickerTraffic=(j.traffic||[]).map(itemText).filter(x=>x&&!channelBlocked(x));
+    tickerNews=(j.info||j.local||[]).map(itemText).filter(x=>x&&!channelBlocked(x));
   }
   /* pools: incidents (traffic-data.json), events (events.json), news */
   const incPool=[], evPool=[], newsPool=[];
   if(td){
-    (td.alerts||[]).forEach(a=>{ const mt=`${a.title||''} ${a.detail||''} ${a.impact||''} ${a.lanes||''}`;
+    (stampAgeH(td.updated)<=3?(td.alerts||[]):[]).forEach(a=>{ if(channelBlocked(a)) return; const mt=`${a.title||''} ${a.detail||''} ${a.impact||''} ${a.lanes||''}`;
       const lanes=(a.lanes||'').replace(/[\s ]+/g,' ').trim();
       /* FULL road condition on the Wire: title + lane status + the complete
          detail text. The old build aired title + impact only, so items read
@@ -6253,14 +6256,14 @@ async function loadWire(){
   }
   if(ej){
     const t0=new Date(); t0.setHours(0,0,0,0);
-    (Array.isArray(ej)?ej:(ej&&ej.events)||[]).filter(e=>{ const d=new Date(e.date+'T12:00:00'); return !isNaN(d)&&d>=t0; })
-      .filter(e=>!channelBlocked(e)).sort((x,y)=>x.date<y.date?-1:1).slice(0,12).forEach(e=>{ const d=new Date(e.date+'T12:00:00');
+    (Array.isArray(ej)?ej:(ej&&ej.events)||[]).filter(e=>eventUseful(e))
+      .sort(eventSort).slice(0,12) /* audit Dec 12: finished-today events drop, same as Happenings */.forEach(e=>{ const d=new Date(e.date+'T12:00:00');
         evPool.push({ city:matchCity(`${e.title} ${e.location||''}`),
           html:'📅 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(e.title)+(e.location?' · '+escW(cleanLoc(e.location)):'') }); });
   }
   if(mj){
     const mgT0=new Date(); mgT0.setHours(0,0,0,0);
-    (mj.parades||[]).forEach(p=>{ const d=new Date(p.date+'T12:00:00');
+    (mj.parades||[]).forEach(p=>{ if(channelBlocked(p)) return; const d=new Date(p.date+'T12:00:00');
       if(!isNaN(d)&&d>=mgT0) evPool.push({ city:matchCity(p.city+' '+p.name),
         html:'🎭 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(p.name)+' · '+escW(p.city) }); });
   }
@@ -6307,7 +6310,7 @@ async function loadWire(){
   incPool.forEach((a,ix)=>{ if(!used.has('i'+ix)) coast.push(a.html); });
   newsPool.forEach((n,ix)=>{ if(!used.has('n'+ix)) coast.push(n.html); });
   flightCrawlItems.forEach(t=>coast.push(escW(t)));
-  (WIRE.messages||[]).filter(Boolean).forEach(m=>coast.push(escW(m)));
+  (WIRE.messages||[]).filter(m=>m&&!channelBlocked(m)).forEach(m=>coast.push(escW(m)));
   blocks.push(...coast);
   if(_gen!==wireGen) return;
   const items=[...alertItems, ...breakingCrawlItems, ...blocks];
@@ -7354,6 +7357,7 @@ let tfbAlerts=null, tfbAt=0;
 async function tfbLoad(){
   try{ const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
     if(!Array.isArray(j.alerts)) throw new Error('no alerts');
+    if(stampAgeH(j.updated)>3) throw new Error('traffic-data stale'); /* audit Dec 12: a stalled updater must not air as live */
     tfbAlerts=j.alerts; tfbAt=Date.now(); tfbOk=true;
   }catch(e){ if(Date.now()-tfbAt>3*36e5) tfbOk=false; } /* fetch failure is never ALL CLEAR */
 }
@@ -8807,7 +8811,7 @@ function flDelayMinutes(s){
     if(v>mx) mx=v; });
   return mx;
 }
-const FL_LV={ 1:{ cls:'lv1', label:'ON TIME', color:'#22c55e' },
+const FL_LV={ 1:{ cls:'lv1', label:'NO FAA DELAYS', color:'#22c55e' }, /* audit Dec 12: no FAA program != every flight on time */
               2:{ cls:'lv2', label:'DELAYED', color:'#f5b921' },
               3:{ cls:'lv3', label:'SEVERE', color:'#ef4444' },
               4:{ cls:'lv4', label:'EMERGENCY', color:'#a855f7' } };
@@ -8836,7 +8840,7 @@ function renderFlights(data){
   const delayed=FL_LIST.filter(a=>a.delayed);
   flightCrawlItems = delayed.length
     ? delayed.map(a=>`✈ ${a.code} delayed${a.avgDelay?' ~'+a.avgDelay:''}${a.reason?' — '+a.reason:''}`)
-    : ['✈ All regional airports on time'];
+    : ['✈ No FAA delay programs at regional airports'];
 }
 /* The board PAGES 5 airports at a time (two pages of five) so ten
    regional fields stay at the full readable row size; the page
@@ -10183,10 +10187,7 @@ loadLunch(); setInterval(loadLunch, 1800000);
    upcoming, so stale or finished slates never air.
    ===================================================================== */
 let moviesOk=false, mvPageTimer=null, mvPageIdx=0;
-function mvTodayStr(){
-  const d=new Date(), p=n=>String(n).padStart(2,'0');
-  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
-}
+function mvTodayStr(){ return ccChicagoToday(); } /* audit Dec 12: Central date, not device TZ */
 function mvMinutes(label){
   const m=/^(\d{1,2}):(\d{2})\s*([AP]M)$/i.exec(label||'');
   if(!m) return null;
@@ -10197,7 +10198,7 @@ async function loadMovies(){
   try{
     const j=await (await fetch('movies.json?t='+Date.now())).json();
     if(j.date!==mvTodayStr()){ moviesOk=false; return; }
-    const now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+    const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})), nowMin=now.getHours()*60+now.getMinutes();
     const pages=[];
     (j.theaters||[]).forEach(t=>{
       const ms=(t.movies||[]).map(mv=>{
@@ -10604,8 +10605,11 @@ async function loadMusic(){
     const j=await (await fetch('music.json?t='+Date.now())).json();
     const _t=ccChicagoToday(), _tm=new Date(_t+'T12:00:00'); _tm.setDate(_tm.getDate()+1);
     const _tom=_tm.toISOString().slice(0,10);
+    const _mNow=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
+    const _mMin=_mNow.getHours()*60+_mNow.getMinutes();
     const items=((j && (j.for_date===_t||j.for_date===_tom)) ? (j.items||[]) : [])
-      .filter(it=>!channelBlocked(it) && (clockMin(it.time)==null || clockMin(it.time)>=16*60))
+      .filter(it=>!channelBlocked(it) && (clockMin(it.time)==null || clockMin(it.time)>=16*60)
+        && !(j.for_date===_t && clockMin(it.time)!=null && clockMin(it.time)<_mMin-120)) /* audit Dec 12: an 8 PM show is not "tonight" at 1 AM */
       .sort((a,b)=>(clockMin(a.time)??9999)-(clockMin(b.time)??9999)); /* a 7 AM anniversary is not "tonight" */
     if(items.length){
       musicOk=true;
@@ -10960,7 +10964,10 @@ async function loadBlood(){
     const bToday=ccChicagoToday();
     const bEndD=new Date(bToday+'T12:00:00Z'); bEndD.setUTCDate(bEndD.getUTCDate()+14);
     const bEnd=bEndD.toISOString().slice(0,10); /* same 14 days as update_blood.py, so a stalled file can't air week-three drives under a NEXT 14 DAYS label */
-    const ds=((j && j.drives)||[]).filter(d=>d.date>=bToday && d.date<=bEnd && !channelBlocked(d));
+    const _bNow=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
+    const _bMin=_bNow.getHours()*60+_bNow.getMinutes();
+    const ds=((j && j.drives)||[]).filter(d=>d.date>=bToday && d.date<=bEnd && !channelBlocked(d)
+      && !(d.date===bToday && clockMin(d.end)!=null && clockMin(d.end)<_bMin)); /* audit Dec 12: ended-today drives drop */
     bloodOk = ds.length>=1;
     if(!ds.length) return;
     const row=(d,x)=>{
