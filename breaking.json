@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T11:46:13.622785+00:00",
+ "updated": "2026-12-13T12:16:58.292918+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,15 +30,55 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 5 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Give the Legislature and Gov. Reeves credit for making voting a little easier",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-13T12:00:00+00:00",
+   "summary": "The slow vote counting experienced during Mississippi's U.S. Senate election would have been slower if not for bipartisan legislation that became law in 2026.",
+   "url": "https://mississippitoday.org/2026/12/13/voting-restrictive-mississippi-senate-election/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Judge blocks Trump's DC golf course redo, in latest setback for the president's Washington revamp",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T12:04:23+00:00",
+   "summary": "A federal judge issued a preliminary injunction to halt potential work the Trump administration planned for Washington's historic East Potomac Park golf course, citing recent administration actions",
+   "url": "https://www.npr.org/2026/12/13/nx-s1-6077377/judge-blocks-trumps-dc-golf-course-redo",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Did GOP efforts to redistrict the House turn into a dummymander?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T12:03:46+00:00",
+   "summary": "Republicans undertook a historic effort to redraw several states' congressional districts mid-decade in an attempt to maintain control of the House.",
+   "url": "https://www.cbsnews.com/news/dummymander-republican-redistricting-congress-trump/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Protest against Israel's new government leads to arrests",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T11:52:27+00:00",
+   "summary": "Police in Israel arrested people blocking Tel Aviv's main highway during protest against Gadi Eisenkot's new government, while pro-government rally expressed relief at Benjamin Netanyahu's departure.",
+   "url": "https://www.npr.org/2026/12/13/nx-s1-6077374/protest-against-israels-new-government",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "At least 13 dead, more than 1,700 injured in blasts at explosives factory",
    "source": "CBS News",
