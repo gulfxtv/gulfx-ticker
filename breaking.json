@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T12:45:37.087784+00:00",
+ "updated": "2026-12-13T13:16:37.352030+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,15 +30,25 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 5 in 6h window"
+   "note": "30 items in feed, 2 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "First Alert Weather: Rain and gusty winds Sunday, but a change is ahead",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T13:06:49+00:00",
+   "summary": "Sunday\u2019s Forecast",
+   "url": "https://www.wlox.com/2026/12/13/first-alert-weather-rain-gusty-winds-sunday-change-is-ahead/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Give the Legislature and Gov. Reeves credit for making voting a little easier",
    "source": "Mississippi Today",
@@ -46,6 +56,16 @@
    "published": "2026-12-13T12:00:00+00:00",
    "summary": "The slow vote counting experienced during Mississippi's U.S. Senate election would have been slower if not for bipartisan legislation that became law in 2026.",
    "url": "https://mississippitoday.org/2026/12/13/voting-restrictive-mississippi-senate-election/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "A 116-year-old Pennsylvania woman has been named the world's oldest person",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T12:45:12+00:00",
+   "summary": "Naomi Whitehead becomes the first American to be named the world's oldest person in over a decade.",
+   "url": "https://www.npr.org/2026/12/13/nx-s1-6076865/oldest-person-in-world-american-naomi-whitehead-116",
    "breaking": false,
    "marked": false
   },
@@ -126,36 +146,6 @@
    "published": "2026-12-13T09:07:25+00:00",
    "summary": "Admirers of Japan's beloved Princess Aiko have long hoped to see the only daughter of Emperor Naruhito and Empress Masako become empress someday. But a new law prevents that.",
    "url": "https://www.npr.org/2026/12/13/nx-s1-6077346/japanese-princess-banned-from-becoming-empress",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Police say man used a suitcase to conceal missing fianc\u00e9e's body",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T07:05:08+00:00",
-   "summary": "After Laura Costa, a 22-year-old soldier from New Jersey disappeared during a holiday vacation in Hollywood, her fianc\u00e9 Luis Akay said she'd gotten mad at him and walked off. Everything changed when police discovered a startling surveillance video that became key to the case.",
-   "url": "https://www.cbsnews.com/news/laura-costa-luis-akay-nj-woman-vanishes-suitcase-to-conceal-body-48-hours/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\"48 Hours\" show schedule",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T07:05:07+00:00",
-   "summary": "\"48 Hours\" uncovers the narrative behind true crime cases with unmatched reporting and suspense.",
-   "url": "https://www.cbsnews.com/48-hours/episode-schedule/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "The Missing Fianc\u00e9e",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T07:00:00+00:00",
-   "summary": "A newly engaged woman disappears on vacation. A shadowy figure dragging a suitcase becomes key to the case. \"48 Hours\" correspondent Natalie Morales reports.",
-   "url": "https://www.cbsnews.com/video/121226-48-hours-the-missing-fiancee/",
    "breaking": false,
    "marked": false
   }
