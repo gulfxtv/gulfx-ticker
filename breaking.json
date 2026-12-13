@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T15:46:14.832234+00:00",
+ "updated": "2026-12-13T16:16:49.048344+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,23 +30,43 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 24 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Is there a ticking \"underpopulation\" bomb?",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T14:24:46+00:00",
-   "summary": "In the 1960s, experts warned of stresses on the planet owing to overpopulation. But today, stresses about affordability are leading many people to have fewer children, or to delay starting a family.",
-   "url": "https://www.cbsnews.com/news/is-there-a-ticking-underpopulation-bomb/",
+   "title": "Father and child killed by train in suspected murder-suicide, police say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T16:05:20+00:00",
+   "summary": "A father and child were killed by a Metrolink train near San Fernando Road and Grandview Avenue in Glendale, police said.",
+   "url": "https://www.wlox.com/2026/12/13/father-child-killed-by-train-suspected-murder-suicide-police-say/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "US film archive adds \u20189 to 5,\u2019 \u2018Coming to America\u2019 and \u2018Blair Witch Project\u2019",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-13T16:00:09+00:00",
+   "summary": "By JONATHAN LANDRUM JR. LOS ANGELES (AP) \u2014 Dolly Parton\u2019s workplace rebellion in \u201c9 to 5\u201d and the found-footage horror of \u201cThe Blair Witch Project\u201d are among 25 films selected for preservation in the National Film Registry. The selections span more than a century. The oldest, \u201cTh",
+   "url": "https://www.wxxv25.com/us-film-archive-adds-9-to-5-coming-to-america-and-blair-witch-project/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Singing River Health System hosts blood drives in partnership with The Blood Center",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-13T16:00:02+00:00",
+   "summary": "MISS. GULF COAST \u2013 Singing River Health System will host blood drives during December at all hospital locations and invites the community to donate as part of the ongoing effort to address the nationwide blood shortage. All blood drives are conducted in partnership with The Blood",
+   "url": "https://www.wxxv25.com/singing-river-health-system-hosts-blood-drives-in-partnership-with-the-blood-center/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -136,6 +156,16 @@
    "published": "2026-12-13T12:00:00+00:00",
    "summary": "The slow vote counting experienced during Mississippi's U.S. Senate election would have been slower if not for bipartisan legislation that became law in 2026.",
    "url": "https://mississippitoday.org/2026/12/13/voting-restrictive-mississippi-senate-election/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Transcript: Sen. Tammy Duckworth on \"Face the Nation with Margaret Brennan,\" Dec. 13, 2026",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T15:48:07+00:00",
+   "summary": "The following is the transcript of the interview with Sen. Tammy Duckworth, Democrat of Illinois, that aired on \"Face the Nation with Margaret Brennan\" on Dec. 13, 2026.",
+   "url": "https://www.cbsnews.com/news/tammy-duckworth-illinois-democrat-face-the-nation-transcript-12-13-2026/",
    "breaking": false,
    "marked": false
   },
@@ -330,6 +360,16 @@
    "marked": false
   },
   {
+   "title": "Is there a ticking \"underpopulation\" bomb?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T14:24:46+00:00",
+   "summary": "In the 1960s, experts warned of stresses on the planet owing to overpopulation. But today, stresses about affordability are leading many people to have fewer children, or to delay starting a family.",
+   "url": "https://www.cbsnews.com/news/is-there-a-ticking-underpopulation-bomb/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Advent calendars: Making it Christmas every day",
    "source": "CBS News",
    "scope": "national",
@@ -396,36 +436,6 @@
    "published": "2026-12-13T11:52:27+00:00",
    "summary": "Police in Israel arrested people blocking Tel Aviv's main highway during protest against Gadi Eisenkot's new government, while pro-government rally expressed relief at Benjamin Netanyahu's departure.",
    "url": "https://www.npr.org/2026/12/13/nx-s1-6077374/protest-against-israels-new-government",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "This Paralympian fled Afghanistan in 2021. Now he welcomes refugees to the U.S.",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-13T10:00:00+00:00",
-   "summary": "Muhammad Bilal helps resettle people in the U.S. He doesn't let the fact that his country is banned impact how he greets newcomers. He tells them, \"you will have lots of opportunity.\"",
-   "url": "https://www.npr.org/2026/12/13/nx-s1-6060208/refugee-afghanistan",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "He went to buy a couch; that's when he found out he could be sent back to prison",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-13T10:00:00+00:00",
-   "summary": "Rodney Taylor is one of 13 people who face a return to prison after the high court limited who qualifies for compassionate release. White House clemency is the only real way to forestall their return.",
-   "url": "https://www.npr.org/2026/12/13/nx-s1-6065237/supreme-court-ruling-prison",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A nun accused a bishop of rape. Now she's started a clothing brand 'Stand By Me'",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-13T10:00:00+00:00",
-   "summary": "A court found the bishop innocent. Her order shunned her. The nun stands by her story. And she found people to stand by her, who helped her launch a clothing brand to survive. You can guess the name.",
-   "url": "https://www.npr.org/2026/12/13/g-s1-158884/nun-rape-faith-india-clothing",
    "breaking": false,
    "marked": false
   }
