@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T13:16:37.352030+00:00",
+ "updated": "2026-12-13T13:46:35.423713+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Soaking rains continue along Gulf Coast this weekend",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T13:32:55+00:00",
+   "summary": "Weekend plans may need some flexibility as rain moves in.",
+   "url": "https://www.wlox.com/2026/12/13/soaking-rains-continue-along-gulf-coast-this-weekend/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "First Alert Weather: Rain and gusty winds Sunday, but a change is ahead",
    "source": "WLOX",
@@ -56,6 +66,16 @@
    "published": "2026-12-13T12:00:00+00:00",
    "summary": "The slow vote counting experienced during Mississippi's U.S. Senate election would have been slower if not for bipartisan legislation that became law in 2026.",
    "url": "https://mississippitoday.org/2026/12/13/voting-restrictive-mississippi-senate-election/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Pope announces 7 new cardinals, including the Archbishop of New York",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T13:21:15+00:00",
+   "summary": "The seven new cardinals include Ronald Hicks, the archbishop of New York City.",
+   "url": "https://www.cbsnews.com/news/pope-leo-xiv-announces-7-new-cardinals-including-american/",
    "breaking": false,
    "marked": false
   },
