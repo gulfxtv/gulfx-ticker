@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coast Flight Deck — Coast Beacon</title>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<!-- cold-load: fetch the map library in parallel with first paint;
+     it is still executed lazily by initMap() after the board/slate -->
+<link rel="preload" as="script" href="maplibre-gl.js">
+<link rel="preload" as="style" href="maplibre-gl.css">
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#04101f;
     font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#fff}
@@ -14,7 +18,27 @@
   #mapfail{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 576px);z-index:2;
     display:none;align-items:center;justify-content:center;text-align:center;
     background:linear-gradient(#0a2038,#04101f);font-size:30px;font-weight:700;color:#cfe4fb;padding:40px;box-sizing:border-box}
-  .glass{background:rgba(4,14,28,.86);border:1px solid rgba(125,180,240,.35);
+  /* loading slate: painted from static HTML before map/data arrive,
+     so a cold scene switch never shows a blank map area */
+  #loadslate{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 576px);
+    z-index:7;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;gap:10px;padding:40px;
+    box-sizing:border-box;background:radial-gradient(120% 120% at 50% 30%,
+    #0d2a4a 0%,#06182e 55%,#04101f 100%);
+    transition:opacity .45s ease}
+  #loadslate.hide{opacity:0;pointer-events:none}
+  #loadslate .skick{font-size:20px;font-weight:800;letter-spacing:5px;color:#f5b921}
+  #slateapt{font-size:84px;font-weight:800;line-height:1;letter-spacing:2px}
+  #slatename{font-size:32px;font-weight:700;color:#cfe4fb}
+  #slatecity{font-size:23px;font-weight:600;color:#8fa6bd}
+  #loadslate .sload{margin-top:16px;font-size:21px;font-weight:800;
+    letter-spacing:3px;color:#f5b921}
+  #loadslate .sbar{width:min(420px,70%);height:8px;border-radius:5px;
+    background:rgba(125,180,240,.25);overflow:hidden}
+  #loadslate .sbar i{display:block;height:100%;width:38%;border-radius:5px;
+    background:#f5b921;animation:slateslide 1.15s ease-in-out infinite alternate}
+  @keyframes slateslide{from{transform:translateX(-40%)}to{transform:translateX(205%)}}
+  .glass{background:rgba(4,14,28,.94);border:1px solid rgba(125,180,240,.35);
     border-radius:14px} /* no backdrop-filter: blur over an animated
     canvas forces a full-frame re-blur every frame — motion killer */
    #head{display:none;position:absolute;left:26px;top:22px;padding:14px 22px 12px;z-index:5;
@@ -74,6 +98,31 @@
 </head>
 <body>
 <div id="map"></div>
+<div id="loadslate" role="status" aria-label="Loading flight deck">
+  <div class="skick">COAST FLIGHT DECK</div>
+  <div id="slateapt">KGPT</div>
+  <div id="slatename">Gulfport Biloxi International</div>
+  <div id="slatecity">Gulfport, Mississippi</div>
+  <div class="sload">LOADING MAP &amp; LIVE TRAFFIC&hellip;</div>
+  <div class="sbar"><i></i></div>
+</div>
+<script>
+/* Name the requested airport on the slate synchronously, before the
+   main script/map/data — ?airport= is known at parse time. */
+(function(){var N={KGPT:["Gulfport Biloxi International","Gulfport, Mississippi"],
+ KMSY:["Louis Armstrong New Orleans Intl","New Orleans, Louisiana"],
+ KPNS:["Pensacola International","Pensacola, Florida"],
+ KMOB:["Mobile Regional","Mobile, Alabama"],
+ KVPS:["Destin–Fort Walton Beach","Valparaiso, Florida"],
+ KECP:["Northwest Florida Beaches Intl","Panama City Beach, Florida"],
+ KBTR:["Baton Rouge Metropolitan","Baton Rouge, Louisiana"],
+ KJAN:["Jackson–Medgar Wiley Evers Intl","Jackson, Mississippi"]};
+ var c=(new URLSearchParams(location.search).get("airport")||"KGPT").toUpperCase();
+ if(!N[c])c="KGPT";
+ document.getElementById("slateapt").textContent=c;
+ document.getElementById("slatename").textContent=N[c][0];
+ document.getElementById("slatecity").textContent=N[c][1];})();
+</script>
 <div id="mapfail">3D MAP UNAVAILABLE ON THIS DISPLAY<br><span style="font-size:22px;color:#8fa6bd">Airport board is live — check WebGL in OBS</span></div>
 <canvas id="cv" width="1920" height="1080"></canvas>
 <div id="head" class="glass">
@@ -170,6 +219,7 @@ function fit(){
   const mw=MAPW()+"px";
   document.getElementById("map").style.width=mw;
   document.getElementById("mapfail").style.width=mw;
+  document.getElementById("loadslate").style.width=mw;
   document.getElementById("foot").style.right=(SBW()+26)+"px";
   if(cv.width!==Math.round(W*SS)||cv.height!==Math.round(H*SS)){
     cv.width=Math.round(W*SS); cv.height=Math.round(H*SS); }
@@ -279,13 +329,15 @@ const MAP_STYLE={
      minzoom:13,
      layout:{"text-field":["get","name"],"text-size":17,
              "text-font":["Noto Sans Regular"],"symbol-placement":"line",
-             "text-rotation-alignment":"map"},
+             "text-rotation-alignment":"map","text-allow-overlap":false,
+             "text-padding":4},
      paint:{"text-color":"#c2daf2","text-halo-color":"#081c30","text-halo-width":1.7}},
     {id:"place-names",type:"symbol",source:"ofm","source-layer":"place",
      filter:["in",["get","class"],["literal",["city","town","suburb","neighbourhood"]]],
      layout:{"text-field":["get","name"],
              "text-size":["interpolate",["linear"],["zoom"],8,["match",["get","class"],"city",17,"town",14,11],13,["match",["get","class"],"city",30,"town",24,18]],
-             "text-font":["Noto Sans Bold"],"text-allow-overlap":false},
+             "text-font":["Noto Sans Bold"],"text-allow-overlap":false,
+             "text-padding":6},
      paint:{"text-color":"#e6f1fd","text-halo-color":"#081c30","text-halo-width":1.9}},
     {id:"water-names",type:"symbol",source:"ofm","source-layer":"water_name",
      layout:{"text-field":["get","name"],"text-size":19,
@@ -316,9 +368,18 @@ const AIRFIELD_LAYERS=[
      paint:{"text-color":"#ffffff","text-halo-color":"rgba(6,14,26,.9)",
             "text-halo-width":2.6}}
 ];
+/* Slate stays until the map is up AND the first feed attempt has
+   settled (success or failure — the board/pill then label the state
+   honestly), or the map has failed outright. Never a blank gap. */
+let feedTried=false;
+function maybeHideSlate(){
+  if((mapReady||mapFailed)&&feedTried)
+    document.getElementById("loadslate").classList.add("hide");
+}
 function mapFail(){
   mapFailed=true;
   document.getElementById("mapfail").style.display="flex";
+  maybeHideSlate();
 }
 function initMap(){
   if(typeof maplibregl==="undefined"){
@@ -355,6 +416,7 @@ function initMap(){
       }
     });
     mapReady=true; frameAirfield(false); updatePPN(); updateQuiet();
+    maybeHideSlate();
   });
   map.on("idle",()=>{ mapIdle=true; updatePPN(); });
   map.on("move",()=>{ mapIdle=false; updatePPN(); });
@@ -428,6 +490,7 @@ const trails=new Map();
 async function loadFeed(){
   try{ const r=await fetch("flightdeck.json?t="+Date.now(),{cache:"no-store"});
     if(r.ok){ feed=await r.json(); feedAt=Date.now(); updateQuiet(); } }catch(e){}
+  feedTried=true; maybeHideSlate();
 }
 function nearTraffic(radius){ radius=radius||15;
   /* traffic that would actually show in the tight airfield frame */
@@ -543,9 +606,16 @@ function drawRegional(t){
     ctx.setLineDash([7,7]);
     ctx.beginPath(); ctx.ellipse(c[0],c[1],nm*ppn,nm*ppn*0.86,0,0,7); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle="#d8ecff"; ctx.font="800 18px Arial"; ctx.shadowColor="#04101f"; ctx.shadowBlur=6;
-    ctx.textAlign="left"; ctx.textBaseline="middle";
-    ctx.fillText(nm+" NM",c[0]+nm*ppn*0.72,c[1]-nm*ppn*0.86*0.72);
+    /* SW diagonal + opaque plate: NE labels collided with plane
+       labels and town names in the audit shot */
+    ctx.font="800 18px Arial"; ctx.textBaseline="middle";
+    const rlab=nm+" NM", rtw=ctx.measureText(rlab).width+16;
+    const rx=c[0]-nm*ppn*0.72-rtw/2, ry=c[1]+nm*ppn*0.86*0.72;
+    ctx.shadowBlur=0; ctx.fillStyle="rgba(4,14,28,.94)";
+    ctx.beginPath(); ctx.roundRect(rx,ry-14,rtw,28,8); ctx.fill();
+    ctx.strokeStyle="rgba(140,205,255,.55)"; ctx.lineWidth=1.2; ctx.stroke();
+    ctx.fillStyle="#d8ecff"; ctx.textAlign="center";
+    ctx.fillText(rlab,rx+rtw/2,ry+1);
   });
   const pulse=0.6+0.4*Math.sin(t/420);
   glow(c[0],c[1],30,"rgba(245,185,33,"+(0.35*pulse).toFixed(2)+")");
@@ -554,11 +624,13 @@ function drawRegional(t){
   ctx.font="800 26px Arial"; ctx.textAlign="center";
   const label=cur+" "+a.city.split(",")[0].toUpperCase();
   const tw=ctx.measureText(label).width+24;
-  ctx.fillStyle="rgba(4,14,28,.88)";
-  ctx.beginPath(); ctx.roundRect(c[0]-tw/2,c[1]+16,tw,38,9); ctx.fill();
+  ctx.fillStyle="rgba(4,14,28,.96)"; /* opaque: town labels behind
+     (Biloxi/Bay St. Louis in audit) must not bleed through */
+  /* +40 clears the map's own town label centered on the field */
+  ctx.beginPath(); ctx.roundRect(c[0]-tw/2,c[1]+40,tw,38,9); ctx.fill();
   ctx.strokeStyle="rgba(245,185,33,.8)"; ctx.lineWidth=1.6; ctx.stroke();
   ctx.fillStyle="#fff"; ctx.textBaseline="middle";
-  ctx.fillText(label,c[0],c[1]+36);
+  ctx.fillText(label,c[0],c[1]+60);
   ctx.restore();
 }
 /* ---- planes ---- */
@@ -679,7 +751,7 @@ function drawPlanes(t){
     ctx.font="700 18px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
     const tw=ctx.measureText(nm2).width+18;
     const lx=Math.max(10,Math.min(MAPW()-tw-10,ex-tw/2)), ly=ey+34;
-    ctx.globalAlpha=ghost?0.55:0.9; ctx.fillStyle="rgba(4,14,28,.82)";
+    ctx.globalAlpha=ghost?0.55:0.9; ctx.fillStyle="rgba(4,14,28,.94)";
     ctx.beginPath(); ctx.roundRect(lx,ly-14,tw,28,8); ctx.fill();
     ctx.fillStyle="#cfe4fb"; ctx.fillText(nm2,lx+tw/2,ly+1); ctx.globalAlpha=1;
   });
@@ -699,7 +771,7 @@ function drawPlanes(t){
     }
     placed.push([lx,ly-26,w,52]);
     ctx.globalAlpha=ghost?0.55:0.92;
-    ctx.fillStyle="rgba(4,14,28,.8)";
+    ctx.fillStyle="rgba(4,14,28,.94)";
     ctx.strokeStyle="rgba(125,180,240,.45)"; ctx.lineWidth=1.2;
     ctx.beginPath(); ctx.roundRect(lx,ly-26,w,52,9); ctx.fill(); ctx.stroke();
     ctx.globalAlpha=ghost?0.6:1;
@@ -965,6 +1037,13 @@ let passStart=performance.now(), fadeStart=0;
 let firstAirport=true, airportSets=0;
 function setAirport(code){
   cur=code; regional=false;
+  /* keep the slate honest if it is still up (cold switch); once the
+     map is live a switch flies the camera, no slate flash */
+  el("slateapt").textContent=cur;
+  el("slatename").textContent=AIRPORTS[cur].name;
+  el("slatecity").textContent=AIRPORTS[cur].city;
+  if(!mapReady&&!mapFailed)
+    document.getElementById("loadslate").classList.remove("hide");
   frameAirfield(!firstAirport); firstAirport=false; airportSets++;
   updateQuiet();
   el("apt").textContent=cur;

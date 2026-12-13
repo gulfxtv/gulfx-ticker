@@ -105,7 +105,7 @@
      southeastern US / Gulf South fills the frame */
   #satimg { width:100%; height:100%; object-fit:cover; object-position:50% 0%; }
   /* traffic scene — one live MDOT camera, full-bleed */
-  #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+  #camvideo { width:100%; height:100%; object-fit:cover; display:block; background:linear-gradient(160deg,#0d1b30,#071426); }
   #camshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:54px 30px 0;
               background:linear-gradient(180deg,transparent,rgba(2,8,18,.88) 45%); }
   #camname { font-size:46px; font-weight:800; letter-spacing:1px; color:#fff; line-height:1.05;
@@ -238,7 +238,18 @@
   #camgrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:16px; }
   .camcell { position:relative; border-radius:14px; overflow:hidden; background:#0d1526; border:1px solid rgba(159,194,232,.25); }
   .camcell img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .camcell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .camcell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+                   opacity:0; transition:opacity .5s ease; }
+  /* Dec 12: the video layer is INVISIBLE until frames are actually
+     playing — a connecting/stalled stream used to sit as an opaque
+     black box over the snapshot, labeled CONNECTING forever. The
+     snapshot still shows underneath meanwhile. */
+  .camcell[data-mode="live"] video { opacity:1; }
+  .camoff { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+            background:linear-gradient(160deg,#0d1b30,#071426); color:#f5b921; font-size:26px;
+            font-weight:800; letter-spacing:3px; text-align:center; padding:20px; }
+  .camcell[data-mode="off"] .camoff { display:flex; }
+  .camcell[data-mode="off"] .cammode { color:#ff8a7a; }
   .cammode { color:#f5b921; font-weight:800; }
   .camcell[data-mode="live"] .cammode { color:#4ade80; }
   .camcell .camlab { position:absolute; left:0; right:0; bottom:0; padding:10px 16px; background:linear-gradient(transparent, rgba(4,10,20,.88) 45%); color:#fff; font-size:24px; font-weight:700; letter-spacing:.4px; }
@@ -822,7 +833,7 @@
      so the code tiles take ~2.7s to settle like a real Solari
      board cycling. Glyph lock timing in flapify/flapifyPlain
      matches (see below). */
-  .flch.flip { animation:flflip 1.1s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*90ms); }
+  .flch.flip { animation:flflip .45s cubic-bezier(.3,.7,.4,1) both; animation-delay:calc(var(--d)*35ms); } /* Dec 12: settles fast, tiles blank until their letter locks — no gibberish */
   @keyframes flflip { 0% { transform:rotateX(-92deg); filter:brightness(2.1); }
                       55% { transform:rotateX(16deg); }
                       78% { transform:rotateX(-6deg); }
@@ -1032,8 +1043,19 @@
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
      muted clip, house tag top-left, lower-third title + source credit */
-  #scene-nasa, #scene-noaa, #scene-coast { background:#000; }
-  .pdvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; z-index:1; }
+  #scene-nasa, #scene-noaa, #scene-coast { background:linear-gradient(160deg,#0b2447,#071426); }
+  /* Dec 12: logo slate sits under the clip; the video fades in only
+     once frames are playing, so the first seconds are the Coast
+     Beacon slate — never a black rectangle. */
+  .pdslate { position:absolute; inset:0; z-index:0; display:flex; flex-direction:column;
+             align-items:center; justify-content:center; gap:22px;
+             background:radial-gradient(900px 520px at 50% 38%, rgba(245,185,33,.14), rgba(0,0,0,0) 60%), linear-gradient(160deg,#0b2447,#071426); }
+  .pdslate img { width:300px; height:300px; object-fit:contain; }
+  .pdslate div { font-size:44px; font-weight:800; letter-spacing:8px; color:#fff; }
+  .pdslate div b { color:#f5b921; }
+  .pdvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:transparent; z-index:1;
+           opacity:0; transition:opacity .6s ease; }
+  .pdvid.playing { opacity:1; }
   .pdshade { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:64px 40px 30px;
              background:linear-gradient(to top, rgba(2,6,12,.92) 55%, rgba(2,6,12,0)); }
   .pdtitle { font-size:44px; font-weight:800; color:#fff; line-height:1.08; letter-spacing:.5px;
@@ -1284,8 +1306,12 @@
   .nowgrid > div { display:flex; justify-content:space-between; align-items:baseline; white-space:nowrap; gap:8px; min-width:0; }
   .nowgrid b { color:#fff; font-variant-numeric:tabular-nums; }
   #hours { display:flex; justify-content:space-between; margin-top:2px; }
-  .hr { text-align:center; }
-  .hr .ht { font-size:18px; color:#9fc2e8; }
+  .hrload { font-size:19px; color:#9fc2e8; padding:8px 2px; }
+  .hr { text-align:center; flex:1; min-width:0; }
+  /* Dec 12: hour labels ("10:00 PM") wrapped inside their narrow
+     cells — one line, slightly smaller, cells share width evenly */
+  .hr .ht, .hr .hi2, .hr .hp { white-space:nowrap; }
+  .hr .ht { font-size:16px; color:#9fc2e8; letter-spacing:.2px; }
   .hr .hi2 { font-size:24px; font-weight:800; color:#fff; }
   .hr .hp { font-size:16px; color:#7fd0ff; }
   #alertpanel { border-color:rgba(245,185,33,.4); }
@@ -1343,7 +1369,13 @@
   /* logo presentation on the designed card backgrounds: white-backed
      logos sit on a clean white rounded panel; photo logos (truck,
      badge) get the same panel so every card reads designed */
-  #railcard .logopanel { background:#fff; border-radius:10px; padding:10px 12px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+  #railcard .logopanel { background:#fff; border-radius:10px; padding:10px 12px; display:flex; align-items:center; flex:none; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+                         min-width:130px; min-height:102px; justify-content:center; visibility:hidden; }
+  /* Dec 12: no blank white pill while the logo loads — the panel
+     (space reserved, so no layout jump) appears with the image. */
+  #railcard .logopanel.ld { visibility:visible; }
+  #railcard .advqr { visibility:hidden; } #railcard .advqr.ld { visibility:visible; }
+  #railcard .flipstack { visibility:hidden; } #railcard .flipstack.ld { visibility:visible; }
   #railcard .logopanel img { height:102px; max-width:175px; }
   #spwrap img.splogo { background:#fff; padding:16px 20px; box-sizing:border-box; }
   #spwrap .flipstack { width:700px; height:368px; margin:0 auto; box-shadow:0 18px 60px rgba(0,0,0,.5); border:3px solid rgba(255,255,255,.25); border-radius:16px; }
@@ -2372,7 +2404,7 @@
         <canvas class="rfronts" id="radarfronts" width="1400" height="896"></canvas>
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
         <div id="radarmark"><span class="dot"></span><span class="rlab">GULFPORT</span></div>
-        <div id="raddry">RADAR LIVE — NO PRECIPITATION IN RANGE</div>
+        <div id="raddry">NO PRECIPITATION IN RANGE</div>
         <div class="radtime" id="radtime"></div>
         <div class="frontlegend"><span class="flt">FRONTS</span><span class="fvalid" id="radarfvalid"></span><span><i class="cf"></i> Cold</span><span><i class="wf"></i> Warm</span><span><b class="hb">H</b> High</span><span><b class="lb">L</b> Low</span></div>
       </div>
@@ -2398,7 +2430,7 @@
         <img class="rframe" id="radarloopimg" alt="">
         <img class="rref" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/export?bbox=-91.3928,28.8928,-86.7928,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=true&f=image" alt="">
         <div class="rcredit">Radar: NOAA MRMS via Iowa State IEM &middot; Basemap &copy; Esri</div>
-        <div id="radarloop-dry">RADAR LIVE — NO PRECIPITATION IN RANGE</div>
+        <div id="radarloop-dry">NO PRECIPITATION IN RANGE</div>
         <div class="radtime" id="radarloop-time"></div>
         <div id="rl-range">LAST 60 MIN &bull; 2-MIN FRAMES</div>
         <div id="rl-legend"><span class="rl-lab">LIGHT</span><span class="rl-grad"></span><span class="rl-lab">HEAVY</span><span>RAIN RATE</span></div>
@@ -2625,21 +2657,24 @@
       </div>
       <div class="scene on" id="scene-nasa"><!-- videos first (Luke Dec 10): NASA is the boot scene; the first rotator tick formally enters rotScenes[0] (a Coast Check once that gate opens and its JSON is in) -->
         <div class="tag">NASA <b>&bull; FROM THE COAST TO SPACE</b></div>
-        <video class="pdvid" id="nasavid" muted playsinline preload="auto"></video>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="nasavid" poster="coast-beacon-logo.png" muted playsinline preload="auto"></video>
         <div class="pdshade"><div class="pdtitle" id="nasatitle">—</div>
           <div class="pdsub" id="nasasub"></div>
           <div class="pdcredit" id="nasacredit">VIDEO: NASA &bull; PUBLIC DOMAIN</div></div>
       </div>
       <div class="scene" id="scene-noaa">
         <div class="tag">DEEP GULF <b>&bull; NOAA OCEAN EXPLORATION</b></div>
-        <video class="pdvid" id="noaavid" muted playsinline preload="auto"></video>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="noaavid" poster="coast-beacon-logo.png" muted playsinline preload="auto"></video>
         <div class="pdshade"><div class="pdtitle" id="noaatitle">—</div>
           <div class="pdsub" id="noaasub"></div>
           <div class="pdcredit" id="noaacredit">VIDEO: NOAA OCEAN EXPLORATION &bull; PUBLIC DOMAIN</div></div>
       </div>
       <div class="scene" id="scene-coast"><!-- Coast Moments: Luke's own footage (Dec 12, 2026) — one clip per pass, natural sound, after NOAA in the videos-first block -->
         <div class="tag">COAST MOMENTS <b>&bull; GULFX TV</b></div>
-        <video class="pdvid" id="coastvid" playsinline preload="auto"></video>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="coastvid" poster="coast-beacon-logo.png" playsinline preload="auto"></video>
         <div class="pdshade"><div class="pdtitle" id="coasttitle">—</div>
           <div class="pdsub" id="coastsub"></div>
           <div class="pdcredit" id="coastcredit">VIDEO: GULFX TV</div></div>
@@ -3194,7 +3229,7 @@
     </div>
     <div id="rail">
       <div class="panel" id="nowpanel"><div id="nowsky"></div><h3 id="nowcity">Now — Gulfport</h3>
-        <div id="nowtemp">—°</div><div id="nowcond">Loading…</div>
+        <div id="nowtemp">—°</div><div id="nowcond">Loading Gulfport weather…</div>
         <div class="nowgrid">
           <div>Feels like <b id="nfeel">—</b></div><div>Wind <b id="nwind">—</b></div>
           <div>Humidity <b id="nhum">—</b></div><div>Pressure <b id="npres">—</b></div>
@@ -3202,8 +3237,8 @@
           <div>Air Quality <b id="naqi">—</b></div><div>UV Today <b id="nuv">—</b></div>
         </div>
       </div>
-      <div class="panel" id="hourspanel"><h3>Next Hours</h3><div id="hours"></div><div id="day5block"><div id="day5title">5-Day — Gulfport</div><div id="day5"></div></div></div>
-      <div class="panel ok" id="alertpanel"><h3>Weather Alerts — Coast Counties</h3><div id="alertlist"><span class="none">Checking…</span></div></div>
+      <div class="panel" id="hourspanel"><h3>Next Hours</h3><div id="hours"><div class="hrload">Loading hourly forecast…</div></div><div id="day5block"><div id="day5title">5-Day — Gulfport</div><div id="day5"></div></div></div>
+      <div class="panel ok" id="alertpanel"><h3>Weather Alerts — Coast Counties</h3><div id="alertlist"><span class="none" style="color:#9fc2e8">Checking NWS alerts…</span></div></div>
       <div id="sponsorzone"><div class="szlabel">Brought to you by</div><div id="railcard"></div></div>
     </div>
   </div>
@@ -3215,6 +3250,36 @@ const WMO={0:'Clear',1:'Mostly Clear',2:'Partly Cloudy',3:'Overcast',45:'Fog',48
 const ICO={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',61:'🌦️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'🌨️',80:'🌦️',81:'🌧️',82:'🌧️',95:'⛈️',96:'⛈️',99:'⛈️'};
 const ico=c=>ICO[c]||'🌡️';
 const $=id=>document.getElementById(id);
+/* ===== Dec 12, 2026 "what else" pass — boot/TZ helpers =====
+   fetchT: every rail/Pulse/alert fetch gets a hard timeout so one
+   hung source can no longer stall the boot paint for ~a minute.
+   cacheGet/cacheSet: last-good JSON in localStorage, painted first
+   (labeled updating) while the fresh fetch runs.
+   ct*: America/Chicago wall-clock helpers — rail + tides render in
+   Central no matter what timezone the display device is set to. */
+const CT_TZ='America/Chicago';
+function fetchT(url,ms,opts){ const ctl=new AbortController();
+  const to=setTimeout(()=>ctl.abort(),ms||7000);
+  return fetch(url,Object.assign({},opts||{},{signal:ctl.signal})).finally(()=>clearTimeout(to)); }
+async function fetchJSONT(url,ms,opts){ const r=await fetchT(url,ms,opts);
+  if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+function cacheSet(k,v){ try{ localStorage.setItem('cc24_'+k,JSON.stringify({at:Date.now(),v})); }catch(e){} }
+function cacheGet(k,maxMs){ try{ const j=JSON.parse(localStorage.getItem('cc24_'+k)||'null');
+  if(j&&j.v!=null&&(!maxMs||Date.now()-j.at<maxMs)) return j; }catch(e){} return null; }
+function ctParts(d){ const p={};
+  new Intl.DateTimeFormat('en-US',{timeZone:CT_TZ,year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+    .formatToParts(d||new Date()).forEach(x=>{ p[x.type]=x.value; }); return p; }
+function ctDateStr(d){ const p=ctParts(d); return p.year+'-'+p.month+'-'+p.day; }
+function ctWall(Y,M,D,h,m){ /* Chicago wall time -> real instant */
+  const target=Date.UTC(Y,M-1,D,h,m||0); let guess=target;
+  for(let i=0;i<2;i++){ const p=ctParts(new Date(guess));
+    const asUTC=Date.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second);
+    guess+=target-asUTC; }
+  return new Date(guess); }
+function ctWallIso(s){ const m=/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(s||''));
+  return m?ctWall(+m[1],+m[2],+m[3],+m[4],+m[5]):new Date(s); }
+function ctFmt(d){ return d.toLocaleTimeString('en-US',{timeZone:CT_TZ,hour:'numeric',minute:'2-digit'}); }
 const PREVIEW_Q=new URLSearchParams(location.search);
 const PREVIEW=PREVIEW_Q.get('preview')||'';
 if(PREVIEW) document.body.classList.add('preview');
@@ -3329,6 +3394,10 @@ async function loadSponsors(){
     if(r.ok){ const j=await r.json(); const list=Array.isArray(j)?j:j.sponsors;
       if(Array.isArray(list)&&list.length) SPONSORS=list; }
   }catch(e){ /* no sponsors.json — built-in list stays */ }
+  /* preload every rail logo/QR so rotation never shows a blank pill */
+  SPONSORS.forEach(sp=>{ [sp.logo].concat(sp.images||[]).filter(Boolean)
+    .forEach(u=>{ const i=new Image(); i.src=u; }); });
+  { const i=new Image(); i.src='qr-sponsor.png'; }
   renderRailCard(true); /* scene renders on ENTER only — boot must not consume Green Owl + ad 1 */
   try{ loadWire(); }catch(e){} /* wire sponsor credits follow sponsors.json */
 }
@@ -3337,7 +3406,7 @@ async function loadSponsors(){
 let railIdx=0;
 function flipHTML(s){
   if(s.images && s.images.length>1)
-    return `<span class="flipstack"><img src="${s.images[0]}" alt=""><img class="flipb" src="${s.images[1]}" alt=""></span>`;
+    return `<span class="flipstack"><img src="${s.images[0]}" alt="" onload="this.parentElement.classList.add('ld')"><img class="flipb" src="${s.images[1]}" alt=""></span>`;
   return '';
 }
 /* The advertise card is a RAIL-ONLY card appended after the sponsors —
@@ -3352,13 +3421,13 @@ function railCurrent(){ const c=railCards(); return c[((railIdx%c.length)+c.leng
 let railAdvHold=false;
 function railCardHTML(s){
   if(s.advertise)
-    return `<span class="advqr"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com"></span>`+
+    return `<span class="advqr"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com" onload="this.parentElement.classList.add('ld')"></span>`+
       `<div><div class="advhead">ADVERTISE YOUR<br>BUSINESS</div>`+
       `<div class="advsub">ON COAST BEACON</div>`+
       `<div class="advscan">SCAN &bull; info@gulfxtv.com</div></div>`;
   /* JUST the logo and the name — nothing else (Luke, Dec 9). Tagline,
      site, phone and social live on the full-screen sponsor scene. */
-  const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt=""></span>`:'');
+  const media=flipHTML(s) || (s.logo?`<span class="logopanel"><img src="${s.logo}" alt="" onload="this.parentElement.classList.add('ld')" onerror="this.parentElement.style.display='none'"></span>`:'');
   return media+`<div><div class="sbname">${s.name}</div></div>`;
 }
 function renderRailCard(first){
@@ -4644,28 +4713,28 @@ function renderAlertScene(){
       if(txt.length<d.length) txt=txt.trim()+' …'; }
     $('alerthead').textContent=txt; }
   const exp=pr.ends||pr.expires;
-  $('alertuntil').textContent=exp?('In effect until '+new Date(exp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' — National Weather Service'):'National Weather Service';
+  $('alertuntil').textContent=exp?('In effect until '+ctFmt(new Date(exp))+' CT — National Weather Service'):'National Weather Service';
 }
 /* weather */
 async function loadWx(){
-  try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
-    const j=await (await fetch(u, {cache:'no-store'})).json(); const c=j.current;
-    /* NOW panel + Next Hours are owned by the rotating city display
-       (renderCityNow, fed by loadCities) — loadWx keeps the Gulfport
-       wind for the marine scene and builds the 7-day forecast */
-    lastWindMph=c.wind_speed_10m;
-    GPT_DAILY=j.daily;
-    /* PEST WATCH snapshot — the scene's only weather input, from this
-       same fetch: current temp + humidity, today's rain + rain chance,
-       today's low, and rain in the trailing 24h (hourly precipitation
-       summed back from now). Cached to localStorage so a rate-limited
-       reload still shows the last good reading, labeled with its time. */
+  const apply=j=>{ const c=j.current;
+    lastWindMph=c.wind_speed_10m; GPT_DAILY=j.daily;
     try{ wxSnapshotFromLoadWx(j); }catch(e){}
     try{ renderPestWatch(); }catch(e){}
     try{ sunCheck(); }catch(e){}
-    if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx);
-  }catch(e){ /* keep last good data */ }
+    if(!$('scene-forecast').classList.contains('on')) renderForecastCity(fcShownIdx<0?fcNextIdx():fcShownIdx); };
+  /* cache-first paint: last good Gulfport forecast shows at boot
+     instead of a blank board while Open-Meteo answers */
+  if(!GPT_DAILY){ const c=cacheGet('wx_gpt',6*36e5); if(c) try{ apply(c.v); }catch(e){} }
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
+    /* 7s cap + r.ok check: an Open-Meteo 429 (or a hung socket) fails
+       FAST instead of leaving the rail blank ~a minute; the rail NOW
+       panel then falls back to NWS in loadCities() */
+    const j=await fetchJSONT(u,7000,{cache:'no-store',priority:'high'});
+    if(!j||!j.current) throw new Error('bad wx payload');
+    cacheSet('wx_gpt',j); apply(j);
+  }catch(e){ /* cached paint (if any) stays; next 10-min tick retries */ }
 }
 loadWx(); setInterval(loadWx, 600000);
 /* marine — waves + the full tide engine (verified NOAA stations:
@@ -4680,9 +4749,12 @@ const TIDE_STATIONS=[
   { id:'8741196', name:'Pascagoula' }
 ];
 function noaaDates(spanBack, spanFwd){
-  const t=new Date(), p=n=>String(n).padStart(2,'0');
-  const f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
-  return [f(new Date(t.getTime()-spanBack*864e5)), f(new Date(t.getTime()+spanFwd*864e5))];
+  /* station-local (Central) calendar dates, whatever the device TZ */
+  const p=ctParts(new Date());
+  const base=Date.UTC(+p.year,+p.month-1,+p.day);
+  const f=ms=>{ const d=new Date(ms);
+    return `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}`; };
+  return [f(base-spanBack*864e5), f(base+spanFwd*864e5)];
 }
 async function fetchHilo(station, back, fwd){
   const [b,e]=noaaDates(back, fwd);
@@ -4690,9 +4762,9 @@ async function fetchHilo(station, back, fwd){
   const j=await (await fetch(u)).json();
   return (j.predictions||[]).map(pr=>{ const [dpart,tpart]=pr.t.split(' ');
     const [Y,M,D]=dpart.split('-').map(Number), [hh,mm]=tpart.split(':').map(Number);
-    return { t:new Date(Y,M-1,D,hh,mm), v:parseFloat(pr.v), type:pr.type }; });
+    return { t:ctWall(Y,M,D,hh,mm), v:parseFloat(pr.v), type:pr.type }; }); /* lst_ldt = Central wall */
 }
-const fmtClock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const fmtClock=d=>ctFmt(d); /* tides always Central (Dec 12) */
 async function loadMarine(){
   try{
     const u=`https://marine-api.open-meteo.com/v1/marine?latitude=30.20&longitude=-89.10&current=wave_height,wave_period&daily=wave_height_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=1&_=${Date.now()}`;
@@ -4717,7 +4789,7 @@ async function loadMarine(){
       let cd='—';
       { const mins=Math.round((next.t-now)/6e4);
         cd=mins<60?`${mins}m`:`${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`; }
-      const todayEvs=evs.filter(e=>e.t.toDateString()===now.toDateString());
+      const todayEvs=evs.filter(e=>ctDateStr(e.t)===ctDateStr(now));
       const range=todayEvs.length>1 ? (Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1)+' ft' : '—';
       const nextLow=evs.find(e=>e.t>now && e.type==='L');
       $('tidenowrows').innerHTML=
@@ -4734,7 +4806,7 @@ async function loadMarine(){
       /* coming tides — next 24 hours (Gulf tides are diurnal; extend to 3 events if the window is sparse) */
       let upcoming=evs.filter(e=>e.t>now && e.t<=new Date(now.getTime()+864e5));
       if(upcoming.length<3) upcoming=evs.filter(e=>e.t>now).slice(0,3);
-      $('tiderows').innerHTML=upcoming.map(e=>`<div class="mrrow"><span>${e.type==='H'?'High tide':'Low tide'} — ${e.t.toLocaleDateString('en-US',{weekday:'short'})}</span><span>${fmtClock(e.t)} · ${e.v.toFixed(1)} ft</span></div>`).join('');
+      $('tiderows').innerHTML=upcoming.map(e=>`<div class="mrrow"><span>${e.type==='H'?'High tide':'Low tide'} — ${e.t.toLocaleDateString('en-US',{weekday:'short',timeZone:CT_TZ})}</span><span>${fmtClock(e.t)} · ${e.v.toFixed(1)} ft</span></div>`).join('');
     }
   }catch(e){}
   try{
@@ -4799,9 +4871,9 @@ loadMarine(); setInterval(loadMarine, 1800000);
    invented tides; Gulfport missing or stale gates the whole scene.
    ===================================================================== */
 let tidesOk=false, TIDES=null, TIDE_PANELS={};
-function tideParse(t){ const [d,tm]=t.split(' '); const [Y,M,D]=d.split('-').map(Number); const [h,m]=tm.split(':').map(Number); return new Date(Y,M-1,D,h,m); }
+function tideParse(t){ const [d,tm]=t.split(' '); const [Y,M,D]=d.split('-').map(Number); const [h,m]=tm.split(':').map(Number); return ctWall(Y,M,D,h,m); } /* tides.json times are Central wall */
 function tideHAt(evs, t){ let p=null, n=null; for(const e of evs){ if(e.t<=t) p=e; if(e.t>t){ n=e; break; } } if(!p||!n) return null; const f=(t-p.t)/(n.t-p.t); return p.v+(n.v-p.v)*(1-Math.cos(Math.PI*f))/2; }
-function tideFmtT(d){ return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+function tideFmtT(d){ return ctFmt(d); }
 function tideRenderPanel(st){
   const col=$('tidecol-'+st.id); if(!col) return;
   const evs=(st.events||[]).map(e=>({ t:tideParse(e.t), v:e.v, type:e.type }));
@@ -4811,10 +4883,11 @@ function tideRenderPanel(st){
   const hNow=(prev&&next)?tideHAt(evs, now):null;
   const rising=next?next.type==='H':false;
   const nextHigh=evs.find(e=>e.t>now&&e.type==='H'), nextLow=evs.find(e=>e.t>now&&e.type==='L');
-  const todayEvs=evs.filter(e=>e.t.toDateString()===now.toDateString());
+  const todayEvs=evs.filter(e=>ctDateStr(e.t)===ctDateStr(now));
   const range=todayEvs.length>1?(Math.max(...todayEvs.map(e=>e.v))-Math.min(...todayEvs.map(e=>e.v))).toFixed(1):'—';
   /* today's full curve, midnight to midnight */
-  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,0,0), t1=new Date(t0.getTime()+864e5);
+  const _tp=ctParts(now);
+  const t0=ctWall(+_tp.year,+_tp.month,+_tp.day,0,0), t1=new Date(t0.getTime()+864e5); /* Central midnight */
   const pts=[]; for(let k=0;k<=96;k++){ const t=new Date(t0.getTime()+(t1-t0)*k/96); const h=tideHAt(evs,t); if(h!=null) pts.push([t,h]); }
   let mn=Infinity, mx=-Infinity; pts.forEach(p=>{ mn=Math.min(mn,p[1]); mx=Math.max(mx,p[1]); });
   const pad=(mx-mn)*0.25+0.1; mn-=pad; mx+=pad;
@@ -4844,7 +4917,7 @@ async function loadTides(){
     if(!fresh){ TIDES=null; return; }
     TIDES=j;
     (j.stations||[]).forEach(tideRenderPanel);
-    const f=$('tidesfoot'); if(f&&fetched) f.innerHTML=`Tide predictions from NOAA CO-OPS &middot; Datum MLLW &middot; Times Central &middot; Updated ${fetched.toLocaleString('en-US',{month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}`;
+    const f=$('tidesfoot'); if(f&&fetched) f.innerHTML=`Tide predictions from NOAA CO-OPS &middot; Datum MLLW &middot; Times Central &middot; Updated ${fetched.toLocaleString('en-US',{month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:CT_TZ})} CT`;
   }catch(e){ tidesOk=false; TIDES=null; }
 }
 loadTides(); setInterval(loadTides, 1800000);
@@ -5977,24 +6050,66 @@ function matchCity(text){ const t=String(text||'').toLowerCase();
   for(const c of CITIES){ if(c.keys.some(k=>t.indexOf(k)>=0)) return c.name; } return null; }
 let cityData=[];
 async function loadCities(){
+  const apply=arr=>{ cityData=arr;
+    arr.forEach((r,i)=>{ if(r&&r.current) cityWx[CITIES[i].name]=Math.round(r.current.temperature_2m)+'° '+((typeof WMO!=='undefined'&&WMO[r.current.weather_code])||''); });
+    nowCityStarted=true; renderCityNow(nowCityIdx); };
+  /* cache-first paint (Dec 12): last good city weather is on the rail
+     at boot, labeled updating, instead of ~a minute of dashes */
+  if(!cityData.length){ const c=cacheGet('cities',6*36e5);
+    if(c&&Array.isArray(c.v)&&c.v.length){ try{ apply(c.v);
+      const nc=$('nowcond'); if(nc) nc.textContent+=' • updating…'; }catch(e){} } }
   try{
     const u='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+
             '&longitude='+CITIES.map(c=>c.lon).join(',')+
             '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl'+
             '&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset'+
             '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7';
-    const j=await (await fetch(u, {cache:'no-store'})).json(); const arr=Array.isArray(j)?j:[j];
-    cityData=arr;
-    arr.forEach((r,i)=>{ if(r&&r.current) cityWx[CITIES[i].name]=Math.round(r.current.temperature_2m)+'° '+((typeof WMO!=='undefined'&&WMO[r.current.weather_code])||''); });
-    if(!nowCityStarted){ nowCityStarted=true; renderCityNow(nowCityIdx); }
-  }catch(e){}
+    const j=await fetchJSONT(u,7000,{cache:'no-store',priority:'high'});
+    const arr=Array.isArray(j)?j:[j];
+    if(!arr.some(r=>r&&r.current)) throw new Error('bad cities payload');
+    cacheSet('cities',arr); apply(arr);
+  }catch(e){ await nwsRailFallback(); }
   loadWire();
+}
+/* Open-Meteo 429/timeout fallback (Dec 12): NWS latest observation at
+   KGPT paints the rail NOW panel within seconds. Only fields NWS
+   actually reported are shown; hourly stays cached or honestly
+   labeled unavailable — nothing is invented. */
+async function nwsRailFallback(){
+  try{
+    const j=await fetchJSONT('https://api.weather.gov/stations/KGPT/observations/latest',5000,
+      {headers:{Accept:'application/geo+json'},priority:'high'});
+    const p=j&&j.properties;
+    if(!p||!p.temperature||p.temperature.value==null) throw new Error('no obs');
+    const f=c=>Math.round(c*9/5+32), dirs=['N','NE','E','SE','S','SW','W','NW'];
+    $('nowcity').textContent='NOW — Gulfport';
+    $('nowtemp').textContent=f(p.temperature.value)+'°';
+    $('nowcond').textContent=(p.textDescription||'—')+' • NWS';
+    const feels=(p.heatIndex&&p.heatIndex.value!=null)?p.heatIndex.value
+      :((p.windChill&&p.windChill.value!=null)?p.windChill.value:p.temperature.value);
+    $('nfeel').textContent=f(feels)+'°';
+    if(p.windSpeed&&p.windSpeed.value!=null)
+      $('nwind').textContent=((p.windDirection&&p.windDirection.value!=null)
+        ?dirs[Math.round(p.windDirection.value/45)%8]+' ':'')
+        +Math.round(p.windSpeed.value*0.621371)+' mph';
+    if(p.relativeHumidity&&p.relativeHumidity.value!=null)
+      $('nhum').textContent=Math.round(p.relativeHumidity.value)+'%';
+    if(p.barometricPressure&&p.barometricPressure.value!=null)
+      $('npres').textContent=(p.barometricPressure.value/3386.39).toFixed(2)+' in';
+    cityWx['GULFPORT']=f(p.temperature.value)+'° '+(p.textDescription||'');
+    if(!cityData.length)
+      $('hours').innerHTML='<div class="hrload">Hourly forecast unavailable right now — showing NWS current conditions. Retrying…</div>';
+  }catch(e){
+    if(!cityData.length) $('nowcond').textContent='Weather unavailable — retrying…';
+  }
 }
 /* NOW panel city rotation — NOW and Next Hours swap in the SAME
    crossfade (lockstep, never a stale mix); hours always start at the
    displayed city's current hour */
 let nowCityIdx=1, nowCityStarted=false; /* start on Gulfport */
-const fmtTOD=s=>{ const d=new Date(s); let h=d.getHours(),ap=h>=12?'PM':'AM'; return `${h%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
+/* fmtTOD formats the America/Chicago WALL time in the ISO string
+   itself — never the display device's timezone (Dec 12) */
+const fmtTOD=s=>{ const m=/T(\d{2}):(\d{2})/.exec(String(s||'')); if(!m) return '—'; const h=+m[1]; return (h%12||12)+':'+m[2]+' '+(h>=12?'PM':'AM'); };
 function renderCityNow(idx){
   const r=cityData[idx], city=CITIES[idx]; if(!r||!r.current) return;
   const c=r.current, dirs=['N','NE','E','SE','S','SW','W','NW'];
@@ -6005,7 +6120,7 @@ function renderCityNow(idx){
      clear night renders moon + stars instead of a sun */
   let skyCls=c.weather_code===2?'partly':icoClass(c.weather_code);
   if(r.daily && r.daily.sunrise && r.daily.sunset){
-    const nw=new Date(), sr=new Date(r.daily.sunrise[0]), ss=new Date(r.daily.sunset[0]);
+    const nw=new Date(), sr=ctWallIso(r.daily.sunrise[0]), ss=ctWallIso(r.daily.sunset[0]);
     if(!(nw>=sr && nw<ss)){ if(skyCls==='sun') skyCls='night'; else if(skyCls==='partly') skyCls='partlynight'; }
   }
   $('nowsky').innerHTML=skyHTML(skyCls);
@@ -6017,7 +6132,8 @@ function renderCityNow(idx){
   if(window.__air){ $('naqi').textContent=window.__air; }
   if(r.daily && r.daily.uv_index_max){ $('nuv').textContent=Math.round(r.daily.uv_index_max[0]); }
   const times=r.hourly.time, now=new Date();
-  const key=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}T${String(now.getHours()).padStart(2,'0')}:00`;
+  const _cp=ctParts(now);
+  const key=`${_cp.year}-${_cp.month}-${_cp.day}T${_cp.hour}:00`; /* current hour in Central, device TZ be damned */
   let start=times.indexOf(key); if(start<0) start=0;
   let hh='';
   for(let k=0;k<6;k++){ const i=start+k; if(i>=times.length) break;
@@ -6027,7 +6143,7 @@ function renderCityNow(idx){
     $('day5title').textContent='5-Day — '+city.name.charAt(0)+city.name.slice(1).toLowerCase().replace(/ \w/g, m=>m.toUpperCase());
     let dd='';
     for(let k=0;k<5 && k<r.daily.time.length;k++){ const dt=new Date(r.daily.time[k]+'T12:00:00');
-      dd+=`<div class="d5"><div class="d5d">${k===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'})}</div>${wxIcon(icoClass(r.daily.weather_code[k]))}<div class="d5t"><b>${Math.round(r.daily.temperature_2m_max[k])}°</b> <span>${Math.round(r.daily.temperature_2m_min[k])}°</span></div></div>`; }
+      dd+=`<div class="d5"><div class="d5d">${k===0?'Today':new Date(Date.UTC(+r.daily.time[k].slice(0,4),+r.daily.time[k].slice(5,7)-1,+r.daily.time[k].slice(8,10),12)).toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})}</div>${wxIcon(icoClass(r.daily.weather_code[k]))}<div class="d5t"><b>${Math.round(r.daily.temperature_2m_max[k])}°</b> <span>${Math.round(r.daily.temperature_2m_min[k])}°</span></div></div>`; }
     $('day5').innerHTML=dd;
   }
 }
@@ -6065,63 +6181,89 @@ setInterval(()=>{
 let wireGen=0;
 async function loadWire(){
   const _gen=++wireGen; /* ~10 loaders call this; only the newest run may paint */
-  let severe=false, alertHtml='';
+  /* CACHE-FIRST PAINT (Dec 12): last good Pulse + alert panel go up at
+     boot (alerts labeled updating) instead of ~90s of "Loading" while
+     five sequential fetches crawl. Fresh data replaces it below. */
+  if(!crawlItems.length){ const c=cacheGet('pulse',12*36e5);
+    if(c&&c.v&&Array.isArray(c.v.items)&&c.v.items.length){
+      crawlItems=c.v.items; startCrawl();
+      if(c.v.alertPaint){ $('alertlist').innerHTML=c.v.alertPaint+
+        '<div class="al" style="font-size:17px;color:#9fc2e8">Updating alerts…</div>';
+        $('alertpanel').classList.toggle('ok',!!c.v.alertOk); } } }
+  let severe=false, alertHtml='', tickerOk=false, nwsOk=false;
   const alertItems=[];
-  try{
-    const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/ticker-data.json?t='+Date.now())).json();
+  let tickerTraffic=[], tickerNews=[];
+  const get=u=>fetchJSONT(u,6000,{priority:'high'}).catch(()=>null);
+  /* NWS paints the alert panel the moment IT answers — alerts no
+     longer wait behind ticker/traffic/events/mardigras (Dec 12).
+     ALL SIX COAST COUNTIES, not the Gulfport point: a warning over
+     Jackson/Pearl River/Stone/George that misses one lat/lon used to
+     leave the rail saying "No active alerts". County codes verified
+     against api.weather.gov/zones/county (Dec 10, 2026): MSC039 George,
+     MSC045 Hancock, MSC047 Harrison, MSC059 Jackson, MSC109 Pearl
+     River, MSC131 Stone. */
+  const nwsP=get('https://api.weather.gov/alerts/active?zone=MSC039,MSC045,MSC047,MSC059,MSC109,MSC131')
+    .then(aj=>{
+      if(!aj||_gen!==wireGen) return aj;
+      nwsOk=true;
+      const _seen=new Set();
+      const feats=(aj.features||[]).filter(f=>{ const id=f.id||(f.properties||{}).id; if(!id||_seen.has(id)) return false; _seen.add(id); return true; })
+        .sort((a,b)=>(/Warning|Emergency/.test((b.properties||{}).event||'')?1:0)-(/Warning|Emergency/.test((a.properties||{}).event||'')?1:0));
+      severeAlerts=feats.filter(f=>/Warning|Emergency/.test((f.properties||{}).event||''));
+      severeMode=severeAlerts.length>0;
+      /* NWS answered, so it is authoritative — ticker wx is only a fallback */
+      severe=severeMode; alertHtml=''; alertItems.length=0;
+      if(feats.length){
+        alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${escW(f.properties.event)}</b> — ${escW(f.properties.areaDesc||'')}</div>`).join('')
+          +(feats.length>3?`<div class="al"><b>+${feats.length-3} more</b> Coast alert${feats.length-3===1?'':'s'} in The Pulse</div>`:'');
+        alertItems.unshift(...feats.map(f=>'⚠ '+escW(f.properties.event)+': '+escW(f.properties.headline||f.properties.areaDesc||''))); }
+      /* early paint — the full crawl rebuild lands when pools resolve */
+      if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
+      else { $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
+      $('crawl').classList.toggle('severe', severe);
+      $('crawltagtext').textContent=severe?'WEATHER ALERT':(WIRE.tag||'THE PULSE');
+      return aj;
+    });
+  /* PARALLEL (Dec 12): all five sources at once, each capped at 6s —
+     the old sequential chain summed every slow fetch into the boot. */
+  const [j,,td,ej,mj]=await Promise.all([
+    get('https://gulfxtv.github.io/gulfx-ticker/ticker-data.json?t='+Date.now()),
+    nwsP,
+    get('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now()),
+    get('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now()),
+    get('mardigras.json?t='+Date.now())]);
+  if(_gen!==wireGen) return;
+  if(j){ tickerOk=true;
     const wx=j.wx||j.alerts||[];
-    wx.forEach(a=>{ const t=itemText(a); if(t){ alertItems.push('⚠ '+escW(t)); if(/warning/i.test(t)) severe=true; } });
-    if(wx.length){ alertHtml=wx.slice(0,3).map(a=>`<div class="al"><b>${escW(itemText(a))}</b></div>`).join(''); }
-    var tickerTraffic=(j.traffic||[]).map(itemText).filter(Boolean);
-    var tickerNews=(j.info||j.local||[]).map(itemText).filter(Boolean);
-  }catch(e){ var tickerTraffic=[], tickerNews=[]; }
-  try{
-    /* ALL SIX COAST COUNTIES, not the Gulfport point: a warning over
-       Jackson/Pearl River/Stone/George that misses one lat/lon used to
-       leave the rail saying "No active alerts". County codes verified
-       against api.weather.gov/zones/county (Dec 10, 2026): MSC039 George,
-       MSC045 Hancock, MSC047 Harrison, MSC059 Jackson, MSC109 Pearl
-       River, MSC131 Stone. */
-    const aj=await (await fetch('https://api.weather.gov/alerts/active?zone=MSC039,MSC045,MSC047,MSC059,MSC109,MSC131')).json();
-    if(_gen!==wireGen) return;
-    const _seen=new Set();
-    const feats=(aj.features||[]).filter(f=>{ const id=f.id||(f.properties||{}).id; if(!id||_seen.has(id)) return false; _seen.add(id); return true; })
-      .sort((a,b)=>(/Warning|Emergency/.test((b.properties||{}).event||'')?1:0)-(/Warning|Emergency/.test((a.properties||{}).event||'')?1:0));
-    severeAlerts=feats.filter(f=>/Warning|Emergency/.test((f.properties||{}).event||''));
-    severeMode=severeAlerts.length>0;
-    /* NWS answered, so it is authoritative — ticker wx is only a fallback */
-    severe=severeMode; alertHtml=''; alertItems.length=0;
-    if(feats.length){
-      alertHtml=feats.slice(0,3).map(f=>`<div class="al"><b>${escW(f.properties.event)}</b> — ${escW(f.properties.areaDesc||'')}</div>`).join('')
-        +(feats.length>3?`<div class="al"><b>+${feats.length-3} more</b> Coast alert${feats.length-3===1?'':'s'} in The Pulse</div>`:'');
-      alertItems.unshift(...feats.map(f=>'⚠ '+escW(f.properties.event)+': '+escW(f.properties.headline||f.properties.areaDesc||''))); }
-  }catch(e){}
+    if(!nwsOk){ /* ticker wx only speaks when NWS didn't */
+      wx.forEach(a=>{ const t=itemText(a); if(t){ alertItems.push('⚠ '+escW(t)); if(/warning/i.test(t)) severe=true; } });
+      if(wx.length){ alertHtml=wx.slice(0,3).map(a=>`<div class="al"><b>${escW(itemText(a))}</b></div>`).join(''); } }
+    tickerTraffic=(j.traffic||[]).map(itemText).filter(Boolean);
+    tickerNews=(j.info||j.local||[]).map(itemText).filter(Boolean);
+  }
   /* pools: incidents (traffic-data.json), events (events.json), news */
   const incPool=[], evPool=[], newsPool=[];
-  try{
-    const td=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/traffic-data.json?t='+Date.now())).json();
+  if(td){
     (td.alerts||[]).forEach(a=>{ const mt=`${a.title||''} ${a.detail||''} ${a.impact||''} ${a.lanes||''}`;
-      const lanes=(a.lanes||'').replace(/[\s ]+/g,' ').trim();
+      const lanes=(a.lanes||'').replace(/[\s ]+/g,' ').trim();
       /* FULL road condition on the Wire: title + lane status + the complete
          detail text. The old build aired title + impact only, so items read
          cut off mid-thought (Luke, Dec 9) — never drop detail/lanes again. */
       incPool.push({ city:matchCity(mt), html:'🚗 '+escW(a.title||'')+((lanes||a.impact)?' — '+escW(lanes||a.impact):'')+(a.detail?' — '+escW(a.detail):'') }); });
-  }catch(e){}
-  try{
-    const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
+  }
+  if(ej){
     const t0=new Date(); t0.setHours(0,0,0,0);
-    (Array.isArray(ej)?ej:[]).filter(e=>{ const d=new Date(e.date+'T12:00:00'); return !isNaN(d)&&d>=t0; })
+    (Array.isArray(ej)?ej:(ej&&ej.events)||[]).filter(e=>{ const d=new Date(e.date+'T12:00:00'); return !isNaN(d)&&d>=t0; })
       .filter(e=>!channelBlocked(e)).sort((x,y)=>x.date<y.date?-1:1).slice(0,12).forEach(e=>{ const d=new Date(e.date+'T12:00:00');
         evPool.push({ city:matchCity(`${e.title} ${e.location||''}`),
           html:'📅 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(e.title)+(e.location?' · '+escW(cleanLoc(e.location)):'') }); });
-  }catch(e){}
-  try{
-    const mj=await (await fetch('mardigras.json?t='+Date.now())).json();
+  }
+  if(mj){
     const mgT0=new Date(); mgT0.setHours(0,0,0,0);
     (mj.parades||[]).forEach(p=>{ const d=new Date(p.date+'T12:00:00');
       if(!isNaN(d)&&d>=mgT0) evPool.push({ city:matchCity(p.city+' '+p.name),
         html:'🎭 '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+escW(p.name)+' · '+escW(p.city) }); });
-  }catch(e){}
+  }
   (tickerTraffic||[]).forEach(t=>newsPool.push({ city:matchCity(t), html:'🚗 '+escW(t) }));
   /* top local headlines run as BREAKING at the front of the Coast block */
   const breakingItems=(tickerNews||[]).slice(0,2).map(t=>'🔴 <b>BREAKING</b> — '+escW(t));
@@ -6171,10 +6313,17 @@ async function loadWire(){
   const items=[...alertItems, ...breakingCrawlItems, ...blocks];
   if(items.length) crawlItems=items;
   if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
-  else { $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
+  else if(nwsOk||tickerOk){ $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
+  else { /* neither source answered: NEVER claim all-clear (Dec 12) */
+    $('alertlist').innerHTML='<span class="none" style="color:#f5b921">Alerts unavailable — retrying…</span>';
+    $('alertpanel').classList.remove('ok'); }
   $('crawl').classList.toggle('severe', severe);
   $('crawltagtext').textContent=severe?'WEATHER ALERT':(WIRE.tag||'THE PULSE');
   if(crawlItems.length) startCrawl();
+  /* last-good snapshot for the next boot's cache-first paint — only
+     when a real source answered, so an outage never poisons it */
+  if(nwsOk||tickerOk) cacheSet('pulse',{ items:crawlItems,
+    alertPaint:$('alertlist').innerHTML, alertOk:$('alertpanel').classList.contains('ok') });
 }
 let crawlAnim=null;
 let crawlX=0; /* survives rebuilds: loadWire() re-runs on every data
@@ -6221,7 +6370,12 @@ function startCrawl(){
     if(crawlHalf && crawlX<=-crawlHalf) crawlX+=crawlHalf;
     track.style.transform=`translateX(${crawlX}px)`; crawlAnim=requestAnimationFrame(step); })();
 }
-loadWireConfig().finally(()=>{ loadCities(); loadStocks(); loadSports(); loadLottery(); loadWire(); });
+/* BOOT PRIORITY (Dec 12): rail weather + Pulse/alerts start NOW;
+   wire.json config loads in parallel and re-paints the crawl when it
+   lands — it no longer gates the whole rail behind its fetch. */
+loadCities(); loadWire();
+loadWireConfig().then(()=>loadWire());
+loadStocks(); loadSports(); loadLottery();
 setInterval(()=>{ loadWireConfig().finally(()=>loadWire()); }, 120000);
 setInterval(loadCities, 600000);
 setInterval(loadStocks, 300000);
@@ -6492,19 +6646,33 @@ function renderCamPage(){
   const slice=[]; for(let i=0;i<per;i++) slice.push(camWall[(off+i*stride)%N]);
   grid.innerHTML=slice.map(c=>{
     const su=camStreamUrl(c);
-    return `<div class="camcell" data-mode="snap" data-cam="${camWall.indexOf(c)}"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="camCellError(this)">`+
+    return `<div class="camcell" data-mode="snap" data-cam="${camWall.indexOf(c)}"><img alt="" src="${c.image_url}&t=${Date.now()}" onerror="camCellError(this)" onload="camCellOk(this)">`+
     (su?`<video muted playsinline autoplay data-su="${su}"></video>`:'')+
-    `<div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">${su?'CONNECTING\u2026':'LIVE FEED'}</span></small></div></div>`;
+    `<div class="camoff">CAMERA OFFLINE</div>`+
+    `<div class="camlab">${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">${su?'CONNECTING\u2026':'SNAPSHOT'}</span></small></div></div>`;
   }).join('');
   if(!camWallActive) return;
   grid.querySelectorAll('.camcell').forEach(cell=>{
     const v=cell.querySelector('video'); if(!v) return;
-    const badge=cell.querySelector('.cammode'); let live=false;
-    const fail=()=>{ if(live) return; cell.dataset.mode='snap'; if(badge) badge.textContent='LIVE FEED';
+    const badge=cell.querySelector('.cammode'); let live=false, dead=false;
+    const fail=()=>{ if(dead) return; dead=true; live=false;
+      /* fall back to the snapshot still; if that has also failed the
+         cell reads CAMERA OFFLINE, never black-forever (Dec 12) */
+      cell.dataset.mode=cell.dataset.snapok==='0'?'off':'snap';
+      if(badge) badge.textContent=cell.dataset.mode==='off'?'CAMERA OFFLINE':'SNAPSHOT';
       const h=v._hls; if(h){ try{ h.destroy(); }catch(e){} camHlsList=camHlsList.filter(x=>x!==h); v._hls=null; }
       try{ v.pause(); v.remove(); }catch(e){} };
     const to=setTimeout(fail, 7000);
-    v.addEventListener('playing', ()=>{ live=true; clearTimeout(to); cell.dataset.mode='live'; if(badge) badge.textContent='\u25CF LIVE VIDEO'; }, { once:true });
+    v.addEventListener('playing', ()=>{ if(dead) return; live=true; clearTimeout(to);
+      cell.dataset.mode='live'; if(badge) badge.textContent='\u25CF LIVE VIDEO';
+      /* stall watch: a stream that stops advancing is not live —
+         drop to snapshot/offline instead of a frozen/black cell
+         still labeled live (or connecting) */
+      let lastT=v.currentTime, stalls=0;
+      const sw=setInterval(()=>{ if(dead||!v.isConnected){ clearInterval(sw); return; }
+        if(v.currentTime>lastT+0.1){ lastT=v.currentTime; stalls=0; }
+        else if(++stalls>=3){ clearInterval(sw); fail(); } }, 2500);
+    }, { once:true });
     if(window.Hls && Hls.isSupported()){
       const h=new Hls({ maxBufferLength:8, liveSyncDurationCount:2, fragLoadingMaxRetry:1, manifestLoadingMaxRetry:1 });
       v._hls=h; camHlsList.push(h); h.loadSource(v.dataset.su); h.attachMedia(v);
@@ -6516,20 +6684,28 @@ function renderCamPage(){
   });
   camSnapTimer=setInterval(()=>{ if(!camWallActive) return;
     grid.querySelectorAll('.camcell[data-mode="snap"] img').forEach(img=>{ const u=img.src.replace(/&t=\d+$/,'')+'&t='+Date.now();
-      const pre=new Image(); pre.onload=()=>{ img.src=u; }; pre.onerror=()=>camCellError(img); pre.src=u; });
+      const pre=new Image(); pre.onload=()=>{ img.src=u; const cell=img.parentElement; if(cell){ cell.dataset.snapok='1'; if(cell.dataset.mode==='off'){ cell.dataset.mode='snap'; const b=cell.querySelector('.cammode'); if(b) b.textContent='SNAPSHOT'; } } }; pre.onerror=()=>camCellError(img); pre.src=u; });
   }, 2500);
 }
+function camCellOk(img){ const cell=img.parentElement; if(!cell) return;
+  cell.dataset.snapok='1';
+  if(cell.dataset.mode==='off'){ cell.dataset.mode='snap';
+    const b=cell.querySelector('.cammode'); if(b) b.textContent='SNAPSHOT'; } }
 function camCellError(img){
   const cell=img.parentElement; if(!cell || !camWall.length) return;
+  cell.dataset.snapok='0';
   const tries=(+cell.dataset.tries||0)+1; cell.dataset.tries=String(tries);
-  if(tries>10) return;
+  if(tries>10){ /* Dec 12: honest offline slate, not a black cell */
+    if(cell.dataset.mode!=='live'){ cell.dataset.mode='off';
+      const b=cell.querySelector('.cammode'); if(b) b.textContent='CAMERA OFFLINE'; }
+    return; }
   const shown=new Set([...document.querySelectorAll('#camgrid .camcell')].map(x=>+x.dataset.cam));
   let i=(+cell.dataset.cam||0);
   for(let k=0;k<camWall.length;k++){ i=(i+1)%camWall.length; if(!shown.has(i)) break; }
   const c=camWall[i]; cell.dataset.cam=String(i); cell.dataset.mode='snap';
   const v=cell.querySelector('video'); if(v) v.remove();
   const lab=cell.querySelector('.camlab');
-  if(lab) lab.innerHTML=`${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">LIVE FEED</span></small>`;
+  if(lab) lab.innerHTML=`${camEsc(c.label||'')}<small>${camEsc(c.city||'')} \u00B7 MDOT \u00B7 <span class="cammode">SNAPSHOT</span></small>`;
   img.src=c.image_url+'&t='+Date.now();
 }
 function camsEnter(){ camWallActive=true; camWallOffset=camCursorGet(); renderCamPage(); camCursorSet(camWallOffset+6); }
@@ -7305,14 +7481,13 @@ async function loadFishing(){
       (lastWindMph!=null?`<div class="mrrow"><span>Wind (Gulfport)</span><span>${Math.round(lastWindMph)} mph</span></div>`:'');
   }catch(e){}
   try{
-    const t=new Date(), p=n=>String(n).padStart(2,'0');
-    const b=`${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}`, e2=new Date(t.getTime()+864e5), e=`${e2.getFullYear()}${p(e2.getMonth()+1)}${p(e2.getDate())}`;
+    const [b,e]=noaaDates(0,1); /* Central calendar dates */
     const u=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GulfXTV&begin_date=${b}&end_date=${e}&datum=MLLW&station=8745557&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
     const j=await (await fetch(u)).json(); let rows='';
     const _now=new Date();
-    (j.predictions||[]).map(pr=>({pr, d:new Date(pr.t.replace(' ','T'))})).filter(o=>o.d>_now).slice(0,5)
-      .forEach(({pr,d})=>{ const day=d.toDateString()===_now.toDateString()?'Today':d.toLocaleDateString('en-US',{weekday:'short'});
-      rows+=`<div class="mrrow"><span>${pr.type==='H'?'High tide':'Low tide'} · ${day}</span><span>${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} · ${parseFloat(pr.v).toFixed(1)} ft</span></div>`; });
+    (j.predictions||[]).map(pr=>({pr, d:ctWallIso(pr.t)})).filter(o=>o.d>_now).slice(0,5)
+      .forEach(({pr,d})=>{ const day=ctDateStr(d)===ctDateStr(_now)?'Today':d.toLocaleDateString('en-US',{weekday:'short',timeZone:CT_TZ});
+      rows+=`<div class="mrrow"><span>${pr.type==='H'?'High tide':'Low tide'} · ${day}</span><span>${ctFmt(d)} · ${parseFloat(pr.v).toFixed(1)} ft</span></div>`; });
     if(rows){ $('fishtides').innerHTML=rows; fishingAt=Date.now(); }
   }catch(e){}
 }
@@ -7358,7 +7533,7 @@ async function loadHappenings(){
   try{ const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
     const t=new Date(), p=n=>String(n).padStart(2,'0');
     const todayIso=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
-    evs=eventPick((Array.isArray(ej)?ej:[]).filter(eventUseful).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
+    evs=eventPick((Array.isArray(ej)?ej:(ej&&ej.events)||[]).filter(eventUseful).sort(eventSort),7); }catch(e){} /* finished events drop, so Friday actually reaches the board */
   /* cards are built as a pool, then split across two crossfading
      pages with breathing room (Luke, Dec 9): events spread over
      both pages; the cruise card is spliced mid-pool and the lights
@@ -7787,9 +7962,16 @@ function initTrMap(){
     trMap.on('resize', positionTrPops);
   });
 }
-function liveTrains(){ return ((trData&&trData.trains)||[]).filter(t=>t.live && t.live.lat!=null && t.live.lon!=null); }
+function trainDone(t){ return !!(t&&t.live&&/complete/i.test(t.live.state||'')); }
+/* Dec 12: a COMPLETED train (or a GPS fix outside the Coast corridor,
+   e.g. plotted in the Gulf) gets NO marker/pop-up — the board card
+   still shows it as arrived. Popup, panel and map now agree. */
+function liveTrains(){ return ((trData&&trData.trains)||[]).filter(t=>t.live && !trainDone(t)
+  && t.live.lat!=null && t.live.lon!=null
+  && t.live.lat>=29.9 && t.live.lat<=30.9 && t.live.lon>=-90.3 && t.live.lon<=-87.7); }
 function trainStateText(t){
   const L=t.live;
+  if(trainDone(t)) return `\u{1F686} Train ${t.num} \u2014 COMPLETED`;
   if(L.stoppedAt) return `\u{1F686} Train ${t.num} \u2014 STOPPED \u2014 ${String(L.stoppedAt).toUpperCase()}`;
   if(L.speed!=null && L.speed<1) return `\u{1F686} Train ${t.num} \u2014 STOPPED`;
   if(L.speed!=null) return `\u{1F686} Train ${t.num} \u2014 MOVING \u2014 ${Math.round(L.speed)} MPH`;
@@ -7798,11 +7980,12 @@ function trainStateText(t){
 function nextDepartureText(){
   if(!trData || !trData.trains) return 'Schedule loading…';
   const now=new Date(); let best=null;
+  const _cp=ctParts(now);
   for(const t of trData.trains){
     for(const s of (t.stops||[])){
       const m=String(s.time).match(/(\d+):(\d+)\s*(AM|PM)/i); if(!m) continue;
       let h=+m[1]%12; if(/PM/i.test(m[3])) h+=12;
-      const d=new Date(now); d.setHours(h, +m[2], 0, 0);
+      const d=ctWall(+_cp.year,+_cp.month,+_cp.day,h,+m[2]); /* timetable is Central */
       if(d>now && (!best || d<best.d)) best={ d, t, s };
     }
   }
@@ -7845,8 +8028,12 @@ function updateTrainMarkers(){
    a field the feed didn't report is simply left off the card. */
 function trPopHTML(t){
   const L=t.live;
-  const lt=lateText(L.lateMin);
+  const lt=trainDone(t)?'COMPLETED':lateText(L.lateMin);
   let lines='';
+  if(trainDone(t)){ /* align with the board card: arrived, no next stop / not-moving */
+    lines+=`<div class="tp-line">🏁 Arrived <b>${escW(L.dest?L.dest.name:t.to)}</b>${L.dest?` — ${escW(L.dest.eta)}`:''}</div>`;
+    return { html:`<div class="tp-head"><span class="tp-num">🚆 TRAIN ${escW(t.num)}</span><span class="tp-pill">${lt}</span></div><div class="tp-sub" style="margin-top:2px">${escW(t.from)} → ${escW(t.to)}</div>${lines}`, late:false };
+  }
   if(L.stoppedAt) lines+=`<div class="tp-line">🚉 Stopped at <b>${escW(L.stoppedAt)}</b></div>`;
   else if(L.lastDep){
     const dl=(L.lastDep.lateMin!=null && Math.abs(L.lastDep.lateMin)>=2)
@@ -8639,7 +8826,7 @@ function renderFlights(data){
   const raw=data.airports;
   { const el=$('flasof'); if(el) el.textContent='FAA as of '+new Date(data.updated).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT. '; }
   FL_LIST=raw.slice().sort((a,b)=>((FL_ORDER[a.code]??9)-(FL_ORDER[b.code]??9)));
-  const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
+  const pages=flPages();
   if(flPageIdx>=pages) flPageIdx=0;
   /* Luke, Dec 10: a 5-min data refresh landing mid-scene must not
      repaint and restart the flap in front of the viewer — while
@@ -8657,6 +8844,12 @@ function renderFlights(data){
    paint runs the split-flap spell-out on code / status / details
    (the city name is exempt — it must never read as misspelled). */
 let FL_LIST=[], flPageIdx=0, flPageTimer=null; const FL_PAGE_SIZE=5;
+/* balanced pages (Dec 12): 6 airports page 3+3, 8 page 4+4 — page 2
+   is never nearly empty the way fixed 5-per-page slicing left it */
+function flPages(){ return Math.max(1,Math.ceil(FL_LIST.length/FL_PAGE_SIZE)); }
+function flSlice(p){ const pages=flPages(), base=Math.floor(FL_LIST.length/pages), extra=FL_LIST.length%pages;
+  let at=0; for(let k=0;k<p;k++) at+=base+(k<extra?1:0);
+  return FL_LIST.slice(at, at+base+(p<extra?1:0)); }
 let flFlapTimers=[], gptFlapTimers=[]; /* separate pools: gptLeave used to kill the flights flap milliseconds after it started, leaving page 1 scrambled gibberish for its whole 9s */
 function clearFlapTimers(){ flFlapTimers.forEach(t=>clearInterval(t)); flFlapTimers=[]; }
 const FLAP_GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -8664,54 +8857,53 @@ function flapify(el, text, rowIdx, pool){
   if(!el) return;
   const final=String(text||'');
   const chars=final.split('').filter(c=>c!==' ');
-  /* first frame is already scrambled — never flash the final text
-     before the first 90ms tick (Luke, Dec 10: see the flip) */
+  /* Dec 12 (Luke: mid-flip gibberish): tiles stay BLANK while they
+     flip and each letter appears only when it locks, left-to-right,
+     whole board settled in ~1s. No random glyphs ever air. */
   el.innerHTML=final.split('').map((c,i)=> c===' '
     ? '<span class="flch-sp">&nbsp;</span>'
-    : `<span class="flch flip" style="--d:${(rowIdx||0)*4+i}">${FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]}</span>`).join('');
+    : `<span class="flch flip" style="--d:${(rowIdx||0)*3+i}">&nbsp;</span>`).join('');
   const spans=el.querySelectorAll('.flch');
   if(!spans.length) return;
-  /* slow flap (Luke, Dec 10): glyphs cycle at 90ms ticks and lock
-     late in each tile's 1.1s flip; rows start 360ms apart to match
-     the CSS --d stagger (row*4 tiles x 90ms). Last tile (row 5)
-     locks ~2.6s after paint. */
-  const t0=Date.now()+(rowIdx||0)*360;
+  const t0=Date.now()+(rowIdx||0)*110;
   const iv=setInterval(()=>{
     const elap=Date.now()-t0; let all=true;
-    spans.forEach((sp,i)=>{ const lock=i*90+1000;
+    spans.forEach((sp,i)=>{ const lock=i*45+320;
       if(elap>=lock){ if(sp.textContent!==chars[i]) sp.textContent=chars[i]; }
-      else { all=false; sp.textContent=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } });
-    if(all){ clearInterval(iv); }
-  },90);
+      else all=false; });
+    if(all) clearInterval(iv);
+  },45);
   (pool||flFlapTimers).push(iv);
 }
 function flapifyPlain(el, text, rowIdx, step, pool){
   if(!el) return;
   const final=String(text||'');
-  /* slow flap (Luke, Dec 10): letters lock left-to-right over
-     ~1.6s starting 500ms in, rows 300ms apart, glyphs cycling at
-     90ms ticks. Long delay-reason text scales its step down so
-     even a 60-char line settles by ~3.3s on the last row. */
-  let stp=step||85; const base=500;
-  if(final.length>1) stp=Math.min(stp, Math.max(14, 1600/(final.length-1)));
-  el.textContent=final.split('').map(c=>c===' '?' ':FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]).join('');
-  const t0=Date.now()+(rowIdx||0)*300;
+  /* Dec 12: letters are INVISIBLE until they lock (visibility:hidden
+     spans hold the exact final layout, so nothing reflows and no
+     scrambled glyph ever reads as a misspelled word). Settles ~1s. */
+  let stp=step||40; const base=140;
+  if(final.length>1) stp=Math.min(stp, Math.max(8, 700/(final.length-1)));
+  el.innerHTML=final.split('').map(c=> c===' ' ? ' '
+    : `<span style="visibility:hidden">${escW(c)}</span>`).join('');
+  const spans=el.querySelectorAll('span');
+  if(!spans.length){ el.textContent=final; return; }
+  /* span index != char index (spaces have no span): map lock times
+     by walking chars once */
+  const locks=[]; { let si=0;
+    for(let i=0;i<final.length;i++) if(final[i]!==' ') locks[si++]=i*stp+base; }
+  const t0=Date.now()+(rowIdx||0)*110;
   const iv=setInterval(()=>{
-    const elap=Date.now()-t0; let all=true; let out='';
-    for(let i=0;i<final.length;i++){
-      if(final[i]===' '){ out+=' '; continue; }
-      if(elap>=i*stp+base) out+=final[i];
-      else { all=false; out+=FLAP_GLYPHS[Math.floor(Math.random()*FLAP_GLYPHS.length)]; } }
-    el.textContent=out;
+    const elap=Date.now()-t0; let all=true;
+    spans.forEach((sp,i)=>{ if(elap>=locks[i]) sp.style.visibility='visible'; else all=false; });
     if(all){ clearInterval(iv); el.textContent=final; }
-  },90);
+  },45);
   (pool||flFlapTimers).push(iv);
 }
 function paintFlights(){
   const list=FL_LIST; if(!list.length) return;
-  const pages=Math.max(1, Math.ceil(list.length/FL_PAGE_SIZE));
+  const pages=flPages();
   if(flPageIdx>=pages) flPageIdx=0;
-  const slice=list.slice(flPageIdx*FL_PAGE_SIZE, flPageIdx*FL_PAGE_SIZE+FL_PAGE_SIZE);
+  const slice=flSlice(flPageIdx);
   const paint=()=>{
     clearFlapTimers();
     $('flrows').innerHTML=slice.map((a,i)=>{ const st=flLevel(a);
@@ -8760,7 +8952,7 @@ function paintFlights(){
   paint();
 }
 function flFlip(){
-  const pages=Math.max(1, Math.ceil(FL_LIST.length/FL_PAGE_SIZE));
+  const pages=flPages();
   if(pages<=1 || flPageIdx>=pages-1) return; /* never wrap mid-visit: a page-1 repaint at scene end cut the flap off (Luke, Dec 10) */
   flPageIdx++;
   paintFlights();
@@ -8979,6 +9171,8 @@ function pdEnter(k){
   pdHoldMs=c.d*1000+600;
   const bail=()=>{ holdUntil=Date.now(); }; /* broken/slow clip: leave this visit, retry next rotation — one Pages hiccup must not ban the scene until OBS reloads */
   v.onerror=bail;
+  v.classList.remove('playing'); /* slate shows until frames play */
+  v.onplaying=()=>v.classList.add('playing');
   if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
   try{ v.currentTime=0; }catch(e){}
   v.muted=(k!=='coast'); if(k==='coast') v.volume=0.85;
@@ -9047,7 +9241,7 @@ function radarLoop(imgId, bbox, W, H, opts){
      nothing at all — otherwise a slow MRMS build (big CONUS frames)
      trips the 12s fallback check and n0q frames race the MRMS
      stack for the scene (seen live Dec 9 on the national scene). */
-  let mrmsOK=0, installedAt=0;
+  let mrmsOK=0, installedAt=0, buildGen=0, newestInstalled=0;
   /* ANIMATION STACK — every frame is a PRELOADED <img> element that
      joins the scene only after it has fully loaded; the player then
      does nothing but toggle opacity between loaded elements, and
@@ -9060,11 +9254,17 @@ function radarLoop(imgId, bbox, W, H, opts){
      Dec 9). With the stack, a swap onto an unloaded image is
      impossible by construction, and no load event can ever be
      "missed" — the elements are already there. */
-  function install(list){
+  function install(list, gen){
     /* list: [{t, img}] — keep the playhead on the frame nearest the
        one already on screen, so a 5-min rebuild never restarts the
-       loop mid-play. */
+       loop mid-play. Dec 12: a SLOW older build must never install
+       over a newer one (stamps visibly went backwards to 37-60 min
+       old) — stale generations and older newest-frames are dropped. */
     if(!list.length) return;
+    if(gen!=null && gen!==buildGen) return;
+    const _newest=Math.max(...list.map(o=>o.t));
+    if(_newest>1e12 && newestInstalled>1e12 && _newest<newestInstalled) return;
+    if(_newest>1e12) newestInstalled=Math.max(newestInstalled,_newest);
     const sorted=list.slice().sort((a,b)=>a.t-b.t);
     stack.forEach(o=>{ if(o.img.parentNode) o.img.parentNode.removeChild(o.img); });
     stack=sorted; frameTimes=stack.map(o=>o.t);
@@ -9085,7 +9285,10 @@ function radarLoop(imgId, bbox, W, H, opts){
   function paintTime(){
     const chip=opts.chip?$(opts.chip):null; if(!chip) return;
     const t=frameTimes[idx];
-    chip.textContent=(t&&t>1e12)?('RADAR '+new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'):'RADAR — LAST HOUR';
+    if(t&&t>1e12){ const ageMin=Math.max(0,Math.round((Date.now()-t)/60000));
+      chip.textContent='RADAR '+new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'
+        +(ageMin>=2?' • '+ageMin+' MIN AGO':' • LIVE'); }
+    else chip.textContent='RADAR — LAST HOUR';
   }
   function showFrame(i){
     if(!stack.length) return;
@@ -9097,7 +9300,7 @@ function radarLoop(imgId, bbox, W, H, opts){
     reset:()=>{ dwellLeft=0; showFrame(0); },
     ok:()=>{ if(stack.length<3) return false;
       const newest=frameTimes[frameTimes.length-1];
-      return (newest&&newest>1e12) ? (Date.now()-newest<2*36e5) : (Date.now()-installedAt<2*36e5); }
+      return (newest&&newest>1e12) ? (Date.now()-newest<60*60000) : (Date.now()-installedAt<60*60000); /* Dec 12: a >1h-old newest frame gates the scene out instead of airing as 'live' */ }
   };
   function sampleDry(){
     if(!opts.dryChip) return;
@@ -9125,25 +9328,35 @@ function radarLoop(imgId, bbox, W, H, opts){
     setTimeout(()=>{ if(stack.length<3 && loaded.length && !mrmsOK) install(loaded); }, 9000);
   }
   function build(){
-    const base=new Date(Date.now()-12*60000); base.setUTCSeconds(0,0);
+    const gen=++buildGen;
+    /* Dec 12: base was now-12min, so the NEWEST frame aired ~12-14 min
+       old and the loop opened ~50 min back. MRMS lcref frames are
+       typically in the IEM archive by ~4-6 min (probed Dec 12: -4min
+       frame present, -2min still an XML exception); a not-yet-ready
+       newest frame simply errors out of the atomic install and the
+       next frame becomes newest — self-healing, never fake-fresh. */
+    const base=new Date(Date.now()-6*60000); base.setUTCSeconds(0,0);
     base.setUTCMinutes(base.getUTCMinutes()-(base.getUTCMinutes()%opts.step));
     if(!stack.length){ curT=base.getTime();
       if(!el.getAttribute('src')) el.src=mrmsURL(bbox, base, W, H); }
     const loaded=[]; let settled=0, installed=false, installedCount=0; const t0=Date.now();
-    const finish=()=>{ if(installed || loaded.length<3) return; installed=true; installedCount=loaded.length; install(loaded); };
+    const finish=()=>{ if(installed || loaded.length<3) return; installed=true; installedCount=loaded.length; install(loaded,gen); };
     for(let k=opts.n-1;k>=0;k--){ const t=new Date(base.getTime()-k*opts.step*60000); const im=new Image();
       im.onload=()=>{ loaded.push({ t:t.getTime(), img:im }); settled++; mrmsOK++;
         if(opts.atomic){ if(!installed){ if(settled>=opts.n || Date.now()-t0>12000) finish(); }
-          else if(loaded.length>installedCount){ installedCount=loaded.length; install(loaded); } }
-        else if(loaded.length>=3) install(loaded); };
+          else if(loaded.length>installedCount){ installedCount=loaded.length; install(loaded,gen); } }
+        else if(loaded.length>=3) install(loaded,gen); };
       im.onerror=()=>{ if(im.crossOrigin){ im.crossOrigin=null; im.src=mrmsURL(bbox, t, W, H); return; }
         settled++; if(opts.atomic && (settled>=opts.n || Date.now()-t0>12000)) finish(); };
       im.crossOrigin='anonymous';
+      try{ im.fetchPriority='low'; }catch(e){} /* rail/Pulse first at boot */
       im.src=mrmsURL(bbox, t, W, H); }
     if(opts.atomic){ setTimeout(finish, 15000); setTimeout(finish, 30000); }
     setTimeout(()=>{ if(stack.length<3) useFallback(); }, 12000);
   }
-  build(); setInterval(build, 300000);
+  /* boot stagger (Dec 12): 70 radar frames no longer fight the rail
+     weather/Pulse/alerts for the first seconds of bandwidth */
+  setTimeout(build, opts.bootDelay||0); setInterval(build, 300000);
 }
 /* LOCAL radar (Luke, Dec 9): the old loop stepped 4 min x 10 frames,
    so precip teleported between frames and the loop looked jumpy.
@@ -9153,7 +9366,7 @@ function radarLoop(imgId, bbox, W, H, opts){
    frame-set install, and a short dwell on the newest frame before
    the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
 radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime' });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime', bootDelay:6000 });
 /* NATIONAL radar (Luke, Dec 9): same MRMS stack, same treatment as
    the local fix — 2 min x 20 frames, atomic preload, 420ms steps
    with 300ms crossfades and a dwell on the newest frame. The old
@@ -9163,7 +9376,7 @@ radarLoop('radarimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
    big CONUS frames were still loading, racing NEXRAD n0q requests
    against the MRMS stack. */
 radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime' });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime', bootDelay:18000 });
 /* RADAR LOOP scene (Luke, Dec 12, 2026): last 60 min, 30 frames x
    2 min (MRMS native cadence) at 620ms/frame with the same 300ms
    crossfades + atomic preload as scene-radar — one full pass in
@@ -9173,7 +9386,7 @@ radarLoop('natimg', '-117.5,19.4,-68.5,50.8', 1750, 1120,
    NEXRAD n0q fallback is inherited from radarLoop() unchanged. */
 radarLoop('radarloopimg', '-91.3928,28.8928,-86.7928,31.842', null, null,
   { n:30, step:2, ms:620, fade:300, dwell:4, atomic:true,
-    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time' });
+    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time', bootDelay:30000 });
 /* STATE BOUNDARIES + LABELS on both radar scenes (Luke, Dec 10):
    bright white state lines + abbreviations drawn from the static
    us-states.json (Natural Earth-derived, coords rounded to 3dp),
@@ -11137,7 +11350,7 @@ async function loadWeekend(){
   let eventsRendered=false, weatherRendered=false;
   try{
     const ej=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/events.json?t='+Date.now())).json();
-    const evs=(Array.isArray(ej)?ej:[])
+    const evs=(Array.isArray(ej)?ej:(ej&&ej.events)||[])
       .filter(e=>e && e.date>=wk.friIso && e.date<=wk.sunIso && eventUseful(e))
       .sort(eventSort);
     if(evs.length){

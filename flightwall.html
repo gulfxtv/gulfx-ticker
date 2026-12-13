@@ -66,12 +66,12 @@
   @keyframes flip{0%{transform:translateY(-38%) scale(1.18);color:#f5b921}100%{transform:none}}
   .count .l{font-size:min(.8vw,1.45vh);font-weight:800;letter-spacing:.12em;white-space:nowrap;color:#8fa6bd;margin-top:.45vh}
   .count.in .n{color:#4ade80}.count.out .n{color:#7dd3fc}.count.gnd .n{color:#f5b921}
-  .nearest{font-size:min(1vw,1.8vh);font-weight:600;color:#cfe4fb;white-space:nowrap;overflow:hidden}
+  .nearest{font-size:min(1vw,1.8vh);font-weight:600;color:#cfe4fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nearest b{color:#fff;font-size:1.12em;letter-spacing:.04em}
   .nearest .lab{color:#f5b921;font-weight:800;letter-spacing:.12em;font-size:.85em;margin-right:.5em}
   .nearest .dim{color:#8fa6bd}
   .wx{display:flex;align-items:center;gap:.7vw;font-size:min(1.08vw,1.95vh);
-    font-weight:700;color:#cfe4fb;white-space:nowrap;overflow:hidden;
+    font-weight:700;color:#cfe4fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     border-top:1px solid rgba(125,180,240,.22);padding-top:.8vh}
   .cat{border-radius:6px;padding:.12em .5em;font-weight:800;letter-spacing:.08em;flex:0 0 auto}
   .cat.VFR{background:rgba(22,101,52,.55);color:#4ade80}
@@ -84,9 +84,39 @@
     font-size:min(.95vw,1.7vh);color:#8fa6bd;white-space:nowrap;overflow:hidden}
   footer b{color:#fff;letter-spacing:.22em}
   footer .gold{color:#f5b921;font-weight:700}
+  /* loading slate: static HTML, painted before tiles/data so a cold
+     scene switch never shows a blank wall */
+  #loadslate{position:fixed;inset:0;z-index:9;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:12px;padding:40px;box-sizing:border-box;
+    background:radial-gradient(120% 140% at 50% 0%,#0a2140 0%,#04101f 58%,#020a16 100%);
+    transition:opacity .45s ease}
+  #loadslate.hide{opacity:0;pointer-events:none}
+  #loadslate .skick{font-size:20px;font-weight:800;letter-spacing:5px;color:#f5b921}
+  #loadslate .stitle{font-size:min(72px,9vw);font-weight:800;line-height:1;letter-spacing:.04em}
+  #loadslate .sairports{font-size:min(25px,3.4vw);font-weight:700;color:#cfe4fb;
+    line-height:1.5;max-width:1100px}
+  #loadslate .sairports b{color:#f5b921}
+  #loadslate .sload{margin-top:14px;font-size:21px;font-weight:800;
+    letter-spacing:3px;color:#f5b921}
+  #loadslate .sbar{width:min(420px,70%);height:8px;border-radius:5px;
+    background:rgba(125,180,240,.25);overflow:hidden}
+  #loadslate .sbar i{display:block;height:100%;width:38%;border-radius:5px;
+    background:#f5b921;animation:slateslide 1.15s ease-in-out infinite alternate}
+  @keyframes slateslide{from{transform:translateX(-40%)}to{transform:translateX(205%)}}
 </style>
 </head>
 <body>
+<div id="loadslate" role="status" aria-label="Loading flight wall">
+  <div class="skick">COAST BEACON</div>
+  <div class="stitle">COAST FLIGHT WALL</div>
+  <div class="sairports"><b>GPT</b> Gulfport&ndash;Biloxi &bull; <b>MSY</b> New Orleans &bull;
+    <b>PNS</b> Pensacola &bull; <b>MOB</b> Mobile<br>
+    <b>VPS</b> Destin&ndash;Fort Walton &bull; <b>ECP</b> Panama City Beach &bull;
+    <b>BTR</b> Baton Rouge &bull; <b>JAN</b> Jackson</div>
+  <div class="sload">LOADING LIVE TRAFFIC&hellip;</div>
+  <div class="sbar"><i></i></div>
+</div>
 <header>
   <div id="brand">
     <div>
@@ -177,9 +207,14 @@ function runwaySVG(code){
        '" stroke="#f5b921" stroke-width="1.1" stroke-dasharray="4 3"/>';
     [[p1,rw[0]],[p2,rw[3]]].forEach(([p,lab])=>{
       const dx=p[0]*sc,dy=p[1]*sc,len=Math.hypot(dx,dy)||1;
-      const lx=cx+dx+dx/len*7, ly=cy+dy+dy/len*7+3;
+      /* clamped inside the box + dark halo: parallel-runway labels
+         (KBTR/KJAN in audit) overlapped lines and each other */
+      const lx=Math.max(11,Math.min(W-11,cx+dx+dx/len*9));
+      const ly=Math.max(10,Math.min(H-3,cy+dy+dy/len*9+3));
       s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+
-         '" fill="#cfe4fb" font-size="9.5" font-weight="700" text-anchor="middle">'+esc(lab)+'</text>';
+         '" fill="#cfe4fb" font-size="'+(lab.length>2?"8.5":"9.5")+
+         '" font-weight="700" text-anchor="middle"'+
+         ' stroke="#04101f" stroke-width="3" paint-order="stroke">'+esc(lab)+'</text>';
     });
   });
   return s+'</svg>';
@@ -224,7 +259,11 @@ async function poll(){
   try{ feed=await loadJSON("flightdeck.json"); }catch(e){ /* keep last; age labels it */ }
   try{ delayFeed=await loadJSON("flights.json"); }catch(e){ /* keep last; age labels it */ }
   render();
+  /* first settled poll (data or honest FEED DOWN tiles) ends the slate */
+  el("loadslate").classList.add("hide");
 }
+/* a hung fetch must not trap the slate: tiles label the state */
+setTimeout(()=>el("loadslate").classList.add("hide"),10000);
 function angDiff(x,y){ const d=Math.abs(x-y)%360; return d>180?360-d:d; }
 /* Same inference rules as flightdeck.html trafficRows(), counts unsliced.
    On-ground counts only aircraft on the field (within 3 nm), not every

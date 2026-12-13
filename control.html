@@ -397,7 +397,10 @@ let hold=false, previewSel=null, liveLabel='Rotation', pendingCmd=null;
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function autoLite(){return IS_IOS||Math.min(screen.width,screen.height)<=760||window.innerWidth<=760;}
 let LITE=(()=>{const v=localStorage.getItem('cb_lite');return v==null?autoLite():v==='1';})();
-let thumbsOn=(()=>{const v=localStorage.getItem('cb_thumbs');return v==null?!LITE:v==='1';})();
+/* thumbnails default OFF everywhere incl. desktop (Luke, Dec 12 2026:
+   heavy); only an explicitly stored '1' turns them on — the toggle
+   in Scenes stays reversible and lite mode still forces them off */
+let thumbsOn=(()=>{const v=localStorage.getItem('cb_thumbs');return v==='1';})();
 let pvwLoaded=false,pgmLoaded=false,pvwWanted=false;
 function applyLiteUI(){
  document.body.classList.toggle('lite',LITE);
@@ -409,7 +412,7 @@ function applyLiteUI(){
 function toggleLite(){LITE=!LITE;localStorage.setItem('cb_lite',LITE?'1':'0');
  if(LITE){unloadThumbs();unloadLive();}
  else{loadLive();if(thumbsOn)lazyThumbs();}
- applyLiteUI();status(LITE?'Lite mode ON: one monitor at a time, static input tiles.':'Lite mode OFF: dual monitors + thumbnails.');}
+ applyLiteUI();status(LITE?'Lite mode ON: one monitor at a time, static input tiles.':'Lite mode OFF: dual monitors'+(thumbsOn?' + thumbnails.':'; thumbnails off (toggle in Scenes).'));}
 function loadPreview(){if(!previewSel)return;
  if(LITE)unloadLive();
  $('pvwframe').src=previewURL(previewSel);pvwLoaded=true;pvwWanted=true;

@@ -52,5 +52,5 @@ function renderWe(events){
 }
 renderWe(WE_FALLBACK);
 fetch('events.json').then(function(r){if(!r.ok)throw 0;return r.json();})
-  .then(function(j){if(j&&j.length)renderWe(j);}).catch(function(){});
+  .then(function(j){var ev=Array.isArray(j)?j:(j&&j.events)||[];if(ev.length)renderWe(ev);}).catch(function(){});
 </script>
