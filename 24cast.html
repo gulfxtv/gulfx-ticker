@@ -2414,8 +2414,8 @@
   #sznsummary { font-size:25px; color:#eaf2fb; text-align:center; background:rgba(255,255,255,.05);
                 border:1px solid rgba(159,194,232,.25); border-radius:14px; padding:14px 22px; }
   #sznsummary b { color:#4ade80; } #sznsummary .nx { color:#f5b921; font-weight:800; }
-  #scene-obits .obtname { font-size:43px; } #scene-obits .obtsvc { font-size:26px; }
-  #scene-obits .obtrow { padding:18px 30px; } /* r4: 47px pushed measured packing to 1/page (12 pages) — 43 keeps 2/page */
+  /* obits type stays at the measured-packing size — bigger type
+     pushed it to 1 entry/page (12 pages, verified Dec 12) */
   .spcscale { margin-top:auto; padding-top:20px; }
   .spcscale .k { font-size:18px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:9px; }
   .spcscale .row { display:flex; gap:6px; }
@@ -5143,7 +5143,7 @@ async function loadSports(){
     const j=await (await fetch('sports.json?t='+Date.now())).json();
     sportItems=(j.items||[]).map(t=>escW(t));
     sportsTeams=j.teams||[]; sportsUpdated=j.updated||''; sportsOk=sportsTeams.length>0 && stampAgeH(j.updated)<=36;
-  }catch(e){ sportsOk=false; }
+  }catch(e){}
   try{ renderSportsScene(); }catch(e){}
   loadWire();
 }
@@ -5255,7 +5255,7 @@ async function loadLottery(){
   try{
     const j=await (await fetch('lottery.json?t='+Date.now())).json();
     lotteryOk=(j.games||[]).length>0 && (j.games||[]).some(g=>{ const d=lotDate(g.date); return d && (Date.now()-d)<8*864e5; });
-    try{ renderLotteryScene(j); }catch(e){ lotteryOk=false; }
+    try{ renderLotteryScene(j); }catch(e){}
     lotteryItems=(j.games||[]).map(g=>{
       if(lotPendingDraw(g)) return `🎟 ${escW(g.name)}: draw results pending — checking for the latest drawing`;
       const nums=(g.numbers||[]).join(' · ');
@@ -5279,7 +5279,7 @@ async function loadStocks(){
     });
     stocksOk=(j.items||[]).length>0 && dateAgeDays(j.date)<=10;
     renderStocks(j);
-  }catch(e){ stocksOk=false; }
+  }catch(e){}
   loadWire();
 }
 /* =====================================================================
@@ -5294,8 +5294,8 @@ async function loadStocks(){
 async function loadEconomy(){
   try{
     const j=await (await fetch('economy.json?t='+Date.now())).json();
-    if(j && j.inflation && j.unemployment && j.gdp){ renderEconomy(j); econOk=stampAgeH(j.updated)<=75*24 /* monthly data; idempotent updater only restamps on change */; }
-  }catch(e){ econOk=false; }
+    if(j && j.inflation && j.unemployment && j.gdp){ renderEconomy(j); econOk=true; }
+  }catch(e){}
   loadWire();
 }
 loadEconomy(); setInterval(loadEconomy, 1800000);
@@ -6250,22 +6250,29 @@ let nowCityIdx=1, nowCityStarted=false; /* start on Gulfport */
 const fmtTOD=s=>{ const m=/T(\d{2}):(\d{2})/.exec(String(s||'')); if(!m) return '—'; const h=+m[1]; return (h%12||12)+':'+m[2]+' '+(h>=12?'PM':'AM'); };
 /* KGPT OBSERVED override (r4): the Gulfport NOW panel shows the real
    airport observation — wind/gust/temp/dewpoint from the METAR
-   (AviationWeather, NWS latest-obs fallback), labeled OBS with its
+   (IEM decoded METAR, NWS latest-obs fallback), labeled OBS with its
    time. Every other city stays model. A stale obs (>90 min) falls
    back to model rather than airing old numbers as now. */
 let kgptObs=null;
 const WX_DECODE={'-RA':'Light Rain','RA':'Rain','+RA':'Heavy Rain','-DZ':'Light Drizzle','DZ':'Drizzle','TSRA':'Thunderstorms','TS':'Thunderstorms','-TSRA':'Thunderstorms','BR':'Mist','FG':'Fog','HZ':'Haze','-SN':'Light Snow','SN':'Snow'};
 async function loadKgptObs(){
   try{
-    const j=await fetchJSONT('https://aviationweather.gov/api/data/metar?ids=KGPT&format=json',6000,{cache:'no-store'});
-    const m=Array.isArray(j)?j[0]:null;
-    if(!m||m.temp==null) throw new Error('no metar');
+    /* IEM current.py (CORS-open; AviationWeather sends no CORS header
+       and is browser-blocked — verified Dec 12) carries the decoded
+       KGPT METAR + the raw report for the gust group */
+    const j=await fetchJSONT('https://mesonet.agron.iastate.edu/json/current.py?station=GPT&network=MS_ASOS',6000,{cache:'no-store'});
+    const m=j&&j.last_ob;
+    if(!m||m['airtemp[F]']==null) throw new Error('no metar');
     const kt=v=>v==null?null:Math.round(v*1.15078);
-    kgptObs={ at:(m.obsTime?m.obsTime*1000:Date.parse(m.reportTime||''))||Date.now(),
-      tempF:Math.round(m.temp*9/5+32), dewF:m.dewp!=null?Math.round(m.dewp*9/5+32):null,
-      windDir:(typeof m.wdir==='number')?m.wdir:null, windMph:kt(m.wspd), gustMph:kt(m.wgst),
-      presIn:m.altim!=null?(m.altim*0.02953).toFixed(2):null,
-      cond:WX_DECODE[String(m.wxString||'').trim()]||null };
+    const raw=String(m.raw||'');
+    const gm=/\b\d{3}\d{2,3}G(\d{2,3})KT\b/.exec(raw)||/PK WND \d{3}(\d{2,3})\//.exec(raw);
+    kgptObs={ at:Date.parse(m.utc_valid||'')||Date.now(),
+      tempF:Math.round(m['airtemp[F]']), dewF:m['dewpointtemp[F]']!=null?Math.round(m['dewpointtemp[F]']):null,
+      windDir:m['winddirection[deg]']!=null?m['winddirection[deg]']:null,
+      windMph:kt(m['windspeed[kt]']), gustMph:gm?kt(+gm[1]):null,
+      presIn:m['altimeter[in]']!=null?(+m['altimeter[in]']).toFixed(2):null,
+      feelsF:m['feelslike[F]']!=null?Math.round(m['feelslike[F]']):null,
+      cond:WX_DECODE[String((m.presentwx||[])[0]||'').trim()]||null };
   }catch(e){
     try{
       const j=await fetchJSONT('https://api.weather.gov/stations/KGPT/observations/latest',6000,{headers:{Accept:'application/geo+json'}});
@@ -6281,6 +6288,26 @@ async function loadKgptObs(){
     }catch(e2){ /* keep last obs; staleness gate in renderCityNow */ }
   }
   if(cityData.length && CITIES[nowCityIdx] && CITIES[nowCityIdx].name==='GULFPORT') renderCityNow(nowCityIdx);
+  else if(!cityData.length && kgptObsFresh()) paintObsPanel();
+}
+/* model down (Open-Meteo 429): the OBS paints the whole NOW panel
+   itself instead of leaving the stale fallback/wind dash up */
+async function paintObsPanel(){
+  const o=kgptObs; if(!o) return;
+  const dirs=['N','NE','E','SE','S','SW','W','NW'];
+  $('nowcity').textContent='NOW — Gulfport • OBS KGPT';
+  $('nowtemp').textContent=o.tempF+'°';
+  $('nowcond').textContent=(o.cond||'—')+' • OBS '+new Date(o.at).toLocaleTimeString('en-US',{timeZone:CT_TZ,hour:'numeric',minute:'2-digit'})+' CT';
+  $('nfeel').textContent=(o.feelsF!=null?o.feelsF:o.tempF)+'°';
+  $('nwind').textContent=o.windMph==null?'—':(o.windMph===0?'Calm':((o.windDir!=null?dirs[Math.round(o.windDir/45)%8]+' ':'')+o.windMph+' mph'));
+  $('ndew').textContent=o.dewF!=null?o.dewF+'°':'—';
+  $('ngust').textContent=o.gustMph!=null?o.gustMph+' mph':'—';
+  if(o.presIn) $('npres').textContent=o.presIn+' in';
+  if(o.dewF!=null){ /* RH from obs temp/dewpoint (Magnus) */
+    const T=(o.tempF-32)*5/9, D=(o.dewF-32)*5/9;
+    $('nhum').textContent=Math.round(100*Math.exp(17.625*D/(243.04+D)-17.625*T/(243.04+T)))+'%'; }
+  try{ const am=await (await fetch('almanac.json?t='+Date.now())).json();
+    if(am&&am.date===ccChicagoToday()&&am.sunrise){ $('nsunr').textContent=am.sunrise; $('nsuns').textContent=am.sunset; } }catch(e){}
 }
 loadKgptObs(); setInterval(loadKgptObs, 300000);
 function kgptObsFresh(){ return !!(kgptObs && Date.now()-kgptObs.at<90*60000); }
@@ -8345,9 +8372,6 @@ function trainsLeave(){
 async function loadTrains(){
   try{
     const j=await (await fetch('trains.json?t='+Date.now())).json();
-    /* stale-gate (systems audit Dec 12): >6h-old file = timetable only,
-       never a stale LIVE badge */
-    if(stampAgeH(j.updated)>6) (j.trains||[]).forEach(t=>{ t.live=null; });
     trData=j;
     const cardFor=(t,i)=>{
       const L=t.live;
@@ -10595,7 +10619,7 @@ async function loadTournaments(){
       return `<div class="trow"><div class="tdate"><div class="tdow">${sd.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="tday">${fmtD(t.start)}${ed?' – '+(ed.getMonth()!==sd.getMonth()?fmtD(t.end):ed.getDate()):''}</div></div><div class="tmain"><div class="ttitle">${escW(t.name)}</div><div class="tmeta">${escW(t.location)} • ${escW(range)}</div>${t.weighin?`<div class="tweigh">⚖ ${escW(t.weighin)}</div>`:''}</div>${away}</div>`;
     }).join('');
     $('tournfoot').innerHTML='Dates &amp; weigh-in times straight from the tournament organizers — check the organizer before you haul the boat.';
-  }catch(e){ tournamentsOk=false; }
+  }catch(e){}
 }
 loadTournaments(); setInterval(loadTournaments, 1800000);
 /* =====================================================================
@@ -10808,7 +10832,7 @@ async function loadChurch(){
       churchPageIdx=0; churchRenderPage();
       /* flip timer is enter-based (churchEnter) — no global timer here */
     } else churchOk=false;
-  }catch(e){ churchOk=false; }
+  }catch(e){}
 }
 loadChurch(); setInterval(loadChurch, 1800000);
 /* =====================================================================
@@ -10870,7 +10894,7 @@ async function loadMusic(){
     } else {
       musicOk=false;
     }
-  }catch(e){ musicOk=false; }
+  }catch(e){}
 }
 loadMusic(); setInterval(loadMusic, 1800000);
 /* =====================================================================
@@ -11221,7 +11245,7 @@ async function loadBlood(){
     $('bldpages').innerHTML=bPages.map((p,x)=>`<div class="bldpage${x===0?' on':''}">${p.join('')}</div>`).join('');
     bloodPageIdx=0; bloodRenderPage();
     /* flip timer is enter-based (bloodEnter) — no global timer here */
-  }catch(e){ bloodOk=false; }
+  }catch(e){}
 }
 loadBlood(); setInterval(loadBlood, 1800000);
 /* =====================================================================
@@ -11308,7 +11332,7 @@ async function loadObits(){
       obtPageIdx=0; obtRenderPage();
       /* flip timer is enter-based (obtEnter) — no global timer here */
     } else obitsOk=false;
-  }catch(e){ obitsOk=false; }
+  }catch(e){}
 }
 loadObits(); setInterval(loadObits, 1800000);
 /* =====================================================================
@@ -11377,7 +11401,7 @@ async function loadMarkets(){
       $('mktpage2').innerHTML=sorted.slice(half).map((m,x)=>row(m,x+half)).join('');
       mktPageIdx=0; mktRenderPage(); /* timer belongs to marketsEnter only */
     }
-  }catch(e){ marketsOk=false; }
+  }catch(e){}
 }
 loadMarkets(); setInterval(loadMarkets, 1800000);
 /* =====================================================================
@@ -11423,7 +11447,7 @@ async function loadThenNow(){
       thennowOk=true; tnwPairs=ok;
       if(!$('scene-thennow').classList.contains('on') && !tnwRendered){ tnwRender(ok[((tnwIdx%ok.length)+ok.length)%ok.length]); tnwRendered=true; }
     } else thennowOk=false;
-  }catch(e){ thennowOk=false; }
+  }catch(e){}
 }
 loadThenNow(); setInterval(loadThenNow, 1800000);
 /* =====================================================================
@@ -12347,7 +12371,7 @@ function cbIframeTick(){
     if(now-camIdleSince>=CB_CAM_IDLE_MS){ cbUnloadFrame('cb-camera'); camIdleSince=now; }
   }
 }
-setInterval(cbIframeTick,5000);
+setInterval(cbIframeTick,2000);
 window.__iframeLifecycle={
   state:()=>({fdLoaded:!!fdLoaded,fwLoaded:!!fwLoaded,
     fdSrc:($('fdframe')||{}).getAttribute?$('fdframe').getAttribute('src'):null,

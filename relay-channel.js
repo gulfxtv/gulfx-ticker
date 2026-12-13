@@ -528,12 +528,51 @@
       return true;
     }
 
+    /* chunk reassembly (round 4): control splits >3900B envelopes
+       into kind:'chunk' {cid,i,n,data} slices of the JSON. Caps:
+       n<=32, total<=96KB, assemblies expire after 30s, max 4 open.
+       The reassembled envelope goes through handleEnvelope normally
+       (freshness/dedupe/validation all still apply). */
+    var chunkBuf = {};
+    function handleChunk(env) {
+      var cid = String(env.cid || '');
+      var i = Number(env.i), n = Number(env.n);
+      if (!/^[A-Za-z0-9-]{8,48}$/.test(cid) || !isFinite(i) || !isFinite(n) ||
+          n < 1 || n > 32 || i < 0 || i >= n ||
+          typeof env.data !== 'string' || env.data.length > 3400) {
+        stats.rejected++; return;
+      }
+      var t = now();
+      Object.keys(chunkBuf).forEach(function (k) {
+        if (t - chunkBuf[k].at > 30000) delete chunkBuf[k];
+      });
+      if (!chunkBuf[cid] && Object.keys(chunkBuf).length >= 4) {
+        stats.rejected++; return;
+      }
+      var buf = chunkBuf[cid] || (chunkBuf[cid] = { at: t, n: n, parts: {}, got: 0, bytes: 0 });
+      if (buf.n !== n) { delete chunkBuf[cid]; stats.rejected++; return; }
+      if (buf.parts[i] == null) {
+        buf.parts[i] = env.data; buf.got++; buf.bytes += env.data.length;
+        if (buf.bytes > 98304) { delete chunkBuf[cid]; stats.rejected++; return; }
+      }
+      if (buf.got < buf.n) return;
+      var full = '';
+      for (var j = 0; j < buf.n; j++) full += buf.parts[j];
+      delete chunkBuf[cid];
+      var inner;
+      try { inner = JSON.parse(full); } catch (e) { stats.rejected++; return; }
+      if (!inner || inner.kind === 'chunk') { stats.rejected++; return; }
+      stats.chunked = (stats.chunked || 0) + 1;
+      handleEnvelope(inner);
+    }
+
     function handleEnvelope(env) {
       stats.rx++;
       if (!env || env.v !== 1 || typeof env.kind !== 'string') { stats.rejected++; return; }
       if (!env.id || typeof env.id !== 'string' || env.id.length > 48) { stats.rejected++; return; }
       if (!fresh(env.at)) { stats.rejected++; return; }
       if (!rememberEnv(env.id)) { stats.deduped++; return; }
+      if (env.kind === 'chunk') { handleChunk(env); return; }
       var result = null;
       if (env.kind === 'cmd') {
         var cmd = validateCmd(env.cmd);

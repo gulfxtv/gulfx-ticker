@@ -88,7 +88,7 @@
     var lastLevel = null, lastLevelAt = 0, lastState = null, sponsorLog = [];
     var pendingAcks = {}; /* envId -> {label, at} */
     var leaseTimer = null, meterWanted = false;
-    var stats = { sent: 0, sendFail: 0, acks: 0, levels: 0, sponsors: 0 };
+    var stats = { sent: 0, sendFail: 0, acks: 0, levels: 0, sponsors: 0, chunked: 0 };
 
     function status(m) {
       if (typeof global.status === 'function') global.status(m);
@@ -96,14 +96,17 @@
     }
 
     /* ================= publish (down-topic) ================= */
+    var RELAY_MAX = 3900; /* ntfy 4096B cap, headroom for framing */
     function publish(env) {
       if (!topic) return Promise.resolve(false);
       env.v = 1; env.id = env.id || envId(); env.at = env.at || now();
+      var split = env.__split; delete env.__split; /* never on the wire */
       var body = JSON.stringify(env);
-      if (body.length > 3900) { stats.sendFail++;
-        status('Relay message too large to send instantly (' + body.length +
-          ' bytes) — it will land via control.json instead (needs token).');
-        return Promise.resolve(false); }
+      if (split) env.__split = split;
+      if (body.length > RELAY_MAX) return publishLarge(env, body);
+      return publishRaw(body);
+    }
+    function publishRaw(body) {
       return fetchFn(server + '/' + topic, {
         method: 'POST', body: body,
         headers: { 'Content-Type': 'text/plain' }
@@ -121,6 +124,51 @@
         stats.sent++; global.__relayLastSent = now();
         return true;
       });
+    }
+    /* Large patches (round 4): instead of dropping >3900B, split.
+       1) statePatch: one envelope per top-level key (channel merges
+          keys independently, order-safe). 2) Any single key/envelope
+          still too large: kind:'chunk' slices of the JSON, reassembled
+          by relay-channel.js (cid/i/n, capped + expiring there).
+       Sequential sends so ntfy ordering/burst stays sane. */
+    function publishLarge(env, body) {
+      if (env.kind === 'statePatch' && env.patch &&
+          typeof env.patch === 'object' && !env.__split) {
+        var keys = Object.keys(env.patch);
+        if (keys.length > 1) {
+          var chain = Promise.resolve(true);
+          keys.forEach(function (k) {
+            chain = chain.then(function () {
+              var sub = { kind: 'statePatch', patch: {}, __split: 1 };
+              sub.patch[k] = env.patch[k];
+              if (k !== 'updated' && env.patch.updated != null)
+                sub.patch.updated = env.patch.updated;
+              return publish(sub);
+            });
+          });
+          return chain;
+        }
+      }
+      var clean = Object.assign({}, env); delete clean.__split;
+      var full = JSON.stringify(clean);
+      var cid = envId(), slice = 3000; stats.chunked++;
+      var n = Math.ceil(full.length / slice);
+      if (n > 32) { /* >96KB: refuse honestly, control.json path remains */
+        stats.sendFail++;
+        status('Relay message too large even chunked (' + full.length +
+          ' bytes) — it will land via control.json instead (needs token).');
+        return Promise.resolve(false);
+      }
+      var chain2 = Promise.resolve(true);
+      for (var i = 0; i < n; i++) {
+        (function (i) {
+          chain2 = chain2.then(function () {
+            return publish({ kind: 'chunk', cid: cid, i: i, n: n,
+              data: full.slice(i * slice, (i + 1) * slice) });
+          });
+        })(i);
+      }
+      return chain2;
     }
     function publishWithAck(env, label) {
       env.id = envId();
@@ -688,7 +736,10 @@
       var origDeckActions = global.deckActions;
       var wrappedDeck = function (page) {
         var acts = origDeckActions(page);
-        if ((page === 0 || page === 2) && acts.length < 15) acts = acts.concat([muteKey]);
+        var hasMute = acts.some(function (a) {
+          return a && (a.label === 'MUTE' || a.label === 'UNMUTE'); });
+        if (!hasMute && (page === 0 || page === 2) && acts.length < 15)
+          acts = acts.concat([muteKey]);
         return acts;
       };
       wrappedDeck.__cbRelayWrapped = true;
@@ -698,7 +749,8 @@
     document.addEventListener('keydown', function (e) {
       var t = (e.target && e.target.tagName) || '';
       if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
-      if (e.key && e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) toggleMute();
+      if (e.target && e.target.isContentEditable) return;
+      if (e.key && e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey) toggleMute();
     });
 
     injectUI();
