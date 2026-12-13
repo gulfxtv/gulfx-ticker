@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T13:46:35.423713+00:00",
+ "updated": "2026-12-13T14:16:32.618885+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,15 +35,55 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 4 in 6h window"
   }
  },
  "items": [
   {
+   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T14:10:17+00:00",
+   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
+   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Seabee Base adjusts gate hours for holiday season",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-13T14:00:45+00:00",
+   "summary": "GULFPORT, Miss. (WXXV)- The Seabee Base announced they will be adjusting gate hours beginning tomorrow, December 14. The adjust hours run through January 11. The Pass Road Gate will remain open 24/7 while the 28th Street Gate will see weekday hours from 5:30 a.m. to 5 p.m. on wee",
+   "url": "https://www.wxxv25.com/seabee-base-adjusts-gate-hours-for-holiday-season/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Tennessee fan will go to Iowa children\u2019s hospital bearing gifts before Vols\u2019 CFP game with Hawkeyes",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-13T14:00:35+00:00",
+   "summary": "By ERIC OLSON The kids at the children\u2019s hospital next to Kinnick Stadium in Iowa City are going to be the recipients of some holiday cheer Saturday thanks to another fund drive spearheaded by Tennessee fan James Dean. Dean and his elves are going to buy tens of thousands of doll",
+   "url": "https://www.wxxv25.com/tennessee-fan-will-go-to-iowa-childrens-hospital-bearing-gifts-before-vols-cfp-game-with-hawkeyes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Lee Majors, star of \u2018The Six Million Dollar Man\u2019 and \u2018The Fall Guy,\u2019 dies at 87, reports say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-13T13:55:21+00:00",
+   "summary": "Lee Majors, known for \u201cThe Six Million Dollar Man\u201d and \u201cThe Fall Guy,\u201d has died at 87, according to reports. His wife, Faith, confirmed his death.",
+   "url": "https://www.wlox.com/2026/12/13/lee-majors-star-six-million-dollar-man-fall-guy-dies-87-reports-say/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Soaking rains continue along Gulf Coast this weekend",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-13T13:32:55+00:00",
+   "published": "2026-12-13T13:47:33+00:00",
    "summary": "Weekend plans may need some flexibility as rain moves in.",
    "url": "https://www.wlox.com/2026/12/13/soaking-rains-continue-along-gulf-coast-this-weekend/",
    "breaking": false,
@@ -66,6 +106,16 @@
    "published": "2026-12-13T12:00:00+00:00",
    "summary": "The slow vote counting experienced during Mississippi's U.S. Senate election would have been slower if not for bipartisan legislation that became law in 2026.",
    "url": "https://mississippitoday.org/2026/12/13/voting-restrictive-mississippi-senate-election/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\"Man-eater\" tiger captured in India after 8-day search",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T13:52:02+00:00",
+   "summary": "The tiger, known by its tag as T37, escaped from the Arignar Anna Zoological Park in Vandalur, near the southern Indian city of Chennai, on Dec. 5.",
+   "url": "https://www.cbsnews.com/news/man-eater-bengal-tiger-captured-india/",
    "breaking": false,
    "marked": false
   },
