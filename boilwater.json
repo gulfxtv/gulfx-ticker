@@ -23,18 +23,18 @@
    "notices": 0
   },
   "Ocean Springs": {
-   "status": "ok",
-   "note": "Alert Center fetched, 0 water notices in 45-day window",
-   "notices": 0
-  },
-  "Bay St. Louis": {
    "status": "blocked",
    "note": "Remote end closed connection without response",
    "notices": 0
   },
-  "Long Beach": {
+  "Bay St. Louis": {
    "status": "blocked",
-   "note": "HTTP Error 429: Too Many Requests",
+   "note": "HTTP Error 403: Forbidden",
+   "notices": 0
+  },
+  "Long Beach": {
+   "status": "ok",
+   "note": "news page parsed, 0 water notices in 21-day window",
    "notices": 0
   },
   "D'Iberville": {
