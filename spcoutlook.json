@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-13T03:52:21.248560Z",
+ "fetched_at": "2026-12-13T05:52:20.587037Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -32,22 +32,28 @@
  "days": [
   {
    "day": 1,
-   "label": "Today",
-   "date": "2026-12-12",
+   "label": "Tomorrow",
+   "date": "2026-12-13",
    "category": "TSTM",
    "category_label": "General Thunderstorms",
    "dn": 1,
-   "valid": "2026-12-13T01:00:00+00:00",
-   "valid_end": "2026-12-13T12:00:00+00:00",
-   "issue": "2026-12-13T00:58:00+00:00",
+   "valid": "2026-12-13T12:00:00+00:00",
+   "valid_end": "2026-12-14T12:00:00+00:00",
+   "issue": "2026-12-13T05:36:00+00:00",
    "forecaster": "Jewell",
    "areas": {
     "TSTM": [
      "Baton Rouge",
      "Houston",
-     "New Orleans"
+     "Mobile",
+     "New Orleans",
+     "Pensacola"
     ],
     "MRGL": [
+     "Baton Rouge",
+     "Houston"
+    ],
+    "SLGT": [
      "Houston"
     ]
    }
@@ -103,8 +109,8 @@
   "category": "TSTM",
   "category_label": "General Thunderstorms",
   "day": 1,
-  "label": "Today",
-  "date": "2026-12-12"
+  "label": "Tomorrow",
+  "date": "2026-12-13"
  },
  "map_day": 3,
  "map": {
