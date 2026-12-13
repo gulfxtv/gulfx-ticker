@@ -20,7 +20,7 @@ a{color:var(--acc)} .note{color:var(--dim);font-size:13px;line-height:1.55}
 #menubar .title{font-weight:900;letter-spacing:1.5px;font-size:18px}
 #menubar .title span{color:var(--acc)}
 #menubar .menu{color:var(--dim);font-size:13px}
-#conn{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+#conn{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);flex-wrap:wrap;justify-content:flex-end;min-width:0}
 #conndot{width:11px;height:11px;border-radius:50%;background:#666;display:inline-block}
 #conndot.ok{background:var(--grn)}#conndot.bad{background:var(--red)}
 #litebtn.on{background:var(--acc);color:#111;font-weight:800}
@@ -109,6 +109,7 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
 @media(max-width:760px){
  #monitors{grid-template-columns:1fr}
  main{padding:6px 12px 32px}#menubar,#status{padding-left:12px;padding-right:12px}
+ #conn{margin-left:0;width:100%;justify-content:flex-start}
  .tabpage{padding:16px}
  #take{padding:16px 40px}
 }

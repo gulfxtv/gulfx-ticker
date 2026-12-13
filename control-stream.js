@@ -78,7 +78,7 @@
       '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#0d1420;border-radius:12px;overflow:hidden">\n' +
       '  <iframe src="' + esc(watchUrl) + '" title="Coast Beacon live — GulfX TV"\n' +
       '    style="position:absolute;inset:0;width:100%;height:100%;border:0"\n' +
-      '    allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>\n' +
+      '    allow="autoplay; fullscreen" loading="lazy"></iframe>\n' +
       '</div>';
   }
   function status() {
