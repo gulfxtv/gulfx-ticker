@@ -349,12 +349,21 @@ const MAP_STYLE={
              "text-padding":12,"symbol-sort-key":6},
      paint:{"text-color":"#c2daf2","text-halo-color":"#081c30","text-halo-width":1.7}},
     {id:"place-names",type:"symbol",source:"ofm","source-layer":"place",
-     filter:["in",["get","class"],["literal",["city","town","suburb","neighbourhood"]]],
+     filter:["in",["get","class"],["literal",["city","town"]]],
      layout:{"text-field":["get","name"],
-             "text-size":["interpolate",["linear"],["zoom"],8,["match",["get","class"],"city",21,"town",17,13],13,["match",["get","class"],"city",30,"town",24,18]],
+             "text-size":["interpolate",["linear"],["zoom"],8,["match",["get","class"],"city",21,17],13,["match",["get","class"],"city",30,24]],
              "text-font":["Noto Sans Bold"],"text-allow-overlap":false,
              "text-padding":16,"symbol-sort-key":5},
      paint:{"text-color":"#f2f8ff","text-halo-color":"#06182c","text-halo-width":2.2}},
+    /* suburb/neighbourhood names only in the tight airfield view;
+       at regional zoom they crowded/clipped at the frame edges */
+    {id:"place-names-sub",type:"symbol",source:"ofm","source-layer":"place",
+     minzoom:12.5,
+     filter:["in",["get","class"],["literal",["suburb","neighbourhood"]]],
+     layout:{"text-field":["get","name"],"text-size":16,
+             "text-font":["Noto Sans Bold"],"text-allow-overlap":false,
+             "text-padding":16,"symbol-sort-key":5},
+     paint:{"text-color":"#d7e8fa","text-halo-color":"#06182c","text-halo-width":2}},
     {id:"water-names",type:"symbol",source:"ofm","source-layer":"water_name",
      layout:{"text-field":["get","name"],"text-size":19,
              "text-font":["Noto Sans Italic"],"text-allow-overlap":false,
@@ -380,9 +389,11 @@ const AIRFIELD_LAYERS=[
      layout:{"text-field":["get","ident"],"text-size":42,
              "text-font":["Noto Sans Bold"],
              "text-rotation-alignment":"viewport",
-             "text-pitch-alignment":"viewport","text-allow-overlap":false,
-             "text-ignore-placement":false,"text-padding":10,
-             "symbol-sort-key":1},
+             "text-pitch-alignment":"viewport","text-allow-overlap":true,
+             "text-ignore-placement":true,"symbol-sort-key":1},
+     /* collision placement dropped the numbers entirely at tight
+        zoom (thresholds near frame edge, Dec 13 test) — runway
+        numbers must always paint; overlap beats absence */
      paint:{"text-color":"#ffffff","text-halo-color":"rgba(6,14,26,.9)",
             "text-halo-width":2.6}}
 ];
@@ -1444,7 +1455,9 @@ const el=id=>document.getElementById(id);
 let passStart=performance.now(), fadeStart=0;
 let firstAirport=true, airportSets=0;
 function setAirport(code){
-  cur=code; regional=false;
+  const sameAirport=(code===cur&&airportSets>0);
+  cur=code; regional=false; snap=null;
+  loadFeedSoon(); loadDelaysSoon();
   /* keep the slate honest if it is still up (cold switch); once the
      map is live a switch flies the camera, no slate flash */
   el("slateapt").textContent=cur;
@@ -1457,18 +1470,28 @@ function setAirport(code){
   el("apt").textContent=cur;
   el("aptname").textContent=AIRPORTS[cur].name+" — "+AIRPORTS[cur].city;
   passStart=performance.now(); fadeStart=passStart;
-  refreshHead(0); if(airportSets>1) boardForce=true; /* no roll on initial load */ refreshBoard();
+  refreshHead(0);
+  /* roll only on a visible switch to a different airport;
+     hidden/preload and same-airport enter pre-settle */
+  if(airportSets>1&&!sameAirport&&!document.hidden) boardForce=true;
+  refreshBoard();
   setTimeout(prefetchNext,4000);
 }
 function refreshHead(onScreen){
   const a=airportFeed(), age=dataAgeS();
   const st=el("state"), txt=el("statetxt");
+  /* exact age, not rounded minutes: "6M AGO" hid whether the feed
+     was 5:31 or 6:29 old and whether it was still advancing */
+  const ageTxt=Math.floor(age/60)+"M "+
+    String(Math.floor(age%60)).padStart(2,"0")+"S";
   if(!a){ st.className="down"; txt.textContent="FEED DOWN"; }
   else if(age>480){ st.className="delayed";
-    txt.textContent="DELAYED "+Math.round(age/60)+" MIN"; }
+    txt.textContent="DELAYED "+ageTxt; }
   else{ st.className="live";
     txt.textContent=age<90?"LIVE \u00b7 UPDATED JUST NOW":
-      "LIVE \u00b7 UPDATED "+Math.round(age/60)+"M AGO"; }
+      "LIVE \u00b7 UPDATED "+ageTxt+" AGO"; }
+  /* a throttled/missed poll must not let age run away on air */
+  if(a&&age>270&&Date.now()-feedLoadAt>15000) loadFeed();
   const total=a&&a.planes?a.planes.length:0;
   el("count").textContent=a?
     total+" aircraft within 60 nm"+(onScreen?" • "+onScreen+" on screen":""):"";
@@ -1514,12 +1537,21 @@ function frame(t){
       frame.ema=0; fit(true); } }
   requestAnimationFrame(frame);
 }
+/* Becoming visible (rotation enter after hidden preload): snap
+   any half-rolled tiles to settled text and refetch data at once
+   — the first aired frame is readable and as fresh as the server
+   has, not whatever the throttled hidden timers left behind. */
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden) return;
+  boardSnapAll(); boardInstant=true;
+  loadFeedSoon(); loadDelaysSoon(); refreshBoard();
+});
 fit(); initMap();
 refreshBoard(); /* board readable immediately, data fills in */
 setAirport(cur);
 requestAnimationFrame(frame);
-window.__fd={setAirport,airport:()=>cur,planes:()=>planesNow().length,
-  planePos:()=>planesNow().map(p=>({f:(p.flight||"").trim(),hex:p.hex,
+window.__fd={setAirport,airport:()=>cur,planes:()=>planesSnapshot(1500).length,
+  planePos:()=>planesSnapshot(1500).map(p=>({f:(p.flight||"").trim(),hex:p.hex,
     lat:p.dlat,lon:p.dlon,alt:p.dalt,gs:p.gs,xy:proj(p.dlat,p.dlon)})),
   boardText:()=>boardRows.map(r=>r.cells.map(c=>c.ch).join("")).join("\n"),
   boardTarget:()=>boardRows.map(r=>r.text).join("\n"),
