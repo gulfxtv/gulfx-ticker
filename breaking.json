@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T22:16:07.308820+00:00",
+ "updated": "2026-12-13T22:46:51.205957+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,17 +25,17 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
@@ -210,12 +210,32 @@
    "marked": false
   },
   {
-   "title": "19-year-old dies in Walthall County single-vehicle crash",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-13T16:25:02+00:00",
-   "summary": "WALTHALL COUNTY, Miss. (WHLT) - A 19-year-old was killed in a single-vehicle crash Saturday afternoon in Walthall County, according to the Mississippi Highway Patrol. Troopers responded at about 1 p.m. on December 12, 2026, to a report of a fatal crash on Mississippi Highway 27 n",
-   "url": "https://www.wjtv.com/news/pine-belt/19-year-old-dies-in-walthall-county-single-vehicle-crash/",
+   "title": "What to know as Trump prepares to host G20 summit at Doral resort",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T22:30:39+00:00",
+   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
+   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "After 8 days on the lam in an Indian forest, an escaped tiger has been captured",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T22:28:54+00:00",
+   "summary": "The tiger killed two people before being brought to the wildlife rescue center, according to Indian officials.",
+   "url": "https://www.npr.org/2026/12/13/nx-s1-6077505/tiger-caught-india",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "At least 14 dead, more than 1,700 injured in blasts at explosives factory",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T22:23:37+00:00",
+   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
+   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
    "breaking": false,
    "marked": false
   },
@@ -226,16 +246,6 @@
    "published": "2026-12-13T22:07:45+00:00",
    "summary": "President Trump is expected to meet with Israeli Prime Minister Gadi Eisenkot next week at his Mar-a-Lago resort, multiple sources say.",
    "url": "https://www.cbsnews.com/news/trump-israeli-prime-minister-gadi-eisenkot-expected-meeting-florida/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What to know as Trump prepares to host G20 summit at Doral resort",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T20:53:50+00:00",
-   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
-   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
    "breaking": false,
    "marked": false
   },
@@ -366,16 +376,6 @@
    "published": "2026-12-13T18:39:04+00:00",
    "summary": "The Centers for Disease Control said Friday that there have been 8,000 confirmed cases of measles in 2026, the most since 1991. The World Health Organization declared measles eliminated in the U.S. in 2000, but the U.S. lost that designation in November amid a sustained caseload ",
    "url": "https://www.cbsnews.com/video/cdc-says-8000-cases-of-measles-have-been-reported-in-the-us-in-2026/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "At least 14 dead, more than 1,700 injured in blasts at explosives factory",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T18:38:07+00:00",
-   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
-   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
    "breaking": false,
    "marked": false
   },
