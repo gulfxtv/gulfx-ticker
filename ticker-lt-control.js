@@ -70,7 +70,13 @@
   var ticker = { on: true, mode: 'mix', speed: 168, items: [] };
   try {
     var draft = JSON.parse(localStorage.getItem('cb_ticker_draft') || 'null');
-    if (draft && Array.isArray(draft.items)) ticker = draft;
+    if (draft && Array.isArray(draft.items)) {
+      ticker = { on: draft.on !== false,
+        mode: ['mix', 'replace', 'auto'].indexOf(draft.mode) >= 0 ? draft.mode : 'mix',
+        speed: Math.max(40, Math.min(400, Number(draft.speed) || 168)),
+        items: draft.items.filter(function (t) { return typeof t === 'string'; })
+          .map(function (t) { return t.slice(0, 240); }).slice(0, 30) };
+    }
   } catch (e) {}
   var tickerDirty = false;
   try { tickerDirty = !!(draft && draft._dirty); } catch (e) {}

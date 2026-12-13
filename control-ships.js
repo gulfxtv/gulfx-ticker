@@ -36,12 +36,12 @@
   function cue() {
     if (typeof window.sendCmd === 'function') {
       window.sendCmd({ type: 'cut', scene: 'scene-ships' }, 'take to Ship Traffic');
-      setMsg('Cue sent through the normal TAKE path — lands on air in about 30–90s (needs scene-ships integrated on the channel).');
+      setMsg('Cue sent through the normal TAKE path — lands on air in about 1–2 seconds via relay.');
     } else if (typeof window.writeControl === 'function') {
       window.writeControl(function (d) {
         d.command = { type: 'cut', scene: 'scene-ships', id: Date.now(), at: Math.floor(Date.now() / 1000) };
       }, 'take to Ship Traffic');
-      setMsg('Cue written to control.json directly — lands in about 30–90s.');
+      setMsg('Cue sent — lands on air in about 1–2 seconds via relay.');
     } else {
       setMsg('No sendCmd/writeControl on this page (standalone preview) — nothing was sent. Open the real control room to cue.');
     }

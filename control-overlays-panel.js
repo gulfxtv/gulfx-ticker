@@ -95,7 +95,7 @@
     function send(patch, label) {
       patch.updated = Date.now();
       save(patch);
-      statusEl.textContent = 'Sent: ' + label + ' — on air in ~10s (channel poll).';
+      statusEl.textContent = 'Sent: ' + label + ' — on air in about 1–2 seconds via relay.';
     }
     var statusEl = document.createElement('div');
     statusEl.className = 'cbovp-status';

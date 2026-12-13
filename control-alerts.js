@@ -86,10 +86,20 @@
       $('cb-alert-severe').checked = cfg.severe;
       $('cb-alert-heartbeat').checked = cfg.heartbeat;
       $('cb-alert-guest').checked = cfg.guest;
-      $('cb-alert-link').innerHTML = topic
-        ? 'Subscribe link: <a href="' + server + '/' + topic + '" target="_blank" rel="noopener">' +
-          server + '/' + topic + '</a>'
-        : 'No alert topic yet — Generate one, then subscribe the phone.';
+      var linkEl = $('cb-alert-link');
+      linkEl.textContent = '';
+      if (topic && /^https:\/\/[A-Za-z0-9.-]+(?::\d+)?$/.test(server) &&
+          /^[A-Za-z0-9._-]{1,128}$/.test(topic)) {
+        var a = doc.createElement('a');
+        a.href = server + '/' + topic; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = server + '/' + topic;
+        linkEl.appendChild(doc.createTextNode('Subscribe link: '));
+        linkEl.appendChild(a);
+      } else {
+        linkEl.textContent = topic
+          ? 'Alert topic set (subscribe in the ntfy app by topic name).'
+          : 'No alert topic yet — Generate one, then subscribe the phone.';
+      }
     }
     function saveCfg() {
       try {

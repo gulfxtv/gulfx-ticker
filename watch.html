@@ -45,7 +45,7 @@ footer a{color:var(--acc)}
 <main>
   <div class="stage" id="stage">
     <iframe id="chan" title="Coast Beacon live channel" allow="autoplay; fullscreen"></iframe>
-    <div class="tap" id="tap"><div class="play">&#9654;</div>
+    <div class="tap" id="tap" role="button" tabindex="0" aria-label="Tap to watch Coast Beacon live"><div class="play">&#9654;</div>
       <div><b>Tap to watch Coast Beacon live</b><br><span style="color:var(--dim);font-size:14px">Weather, radar, flights, events &mdash; from GulfX TV.</span></div></div>
   </div>
   <div class="bar" id="streamlinks" style="display:none"></div>
@@ -99,7 +99,7 @@ var lite=qs.get('lite')==='1'||(navigator.connection&&navigator.connection.saveD
          Math.min(screen.width,screen.height)<=640;
 var frameLoaded=false, hbOk=false;
 function paintBadge(){ var b=$('livebadge'); if(!b)return;
-  if(frameLoaded&&hbOk){b.textContent='LIVE';b.classList.add('on');b.title='Channel loaded and answering its heartbeat';}
+  if(frameLoaded&&hbOk){b.textContent='LIVE';b.classList.add('on');b.title='Channel page loaded and the site is answering';}
   else if(!frame.getAttribute('src')){b.textContent='READY';b.classList.remove('on');b.title='Tap play to load the channel';}
   else if(hbOk){b.textContent='LOADING';b.classList.remove('on');b.title='Channel answering, video loading';}
   else{b.textContent='CHECKING\u2026';b.classList.remove('on');b.title='Checking whether the channel is answering';} }
@@ -118,9 +118,12 @@ if(lite&&qs.get('autoplay')!=='1'){ tap.classList.add('on');
   $('msg').textContent='Tap play to load the live channel (saves data until you do).'; }
 else load();
 tap.addEventListener('click',load);
+tap.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
 $('fs').addEventListener('click',function(){
   var el=$('stage'); load();
   if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
+  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+  else $('msg').textContent='Full screen is not available in this browser — rotate your phone sideways for a bigger picture.';
 });
 $('share').addEventListener('click',function(){
   var url=location.origin+location.pathname; /* never share ?topic= etc. */
@@ -138,7 +141,7 @@ var sid=null;
 try{ sid=sessionStorage.getItem('cb_watch_sid');
   if(!sid){ sid='w-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
             sessionStorage.setItem('cb_watch_sid',sid); } }catch(e){ sid='w-'+Math.random().toString(36).slice(2,12); }
-var seq=0, topic='', server='https://ntfy.sh', timer=null, backoffUntil=0, stretched=false;
+var seq=0, topic='', server='https://ntfy.sh', timer=null, backoffUntil=0, stretched=false, lastSendAt=0;
 function hbUi(on,text){ $('hbdot').className=on?'on':'off'; $('hbtext').textContent=text; }
 function dayKey(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function budget(){ /* returns {count, cap} ; cap 0 = unlimited (self-hosted) */
@@ -168,6 +171,8 @@ function send(){
     hbUi(false,'viewer counting: paused today (free relay budget) — video unaffected');
     timer=setTimeout(send,3600000); return;
   }
+  if(Date.now()-lastSendAt<20000){ timer=setTimeout(send,20000-(Date.now()-lastSendAt)); return; }
+  lastSendAt=Date.now();
   seq++;
   var env={v:1,kind:'presence',sid:sid,type:'watch',scene:null,
            ts:Date.now(),seq:seq,hb:Math.round(intervalMs()/1000)};
@@ -192,6 +197,10 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden&&to
 /* topic discovery */
 /* r5: ?server= may only point at ntfy.sh (self-hosted comes from control.json, not a shared link) */
 topic=/^[A-Za-z0-9._-]{1,128}$/.test(qs.get('topic')||'')?qs.get('topic'):'';
+/* built-in relay topic (same public default as relay-control/channel;
+   control.json carries no relayTopic unless a token saved one, so
+   without this viewer counting was OFF for every real viewer) */
+var DEFAULT_TOPIC='cb-fb7f18ea1aa3c2d61abd253929ece725';
 server=/^https:\/\/ntfy\.sh\/?$/.test(qs.get('server')||'')?'https://ntfy.sh':server;
 try{ if(!topic)topic=localStorage.getItem('cb_relay_topic')||'';
      var ls=localStorage.getItem('cb_relay_server'); if(ls&&!qs.get('server'))server=ls.replace(/\/+$/,''); }catch(e){}
@@ -205,15 +214,17 @@ fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r
   if(fb)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+fb+'">Watch on Facebook</a>';
   if(html){box.innerHTML=html;box.style.display='';}
 }).catch(function(){});
-if(topic||hbOff)startCounting();
+if(hbOff)startCounting();
 else{
+  /* a rotated topic in control.json wins; built-in default otherwise */
   fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
   .then(function(j){ var st=(j&&j.state)||{};
-    if(st.relayTopic)topic=String(st.relayTopic);
-    if(st.relayServer)server=String(st.relayServer).replace(/\/+$/,'');
-    try{ if(topic)localStorage.setItem('cb_relay_topic',topic); }catch(e){}
+    if(!topic&&st.relayTopic)topic=String(st.relayTopic);
+    if(st.relayServer&&!qs.get('server'))server=String(st.relayServer).replace(/\/+$/,'');
+  }).catch(function(){}).then(function(){
+    if(!topic)topic=DEFAULT_TOPIC;
     startCounting();
-  }).catch(function(){ hbUi(false,'viewer counting: off (relay not set up)'); });
+  });
 }
 window.__watchPage={sid:sid,load:load,sendNow:send,
   state:function(){return{topic:!!topic,server:server,seq:seq,budget:budget()};}};

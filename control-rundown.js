@@ -385,7 +385,7 @@
       if (!items.length) { setStatus('Add at least one item first.'); return; }
       live = buildPlayState(q('name').value.trim() || 'Rundown', items, now());
       save({ rundown: live }, 'play rundown ' + live.name).then(function (ok) {
-        setStatus(ok ? 'Rundown sent — starts on air when it lands (~30–90s). ' +
+        setStatus(ok ? 'Rundown sent — starts on air in about 1–2 seconds via relay. ' +
                        'Total ' + fmtDur(totalSec(items)) + '.'
                      : 'Rundown not sent.');
         syncPauseBtn();

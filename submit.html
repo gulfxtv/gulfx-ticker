@@ -23,7 +23,7 @@ textarea{resize:vertical}
 .honest{background:rgba(245,185,33,.1);border:1px solid rgba(245,185,33,.5);border-radius:10px;
  padding:12px 14px;font-size:14px;color:#ffe9a8;margin-top:20px;line-height:1.55}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14.5px;color:#dbe7f5}
-.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.chk input{width:28px;height:28px;flex:none;margin-top:2px}.chk{min-height:44px;align-items:center}
 button{width:100%;border-radius:10px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;margin-top:14px}
 #send{background:#f5b921;color:#12233c;border:0}
 #copy{background:transparent;color:#eef2f7;border:1px solid #3a4f6e}
@@ -84,12 +84,13 @@ a{color:#f5b921}
   var photoName='';
   $('photo').addEventListener('change',function(){
     var f=this.files&&this.files[0];
-    if(f&&(!/^image\//.test(f.type)||f.size>15*1024*1024)){
+    if(f&&(!(/^image\//.test(f.type)||/\.(heic|heif|jpg|jpeg|png|gif|webp)$/i.test(f.name))||f.size>15*1024*1024)){
       this.value='';photoName='';$('photoprev').style.display='none';
       $('msg').style.color='#ff9d9d';
       $('msg').textContent='Photo must be an image under 15 MB.';return;}
     photoName=f?f.name.replace(/[\r\n"]/g,'').slice(0,120):'';
-    if(f){$('photoprev').src=URL.createObjectURL(f);$('photoprev').style.display='block';}
+    if(f){if($('photoprev').src)URL.revokeObjectURL($('photoprev').src);
+      $('photoprev').src=URL.createObjectURL(f);$('photoprev').style.display='block';}
     else{$('photoprev').style.display='none';}
   });
   function clean(v,n){return String(v||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'')
@@ -121,10 +122,10 @@ a{color:#f5b921}
     return{subject:subject,body:body};
   }
   $('send').onclick=function(){
-    if(!rateOk()){$('msg').style.color='#ff9d9d';
-      $('msg').textContent='Slow down a bit — a few shout-outs at a time. Try again in a few minutes.';return;}
     var c=compose();
     if(c.err){$('msg').style.color='#ff9d9d';$('msg').textContent=c.err;return;}
+    if(!rateOk()){$('msg').style.color='#ff9d9d';
+      $('msg').textContent='Slow down a bit — a few shout-outs at a time. Try again in a few minutes.';return;}
     $('msg').style.color='#7ee787';
     $('msg').textContent=photoName
       ?'Opening your email — remember to attach "'+photoName+'" before sending!'
@@ -133,10 +134,10 @@ a{color:#f5b921}
       '&body='+encodeURIComponent(c.body);
   };
   $('copy').onclick=function(){
-    if(!rateOk()){$('msg').style.color='#ff9d9d';
-      $('msg').textContent='Slow down a bit — a few shout-outs at a time. Try again in a few minutes.';return;}
     var c=compose();
     if(c.err){$('msg').style.color='#ff9d9d';$('msg').textContent=c.err;return;}
+    if(!rateOk()){$('msg').style.color='#ff9d9d';
+      $('msg').textContent='Slow down a bit — a few shout-outs at a time. Try again in a few minutes.';return;}
     var text=c.subject+'\n\n'+c.body;
     function done(){$('msg').style.color='#7ee787';
       $('msg').textContent='Copied. Paste it into an email to info@gulfxtv.com'+(photoName?' and attach "'+photoName+'".':'.');}

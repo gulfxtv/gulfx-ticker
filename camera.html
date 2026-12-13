@@ -155,14 +155,22 @@ async function encodeCode(desc){
 async function decodeCode(code){
   code=(code||'').trim().replace(/\s+/g,'');
   if(!code)throw new Error('Paste a code first.');
-  if(code.startsWith('{')){const j=JSON.parse(code);return{type:j.t||j.type,sdp:j.s||j.sdp};}
-  const m=code.match(/^CB1(G)?\.(.+)$/);
-  if(!m)throw new Error('That does not look like a Coast Beacon code (it should start with CB1).');
-  let bytes=unb64url(m[2]);
-  if(m[1])bytes=await pipe(bytes,new DecompressionStream('gzip'));
-  const j=JSON.parse(new TextDecoder().decode(bytes));
-  if(!j.t||!j.s)throw new Error('Code is damaged — copy the whole thing and try again.');
-  return{type:j.t,sdp:j.s};
+  if(code.length>30000)throw new Error('That code is way too long — paste only the CB1 code, nothing else.');
+  try{
+    if(code.startsWith('{')){const j=JSON.parse(code);return{type:j.t||j.type,sdp:j.s||j.sdp};}
+    const m=code.match(/^CB1(G)?\.([A-Za-z0-9_-]+)$/);
+    if(!m)throw new Error('bad-format');
+    let bytes=unb64url(m[2]);
+    if(m[1]){bytes=await pipe(bytes,new DecompressionStream('gzip'));
+      if(bytes.length>65536)throw new Error('bad-format');}
+    const j=JSON.parse(new TextDecoder().decode(bytes));
+    if(!j.t||!j.s||typeof j.s!=='string'||j.s.length>65536)throw new Error('bad-format');
+    return{type:j.t,sdp:j.s};
+  }catch(e){
+    if(e&&e.message==='bad-format')
+      throw new Error('That code looks damaged or incomplete — copy the whole CB1 code and try again.');
+    throw new Error('That code could not be read — copy the whole CB1 code (every character) and try again.');
+  }
 }
 function waitIce(pc,timeoutMs){
   return new Promise(res=>{

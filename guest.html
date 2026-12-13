@@ -114,14 +114,22 @@ async function encodeCode(desc){
 async function decodeCode(code){
   code=(code||'').trim().replace(/\s+/g,'');
   if(!code)throw new Error('Paste a code first.');
-  if(code.startsWith('{')){const j=JSON.parse(code);return{type:j.t||j.type,sdp:j.s||j.sdp};}
-  const m=code.match(/^CB1(G)?\.(.+)$/);
-  if(!m)throw new Error('That does not look like a Coast Beacon code (it should start with CB1).');
-  let bytes=unb64url(m[2]);
-  if(m[1])bytes=await pipe(bytes,new DecompressionStream('gzip'));
-  const j=JSON.parse(new TextDecoder().decode(bytes));
-  if(!j.t||!j.s)throw new Error('Code is damaged — copy the whole thing and try again.');
-  return{type:j.t,sdp:j.s};
+  if(code.length>30000)throw new Error('That code is way too long — paste only the CB1 code, nothing else.');
+  try{
+    if(code.startsWith('{')){const j=JSON.parse(code);return{type:j.t||j.type,sdp:j.s||j.sdp};}
+    const m=code.match(/^CB1(G)?\.([A-Za-z0-9_-]+)$/);
+    if(!m)throw new Error('bad-format');
+    let bytes=unb64url(m[2]);
+    if(m[1]){bytes=await pipe(bytes,new DecompressionStream('gzip'));
+      if(bytes.length>65536)throw new Error('bad-format');}
+    const j=JSON.parse(new TextDecoder().decode(bytes));
+    if(!j.t||!j.s||typeof j.s!=='string'||j.s.length>65536)throw new Error('bad-format');
+    return{type:j.t,sdp:j.s};
+  }catch(e){
+    if(e&&e.message==='bad-format')
+      throw new Error('That code looks damaged or incomplete — copy the whole CB1 code and try again.');
+    throw new Error('That code could not be read — copy the whole CB1 code (every character) and try again.');
+  }
 }
 function waitIce(pc,timeoutMs){
   return new Promise(res=>{
@@ -149,7 +157,17 @@ const LIMITS='Heads up: this connects phone-to-studio directly, no server in the
 /* ---- sender (guest.html + camera.html?mode=send) ---- */
 let stream=null,pc=null,dc=null,facing='user',usingScreen=false,connected=false;
 const statusEl=$('status');
+function camErrText(e){
+  const n=e&&e.name||'';
+  if(n==='NotAllowedError'||n==='SecurityError')return 'Camera/mic permission was blocked. Allow camera & mic for this site in your browser settings, then tap Join again.';
+  if(n==='NotFoundError'||n==='OverconstrainedError')return 'No camera/mic found on this device. Plug one in (or pick another camera below) and tap Join again.';
+  if(n==='NotReadableError'||n==='AbortError')return 'Your camera/mic is busy in another app or tab. Close that, then tap Join again.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return 'This browser cannot use the camera here (needs HTTPS + a modern browser). Try Chrome/Safari on the https link.';
+  return 'Camera could not start ('+(e&&e.message||e)+'). Check permission, then tap Join again.';
+}
 async function startCamera(deviceId){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+    throw new Error('no-media-devices');
   const video=deviceId?{deviceId:{exact:deviceId},width:{ideal:1280},height:{ideal:720}}
                       :{facingMode:facing,width:{ideal:1280},height:{ideal:720}};
   const next=await navigator.mediaDevices.getUserMedia({video,audio:{echoCancellation:true,noiseSuppression:true}});
@@ -164,12 +182,15 @@ async function startScreen(){
   if(pc&&connected)await replaceTracks();
 }
 function stopTracks(){if(stream)stream.getTracks().forEach(t=>t.stop());}
-function showPreview(){const v=$('preview');v.srcObject=stream;v.muted=true;v.play().catch(()=>{});$('previewWrap').classList.add('on');}
+function showPreview(){const v=$('preview');v.srcObject=stream;v.muted=true;v.play().catch(()=>{});
+  v.style.transform=(usingScreen||facing!=='user')?'none':'scaleX(-1)';
+  $('previewWrap').classList.add('on');}
 function applyToggles(){
-  if(!stream)return;
   const micOn=$('micBtn').dataset.on!=='0', camOn=$('camBtn').dataset.on!=='0';
-  stream.getAudioTracks().forEach(t=>t.enabled=micOn);
-  stream.getVideoTracks().forEach(t=>t.enabled=camOn);
+  if(stream){
+    stream.getAudioTracks().forEach(t=>t.enabled=micOn);
+    stream.getVideoTracks().forEach(t=>t.enabled=camOn);
+  }
   $('micBtn').textContent=micOn?'🎙 Mic on':'🔇 Mic muted';
   $('camBtn').textContent=camOn?'📷 Camera on':'🚫 Camera off';
   $('micBtn').classList.toggle('off',!micOn);$('camBtn').classList.toggle('off',!camOn);
@@ -191,7 +212,7 @@ async function replaceTracks(){
     if(track)await sender.replaceTrack(track);
   }
 }
-function sendName(){if(dc&&dc.readyState==='open')dc.send(JSON.stringify({type:'name',name:$('nameInput').value.trim()}));}
+function sendName(){if(dc&&dc.readyState==='open')dc.send(JSON.stringify({type:'name',name:$('nameInput').value.trim().slice(0,60)}));}
 async function createCode(){
   if(!stream){setStatus(statusEl,'Start your camera first.','err');return;}
   hangup(false);
@@ -202,7 +223,7 @@ async function createCode(){
   pc.onconnectionstatechange=()=>{
     const s=pc.connectionState;
     if(s==='connected'){connected=true;clearTimeout(pc._cbConnTimer);
-      setStatus(statusEl,'🟢 You are LIVE on Coast Beacon.','ok');postParent({event:'connected'});}
+      setStatus(statusEl,'🟢 Connected to the studio. You are on air when Luke shows your camera.','ok');postParent({event:'connected'});}
     else if(s==='disconnected'){ /* transient: ICE may recover on its own */
       if(connected)setStatus(statusEl,'Connection wobbling… give it a few seconds.');
       postParent({event:'disconnected',state:s});
@@ -241,29 +262,42 @@ function hangup(announce=true){
   if(dc){try{dc.close();}catch(e){}dc=null;}
   if(pc){try{pc.close();}catch(e){}pc=null;}
   connected=false;
-  if(announce){$('offerOut').value='';$('answerIn').value='';setStatus(statusEl,'Hung up. Your camera preview is still on — create a fresh code to go again.');postParent({event:'hungup'});}
+  if(announce){$('offerOut').value='';$('answerIn').value='';
+    stopTracks();stream=null;$('preview').srcObject=null;$('previewWrap').classList.remove('on');
+    $('step2').classList.remove('on');$('step3').classList.remove('on');syncSteps();
+    $('joinBtn').textContent='🎥 Join — turn on camera & mic';
+    setStatus(statusEl,'Hung up — camera and mic are off. Tap Join to go again.');
+    postParent({event:'hungup'});}
 }
 window.__cb={createCode,connectWithAnswer,startCamera,hangup,get connected(){return connected;},get pc(){return pc;}};
 
+function syncSteps(){['step2','step3'].forEach(id=>{const el=$(id);
+  if('inert' in el)el.inert=!el.classList.contains('on');});}
+syncSteps();
+const _stepObs=new MutationObserver(syncSteps);
+['step2','step3'].forEach(id=>_stepObs.observe($(id),{attributes:true,attributeFilter:['class']}));
 $('limits').textContent=LIMITS;
-if(qs.get('name'))$('nameInput').value=qs.get('name');
+if(qs.get('name'))$('nameInput').value=qs.get('name').slice(0,60);
 $('nameInput').addEventListener('input',sendName);
 $('joinBtn').onclick=async()=>{
   try{setStatus(statusEl,'Asking for camera & mic…');await startCamera();
     $('step2').classList.add('on');
     setStatus(statusEl,'Camera is on. Step 2: create your code.','ok');
     $('joinBtn').textContent='🎥 Camera on — tap to restart';
-  }catch(e){setStatus(statusEl,'Camera blocked: '+e.message+'. Allow camera & mic for this site, then tap Join again.','err');}
+  }catch(e){setStatus(statusEl,camErrText(e),'err');}
 };
 $('micBtn').onclick=e=>{e.target.dataset.on=e.target.dataset.on==='0'?'1':'0';applyToggles();};
 $('camBtn').onclick=e=>{e.target.dataset.on=e.target.dataset.on==='0'?'1':'0';applyToggles();};
 $('flipBtn').onclick=async()=>{facing=facing==='user'?'environment':'user';try{await startCamera();
   $('step2').classList.add('on');setStatus(statusEl,'Camera is on. Step 2: create your code.','ok');
-}catch(e){setStatus(statusEl,'Could not flip: '+e.message,'err');}};
-$('deviceSel').onchange=e=>startCamera(e.target.value).catch(err=>setStatus(statusEl,err.message,'err'));
+}catch(e){facing=facing==='user'?'environment':'user';setStatus(statusEl,'Could not flip camera. '+camErrText(e),'err');}};
+$('deviceSel').onchange=e=>startCamera(e.target.value).catch(err=>setStatus(statusEl,camErrText(err),'err'));
 $('makeCodeBtn').onclick=()=>createCode().catch(e=>setStatus(statusEl,e.message,'err'));
-$('copyOfferBtn').onclick=e=>{if($('offerOut').value)copyText($('offerOut').value,e.target);};
-$('shareOfferBtn').onclick=()=>{const c=$('offerOut').value;if(c&&!shareCode(c,'My Coast Beacon guest code'))copyText(c,$('shareOfferBtn'));};
+$('copyOfferBtn').onclick=e=>{if($('offerOut').value)copyText($('offerOut').value,e.target);
+  else setStatus(statusEl,'No code yet — tap "Create my code" first.','err');};
+$('shareOfferBtn').onclick=()=>{const c=$('offerOut').value;
+  if(!c){setStatus(statusEl,'No code yet — tap "Create my code" first.','err');return;}
+  if(!shareCode(c,'My Coast Beacon guest code'))copyText(c,$('shareOfferBtn'));};
 $('connectBtn').onclick=()=>connectWithAnswer();
 $('hangupBtn').onclick=()=>hangup();
 window.addEventListener('message',e=>{if(!fromParent(e))return;const d=e.data||{};if(d.type!=='cb-camera')return;

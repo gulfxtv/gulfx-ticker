@@ -324,7 +324,16 @@
           global.tab(doc.getElementById('tab-audience') ? 'audience' : 'scenes');
       }
       var trans = doc.getElementById('transbar');
-      if (trans) trans.style.display = canRole(role, 'operator') ? '' : 'none';
+      if (trans) {
+        trans.style.display = canRole(role, 'operator') ? '' : 'none';
+        /* hidden is not disabled: hotkeys/deck/programmatic clicks
+           still fired TAKE for a locked Viewer (final audit) */
+        trans.querySelectorAll('button,select').forEach(function (el) {
+          el.disabled = !canRole(role, 'operator');
+        });
+      }
+      var muteBtn = doc.getElementById('cb-mute-btn');
+      if (muteBtn) muteBtn.disabled = !canRole(role, 'operator');
       sec.style.display = role === 'admin' ? '' : 'none';
       doc.querySelectorAll('.tabpage').forEach(function (p) {
         var need = TAB_ROLE[p.id.replace(/^tab-/, '')] || 'operator';
@@ -476,6 +485,25 @@
         if (pending) return; pending = true;
         setTimeout(function () { pending = false; apply(); }, 300);
       }).observe(doc.getElementById('dock') || doc.body, { childList: true, subtree: false });
+    }
+    /* funnel gate: every on-air write goes through writeControl.
+       A locked Viewer (PINs set) cannot send, whatever path the
+       click/hotkey/deck key took. Audience lease is read-side
+       bookkeeping and stays allowed. */
+    if (typeof global.writeControl === 'function' &&
+        !global.writeControl.__cbRoleGated) {
+      var innerWrite = global.writeControl;
+      var gated = function (mut, label) {
+        if (hasPins && !canRole(role, 'operator') &&
+            label !== 'audience lease') {
+          if (typeof global.status === 'function')
+            global.status('Locked to Viewer — enter a crew PIN (Role button) to run the channel. Nothing was sent.');
+          return Promise.resolve(false);
+        }
+        return innerWrite.call(global, mut, label);
+      };
+      gated.__cbRoleGated = true;
+      global.writeControl = gated;
     }
     apply(); armIdle(); renderAudit();
     audit.log('start', role, hasPins ? 'control room opened, PINs set' : 'control room opened, no PINs set');

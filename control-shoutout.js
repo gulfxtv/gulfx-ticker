@@ -140,6 +140,7 @@
     var thumb = e.photo
       ? '<img src="' + esc(e.photo) + '" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none" onerror="this.style.display=\'none\'">'
       : '<div style="width:64px;height:64px;border-radius:8px;background:#0a101a;flex:none;display:flex;align-items:center;justify-content:center;color:var(--dim,#93a5ba);font-size:11px">NO PHOTO</div>';
+    if (['pending', 'approved', 'rejected', 'aired'].indexOf(e.status) < 0) e.status = 'pending';
     var badgeColor = { pending: '#f5b921', approved: '#2fae57', rejected: '#e03a3a', aired: '#7db4e8' }[e.status];
     var btns = '';
     if (e.status === 'pending') {

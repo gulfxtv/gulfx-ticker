@@ -61,8 +61,13 @@
     var days = (saved && saved.days) || {};
     function day(ts) {
       var k = dayKey(ts);
-      if (!days[k]) days[k] = { sessions: {}, peak: 0, peakAt: 0, buckets: {}, simulated: 0 };
-      return days[k];
+      var d = days[k];
+      if (!d || typeof d !== 'object') d = days[k] = {};
+      if (!d.sessions || typeof d.sessions !== 'object') d.sessions = {};
+      if (!d.buckets || typeof d.buckets !== 'object') d.buckets = {};
+      d.peak = Number(d.peak) || 0; d.peakAt = Number(d.peakAt) || 0;
+      d.simulated = Number(d.simulated) || 0;
+      return d;
     }
     function windowMs(rec) { return Math.max(150000, (rec.hb || 60) * 2500); }
     function nowCounts(now) {
@@ -155,7 +160,9 @@
     var listeningSince = Date.now(), relayUp = false, es = null, backoff = 1000;
     var topic = '', server = 'https://ntfy.sh';
     try {
-      topic = global.localStorage.getItem('cb_relay_topic') || '';
+      topic = global.localStorage.getItem('cb_relay_topic') ||
+        global.CB_DEFAULT_RELAY_TOPIC ||
+        'cb-fb7f18ea1aa3c2d61abd253929ece725';
       server = (global.localStorage.getItem('cb_relay_server') || server).replace(/\/+$/, '');
     } catch (e) {}
 
@@ -283,16 +290,19 @@
         setTimeout(connect, backoff); render();
       };
     }
-    if (!topic) {
-      fetch('control.json?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          var st = (j && j.state) || {};
-          if (st.relayTopic) topic = String(st.relayTopic);
-          if (st.relayServer) server = String(st.relayServer).replace(/\/+$/, '');
+    /* a rotated topic saved in control.json wins over the built-in */
+    fetch('control.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var st = (j && j.state) || {};
+        if (st.relayTopic && String(st.relayTopic) !== topic) {
+          topic = String(st.relayTopic);
+          if (es) { try { es.close(); } catch (e) {} es = null; }
           connect();
-        }).catch(function () { render(); });
-    } else connect();
+        }
+        if (st.relayServer) server = String(st.relayServer).replace(/\/+$/, '');
+      }).catch(function () {});
+    connect();
 
     /* ---- counting lease (channel scene heartbeat) ---- */
     var leaseUntil = 0;

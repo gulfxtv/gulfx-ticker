@@ -103,7 +103,10 @@
       var split = env.__split; delete env.__split; /* never on the wire */
       var body = JSON.stringify(env);
       if (split) env.__split = split;
-      if (body.length > RELAY_MAX) return publishLarge(env, body);
+      /* ntfy cap is BYTES: emoji/unicode text under-counts as chars */
+      var byteLen = (typeof TextEncoder !== 'undefined')
+        ? new TextEncoder().encode(body).length : body.length;
+      if (byteLen > RELAY_MAX) return publishLarge(env, body);
       return publishRaw(body);
     }
     function publishRaw(body) {
@@ -114,6 +117,11 @@
         if (r && r.status === 429) {
           stats.sendFail++;
           status('Relay rate-limited (ntfy free quota) — command still going via control.json (30-90s).');
+          return false;
+        }
+        if (r && !r.ok) { /* 400/403/413 etc. is NOT sent */
+          stats.sendFail++;
+          status('Relay rejected the message (HTTP ' + r.status + ') — it did not go out instantly. Check the relay topic/server in Settings.');
           return false;
         }
         stats.sent++; global.__relayLastSent = now();
@@ -223,6 +231,14 @@
       if (st.relayTopic) return;
       /* cue / lower-third / master-mute get their own kinds so the
          channel can apply them without a full state repaint */
+      /* persistence-only keys the channel never reads: relaying them
+         burns ntfy quota (graphics library alone = ~16 chunks) */
+      ['graphicsLibrary', 'shoutQueue', 'streamLinks'].forEach(function (k) {
+        delete st[k];
+      });
+      if (!Object.keys(st).length ||
+          Object.keys(st).every(function (k) { return k === 'updated'; }))
+        return;
       var keys = Object.keys(st);
       if (st.cue && keys.length <= 3) { publish({ kind: 'cue', cue: st.cue }); return; }
       if (st.lowerThird && keys.length <= 3) {

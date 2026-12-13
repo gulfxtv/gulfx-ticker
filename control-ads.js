@@ -78,10 +78,14 @@
     function draft() {
       var sponsor = $('ads-sponsor').value === '__custom'
         ? $('ads-custom').value.trim() : $('ads-sponsor').value;
-      return { id: 'ad' + Date.now().toString(36), sponsor: sponsor,
-        hours: $('ads-hours').value.split(/[,\s]+/).map(Number)
-          .filter(function (h) { return h >= 0 && h <= 23; }),
-        perDay: Math.max(1, Math.min(48, Number($('ads-perday').value) || 1)),
+      return { id: 'ad' + Date.now().toString(36),
+        sponsor: String(sponsor).slice(0, 80),
+        hours: $('ads-hours').value.split(/[,\s]+/)
+          .filter(function (s) { return /^\d{1,2}$/.test(s); })
+          .map(Number)
+          .filter(function (h) { return h >= 0 && h <= 23; })
+          .filter(function (h, i, a) { return a.indexOf(h) === i; }),
+        perDay: Math.max(1, Math.min(48, Math.round(Number($('ads-perday').value)) || 1)),
         durationSec: Math.max(5, Math.min(60, Number($('ads-dur').value) || 15)),
         enabled: $('ads-enabled').checked };
     }
@@ -148,8 +152,8 @@
         .then(function (ok) {
           if (ok) dirty = false;
           $('ads-msg').textContent = ok
-            ? 'Saved. Channel picks it up on its next poll (~30–90s).'
-            : 'Save failed — token needed? See Settings → Connect.';
+            ? 'Saved — channel picks it up in about 1–2 seconds via relay.'
+            : 'Save failed — see Settings → Connect.';
         }).catch(function () { $('ads-msg').textContent = 'Save failed.'; });
     };
     preview(); render(); load();

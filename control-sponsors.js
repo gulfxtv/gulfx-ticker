@@ -67,7 +67,7 @@
       'that sponsor leads the next sponsor pass. Scheduled slots come from the Ad Schedule tab; ' +
       'airings land in the Proof tab. A severe warning / live Congress floor / emergency slate ' +
       'still outranks every cue here.</p>' +
-      '<div id="sponsors-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px"></div>' +
+      '<div id="sponsors-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin-top:14px"></div>' +
       '<p class="note" id="sponsors-msg" style="margin-top:12px"></p>';
     doc.getElementById('dock').appendChild(page);
     var list = page.querySelector('#sponsors-list');
@@ -89,20 +89,20 @@
         shownAt: now, durationSec: 15, until: now + 15000 } },
         'sponsor cue full-screen: ' + sp.name)
         .then(function (ok) { msg.textContent = ok
-          ? sp.name + ' cued full-screen for 15s (relay instant if set up, else ~30-90s).'
-          : 'Cue failed — check token/connection.'; });
+          ? sp.name + ' cued full-screen for 15s (about 1–2 seconds via relay).'
+          : 'Cue failed — check connection.'; });
     }
     function cueOverlay(sp) {
       save({ sponsorCard: { visible: true, sponsor: sp.key, shownAt: Date.now(), hideSec: 20 } },
         'sponsor cue overlay: ' + sp.name)
         .then(function (ok) { msg.textContent = ok
-          ? sp.name + ' overlay card cued (~20s).' : 'Cue failed — check token/connection.'; });
+          ? sp.name + ' overlay card cued (~20s).' : 'Cue failed — check connection.'; });
     }
     function cueNext(sp) {
       save({ sponsorNext: sp.key }, 'sponsor next in rotation: ' + sp.name)
         .then(function (ok) { msg.textContent = ok
           ? sp.name + ' will lead the next sponsor rotation pass.'
-          : 'Save failed — check token/connection.'; });
+          : 'Save failed — check connection.'; });
     }
     function card(sp, blocked) {
       var d = doc.createElement('div');

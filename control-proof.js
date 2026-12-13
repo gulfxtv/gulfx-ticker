@@ -35,7 +35,9 @@
   var entries = load();
 
   function load() {
-    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.map(norm).filter(Boolean); }
     catch (e) { return []; }
   }
   function save() {
@@ -51,10 +53,12 @@
     /* r5: monitors/previews never count as airings, even via paste import */
     if (e.monitor || e.preview || e.air === false ||
         /monitor|preview|control/i.test(String(e.source || e.origin || ''))) return null;
+    var when = new Date(e.ts);
+    if (isNaN(when.getTime())) return null; /* fuzzed ts crashed import */
     var type = ['scene', 'rail', 'overlay', 'ad-schedule'].indexOf(e.type) >= 0 ? e.type : 'scene';
     return {
-      id: String(e.id || (Date.parse(e.ts) + '|' + type + '|' + e.sponsor)),
-      ts: new Date(e.ts).toISOString(),
+      id: String(e.id || (when.getTime() + '|' + type + '|' + e.sponsor)),
+      ts: when.toISOString(),
       sponsor: String(e.sponsor).replace(/\s+/g, ' ').trim(),
       type: type,
       durationSec: Math.max(0, Number(e.durationSec) || 0)
@@ -120,10 +124,12 @@
       (entries.length > 200 ? ' (showing latest 200; CSV has all)' : '');
   }
   function exportCSV() {
-    var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+    var q = function (v) { var s = String(v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; /* CSV formula guard */
+      return '"' + s.replace(/"/g, '""') + '"'; };
     var lines = ['timestamp_iso,local_time,sponsor,type,duration_sec'];
     entries.forEach(function (e) {
-      lines.push([e.ts, new Date(e.ts).toLocaleString('en-US'), q(e.sponsor), e.type, e.durationSec].join(','));
+      lines.push([e.ts, q(new Date(e.ts).toLocaleString('en-US')), q(e.sponsor), e.type, e.durationSec].join(','));
     });
     var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     var a = document.createElement('a');

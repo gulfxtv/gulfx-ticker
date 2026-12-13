@@ -109,7 +109,7 @@
         '<button id="cbg-down">■ Take Down</button>' +
         '<button id="cbg-png">⬇ Export PNG 1920×1080</button>' +
       '</div>' +
-      '<p class="note" style="margin-top:8px">Short text rides the instant relay; a photo graphic goes via control.json and lands in ~30–90s.</p>' +
+      '<p class="note" style="margin-top:8px">Sends ride the instant relay (about 1–2 seconds). A big uploaded photo may be too large to send — use a photo URL for photos.</p>' +
       '<h3>Library</h3>' +
       '<div class="row"><input id="cbg-libname" placeholder="Name this graphic…" maxlength="80">' +
       '<button class="big" style="flex:0 0 auto" id="cbg-libsave">Save</button></div>' +
@@ -201,7 +201,7 @@
         note.innerHTML = 'Uploaded photo ready (~' + kb + ' KB). ' +
           (cur.photoData.length > G.PHOTO_STATE_CAP
             ? '<span class="cbg-warn">Too big to send to air — it will air on the color background. Use a photo URL instead.</span>'
-            : 'It airs via control.json (~30–90s), not the instant relay.');
+            : 'It airs via the instant relay.');
       } else if (cur.photoUrl) note.textContent = 'Photo URL set. Cross-origin photos may be dropped from PNG export.';
       else note.textContent = '';
     }
@@ -316,7 +316,9 @@
     renderLibrary();
     syncLibrary('graphics library "' + name + '"').then(function (ok) {
       status(localOk
-        ? 'Saved "' + name + '"' + (ok ? ' and synced to control.json.' : ' on this browser (sync needs the token).')
+        ? 'Saved "' + name + '"' + (ok && localStorage.getItem('cb_control_token')
+            ? ' and synced to control.json.'
+            : ' on this browser (syncing to other browsers needs the token).')
         : 'Browser storage is full — "' + name + '" could not be saved locally (photo too big?).');
     });
   }
@@ -325,8 +327,10 @@
   function graphicForAir(mode) {
     var g = G.normalize(cur);
     var warn = '';
-    if (g.bgType === 'photo' && cur.photoData && cur.photoData.length > G.PHOTO_STATE_CAP) {
-      warn = ' Photo was too big to send, so it airs on the color background — use a photo URL for photos.';
+    /* relay chunk ceiling is ~96KB: a bigger photoData silently never
+       airs without a token, despite the old 240KB cap */
+    if (g.bgType === 'photo' && cur.photoData && cur.photoData.length > 80000) {
+      warn = ' Photo was too big to send instantly, so it airs on the color background — use a photo URL for photos.';
       g.bgType = 'gradient';
     }
     var now = Date.now();
@@ -394,12 +398,24 @@
     reader.onload = function () {
       var img = new Image();
       img.onload = function () {
-        var s = Math.min(1, 1600 / img.naturalWidth, 1600 / img.naturalHeight);
+        var s = Math.min(1, 1280 / img.naturalWidth, 1280 / img.naturalHeight);
         var c = document.createElement('canvas');
         c.width = Math.max(1, Math.round(img.naturalWidth * s));
         c.height = Math.max(1, Math.round(img.naturalHeight * s));
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        cur.photoData = c.toDataURL('image/jpeg', 0.82);
+        cur.photoData = c.toDataURL('image/jpeg', 0.72);
+        /* relay chunk ceiling ~96KB: step quality/size down until it fits */
+        var q = 0.6;
+        while (cur.photoData.length > 80000 && q >= 0.3) {
+          cur.photoData = c.toDataURL('image/jpeg', q); q -= 0.15;
+        }
+        if (cur.photoData.length > 80000) {
+          var c2 = document.createElement('canvas');
+          c2.width = Math.max(1, Math.round(c.width / 2));
+          c2.height = Math.max(1, Math.round(c.height / 2));
+          c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height);
+          cur.photoData = c2.toDataURL('image/jpeg', 0.6);
+        }
         cur.photoUrl = ''; $('cbg-photourl').value = '';
         cur.bgType = 'photo'; fillEditor();
         status('Photo ready (~' + Math.round(cur.photoData.length * 0.75 / 1024) + ' KB after shrinking).');

@@ -97,14 +97,17 @@
   /* r5: ?base=/?src= allowlist — same origin or the live site only,
      so a crafted link can't put a foreign page in the OBS source */
   function okUrl(u){
+    if(!u) return null; /* '' would resolve to THIS page: backup-in-backup recursion (final audit) */
     try{ var x=new URL(u,location.href);
       return (x.origin===location.origin||x.origin==='https://gulfxtv.github.io')
         && /^https?:$/.test(x.protocol) ? x.href : null; }catch(e){ return null; } }
   var BASE = okUrl(qs.get('base')||'') || 'https://gulfxtv.github.io/gulfx-ticker/';
   if (BASE.slice(-1) !== '/') BASE += '/';
   var SRC = okUrl(qs.get('src')||'') || (BASE + '24cast.html');
-  var BEAT_MS  = Math.max(3, parseInt(qs.get('beat')  || '20', 10)) * 1000;
-  var RETRY_MS = Math.max(3, parseInt(qs.get('retry') || '30', 10)) * 1000;
+  function secsParam(name,def){ var v=parseInt(qs.get(name)||'',10);
+    return (isFinite(v)?Math.max(3,Math.min(600,v)):def)*1000; }
+  var BEAT_MS  = secsParam('beat',20);
+  var RETRY_MS = secsParam('retry',30);
   var TIMEOUT_MS = 8000, FAIL_LIMIT = 2;
   if (qs.get('debug')) document.body.classList.add('debug');
 

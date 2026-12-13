@@ -412,10 +412,10 @@
       featuredId = commentId || '';
       sendPatch(patch, 'facebook comment featured: ' + (name || 'viewer')).then(function (ok) {
         setStatus(ok === false
-          ? 'Feature send failed — check the GitHub token in Settings. Comment NOT on air.'
+          ? 'Feature send failed — check the relay connection. Comment NOT on air.'
           : 'Featured on air: ' + (name || '(no name)') +
             (hideSec() ? ' (auto-hides in ' + hideSec() + 's)' : ' (stays until Hide)') +
-            '. Lands instantly via relay if set up, else 30-90s via control.json.');
+            '. Lands in about 1–2 seconds via relay.');
         render();
       }).catch(function (e) {
         setStatus('Feature send failed: ' + (e && e.message ? e.message : e), true);
