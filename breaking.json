@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T00:16:35.321480+00:00",
+ "updated": "2026-12-13T00:45:57.748512+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,28 +25,28 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 7 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Five shot, two dead after Tennessee shooting",
+   "title": "Biloxi social club gives toys to Coast families at fifth annual Christmas event",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-12T23:05:24+00:00",
-   "summary": "Two people are dead and three others injured following a mass shooting in North Memphis on Friday.",
-   "url": "https://www.wlox.com/2026/12/12/five-shot-two-dead-after-tennessee-shooting/",
-   "breaking": true,
+   "published": "2026-12-13T00:17:07+00:00",
+   "summary": "It is the fifth year the club has given Coast families a chance to pick out gifts for their children.",
+   "url": "https://www.wlox.com/2026/12/13/biloxi-social-club-gives-toys-coast-families-fifth-annual-christmas-event/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -66,6 +66,16 @@
    "published": "2026-12-13T00:00:28+00:00",
    "summary": "Some good news for Millsaps College in Jackson, the college was awarded a $400,000 grant from NASA. Undergraduate researchers at Millsaps College are teaming up with NASA to study whether liquid water can exist on Mars. Led by chemistry professor Dr. Timothy Ward, students will t",
    "url": "https://www.wxxv25.com/millsaps-college-awarded-grant-from-nasa/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Five shot, two dead after Tennessee shooting",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-12T23:05:24+00:00",
+   "summary": "Two people are dead and three others injured following a mass shooting in North Memphis on Friday.",
+   "url": "https://www.wlox.com/2026/12/12/five-shot-two-dead-after-tennessee-shooting/",
    "breaking": false,
    "marked": false
   },
@@ -210,16 +220,6 @@
    "marked": false
   },
   {
-   "title": "Single-vehicle fire causes temporary closure on I-59 southbound",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-12T18:43:49+00:00",
-   "summary": "JONES COUNTY, Miss. (WHLT) - Emergency crews responded to a single-vehicle fire on Interstate 59 southbound Saturday morning, temporarily closing a portion of the roadway. The Moselle Volunteer Fire Department was dispatched to the scene on December 12, 2026, at 11:16 a.m., where",
-   "url": "https://www.wjtv.com/news/pine-belt/single-vehicle-fire-causes-temporary-closure-on-i-59/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Canada, India announce deal to reduce or eliminate nearly all tariffs",
    "source": "CBS News",
    "scope": "national",
@@ -306,26 +306,6 @@
    "published": "2026-12-12T19:21:21+00:00",
    "summary": "President Trump has signed a bill to keep the government funded for another three months, eliminating the threat of a shutdown.",
    "url": "https://www.cbsnews.com/news/government-shutdown-senate-house/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Deadly shooting at Islamic center was \"targeted attack,\" police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-12T18:42:24+00:00",
-   "summary": "One person was killed and another wounded in a shooting Friday afternoon at the Islamic Dawah Center in Milwaukee, authorities said. The suspected gunman is dead.",
-   "url": "https://www.cbsnews.com/news/milwaukee-shooting-islamic-dawa-center-police/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nationwide rallies honor Jacky Liang, Chinese chef killed in the New York subway",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-12T18:21:24+00:00",
-   "summary": "Community groups across the country will hold a 42-second moment of silence for 42-year-old Liang Jie Cai, known as Jacky. The call to action follows a nationwide outcry surrounding the Chinese immigrant's death.",
-   "url": "https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally",
    "breaking": false,
    "marked": false
   }
