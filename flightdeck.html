@@ -346,18 +346,19 @@ const MAP_STYLE={
      layout:{"text-field":["get","name"],"text-size":17,
              "text-font":["Noto Sans Regular"],"symbol-placement":"line",
              "text-rotation-alignment":"map","text-allow-overlap":false,
-             "text-padding":4},
+             "text-padding":12,"symbol-sort-key":6},
      paint:{"text-color":"#c2daf2","text-halo-color":"#081c30","text-halo-width":1.7}},
     {id:"place-names",type:"symbol",source:"ofm","source-layer":"place",
      filter:["in",["get","class"],["literal",["city","town","suburb","neighbourhood"]]],
      layout:{"text-field":["get","name"],
              "text-size":["interpolate",["linear"],["zoom"],8,["match",["get","class"],"city",21,"town",17,13],13,["match",["get","class"],"city",30,"town",24,18]],
              "text-font":["Noto Sans Bold"],"text-allow-overlap":false,
-             "text-padding":6},
+             "text-padding":16,"symbol-sort-key":5},
      paint:{"text-color":"#f2f8ff","text-halo-color":"#06182c","text-halo-width":2.2}},
     {id:"water-names",type:"symbol",source:"ofm","source-layer":"water_name",
      layout:{"text-field":["get","name"],"text-size":19,
-             "text-font":["Noto Sans Italic"]},
+             "text-font":["Noto Sans Italic"],"text-allow-overlap":false,
+             "text-padding":12,"symbol-sort-key":7},
      paint:{"text-color":"#8fbcdf","text-halo-color":"#081c30","text-halo-width":1.5}}
   ]
 };
@@ -379,8 +380,9 @@ const AIRFIELD_LAYERS=[
      layout:{"text-field":["get","ident"],"text-size":42,
              "text-font":["Noto Sans Bold"],
              "text-rotation-alignment":"viewport",
-             "text-pitch-alignment":"viewport","text-allow-overlap":true,
-             "text-ignore-placement":true},
+             "text-pitch-alignment":"viewport","text-allow-overlap":false,
+             "text-ignore-placement":false,"text-padding":10,
+             "symbol-sort-key":1},
      paint:{"text-color":"#ffffff","text-halo-color":"rgba(6,14,26,.9)",
             "text-halo-width":2.6}}
 ];
@@ -442,8 +444,16 @@ function initMap(){
   map.on("idle",()=>{ mapIdle=true; updatePPN(); });
   map.on("move",()=>{ mapIdle=false; updatePPN(); });
 }
+let framedKey="";
 function frameAirfield(animate){
   if(!map||!mapReady) return;
+  /* Preloaded iframe already framed this airport (parent preloads
+     with ?airport=, then postMessages the same code at enter):
+     a 2.1 s flyTo to the camera we are already on only made the
+     board (new airport, instant) and map (in transit) disagree. */
+  const key=cur+"|"+(regional?"regional":"field");
+  if(animate&&key===framedKey) animate=false;
+  framedKey=key;
   const cam=airportCamera(cur);
   if(regional){
     /* Quiet field: frame the airport AND its nearest traffic as
@@ -454,7 +464,7 @@ function frameAirfield(animate){
        at all = 28 nm on the field. North-up, flatter pitch. */
     const a=AIRPORTS[cur];
     let cLat=a.lat, cLon=a.lon, radiusNm=28;
-    const near=planesNow()
+    const near=planesSnapshot(1500)
       .filter(p=>p.alt_baro!=="ground")
       .map(p=>({p,d:distBearing(p.dlat,p.dlon).nm}))
       .filter(o=>o.d<55).sort((x,y)=>x.d-y.d)[0];
@@ -468,7 +478,7 @@ function frameAirfield(animate){
       {padding:{top:120,bottom:80,left:50,right:50},bearing:0});
     const zoom=target?target.zoom:9, center=target?target.center:cam.center;
     if(animate) map.flyTo({center,zoom,pitch:28,bearing:0,
-      duration:2100,curve:1.3,essential:true});
+      duration:1300,curve:1.3,essential:true});
     else map.jumpTo({center,zoom,pitch:28,bearing:0});
     const src0=map.getSource("airfield");
     if(src0) src0.setData(runwayGeoJSON(cur));
@@ -480,7 +490,7 @@ function frameAirfield(animate){
   const center=target?target.center:cam.center;
   if(animate){
     map.flyTo({center,zoom,pitch:55,bearing:cam.bearing,
-      duration:2100,curve:1.3,essential:true});
+      duration:1300,curve:1.3,essential:true});
   }else{
     map.jumpTo({center,zoom,pitch:55,bearing:cam.bearing});
   }
@@ -510,6 +520,8 @@ async function prefetchNext(){
 }
 const glowSprites=new Map();
 function glow(x,y,r,color){
+  /* alpha-variant colors mint sprites; cap the cache for 24/7 runs */
+  if(glowSprites.size>96) glowSprites.clear();
   let sp=glowSprites.get(color);
   if(!sp){ sp=document.createElement("canvas"); sp.width=sp.height=128;
     const c=sp.getContext("2d");
@@ -520,15 +532,21 @@ function glow(x,y,r,color){
 }
 
 /* ---- live data ---- */
-let feed=null, feedAt=0;
+let feed=null, feedAt=0, feedLoadAt=0;
 async function loadFeed(){
+  feedLoadAt=Date.now();
   try{ const r=await fetch("flightdeck.json?t="+Date.now(),{cache:"no-store"});
     if(r.ok){ feed=await r.json(); feedAt=Date.now(); updateQuiet(); } }catch(e){}
   feedTried=true; maybeHideSlate();
 }
+/* Enter/visible refresh: hidden-iframe timers throttle (20 s poll
+   can stretch to ~1 min), which is how a 4-min feed aired as
+   "UPDATED 6M AGO". Our own JSON is cheap — refetch on enter,
+   throttled, never touching adsb.lol from the page. */
+function loadFeedSoon(){ if(Date.now()-feedLoadAt>8000) loadFeed(); }
 function nearTraffic(radius){ radius=radius||15;
   /* traffic that would actually show in the tight airfield frame */
-  return planesNow().filter(p=>{
+  return planesSnapshot(1500).filter(p=>{
     if(p.alt_baro==="ground") return true;
     const alt=typeof p.alt_baro==="number"?p.alt_baro:99999;
     return alt<20000&&distBearing(p.dlat,p.dlon).nm<radius;
@@ -549,7 +567,7 @@ loadFeed();
 /* stagger the 20 s feed refresh off the board/clock timers so the
    fetch+parse never lands on the same frame as a board roll
    (Dec 13, 2026 freeze hunt: aligned timers = visible hitch) */
-setTimeout(()=>setInterval(loadFeed,20000),7000);
+setTimeout(()=>setInterval(loadFeed,15000),7000);
 function airportFeed(){ return feed&&feed.airports?feed.airports[cur]:null; }
 function dataAgeS(){ const a=airportFeed(); if(!a) return Infinity;
   return (Date.now()-Date.parse(a.fetched_at))/1000; }
@@ -566,6 +584,19 @@ function dataAgeS(){ const a=airportFeed(); if(!a) return Infinity;
    the velocity vector + seeded trail (drawPlanes) make the true
    motion readable instead. */
 const motion=new Map(); /* hex -> displayed state */
+/* One snapshot for board + map (Luke, Dec 13: they disagreed).
+   planesNow() integrates motion, so every extra caller advanced
+   the state and read a different position/alt than the map drew.
+   drawPlanes computes fresh each frame and stores the snapshot;
+   board/traffic/regional/active-end readers reuse that exact
+   array while it is fresh, and only recompute when rAF is paused
+   (hidden preload) and the snapshot is genuinely stale. */
+let snap=null, snapAt=0, snapCur=null;
+function planesSnapshot(maxAgeMs){
+  if(snap&&snapCur===cur&&performance.now()-snapAt<(maxAgeMs||1500))
+    return snap;
+  return planesNow();
+}
 function targetPos(p,age){
   let lat=p.lat, lon=p.lon;
   const gs=p.gs||0, trk=(p.track==null?0:p.track)*Math.PI/180;
@@ -581,11 +612,15 @@ function targetPos(p,age){
   return {lat,lon,alt};
 }
 function planesNow(){
-  const a=airportFeed(); if(!a||!a.planes) return [];
+  const a=airportFeed();
+  if(!a||!a.planes){ snap=[]; snapAt=performance.now(); snapCur=cur; return snap; }
   const age=Math.min(Math.max(dataAgeS(),0),360);
-  const now=performance.now(), out=[];
+  const now=performance.now(), out=[], seenHex=new Set();
   for(const p of a.planes){
     if(p.lat==null||p.lon==null) continue;
+    const hexKey=p.hex||((p.flight||"").trim()+"|"+p.r);
+    if(seenHex.has(hexKey)) continue; /* dup feed row: draw/list once */
+    seenHex.add(hexKey);
     const tgt=targetPos(p,age);
     const key=p.hex||((p.flight||"").trim()+"|"+p.r);
     let st=motion.get(key);
@@ -643,10 +678,24 @@ function planesNow(){
     out.push(Object.assign({},p,{dlat:st.lat,dlon:st.lon,
       dalt:st.alt,hist:st.hist}));
   }
-  if(motion.size>300)
+  /* 24/7 bound: airport switches strand old hexes in the map */
+  if(motion.size>220)
     for(const [k,st] of motion)
-      if(now-st.seenAt>600000) motion.delete(k);
+      if(now-st.seenAt>180000) motion.delete(k);
+  snap=out; snapAt=now; snapCur=cur;
   return out;
+}
+
+/* Label collision registry, reset each frame: pill/banner/footer
+   plus the regional airport plate and ring labels reserve their
+   rects so plane labels route around them instead of overlapping
+   (KGPT plate over the town label, Luke Dec 13). */
+let reservedRects=[];
+function reserveRect(x,y,w,h){ reservedRects.push([x,y,w,h]); }
+function rectOverlapArea(x,y,w,h,r){
+  const ox=Math.min(x+w,r[0]+r[2])-Math.max(x,r[0]);
+  const oy=Math.min(y+h,r[1]+r[3])-Math.max(y,r[1]);
+  return (ox>0&&oy>0)?ox*oy:0;
 }
 
 /* ---- airfield drawing ---- */
@@ -664,7 +713,7 @@ function activeEnds(){
   let ref=null;
   if(m&&typeof m.wdir==="number"&&m.wdir>0&&(m.wspd||0)>=3) ref=m.wdir;
   else{
-    const inb=planesNow().filter(p=>p.alt_baro!=="ground"&&
+    const inb=planesSnapshot(1500).filter(p=>p.alt_baro!=="ground"&&
       typeof p.alt_baro==="number"&&p.alt_baro<8000&&
       (p.baro_rate||0)<-300&&p.track!=null&&
       distBearing(p.dlat,p.dlon).nm<25);
@@ -706,8 +755,10 @@ function drawRunwayLights(rw,t,rwIdx,active){
     /* PAPI: one grouped bar on a dark plate, labeled — intentional,
        not stray pixels (Luke, Dec 12); active approach end only */
     if(isActive){
-      const bx=e[0]+ex*ppn*0.15-nx*(halfW+42),
-            by=e[1]+ey*ppn*0.15-ny*(halfW+42);
+      const bx=Math.max(40,Math.min(MAPW()-40,
+              e[0]+ex*ppn*0.15-nx*(halfW+42))),
+            by=Math.max(84,Math.min(H-84,
+              e[1]+ey*ppn*0.15-ny*(halfW+42)));
       ctx.save(); ctx.translate(bx,by); /* plate stays horizontal: label readable */
       ctx.fillStyle="rgba(4,12,24,.88)";
       ctx.strokeStyle="rgba(200,225,255,.65)"; ctx.lineWidth=1.4;
@@ -809,7 +860,8 @@ function drawRegional(t){
     const rlab=nm+" NM", rtw=ctx.measureText(rlab).width+16;
     /* west point of each ring: SW labels hid under the airport
        plate (10 NM label in Dec 13 audit shot) */
-    const rx=c[0]-nm*ppn-rtw/2, ry=c[1];
+    const rx=Math.max(8,Math.min(MAPW()-rtw-8,c[0]-nm*ppn-rtw/2)), ry=c[1];
+    reserveRect(rx,ry-14,rtw,28);
     ctx.shadowBlur=0; ctx.fillStyle="rgba(4,14,28,.94)";
     ctx.beginPath(); ctx.roundRect(rx,ry-14,rtw,28,8); ctx.fill();
     ctx.strokeStyle="rgba(140,205,255,.55)"; ctx.lineWidth=1.2; ctx.stroke();
@@ -825,11 +877,17 @@ function drawRegional(t){
   const tw=ctx.measureText(label).width+24;
   ctx.fillStyle="rgba(4,14,28,.96)"; /* opaque: town labels behind
      (Biloxi/Bay St. Louis in audit) must not bleed through */
-  /* +40 clears the map's own town label centered on the field */
-  ctx.beginPath(); ctx.roundRect(c[0]-tw/2,c[1]+40,tw,38,9); ctx.fill();
+  /* Above the field, clear of the map's town label centered on it
+     (the old +40 plate sat on "Gulfport"); below only when the
+     field is too near the top. Clamped inside the map, and the
+     rect is reserved so plane labels route around it. */
+  const px=Math.max(tw/2+12,Math.min(MAPW()-tw/2-12,c[0]));
+  const py=c[1]>210?c[1]-96:Math.min(c[1]+52,H-110);
+  reserveRect(px-tw/2,py,tw,38);
+  ctx.beginPath(); ctx.roundRect(px-tw/2,py,tw,38,9); ctx.fill();
   ctx.strokeStyle="rgba(245,185,33,.8)"; ctx.lineWidth=1.6; ctx.stroke();
   ctx.fillStyle="#fff"; ctx.textBaseline="middle";
-  ctx.fillText(label,c[0],c[1]+60);
+  ctx.fillText(label,px,py+20);
   ctx.restore();
 }
 /* ---- planes ---- */
@@ -904,7 +962,9 @@ function altTxt(p){
   if(p.alt_baro==="ground") return "GND";
   const alt=typeof p.dalt==="number"?p.dalt:p.alt_baro;
   if(typeof alt!=="number") return "";
-  const a=alt>=18000?"FL"+Math.round(alt/100):(Math.round(alt/10)*10).toLocaleString()+" ft";
+  /* nearest 100, same rounding as the board row — board and map
+     label must read the same altitude for the same plane */
+  const a=alt>=18000?"FL"+Math.round(alt/100):(Math.round(alt/100)*100).toLocaleString()+" ft";
   const r=p.baro_rate||0;
   return a+(r>300?" ▲":r<-300?" ▼":"");
 }
@@ -969,8 +1029,15 @@ function drawPlanes(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   list.sort((a,b)=>Math.hypot(a.x-c[0],a.y-c[1])-Math.hypot(b.x-c[0],b.y-c[1]));
   edge.forEach(o=>{
-    let ex=Math.max(64,Math.min(MAPW()-64,o.x)), ey=Math.max(120,Math.min(H-118,o.y));
-    if(ex<720&&ey<275) ey=285; /* keep clear of the header card */
+    let ex=Math.max(64,Math.min(MAPW()-64,o.x)), ey=Math.max(150,Math.min(H-118,o.y));
+    /* keep clear of pill/banner (top-left) and of other edge marks */
+    for(let k=0;k<6;k++){
+      const hit=(ex<760&&ey<300)||reservedRects.some(r=>
+        rectOverlapArea(ex-30,ey-30,60,84,r)>0);
+      if(!hit) break;
+      ey+=92; if(ey>H-118){ ey=330; ex=Math.min(MAPW()-64,ex+150); }
+    }
+    reserveRect(ex-30,ey-24,60,82);
     ctx.save(); ctx.globalAlpha=ghost?0.4:0.8;
     ctx.strokeStyle="rgba(125,200,255,.75)"; ctx.lineWidth=2;
     ctx.beginPath(); ctx.arc(ex,ey,17,0,7); ctx.stroke(); ctx.restore();
@@ -985,22 +1052,34 @@ function drawPlanes(t){
   });
   list.forEach(o=>drawPlane(o.p,o.x,o.y,t,ghost));
   ctx.font="700 21px Arial"; ctx.textBaseline="middle";
-  const placed=[];
+  const placed=reservedRects.slice();
   list.filter(o=>o.y>70&&o.y<H-80&&o.x>-40&&o.x<MAPW()-40).slice(0,14).forEach(o=>{
     const name=(o.p.flight||"").trim()||o.p.r||o.p.hex||"";
     const line2=[o.p.t||"",altTxt(o.p),
       o.p.gs?Math.round(o.p.gs)+" kt":""].filter(Boolean).join("  ");
     const w=Math.max(ctx.measureText(name).width,ctx.measureText(line2).width)+22;
-    /* label on the side opposite travel so it never covers the
-       velocity vector ahead of the plane */
+    /* Candidate spots around the plane, side opposite travel first
+       (never covers the velocity vector); pick the first with no
+       overlap vs placed/reserved rects, else least overlap. Every
+       candidate is clamped fully inside the map — no clipped
+       labels at the board edge or frame edges. */
     const eastbound=o.p.track!=null&&Math.sin(o.p.track*Math.PI/180)>0.3;
-    let lx=eastbound?o.x-30-w:o.x+30;
-    lx=Math.min(Math.max(12,lx),MAPW()-w-14);
-    let ly=Math.min(Math.max(96,o.y-8),H-116);
-    if(lx<720&&ly<275) lx=Math.max(lx,Math.min(o.x+30,MAPW()-w-14)), ly=Math.max(ly,290);
-    for(let k=0;k<4;k++){
-      const hit=placed.some(r=>lx<r[0]+r[2]&&lx+w>r[0]&&ly-26<r[1]+r[3]&&ly+26>r[1]);
-      if(!hit) break; ly=Math.min(ly+56,H-116);
+    const side=eastbound?-1:1;
+    const cands=[
+      [o.x+side*30-(side<0?w:0),o.y-8],
+      [o.x-side*30-(side>0?w:0),o.y-8],
+      [o.x-w/2,o.y+52],[o.x-w/2,o.y-60],
+      [o.x+side*30-(side<0?w:0),o.y+48],
+      [o.x+side*30-(side<0?w:0),o.y-64],
+      [o.x-w/2,o.y+108],[o.x-w/2,o.y-116]];
+    let lx=12,ly=96,bestScore=Infinity;
+    for(const [cx0,cy0] of cands){
+      const tx=Math.min(Math.max(12,cx0),Math.max(12,MAPW()-w-14));
+      const ty=Math.min(Math.max(84,cy0),H-116);
+      let score=0;
+      for(const r of placed) score+=rectOverlapArea(tx,ty-26,w,52,r);
+      if(score<bestScore){ bestScore=score; lx=tx; ly=ty; }
+      if(score===0) break;
     }
     placed.push([lx,ly-26,w,52]);
     ctx.globalAlpha=ghost?0.55:0.92;
@@ -1024,11 +1103,14 @@ function drawPlanes(t){
    positions from flightdeck.json, inferred inbound/outbound — labeled
    LIVE TRAFFIC, not a schedule. Weather: METAR in flightdeck.json
    (aviationweather.gov). Nothing invented; stale/missing says so. */
-let delayFeed=null;
+let delayFeed=null, delayTried=false, delayLoadAt=0;
 async function loadDelays(){
+  delayLoadAt=Date.now();
   try{ const r=await fetch("flights.json?t="+Date.now(),{cache:"no-store"});
     if(r.ok) delayFeed=await r.json(); }catch(e){}
+  delayTried=true;
 }
+function loadDelaysSoon(){ if(Date.now()-delayLoadAt>30000) loadDelays(); }
 loadDelays(); setInterval(loadDelays,60000);
 const BCOLS=24;
 const boardEl=document.getElementById("board");
@@ -1052,11 +1134,28 @@ function makeCell(){
     const c=document.createElement("span"); c.className="ch";
     c.textContent="\u00a0"; h.appendChild(c); el.appendChild(h); return c; };
   return {el,bt:mk("bt"),bb:mk("bb"),bfT:mk("bfT"),bfB:mk("bfB"),
-          ch:" ",target:" ",timer:0,rolling:false,force:false,queue:[]};
+          ch:" ",target:" ",timer:0,rolling:false,force:false,queue:[],
+          deadline:0,anims:[]};
 }
 function cellShow(cell,ch){
   cell.ch=ch;
   cell.bt.textContent=dispCh(ch); cell.bb.textContent=dispCh(ch);
+}
+/* Hard settle: cancel any roll and paint the target now. Used
+   pre-visible (hidden preload / slate up), on visibility return,
+   and by the deadline watchdog — gibberish can never air for
+   seconds because a timer was throttled or the GPU janked. */
+function cellSnap(cell){
+  clearTimeout(cell.timer);
+  cell.anims.forEach(a=>{ try{a.cancel();}catch(e){} });
+  cell.anims=[];
+  cell.bfT.parentElement.style.visibility="hidden";
+  cell.bfB.parentElement.style.visibility="hidden";
+  cell.rolling=false; cell.force=false; cell.queue=[];
+  cellShow(cell,cell.target);
+}
+function boardSnapAll(){
+  boardRows.forEach(r=>r.cells.forEach(c=>{ if(c.rolling) cellSnap(c); }));
 }
 function cellPath(cell){
   /* Plan the roll: forward through the flap sequence, landing
@@ -1067,7 +1166,7 @@ function cellPath(cell){
   let dist=(to-from+FLAPS.length)%FLAPS.length;
   if(cell.force&&dist<10) dist+=FLAPS.length;
   if(dist===0){ cell.queue=[]; return; }
-  const steps=Math.min(dist,4), q=[];
+  const steps=Math.min(dist,3), q=[];
   for(let i=1;i<=steps;i++)
     q.push(FLAPS[(from+Math.round(i*dist/steps))%FLAPS.length]);
   q[q.length-1]=cell.target;
@@ -1077,7 +1176,7 @@ function cellStep(cell){
   if(!cell.queue||!cell.queue.length) cellPath(cell);
   const next=cell.queue.shift();
   if(next===undefined){ cell.rolling=false; cell.force=false; return; }
-  const stepMs=22+Math.random()*4; /* 30-38ms per flap: snappy roll */
+  const stepMs=19+Math.random()*3; /* ~20ms/flap, 3 flaps: <70ms roll */
   const half=stepMs/2;
   cell.bt.textContent=dispCh(next);       /* revealed as top leaf falls */
   cell.bfT.textContent=dispCh(cell.ch);
@@ -1092,10 +1191,14 @@ function cellStep(cell){
                  {transform:"rotateX(0deg)"}],
                 {duration:half,delay:half,
                  easing:"cubic-bezier(.2,.6,.35,1)",fill:"forwards"});
+  cell.anims=[aT,aB];
   cell.timer=setTimeout(()=>{
+    /* deadline watchdog: a late timer (throttled hidden iframe,
+       OBS jank) snaps to target instead of extending gibberish */
+    if(performance.now()>cell.deadline){ cellSnap(cell); return; }
     cellShow(cell,next);
     leafT.style.visibility="hidden"; leafB.style.visibility="hidden";
-    aT.cancel(); aB.cancel();
+    aT.cancel(); aB.cancel(); cell.anims=[];
     if(cell.queue.length) cellStep(cell);
     else if(cell.ch!==cell.target){ cellPath(cell); cellStep(cell); }
     else{ cell.rolling=false; cell.force=false; }
@@ -1110,7 +1213,23 @@ function cellRoll(cell,ch,delay,force){
   if(cell.rolling){ if(changed) cell.queue=[]; return; }
   if(cell.ch===ch&&!cell.force) return;
   cell.rolling=true; cell.queue=[];
-  cell.timer=setTimeout(()=>cellStep(cell),delay);
+  cell.deadline=performance.now()+delay+650; /* settle <0.8 s, hard */
+  cell.timer=setTimeout(()=>{
+    if(performance.now()>cell.deadline){ cellSnap(cell); return; }
+    cellStep(cell);
+  },delay);
+}
+function boardPreSettle(){
+  /* Pre-settle before visible (Luke, Dec 13: flap gibberish 9 s on
+     air). The board airs beside the loading slate, and the iframe
+     is preloaded hidden where timers/rAF throttle — in both states
+     paint settled text instantly, never roll. Rolling is only for
+     a live, visible board, and even then settles in ~0.2 s. */
+  if(document.hidden) return true;
+  const slate=document.getElementById("loadslate");
+  if(slate&&!slate.classList.contains("hide")) return true;
+  if(!feedTried||!delayTried) return true;
+  return false;
 }
 function boardSet(rows){
   /* scale rows to fill board height — no dead black third */
@@ -1123,41 +1242,51 @@ function boardSet(rows){
   boardEl.style.setProperty("--bfont",Math.min(rowh*0.76,cellW*1.5)+"px");
   boardEl.style.setProperty("--bigfont",Math.min(rowh*0.85,cellW*1.55)+"px");
   const force=boardForce; boardForce=false;
-  const instant=boardInstant; boardInstant=false;
-  /* persistent row/cell grid — tiles roll, DOM is never rebuilt */
-  while(boardRows.length<rows.length){
-    const div=document.createElement("div"); boardEl.appendChild(div);
-    const cells=[];
-    for(let j=0;j<BCOLS;j++){ const c=makeCell();
-      div.appendChild(c.el); cells.push(c); }
-    boardRows.push({div,cells,text:"",cls:""});
-  }
-  while(boardRows.length>rows.length){
-    const r=boardRows.pop();
-    r.cells.forEach(c=>clearTimeout(c.timer));
+  const instant=boardInstant||boardPreSettle(); boardInstant=false;
+  /* Keyed persistent rows: inserting/removing a row (regional
+     banner, NO TRAFFIC DATA, delay wrap) used to shift every row
+     below it, re-rolling the whole board into gibberish each time
+     data trickled in. Rows now keep identity by key; only rows
+     whose text actually changed roll. */
+  const byKey=new Map(boardRows.map(r=>[r.key,r]));
+  const nextRows=[];
+  rows.forEach((row,i)=>{
+    const key=row[2]||("row"+i);
+    let r=byKey.get(key);
+    if(!r){
+      const div=document.createElement("div");
+      const cells=[];
+      for(let j=0;j<BCOLS;j++){ const c=makeCell();
+        div.appendChild(c.el); cells.push(c); }
+      r={div,cells,text:"",cls:"",key};
+    }
+    byKey.delete(key);
+    nextRows.push(r);
+    boardEl.appendChild(r.div); /* append in order = reorder */
+  });
+  byKey.forEach(r=>{ /* rows no longer shown: stop timers, drop DOM */
+    r.cells.forEach(c=>{ clearTimeout(c.timer); c.rolling=false; });
     r.div.remove();
-  }
+  });
+  boardRows=nextRows;
   rows.forEach((row,i)=>{
     const text=(row[0]||"").toUpperCase().slice(0,BCOLS).padEnd(BCOLS," ");
     const cls=row[1]||"";
     const r=boardRows[i];
     if(cls==="gap"){ r.div.className="bgap";
       r.cells.forEach(c=>{ c.el.style.display="none";
-        clearTimeout(c.timer); c.rolling=false; c.force=false; c.queue=[];
-        cellShow(c," "); c.target=" "; });
+        c.target=" "; cellSnap(c); });
       r.text=text; r.cls=cls; return; }
     r.div.className="brow "+cls;
     const rowForce=force&&(i===0||r.text!==text);
     [...text].forEach((ch,j)=>{
       const cell=r.cells[j];
       cell.el.style.display="";
-      /* cascade: left-to-right wave, rows follow, jitter for the
-         mechanical feel; full-board roll spreads wider */
-      const delay=j*3+i*4+Math.random()*8;
-      if(instant){ clearTimeout(cell.timer); cell.rolling=false;
-        cell.force=false; cell.queue=[]; cell.target=ch;
-        cellShow(cell,FLAPS.includes(ch)?ch:" "); }
-      else cellRoll(cell,FLAPS.includes(ch)?ch:" ",delay,rowForce);
+      const want=FLAPS.includes(ch)?ch:" ";
+      /* tight cascade: whole board settled in ~0.2 s */
+      const delay=j*2+i*3+Math.random()*5;
+      if(instant){ cell.target=want; cellSnap(cell); }
+      else cellRoll(cell,want,delay,rowForce);
     });
     r.text=text; r.cls=cls;
   });
@@ -1172,7 +1301,7 @@ function distBearing(lat,lon){
 function angDiff(x,y){ const d=Math.abs(x-y)%360; return d>180?360-d:d; }
 function trafficRows(){
   const inbound=[],outbound=[]; let ground=0;
-  for(const p of planesNow()){
+  for(const p of planesSnapshot(1500)){
     /* on-ground = on THIS field (<=3 nm), not every ground return
        in the 60 nm feed radius (wall already did this) */
     if(p.alt_baro==="ground"){
@@ -1241,42 +1370,58 @@ function weatherRow(){
 }
 function refreshBoard(){
   const a=AIRPORTS[cur], t=trafficRows();
+  /* every row carries a stable key (3rd element) so boardSet can
+     keep row identity across inserts — see boardSet */
   const rows=[
-    [cur+" "+a.city.split(",")[0],"big gold"],
-    ["","gap"],
-    ...delayRows(),
-    ["","gap"],
-    ["INCOMING","gold"],
+    [cur+" "+a.city.split(",")[0],"big gold","head"],
+    ["","gap","g1"],
+    ...delayRows().map((r,i)=>[r[0],r[1],"delay"+i]),
+    ["","gap","g2"],
+    ["INCOMING","gold","inhead"],
   ];
-  if(t.inbound.length) t.inbound.forEach(o=>rows.push([planeRow(o,true),""]));
-  else rows.push(["NO INBOUND","dim"]);
-  rows.push(["","gap"],["OUTGOING","gold"]);
-  if(t.outbound.length) t.outbound.forEach(o=>rows.push([planeRow(o,false),""]));
-  else rows.push(["NO OUTBOUND","dim"]);
-  rows.push(["","gap"],["ON GROUND "+t.ground,"dim"],weatherRow());
+  if(t.inbound.length) t.inbound.forEach((o,i)=>
+    rows.push([planeRow(o,true),"","in"+i]));
+  else rows.push(["NO INBOUND","dim","in0"]);
+  rows.push(["","gap","g3"],["OUTGOING","gold","outhead"]);
+  if(t.outbound.length) t.outbound.forEach((o,i)=>
+    rows.push([planeRow(o,false),"","out"+i]));
+  else rows.push(["NO OUTBOUND","dim","out0"]);
+  const wx=weatherRow();
+  rows.push(["","gap","g4"],["ON GROUND "+t.ground,"dim","ground"],
+            [wx[0],wx[1],"wx"]);
   /* runway summary wraps, never truncates (KBTR read "13/3") */
-  let rwyRow="RWY";
+  let rwyRow="RWY", rwyIdx=0;
   a.rwys.forEach(rw=>{ const seg=rw[0]+"/"+rw[3];
-    if((rwyRow+" "+seg).length>BCOLS){ rows.push([rwyRow,"dim"]);
+    if((rwyRow+" "+seg).length>BCOLS){
+      rows.push([rwyRow,"dim","rwy"+(rwyIdx++)]);
       rwyRow="RWY "+seg; } else rwyRow+=" "+seg; });
-  rows.push([rwyRow,"dim"]);
+  rows.push([rwyRow,"dim","rwy"+rwyIdx]);
   /* board-only viewers get the stale label too, not just the pill */
   if(!airportFeed())
-    rows.splice(2,0,["NO TRAFFIC DATA","red"]);
+    rows.splice(2,0,["NO TRAFFIC DATA","red","stale"]);
   else if(dataAgeS()>480)
     rows.splice(2,0,["TRAFFIC DELAYED "+
-      Math.round(dataAgeS()/60)+" MIN","red"]);
+      Math.round(dataAgeS()/60)+" MIN","red","stale"]);
   if(regional){
-    const near=planesNow().filter(p=>p.alt_baro!=="ground")
+    /* NEAREST REGIONAL must not repeat planes already listed under
+       INCOMING/OUTGOING (Luke, Dec 13: duplicate incoming there) */
+    const listed=new Set([...t.inbound,...t.outbound]
+      .map(o=>o.p.hex||((o.p.flight||"").trim()+"|"+o.p.r)));
+    const allNear=planesSnapshot(1500)
+      .filter(p=>p.alt_baro!=="ground")
       .map(p=>({p,nm:distBearing(p.dlat,p.dlon).nm}))
-      .sort((x,y)=>x.nm-y.nm).slice(0,4);
-    rows.splice(2,0,["NO TRAFFIC NEAR "+cur,"gold"],
-                     ["REGIONAL TRAFFIC SHOWN","gold"]);
-    rows.push(["","gap"],["NEAREST REGIONAL","gold"]);
-    if(near.length) near.forEach(o=>rows.push([planeRow(o,false),""]));
-    else rows.push(["NO REGIONAL TRAFFIC","dim"]);
-    a.rwys.forEach(rw=>rows.push(
-      ["RWY "+rw[0]+"/"+rw[3]+" "+rw[6]+"FT","dim"]));
+      .sort((x,y)=>x.nm-y.nm);
+    const near=allNear.filter(o=>!listed.has(
+      o.p.hex||((o.p.flight||"").trim()+"|"+o.p.r))).slice(0,4);
+    rows.splice(2,0,["NO TRAFFIC NEAR "+cur,"gold","reg1"],
+                     ["REGIONAL TRAFFIC SHOWN","gold","reg2"]);
+    rows.push(["","gap","g5"],["NEAREST REGIONAL","gold","nearhead"]);
+    if(near.length) near.forEach((o,i)=>
+      rows.push([planeRow(o,false),"","near"+i]));
+    else rows.push([allNear.length?"ALL LISTED ABOVE":
+                    "NO REGIONAL TRAFFIC","dim","near0"]);
+    a.rwys.forEach((rw,i)=>rows.push(
+      ["RWY "+rw[0]+"/"+rw[3]+" "+rw[6]+"FT","dim","rwylen"+i]));
   }
   const next=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length];
   /* seconds on the board clock, refreshed every second (Luke,
@@ -1289,7 +1434,7 @@ function refreshBoard(){
   const pv={}; parts.forEach(p=>pv[p.type]=p.value);
   const clock=pv.hour+":"+pv.minute+":"+pv.second+
     (pv.dayPeriod==="AM"?"A":"P");
-  rows.push(["NEXT "+next+" "+clock+" CT","dim"]);
+  rows.push(["NEXT "+next+" "+clock+" CT","dim","next"]);
   boardSet(rows);
 }
 setInterval(refreshBoard,1000);
@@ -1341,6 +1486,8 @@ function frame(t){
   ctx.setTransform(SS,0,0,SS,0,0);
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   ctx.clearRect(0,0,W,H);
+  reservedRects=[[8,8,470,62],[8,H-66,MAPW()-16,58]];
+  if(regional) reservedRects.push([8,68,820,62]); /* quiet banner */
   if(mapReady) updatePPN();
   if(mapReady) drawSweep(t);
   if(regional) drawRegional(t);
