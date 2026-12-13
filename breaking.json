@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T02:46:23.027930+00:00",
+ "updated": "2026-12-13T03:17:44.611144+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-13T03:02:46+00:00",
+   "summary": "In the wake of a Friday \"targeted attack\" by a gunman, leaders of a Milwaukee mosque praised the 21-year-old volunteer security guard who they said saved lives by sacrificing himself.",
+   "url": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Two dead after two-vehicle crash on Highway 53, MHP says",
    "source": "WLOX",
@@ -146,26 +156,6 @@
    "published": "2026-12-12T21:48:10+00:00",
    "summary": "The Merry Marketplace filled historic downtown with local vendors, handmade goods and holiday entertainment.",
    "url": "https://www.wlox.com/2026/12/12/christmas-avenue-biloxi-brings-together-holiday-spirit-shopping/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "House committee hears push for federal film tax credit",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T21:13:31+00:00",
-   "summary": "The House Ways and Means Committee held a hearing Thursday on whether to advance a federal film and TV tax credit intended to protect the American entertainment industry.",
-   "url": "https://www.wlox.com/2026/12/12/house-committee-hears-push-federal-film-tax-credit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman, 4 children pulled from car crushed by truckload of logs",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-12T21:13:04+00:00",
-   "summary": "A woman and four children were pulled out of a car that was crushed by a truckload of logs on Wednesday afternoon.",
-   "url": "https://www.wlox.com/2026/12/12/woman-4-children-pulled-car-crushed-by-truckload-logs/",
    "breaking": false,
    "marked": false
   },
