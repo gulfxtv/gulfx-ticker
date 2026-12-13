@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Join Coast Beacon — Guest Call-In</title>
 <meta name="description" content="Call in to Coast Beacon from your phone or computer camera.">
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:#07182e;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+body{background:#07182e;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 .wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
 .brand{text-align:center;padding:10px 0 4px}
 .brand .beacon{font-size:34px;font-weight:900;letter-spacing:2px}
@@ -18,7 +18,7 @@ h1{font-size:24px;text-align:center;margin:14px 0 4px}
 .card h2{font-size:17px;margin:0 0 10px}
 label{display:block;color:#9db8d6;font-size:13px;margin:10px 0 4px}
 input[type=text],textarea,select{width:100%;background:#07182e;color:#fff;border:1px solid #2a4d7d;border-radius:10px;padding:12px;font-size:16px}
-textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;min-height:74px;resize:vertical}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;word-break:break-all;min-height:74px;resize:vertical}
 button{background:#f5b921;color:#07182e;border:0;border-radius:12px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;width:100%;margin-top:12px}
 button.secondary{background:#12325c;color:#fff;border:1px solid #2a4d7d}
 button.off{background:#7a1f1f;color:#fff}
@@ -141,7 +141,9 @@ function shareCode(text,title){
   if(navigator.share){navigator.share({title:title||'Coast Beacon code',text}).catch(()=>{});return true;}
   return false;
 }
-function postParent(obj){try{parent.postMessage(Object.assign({source:'cb-camera'},obj),'*');}catch(e){}}
+/* r5: codes only to a same-origin parent (control room); foreign embedders get nothing */
+function postParent(obj){try{if(parent===window)return;const o=/^https?:$/.test(location.protocol)?location.origin:null;if(!o)return;parent.postMessage(Object.assign({source:'cb-camera'},obj),o);}catch(e){}}
+function fromParent(e){return e.origin===location.origin&&e.source===parent;}
 const LIMITS='Heads up: this connects phone-to-studio directly, no server in the middle. Same Wi-Fi works best. Some networks (strict firewalls, some cell carriers) will not connect without a relay server, which Coast Beacon does not run — if it will not connect, try Wi-Fi or a different network. Codes are one-time: a fresh code is needed for every new session, and an old code will not work twice.';
 
 /* ---- sender (guest.html + camera.html?mode=send) ---- */
@@ -177,8 +179,9 @@ async function listDevices(){
   try{
     const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
     const cur=stream&&stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings().deviceId;
-    sel.innerHTML=devs.map((d,i)=>'<option value="'+d.deviceId+'"'+(d.deviceId===cur?' selected':'')+'>'+
-      (d.label||('Camera '+(i+1))).replace(/</g,'&lt;')+'</option>').join('');
+    const escA=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    sel.innerHTML=devs.map((d,i)=>'<option value="'+escA(d.deviceId)+'"'+(d.deviceId===cur?' selected':'')+'>'+
+      escA(d.label||('Camera '+(i+1)))+'</option>').join('');
     sel.style.display=devs.length>1?'':'none';
   }catch(e){}
 }
@@ -263,7 +266,7 @@ $('copyOfferBtn').onclick=e=>{if($('offerOut').value)copyText($('offerOut').valu
 $('shareOfferBtn').onclick=()=>{const c=$('offerOut').value;if(c&&!shareCode(c,'My Coast Beacon guest code'))copyText(c,$('shareOfferBtn'));};
 $('connectBtn').onclick=()=>connectWithAnswer();
 $('hangupBtn').onclick=()=>hangup();
-window.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='cb-camera')return;
+window.addEventListener('message',e=>{if(!fromParent(e))return;const d=e.data||{};if(d.type!=='cb-camera')return;
   if(d.action==='answer')connectWithAnswer(d.code);
   if(d.action==='hangup')hangup();});
 </script></body></html>

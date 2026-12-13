@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Send a Shout-Out — Coast Beacon · GulfX TV</title>
 <meta name="description" content="Send a birthday, anniversary, or just-because shout-out to Coast Beacon, the Mississippi Gulf Coast's 24/7 channel from GulfX TV.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:linear-gradient(165deg,#0b2447,#071426);color:#eef2f7;
- font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
+ font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 main{max-width:640px;margin:0 auto;padding:36px 20px 60px}
 .kick{color:#f5b921;font-weight:900;letter-spacing:4px;font-size:13px;text-align:center}
 h1{text-align:center;font-size:38px;line-height:1.1;margin:8px 0 6px}
@@ -84,13 +84,29 @@ a{color:#f5b921}
   var photoName='';
   $('photo').addEventListener('change',function(){
     var f=this.files&&this.files[0];
-    photoName=f?f.name:'';
+    if(f&&(!/^image\//.test(f.type)||f.size>15*1024*1024)){
+      this.value='';photoName='';$('photoprev').style.display='none';
+      $('msg').style.color='#ff9d9d';
+      $('msg').textContent='Photo must be an image under 15 MB.';return;}
+    photoName=f?f.name.replace(/[\r\n"]/g,'').slice(0,120):'';
     if(f){$('photoprev').src=URL.createObjectURL(f);$('photoprev').style.display='block';}
     else{$('photoprev').style.display='none';}
   });
+  function clean(v,n){return String(v||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'')
+    .replace(/\s+/g,' ').trim().slice(0,n);}
+  /* r5 spam guard: max 3 send/copy actions per 10 min in this browser */
+  function rateOk(){
+    var now=Date.now(),hits=[];
+    try{hits=JSON.parse(localStorage.getItem('cb_submit_hits')||'[]')
+      .filter(function(t){return now-t<600000;});}catch(e){}
+    if(hits.length>=3)return false;
+    hits.push(now);
+    try{localStorage.setItem('cb_submit_hits',JSON.stringify(hits));}catch(e){}
+    return true;}
   function compose(){
-    var occasion=$('occasion').value, name=$('name').value.trim(),
-        message=$('message').value.trim(), from=$('from').value.trim();
+    var occasion=clean($('occasion').value,40), name=clean($('name').value,80),
+        message=String($('message').value||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,280),
+        from=clean($('from').value,80);
     if(!name||!message)return{err:'Fill in who it is for and your message first.'};
     if(!$('consent').checked)return{err:'Check the permission box so we can put it on TV.'};
     var subject='Coast Beacon shout-out: '+occasion+' — '+name;
@@ -105,6 +121,8 @@ a{color:#f5b921}
     return{subject:subject,body:body};
   }
   $('send').onclick=function(){
+    if(!rateOk()){$('msg').style.color='#ff9d9d';
+      $('msg').textContent='Slow down a bit — a few shout-outs at a time. Try again in a few minutes.';return;}
     var c=compose();
     if(c.err){$('msg').style.color='#ff9d9d';$('msg').textContent=c.err;return;}
     $('msg').style.color='#7ee787';
@@ -115,6 +133,8 @@ a{color:#f5b921}
       '&body='+encodeURIComponent(c.body);
   };
   $('copy').onclick=function(){
+    if(!rateOk()){$('msg').style.color='#ff9d9d';
+      $('msg').textContent='Slow down a bit — a few shout-outs at a time. Try again in a few minutes.';return;}
     var c=compose();
     if(c.err){$('msg').style.color='#ff9d9d';$('msg').textContent=c.err;return;}
     var text=c.subject+'\n\n'+c.body;

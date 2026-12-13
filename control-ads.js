@@ -31,6 +31,12 @@
     var h = s.hour % 12 || 12, ap = s.hour < 12 ? 'AM' : 'PM';
     return h + ':' + String(s.minute).padStart(2, '0') + ' ' + ap;
   }
+  /* r5 sponsor compliance: blocked names can never be scheduled,
+     incl. via Custom name or a stale/hand-edited control.json entry */
+  function blockedSponsor(s) {
+    var n = String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+    return n.indexOf('scarletpearl') >= 0 || n.indexOf('raisingcane') >= 0;
+  }
   function start(opts) {
     opts = opts || {};
     if (global.__adScheduleUI && !opts.force) return global.__adScheduleUI;
@@ -118,12 +124,17 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           var st = (j && j.state) || {};
-          if (Array.isArray(st.adSchedule) && !dirty) { entries = st.adSchedule; render(); }
+          if (Array.isArray(st.adSchedule) && !dirty) {
+            entries = st.adSchedule.filter(function (e) { return e && !blockedSponsor(e.sponsor); });
+            render(); }
         }).catch(function () {});
     }
     $('ads-add').onclick = function () {
       var d = draft();
       if (!d.sponsor) { $('ads-msg').textContent = 'Pick a sponsor or type a custom name.'; return; }
+      if (blockedSponsor(d.sponsor)) {
+        $('ads-msg').textContent = 'BLOCKED FROM CHANNEL ROTATION — that sponsor cannot be scheduled on Coast Beacon.';
+        return; }
       if (!slotsFor(d).length) { $('ads-msg').textContent = 'No valid slots — check hours.'; return; }
       entries.push(d); dirty = true; render();
       $('ads-msg').textContent = 'Added. Hit "Save schedule to channel" to make it live.';
@@ -132,6 +143,7 @@
       if (typeof global.__saveControlState !== 'function') {
         $('ads-msg').textContent = 'Save unavailable (control state writer missing).'; return;
       }
+      entries = entries.filter(function (e) { return e && !blockedSponsor(e.sponsor); }); render();
       global.__saveControlState({ adSchedule: entries }, 'ad schedule')
         .then(function (ok) {
           if (ok) dirty = false;
@@ -141,11 +153,11 @@
         }).catch(function () { $('ads-msg').textContent = 'Save failed.'; });
     };
     preview(); render(); load();
-    var api = { entries: function () { return entries; }, slotsFor: slotsFor };
+    var api = { entries: function () { return entries; }, slotsFor: slotsFor, blockedSponsor: blockedSponsor };
     global.__adScheduleUI = api;
     return api;
   }
-  var api = { start: start, slotsFor: slotsFor };
+  var api = { start: start, slotsFor: slotsFor, blockedSponsor: blockedSponsor };
   global.CoastBeaconAdsUI = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (global.document) {

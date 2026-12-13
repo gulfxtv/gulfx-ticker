@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coast Beacon — Watch Live | GulfX TV</title>
 <meta name="description" content="Watch Coast Beacon live from GulfX TV — Mississippi Gulf Coast weather, radar, flights, events and more, around the clock.">
 <meta property="og:title" content="Coast Beacon — Watch Live | GulfX TV">
@@ -10,10 +10,11 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0d1420;--panel:#14202f;--edge:#24344a;--txt:#eef2f7;--dim:#93a5ba;--acc:#f5b921;--red:#e03a3a;--grn:#2fae57}
-body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,Arial,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,Arial,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 header{display:flex;align-items:center;gap:14px;padding:14px 18px;flex-wrap:wrap;max-width:1280px;width:100%;margin:0 auto}
 .logo{font-weight:900;letter-spacing:2px;font-size:20px}.logo span{color:var(--acc)}
-.live{background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:4px 10px;border-radius:6px}
+.live.on{background:var(--red)}
+.live{background:#5a6b7d;color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:4px 10px;border-radius:6px}
 .sub{color:var(--dim);font-size:13px}
 header .sp{flex:1}
 button{background:#1a2a3d;color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;min-height:44px}
@@ -35,7 +36,7 @@ footer a{color:var(--acc)}
 </style></head><body>
 <header>
   <div class="logo">COAST <span>BEACON</span></div>
-  <div class="live">LIVE</div>
+  <div class="live" id="livebadge" title="Checking whether the channel is answering">CHECKING&hellip;</div>
   <div class="sub">GulfX TV &middot; Mississippi Gulf Coast, around the clock</div>
   <div class="sp"></div>
   <button id="share" class="big">Share</button>
@@ -88,14 +89,31 @@ footer a{color:var(--acc)}
 'use strict';
 var qs=new URLSearchParams(location.search);
 var $=function(id){return document.getElementById(id);};
-var src=qs.get('src')||'24cast.html';           /* ?src= is a test override only */
+/* r5: ?src= allowlist — same-folder page only, never a foreign/javascript: embed */
+var srcRaw=qs.get('src')||'24cast.html';
+var src=/^[A-Za-z0-9._-]+\.html(?:\?[A-Za-z0-9._=&%-]*)?$/.test(srcRaw)?srcRaw:'24cast.html';
 var frame=$('chan'), tap=$('tap');
 /* Lite / mobile: don't auto-load the heavy channel on small screens
    or data-saver until tapped. Desktop loads immediately. */
 var lite=qs.get('lite')==='1'||(navigator.connection&&navigator.connection.saveData)||
          Math.min(screen.width,screen.height)<=640;
-function load(){ if(frame.getAttribute('src'))return; frame.src=src; tap.classList.remove('on');
-  $('msg').textContent='You are watching Coast Beacon live. Sound may start muted — tap the video / unmute for audio.'; }
+var frameLoaded=false, hbOk=false;
+function paintBadge(){ var b=$('livebadge'); if(!b)return;
+  if(frameLoaded&&hbOk){b.textContent='LIVE';b.classList.add('on');b.title='Channel loaded and answering its heartbeat';}
+  else if(!frame.getAttribute('src')){b.textContent='READY';b.classList.remove('on');b.title='Tap play to load the channel';}
+  else if(hbOk){b.textContent='LOADING';b.classList.remove('on');b.title='Channel answering, video loading';}
+  else{b.textContent='CHECKING\u2026';b.classList.remove('on');b.title='Checking whether the channel is answering';} }
+frame.addEventListener('load',function(){frameLoaded=true;paintBadge();});
+function beat(){ fetch('control.json?t='+Date.now(),{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw 0;return r.json();})
+  .then(function(){hbOk=true;paintBadge();})
+  .catch(function(){hbOk=false;var b=$('livebadge');
+    if(b&&frameLoaded){b.textContent='NOT ANSWERING';b.classList.remove('on');
+      b.title='Channel heartbeat failed — may be down or your connection dropped';}
+    else paintBadge();}); }
+beat(); setInterval(beat,60000);
+function load(){ if(frame.getAttribute('src'))return; frame.src=src; tap.classList.remove('on'); paintBadge();
+  $('msg').textContent='Channel loading — sound may start muted, tap the video / unmute for audio.'; }
 if(lite&&qs.get('autoplay')!=='1'){ tap.classList.add('on');
   $('msg').textContent='Tap play to load the live channel (saves data until you do).'; }
 else load();
@@ -172,7 +190,9 @@ function startCounting(){
 }
 document.addEventListener('visibilitychange',function(){ if(!document.hidden&&topic&&!hbOff)send(); });
 /* topic discovery */
-topic=qs.get('topic')||''; server=(qs.get('server')||'').replace(/\/+$/,'')||server;
+/* r5: ?server= may only point at ntfy.sh (self-hosted comes from control.json, not a shared link) */
+topic=/^[A-Za-z0-9._-]{1,128}$/.test(qs.get('topic')||'')?qs.get('topic'):'';
+server=/^https:\/\/ntfy\.sh\/?$/.test(qs.get('server')||'')?'https://ntfy.sh':server;
 try{ if(!topic)topic=localStorage.getItem('cb_relay_topic')||'';
      var ls=localStorage.getItem('cb_relay_server'); if(ls&&!qs.get('server'))server=ls.replace(/\/+$/,''); }catch(e){}
 /* stream watch buttons from control state (Dec 12 add-em) */

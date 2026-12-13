@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coast Beacon Control Room — GulfX TV</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +49,7 @@ main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
 .monitor .tag{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px 0;font-weight:900;letter-spacing:1.5px;font-size:14px}
 .monitor.pvw .which{color:var(--grn)} .monitor.pgm .which{color:var(--red)}
 .monitor .scenename{font-weight:600;letter-spacing:0;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.monitor .unload{font-size:12px;padding:4px 10px;min-height:32px;margin-left:10px}
+.monitor .unload{font-size:12px;padding:4px 10px;min-height:44px;min-width:44px;margin-left:10px}
 .screen .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(160deg,#16263a,#0a101a);color:var(--dim);text-align:center;padding:18px;font-size:14px}
 #landing{display:none;margin-top:14px;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center}
 /* transition */
@@ -83,7 +83,7 @@ main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
 .inputtile.pvw{border-color:var(--grn)} .inputtile.pgm{border-color:var(--red)}
 /* lists */
 .srcrow,.vid{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--edge)}
-.srcrow .eye{background:transparent;border:0;font-size:18px;color:var(--dim);min-height:40px}
+.srcrow .eye{background:transparent;border:0;font-size:18px;color:var(--dim);min-height:44px;min-width:44px}
 .srcrow .eye.on{color:var(--acc)} .srcrow b,.vid b{flex:1;font-weight:600}
 .vid.pvw{background:rgba(47,174,87,.15);border-radius:8px}
 progress{width:100%;height:16px;display:none;margin-top:8px}
@@ -113,6 +113,17 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
   @media(max-width:640px){.schedrow{grid-template-columns:auto 104px 1fr auto}
     .schedrow .schedact{grid-column:2/5}}
 .cbovp section,#rundown-dock section{background:transparent!important;border:0!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;padding:6px 0 18px!important;margin:0 0 18px!important}
+/* r5 mobile: iOS no-zoom inputs, safe areas, 44px targets, landscape */
+@media(max-width:760px){input,select,textarea{font-size:16px!important}
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+  padding-bottom:env(safe-area-inset-bottom)}
+ .monitor .unload,.srcrow .eye{min-height:44px;min-width:44px}
+ .chk{min-height:44px}.chk input,.schedrow input[type=checkbox]{width:28px;height:28px;flex:none}
+ summary{min-height:44px;display:flex;align-items:center}
+ .tabs button{min-height:54px}}
+@media(orientation:landscape) and (max-height:500px){
+ #monitors{grid-template-columns:1fr 1fr!important}
+ #studioclock .sc-time{font-size:30px}.tabpage{padding:14px}}
 @media(max-width:760px){
  #monitors{grid-template-columns:1fr}
  main{padding:6px 12px 32px}#menubar,#status{padding-left:12px;padding-right:12px}
@@ -276,7 +287,9 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
       <p class="note">The channel fires each enabled entry once a day at its time
         (Central). A live Congress floor, an NWS warning, the emergency slate, a
         running rundown, or a manual hold outrank the director — the entry queues
-        up to 5 minutes, then drops for the day.</p>
+        up to 5 minutes, then drops for the day. Two entries at the same minute:
+        the second queues to the next minute on save (shown below) instead of
+        silently never airing.</p>
       <div id="schedlist"></div>
       <div class="row" style="margin-top:16px">
         <button onclick="schedAdd()">+ ADD ENTRY</button>
@@ -1127,16 +1140,37 @@ function schedAdd(){
     enabled:true,action:'scene:scene-radarloop'});
   schedRender();
 }
+/* r5: same-minute collision — queue later enabled entries +1min each
+   (wrapping past 23:59 to 00:00+) so none silently never airs. */
+function schedStagger(rows){
+  const used=new Set(),moved=[];
+  const out=rows.map(r=>Object.assign({},r));
+  out.forEach(r=>{
+    if(!r.enabled){return;}
+    let t=r.time;
+    while(used.has(t)){
+      const m=(parseInt(t.slice(0,2),10)*60+parseInt(t.slice(3),10)+1)%1440;
+      t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+    }
+    if(t!==r.time){moved.push((r.label||r.action)+' '+r.time+'\u2192'+t);r.queuedFrom=r.time;r.time=t;}
+    used.add(r.time);
+  });
+  return {rows:out,moved};
+}
+window.__schedStagger=schedStagger;
 async function schedSave(){
-  const rows=schedRows.filter(r=>/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))
+  const raw=schedRows.filter(r=>/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))
     .map(r=>({id:r.id||('s'+Math.random().toString(36).slice(2,9)),
       time:r.time,label:String(r.label||'').slice(0,60),
       enabled:!!r.enabled,action:r.action}));
+  const stag=schedStagger(raw), rows=stag.rows;
+  if(stag.moved.length){schedRows=rows.map(r=>Object.assign({},r));schedRender();}
   const ok=await writeControl(d=>{
     d.state=d.state||{}; d.state.schedule=rows; d.state.updated=Date.now();
   },'schedule save');
   $('schedstate').textContent=ok
-    ?('Saved '+rows.length+' entr'+(rows.length===1?'y':'ies')+' — channel picks it up within ~10s.')
+    ?('Saved '+rows.length+' entr'+(rows.length===1?'y':'ies')+' — channel picks it up within ~10s.'+
+      (stag.moved.length?' Same-minute queue: '+stag.moved.join(', ')+'.':''))
     :'Save failed.';
 }
 (async()=>{ try{

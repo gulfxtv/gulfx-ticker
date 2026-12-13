@@ -45,7 +45,9 @@
       id: String(e.id || ('so' + Date.now() + Math.floor(Math.random() * 1e4))),
       name: String(e.name || '').slice(0, 80),
       message: String(e.message || '').slice(0, 280),
-      photo: String(e.photo || '').slice(0, 2000),
+      photo: (/^https?:\/\/[^\s"'<>]+$/i.test(String(e.photo || '')) ||
+              /^[a-z0-9._\-/]+$/i.test(String(e.photo || '')))
+             ? String(e.photo).slice(0, 2000) : '',
       status: ['pending', 'approved', 'rejected', 'aired'].indexOf(e.status) >= 0 ? e.status : 'pending',
       addedAt: Number(e.addedAt) || Date.now(),
       airedAt: Number(e.airedAt) || null

@@ -48,6 +48,9 @@
   }
   function norm(e) {
     if (!e || !e.sponsor || !e.ts) return null;
+    /* r5: monitors/previews never count as airings, even via paste import */
+    if (e.monitor || e.preview || e.air === false ||
+        /monitor|preview|control/i.test(String(e.source || e.origin || ''))) return null;
     var type = ['scene', 'rail', 'overlay', 'ad-schedule'].indexOf(e.type) >= 0 ? e.type : 'scene';
     return {
       id: String(e.id || (Date.parse(e.ts) + '|' + type + '|' + e.sponsor)),

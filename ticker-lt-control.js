@@ -243,6 +243,16 @@
   try { customTemplates = JSON.parse(localStorage.getItem('cb_lt_templates') || '[]') || []; }
   catch (e) { customTemplates = []; }
   if (!Array.isArray(customTemplates)) customTemplates = [];
+  /* r5: deletion tombstones sync via control.json so a delete on one
+     device propagates and a stale device cannot resurrect it */
+  var ltTombstones = [];
+  try { ltTombstones = JSON.parse(localStorage.getItem('cb_lt_tombstones') || '[]') || []; }
+  catch (e) { ltTombstones = []; }
+  if (!Array.isArray(ltTombstones)) ltTombstones = [];
+  function tombstoned(id) {
+    return ltTombstones.some(function (t) { return t && t.id === id; });
+  }
+  customTemplates = customTemplates.filter(function (t) { return t && !tombstoned(t.id); });
 
   function ltHTML() {
     return '<h3 style="margin-top:26px">Lower third templates</h3>' +
@@ -345,11 +355,21 @@
   }
   function persistCustom(sync) {
     try { localStorage.setItem('cb_lt_templates', JSON.stringify(customTemplates)); } catch (e) {}
+    try { localStorage.setItem('cb_lt_tombstones', JSON.stringify(ltTombstones.slice(-100))); } catch (e) {}
     renderCustomList();
     if (sync) {
-      var snapshot = customTemplates.slice();
+      var snapshot = customTemplates.slice(), tombs = ltTombstones.slice(-100);
       send(function (d) {
-        d.state = d.state || {}; d.state.ltTemplates = snapshot; d.state.updated = Date.now();
+        d.state = d.state || {}; d.state.ltTemplates = snapshot;
+        /* merge tombstones already in control.json, never drop another device's */
+        var prev = Array.isArray(d.state.ltTemplateTombstones) ? d.state.ltTemplateTombstones : [];
+        var seen = {}, merged = [];
+        prev.concat(tombs).forEach(function (t) {
+          if (t && t.id && !seen[t.id]) { seen[t.id] = 1; merged.push(t); } });
+        d.state.ltTemplateTombstones = merged.slice(-100);
+        d.state.ltTemplates = snapshot.filter(function (t) {
+          return !merged.some(function (x) { return x.id === t.id; }); });
+        d.state.updated = Date.now();
       }, 'save lower-third templates (' + snapshot.length + ')');
     }
   }
@@ -368,7 +388,9 @@
       row.appendChild(b);
       [['Load', function () { selectTemplate(t.id, t); }],
        ['Show', function () { selectTemplate(t.id, t); showLT(); }],
-       ['✕', function () { customTemplates.splice(i, 1); persistCustom(true); }]]
+       ['✕', function () { var gone = customTemplates.splice(i, 1)[0];
+         if (gone && gone.id) ltTombstones.push({ id: gone.id, at: Date.now() });
+         persistCustom(true); }]]
       .forEach(function (spec) {
         var btn = document.createElement('button');
         btn.textContent = spec[0]; btn.onclick = spec[1];
@@ -386,11 +408,17 @@
     if ($('lttitle')) $('lttitle').value = lt.title;
     if ($('ltstyle') && global.CB_LT.LEGACY_BACK[lt.templateId]) $('ltstyle').value = lt.style;
     if (typeof global.ltPreview === 'function') global.ltPreview();
-    var snapshot = customTemplates.slice();
+    var snapshot = customTemplates.slice(), tombs2 = ltTombstones.slice(-100);
     send(function (d) {
       d.state = d.state || {};
       d.state.lowerThird = lt;
-      d.state.ltTemplates = snapshot;
+      var prev2 = Array.isArray(d.state.ltTemplateTombstones) ? d.state.ltTemplateTombstones : [];
+      var seen2 = {}, merged2 = [];
+      prev2.concat(tombs2).forEach(function (t) {
+        if (t && t.id && !seen2[t.id]) { seen2[t.id] = 1; merged2.push(t); } });
+      d.state.ltTemplateTombstones = merged2.slice(-100);
+      d.state.ltTemplates = snapshot.filter(function (t) {
+        return !merged2.some(function (x) { return x.id === t.id; }); });
       d.state.updated = Date.now();
     }, 'show lower third "' + (lt.name || lt.title) + '" (' + lt.templateId + ')');
     renderStage(true);
@@ -456,8 +484,23 @@
             items: Array.isArray(st.ticker.items) ? st.ticker.items.slice(0, 30) : [] };
           renderTickerList(); startPreview();
         }
-        if (Array.isArray(st.ltTemplates) && st.ltTemplates.length && !customTemplates.length) {
-          customTemplates = st.ltTemplates;
+        /* r5: adopt remote tombstones + templates even when this device
+           has a local copy (deletion must propagate); union by id,
+           remote wins, tombstoned ids always removed */
+        var remoteTombs = Array.isArray(st.ltTemplateTombstones) ? st.ltTemplateTombstones : [];
+        if (remoteTombs.length) {
+          var seenT = {};
+          ltTombstones = ltTombstones.concat(remoteTombs).filter(function (t) {
+            if (!t || !t.id || seenT[t.id]) return false; seenT[t.id] = 1; return true;
+          }).slice(-100);
+          try { localStorage.setItem('cb_lt_tombstones', JSON.stringify(ltTombstones)); } catch (e) {}
+        }
+        if (Array.isArray(st.ltTemplates) || remoteTombs.length) {
+          var byId = {};
+          customTemplates.forEach(function (t) { if (t && t.id) byId[t.id] = t; });
+          (st.ltTemplates || []).forEach(function (t) { if (t && t.id) byId[t.id] = t; });
+          customTemplates = Object.keys(byId).map(function (k) { return byId[k]; })
+            .filter(function (t) { return !tombstoned(t.id); });
           try { localStorage.setItem('cb_lt_templates', JSON.stringify(customTemplates)); } catch (e) {}
           renderCustomList();
         }
@@ -475,5 +518,6 @@
   global.__tickerLtControl = { start: start,
     _ticker: function () { return ticker; },
     _custom: function () { return customTemplates; },
+    _tombstones: function () { return ltTombstones; },
     _select: selectTemplate };
 })(typeof window !== 'undefined' ? window : this);

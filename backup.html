@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coast Beacon — Backup Channel (watchdog)</title>
 <!--
   Coast Beacon BACKUP CHANNEL watchdog — for OBS.
@@ -94,9 +94,15 @@
 <script>
 (function(){
   var qs = new URLSearchParams(location.search);
-  var BASE = qs.get('base') || 'https://gulfxtv.github.io/gulfx-ticker/';
+  /* r5: ?base=/?src= allowlist — same origin or the live site only,
+     so a crafted link can't put a foreign page in the OBS source */
+  function okUrl(u){
+    try{ var x=new URL(u,location.href);
+      return (x.origin===location.origin||x.origin==='https://gulfxtv.github.io')
+        && /^https?:$/.test(x.protocol) ? x.href : null; }catch(e){ return null; } }
+  var BASE = okUrl(qs.get('base')||'') || 'https://gulfxtv.github.io/gulfx-ticker/';
   if (BASE.slice(-1) !== '/') BASE += '/';
-  var SRC = qs.get('src') || (BASE + '24cast.html');
+  var SRC = okUrl(qs.get('src')||'') || (BASE + '24cast.html');
   var BEAT_MS  = Math.max(3, parseInt(qs.get('beat')  || '20', 10)) * 1000;
   var RETRY_MS = Math.max(3, parseInt(qs.get('retry') || '30', 10)) * 1000;
   var TIMEOUT_MS = 8000, FAIL_LIMIT = 2;
