@@ -112,7 +112,64 @@
      zero setup. Same topic in relay-control.js. Obscurity only
      (public page); cached/learned rotated topic wins. Commands
      shape-validated below; warning/Congress locks outrank. */
-  var DEFAULT_TOPIC = 'cb-fb7f18ea1aa3c2d61abd253929ece725';
+  var OLD_DEFAULT_TOPIC = 'cb-fb7f18ea1aa3c2d61abd253929ece725';
+  var DEFAULT_TOPIC = 'cb-e37d4688a03b6ddeb8d6459a2c22a132'; /* rotated Dec 13 2026 */
+var CB_SIGN_KEY = '7445cee2' + '069c423608eda1a3' + '5a153a05fd413e0e' + '463eeecb';
+/* HMAC-SHA256 (sync, no WebCrypto dependency — OBS/http safe).
+   Key is embedded in BOTH public pages, so this is bar-raising,
+   not real authentication: it stops topic-only/generic-ntfy
+   abuse and replay, not anyone who reads the page source. */
+function cbSha256(bytes){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+var l=bytes.length,bitLen=l*8,total=((l+9+63)>>6)<<6,b=new Uint8Array(total);
+b.set(bytes);b[l]=0x80;
+b[total-4]=(bitLen>>>24)&255;b[total-3]=(bitLen>>>16)&255;b[total-2]=(bitLen>>>8)&255;b[total-1]=bitLen&255;
+var w=new Int32Array(64),i,t;
+function rr(x,n){return (x>>>n)|(x<<(32-n));}
+for(var off=0;off<total;off+=64){
+for(i=0;i<16;i++)w[i]=(b[off+i*4]<<24)|(b[off+i*4+1]<<16)|(b[off+i*4+2]<<8)|b[off+i*4+3];
+for(i=16;i<64;i++){var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+for(i=0;i<64;i++){var S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,
+S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;
+h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;}
+var out=new Uint8Array(32);
+for(i=0;i<8;i++){out[i*4]=(H[i]>>>24)&255;out[i*4+1]=(H[i]>>>16)&255;out[i*4+2]=(H[i]>>>8)&255;out[i*4+3]=H[i]&255;}
+return out;}
+function cbUtf8(s){if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(s);
+var u=unescape(encodeURIComponent(s)),a=new Uint8Array(u.length);
+for(var i=0;i<u.length;i++)a[i]=u.charCodeAt(i);return a;}
+function cbHmacHex(keyStr,msgStr){
+var key=cbUtf8(keyStr);if(key.length>64)key=cbSha256(key);
+var ipad=new Uint8Array(64),opad=new Uint8Array(64),i;
+for(i=0;i<64;i++){var kb=i<key.length?key[i]:0;ipad[i]=kb^0x36;opad[i]=kb^0x5c;}
+var msg=cbUtf8(msgStr),inner=new Uint8Array(64+msg.length);
+inner.set(ipad);inner.set(msg,64);
+var ih=cbSha256(inner),outer=new Uint8Array(96);
+outer.set(opad);outer.set(ih,64);
+var oh=cbSha256(outer),hex='';
+for(i=0;i<32;i++)hex+=('0'+oh[i].toString(16)).slice(-2);
+return hex;}
+  function verifyEnv(env) {
+    if (!env || typeof env.sig !== 'string' || !/^[0-9a-f]{64}$/.test(env.sig)) return false;
+    var copy = {};
+    Object.keys(env).forEach(function (k) { if (k !== 'sig') copy[k] = env[k]; });
+    var want = cbHmacHex(CB_SIGN_KEY, JSON.stringify(copy));
+    var diff = 0;
+    for (var i = 0; i < 64; i++) diff |= want.charCodeAt(i) ^ env.sig.charCodeAt(i);
+    return diff === 0;
+  }
+  /* statePatch allowlist (Dec 13): relay may never move the topic,
+     server, alert topic, or persistence-only keys — those only ever
+     arrive via the control.json poll (GitHub-token path). */
+  var PATCH_KEYS = { updated:1, overlays:1, lowerThird:1, ticker:1, tickerText:1,
+    breakingText:1, clock:1, slate:1, cue:1, camera:1, replay:1, schedule:1,
+    scoreboard:1, countdown:1, wxAlert:1, featuredComment:1, graphic:1,
+    sponsorCard:1, sponsorNext:1, sponsor:1, rundown:1, adSchedule:1,
+    alerts:1, audienceLease:1, masterMute:1 };
 
   function start(opts) {
     opts = opts || {};
@@ -170,10 +227,18 @@
     var relayCueAudio = null;
     var stats = { rx: 0, applied: 0, rejected: 0, deduped: 0, upSent: 0, up429: 0, reconnects: 0 };
 
+    try { /* replay dedupe survives an OBS source refresh */
+      (JSON.parse(global.localStorage.getItem('cc24_relay_seen') || '[]') || [])
+        .slice(-100).forEach(function (id) { seenEnv[id] = 1; seenOrder.push(id); });
+    } catch (e) {}
     function rememberEnv(id) {
       if (seenEnv[id]) return false;
       seenEnv[id] = 1; seenOrder.push(id);
       if (seenOrder.length > 300) delete seenEnv[seenOrder.shift()];
+      try {
+        global.localStorage.setItem('cc24_relay_seen',
+          JSON.stringify(seenOrder.slice(-100)));
+      } catch (e) {}
       return true;
     }
 
@@ -415,7 +480,9 @@
       var t = Number(at);
       if (!isFinite(t) || t <= 0) return false;
       if (t < 1e12) t *= 1000; /* accept epoch seconds too */
-      return now() - t <= 10 * 60000 && t - now() <= 60000;
+      /* Dec 13: 3-min replay window (was 10) — relay is instant,
+         anything older is a replay or a badly skewed clock */
+      return now() - t <= 3 * 60000 && t - now() <= 60000;
     }
     function validateCmd(cmd) {
       if (!cmd || typeof cmd !== 'object' ||
@@ -519,7 +586,12 @@
     function applyStatePatch(patch) {
       if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return false;
       var clean = sanitize(patch, 0);
-      if (clean.relayTopic && TOPIC_RE.test(clean.relayTopic)) setTopic(clean.relayTopic);
+      Object.keys(clean).forEach(function (k) {
+        if (!PATCH_KEYS[k]) delete clean[k]; /* allowlist, Dec 13 */
+      });
+      if (!Object.keys(clean).length) return false;
+      /* relayTopic/relayServer are NOT accepted over relay (topic
+         hijack); they only arrive via control.json poll below. */
       if (clean.masterMute && typeof clean.masterMute === 'object')
         setMasterMute(!!clean.masterMute.muted, Number(clean.masterMute.at) || now());
       if (hooks.onStatePatch) { hooks.onStatePatch(clean); return true; }
@@ -571,12 +643,43 @@
       handleEnvelope(inner);
     }
 
+    /* rate limits (Dec 13): sliding 60s windows. Normal control use
+       is a few/min; a flood (forged or fat-finger script) gets cut. */
+    var rateLog = [], rateLogHard = [];
+    function rateOk(env) {
+      var t = now();
+      rateLog = rateLog.filter(function (x) { return t - x < 60000; });
+      rateLogHard = rateLogHard.filter(function (x) { return t - x < 60000; });
+      var hard = env.kind === 'mute' ||
+        (env.kind === 'cmd' && env.cmd &&
+         (env.cmd.type === 'slate' || env.cmd.type === 'hold'));
+      var soft = env.kind === 'lease' || env.kind === 'ping';
+      if (rateLog.length >= 60) return false;
+      if (hard && rateLogHard.length >= 10) return false;
+      if (soft && rateLog.filter(function (x) { return t - x < 10000; }).length >= 6)
+        return false;
+      rateLog.push(t);
+      if (hard) rateLogHard.push(t);
+      return true;
+    }
     function handleEnvelope(env) {
       stats.rx++;
       if (!env || env.v !== 1 || typeof env.kind !== 'string') { stats.rejected++; return; }
       if (!env.id || typeof env.id !== 'string' || env.id.length > 48) { stats.rejected++; return; }
       if (!fresh(env.at)) { stats.rejected++; return; }
+      if (!verifyEnv(env)) { /* unsigned/forged: topic alone is not enough */
+        stats.rejected++; stats.unsigned = (stats.unsigned || 0) + 1;
+        log('[relay] rejected unsigned/badly-signed ' + env.kind);
+        return;
+      }
       if (!rememberEnv(env.id)) { stats.deduped++; return; }
+      if (!rateOk(env)) {
+        stats.rejected++; stats.rateLimited = (stats.rateLimited || 0) + 1;
+        log('[relay] rate-limited ' + env.kind);
+        if (ackEnabled && (env.kind === 'cmd' || env.kind === 'mute'))
+          publishUp({ kind: 'ack', ackId: env.id, result: 'rate-limited' }, false);
+        return;
+      }
       if (env.kind === 'chunk') { handleChunk(env); return; }
       var result = null;
       if (env.kind === 'cmd') {
@@ -691,6 +794,7 @@
     else {
       var cached = null;
       try { cached = global.localStorage.getItem('cc24_relay_topic'); } catch (e) {}
+      if (cached === OLD_DEFAULT_TOPIC) cached = null; /* Dec 13 rotation */
       setTopic(cached && TOPIC_RE.test(cached) ? cached : DEFAULT_TOPIC);
     }
     /* poll the state ctlPoll already fetched (no extra network):

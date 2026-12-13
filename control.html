@@ -349,9 +349,16 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
         the second queues to the next minute on save (shown below) instead of
         silently never airing.</p>
       <div id="schedlist"></div>
-      <div class="row" style="margin-top:16px">
+      <div class="row" style="margin-top:16px;flex-wrap:wrap">
         <button onclick="schedAdd()">+ ADD ENTRY</button>
         <button class="big" onclick="schedSave()">SAVE SCHEDULE</button>
+      </div>
+      <h3>Preset packs (adds rows — review, then SAVE)</h3>
+      <div class="row" style="flex-wrap:wrap">
+        <button onclick="schedPreset('morning')">Morning pack</button>
+        <button onclick="schedPreset('evening')">Evening pack</button>
+        <button onclick="schedPreset('overnight')">Overnight pack</button>
+        <button onclick="schedPreset('weekend')">Weekend pack</button>
       </div>
       <p class="note" id="schedstate" style="margin-top:10px"></p>
     </div>
@@ -399,7 +406,8 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
         <button onclick="cameraMute(false)">Unmute</button>
         <button onclick="cameraReset()">Reset receiver</button>
       </div>
-      <p class="note" style="margin-top:10px">Show/Hide/mute/name land in about 1–2 seconds via relay. Guest codes never go through control.json. Same Wi-Fi works best.</p>
+      <p class="note" id="camstate" style="margin-top:10px;font-weight:700"></p>
+      <p class="note" style="margin-top:6px">Show/Hide/mute/name land in about 1–2 seconds via relay. Guest codes never go through control.json. Same Wi-Fi works best. Shown/muted/name are remembered on this browser and re-read from the channel state on reload.</p>
     </div>
 
     <div class="tabpage" id="tab-deck">
@@ -934,7 +942,7 @@ const DECK_MODELS={0x0063:{name:'Stream Deck Mini',keys:6,cols:3,size:80,fmt:'bm
  0x006c:{name:'Stream Deck XL',keys:32,cols:8,size:96,fmt:'jpeg'},
  0x00a5:{name:'Stream Deck MK.2',keys:15,cols:5,size:72,fmt:'jpeg'}};
 let deck=null,deckModel=null,deckPageIdx=0,deckPrev=[];
-function deckActions(page){
+function deckActionsBase(page){
  const sc=(label,idx)=>({label,run:()=>previewScene(idx),
   state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
  /* Stream Deck Mini has 6 keys: TAKE/CUT/Resume/Hold sit at keys
@@ -978,6 +986,45 @@ function deckActions(page){
    {label:'Vol -',run:()=>{$('cuevol').value=Math.max(0,+$('cuevol').value-10);
      $('cuevolpct').textContent=$('cuevol').value+'%';}},
    {label:'< Scenes',run:()=>deckPage(0)},{label:'GFX >',run:()=>deckPage(1)}]);
+}
+/* Dec 13: XL (32-key) blank keys filled. Extras append AFTER the
+   15-key layout, so MK.2/Mini pages are unchanged; the on-screen
+   grid only renders as many keys as the connected model has. */
+function deckActions(page){
+ const base=deckActionsBase(page);
+ if(deckModel&&deckModel.keys<=6)return base;
+ const sc=(label,idx)=>({label,run:()=>previewScene(idx),
+  state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
+ const byId=(label,id)=>sc(label,SCENES.findIndex(x=>x[1]===id));
+ const ov=id=>()=>{if(window.__ovPanel)window.__ovPanel.handleAction(id);};
+ const extras=[
+  byId('Forecast','scene-forecast'),byId('Marine','scene-marine'),
+  byId('Tides','scene-tides'),byId('Cams','scene-cams'),
+  byId('Flights','scene-flights'),byId('Happenings','scene-happenings'),
+  byId('Stocks','scene-stocks'),byId('Sports','scene-sports'),
+  byId('Sponsors','scene-sponsor'),byId('CC AM','scene-ccmorning'),
+  byId('CC PM','scene-ccevening'),byId('NOAA','scene-noaa'),
+  {label:'SLATE',run:()=>slateTake(),bg:'#a02020'},
+  {label:'Cam Show',run:()=>cameraState(true)},
+  {label:'Cam Hide',run:()=>cameraState(false)},
+  {label:'Replay',run:()=>replayNow('restart')},
+  {label:'Scorebug',run:ov('scoreboard.toggle')},
+  {label:'Home +1',run:ov('scoreboard.home+1')},
+  {label:'Away +1',run:ov('scoreboard.away+1')},
+  {label:'Alert Fire',run:ov('wxalert.fire'),bg:'#a02020'},
+  {label:'Alert Clear',run:ov('wxalert.clear')},
+  {label:'Count 5:00',run:ov('countdown.start5')},
+  {label:'Comment',run:ov('comment.show')},
+  {label:'Sponsor Next',run:ov('sponsor.next')},
+  {label:'Stop Cue',run:()=>stopCue()},
+  {label:'TAKE',run:()=>take(),bg:'#a02020'},
+  {label:'CUT',run:()=>take('cut')},
+  {label:'Resume',run:()=>resumeRotation()},
+  {label:'Hold',run:()=>toggleHold()},
+  {label:'All GFX Off',run:()=>allGfxOff(),bg:'#7a1414'}
+ ];
+ const have=new Set(base.map(a=>a&&a.label));
+ return base.concat(extras.filter(a=>!have.has(a.label))).slice(0,32);
 }
 function deckPage(p){deckPageIdx=Math.max(0,Math.min(3,p|0));drawDeck();}
 function renderDeckGrid(){
@@ -1108,15 +1155,37 @@ async function savePatch(patch,label){
 window.__saveControlState=savePatch;
 function replayNow(mode){return savePatch({replay:{at:Date.now(),mode:mode}},'replay '+mode);}
 let camMuted=false,camVisible=false;
-function cameraState(vis){camVisible=!!vis;return savePatch({camera:{visible:camVisible,
+/* Dec 13: shown/muted/name persist across reloads (localStorage +
+   re-read from control.json state.camera, which wins if present) */
+function camPaint(){const el=$('camstate');if(!el)return;
+ el.textContent=camVisible?('Guest is SHOWN on air'+(camMuted?' (muted)':'')+
+   ($('camname').value.trim()?' — '+$('camname').value.trim():''))
+  :'Guest is hidden'+(camMuted?' (muted when shown)':'')+'.';
+ el.style.color=camVisible?'var(--red,#e03a3a)':'';}
+function camPersist(){try{localStorage.setItem('cb_camera_ui',JSON.stringify(
+ {visible:camVisible,muted:camMuted,name:$('camname').value.trim(),at:Date.now()}));}catch(e){}
+ camPaint();}
+function cameraState(vis){camVisible=!!vis;camPersist();return savePatch({camera:{visible:camVisible,
  name:$('camname').value.trim(),label:$('camname').value.trim()||'GUEST',muted:camMuted}},
  vis?'show camera/guest':'hide camera/guest');}
-function cameraMute(m){camMuted=!!m;return savePatch({camera:{visible:camVisible,
+function cameraMute(m){camMuted=!!m;camPersist();return savePatch({camera:{visible:camVisible,
  name:$('camname').value.trim(),label:$('camname').value.trim()||'GUEST',muted:camMuted}},
  m?'mute guest':'unmute guest');}
+(function camRestore(){
+ try{const s=JSON.parse(localStorage.getItem('cb_camera_ui')||'null');
+  if(s){camVisible=!!s.visible;camMuted=!!s.muted;
+   if(s.name&&!$('camname').value)$('camname').value=s.name;}}catch(e){}
+ $('camname').addEventListener('input',camPersist);
+ camPaint();
+ fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  const c=j&&j.state&&j.state.camera;if(!c)return;
+  camVisible=!!c.visible;camMuted=!!c.muted;
+  if(c.name&&!$('camname').value)$('camname').value=c.name;
+  camPersist();}).catch(()=>{});
+})();
 async function cameraReset(){
  await sendCmd({type:'camera',action:'reset'},'reset camera receiver');
- camVisible=false;camMuted=false;
+ camVisible=false;camMuted=false;camPersist();
  return savePatch({camera:{visible:false,name:'',muted:false}},'camera off');}
 function copyGuestLink(){const i=$('guestlink');i.select();
  if(navigator.clipboard)navigator.clipboard.writeText(i.value).catch(()=>{});
@@ -1191,13 +1260,50 @@ async function slateRelease(){
 const SCHED_ACTIONS=[
   ['video:coastcheck-morning.mp4','Video — Coast Check AM'],
   ['video:coastcheck-evening.mp4','Video — Coast Check PM'],
+  ['scene:scene-ccmorning','Scene — Coast Check AM'],
+  ['scene:scene-ccevening','Scene — Coast Check PM'],
   ['scene:scene-radarloop','Scene — Radar Loop (last hour)'],
   ['scene:scene-radar','Scene — Radar'],
   ['scene:scene-forecast','Scene — Forecast'],
+  ['scene:scene-marine','Scene — Marine'],
+  ['scene:scene-tides','Scene — Tides'],
+  ['scene:scene-traffic','Scene — Traffic'],
+  ['scene:scene-cams','Scene — Coast Cams'],
+  ['scene:scene-flights','Scene — Flights Board'],
+  ['scene:scene-flightwall','Scene — Flight Wall'],
   ['scene:scene-congress','Scene — Congress'],
   ['scene:scene-nasa','Scene — NASA'],
+  ['scene:scene-noaa','Scene — NOAA Deep Gulf'],
+  ['scene:scene-coast','Scene — Coast Moments'],
+  ['scene:scene-happenings','Scene — Happenings'],
+  ['scene:scene-mardigras','Scene — Mardi Gras'],
+  ['scene:scene-stocks','Scene — Stocks'],
+  ['scene:scene-sports','Scene — Sports'],
   ['scene:scene-sponsor','Scene — Sponsors']
 ];
+const SCHED_PACKS={
+ morning:[['05:30','Radar Loop','scene:scene-radarloop'],['06:30','Coast Check AM','video:coastcheck-morning.mp4'],
+  ['07:00','Forecast','scene:scene-forecast'],['07:30','Traffic','scene:scene-traffic'],
+  ['08:00','Happenings','scene:scene-happenings']],
+ evening:[['17:00','Radar','scene:scene-radar'],['18:30','Coast Check PM','video:coastcheck-evening.mp4'],
+  ['19:00','Congress','scene:scene-congress'],['20:00','NASA','scene:scene-nasa'],
+  ['21:00','Sponsors','scene:scene-sponsor']],
+ overnight:[['23:00','Radar Loop','scene:scene-radarloop'],['00:00','Marine','scene:scene-marine'],
+  ['02:00','Tides','scene:scene-tides'],['04:00','Flights Board','scene:scene-flights']],
+ weekend:[['09:00','Happenings','scene:scene-happenings'],['10:00','Coast Cams','scene:scene-cams'],
+  ['12:00','Sports','scene:scene-sports'],['15:00','Coast Moments','scene:scene-coast']]
+};
+function schedPreset(name){
+ const pack=SCHED_PACKS[name]||[];let added=0;
+ pack.forEach(function(r){
+  if(schedRows.some(function(x){return x.time===r[0]&&x.action===r[2];}))return;
+  schedRows.push({id:'s'+Date.now().toString(36)+added,time:r[0],label:r[1],
+   enabled:true,action:r[2]});added++;});
+ schedRows.sort(function(a,b){return a.time<b.time?-1:1;});
+ schedRender();
+ $('schedstate').textContent=added?('Added '+added+' '+name+' entries — review times, then SAVE SCHEDULE.')
+  :('Those '+name+' entries are already in the schedule.');
+}
 const SCHED_PRESETS_UI=[
   {id:'cc-am',time:'06:30',label:'Coast Check AM',enabled:true,action:'video:coastcheck-morning.mp4'},
   {id:'cc-pm',time:'18:30',label:'Coast Check PM',enabled:true,action:'video:coastcheck-evening.mp4'}
@@ -1334,7 +1440,7 @@ studioClockTick(); setInterval(studioClockTick,1000);
 
 </script>
 <!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
-<script src="relay-control.js?v=20261212-relay1"></script>
+<script src="relay-control.js?v=20261213-signed1"></script>
 <script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
 <script src="control-proof.js"></script>
 <script src="control-shoutout.js"></script>
@@ -1343,16 +1449,16 @@ studioClockTick(); setInterval(studioClockTick,1000);
 <script src="graphics-shared.js"></script>
 <script src="graphics-control.js"></script>
 <script src="control-sponsors.js"></script>
-<script src="control-audience.js"></script>
+<script src="control-audience.js?v=20261213-signed1"></script>
 <script src="control-alerts.js"></script>
 <script src="control-ads.js"></script>
 <script src="control-record.js"></script>
 <script src="control-backup-plan.js"></script>
 <script src="control-setup.js?v=20261212-relay1"></script>
 <script src="control-stream.js"></script>
-<script src="control-fbcomments.js"></script>
+<script src="control-fbcomments.js?v=20261213-fbexp1"></script>
 <script src="control-tests.js"></script>
-<script src="control-music.js"></script>
+<script src="control-music.js?v=20261213-duck1"></script>
 <script src="control-ships.js"></script>
 <script src="control-security.js"></script>
 </body></html>

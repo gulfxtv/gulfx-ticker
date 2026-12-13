@@ -211,7 +211,7 @@
       '<button id="cb-music-load-url">Load URL</button></div>' +
       '<div class="row" style="flex-wrap:wrap;align-items:center;margin-top:12px">' +
       '<button class="big" id="cb-music-play">▶ Play</button>' +
-      '<button id="cb-music-duck">Duck under voice</button>' +
+      '<button id="cb-music-duck">Duck local preview only</button>' +
       '<label style="display:flex;gap:6px;align-items:center"><input id="cb-music-loop" type="checkbox"> Loop</label>' +
       '<label style="display:flex;gap:8px;align-items:center;flex:1;min-width:180px">Volume ' +
       '<input id="cb-music-vol" type="range" min="0" max="100" value="70" style="flex:1">' +
@@ -222,6 +222,10 @@
       '<div style="flex:2;min-width:260px"><label>License note (source, agreement, date — keep with the track)</label>' +
       '<input id="cb-music-note" type="text" ' +
       'placeholder="e.g. Local artist direct license signed 2026-12-__ / PD 1923 recording, source …" style="width:100%"></div></div>' +
+      '<p class="note" style="margin-top:8px"><b>Duck is local-preview only — it does NOT duck anything on air.</b> ' +
+      'The channel has no music-bed player for this tab to control, and a browser tab cannot route audio into OBS. ' +
+      'To put a licensed bed on air: add the track as an OBS Media Source on the OBS machine and duck it there ' +
+      '(OBS audio mixer / sidechain), or use a channel music scene if one is built later.</p>' +
       '<p class="note" id="cb-music-msg" style="margin-top:8px"></p>' +
       '<audio id="cb-music-audio" preload="metadata"></audio>';
 
@@ -319,12 +323,12 @@
       if (on) {
         preDuckVolume = audio.volume;
         fadeTo(duckTarget(preDuckVolume, 0.2));
-        duckBtn.textContent = 'Unduck (restore volume)';
-        msg('Ducked to 20% of bed volume under voice. Tap Unduck to restore.');
+        duckBtn.textContent = 'Unduck local preview';
+        msg('Local preview ducked to 20% — nothing on air changed. Tap Unduck to restore.');
       } else {
         fadeTo(preDuckVolume == null ? audio.volume : preDuckVolume, persist);
-        duckBtn.textContent = 'Duck under voice';
-        msg('Volume restored.');
+        duckBtn.textContent = 'Duck local preview only';
+        msg('Local preview volume restored.');
       }
     }
     duckBtn.onclick = function () { setDuck(!ducked); };

@@ -226,14 +226,54 @@
       statusEl.style.color = isErr ? '#e03a3a' : '';
     }
     function token() { return lsGet(TOKEN_KEY); }
+    /* Dec 13: expiry warning. Saved-at + last-verified timestamps
+       are kept (never the token itself in any message). Test also
+       asks Graph debug_token — when Facebook answers, the real
+       expires_at is stored and counted down; when it won't (it
+       often wants an app token), age-based warnings apply:
+       Explorer tokens die in ~1-2h, long-lived in ~60 days. */
+    var TOKEN_META_KEY = 'cb_fb_page_token_meta';
+    function tokenMeta() {
+      try { return JSON.parse(lsGet(TOKEN_META_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+    function saveTokenMeta(m) { lsSet(TOKEN_META_KEY, JSON.stringify(m)); }
+    function tokenExpiryText() {
+      var m = tokenMeta(), now = Date.now();
+      if (m.expiresAt) {
+        var left = m.expiresAt - now;
+        if (left <= 0) return '⚠ Facebook says this token EXPIRED ' +
+          new Date(m.expiresAt).toLocaleString() + ' — paste a fresh Page token.';
+        var d = Math.floor(left / 86400000), h = Math.floor(left / 3600000);
+        return (left < 7 * 86400000 ? '⚠ ' : '') + 'Token expires ' +
+          new Date(m.expiresAt).toLocaleString() + ' (' +
+          (d >= 1 ? d + 'd' : h + 'h') + ' left)' +
+          (left < 86400000 ? ' — replace it TODAY.' : '.');
+      }
+      if (m.savedAt) {
+        var ageH = (now - m.savedAt) / 3600000;
+        var base = 'Token saved ' + new Date(m.savedAt).toLocaleString() +
+          (m.verifiedAt ? ', last verified ' + new Date(m.verifiedAt).toLocaleString() : '') + '. ';
+        if (ageH > 55 * 24) return '⚠ ' + base +
+          'Over 55 days old — even a long-lived (~60d) token is about to die. Replace it now.';
+        if (ageH > 2 && !m.verifiedAt) return '⚠ ' + base +
+          'If this came from Graph API Explorer it likely expired after ~1-2h — hit Test token.';
+        if (ageH > 24 * 7) return base +
+          'Age unknown to Facebook here — hit Test token to check expiry before a show.';
+        return base + 'Hit Test token to check its expiry with Facebook.';
+      }
+      return 'Expiry unknown — hit Test token to check it with Facebook.';
+    }
 
     /* ----- token box (used in this tab AND injected in Settings) ----- */
     function refreshTokenUI() {
       var has = !!token();
       tokenStateEls.forEach(function (el) {
         el.textContent = has
-          ? 'Page token saved on this browser only. It is never put in control.json or shared.'
+          ? 'Page token saved on this browser only. It is never put in control.json or shared. ' +
+            tokenExpiryText()
           : 'No Page token saved yet — polling cannot start without one.';
+        el.style.color = has && tokenExpiryText().indexOf('⚠') === 0 ? '#e03a3a' : '';
       });
     }
     function buildTokenBox(idPrefix, heading) {
@@ -267,12 +307,14 @@
         var t = inp.value.trim();
         if (!t) { say('Paste a Page token first.', true); return; }
         lsSet(TOKEN_KEY, t);
+        saveTokenMeta({ savedAt: Date.now() });
         inp.value = '';
         refreshTokenUI();
         say('Page token saved in this browser only. Hit Test token to see which Page it belongs to.');
       };
       box.querySelector('#' + idPrefix + '-forget').onclick = function () {
         lsDel(TOKEN_KEY);
+        lsDel(TOKEN_META_KEY);
         refreshTokenUI();
         say('Page token forgotten on this browser. Polling needs a token to run.');
         if (polling) stopPolling('Polling stopped: token forgotten.');
@@ -305,8 +347,31 @@
           say(m.text, true); return;
         }
         if (res.json && res.json.id) {
+          var m = tokenMeta(); m.verifiedAt = Date.now(); saveTokenMeta(m);
           say('Token works. It belongs to: ' + (res.json.name || '(unnamed)') +
-            ' (id ' + res.json.id + '). Comments must be on a post/video owned by that Page.');
+            ' (id ' + res.json.id + '). Comments must be on a post/video owned by that Page. ' +
+            'Checking expiry…');
+          /* debug_token with the token itself as Bearer + input_token:
+             Facebook sometimes answers, sometimes demands an app
+             token — either way the token value is never printed. */
+          graphGet(GRAPH + 'debug_token?input_token=' +
+              encodeURIComponent(token())).then(function (r2) {
+            var d = r2.json && r2.json.data;
+            if (d && (d.expires_at || d.data_access_expires_at)) {
+              var mm = tokenMeta();
+              var exp = (d.expires_at || d.data_access_expires_at) * 1000;
+              mm.expiresAt = exp > 0 ? exp : null; /* 0 = never (some Page tokens) */
+              if (!exp) mm.neverExpires = true;
+              saveTokenMeta(mm); refreshTokenUI();
+              say('Token works. ' + (exp
+                ? tokenExpiryText()
+                : 'Facebook reports no expiry for this token.'));
+            } else {
+              refreshTokenUI();
+              say('Token works. Facebook would not report its expiry here — ' +
+                tokenExpiryText());
+            }
+          }).catch(function () { refreshTokenUI(); });
         } else {
           say('Facebook answered but with no Page info (HTTP ' + res.status + '). Token may not be a Page token.', true);
         }

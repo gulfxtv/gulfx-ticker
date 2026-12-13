@@ -86,6 +86,7 @@
   <div id="date"></div>
   <div id="status">Connecting to the live channel…</div>
   <div id="lastknown"></div>
+  <div id="relayalive" style="font-size:21px;color:#9fc2e8"></div>
   <button id="retryBtn" type="button">Retry now</button>
   <div id="foot">Mississippi Gulf Coast &nbsp;·&nbsp; We&rsquo;ll be right back — the channel returns automatically.</div>
 </div>
@@ -166,8 +167,13 @@
   }
 
   function loadChannel(){
-    // cache-bust so a recovered Pages deploy is picked up, not a stale copy
-    frame.src = SRC + (SRC.indexOf('?') < 0 ? '?' : '&') + 'backup=' + Date.now();
+    // cache-bust so a recovered Pages deploy is picked up, not a stale copy.
+    // relay=1 (Dec 13): this iframe IS the program when backup.html is
+    // the OBS source, so instant TAKE/mute must reach it — relay is
+    // otherwise off in iframes. presence heartbeat already treats
+    // ?backup= as program.
+    frame.src = SRC + (SRC.indexOf('?') < 0 ? '?' : '&') +
+      'backup=' + Date.now() + '&relay=1';
     log('iframe load requested: ' + frame.src);
   }
   frame.addEventListener('load', function(){
@@ -206,7 +212,14 @@
       if (state !== 'live') goLive('heartbeat recovered');
       else schedule(BEAT_MS);
     }).catch(function(e){
-      checking = false; fails++;
+      checking = false;
+      /* a channel check-in <3 min ago = channel demonstrably running;
+         treat a JSON blip as a blip, not a slate (Dec 13) */
+      if (state === 'live' && relayFresh(180000)) {
+        log('heartbeat FAIL but relay check-in fresh — staying live');
+        schedule(BEAT_MS); return;
+      }
+      fails++;
       log('heartbeat FAIL #' + fails + ': ' + (e && e.message || e));
       if (state === 'live' && fails < FAIL_LIMIT) {
         schedule(BEAT_MS);                    // one blip ≠ down
@@ -218,6 +231,74 @@
       }
     });
   }
+
+  /* ---- relay presence: channel-alive signal (Dec 13) ----
+     Subscribes the relay up-topic (quota-free) for channel
+     presence/state/sponsor/ack. The channel checks in on load
+     then ~every 30 min unleased (free-ntfy quota), so this is a
+     supplementary signal: a check-in in the last 3 min proves a
+     channel page is running even if the JSON heartbeat blips;
+     absence proves nothing and JSON still decides. Shown on the
+     slate + debug so a frozen channel is at least visible. */
+  var relaySeenAt = 0, relayType = '', relayScene = '';
+  function relayFresh(ms){ return relaySeenAt && Date.now() - relaySeenAt < ms; }
+  function paintRelay(){
+    var el = document.getElementById('relayalive');
+    if (!el) return;
+    el.textContent = relaySeenAt
+      ? 'Channel relay check-in: ' +
+        Math.max(0, Math.round((Date.now() - relaySeenAt) / 60000)) +
+        ' min ago' + (relayType ? ' (' + relayType + ')' : '') +
+        (relayScene ? ' · ' + relayScene : '') +
+        ' — check-ins are ~30 min apart on free relay.'
+      : 'Channel relay check-in: none heard yet (check-ins are ~30 min apart on free relay; JSON heartbeat decides).';
+  }
+  (function listenRelay(){
+    var topic = '', server = 'https://ntfy.sh';
+    try {
+      topic = localStorage.getItem('cb_relay_topic') || '';
+      if (topic === 'cb-fb7f18ea1aa3c2d61abd253929ece725') topic = '';
+      server = (localStorage.getItem('cb_relay_server') || server).replace(/\/+$/, '');
+    } catch (e) {}
+    function connect(){
+      if (!topic || typeof EventSource === 'undefined') return;
+      var es;
+      try { es = new EventSource(server + '/' + topic + '-up/sse'); }
+      catch (e) { return; }
+      es.onmessage = function(ev){
+        try {
+          var frame = JSON.parse(ev.data);
+          if (!frame || frame.event !== 'message') return;
+          var env = JSON.parse(frame.message);
+          var isChan = (env.kind === 'presence' &&
+                        (env.type === 'obs' || env.type === 'channel')) ||
+                       env.kind === 'state' || env.kind === 'sponsor' ||
+                       env.kind === 'ack';
+          if (!isChan) return;
+          relaySeenAt = Date.now();
+          if (env.type) relayType = env.type;
+          if (env.scene) relayScene = String(env.scene);
+          paintRelay();
+          log('relay channel check-in (' + env.kind + ')');
+        } catch (err) {}
+      };
+      es.onerror = function(){
+        try { es.close(); } catch (e) {}
+        setTimeout(connect, 30000);
+      };
+    }
+    fetch(BASE + 'control.json?hb=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var st = (j && j.state) || {};
+        if (!topic && st.relayTopic) topic = String(st.relayTopic);
+        if (st.relayServer) server = String(st.relayServer).replace(/\/+$/, '');
+      }).catch(function(){}).then(function(){
+        if (!topic) topic = 'cb-e37d4688a03b6ddeb8d6459a2c22a132';
+        connect(); paintRelay();
+      });
+    setInterval(paintRelay, 30000);
+  })();
 
   document.getElementById('retryBtn').addEventListener('click', function(){
     statusEl.textContent = 'Retrying now…'; check();

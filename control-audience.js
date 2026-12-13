@@ -160,9 +160,10 @@
     var listeningSince = Date.now(), relayUp = false, es = null, backoff = 1000;
     var topic = '', server = 'https://ntfy.sh';
     try {
-      topic = global.localStorage.getItem('cb_relay_topic') ||
-        global.CB_DEFAULT_RELAY_TOPIC ||
-        'cb-fb7f18ea1aa3c2d61abd253929ece725';
+      topic = global.localStorage.getItem('cb_relay_topic') || '';
+      if (topic === 'cb-fb7f18ea1aa3c2d61abd253929ece725') topic = ''; /* Dec 13 rotation */
+      topic = topic || global.CB_DEFAULT_RELAY_TOPIC ||
+        'cb-e37d4688a03b6ddeb8d6459a2c22a132';
       server = (global.localStorage.getItem('cb_relay_server') || server).replace(/\/+$/, '');
     } catch (e) {}
 

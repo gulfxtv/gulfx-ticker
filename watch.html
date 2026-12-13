@@ -98,8 +98,22 @@ var frame=$('chan'), tap=$('tap');
 var lite=qs.get('lite')==='1'||(navigator.connection&&navigator.connection.saveData)||
          Math.min(screen.width,screen.height)<=640;
 var frameLoaded=false, hbOk=false;
+/* Dec 13: channel/OBS heartbeat via relay presence (channel-
+   heartbeat.js publishes type obs/channel on the up-topic: hello
+   on load, then ~every 30 min unleased to protect free-ntfy
+   quota). LIVE (red) now means a channel page actually checked
+   in recently — not just that this site answers. It still does
+   not prove the OBS encoder/stream is up; label says so. */
+var chanSeenAt=0, chanType='', chanHbSec=1800;
+function chanFresh(){ return chanSeenAt &&
+  Date.now()-chanSeenAt < (chanHbSec*1.5+180)*1000; }
 function paintBadge(){ var b=$('livebadge'); if(!b)return;
-  if(frameLoaded&&hbOk){b.textContent='LIVE';b.classList.add('on');b.title='Channel page loaded and the site is answering';}
+  if(chanFresh()){b.textContent='LIVE';b.classList.add('on');
+    b.title='A Coast Beacon channel page'+(chanType==='obs'?' in OBS':'')+
+      ' checked in '+Math.max(0,Math.round((Date.now()-chanSeenAt)/60000))+
+      ' min ago via relay presence. That is the channel page alive — not proof the stream encoder is up.';}
+  else if(frameLoaded&&hbOk){b.textContent='PAGE LIVE';b.classList.remove('on');
+    b.title='Channel page loaded and the site is answering, but no channel/OBS relay heartbeat heard recently — the broadcast itself is not confirmed.';}
   else if(!frame.getAttribute('src')){b.textContent='READY';b.classList.remove('on');b.title='Tap play to load the channel';}
   else if(hbOk){b.textContent='LOADING';b.classList.remove('on');b.title='Channel answering, video loading';}
   else{b.textContent='CHECKING\u2026';b.classList.remove('on');b.title='Checking whether the channel is answering';} }
@@ -200,9 +214,10 @@ topic=/^[A-Za-z0-9._-]{1,128}$/.test(qs.get('topic')||'')?qs.get('topic'):'';
 /* built-in relay topic (same public default as relay-control/channel;
    control.json carries no relayTopic unless a token saved one, so
    without this viewer counting was OFF for every real viewer) */
-var DEFAULT_TOPIC='cb-fb7f18ea1aa3c2d61abd253929ece725';
+var DEFAULT_TOPIC='cb-e37d4688a03b6ddeb8d6459a2c22a132'; /* rotated Dec 13 */
 server=/^https:\/\/ntfy\.sh\/?$/.test(qs.get('server')||'')?'https://ntfy.sh':server;
 try{ if(!topic)topic=localStorage.getItem('cb_relay_topic')||'';
+     if(topic==='cb-fb7f18ea1aa3c2d61abd253929ece725')topic=''; /* Dec 13 rotation */
      var ls=localStorage.getItem('cb_relay_server'); if(ls&&!qs.get('server'))server=ls.replace(/\/+$/,''); }catch(e){}
 /* stream watch buttons from control state (Dec 12 add-em) */
 fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
@@ -214,7 +229,14 @@ fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r
   if(fb)html+='<a class="big" style="text-decoration:none" target="_blank" rel="noopener" href="'+fb+'">Watch on Facebook</a>';
   if(html){box.innerHTML=html;box.style.display='';}
 }).catch(function(){});
-if(hbOff)startCounting();
+if(hbOff){startCounting();
+  /* presence listening still runs with counting off */
+  fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
+  .then(function(j){var st=(j&&j.state)||{};
+    if(!topic&&st.relayTopic)topic=String(st.relayTopic);
+    if(st.relayServer&&!qs.get('server'))server=String(st.relayServer).replace(/\/+$/,'');
+  }).catch(function(){}).then(function(){
+    if(!topic)topic=DEFAULT_TOPIC; listenPresence(); });}
 else{
   /* a rotated topic in control.json wins; built-in default otherwise */
   fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
@@ -223,9 +245,32 @@ else{
     if(st.relayServer&&!qs.get('server'))server=String(st.relayServer).replace(/\/+$/,'');
   }).catch(function(){}).then(function(){
     if(!topic)topic=DEFAULT_TOPIC;
-    startCounting();
+    startCounting(); listenPresence();
   });
 }
+/* subscribe up-topic for channel presence (subscribing is quota-free) */
+function listenPresence(){
+  if(!topic||typeof EventSource==='undefined')return;
+  var es;
+  try{ es=new EventSource(server+'/'+topic+'-up/sse'); }catch(e){ return; }
+  es.onmessage=function(e){
+    try{
+      var frame=JSON.parse(e.data);
+      if(!frame||frame.event!=='message')return;
+      var env=JSON.parse(frame.message);
+      var isChan=(env.kind==='presence'&&(env.type==='obs'||env.type==='channel'))||
+                 env.kind==='state'||env.kind==='sponsor'||env.kind==='ack';
+      if(!isChan)return;
+      chanSeenAt=Date.now();
+      if(env.type)chanType=env.type;
+      if(env.hb)chanHbSec=Math.max(30,Math.min(3600,Number(env.hb)||1800));
+      paintBadge();
+    }catch(err){}
+  };
+  es.onerror=function(){ try{es.close();}catch(e){}
+    setTimeout(listenPresence,30000); };
+}
+setInterval(paintBadge,60000);
 window.__watchPage={sid:sid,load:load,sendNow:send,
   state:function(){return{topic:!!topic,server:server,seq:seq,budget:budget()};}};
 })();

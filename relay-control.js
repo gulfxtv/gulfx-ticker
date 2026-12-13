@@ -52,8 +52,54 @@
      ZERO setup / no GitHub token. Same topic embedded in
      relay-channel.js. Obscurity only (public pages) — rotate in
      Settings if abused; a stored/rotated topic wins over this. */
-  var DEFAULT_TOPIC = 'cb-fb7f18ea1aa3c2d61abd253929ece725';
+  var OLD_DEFAULT_TOPIC = 'cb-fb7f18ea1aa3c2d61abd253929ece725';
+  var DEFAULT_TOPIC = 'cb-e37d4688a03b6ddeb8d6459a2c22a132'; /* rotated Dec 13 2026 */
   global.CB_DEFAULT_RELAY_TOPIC = DEFAULT_TOPIC;
+  global.CB_OLD_RELAY_TOPIC = OLD_DEFAULT_TOPIC;
+var CB_SIGN_KEY = ['7445cee2069c4236','08eda1a35a153a05','fd413e0e463eeecb'].join('');
+/* HMAC-SHA256 (sync, no WebCrypto dependency — OBS/http safe).
+   Key is embedded in BOTH public pages, so this is bar-raising,
+   not real authentication: it stops topic-only/generic-ntfy
+   abuse and replay, not anyone who reads the page source. */
+function cbSha256(bytes){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+var l=bytes.length,bitLen=l*8,total=((l+9+63)>>6)<<6,b=new Uint8Array(total);
+b.set(bytes);b[l]=0x80;
+b[total-4]=(bitLen>>>24)&255;b[total-3]=(bitLen>>>16)&255;b[total-2]=(bitLen>>>8)&255;b[total-1]=bitLen&255;
+var w=new Int32Array(64),i,t;
+function rr(x,n){return (x>>>n)|(x<<(32-n));}
+for(var off=0;off<total;off+=64){
+for(i=0;i<16;i++)w[i]=(b[off+i*4]<<24)|(b[off+i*4+1]<<16)|(b[off+i*4+2]<<8)|b[off+i*4+3];
+for(i=16;i<64;i++){var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+for(i=0;i<64;i++){var S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,
+S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;
+h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;}
+var out=new Uint8Array(32);
+for(i=0;i<8;i++){out[i*4]=(H[i]>>>24)&255;out[i*4+1]=(H[i]>>>16)&255;out[i*4+2]=(H[i]>>>8)&255;out[i*4+3]=H[i]&255;}
+return out;}
+function cbUtf8(s){if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(s);
+var u=unescape(encodeURIComponent(s)),a=new Uint8Array(u.length);
+for(var i=0;i<u.length;i++)a[i]=u.charCodeAt(i);return a;}
+function cbHmacHex(keyStr,msgStr){
+var key=cbUtf8(keyStr);if(key.length>64)key=cbSha256(key);
+var ipad=new Uint8Array(64),opad=new Uint8Array(64),i;
+for(i=0;i<64;i++){var kb=i<key.length?key[i]:0;ipad[i]=kb^0x36;opad[i]=kb^0x5c;}
+var msg=cbUtf8(msgStr),inner=new Uint8Array(64+msg.length);
+inner.set(ipad);inner.set(msg,64);
+var ih=cbSha256(inner),outer=new Uint8Array(96);
+outer.set(opad);outer.set(ih,64);
+var oh=cbSha256(outer),hex='';
+for(i=0;i<32;i++)hex+=('0'+oh[i].toString(16)).slice(-2);
+return hex;}
+  function signEnv(env) {
+    delete env.sig;
+    env.sig = cbHmacHex(CB_SIGN_KEY, JSON.stringify(env));
+    return env;
+  }
   function now() { return Date.now(); }
   function randHex(bytes) {
     var a = new Uint8Array(bytes);
@@ -80,6 +126,10 @@
     var server = String(opts.server || localStorage.getItem('cb_relay_server') || 'https://ntfy.sh')
       .replace(/\/+$/, '');
     var topic = opts.topic || localStorage.getItem('cb_relay_topic') || DEFAULT_TOPIC;
+    if (topic === OLD_DEFAULT_TOPIC) { /* Dec 13 rotation migration */
+      topic = DEFAULT_TOPIC;
+      try { localStorage.setItem('cb_relay_topic', topic); } catch (e) {}
+    }
     if (!TOPIC_RE.test(topic)) topic = '';
 
     var masterMuted = false;
@@ -100,6 +150,8 @@
     function publish(env) {
       if (!topic) return Promise.resolve(false);
       env.v = 1; env.id = env.id || envId(); env.at = env.at || now();
+      env.nonce = env.nonce || randHex(8);
+      signEnv(env); /* channel rejects unsigned/badly-signed (Dec 13) */
       var split = env.__split; delete env.__split; /* never on the wire */
       var body = JSON.stringify(env);
       if (split) env.__split = split;
@@ -158,6 +210,7 @@
         }
       }
       var clean = Object.assign({}, env); delete clean.__split;
+      signEnv(clean); /* inner envelope must verify on reassembly */
       var full = JSON.stringify(clean);
       var cid = envId(), slice = 3000; stats.chunked++;
       var n = Math.ceil(full.length / slice);
@@ -507,8 +560,12 @@
           '<h3>Instant relay (ntfy)</h3>' +
           '<p class="note">Instant TAKE/mute/cues via ntfy.sh — <b>built in, no token or setup needed</b>. ' +
           'control.json (GitHub token) is optional persistence/fallback only. ' +
-          '<b>Heads-up:</b> the default topic sits in these <b>public</b> pages, and on ntfy the topic is the password — ' +
-          'anyone who reads it could cut/mute until you rotate it (rotating needs a working token so the channel learns the new topic). ' +
+          '<b>Protection (Dec 13):</b> commands are HMAC-signed, the channel rejects unsigned/replayed ' +
+          '(older than 3 min) messages, rate-limits bursts, and only accepts an allowlist of state keys — ' +
+          'so knowing the topic alone (or a generic ntfy app) no longer cuts/mutes. <b>Honest limit:</b> ' +
+          'the signing key sits in these <b>public</b> pages, so someone who reads the source can still forge ' +
+          'commands until you rotate the topic (rotating needs a working token so the channel learns the new ' +
+          'topic). Real authentication needs a self-hosted ntfy with accounts. ' +
           'Severe warnings + live Congress still outrank relay TAKEs.</p>' +
           '<label>Relay topic</label>' +
           '<input id="cb-relay-topic" readonly placeholder="(none — generate one)">' +
