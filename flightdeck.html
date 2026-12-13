@@ -212,8 +212,19 @@ function updatePPN(){
   const p2=map.project([a.lon+1/(60*Math.cos(a.lat*Math.PI/180)),a.lat]);
   PPN=Math.max(4,Math.abs(p2.x-p1.x));
 }
-function fit(){
-  W=Math.max(640,window.innerWidth); H=Math.max(360,window.innerHeight);
+function fit(soft){
+  const nW=Math.max(640,window.innerWidth), nH=Math.max(360,window.innerHeight);
+  /* soft = supersample-only change: canvas backing resize only.
+     Full fit() also calls map.resize(), which forces MapLibre to
+     re-render/re-tile — a visible ~0.5-1 s freeze at the t=20 s
+     adaptive check (Dec 13, 2026 freeze hunt, Luke: "everything
+     freezes"). Never do that mid-pass for a quality tweak. */
+  if(soft&&nW===W&&nH===H){
+    if(cv.width!==Math.round(W*SS)||cv.height!==Math.round(H*SS)){
+      cv.width=Math.round(W*SS); cv.height=Math.round(H*SS); }
+    return;
+  }
+  W=nW; H=nH;
   const bd=document.getElementById("board");
   bd.style.width=SBW()+"px";
   const cellW=(SBW()-24-46)/24, sc=Math.min(1,H/900);
@@ -1350,11 +1361,10 @@ function frame(t){
   if(frame.lastT){ const dt=t-frame.lastT;
     frame.ema=frame.ema?frame.ema*0.95+dt*0.05:dt; }
   frame.lastT=t;
+  /* down-only: raising SS mid-pass bought sharpness with a hitch */
   if(t>20000&&(!frame.ssAt||t-frame.ssAt>5000)){ frame.ssAt=t;
     if(frame.ema>34&&SS>1){ SS=Math.max(1,SS-0.25);
-      frame.ema=0; fit(); }
-    else if(frame.ema>0&&frame.ema<19&&SS<1.5){ SS=Math.min(1.5,SS+0.25);
-      frame.ema=0; fit(); } }
+      frame.ema=0; fit(true); } }
   requestAnimationFrame(frame);
 }
 fit(); initMap();
