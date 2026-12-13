@@ -1315,7 +1315,7 @@
   /* Dec 12: hour labels ("10:00 PM") wrapped inside their narrow
      cells — one line, slightly smaller, cells share width evenly */
   .hr .ht, .hr .hi2, .hr .hp { white-space:nowrap; }
-  .hr .ht { font-size:16px; color:#9fc2e8; letter-spacing:.2px; }
+  .hr .ht { font-size:15px; color:#9fc2e8; letter-spacing:0; }
   .hr .hi2 { font-size:24px; font-weight:800; color:#fff; }
   .hr .hp { font-size:16px; color:#7fd0ff; }
   #alertpanel { border-color:rgba(245,185,33,.4); }
@@ -2420,9 +2420,9 @@
   .spcscale .k { font-size:18px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:9px; }
   .spcscale .row { display:flex; gap:6px; }
   .spcscale .seg { flex:1; text-align:center; font-size:17px; font-weight:800; color:#12233c; border-radius:8px; padding:9px 2px; }
-  #ltstrikes { font-size:22px; }
+  #ltstrikes { font-size:20px; }
   .ltsafety { margin-top:16px; background:rgba(245,185,33,.10); border:1px solid rgba(245,185,33,.5);
-              border-radius:14px; padding:18px 22px; font-size:25px; color:#eaf2fb; line-height:1.4; }
+              border-radius:14px; padding:14px 20px; font-size:23px; color:#eaf2fb; line-height:1.35; }
   .ltsafety b { color:#ffe9a8; }
   #eatnext { margin-top:34px; display:flex; gap:20px; }
   .eatnextcard { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.28);
@@ -2439,6 +2439,22 @@
                border-radius:14px; padding:18px 26px; font-size:27px; color:#eaf2fb; line-height:1.45; }
   #shoformat b { color:#f5b921; letter-spacing:1px; }
   .shostept { font-size:27px; } .shostep { padding:26px 28px; }
+  /* r4 fit pass (verified Dec 12 screenshots): added cards pushed
+     lightning/shoutouts footers into the Pulse; compact both. */
+  #ltcol2 { gap:12px; }
+  #ltcol2 .lth { margin-bottom:7px; }
+  .ltspcday { padding:8px 16px; margin-bottom:7px; }
+  .ltallclear { padding:12px 18px; font-size:23px; line-height:1.35; }
+  #ltstrikes { font-size:19px; line-height:1.35; }
+  .ltsafety { margin-top:10px; padding:11px 18px; font-size:21px; line-height:1.3; }
+  #showrap-cta { padding:96px 70px 28px; justify-content:flex-start; }
+  #shoctahead { font-size:76px; margin-top:14px; }
+  #shoctasub { font-size:29px; line-height:1.38; margin-top:16px; }
+  #shosteps { margin-top:26px; }
+  .shostep { padding:20px 24px; }
+  .shostept { font-size:25px; }
+  #shoformat { margin-top:20px; padding:15px 24px; font-size:25px; line-height:1.38; }
+  #shoctafoot { margin-top:22px; }
   .issstats2 { display:flex; gap:14px; margin-top:26px; }
   .issstats2 > div { flex:1; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25);
                      border-radius:14px; padding:16px 18px; text-align:center; }
@@ -2447,8 +2463,8 @@
   .isslive { margin-top:18px; background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.35);
              border-radius:14px; padding:18px 22px; font-size:25px; color:#eaf2fb; line-height:1.45; }
   .isslive b { color:#7fd0ff; }
-  .isshow { margin-top:20px; }
-  .isshow .row { font-size:26px; color:#e6f0fa; line-height:1.35; padding:13px 0; border-bottom:1px solid rgba(159,194,232,.14); }
+  .isshow { margin-top:14px; }
+  .isshow .row { font-size:24px; color:#e6f0fa; line-height:1.3; padding:10px 0; border-bottom:1px solid rgba(159,194,232,.14); }
   .isshow .row b { color:#fff; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
@@ -3027,7 +3043,7 @@
             <div class="shostep"><div class="shostepn">&#128141;</div><div class="shostept">Anniversaries &mdash; tell us the couple and how many years</div></div>
             <div class="shostep"><div class="shostepn">&#128250;</div><div class="shostept">Watch Coast Beacon &mdash; shout-outs air on the big day, right here</div></div>
           </div>
-          <div id="shoformat"><b>WHAT TO SEND:</b> their name &middot; birthday or anniversary &middot; the date &middot; who it\u2019s from &mdash; send it in at <b>gulfxtv.com</b> and it airs on the big day.</div>
+          <div id="shoformat"><b>WHAT TO SEND:</b> their name &middot; birthday or anniversary &middot; the date &middot; who it’s from &mdash; send it in at <b>gulfxtv.com</b> and it airs on the big day.</div>
           <div id="shoctafoot">Send it in at gulfxtv.com &bull; One celebration board, every day</div>
         </div>
       </div>
@@ -6204,7 +6220,7 @@ async function loadCities(){
     const arr=Array.isArray(j)?j:[j];
     if(!arr.some(r=>r&&r.current)) throw new Error('bad cities payload');
     cacheSet('cities',arr); apply(arr);
-  }catch(e){ await nwsRailFallback(); }
+  }catch(e){ if(kgptObsFresh()) paintObsPanel(); else await nwsRailFallback(); } /* r4: fresh METAR obs outranks the NWS fallback paint */
   loadWire();
 }
 /* Open-Meteo 429/timeout fallback (Dec 12): NWS latest observation at
@@ -11614,8 +11630,10 @@ async function wkndFetchHilo(beginIso, endIso){
   const u=`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=GulfXTV&begin_date=${b}&end_date=${e}&datum=MLLW&station=8745557&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
   const j=await (await fetch(u)).json();
   return (j.predictions||[]).map(pr=>{ const [dpart,tpart]=pr.t.split(' ');
-    const [Y,M,D]=dpart.split('-').map(Number), [hh,mm]=tpart.split(':').map(Number);
-    return { date:dpart, t:new Date(Y,M-1,D,hh,mm), v:parseFloat(pr.v), type:pr.type }; });
+    const [hh,mm]=tpart.split(':').map(Number);
+    const label=((hh%12)||12)+':'+String(mm).padStart(2,'0')+' '+(hh>=12?'PM':'AM');
+    return { date:dpart, mins:hh*60+mm, label, v:parseFloat(pr.v), type:pr.type }; })
+    .sort((a,b)=>a.date===b.date ? a.mins-b.mins : (a.date<b.date?-1:1));
 }
 async function loadWeekend(){
   const wk=wkndWeekend();
@@ -11650,7 +11668,7 @@ async function loadWeekend(){
     let D=(typeof GPT_DAILY!=='undefined' && GPT_DAILY && Array.isArray(GPT_DAILY.time) && GPT_DAILY.time.includes(days[0].iso)) ? GPT_DAILY : null;
     if(!D){
       const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,relative_humidity_2m_mean,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7`;
-      const j=await (await fetch(u, {cache:'no-store'})).json();
+      const j=await fetchJSONT(u,7000,{cache:'no-store'});
       D=j.daily;
     }
     if(D && Array.isArray(D.time)){
@@ -11663,12 +11681,13 @@ async function loadWeekend(){
       if(blocks.length){ weatherRendered=true; $('wknd-weather').innerHTML=blocks.join(''); }
     }
   }catch(e){}
+  if(!weatherRendered) $('wknd-weather').innerHTML='<div class="wknd-none">Weekend forecast unavailable right now — retrying. Events and tides are still shown.</div>';
   try{
     const evs=await wkndFetchHilo(days[0].iso, days[days.length-1].iso);
     if(evs.length){
       $('wknd-tides').innerHTML=days.map(day=>{
         const rows=evs.filter(e=>e.date===day.iso).map(e=>
-          `<div class="wknd-trow"><span class="${e.type==='H'?'wknd-thi':'wknd-tlo'}">${e.type==='H'?'\u25B2 High tide':'\u25BC Low tide'}</span><span>${fmtClock(e.t)} &middot; ${e.v.toFixed(1)} ft</span></div>`).join('');
+          `<div class="wknd-trow"><span class="${e.type==='H'?'wknd-thi':'wknd-tlo'}">${e.type==='H'?'\u25B2 High tide':'\u25BC Low tide'}</span><span>${e.label} &middot; ${e.v.toFixed(1)} ft</span></div>`).join('');
         return `<div class="wknd-day"><div class="wknd-dn">${day.look?'MONDAY LOOKAHEAD':dayLab(day.d)} <span>${dayShort(day.d).split(' ').slice(1).join(' ')}</span></div>${rows||'<div class="wknd-trow"><span>No prediction in window</span><span>&mdash;</span></div>'}</div>`;
       }).join('');
     }
