@@ -7597,7 +7597,7 @@ async function loadHappenings(){
     }
   }catch(e){}
   if(evs.length && evs.length<3) cards.push(`<div class="hap"><div><div class="htitle">Your event on Coast Beacon</div><div class="hvenue">Hosting something on the Coast? Submit your event at <b>gulfxtv.com</b> and see it here.</div></div></div>`);
-  const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2 || $('scene-happenings').classList.contains('on')) return; /* no mid-visit yank */
+  const p1=$('happage1'), p2=$('happage2'); if(!p1||!p2 || ($('scene-happenings').classList.contains('on') && p1.children.length)) return; /* no mid-visit yank; first render always lands */
   if(cards.length<=4){ p1.innerHTML=cards.join(''); p2.innerHTML=''; }
   else { const half=Math.ceil(cards.length/2);
     p1.innerHTML='<div class="hapg">PAGE 1 OF 2</div>'+cards.slice(0,half).join('');
@@ -10180,7 +10180,7 @@ async function loadLunch(){
       fresh = ageDays<=1 && ageDays>=-7; /* stale >1 day (or far-future) gates off */
     }
     lunchOk = ds.length>0 && fresh;
-    if(!lunchOk || $('scene-lunch').classList.contains('on')) return;
+    if(!lunchOk || ($('scene-lunch').classList.contains('on') && $('lunchpages').children.length)) return;
     const dstr=tgt.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
     $('lunchdate').innerHTML=`${escW(dstr)} <span>• LUNCH AT COAST SCHOOLS</span>`;
     const cards=ds.map(lunchCard);
@@ -10478,7 +10478,7 @@ async function loadHealth(){
         const n=(vs && vs.length)||0;
         return `<div class="hpage"><div class="hcard"><div class="hgrade">${escW(c.grade||'C')}</div><div class="hmain"><div class="hname">${escW(c.name)}</div><div class="hmeta">${escW(c.city||'')}${c.street?' • '+escW(c.street):''}${c.type?' • '+escW(c.type):''}<br><span class="hdate">Inspected ${fmt(c.date)}</span>${c.inspection?' • <span class="hinsp">Inspection #'+escW(c.inspection)+'</span>':''}</div></div></div><div class="hcount">${n} VIOLATION${n===1?'':'S'} CITED</div>${vhtml}</div>`;
       };
-      if($('scene-health').classList.contains('on')) return;
+      if($('scene-health').classList.contains('on') && $('hpages') && $('hpages').children.length) return;
       const wrap=$('hpages'); if(wrap) wrap.innerHTML=items.map(page).join('');
       healthPageCount=items.length;
       healthPageIdx=0; healthRenderPage();
@@ -10662,7 +10662,7 @@ async function loadMusic(){
       for(let p=0;p<items.length;p+=5){
         pagesHtml+=`<div class="muspage${p===0?' on':''}">`+items.slice(p,p+5).map(row).join('')+'</div>';
       }
-      if($('scene-music').classList.contains('on')) return;
+      if($('scene-music').classList.contains('on') && $('muspages').children.length) return;
       $('muspages').innerHTML=pagesHtml;
       musPageCount=Math.ceil(items.length/5);
       musPageIdx=0; musRenderPage();
@@ -11015,7 +11015,7 @@ async function loadBlood(){
       const orgLine=[escW(d.org||''), escW(d.address||d.city||'')].filter(Boolean).join(' • ');
       return `<div class="bldrow" style="--i:${x%4}"><div class="bldmain"><div class="bldloc">${escW(d.location)}</div><div class="bldwhen">${when}</div><div class="bldorg">${orgLine}</div></div></div>`;
     };
-    if($('scene-blood').classList.contains('on')) return; /* mid-visit reload applies next visit, count included */
+    if($('scene-blood').classList.contains('on') && $('bldpages').children.length) return; /* mid-visit reload applies next visit, count included */
     const bPages=packPagesMeasured($('bldpages'), ds.map(row), 4, 14);
     bloodPageCount=bPages.length;
     $('bldpages').innerHTML=bPages.map((p,x)=>`<div class="bldpage${x===0?' on':''}">${p.join('')}</div>`).join('');
@@ -11096,7 +11096,7 @@ async function loadObits(){
     });
     if(es.length){
       obitsOk=true;
-      if($('scene-obits').classList.contains('on')) return; /* mid-visit reload applies next visit, count included */
+      if($('scene-obits').classList.contains('on') && $('obtpages').children.length) return; /* mid-visit reload applies next visit, count included */
       const row=e=>`<div class="obtrow"><div class="obtname">${escW(e.name)}</div><div class="obtdates">${escW(e.dates)}${e.city?` &nbsp;•&nbsp; <span class="obtcity">${escW(e.city)}</span>`:''}</div><div class="obtsvc">${String(e.service).split('\n').map(s=>escW(s)).join('<br>')}</div><div class="obthome">${escW(e.home)}</div></div>`;
       /* measured packing, cap 3: fewer per page rather than ever
          truncating a service line, and the count adapts to the font
@@ -11170,7 +11170,7 @@ async function loadMarkets(){
         const t=runsToday(m);
         return `<div class="mktrow${t?' today':''}" style="--i:${x}"><div class="mktmain"><div class="mktname">${escW(m.name)}</div><div class="mktwhen">${(m.days||[]).map(d=>escW(d)).join(' &amp; ')} • ${escW(m.hours||'')}</div><div class="mktloc">${escW(m.location||'')}</div>${m.note?`<div class="mktnote">${escW(m.note)}</div>`:''}</div><div class="mktside"><div class="mktcity">${escW(m.city||'')}</div>${t?'<div class="mkttoday">TODAY</div>':''}</div></div>`;
       };
-      if($('scene-markets').classList.contains('on')) return;
+      if($('scene-markets').classList.contains('on') && $('mktpage1').children.length) return;
       const half=Math.ceil(sorted.length/2);
       $('mktpage1').innerHTML=sorted.slice(0,half).map(row).join('');
       $('mktpage2').innerHTML=sorted.slice(half).map((m,x)=>row(m,x+half)).join('');
