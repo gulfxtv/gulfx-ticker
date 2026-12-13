@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-13T10:16:00.237517+00:00",
+ "updated": "2026-12-13T10:45:49.740821+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,27 +35,17 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 7 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
   {
-   "title": "D\u2019Iberville Historical Society hosts fifth annual Old Town Village Tour",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T04:27:23+00:00",
-   "summary": "Replicas of city hall, churches and stores line sidewalk on Town Green",
-   "url": "https://www.wlox.com/2026/12/13/diberville-historical-society-hosts-fifth-annual-old-town-village-tour/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Rotary Club of Gulfport-Orange Grove hosts Christmas for Kids shopping event",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T04:26:09+00:00",
-   "summary": "The Rotary Club of Gulfport-Orange Grove hosted its annual Christmas for Kids event at the Gulfport Walmart Supercenter, where each child received $125 to spend on clothes, school supplies and a toy.",
-   "url": "https://www.wlox.com/2026/12/13/rotary-club-gulfport-orange-grove-hosts-christmas-kids-shopping-event/",
+   "title": "At least 13 dead, more than 1,700 injured in blasts at explosives factory",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T10:27:18+00:00",
+   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
+   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
    "breaking": false,
    "marked": false
   },
@@ -146,26 +136,6 @@
    "published": "2026-12-13T04:47:00+00:00",
    "summary": "Democrats will enter the new Congress in January with 260 seats, compared to 175 for Republicans.",
    "url": "https://www.cbsnews.com/news/louisiana-house-runoffs-republicans-win-midterm-seats/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Democrats flipped 49 House seats. Here's the breakdown.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T04:37:06+00:00",
-   "summary": "Democrats won control of the House by flipping dozens of Republican-held seats, picking up perennial swing districts and seats that were once considered deep red.",
-   "url": "https://www.cbsnews.com/news/house-districts-flipped-2026-midterm-elections/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "L.A. home of The Killers guitarist hit by burglars while wife, baby were inside",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T04:31:32+00:00",
-   "summary": "The L.A. home of The Killers guitarist Dave Keuning was targeted by burglars late Friday night while his wife and infant child were inside.",
-   "url": "https://www.cbsnews.com/news/brentwood-los-angeles-the-killers-dave-keuning-wife-baby-home-burglary/",
    "breaking": false,
    "marked": false
   }
