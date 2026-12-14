@@ -69,6 +69,12 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2)}
 .spon button{min-height:56px;font-weight:800}
 #slateprev{border-radius:10px;padding:20px;text-align:center;color:#fff;margin-top:12px;
 background:radial-gradient(120% 90% at 50% 0%,#12325e,#071426)}
+#actions{position:sticky;top:14px}
+#side-take{background:var(--red);color:#fff;font-size:26px;font-weight:900;letter-spacing:2px;
+width:100%;padding:18px;border-radius:12px;border:2px solid #ff7a7a}
+#actions .row{margin-top:8px}
+#actions .row button{font-weight:900;min-height:52px}
+#cb-mute-btn{width:100%;margin-top:8px;font-size:17px;font-weight:900;padding:14px;border-radius:12px}
 </style></head><body>
 <header>
  <div class="logo">COAST <span>BEACON</span> CONTROL</div>
@@ -147,7 +153,14 @@ background:radial-gradient(120% 90% at 50% 0%,#12325e,#071426)}
    <button onclick="resetAll()">Reset overlays + resume rotation</button></div>
  </div>
 </div>
-<aside><div class="panel"><h2>Rundown</h2>
+<aside><div class="panel" id="actions"><h2>Actions</h2>
+ <button id="side-take" onclick="take()">TAKE</button>
+ <div class="row"><button onclick="take('cut')">CUT</button>
+ <button id="holdbtn2" onclick="toggleHold()">❚❚ Hold</button></div>
+ <div class="row"><button onclick="resumeRotation()">▶ Resume</button></div>
+ <button id="cb-mute-btn" onclick="window.__relayControl&&window.__relayControl.toggleMute()">MUTE PROGRAM</button>
+ <span id="cb-mute-deck-note" style="color:var(--red);font-weight:800"></span></div>
+ <div class="panel"><h2>Rundown</h2>
  <ol id="rundown"></ol>
  <div class="row"><button onclick="rdAddSel()">+ Add preview</button>
  <button onclick="rdNext()">▶ Next</button></div>
@@ -246,9 +259,11 @@ async function take(force){
  else await sendCmd({type:'cut',scene:sel.scene,airport:sel.airport,transition:tr},
   'take to '+sel.label);
  markLive(sel);}
-function toggleHold(){hold=!hold;$('holdbtn').textContent=hold?'▶ Release':'❚❚ Hold';
+function holdUI(){const t=hold?'▶ Release':'❚❚ Hold';$('holdbtn').textContent=t;
+ const b=$('holdbtn2');if(b)b.textContent=t;}
+function toggleHold(){hold=!hold;holdUI();
  sendCmd({type:hold?'hold':'release'},hold?'hold live':'release hold');}
-function resumeRotation(){hold=false;$('holdbtn').textContent='❚❚ Hold';
+function resumeRotation(){hold=false;holdUI();
  sendCmd({type:'resume'},'resume rotation');
  $('pgmname').textContent='Rotation';$('pgmsub').textContent='On air now';}
 const VIDEOS=[['Intro v15','coast-beacon-intro-v15-web.mp4'],
