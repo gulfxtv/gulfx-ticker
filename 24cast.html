@@ -2213,16 +2213,27 @@
   #fbboard { background:#0b0b0c; border:2px solid #2b2b2e; border-radius:22px; padding:30px 32px; box-shadow:0 30px 80px rgba(0,0,0,.75), inset 0 2px 0 rgba(255,255,255,.07); }
   .fbrow { display:flex; gap:5px; margin-bottom:5px; }
   .fbrow:last-child { margin-bottom:0; }
-  .fbtile { width:52px; height:78px; background:linear-gradient(180deg,#26262a 0%,#1b1b1f 49%,#121215 50%,#19191d 100%); border-radius:7px; position:relative; display:flex; align-items:center; justify-content:center; font-family:'Arial Narrow',Arial,sans-serif; font-size:48px; font-weight:700; color:#f7f3ea; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
-  .fbtile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(0,0,0,.7); }
-  .fbtile.accent { background:linear-gradient(180deg,#ffc93c 0%,#f5b921 49%,#d99a0d 50%,#eaa914 100%); color:#1a1408; }
+  /* True split-flap (Luke, Dec 14): persistent tiles, the TOP leaf
+     folds DOWN over the center hinge (WAAPI in fbRenderTiles).
+     --fbt/--fbb = top/bottom half colors, themed via accent. */
+  .fboard { perspective:1400px; }
+  .fbtile { --fbt:#26262a; --fbb:#19191d; width:52px; height:78px; background:linear-gradient(180deg,var(--fbt) 0%,var(--fbt) 49%,#121215 50%,var(--fbb) 51%,var(--fbb) 100%); border-radius:7px; position:relative; font-family:'Arial Narrow',Arial,sans-serif; font-size:48px; font-weight:700; color:#f7f3ea; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+  .fbtile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:rgba(0,0,0,.7); z-index:4; pointer-events:none; }
+  .fbtile.accent { --fbt:#f5b921; --fbb:#eaa914; color:#1a1408; }
   .fbtile.accent::after { background:rgba(90,60,0,.45); }
-  .fboard[data-theme="blue"] .fbtile.accent { background:linear-gradient(180deg,#5db9f5 0%,#38a3e8 49%,#1f83c4 50%,#2b94d8 100%); color:#04121f; }
-  .fboard[data-theme="green"] .fbtile.accent { background:linear-gradient(180deg,#4ade80 0%,#2fbf63 49%,#1e9c4c 50%,#27ad58 100%); color:#04170b; }
-  .fboard[data-theme="red"] .fbtile.accent { background:linear-gradient(180deg,#f87171 0%,#ef4444 49%,#c92f2f 50%,#dd3a3a 100%); color:#1f0505; }
-  .fboard[data-theme="white"] .fbtile.accent { background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 49%,#d9d9d9 50%,#e8e8e8 100%); color:#111; }
-  .fbtile.flip { animation:fbflip .16s ease-in-out; }
-  @keyframes fbflip { 0%{transform:rotateX(0)} 50%{transform:rotateX(-72deg)} 100%{transform:rotateX(0)} }
+  .fboard[data-theme="blue"] .fbtile.accent { --fbt:#38a3e8; --fbb:#2b94d8; color:#04121f; }
+  .fboard[data-theme="green"] .fbtile.accent { --fbt:#2fbf63; --fbb:#27ad58; color:#04170b; }
+  .fboard[data-theme="red"] .fbtile.accent { --fbt:#ef4444; --fbb:#dd3a3a; color:#1f0505; }
+  .fboard[data-theme="white"] .fbtile.accent { --fbt:#f2f2f2; --fbb:#e8e8e8; color:#111; }
+  .fbhalf { position:absolute; left:0; right:0; height:50%; overflow:hidden; z-index:1; }
+  .fbhalf.top { top:0; background:var(--fbt); }
+  .fbhalf.bot { bottom:0; background:var(--fbb); }
+  .fbhalf span, .fbleaf .face span { position:absolute; left:0; right:0; top:0; height:78px; display:flex; align-items:center; justify-content:center; }
+  .fbhalf.bot span, .fbleaf .back span { top:-39px; }
+  .fbleaf { position:absolute; left:0; right:0; top:0; height:50%; z-index:3; transform-origin:50% 100%; transform-style:preserve-3d; will-change:transform; }
+  .fbleaf .face { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .fbleaf .front { background:var(--fbt); }
+  .fbleaf .back { background:var(--fbb); transform:rotateX(180deg); }
   #fbfoot { font-size:18px; color:#8a7a55; margin-top:20px; letter-spacing:3px; font-weight:700; }
   /* FLIGHT INFORMATION Festaboard rebuild (Luke, Dec 14, 2026) */
   #scene-flights { background:radial-gradient(1300px 760px at 50% 42%,#1a1408,#050505 78%); }
@@ -8411,25 +8422,73 @@ function fbEnter(){
   seq.forEach((pg,i)=>{ if(i===0) fbRender(pg); else fbTimers.push(setTimeout(()=>{ if($('scene-flapboard').classList.contains('on')) fbRender(pg); }, i*6500)); });
   fbLoad();
 }
+
+/* Shared true split-flap renderer (Luke, Dec 14): tiles persist
+   across pages, only changed tiles flip, top leaf folds down over
+   the center hinge via WAAPI. No DOM rebuild, no forced reflow. */
+function fbEnsureTiles(board){
+  if(board._fbTiles) return board._fbTiles;
+  board.innerHTML=''; const tiles=[];
+  for(let r=0;r<FB_ROWS;r++){
+    const rowEl=document.createElement('div'); rowEl.className='fbrow';
+    for(let c=0;c<FB_COLS;c++){
+      const el=document.createElement('div'); el.className='fbtile';
+      el.innerHTML='<div class="fbhalf top"><span> </span></div><div class="fbhalf bot"><span> </span></div>';
+      rowEl.appendChild(el);
+      tiles.push({el, top:el.querySelector('.top span'), bot:el.querySelector('.bot span'), cur:' '});
+    }
+    board.appendChild(rowEl);
+  }
+  board._fbTiles=tiles; board._fbAnims=[]; board._fbGen=0;
+  return tiles;
+}
+function fbFlipTile(board,tile,to,delay,gen,timers){
+  const steps=[to]; /* one clean flip old->new, no gibberish glyphs */
+  const run=(i)=>{
+    if(gen!==board._fbGen) return;
+    if(i>=steps.length) return;
+    const next=steps[i], from=tile.cur;
+    tile.top.textContent=next; tile.bot.textContent=from;
+    const leaf=document.createElement('div'); leaf.className='fbleaf';
+    leaf.innerHTML='<div class="face front"><span></span></div><div class="face back"><span></span></div>';
+    leaf.querySelector('.front span').textContent=from;
+    leaf.querySelector('.back span').textContent=next;
+    tile.el.appendChild(leaf);
+    const anim=leaf.animate(
+      [{transform:'rotateX(0deg)'},{transform:'rotateX(-180deg)'}],
+      {duration:380, easing:'cubic-bezier(.35,.65,.45,1)', fill:'forwards'});
+    board._fbAnims.push(anim);
+    anim.onfinish=()=>{
+      if(gen!==board._fbGen) return;
+      tile.cur=next; tile.bot.textContent=next; tile.top.textContent=next;
+      leaf.remove(); run(i+1);
+    };
+  };
+  timers.push(setTimeout(()=>run(0), delay));
+}
+function fbRenderTiles(board,page,timers){
+  if(!board) return;
+  board.dataset.theme=page.theme||'amber';
+  const tiles=fbEnsureTiles(board);
+  board._fbGen++; const gen=board._fbGen;
+  (board._fbAnims||[]).forEach(a=>{ try{a.cancel();}catch(e){} });
+  board._fbAnims=[];
+  tiles.forEach(t=>{ t.el.querySelectorAll('.fbleaf').forEach(l=>l.remove());
+    t.top.textContent=t.cur; t.bot.textContent=t.cur; });
+  const rows=page.rows.slice(0,FB_ROWS);
+  while(rows.length<FB_ROWS) rows.push(' '.repeat(FB_COLS));
+  rows.forEach((row,r)=>{
+    const line=String(row||'').padEnd(FB_COLS,' ').slice(0,FB_COLS);
+    line.split('').forEach((ch,c)=>{
+      const tile=tiles[r*FB_COLS+c];
+      tile.el.classList.toggle('accent', (page.gold||[]).includes(r)&&ch!==' ');
+      if(tile.cur!==ch) fbFlipTile(board,tile,ch, 60+r*90+c*22, gen, timers);
+    });
+  });
+}
 function fbRender(page){
   $('fbsub').textContent=page.sub;
-  const board=$('fbboard'); board.innerHTML=''; board.dataset.theme=page.theme||'amber';
-  const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  page.rows.slice(0,FB_ROWS).forEach((row,r)=>{
-    const rowEl=document.createElement('div'); rowEl.className='fbrow';
-    row.split('').forEach((ch,c)=>{
-      const t=document.createElement('div');
-      t.className='fbtile'+((page.gold||[]).includes(r)&&ch!==' '?' accent':'');
-      t.textContent=' '; rowEl.appendChild(t);
-      if(ch===' ') return;
-      const steps=3+((r*7+c*3)%5);
-      for(let s=0;s<=steps;s++){
-        fbTimers.push(setTimeout(()=>{ t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
-          t.textContent = s===steps ? ch : glyphs[(r*13+c*7+s*11)%glyphs.length]; }, 120+r*160+c*45+s*150));
-      }
-    });
-    board.appendChild(rowEl);
-  });
+  fbRenderTiles($('fbboard'), page, fbTimers);
 }
 fbLoad(); setInterval(fbLoad, 900000);
 async function loadModel(){
@@ -9985,24 +10044,7 @@ function paintFlights(){
     const page=ap.group[Math.min(flPageIdx,ap.group.length-1)];
     flFbTimers.forEach(clearTimeout); flFbTimers=[];
     const sub=$('flfbsub'); if(sub) sub.textContent=page.sub+' - AIRPORT '+(((flAirportIdx%groups.length)+groups.length)%groups.length+1)+' OF '+groups.length;
-    const board=$('flfbboard'); if(!board) return;
-    board.innerHTML=''; board.dataset.theme=page.theme||'amber';
-    const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    page.rows.slice(0,FB_ROWS).forEach((row,r)=>{
-      const rowEl=document.createElement('div'); rowEl.className='fbrow';
-      row.split('').forEach((ch,c)=>{
-        const t=document.createElement('div');
-        t.className='fbtile'+((page.gold||[]).includes(r)&&ch!==' '?' accent':'');
-        t.textContent=' '; rowEl.appendChild(t);
-        if(ch===' ') return;
-        const steps=3+((r*7+c*3)%5);
-        for(let stp=0;stp<=steps;stp++){
-          flFbTimers.push(setTimeout(()=>{ t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
-            t.textContent = stp===steps ? ch : glyphs[(r*13+c*7+stp*11)%glyphs.length]; }, 120+r*160+c*45+stp*150));
-        }
-      });
-      board.appendChild(rowEl);
-    });
+    fbRenderTiles($('flfbboard'), page, flFbTimers);
     const ind=$('flpageind'); if(ind) ind.textContent=['ARRIVALS','DEPARTURES','STATUS'][Math.min(flPageIdx,2)]||'';
     return;
   }
@@ -10020,24 +10062,7 @@ function paintFlights(){
     rows.push(fbLine(line)); });
   while(rows.length<FB_ROWS) rows.push(fbCenter('COAST BEACON'));
   const sub=$('flfbsub'); if(sub) sub.textContent='FAA STATUS - REGIONAL AIRPORTS'+(pages>1?' - PAGE '+(flPageIdx+1)+' OF '+pages:'');
-  const board=$('flfbboard'); if(!board) return;
-  board.innerHTML=''; board.dataset.theme=theme;
-  const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  rows.slice(0,FB_ROWS).forEach((row,r)=>{
-    const rowEl=document.createElement('div'); rowEl.className='fbrow';
-    row.split('').forEach((ch,c)=>{
-      const t=document.createElement('div');
-      t.className='fbtile'+(r===0&&ch!==' '?' accent':'');
-      t.textContent=' '; rowEl.appendChild(t);
-      if(ch===' ') return;
-      const steps=3+((r*7+c*3)%5);
-      for(let stp=0;stp<=steps;stp++){
-        flFbTimers.push(setTimeout(()=>{ t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
-          t.textContent = stp===steps ? ch : glyphs[(r*13+c*7+stp*11)%glyphs.length]; }, 120+r*160+c*45+stp*150));
-      }
-    });
-    board.appendChild(rowEl);
-  });
+  fbRenderTiles($('flfbboard'), {rows, gold:[0], theme}, flFbTimers);
   const ind=$('flpageind'); if(ind) ind.textContent=pages>1?'PAGE '+(flPageIdx+1)+' OF '+pages:'';
 }
 function flFlip(){
