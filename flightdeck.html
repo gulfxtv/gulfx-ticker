@@ -193,7 +193,7 @@ window.addEventListener("message",e=>{
 });
 const cv=document.getElementById("cv");
 let ctx=cv.getContext("2d");
-let W=1920,H=1080, SS=1.25;
+let W=1920,H=1080, SS=1;
 const SBW=()=>Math.min(720,Math.round(W*0.4));
 const MAPW=()=>W-SBW();
 const CX=()=>MAPW()/2, CY=()=>H/2;
@@ -1549,8 +1549,8 @@ function frame(t){
     frame.ema=frame.ema?frame.ema*0.95+dt*0.05:dt; }
   frame.lastT=t;
   /* down-only: raising SS mid-pass bought sharpness with a hitch */
-  if(t>20000&&(!frame.ssAt||t-frame.ssAt>5000)){ frame.ssAt=t;
-    if(frame.ema>34&&SS>1){ SS=Math.max(1,SS-0.25);
+  if(t>3000&&(!frame.ssAt||t-frame.ssAt>3000)){ frame.ssAt=t;
+    if(frame.ema>20&&SS>1){ SS=Math.max(1,SS-0.25);
       frame.ema=0; fit(true); } }
   requestAnimationFrame(frame);
 }
