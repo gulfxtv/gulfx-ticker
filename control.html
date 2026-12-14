@@ -319,7 +319,7 @@ const SCENES=[
  ['Channel','group'],
  ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Morning Cams','scene-morningcams'],['Flights Board','scene-flights'],
  ['GPT Board','scene-gpt'],['Coast Board','scene-flapboard'],['Intro','scene-intro'],['Congress','scene-congress'],
- ['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],["Cruisin' The Coast 26",'scene-cruisin'],['New Years 26','scene-newyear'],['Tunnels to Towers 26','scene-tunnels'],['July 4th 26','scene-july4'],['Coast Adventures','scene-adventures'],['Mardi Gras 26','scene-mardigras26'],['Tunnels to Towers 26','scene-tunnels'],["Mardi Gras 25 D'Iberville",'scene-mg25'],
+ ['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],["Cruisin' The Coast 26",'scene-cruisin'],['New Years 26','scene-newyear'],['Tunnels to Towers 26','scene-tunnels'],['July 4th 26','scene-july4'],['Coast Adventures','scene-adventures'],['Mardi Gras 26','scene-mardigras26'],['Tunnels to Towers 26','scene-tunnels'],["Mardi Gras 25 D'Iberville",'scene-mg25'],['Snow January 2025','scene-snowjan25'],
  ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
  ['Sports','scene-sports'],['Sponsors','scene-sponsor'],
  ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening'],
@@ -404,6 +404,7 @@ for(let i=1;i<=16;i++)VIDEOS.push(["Cruisin' The Coast 26 #"+i,'video/cruisin26-
 for(let i=0;i<=10;i++)VIDEOS.push(['July 4th 26 #'+i,'video/july4-26-'+String(i).padStart(2,'0')+'.mp4']);
 for(let i=1;i<=10;i++)VIDEOS.push(['Mardi Gras 26 #'+i,'video/mardigras26-'+String(i).padStart(2,'0')+'.mp4']);
 for(let i=1;i<=10;i++)VIDEOS.push(["Mardi Gras 25 D'Iberville #"+i,'video/mardigras25-diberville-'+String(i).padStart(2,'0')+'.mp4']);
+for(let i=1;i<=19;i++)VIDEOS.push(['Snow January 2025 #'+i,'video/snowjan25-'+String(i).padStart(2,'0')+'.mp4']);
 $('videos').innerHTML=VIDEOS.map(v=>'<button data-key="video|'+v[1]+'" data-l="'+v[0]+
  '" data-p="'+v[1]+'">'+v[0]+'</button>').join('');
 document.querySelectorAll('#videos button').forEach(b=>{
