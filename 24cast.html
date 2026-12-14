@@ -3249,10 +3249,10 @@
         <div class="lfbar" id="ntvbar" style="display:none"><div class="lflive">● LIVE</div><div class="lfdetail" id="ntvdetail"></div><div class="lfcredit" id="ntvcredit"></div></div>
         <div class="lfcard" id="ntvcard"></div>
       </div>
-      <div class="scene" id="scene-isslive">
-        <div class="tag" id="isstag">SPACE STATION <b>• LIVE EARTH VIEW</b></div>
-        <iframe class="lfvid" id="issframe" allow="autoplay; fullscreen" allowfullscreen title="ISS live view"></iframe>
-        <div class="lfbar" id="issbar" style="display:none"><div class="lflive">● LIVE</div><div class="lfdetail" id="issdetail"></div><div class="lfcredit" id="isscredit"></div></div>
+      <div class="scene" id="scene-isslive"><!-- Earth From Space (Luke, Dec 13, 2026: ISS live embed was black — replaced with NASA public-domain Earth/launch film, no embed) -->
+        <div class="tag" id="isstag">EARTH FROM SPACE <b>• NASA</b></div>
+        <video class="lfvid" id="issvid" playsinline muted preload="none" style="object-fit:cover"></video>
+        <div class="lfbar" id="issbar" style="display:none"><div class="lfdetail" id="issdetail"></div><div class="lfcredit" id="isscredit"></div></div>
         <div class="lfcard" id="isscard"></div>
       </div>
       <div class="scene" id="scene-livegov">
@@ -4235,7 +4235,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':54, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
   'scene-thennow':13, 'scene-intro':32, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13,
-  'scene-nasatv':90, 'scene-isslive':90, 'scene-livegov':13,
+  'scene-nasatv':90, 'scene-isslive':42, 'scene-livegov':13,
   /* Dec 11 nine scenes: Luke's 10s short / 13s long — data specs asked for
      longer holds, Luke's rule wins; rows capped/paged instead */
   'scene-launches':13, 'scene-iss':13, 'scene-crawfish':13, 'scene-kingcake':13,
@@ -4929,7 +4929,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
   'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-congress':()=>congressOk(),
   'scene-nasatv':()=>lfOk() && Date.now()>ntvDeadUntil && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live&&/^https:\/\//.test(livefeedsData.nasa_tv.stream||'')), /* fixB-nasa-gate */
-  'scene-isslive':()=>lfOk() && !!(livefeedsData&&livefeedsData.iss&&livefeedsData.iss.live),
+  'scene-isslive':()=>true, /* Earth From Space film — always airs (Luke Dec 13, ISS embed black) */
   'scene-livegov':()=>lfOk() && !!govLiveFeed(),
   /* audit gates — thresholds sit comfortably above each refresh cadence,
      so a 6h cron never darkens a good scene; a dead feed ages out */
@@ -6142,27 +6142,35 @@ function nasatvEnter(){
     if(stalls>=4) fail();
   }, 4000);
 }
-/* ---- ISS live Earth view (YouTube) ---- */
+/* ---- Earth From Space (Luke, Dec 13, 2026): the ISS YouTube live
+   embed aired BLACK on his TV (night side / embed), so the slot is
+   now NASA public-domain film on local files — always a picture,
+   never an embed. Clips rotate on a persisted cursor. ---- */
+const EARTH_CLIPS=[
+  {f:'video/nasa-earth.mp4', d:40, t:'Earth from the Space Station — our planet rolling by 250 miles below'},
+  {f:'video/nasa-helene.mp4', d:40, t:'Hurricane Helene from orbit — the space station flies over the Gulf storm'},
+  {f:'video/nasa-artemis.mp4', d:42, t:'Artemis I heads for the Moon — Space Launch System liftoff, Kennedy Space Center'},
+  {f:'video/nasa-stennis.mp4', d:40, t:'RS-25 hot-fire test at Stennis — Hancock County, Mississippi'}];
 function issliveEnter(){
   playEnter('scene-isslive');
-  const d=(livefeedsData||{}).iss||{};
-  const card=$('isscard'), bar=$('issbar'), fr=$('issframe');
-  if(!d.live || !d.video_id){
-    issHoldMs=13000; bar.style.display='none'; card.style.display='flex';
-    if(fr) fr.removeAttribute('src');
-    card.innerHTML='<div class="lfhead">ISS LIVE VIEW OFF AIR</div><div class="lfsub">NASA\u2019s live Earth view from the space station is not up right now. It returns when the station\u2019s camera link is back.</div><div class="lffoot">Official feed: NASA — public domain. The view goes dark on the night side of each orbit and can switch to recorded views during signal loss.</div>';
-    return;
-  }
-  issHoldMs=LF_VISIT_MS;
+  const card=$('isscard'), bar=$('issbar'), v=$('issvid');
+  let idx=0; try{ idx=parseInt(localStorage.getItem('cc24_earth_cursor')||'0',10)||0; }catch(e){}
+  const clip=EARTH_CLIPS[((idx%EARTH_CLIPS.length)+EARTH_CLIPS.length)%EARTH_CLIPS.length];
+  try{ localStorage.setItem('cc24_earth_cursor', String(idx+1)); }catch(e){}
+  issHoldMs=clip.d*1000+1500;
   card.style.display='none'; bar.style.display='flex';
-  $('issdetail').textContent='Live Earth view from the space station — may go dark on the night side'; /* fixB-iss-detail */
-  $('isscredit').textContent='Official feed: NASA — public domain';
-  ytAttach('issframe', d.video_id, (p)=>{ issPlayer=p; }, null);
+  $('issdetail').textContent=clip.t;
+  $('isscredit').textContent='VIDEO: NASA \u2022 PUBLIC DOMAIN';
+  if(v.dataset.src!==clip.f){ v.dataset.src=clip.f; v.src=clip.f; v.load(); }
+  v.onended=()=>{ if($('scene-isslive').classList.contains('on')) holdUntil=Math.min(holdUntil, Date.now()+900); };
+  v.onerror=()=>{ if($('scene-isslive').classList.contains('on')) holdUntil=Math.min(holdUntil, Date.now()+1500); };
+  try{ v.currentTime=0; }catch(e){}
+  v.muted=true; v.loop=false;
+  const pr=v.play(); if(pr) pr.catch(()=>{});
+  setTimeout(()=>{ if($('scene-isslive').classList.contains('on') && v.currentTime<0.15 && !v.ended) holdUntil=Date.now(); }, 12000);
 }
 function issliveLeave(){
-  const fr=$('issframe');
-  if(fr) fr.removeAttribute('src');
-  if(issPlayer){ try{ issPlayer.destroy(); }catch(e){} issPlayer=null; }
+  const v=$('issvid'); if(v) try{ v.pause(); }catch(e){}
 }
 /* ---- Gov live feeds (White House / MS Legislature / councils) ---- */
 function govCardRows(){
