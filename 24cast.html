@@ -1316,11 +1316,11 @@
   #spcwrap { position:absolute; inset:0; padding:98px 42px 64px; display:flex; gap:38px; background:radial-gradient(900px 520px at 18% -10%, rgba(245,185,33,.14), transparent 55%), radial-gradient(760px 460px at 95% 112%, rgba(56,189,248,.10), transparent 55%), linear-gradient(165deg,#0b2447,#071426 80%); }
   #spccol { flex:0 0 600px; display:flex; flex-direction:column; }
   #spckick { display:flex; align-items:center; gap:14px; font-size:24px; letter-spacing:3px; color:#f5b921; font-weight:800; text-transform:uppercase; }
-  #spcverdict { font-size:56px; font-weight:800; color:#7fe2a0; line-height:1.05; margin-top:16px; letter-spacing:.5px; }
+  #spcverdict { font-size:50px; font-weight:800; color:#7fe2a0; line-height:1.05; margin-top:16px; letter-spacing:.5px; }
   #spcverdict.warn { color:#f5b921; } #spcverdict.bad { color:#ff6b5e; }
   #spcsub { font-size:24px; color:#eaf2fb; line-height:1.4; margin-top:12px; }
-  #spcdays { margin-top:26px; display:flex; flex-direction:column; gap:14px; }
-  .spcday { display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.22); border-radius:14px; padding:13px 18px; }
+  #spcdays { margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .spcday { display:flex; align-items:center; gap:16px; background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.22); border-radius:14px; padding:10px 18px; }
   .spcday .dl { flex:0 0 190px; }
   .spcday .dl .d1 { font-size:27px; font-weight:800; color:#fff; letter-spacing:1px; text-transform:uppercase; }
   .spcday .dl .d2 { font-size:19px; color:#9fc2e8; margin-top:2px; }
@@ -1330,7 +1330,7 @@
   .spcchip.c-ENH { background:#f08a1d; color:#fff; } .spcchip.c-MDT { background:#e5484d; color:#fff; }
   .spcchip.c-HIGH { background:#d63384; color:#fff; }
   .spcday .dv { flex:0 0 200px; text-align:right; font-size:18px; color:#9fc2e8; line-height:1.35; }
-  #spcnote { margin-top:22px; font-size:20px; color:#cfe2f5; line-height:1.45; }
+  #spcnote { margin-top:14px; font-size:20px; color:#cfe2f5; line-height:1.45; }
   #spcnote b { color:#f5b921; }
   #spcmap { flex:1; min-width:0; display:flex; flex-direction:column; }
   #spcmaptitle { font-size:22px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; text-align:center; }
@@ -1573,10 +1573,10 @@
   #joblist { flex:1; display:flex; flex-direction:column; gap:12px; min-height:0; }
   .jobrow { flex:1; display:flex; flex-direction:column; justify-content:center; background:rgba(255,255,255,.05);
             border:1px solid rgba(159,194,232,.28); border-left:7px solid #f5b921; border-radius:14px; padding:10px 26px; min-height:0; }
-  .jobtitle { font-size:31px; font-weight:800; color:#fff; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .jobmeta { font-size:24px; color:#cfe2f5; line-height:1.3; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .jobtitle { font-size:28px; font-weight:800; color:#fff; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .jobmeta { font-size:22px; color:#cfe2f5; line-height:1.3; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .jobmeta b { color:#9fc2e8; font-weight:700; }
-  .jobapply { font-size:22px; font-weight:700; color:#f5b921; line-height:1.3; margin-top:2px; }
+  .jobapply { font-size:20px; font-weight:700; color:#f5b921; line-height:1.3; margin-top:2px; }
   .jobapply span { color:#8fb8e8; font-weight:400; }
   #jobfoot { margin-top:18px; font-size:21px; letter-spacing:1.5px; color:#9fc2e8; text-transform:uppercase; }
   #scene-jobs.play #jobwrap { animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both; }
@@ -2556,7 +2556,7 @@
   #sznsummary b { color:#4ade80; } #sznsummary .nx { color:#f5b921; font-weight:800; }
   /* obits type stays at the measured-packing size — bigger type
      pushed it to 1 entry/page (12 pages, verified Dec 12) */
-  .spcscale { margin-top:auto; padding-top:20px; }
+  .spcscale { margin-top:auto; padding-top:12px; }
   .spcscale .k { font-size:18px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:9px; }
   .spcscale .row { display:flex; gap:6px; }
   .spcscale .seg { flex:1; text-align:center; font-size:17px; font-weight:800; color:#12233c; border-radius:8px; padding:9px 2px; }
@@ -2685,12 +2685,12 @@
   #scene-bridges.play .brcard{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*55ms)}
   /* Batch B Dec 14: ramps/wma/jackpots/hsscores/help */
   #scene-ramps,#scene-wma,#scene-jackpots,#scene-hsscores,#scene-help{background:linear-gradient(165deg,#0a1e38,#071426 75%)}
-  .bbwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px}
+  .bbwrap{padding:96px 64px 26px;height:100%;display:flex;flex-direction:column;gap:14px}
   .bbrows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0}
-  .bbrow{background:rgba(6,32,54,.78);border:2px solid #155e75;border-left:10px solid #2dd4bf;border-radius:14px;padding:14px 26px}
+  .bbrow{background:rgba(6,32,54,.78);border:2px solid #155e75;border-left:10px solid #2dd4bf;border-radius:14px;padding:10px 26px}
   .bblabel{font-size:22px;font-weight:800;letter-spacing:3px;color:#5eead4;text-transform:uppercase}
-  .bbname{font-size:34px;font-weight:800;color:#fff;line-height:1.15;margin-top:2px}
-  .bbmeta{font-size:25px;color:#cfe2f5;margin-top:4px;line-height:1.3}
+  .bbname{font-size:31px;font-weight:800;color:#fff;line-height:1.15;margin-top:2px}
+  .bbmeta{font-size:23px;color:#cfe2f5;margin-top:4px;line-height:1.3}
   .bbfoot{text-align:center;font-size:24px;color:#b9c9dd}
   #scene-ramps.play .bbrow,#scene-wma.play .bbrow,#scene-jackpots.play .bbrow,#scene-hsscores.play .bbrow,#scene-help.play .bbrow{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*100ms)}
   #scene-jackpots .jkamt{font-size:110px;font-weight:900;color:#f5c542;line-height:1;text-align:center}
@@ -4366,7 +4366,9 @@ function ccFresh(ed){
   if(isNaN(t) && info.date) t=Date.parse(info.date+'T12:00:00');
   if(isNaN(t)) return false;
   const age=Date.now()-t;
-  return age>-3600000 && age<36*3600000;
+  /* Dec 14 audit (no old data): only TODAY's edition airs — yesterday's
+     Coast Check must not run on launch morning before the 6:30 build */
+  return info.date===ccChicagoToday() && age>-3600000 && age<36*3600000;
 }
 function refreshRotScenes(){
   const list=scenes.slice();
@@ -5580,6 +5582,11 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-ships':()=>!!document.getElementById('scene-ships'),
   'scene-trains':()=>!!(trData&&Array.isArray(trData.trains)&&trData.trains.length),
   'scene-safety':()=>true,
+  /* Dec 14 audit: explicit freshness gate for EVERY rotation scene */
+  'scene-intro':()=>true, 'scene-ccmorning':()=>ccFresh('morning'),
+  'scene-ccevening':()=>ccFresh('evening'), 'scene-breaking':()=>freshBreaking().length>0,
+  'scene-flightdeck':()=>flightsOk, 'scene-flightwall':()=>flightsOk,
+  'scene-evac':()=>{ const t=ccChicagoToday(); return t>='2027-06-01'&&t<='2027-11-30'; },
   'scene-connect':()=>true,
   'scene-sponsor':()=>SPONSORS.length>0,
   'scene-sponsorcta':()=>true,
@@ -7817,7 +7824,7 @@ async function loadSeasons(){
    is ever clipped (Turkey \u2014 Fall was cut off at the column foot) */
 function sznPaginate(rows, emptyHtml){
   if(!rows.length) return emptyHtml||'';
-  const per=4, pages=[];
+  const per=3, pages=[]; /* Dec 14 audit: 4 rows clipped (Rabbit cut at panel foot) */
   for(let i=0;i<rows.length;i+=per) pages.push(rows.slice(i,i+per));
   if(pages.length===1) return pages[0].join('');
   return pages.map((pg,i)=>`<div class="sznpage${i===0?' on':''}"><div class="sznpg">PAGE ${i+1} OF ${pages.length}</div>${pg.join('')}</div>`).join('');
@@ -7847,11 +7854,11 @@ function seasonsEnter(){ playEnter('scene-seasons'); sznPageReset();
   /* round-3 retime: seasons takes Luke's 13s long-group hold
      (was maxPages*8+4, 20s at 2 pages); the 8s flip still lands
      page 2 inside the hold at the current page count */
-  sznHoldSec=13;
+  sznHoldSec=Math.max(25, maxPages*12.5); /* Dec 14 audit: hold covers every page */
   if(sznTimer) clearInterval(sznTimer);
   /* pages split the 13s evenly (2 pages = 6.5s each, clean cut) instead
      of page 1 taking 8s + a 1.1s ghost and page 2 getting 3.9s */
-  if(maxPages>1) sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, Math.floor(25000/maxPages)); }
+  if(maxPages>1) sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, Math.floor(sznHoldSec*1000/maxPages)); }
 function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; } }
 /* Coast Cams scene — MDOT live camera wall (cams-inventory.json, built
    by the cam inventory pass: every URL verified hotlinkable with a
@@ -12512,8 +12519,8 @@ async function loadRamps(){
     const slice=(a,n)=>{ if(!a.length) return []; const o=(day*n)%a.length;
       return Array.from({length:Math.min(n,a.length)},(_,i)=>a[(o+i)%a.length]); };
     $('ramprows').innerHTML=
-      slice(ramps,4).map((r,i)=>`<div class="bbrow" style="--i:${i}"><div class="bblabel">⚓ Boat Ramp • ${escW(r.county)} County${r.fee==='none'?' • No launch fee':(r.fee?' • Launch fee':'')}</div><div class="bbname">${escW(r.name)}</div><div class="bbmeta">${escW(r.waterbody)}${r.directions?' — '+escW(r.directions):''}${r.amenities&&r.amenities.length?' • '+escW(r.amenities.join(' • ')):''}</div></div>`).join('')+
-      slice(bait,2).map((b,i)=>`<div class="bbrow" style="--i:${i+4}"><div class="bblabel">🪱 Bait Shop • ${escW(b.county)} County</div><div class="bbname">${escW(b.name)}${b.city?' — '+escW(b.city):''}</div><div class="bbmeta">${escW(b.address)}${b.phone?' • '+escW(b.phone):''}${b.bait&&b.bait.length?' • Bait: '+escW(b.bait.join(', ')):''}</div></div>`).join('');
+      slice(ramps,3).map((r,i)=>`<div class="bbrow" style="--i:${i}"><div class="bblabel">⚓ Boat Ramp • ${escW(r.county)} County${r.fee==='none'?' • No launch fee':(r.fee?' • Launch fee':'')}</div><div class="bbname">${escW(r.name)}</div><div class="bbmeta">${escW(r.waterbody)}${r.directions?' — '+escW(r.directions):''}${r.amenities&&r.amenities.length?' • '+escW(r.amenities.join(' • ')):''}</div></div>`).join('')+
+      slice(bait,2).map((b,i)=>`<div class="bbrow" style="--i:${i+3}"><div class="bblabel">🪱 Bait Shop • ${escW(b.county)} County</div><div class="bbname">${escW(b.name)}${b.city?' — '+escW(b.city):''}</div><div class="bbmeta">${escW(b.address)}${b.phone?' • '+escW(b.phone):''}${b.bait&&b.bait.length?' • Bait: '+escW(b.bait.join(', ')):''}</div></div>`).join('');
     $('rampfoot').textContent=ramps.length+' Coast boat ramps + '+bait.length+' bait shops in the MDWFP map data — a new set every day • Source: MDWFP (mdwfp.com) • Updated '+plainDate(j.updated||'');
   }catch(e){}
 }
@@ -12521,7 +12528,7 @@ loadRamps(); setInterval(loadRamps,1800000);
 async function loadWma(){
   try{
     const j=await (await fetch('wma.json?t='+Date.now())).json();
-    const ws=(j.wmas||[]).slice(0,6);
+    const ws=(j.wmas||[]).slice(0,5);
     wmaOk=ws.length>0 && dateAgeDays(j.updated)<=30;
     if(!wmaOk) return;
     $('wmarows').innerHTML=ws.map((w,i)=>`<div class="bbrow" style="--i:${i}"><div class="bbname" style="font-size:30px">${escW(w.name)}</div><div class="bbmeta">${escW(w.location)}${w.permit?' '+escW(w.permit):''}</div></div>`).join('');
@@ -13694,7 +13701,7 @@ async function loadJobs(){
     const items=(j.items||[]).filter(it=>{
       const t=Date.parse(it.posted||'');
       return it.title && it.employer && it.city && !isNaN(t) && t<=Date.now() && t>=cutoff;
-    }).slice(0,8);
+    }).slice(0,5); /* Dec 14 audit: 8/6 rows clipped titles */
     if(items.length>=3 && stampAgeH(j.generated)<=96){ /* batchC: fresh jobs.json only — stale board never airs */
       $('joblist').innerHTML=items.map(it=>{
         const d=new Date(it.posted+'T12:00:00');
