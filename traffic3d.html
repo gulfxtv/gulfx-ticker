@@ -71,7 +71,11 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 #fc-art svg{width:100%;height:100%;display:block}
 #fc-title{font-size:19px;font-weight:800;letter-spacing:.4px}
 #fc-sub{font-size:12.5px;color:#c9ddef;line-height:1.45}
-#fc-stop{margin-left:auto;align-self:flex-start;padding:4px 10px}
+#fc-close{margin-left:auto;align-self:flex-start;padding:4px 10px}
+#followpill{position:absolute;z-index:9;right:12px;top:64px;display:none;align-items:center;gap:8px;background:#16324ef5;border:1px solid #dcb96f;border-radius:99px;padding:7px 8px 7px 14px;box-shadow:0 8px 24px #00000055;font-weight:700;font-size:13px}
+#followpill.open{display:flex}
+#followpill button{padding:4px 10px;border-radius:99px}
+@media(max-width:700px){#followpill{right:8px;top:52px;max-width:calc(100% - 16px)}}
 #fc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
 #fc-grid div{background:#1a3a57;border:1px solid #3d658c;border-radius:9px;padding:6px 8px}
 #fc-grid b{display:block;font-size:15px;color:#ffe9b0}
@@ -110,10 +114,11 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <button id="sheetshow" type="button">☰ Map info</button>
 <div id="followcard"><div class="fc-head"><div id="fc-art"></div>
 <div><div id="fc-title">—</div><div id="fc-sub">—</div></div>
-<button id="fc-stop" type="button" title="Stop following">✕</button></div>
+<button id="fc-close" type="button" title="Close card — keep tracking">✕</button></div>
 <div id="fc-grid"></div>
 <div class="fc-btns"><button id="fc-headup" type="button">🧭 Heading-up</button><button id="fc-stop2" type="button">⏹ Stop following</button></div>
-<div class="fc-note">● Following live — drag the map or press Esc to stop. Aircraft drawing matched to its type and operator colors. Live ADS-B via adsb.lol.</div></div>
+<div class="fc-note">● Following live — ✕ closes this card and keeps tracking. Use Stop following to release. Aircraft drawing matched to its type and operator colors. Live ADS-B via adsb.lol.</div></div>
+<div id="followpill"><span id="fp-label">✈ Following</span><button id="fp-info" type="button">Info</button><button id="fp-stop" type="button">⏹ Stop</button></div>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
 <div class="row" id="camviews"></div>
@@ -499,6 +504,9 @@ map.on("load",async()=>{
     (q.rate>0?"▲ ":"▼ ")+Math.abs(Math.round(q.rate)).toLocaleString();
   document.getElementById("fc-title").textContent=
    "✈ "+(q.flight||q.reg||"Aircraft");
+  document.getElementById("fp-label").textContent=
+   "✈ Following "+(q.flight||q.reg||"aircraft")+" · "
+   +Math.round(q.gs||0)+" kt";
   document.getElementById("fc-sub").innerHTML=
    (art.airline?esc(art.airline)+"<br>":"")+esc(art.typeName)
    +(q.type&&art.typeName!==q.type?" ("+esc(q.type)+")":"")
@@ -524,13 +532,24 @@ map.on("load",async()=>{
     el.classList.remove("sel");
     el.style.setProperty("--ps",(st.size||44)+"px");}}
   followHex=null;
-  document.getElementById("followcard").classList.remove("open");}
+  document.getElementById("followcard").classList.remove("open");
+  document.getElementById("followpill").classList.remove("open");}
+ function closeFollowCard(){ /* X: hide card, KEEP tracking (Luke Dec 14) */
+  if(!followHex)return;
+  document.getElementById("followcard").classList.remove("open");
+  document.getElementById("followpill").classList.add("open");}
+ function openFollowCard(){
+  if(!followHex)return;
+  document.getElementById("followpill").classList.remove("open");
+  document.getElementById("followcard").classList.add("open");
+  const st=planeState.get(followHex);if(st)followCard(st);}
  function startFollow(hex){
   const st=planeState.get(hex);if(!st)return;
   if(followHex&&followHex!==hex)stopFollow();
   followHex=hex;
   const el=st.mk.getElement();el.classList.add("sel");
   el.style.setProperty("--ps",Math.round((st.size||44)*1.32)+"px");
+  document.getElementById("followpill").classList.remove("open");
   document.getElementById("followcard").classList.add("open");
   followCard(st);
   if(tourTimer){clearInterval(tourTimer);tourTimer=null;
@@ -557,12 +576,16 @@ map.on("load",async()=>{
    followStepAt=now;
    map.jumpTo({center:[st.lon,st.lat],bearing});}
   if(now-followCardAt>500){followCardAt=now;followCard(st);}}
- document.getElementById("fc-stop").onclick=stopFollow;
+ document.getElementById("fc-close").onclick=closeFollowCard;
  document.getElementById("fc-stop2").onclick=stopFollow;
+ document.getElementById("fp-info").onclick=openFollowCard;
+ document.getElementById("fp-stop").onclick=stopFollow;
  document.getElementById("fc-headup").onclick=e=>{
   headingUp=!headingUp;e.target.classList.toggle("on",headingUp);};
  document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")stopFollow();});
+  if(e.key==="Escape"){const c=document.getElementById("followcard");
+   if(followHex&&c.classList.contains("open"))closeFollowCard();
+   else stopFollow();}});
  map.on("dragstart",()=>{if(followHex)stopFollow();});
  /* a pan that starts on the plane marker never reaches the map's
     drag handler, so release on a real single-pointer drag anywhere
@@ -571,7 +594,7 @@ map.on("load",async()=>{
   document.addEventListener("pointerdown",e=>{
    pointers.add(e.pointerId);
    downAt=(followHex&&pointers.size===1&&
-    !e.target.closest("#panel,#followcard,#campanel,button"))
+    !e.target.closest("#panel,#followcard,#followpill,#campanel,button"))
     ?[e.clientX,e.clientY]:null;},true);
   document.addEventListener("pointermove",e=>{
    if(downAt&&pointers.size===1&&
@@ -641,7 +664,7 @@ map.on("load",async()=>{
   followStep(now,dt);
  }
  requestAnimationFrame(planeTick);
- window.__traffic={map,planeState,startFollow,stopFollow,get followHex(){return followHex;}};
+ window.__traffic={map,planeState,startFollow,stopFollow,closeFollowCard,openFollowCard,get followHex(){return followHex;}};
  async function loadFlights(){try{const r=await fetch("flightdeck.json?x="+Date.now());const d=await r.json();
   const seen=new Set();flightMetar={};
   for(const code in d.airports){flightMetar[code]=d.airports[code].metar;
