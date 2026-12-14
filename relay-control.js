@@ -513,6 +513,15 @@ function signEnv(env) {
     };
     function handleUp(env) {
       if (!env || env.v !== 1) return;
+      if (env.kind === 'program' && env.program) {
+        lastEventAt = now();
+        chanLink = { at: now(), transport: transport, mqttUp: mqttUp,
+          scene: env.program.now && env.program.now.s || null,
+          lastReject: chanLink && chanLink.lastReject || null };
+        (relayOnCbs.program || []).forEach(function (cb) {
+          try { cb(env.program); } catch (e) {} });
+        return;
+      }
       if (env.kind === 'proof' && env.entry) {
         (relayOnCbs.proof || []).forEach(function (cb) {
           try { cb(env.entry); } catch (e) {}
@@ -545,6 +554,8 @@ function signEnv(env) {
         if (typeof env.masterMute === 'boolean' && env.masterMute !== masterMuted) {
           masterMuted = env.masterMute; setMuteUI();
         }
+        if (env.program) (relayOnCbs.program || []).forEach(function (cb) {
+          try { cb(env.program); } catch (e) {} });
         (relayOnCbs.state || []).forEach(function (cb) {
           try { cb(env); } catch (e) {} });
         updateRelayDot();

@@ -86,7 +86,7 @@
     if (el.closest && el.closest('.camcell')) return true;
     return false;
   }
-  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1 };
+  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueRemove: 1, queueClear: 1 };
   var CAM_ACTIONS = { show: 1, hide: 1, mute: 1, unmute: 1, name: 1, reset: 1 };
   var LT_STYLES = { beacon: 1, viper: 1, gulfx: 1, minimal: 1 };
 
@@ -599,11 +599,28 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       if (diagCount > 10 && diagCount % 5 !== 0) return; /* -> 10min cadence */
       publishDiag('tick');
     }, 120000);
+    /* Program rundown (Luke, Dec 14 6:21 AM): MQTT-only, every 4s —
+       realtime for the control room without burning ntfy quota. */
+    function publishProgram() {
+      try {
+        if (!mqtt) return;
+        var f = g('__cbProgram'); if (!f) return;
+        var body = JSON.stringify({ v: 1, kind: 'program', id: envId(), at: now(),
+          program: f() });
+        if (body.length > 3900) return;
+        mqtt.publish('coastbeacon/' + topic + '-up', body);
+        if (topic !== DEFAULT_TOPIC)
+          mqtt.publish('coastbeacon/' + DEFAULT_TOPIC + '-up', body);
+      } catch (e) {}
+    }
+    setInterval(publishProgram, 4000);
+    setTimeout(publishProgram, 3000);
     function publishState(extra) {
       var st = currentSource();
       var env = { kind: 'state', scene: st.scene, src: st.src, playing: st.playing,
                   muted: st.muted, masterMute: masterMuted, board: board, transport: transport,
                   music: (typeof musicState === 'function' ? musicState() : null),
+                  program: (function () { try { var pf = g('__cbProgram'); return pf ? pf() : null; } catch (e) { return null; } })(),
                   mqttUp: mqttUp, rx: stats.rx, rejected: stats.rejected,
                   lastReject: lastReject };
       if (extra) Object.keys(extra).forEach(function (k) { env[k] = extra[k]; });
@@ -856,6 +873,15 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
           out.lines = cmd.lines.slice(0, 6).map(function (x) {
             return cleanText(x, 160).trim();
           }).filter(Boolean);
+      } else if (cmd.type === 'queueVideo') {
+        var qv = String(cmd.video || '');
+        if (!VIDEO_RE.test(qv) || qv.indexOf('..') >= 0 || qv.length > 200) return null;
+        out.video = qv; out.label = cleanText(cmd.label || '', 80);
+        out.qid = cleanText(cmd.qid || String(id), 40);
+        out.dur = Math.max(5, Math.min(600, Number(cmd.dur) || 60));
+      } else if (cmd.type === 'queueRemove') {
+        out.qid = cleanText(cmd.qid || '', 40);
+        if (!out.qid) return null;
       } else if (cmd.type === 'camera') {
         if (!Object.prototype.hasOwnProperty.call(CAM_ACTIONS, cmd.action)) return null;
         out.action = cmd.action;
@@ -884,6 +910,14 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         var sf = g('slateCommand'); if (sf) sf(cmd);
       } else if (cmd.type === 'camera') {
         var f = g('cbCameraCommand'); if (f) f(cmd);
+      } else if (cmd.type === 'skip') {
+        var sk = g('__cbSkip'); if (sk) sk();
+      } else if (cmd.type === 'queueVideo') {
+        var qa = g('__cbQueueAdd'); if (qa) qa(cmd);
+      } else if (cmd.type === 'queueRemove') {
+        var qr = g('__cbQueueRemove'); if (qr) qr(cmd.qid);
+      } else if (cmd.type === 'queueClear') {
+        var qc = g('__cbQueueClear'); if (qc) qc();
       } else if (cmd.type === 'cut' || cmd.type === 'video') {
         setG('ctlPending', cmd);
         var t = g('ctlTry'); if (t) t(); /* locks queue inside ctlTry */

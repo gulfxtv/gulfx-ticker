@@ -5061,8 +5061,10 @@ function ctlPlayVideo(cmd){
   v.dataset.cbMuted=v.muted?'1':'';
   v.volume=(typeof cmd.volume==='number')?Math.max(0,Math.min(1,cmd.volume)):1;
   ctlVidHoldMs=cmd.loop?3600000:180000;
-  v.onloadedmetadata=()=>{ if(!cmd.loop&&isFinite(v.duration))
-    ctlVidHoldMs=Math.min(600000,Math.max(5000,v.duration*1000+800)); };
+  v.onloadedmetadata=()=>{ if(!cmd.loop&&isFinite(v.duration)){
+    ctlVidHoldMs=Math.min(600000,Math.max(5000,v.duration*1000+800));
+    if($('scene-ctlvideo').classList.contains('on'))
+      holdUntil=Date.now()+Math.max(1000,(v.duration-v.currentTime)*1000+800); } };
   v.onended=()=>{ if(!cmd.loop){ holdUntil=0; } };
   v.onerror=()=>{ holdUntil=0; };
   if(v.getAttribute('src')!==cmd.video) v.src=cmd.video;
@@ -5281,7 +5283,7 @@ async function ctlPoll(){
        malformed command must not poison dedupe for every later TAKE */
     if(!Number.isInteger(id)||id>Date.now()+60000) return;
     if(!at||at*1000>Date.now()+60000) return;
-    if(['hold','release','resume','slate','camera','cut','video'].indexOf(cmd.type)<0) return;
+    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueRemove','queueClear'].indexOf(cmd.type)<0) return;
     if(cmd.type==='cut'&&scenes.indexOf(cmd.scene)<0&&CC_SCENES.indexOf(cmd.scene)<0) return;
     if(cmd.type==='video'&&!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(String(cmd.video||''))) return;
     ctlCmdSeen=id;
@@ -5293,6 +5295,10 @@ async function ctlPoll(){
       holdUntil=0; return; }
     if(cmd.type==='slate'){ slateCommand(cmd); return; }
     if(cmd.type==='camera'){ try{ cbCameraCommand(cmd); }catch(e){} return; }
+    if(cmd.type==='skip'){ try{ window.__cbSkip&&window.__cbSkip(); }catch(e){} return; }
+    if(cmd.type==='queueVideo'){ try{ window.__cbQueueAdd&&window.__cbQueueAdd(cmd); }catch(e){} return; }
+    if(cmd.type==='queueRemove'){ try{ window.__cbQueueRemove&&window.__cbQueueRemove(cmd.qid); }catch(e){} return; }
+    if(cmd.type==='queueClear'){ try{ window.__cbQueueClear&&window.__cbQueueClear(); }catch(e){} return; }
     if(cmd.type==='cut'||cmd.type==='video'){ ctlPending=cmd; ctlTry(); }
   }catch(e){}
 }
@@ -5367,6 +5373,7 @@ function showScene(id, idx){
     holdUntil=Date.now()+700;
     return;
   }
+  window.__cbSceneId=id; window.__cbSceneStartedAt=Date.now(); /* program rundown (Luke, Dec 14) */
   scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate']) /* Dec 14 batchC: jobs in rotation, gated on jobsOk */.forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _iv=$('introvid'); if(_iv && id!=='scene-intro') _iv.pause();
@@ -5640,6 +5647,7 @@ setInterval(()=>{
      no other scene (radar included) ever aired, and alerts flipped every
      2s inside the fade. Now: hold first, then alternate. */
   if(severeMode && severeAlerts.length && !alertAlt){ alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
+  if(window.__cbPlayQueued && window.__cbPlayQueued()) return; /* queued videos (Luke, Dec 14): after current item, before rotation */
   let _nxt=rotScenes[rotIdx % rotScenes.length];
   for(let _g=0; _g<rotScenes.length; _g++){
     const _gate=SCENE_GATES[_nxt];
@@ -5649,6 +5657,137 @@ setInterval(()=>{
   showScene(_nxt, rotIdx % rotScenes.length);
   if(!$('scene-alert').classList.contains('on')) alertAlt=false; /* a real scene aired — alert may pre-empt next */
 },1000);
+
+/* ===== PROGRAM RUNDOWN + VIDEO QUEUE + SKIP (Luke, Dec 14 6:21 AM) =====
+   Channel is the source of truth: __cbProgram() snapshots NOW (scene,
+   clip title, started/ends), the queued control videos, and the next
+   gated rotation items with estimated start times. relay-channel.js
+   publishes it MQTT-only every few seconds (ntfy quota untouched);
+   the control room renders it live. Queued videos play after the
+   current item ends; SKIP advances to the next item at once. Locks
+   (Congress/gov live, slate, severe warning) still outrank both. */
+window.__cbVideoQueue=window.__cbVideoQueue||[];
+window.__cbQueueNow=null;
+const CB_LABELS={'scene-intro':'Intro','scene-ccmorning':'Morning Coast Check',
+ 'scene-ccevening':'Evening Coast Check','scene-historybit':'History Bit',
+ 'scene-coastnotes':'Coast Notes','scene-nasa':'NASA','scene-noaa':'NOAA Deep Gulf',
+ 'scene-coast':'Coast Moments','scene-cruisin':"Cruisin' The Coast 26",
+ 'scene-tunnels':'Tunnels to Towers 26','scene-july4':'July 4th 26',
+ 'scene-mardigras26':'Mardi Gras 26','scene-mg25':"Mardi Gras 25 D'Iberville",
+ 'scene-newyear':'New Years 26','scene-snowjan25':'Snow January 2025',
+ 'scene-adventures':'Coast Adventures','scene-ida':'Hurricane Ida',
+ 'scene-nasatv':'NASA TV','scene-isslive':'Earth From Space',
+ 'scene-congress':'Congress','scene-livegov':'Live Government',
+ 'scene-ctlvideo':'Queued Video','scene-slate':'Slate','scene-alert':'Weather Alert',
+ 'scene-breaking':'Breaking News','scene-sponsor':'Sponsors','scene-sponsorcta':'Advertise',
+ 'scene-flightdeck':'Flight Deck','scene-flights':'Flights Board','scene-gpt':'GPT Board',
+ 'scene-flapboard':'Coast Board','scene-radar':'Radar','scene-radarloop':'Radar Loop'};
+const CB_PD={'scene-nasa':'nasa','scene-noaa':'noaa','scene-coast':'coast',
+ 'scene-cruisin':'cruisin','scene-tunnels':'tunnels','scene-july4':'july4',
+ 'scene-mardigras26':'mardigras26','scene-mg25':'mg25','scene-newyear':'newyear',
+ 'scene-snowjan25':'snowjan25','scene-adventures':'adventures','scene-ida':'ida'};
+function cbLabel(id){
+  if(CB_LABELS[id]) return CB_LABELS[id];
+  return String(id||'').replace(/^scene-/,'').replace(/[-_]+/g,' ')
+    .replace(/\b\w/g,c=>c.toUpperCase());
+}
+function cbPdEstSec(k){
+  try{
+    const clips=PD_CLIPS[k]; if(!clips||!clips.length) return 60;
+    let start=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0;
+    start=((start%clips.length)+clips.length)%clips.length;
+    let total=0,n=0;
+    for(;n<Math.min(5,clips.length);n++){ total+=(clips[(start+n)%clips.length].d||30);
+      if(n+1>=2&&total>=60) break; }
+    return total+3;
+  }catch(e){ return 60; }
+}
+function cbEstSec(id){
+  if(CB_PD[id]) return cbPdEstSec(CB_PD[id]);
+  if(id==='scene-ccmorning'||id==='scene-ccevening') return 120;
+  if(id==='scene-coastnotes') return Math.round((typeof cnHoldMs!=='undefined'?cnHoldMs:50000)/1000);
+  if(id==='scene-historybit') return 25;
+  if(id==='scene-sponsor') return 50;
+  if(id==='scene-map') return Math.round((typeof mapSceneMs!=='undefined'?mapSceneMs:25000)/1000);
+  if(id==='scene-mardigras') return Math.round((typeof mgSceneMs!=='undefined'?mgSceneMs:44000)/1000);
+  if(id==='scene-seasons') return (typeof sznHoldSec!=='undefined'?sznHoldSec:25);
+  if(id==='scene-ctlvideo') return Math.round(ctlVidHoldMs/1000);
+  if(SCENE_HOLD[id]) return SCENE_HOLD[id];
+  return 25;
+}
+function cbNowDetail(id){
+  try{
+    if(CB_PD[id]){ const t=$(CB_PD[id]+'title'); if(t&&t.textContent) return t.textContent; }
+    if(id==='scene-ctlvideo'){
+      if(window.__cbQueueNow) return window.__cbQueueNow.label;
+      const v=$('ctlvid'); const src=v?(v.getAttribute('src')||''):''; return src.split('/').pop();
+    }
+    if(id==='scene-flightdeck'&&typeof FD_AIRPORTS!=='undefined')
+      return FD_AIRPORTS[((fdIdx%FD_AIRPORTS.length)+FD_AIRPORTS.length)%FD_AIRPORTS.length]||'';
+  }catch(e){}
+  return '';
+}
+window.__cbProgram=function(){
+  const now=Date.now();
+  const on=document.querySelector('.scene.on');
+  const id=on?on.id:(window.__cbSceneId||'');
+  const locked=!!((typeof cngLock!=='undefined'&&cngLock)||(typeof govLock!=='undefined'&&govLock));
+  const paused=locked||(typeof slateOn!=='undefined'&&slateOn)||ctlHold;
+  const ends=(holdUntil>now&&!paused)?holdUntil:0;
+  const q=[]; let cursor=ends||now;
+  window.__cbVideoQueue.slice(0,8).forEach(it=>{
+    const sec=it.dur||60;
+    q.push([it.label,cursor,sec,'video',it.qid]); cursor+=sec*1000;
+  });
+  let idx=rotIdx, guard=0;
+  while(q.length<14&&guard<rotScenes.length*2){
+    const nid=rotScenes[((idx%rotScenes.length)+rotScenes.length)%rotScenes.length];
+    idx++; guard++;
+    const gate=SCENE_GATES[nid];
+    let ok=true; try{ ok=!gate||gate(); }catch(e){ ok=false; }
+    if(!ok) continue;
+    const sec=cbEstSec(nid);
+    q.push([cbLabel(nid),cursor,sec,'scene',nid]); cursor+=sec*1000;
+  }
+  return {at:now,
+    now:{s:id,l:cbLabel(id),d:String(cbNowDetail(id)||'').slice(0,80),
+      st:window.__cbSceneStartedAt||now,en:ends,
+      hold:ctlHold?1:0,slate:(typeof slateOn!=='undefined'&&slateOn)?1:0,lock:locked?1:0},
+    q:q.slice(0,14),
+    vq:window.__cbVideoQueue.slice(0,20).map(it=>[it.qid,it.label])};
+};
+window.__cbQueueAdd=function(cmd){
+  const v=String((cmd&&cmd.video)||'');
+  if(!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(v)||v.indexOf('..')>=0) return false;
+  if(window.__cbVideoQueue.length>=20) return false;
+  window.__cbVideoQueue.push({qid:String(cmd.qid||cmd.id||Date.now()),
+    label:String(cmd.label||v.split('/').pop()).slice(0,80),path:v,
+    dur:Math.max(5,Math.min(600,Number(cmd.dur)||60))});
+  return true;
+};
+window.__cbQueueRemove=function(qid){
+  const n=window.__cbVideoQueue.length;
+  window.__cbVideoQueue=window.__cbVideoQueue.filter(it=>String(it.qid)!==String(qid));
+  return window.__cbVideoQueue.length!==n;
+};
+window.__cbQueueClear=function(){ window.__cbVideoQueue=[]; return true; };
+window.__cbPlayQueued=function(){
+  if(!window.__cbVideoQueue.length) return false;
+  const it=window.__cbVideoQueue.shift();
+  window.__cbQueueNow=it;
+  ctlPlayVideo({video:it.path,loop:false});
+  return true;
+};
+window.__cbSkip=function(){
+  try{ if(cngLock||govLock) return false; }catch(e){}
+  if(typeof slateOn!=='undefined'&&slateOn) return false;
+  ctlHold=false;
+  const v=$('ctlvid'); if(v&&$('scene-ctlvideo').classList.contains('on')) v.pause();
+  window.__cbQueueNow=null;
+  holdUntil=0; /* rotator advances on its next tick (<=1s): queued video first, else rotation */
+  return true;
+};
+
 function renderAlertScene(){
   alertBreakIn=false;
   if(!severeAlerts.length) return;
@@ -14712,7 +14851,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261214music100"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261214rundown1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

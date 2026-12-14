@@ -58,6 +58,27 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2)}
 #rundown .n{font-weight:900;color:var(--dim);width:24px}
 #rundown b{flex:1;font-size:14px}
 #rundown button{min-height:36px;padding:4px 10px}
+/* program rundown live (Luke, Dec 14 6:21 AM) */
+#pr-now{border:2px solid var(--red);border-radius:10px;padding:10px;background:#070b12}
+#pr-now .tag{color:var(--red);font-weight:900;letter-spacing:2px;font-size:12px}
+#pr-nowname{font-size:20px;font-weight:900;line-height:1.15;margin-top:4px}
+#pr-nowdetail{color:var(--dim);font-size:13px;margin-top:2px}
+#pr-nowtimes{font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+#pr-bar{height:6px;background:#1a2637;border-radius:99px;margin-top:8px;overflow:hidden}
+#pr-bar i{display:block;height:100%;background:var(--red);width:0%}
+#pr-skip{width:100%;margin-top:10px;background:var(--red);color:#fff;font-size:19px;
+font-weight:900;letter-spacing:1px;padding:14px;border-radius:12px;border:2px solid #ff7a7a}
+#pr-list{list-style:none;margin:10px 0 0;padding:0}
+#pr-list li{display:flex;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--edge);
+border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
+#pr-list li.next{border-color:var(--green)}
+#pr-list li.vq{border-color:var(--gold)}
+#pr-list .t{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800;white-space:nowrap}
+#pr-list b{flex:1}
+#pr-list .dur{color:var(--dim);font-size:12px;white-space:nowrap}
+#pr-list button{min-height:32px;padding:2px 9px}
+.vidrow{display:flex;gap:6px}.vidrow>button:first-child{flex:1;text-align:left;font-weight:700}
+.vidrow .qadd{flex:0 0 auto;font-weight:900;color:var(--gold)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button.on{background:var(--gold);color:#111;font-weight:900}
 .tabpage{display:none}.tabpage.on{display:block}
@@ -166,7 +187,7 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
   <div class="grid" id="scenelist"></div></div>
  <div class="panel">
   <div class="tabs" id="tabbar"></div>
-  <div class="tabpage" id="tab-videos"><h2>Videos</h2><div class="grid" id="videos"></div>
+  <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, + Queue plays after current item</h2><div class="grid" id="videos"></div>
    <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
   <div class="tabpage" id="tab-slate"><h2>Emergency slate</h2>
    <div class="row"><div><label>Severity</label><select id="slatesev" onchange="slatePreview()">
@@ -286,12 +307,17 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
  <div class="row"><button onclick="resumeRotation()">▶ Resume</button></div>
  <button id="cb-mute-btn" onclick="window.__relayControl&&window.__relayControl.toggleMute()">MUTE PROGRAM</button>
  <span id="cb-mute-deck-note" style="color:var(--red);font-weight:800"></span></div>
- <div class="panel"><h2>Rundown</h2>
- <ol id="rundown"></ol>
- <div class="row"><button onclick="rdAddSel()">+ Add preview</button>
- <button onclick="rdNext()">▶ Next</button></div>
- <button onclick="rdClear()" style="width:100%;margin-top:8px">Clear rundown</button>
- <p class="note">Build a show order. Next airs the top item.</p></div>
+ <div class="panel"><h2>Program Rundown — Live</h2>
+ <div id="pr-now"><div class="tag">● NOW PLAYING</div>
+  <div id="pr-nowname">Waiting for channel…</div>
+  <div id="pr-nowdetail"></div><div id="pr-nowtimes"></div>
+  <div id="pr-bar"><i></i></div></div>
+ <button id="pr-skip" onclick="prSkip()">⏭ SKIP — NEXT ITEM</button>
+ <ol id="pr-list"></ol>
+ <div class="row"><button onclick="prQueuePreview()">+ Queue preview video</button>
+ <button onclick="prQueueClear()">Clear video queue</button></div>
+ <p class="note" id="pr-note">Live from the channel. Times CT, estimated.
+ Gold = queued video (plays after current item). Add videos with + Queue in the Videos tab.</p></div>
  <div class="panel"><h2>Quick</h2>
   <div class="grid" style="grid-template-columns:1fr 1fr">
    <button onclick="quickScene('scene-intro','Intro')">Intro</button>
@@ -406,12 +432,14 @@ for(let i=0;i<=10;i++)VIDEOS.push(['July 4th 26 #'+i,'video/july4-26-'+String(i)
 for(let i=1;i<=10;i++)VIDEOS.push(['Mardi Gras 26 #'+i,'video/mardigras26-'+String(i).padStart(2,'0')+'.mp4']);
 for(let i=1;i<=10;i++)VIDEOS.push(["Mardi Gras 25 D'Iberville #"+i,'video/mardigras25-diberville-'+String(i).padStart(2,'0')+'.mp4']);
 for(let i=1;i<=19;i++)VIDEOS.push(['Snow January 2025 #'+i,'video/snowjan25-'+String(i).padStart(2,'0')+'.mp4']);
-$('videos').innerHTML=VIDEOS.map(v=>'<button data-key="video|'+v[1]+'" data-l="'+v[0]+
- '" data-p="'+v[1]+'">'+v[0]+'</button>').join('');
-document.querySelectorAll('#videos button').forEach(b=>{
+$('videos').innerHTML=VIDEOS.map(v=>'<div class="vidrow"><button data-key="video|'+v[1]+'" data-l="'+v[0]+
+ '" data-p="'+v[1]+'">'+v[0]+'</button><button class="qadd" data-l="'+v[0]+
+ '" data-p="'+v[1]+'" title="Queue after current item">+ Queue</button></div>').join('');
+document.querySelectorAll('#videos .vidrow>button:first-child').forEach(b=>{
  const sel=()=>({kind:'video',path:b.dataset.p,label:b.dataset.l,key:'video|'+b.dataset.p});
  b.onclick=()=>setPreview(sel());
  b.ondblclick=()=>{setPreview(sel());take();};});
+document.querySelectorAll('#videos .qadd').forEach(b=>b.onclick=()=>prQueueAdd(b.dataset.l,b.dataset.p));
 const CUES=[['Sting','cues/cue-sting.mp3'],['Alert','cues/cue-alert.mp3'],
  ['Applause','cues/cue-applause.mp3'],['Drumroll','cues/cue-drumroll.mp3'],
  ['Air Horn','cues/cue-horn.mp3'],['Whoosh','cues/cue-whoosh.mp3']];
@@ -491,27 +519,56 @@ async function slateRelease(){const d=slateCollect();
   w.state.updated=Date.now();
   w.command=Object.assign({type:'slate',on:false},d,{id:Date.now(),at:Math.floor(Date.now()/1000)});},
   'slate release');resumeRotation();}
-let rundown=[];try{rundown=JSON.parse(localStorage.getItem('cb_rundown')||'[]');}catch(e){}
-function rdSave(){try{localStorage.setItem('cb_rundown',JSON.stringify(rundown));}catch(e){}}
-function rdRender(){$('rundown').innerHTML=rundown.map((r,i)=>
- '<li class="'+(r.done?'done':(i===rundown.findIndex(x=>!x.done)?'next':''))+'">'+
- '<span class="n">'+(i+1)+'</span><b>'+r.label.replace(/</g,'&lt;')+'</b>'+
- '<button data-rd="air" data-i="'+i+'">Air</button>'+
- '<button data-rd="del" data-i="'+i+'">✕</button></li>').join('')||
- '<li><b class="note">Empty — add preview items.</b></li>';
- document.querySelectorAll('#rundown button').forEach(b=>b.onclick=()=>{
-  const i=+b.dataset.i;
-  if(b.dataset.rd==='del'){rundown.splice(i,1);}
-  else{rundown[i].done=true;setPreview(rundown[i].sel);take();}
-  rdSave();rdRender();});}
-function rdAddSel(){if(!previewSel){status('Select a scene/video first.');return;}
- rundown.push({label:previewSel.label,sel:previewSel,done:false});rdSave();rdRender();
- status('Added to rundown: '+previewSel.label);}
-function rdNext(){const i=rundown.findIndex(r=>!r.done);
- if(i<0){status('Rundown finished.');return;}
- rundown[i].done=true;setPreview(rundown[i].sel);take();rdSave();rdRender();}
-function rdClear(){rundown=[];rdSave();rdRender();}
-rdRender();
+/* ---- program rundown live + skip + video queue (Luke, Dec 14 6:21 AM) ---- */
+let prData=null,prAt=0;
+function prEsc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function prTime(ms){return new Date(ms).toLocaleTimeString('en-US',
+ {timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',second:'2-digit'});}
+function prDur(sec){sec=Math.max(0,Math.round(sec));
+ return sec>=60?Math.floor(sec/60)+'m '+String(sec%60).padStart(2,'0')+'s':sec+'s';}
+function prRender(){
+ const stale=!prData||Date.now()-prAt>20000;
+ if(!prData){$('pr-nowname').textContent='Waiting for channel…';
+  $('pr-note').textContent='No rundown yet — channel publishes every few seconds over the relay (OBS must be running the channel).';return;}
+ const n=prData.now||{};
+ $('pr-nowname').textContent=n.l||'—';
+ $('pr-nowdetail').textContent=n.d||'';
+ const remain=n.en?Math.max(0,(n.en-Date.now())/1000):null;
+ $('pr-nowtimes').textContent=(n.st?'Started '+prTime(n.st)+' CT':'')+
+  (n.en?' · Ends '+prTime(n.en)+' CT · '+prDur(remain)+' left':'')+
+  (n.lock?' · LIVE LOCK':n.slate?' · SLATE ON':n.hold?' · HELD':'')+
+  (stale?' · STALE — no update '+prDur((Date.now()-prAt)/1000):'');
+ const total=n.en&&n.st?(n.en-n.st)/1000:0;
+ document.querySelector('#pr-bar i').style.width=
+  total?Math.min(100,Math.max(0,(1-remain/total)*100))+'%':'0%';
+ $('pgmname').textContent=n.l||'Rotation';
+ $('pgmsub').textContent='On air now'+(n.d?' · '+n.d:'')+
+  (n.en?' · ends '+prTime(n.en)+' CT':'');
+ $('pr-list').innerHTML=(prData.q||[]).map((it,i)=>
+  '<li class="'+(i===0?'next ':'')+(it[3]==='video'?'vq':'')+'">'+
+  '<span class="t">'+prTime(it[1])+'</span><b>'+(i===0?'NEXT · ':'')+prEsc(it[0])+
+  (it[3]==='video'?' 🎬':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
+  (it[3]==='video'?'<button data-qid="'+prEsc(it[4])+'">✕</button>':'')+'</li>').join('')||
+  '<li><b class="note">Queue empty.</b></li>';
+ document.querySelectorAll('#pr-list button[data-qid]').forEach(b=>b.onclick=()=>
+  sendCmd({type:'queueRemove',qid:b.dataset.qid},'remove queued video'));
+ $('pr-note').textContent='Live from the channel · updated '+prTime(prAt)+' CT · times estimated. '+
+  'Gold = queued video. Skip advances to the next item.';
+}
+function prOnProgram(p){if(!p||!p.now)return;prData=p;prAt=Date.now();prRender();}
+setInterval(prRender,1000);
+function prSkip(){sendCmd({type:'skip'},'skip to next item');
+ status('Skip sent — next item in ~1s (locks/slate still outrank).');}
+function prQueueAdd(label,path){
+ sendCmd({type:'queueVideo',video:path,label:label,qid:'q'+Date.now(),dur:60},
+  'queue video '+label);
+ status('Queued after current item: '+label);}
+function prQueuePreview(){
+ if(!previewSel||previewSel.kind!=='video'){
+  status('Preview a video first (Videos tab), then queue it.');return;}
+ prQueueAdd(previewSel.label,previewSel.path);}
+function prQueueClear(){sendCmd({type:'queueClear'},'clear video queue');
+ status('Video queue cleared.');}
 const TABS=[['videos','Videos'],['scorebug','Scorebug'],['shoutouts','Shout-Outs'],
  ['slate','Slate'],['cues','Cues'],['ticker','Ticker'],['sponsors','Sponsors'],
  ['music','Music'],['audio','Audio Board'],['proof','Proof'],['settings','Settings']];
@@ -766,13 +823,14 @@ document.addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='h')toggleHold();
  if(e.key.toLowerCase()==='r')resumeRotation();});
 </script>
-<script src="relay-control.js?v=20261214audio1"></script>
+<script src="relay-control.js?v=20261214rundown1"></script>
 <script>try{window.__relayControl=CoastBeaconRelayControl.start();}catch(e){}
 try{if(window.__relayOn){window.__relayOn('level',function(env){
  boardLevelAt=Date.now();
  boardMeter('program',env.db);boardMeter('cues',env.cueDb);
  boardMeter('music',env.musicDb);
  boardMeter('master',env.masterMute?null:env.db);});
+ window.__relayOn('program',function(p){try{prOnProgram(p);}catch(e){}});
  window.__relayOn('proof',function(entry){
  if(!entry||!entry.sponsor)return;
  if(proofLog.some(e=>e.id===entry.id))return;
