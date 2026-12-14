@@ -162,6 +162,13 @@ return hex;}
       return publishRaw(body);
     }
     function publishRaw(body) {
+      /* Dec 14 self-heal: if this browser stored a rotated topic the
+         channel never learned (GitHub save failing), also publish to
+         the built-in topic the channel always listens to. */
+      if (topic !== DEFAULT_TOPIC) {
+        fetchFn(server + '/' + DEFAULT_TOPIC, { method: 'POST', body: body,
+          headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+      }
       return fetchFn(server + '/' + topic, {
         method: 'POST', body: body,
         headers: { 'Content-Type': 'text/plain' }
@@ -460,7 +467,7 @@ return hex;}
       lastEventAt = now();
       if (sseFailures < 2 && ES) {
         transport = 'sse';
-        try { es = new ES(server + '/' + topic + '-up/sse'); }
+        try { es = new ES(server + '/' + topic + '-up' + (topic !== DEFAULT_TOPIC ? ',' + DEFAULT_TOPIC + '-up' : '') + '/sse'); }
         catch (e) { sseFailures++; scheduleReconnect(); return; }
         var opened = false;
         es.onopen = function () { opened = true; relayUp = true; backoffMs = 1000;
@@ -474,7 +481,7 @@ return hex;}
         };
       } else if (WS) {
         transport = 'ws';
-        try { ws = new WS(server.replace(/^http/, 'ws') + '/' + topic + '-up/ws'); }
+        try { ws = new WS(server.replace(/^http/, 'ws') + '/' + topic + '-up' + (topic !== DEFAULT_TOPIC ? ',' + DEFAULT_TOPIC + '-up' : '') + '/ws'); }
         catch (e) { scheduleReconnect(); return; }
         ws.onopen = function () { relayUp = true; backoffMs = 1000; lastEventAt = now(); updateRelayDot(); };
         ws.onmessage = function (e) { handleFrame(e.data); };

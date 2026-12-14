@@ -268,6 +268,12 @@ return hex;}
       var body = JSON.stringify(env);
       if (body.length > 3900) return Promise.resolve(false); /* ntfy 4096B cap */
       if (isLevel) leaseLevelSent++;
+      /* Dec 14 self-heal: ack/state also to built-in topic's up feed
+         when this page cached a different (rotated) topic. */
+      if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state')) {
+        fetchFn(server + '/' + DEFAULT_TOPIC + '-up', { method: 'POST', body: body,
+          headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+      }
       return fetchFn(server + '/' + topic + '-up', {
         method: 'POST', body: body,
         headers: { 'Content-Type': 'text/plain' } /* simple request: no preflight */
@@ -754,7 +760,7 @@ return hex;}
       var useWs = sseFailures >= 2 && WS;
       if (!useWs && ES) {
         transport = 'sse';
-        try { es = new ES(server + '/' + topic + '/sse'); }
+        try { es = new ES(server + '/' + topic + (topic !== DEFAULT_TOPIC ? ',' + DEFAULT_TOPIC : '') + '/sse'); }
         catch (e) { sseFailures++; scheduleReconnect(); return; }
         var opened = false;
         es.onopen = function () { opened = true; backoffMs = 1000; lastEventAt = now();
@@ -768,7 +774,7 @@ return hex;}
         };
       } else if (WS) {
         transport = 'ws';
-        var wsUrl = server.replace(/^http/, 'ws') + '/' + topic + '/ws';
+        var wsUrl = server.replace(/^http/, 'ws') + '/' + topic + (topic !== DEFAULT_TOPIC ? ',' + DEFAULT_TOPIC : '') + '/ws';
         try { ws = new WS(wsUrl); }
         catch (e) { scheduleReconnect(); return; }
         ws.onopen = function () { backoffMs = 1000; lastEventAt = now();
