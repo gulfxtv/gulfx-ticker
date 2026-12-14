@@ -106,7 +106,8 @@
       Object.keys(live).forEach(function (sid) {
         var r = live[sid];
         if ((r.type === 'channel' || r.type === 'obs') && r.scene &&
-            (!best || r.lastSeen > best.lastSeen)) best = r;
+            (!best || (r.type === 'obs' && best.type !== 'obs') ||
+             (r.type === best.type && r.lastSeen > best.lastSeen))) best = r; /* OBS is truth (Dec 13) */
       });
       if (!best) return null;
       return { scene: best.scene, sponsor: best.sponsor, type: best.type,
@@ -260,10 +261,38 @@
         : '';
       drawGraph(now);
     }
+    /* LIVE MONITOR MIRROR (Luke, Dec 13: control/OBS all different).
+       Every channel page runs its OWN rotation, so the monitor iframe
+       can never match OBS by itself. OBS is truth: its heartbeat
+       (scene + startedAt, 60s lease) drives the monitor — on each
+       beat the monitor is cut to the scene OBS reported. Between
+       beats it may drift a scene; the label says so honestly. */
+    var mirrorScene = null;
+    function mirrorMonitor(env) {
+      if (!env || (env.type !== 'obs' && env.type !== 'channel') || !env.scene) return;
+      var name = String(env.scene).replace(/^scene-/, '');
+      var pgm = doc.getElementById('pgmname');
+      if (pgm) pgm.textContent = 'OBS: ' + name + ' (heartbeat mirror)';
+      var ss = doc.getElementById('ss-live');
+      if (ss) ss.textContent = 'PROGRAM (OBS): ' + name;
+      var note = doc.getElementById('syncnote');
+      if (note) note.textContent = 'Live monitor mirrors the OBS scene from its heartbeat (up to ~60s behind). ' +
+        'OBS is the truth — if they differ, trust OBS. Preview is independent until you TAKE.';
+      if (env.scene === mirrorScene) return;
+      mirrorScene = env.scene;
+      var f = doc.getElementById('pgmframe');
+      try {
+        var w = f && f.contentWindow;
+        if (w && typeof w.showScene === 'function') {
+          var cur = w.document.querySelector('.scene.on');
+          if (!cur || cur.id !== env.scene) w.showScene(env.scene);
+        }
+      } catch (e) {}
+    }
     function ingest(env, o) {
       o = o || {};
       var ok = agg.ingest(env, o.now || Date.now(), o.sim);
-      if (ok) { persist(); render(); }
+      if (ok) { persist(); render(); mirrorMonitor(env); }
       return ok;
     }
 
@@ -316,6 +345,7 @@
         .catch(function () {});
     }
     $('aud-lease').onclick = function () { lease(true); };
+    lease(false); /* Dec 13: auto-lease so OBS scene heartbeat flows while control is open */
     setInterval(function () { lease(false); }, 25 * 60000);
 
     /* ---- control-room presence: sparse (5 min), budgeted ---- */

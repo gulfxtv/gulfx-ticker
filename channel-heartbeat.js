@@ -72,6 +72,7 @@
     var type = (global.obsstudio || /[?&]obs=1/.test(qs)) ? 'obs' : 'channel';
     var sid = type + '-' + Math.random().toString(36).slice(2, 10);
     var seq = 0, timer = null, backoffUntil = 0, stopped = false;
+    var lastScene = null, sceneStartedAt = Date.now(); /* Dec 13 sync: when current scene started */
     var lastAlertKey = '', lastAlertAt = 0;
 
     function st() { return global.__controlState || {}; }
@@ -131,8 +132,9 @@
       saveRec(rec);
       seq++;
       var s = sceneNow();
+      if (s.scene !== lastScene) { lastScene = s.scene; sceneStartedAt = Date.now(); }
       publish(t + '-up', { v: 1, kind: 'presence', sid: sid, type: type,
-        scene: s.scene, sponsor: s.sponsor, ts: Date.now(), seq: seq, hb: plan.hb });
+        scene: s.scene, sponsor: s.sponsor, startedAt: sceneStartedAt, ts: Date.now(), seq: seq, hb: plan.hb });
     }
     /* ---- severe-warning phone alert (module 14) ---- */
     function severeCheck() {
@@ -159,6 +161,8 @@
       try { global.dispatchEvent(new CustomEvent('cb-severe-alert', { detail: { headline: head } })); } catch (e) {}
     }
     var sweep = setInterval(severeCheck, 5000);
+    setInterval(function () { var sc = sceneNow().scene;
+      if (sc !== lastScene) { lastScene = sc; sceneStartedAt = Date.now(); } }, 1000);
     beat(true);
     return { sid: sid, type: type, beatNow: function () { beat(false); },
       sceneNow: sceneNow, severeCheck: severeCheck,

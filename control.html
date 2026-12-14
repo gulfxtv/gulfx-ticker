@@ -194,7 +194,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
 <div id="menubar">
   <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
   <div class="menu">GulfX TV</div>
-  <span id="ss-live" style="color:var(--red);font-weight:700;font-size:13px">PROGRAM: Rotation</span>
+  <span id="ss-live" style="color:var(--red);font-weight:700;font-size:13px">PROGRAM (OBS): waiting for heartbeat…</span>
   <span id="ss-pvw" style="color:var(--grn);font-weight:700;font-size:13px">PREVIEW: —</span>
   <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
     <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
@@ -219,9 +219,10 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
       <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay" tabindex="-1"></iframe>
       <div class="placeholder" id="pgmph"><span>Live monitor not loaded (saves memory).</span>
       <button class="big" onclick="loadLive()">Load Live Monitor</button></div></div>
-      <div class="tag"><span class="which">LIVE<button class="unload" id="pgmunload" onclick="unloadLive()" style="display:none">Unload</button></span><span class="scenename" id="pgmname">Rotation</span></div>
+      <div class="tag"><span class="which">LIVE MONITOR<button class="unload" id="pgmunload" onclick="unloadLive()" style="display:none">Unload</button></span><span class="scenename" id="pgmname">Waiting for OBS heartbeat…</span></div>
     </div>
   </div>
+  <div id="syncnote" style="font-size:13px;color:var(--dim);padding:6px 2px">Live monitor mirrors the OBS scene from its heartbeat (up to ~60s behind). OBS is the truth — if they differ, trust OBS. Preview is independent until you TAKE.</div>
   <div id="landing" role="status" aria-live="polite"></div>
   <div id="transbar">
     <select id="transition" title="Transition" aria-label="Transition">
@@ -1452,7 +1453,7 @@ studioClockTick(); setInterval(studioClockTick,1000);
 <script defer src="graphics-shared.js"></script>
 <script defer src="graphics-control.js"></script>
 <script defer src="control-sponsors.js"></script>
-<script defer src="control-audience.js?v=20261213-signed1"></script>
+<script defer src="control-audience.js?v=20261213sync"></script>
 <script defer src="control-alerts.js"></script>
 <script defer src="control-ads.js"></script>
 <script defer src="control-record.js"></script>
