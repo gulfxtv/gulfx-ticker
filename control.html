@@ -242,6 +242,7 @@ details#slatectl[open]>summary::after{content:"\25BE tap to close"}
 }
 
 /* declutter v2 (Luke, Dec 14 2026): primary tabs + More, slim header */
+@media (max-width:900px){.tabs{flex-wrap:wrap;overflow-x:visible}}
 #menubar{padding:8px 20px 2px}
 #menubar .menu{display:none}
 #conn{gap:8px}
@@ -608,8 +609,8 @@ details#slatectl>summary{font-size:13px;min-height:40px}
   </div>
 </main>
 
-<script src="control-rundown.js"></script>
-<script src="control-overlays-panel.js"></script>
+<script src="control-rundown.js?v=20261214btn1"></script>
+<script src="control-overlays-panel.js?v=20261214btn1"></script>
 <script>
 const OWNER='gulfxtv',REPO='gulfx-ticker',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const $=id=>document.getElementById(id);
@@ -1636,12 +1637,18 @@ studioClockTick(); setInterval(studioClockTick,1000);
 (function(){
   const ORDER=['setup','scenes','videos','director','rundown','gfx','graphics','lower','ticker',
     'sponsors','score','cues','music','camera','shoutouts','audience','fbcomments','ads','proof','ships','stream','deck','tests','settings'];
+  let obs=null;
   function reorder(){
     const bar=document.querySelector('#dock .tabs'); if(!bar) return;
+    const cur=[...bar.querySelectorAll('button[data-tab]')].map(b=>b.dataset.tab);
+    const want=ORDER.filter(id=>cur.includes(id));
+    if(cur.join()===want.join()) return; /* already ordered: never move nodes under a tap */
+    if(obs)obs.disconnect();
     ORDER.forEach(id=>{
       const b=bar.querySelector('button[data-tab="'+id+'"]');
       if(b) bar.appendChild(b);
     });
+    if(obs)obs.observe(bar,{childList:true});
   }
   reorder();
   document.addEventListener('DOMContentLoaded',reorder);
@@ -1649,35 +1656,35 @@ studioClockTick(); setInterval(studioClockTick,1000);
   const bar=document.querySelector('#dock .tabs');
   if(bar&&window.MutationObserver){
     let pend=false;
-    new MutationObserver(()=>{if(pend)return;pend=true;
-      setTimeout(()=>{pend=false;reorder();},250);})
-      .observe(bar,{childList:true});
+    obs=new MutationObserver(()=>{if(pend)return;pend=true;
+      setTimeout(()=>{pend=false;reorder();},250);});
+    obs.observe(bar,{childList:true});
   }
 })();
 
 </script>
 <!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
-<script src="relay-control.js?v=20261213-slate2"></script>
+<script src="relay-control.js?v=20261214btn1"></script>
 <script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
-<script defer src="control-proof.js"></script>
-<script defer src="control-shoutout.js"></script>
-<script defer src="ticker-lt-templates.js"></script>
-<script defer src="ticker-lt-control.js"></script>
-<script defer src="graphics-shared.js"></script>
-<script defer src="graphics-control.js"></script>
-<script defer src="control-sponsors.js"></script>
-<script defer src="control-audience.js?v=20261213sync"></script>
-<script defer src="control-alerts.js"></script>
-<script defer src="control-ads.js"></script>
-<script defer src="control-record.js"></script>
-<script defer src="control-backup-plan.js"></script>
-<script defer src="control-setup.js?v=20261212-relay1"></script>
-<script defer src="control-stream.js"></script>
-<script defer src="control-fbcomments.js?v=20261213-fbexp1"></script>
-<script defer src="control-tests.js"></script>
-<script defer src="control-music.js?v=20261213-duck1"></script>
-<script defer src="control-ships.js"></script>
-<script defer src="control-security.js"></script>
+<script defer src="control-proof.js?v=20261214btn1"></script>
+<script defer src="control-shoutout.js?v=20261214btn1"></script>
+<script defer src="ticker-lt-templates.js?v=20261214btn1"></script>
+<script defer src="ticker-lt-control.js?v=20261214btn1"></script>
+<script defer src="graphics-shared.js?v=20261214btn1"></script>
+<script defer src="graphics-control.js?v=20261214btn1"></script>
+<script defer src="control-sponsors.js?v=20261214btn1"></script>
+<script defer src="control-audience.js?v=20261214btn1"></script>
+<script defer src="control-alerts.js?v=20261214btn1"></script>
+<script defer src="control-ads.js?v=20261214btn1"></script>
+<script defer src="control-record.js?v=20261214btn1"></script>
+<script defer src="control-backup-plan.js?v=20261214btn1"></script>
+<script defer src="control-setup.js?v=20261214btn1"></script>
+<script defer src="control-stream.js?v=20261214btn1"></script>
+<script defer src="control-fbcomments.js?v=20261214btn1"></script>
+<script defer src="control-tests.js?v=20261214btn1"></script>
+<script defer src="control-music.js?v=20261214btn1"></script>
+<script defer src="control-ships.js?v=20261214btn1"></script>
+<script defer src="control-security.js?v=20261214btn1"></script>
 
 <script>
 /* declutter v2: More toggle for secondary tabs (Luke, Dec 14 2026) */
@@ -1706,5 +1713,18 @@ studioClockTick(); setInterval(studioClockTick,1000);
   st.title=st.textContent;
  }
 })();
+</script>
+<script>
+/* locked-state banner: if role drops to Viewer, say so loudly (Luke Dec 14) */
+(function(){function paint(){var b=document.getElementById('cb-role-btn');
+ var locked=b&&/viewer/i.test(b.textContent);
+ var el=document.getElementById('cb-locked-banner');
+ if(locked&&!el){el=document.createElement('div');el.id='cb-locked-banner';
+  el.style.cssText='background:#7a1d1d;color:#fff;font-weight:800;padding:12px 16px;text-align:center;border-radius:10px;margin:8px 20px;cursor:pointer';
+  el.textContent='\uD83D\uDD12 LOCKED \u2014 Viewer mode, controls disabled. Tap here (or Role) to unlock.';
+  el.onclick=function(){var r=document.getElementById('cb-role-btn');if(r)r.click();};
+  var m=document.querySelector('main');if(m)m.parentNode.insertBefore(el,m);}
+ if(!locked&&el)el.remove();}
+ setInterval(paint,1000);paint();})();
 </script>
 </body></html>
