@@ -34,23 +34,20 @@ a{color:var(--acc)} .note{color:var(--dim);font-size:13px;line-height:1.55}
 #status{max-width:1500px;margin:0 auto;padding:0 20px 6px;font-size:13.5px;color:var(--dim);white-space:pre-wrap}
 #streamstatus{display:none}
 main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
-/* monitors: Preview + Live recentered side-by-side, equal width (Luke, Dec 12 2026) */
-#monitors{display:grid;grid-template-columns:1fr 1fr;gap:18px;justify-content:center;align-items:start;max-width:1460px;margin:0 auto;width:100%}
-#monitors .monitor{min-width:0}
-/* RED studio clock at the TOP, centered above the monitors (Luke, Dec 12 2026) */
+/* on-air status strip (Luke, Dec 13 2026: Preview + Live monitors removed) */
+#onairbar{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1100px;margin:0 auto;width:100%}
+#onairbar .oacell{background:var(--panel);border:2px solid var(--edge);border-radius:12px;padding:14px 18px;min-width:0}
+#onairbar .oacell.pgm{border-color:var(--red)} #onairbar .oacell.pvw{border-color:var(--grn)}
+#onairbar .oalab{font-size:12px;font-weight:900;letter-spacing:2px}
+#onairbar .pgm .oalab{color:var(--red)} #onairbar .pvw .oalab{color:var(--grn)}
+#onairbar .oaname{font-size:clamp(20px,2.6vw,30px);font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#onairbar .oanote{color:var(--dim);font-size:13px}
+/* RED studio clock at the TOP, centered (Luke, Dec 12 2026) */
 #studioclock{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;padding:2px 0 12px;min-width:0}
 #studioclock .sc-date{color:#ff5a5a;font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
 #studioclock .sc-time{color:#ff2020;font-size:clamp(34px,3.4vw,52px);font-weight:900;line-height:1.05;letter-spacing:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,32,32,.45);white-space:nowrap}
 #studioclock .sc-zone{color:#ff5a5a;font-size:12px;font-weight:800;letter-spacing:3px}
 @media(max-width:760px){#studioclock{gap:8px 12px;padding:0 0 10px}#studioclock .sc-time{font-size:44px;order:-1;flex-basis:100%}#studioclock .sc-date{font-size:13px}}
-.monitor .screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:12px;border:3px solid #2a3a50}
-.monitor.pvw .screen{border-color:var(--grn)} .monitor.pgm .screen{border-color:var(--red)}
-.monitor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.monitor .tag{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px 0;font-weight:900;letter-spacing:1.5px;font-size:14px}
-.monitor.pvw .which{color:var(--grn)} .monitor.pgm .which{color:var(--red)}
-.monitor .scenename{font-weight:600;letter-spacing:0;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.monitor .unload{font-size:12px;padding:4px 10px;min-height:44px;min-width:44px;margin-left:10px}
-.screen .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(160deg,#16263a,#0a101a);color:var(--dim);text-align:center;padding:18px;font-size:14px}
 #landing{display:none;margin-top:14px;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center}
 /* transition */
 #transbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:20px 0 6px}
@@ -117,15 +114,15 @@ kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;bord
 @media(max-width:760px){input,select,textarea{font-size:16px!important}
  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
   padding-bottom:env(safe-area-inset-bottom)}
- .monitor .unload,.srcrow .eye{min-height:44px;min-width:44px}
+ .srcrow .eye{min-height:44px;min-width:44px}
  .chk{min-height:44px}.chk input,.schedrow input[type=checkbox]{width:28px;height:28px;flex:none}
  summary{min-height:44px;display:flex;align-items:center}
  .tabs button{min-height:54px}}
 @media(orientation:landscape) and (max-height:500px){
- #monitors{grid-template-columns:1fr 1fr!important}
+ #onairbar{grid-template-columns:1fr 1fr!important}
  #studioclock .sc-time{font-size:30px}.tabpage{padding:14px}}
 @media(max-width:760px){
- #monitors{grid-template-columns:1fr}
+ #onairbar{grid-template-columns:1fr}
  main{padding:6px 12px 32px}#menubar,#status{padding-left:12px;padding-right:12px}
  #conn{margin-left:0;width:100%;justify-content:flex-start}
  .tabpage{padding:16px}
@@ -147,8 +144,6 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
 .row{align-items:stretch}
 .row>button{flex:1 1 0;min-width:0}
 #conn button{flex:0 0 116px;width:116px;height:48px;padding:8px 10px}
-.placeholder button{width:210px;height:52px}
-.monitor .unload{width:88px;height:48px;padding:8px 10px}
 .srcrow .eye{flex:0 0 48px;width:48px;height:48px;padding:0}
 #transbar{display:grid;grid-template-columns:110px repeat(5,176px);
  justify-content:center;align-items:stretch;padding:20px 0 6px}
@@ -195,9 +190,9 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
   <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
   <div class="menu">GulfX TV</div>
   <span id="ss-live" style="color:var(--red);font-weight:700;font-size:13px">PROGRAM (OBS): waiting for heartbeat…</span>
-  <span id="ss-pvw" style="color:var(--grn);font-weight:700;font-size:13px">PREVIEW: —</span>
+  <span id="ss-pvw" style="color:var(--grn);font-weight:700;font-size:13px">SELECTED: —</span>
   <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
-    <button id="litebtn" onclick="toggleLite()" title="Lite mode: one monitor at a time, no live thumbnails (saves memory on phones)">Lite</button>
+    <button id="litebtn" onclick="toggleLite()" title="Lite mode: no live thumbnails (saves memory on phones)">Lite</button>
     <button onclick="tab('settings')">Connect</button></div>
 </div>
 <div id="status" role="status" aria-live="polite">Ready. Pick a scene, then TAKE. Live control is built in via relay — no token, no setup. Commands land in about 1&ndash;2 seconds.</div>
@@ -208,21 +203,14 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
     <div class="sc-time" id="sc-time">--:--:--</div>
     <div class="sc-zone">CENTRAL</div>
   </div>
-  <div id="monitors">
-    <div class="monitor pvw">
-      <div class="screen"><iframe id="pvwframe" title="Preview" allow="autoplay" tabindex="-1"></iframe>
-      <div class="placeholder" id="pvwph"><span id="pvwphtext">Tap a scene or video to load Preview.</span>
-      <button class="big" id="pvwload" onclick="loadPreview()" style="display:none">Load Preview</button></div></div>
-      <div class="tag"><span class="which">PREVIEW<button class="unload" id="pvwunload" onclick="unloadPreview()" style="display:none">Unload</button></span><span class="scenename" id="pvwname">—</span></div>
-    </div>
-    <div class="monitor pgm">
-      <div class="screen"><iframe id="pgmframe" title="Live program monitor" allow="autoplay" tabindex="-1"></iframe>
-      <div class="placeholder" id="pgmph"><span>Live monitor not loaded (saves memory).</span>
-      <button class="big" onclick="loadLive()">Load Live Monitor</button></div></div>
-      <div class="tag"><span class="which">LIVE MONITOR<button class="unload" id="pgmunload" onclick="unloadLive()" style="display:none">Unload</button></span><span class="scenename" id="pgmname">Waiting for OBS heartbeat…</span></div>
-    </div>
+  <div id="onairbar">
+    <div class="oacell pgm"><div class="oalab">ON AIR (OBS)</div>
+      <div class="oaname" id="onairname">Waiting for heartbeat…</div>
+      <div class="oanote" id="onairnote">Scene reported by OBS heartbeat (up to ~60s behind). OBS is the truth.</div></div>
+    <div class="oacell pvw"><div class="oalab">SELECTED — NEXT TAKE</div>
+      <div class="oaname" id="selname">—</div>
+      <div class="oanote">Tap a scene or video to select it, then TAKE.</div></div>
   </div>
-  <div id="syncnote" style="font-size:13px;color:var(--dim);padding:6px 2px">Live monitor mirrors the OBS scene from its heartbeat (up to ~60s behind). OBS is the truth — if they differ, trust OBS. Preview is independent until you TAKE.</div>
   <div id="landing" role="status" aria-live="polite"></div>
   <div id="transbar">
     <select id="transition" title="Transition" aria-label="Transition">
@@ -421,7 +409,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
         <button onclick="deckPage(3)">Page 4 Add-All</button></div>
       <div id="sdkeys"></div>
       <h3>Keyboard hotkeys</h3>
-      <p class="note"><kbd>1</kbd>–<kbd>9</kbd> preview scene &bull; <kbd>T</kbd>/<kbd>Enter</kbd> TAKE &bull; <kbd>C</kbd> CUT &bull; <kbd>R</kbd> resume &bull; <kbd>H</kbd> hold &bull; <kbd>L</kbd> lower third &bull; <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> cue sting/alert/horn &bull; <kbd>Space</kbd> stop cue &bull; <kbd>M</kbd> master mute &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> move between tabs. Hotkeys never fire while typing in a field.</p>
+      <p class="note"><kbd>1</kbd>–<kbd>9</kbd> select scene &bull; <kbd>T</kbd>/<kbd>Enter</kbd> TAKE &bull; <kbd>C</kbd> CUT &bull; <kbd>R</kbd> resume &bull; <kbd>H</kbd> hold &bull; <kbd>L</kbd> lower third &bull; <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> cue sting/alert/horn &bull; <kbd>Space</kbd> stop cue &bull; <kbd>M</kbd> master mute &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> move between tabs. Hotkeys never fire while typing in a field.</p>
     </div>
 
     <div class="tabpage" id="tab-settings">
@@ -489,7 +477,7 @@ let LITE=(()=>{const v=localStorage.getItem('cb_lite');return v==null?autoLite()
    heavy); only an explicitly stored '1' turns them on — the toggle
    in Scenes stays reversible and lite mode still forces them off */
 let thumbsOn=(()=>{const v=localStorage.getItem('cb_thumbs');return v==='1';})();
-let pvwLoaded=false,pgmLoaded=false,pvwWanted=false;
+let pvwLoaded=false,pgmLoaded=false,pvwWanted=false; /* monitors removed Dec 13 2026; flags kept for module compat */
 function applyLiteUI(){
  document.body.classList.toggle('lite',LITE);
  $('litebtn').classList.toggle('on',LITE);
@@ -498,28 +486,17 @@ function applyLiteUI(){
  $('thumbtoggle').disabled=LITE;
 }
 function toggleLite(){LITE=!LITE;localStorage.setItem('cb_lite',LITE?'1':'0');
- if(LITE){unloadThumbs();unloadLive();}
- else{loadLive();if(thumbsOn)lazyThumbs();}
- applyLiteUI();status(LITE?'Lite mode ON: one monitor at a time, static input tiles.':'Lite mode OFF: dual monitors'+(thumbsOn?' + thumbnails.':'; thumbnails off (toggle in Scenes).'));}
-function loadPreview(){if(!previewSel)return;
- if(LITE)unloadLive();
- $('pvwframe').src=previewURL(previewSel);pvwLoaded=true;pvwWanted=true;
- $('pvwph').style.display='none';$('pvwunload').style.display='';}
-function unloadPreview(){const f=$('pvwframe');f.removeAttribute('src');f.src='about:blank';
- pvwLoaded=false;$('pvwph').style.display='flex';$('pvwunload').style.display='none';
- $('pvwload').style.display=previewSel?'':'none';
- $('pvwphtext').textContent=previewSel?('Preview unloaded: '+previewSel.label):'Tap a scene or video to load Preview.';}
-function loadLive(){if(LITE)unloadPreview();
- $('pgmframe').src='24cast.html';pgmLoaded=true;
- $('pgmph').style.display='none';$('pgmunload').style.display='';}
-function unloadLive(){const f=$('pgmframe');f.removeAttribute('src');f.src='about:blank';
- pgmLoaded=false;$('pgmph').style.display='flex';$('pgmunload').style.display='none';}
+ if(LITE)unloadThumbs(); else if(thumbsOn)lazyThumbs();
+ applyLiteUI();status(LITE?'Lite mode ON: static input tiles.':'Lite mode OFF'+(thumbsOn?' + thumbnails.':'; thumbnails off (toggle in Scenes).'));}
+/* Preview/Live monitors removed (Luke, Dec 13 2026): selection is
+   text-only now. Stubs kept so modules calling these never break. */
+function loadPreview(){}
+function unloadPreview(){pvwLoaded=false;}
+function loadLive(){}
+function unloadLive(){pgmLoaded=false;}
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){if(pvwLoaded){unloadPreview();pvwWanted=true;}
-  if(LITE&&pgmLoaded)unloadLive();
-  if(typeof unloadThumbs==='function')unloadThumbs();}
- else{if(!LITE&&pvwWanted&&previewSel)loadPreview();
-  if(!LITE&&thumbsOn&&typeof lazyThumbs==='function')lazyThumbs();}
+ if(document.hidden){if(typeof unloadThumbs==='function')unloadThumbs();}
+ else if(!LITE&&thumbsOn&&typeof lazyThumbs==='function')lazyThumbs();
 });
 const SCENES=[
  ['Flight Deck','group'],
@@ -531,7 +508,7 @@ const SCENES=[
  ['Radar','scene-radar'],['Radar Loop — Last Hour','scene-radarloop'],['Forecast','scene-forecast'],['Marine','scene-marine'],['Tides','scene-tides'],
  ['Channel','group'],
  ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Flights Board','scene-flights'],['GPT Board','scene-gpt'],
- ['Intro v13 — First Video','scene-intro'],['Congress','scene-congress'],['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
+ ['Intro v14 — First Video','scene-intro'],['Congress','scene-congress'],['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
  ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
  ['Sports','scene-sports'],['Sponsors','scene-sponsor'],
  ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening'],
@@ -570,15 +547,10 @@ document.addEventListener('keydown',e=>{
  btns[j].focus(); tab(btns[j].dataset.tab);
  btns[j].scrollIntoView({block:'nearest',inline:'nearest'});
 });
-/* ---- monitors ---- */
-function previewURL(sel){
- if(sel.kind==='video')return '24cast.html?preview=video:'+encodeURIComponent(sel.path);
- return '24cast.html?preview='+encodeURIComponent(sel.scene)+(sel.airport?'&airport='+sel.airport:'');
-}
+/* ---- selection (no monitors; text status only) ---- */
 function setPreview(sel){
  previewSel=sel;
- loadPreview();
- $('pvwname').textContent=sel.label;
+ $('selname').textContent=sel.label;
  document.querySelectorAll('.sceneitem').forEach(el=>{el.classList.remove('pvw');el.setAttribute('aria-pressed','false');});
  document.querySelectorAll('.vid').forEach(el=>el.classList.remove('pvw'));
  if(sel.kind==='scene'&&sel.idx!=null){const el=$('scene-'+sel.idx);if(el){el.classList.add('pvw');el.setAttribute('aria-pressed','true');}}
@@ -587,18 +559,12 @@ function setPreview(sel){
 function previewScene(i){const s=SCENES[i];
  setPreview({kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:i});}
 function markLive(label){
- liveLabel=label;$('pgmname').textContent=label;
+ liveLabel=label;$('onairname').textContent=label;
  document.querySelectorAll('.sceneitem').forEach(el=>el.classList.remove('pgm'));
  if(previewSel&&previewSel.kind==='scene'&&previewSel.idx!=null){
   const el=$('scene-'+previewSel.idx);if(el)el.classList.add('pgm');}
 }
 applyLiteUI();
-if(!LITE){const _ll=()=>setTimeout(loadLive,400);(window.requestIdleCallback?requestIdleCallback(_ll,{timeout:2500}):setTimeout(_ll,1500));}
-setInterval(()=>{ /* keep program monitor muted; it is a monitor, not speakers */
- if(!pgmLoaded)return;
- try{const d=$('pgmframe').contentDocument;
-  if(d)d.querySelectorAll('video').forEach(v=>{v.muted=true;});}catch(e){}
-},4000);
 /* ---- token / GitHub ---- */
 function status(m){$('status').textContent=m;}
 function token(){return localStorage.getItem('cb_control_token')||'';}
@@ -700,7 +666,7 @@ setInterval(async()=>{
 },8000);
 /* ---- TAKE / CUT / hold / resume ---- */
 async function take(force){
- if(!previewSel){status('Load something in Preview first: click a scene or video.');return;}
+ if(!previewSel){status('Select a scene or video first, then TAKE.');return;}
  const tr=force||$('transition').value;
  const sel=previewSel;
  if(sel.kind==='video'){
@@ -713,7 +679,7 @@ async function take(force){
 }
 async function resumeRotation(){hold=false;syncHold();
  await sendCmd({type:'resume'},'resume rotation');
- $('pgmname').textContent='Rotation';}
+ $('onairname').textContent='Rotation';}
 function syncHold(){$('holdbtn').classList.toggle('on',hold);
  $('holdbtn').innerHTML=hold?'&#9654; Release Hold':'&#10073;&#10073; Hold Live';}
 async function toggleHold(){hold=!hold;syncHold();
@@ -743,10 +709,10 @@ async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);eyeSy
    custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},
    clock:{on:true,size:100,corner:'tr'},updated:Date.now()});
   d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');
- $('pgmname').textContent='Rotation';}
+ $('onairname').textContent='Rotation';}
 /* ---- videos ---- */
 const KNOWN=[
- ['Coast Beacon Intro v13','coast-beacon-intro-v13-web.mp4'],
+ ['Coast Beacon Intro v14','coast-beacon-intro-v14-web.mp4'],
  ['Morning Coast Check','coastcheck-morning.mp4'],['Evening Coast Check','coastcheck-evening.mp4'],
  ['NASA Artemis','video/nasa-artemis.mp4'],['NASA Stennis RS-25','video/nasa-stennis.mp4'],
  ['NASA Earth from ISS','video/nasa-earth.mp4'],['NASA Hurricane Helene','video/nasa-helene.mp4'],
@@ -763,7 +729,7 @@ async function loadVideos(){const box=$('videos');let extra=[];
  all.forEach(v=>{
   const row=document.createElement('div');row.className='vid';
   const b=document.createElement('b');b.textContent=v[0];row.appendChild(b);
-  const pv=document.createElement('button');pv.textContent='Preview';
+  const pv=document.createElement('button');pv.textContent='Select';
   pv.onclick=()=>setPreview({kind:'video',path:v[1],label:v[0],el:row});
   const tk=document.createElement('button');tk.textContent='TAKE';tk.className='big';
   tk.onclick=()=>{setPreview({kind:'video',path:v[1],label:v[0],el:row});take();};
@@ -833,14 +799,14 @@ applyLiteUI();if(!LITE&&thumbsOn)lazyThumbs();
 /* keep status bar + input borders in sync */
 const _setPreview=setPreview;
 setPreview=function(sel){_setPreview(sel);
- $('ss-pvw').textContent='PREVIEW: '+sel.label;
+ $('ss-pvw').textContent='SELECTED: '+sel.label;
  document.querySelectorAll('.inputtile').forEach((el,i)=>{
   el.classList.toggle('pvw',sel.kind==='scene'&&INPUTS[i][1]===sel.scene&&(INPUTS[i][2]||null)===(sel.airport||null));});
  if(typeof drawDeck==='function')drawDeck();
 };
 const _markLive=markLive;
 markLive=function(label){_markLive(label);
- $('ss-live').textContent='PROGRAM: '+label;
+ $('ss-live').textContent='PROGRAM (OBS): '+label;
  document.querySelectorAll('.inputtile').forEach(el=>el.classList.remove('pgm'));
  if(previewSel&&previewSel.kind==='scene')INPUTS.forEach((inp,i)=>{
   if(inp[1]===previewSel.scene&&(inp[2]||null)===(previewSel.airport||null))
@@ -1195,7 +1161,7 @@ function copyGuestLink(){const i=$('guestlink');i.select();
  if(navigator.clipboard)navigator.clipboard.writeText(i.value).catch(()=>{});
  status('Guest link copied: '+i.value);}
 function loadCamPreview(){
- if(LITE){unloadPreview();unloadLive();} /* lite: max 1 live iframe */
+ 
  $('campvwbox').style.display='block';
  $('campvw').src='camera.html?mode=receive&label=GUEST';
  status('Receiver preview loaded for code-exchange testing. A call connected HERE does not transfer to the channel — exchange codes in the receiver that will air (OBS Interact).');}
@@ -1215,21 +1181,15 @@ try{
    getState:()=>lastKnownState});
 }catch(e){status('Overlays panel failed to load: '+e.message);}
 try{var _sb=document.querySelector('#overlays-panel section');if(_sb)document.getElementById('score-slot').appendChild(_sb);}catch(e){}
-/* default preview selection: Flight Deck GPT, but LAZY (round 4):
-   desktop used to boot TWO live channel instances (Preview + Live).
-   Now only the Live monitor loads at boot; Preview loads on the
-   first scene/video tap or the Load Preview button. */
+/* default selection: Flight Deck GPT (text only, no monitors) */
 (function(){
  const s=SCENES[1];
  previewSel={kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:1};
- $('pvwname').textContent=s[0];
- $('ss-pvw').textContent='PREVIEW: '+s[0]+' (not loaded)';
+ $('selname').textContent=s[0];
+ $('ss-pvw').textContent='SELECTED: '+s[0];
  const el=$('scene-1'); if(el){el.classList.add('pvw');el.setAttribute('aria-pressed','true');}
- $('pvwph').style.display='flex';
- $('pvwload').style.display='';
- $('pvwphtext').textContent='Preview ready: '+s[0]+' — tap Load Preview, or tap any scene/video. (Lazy: saves a second live channel instance.)';
 })();
-if(LITE)status('Lite mode (phone): tap a scene to load Preview. TAKE/CUT, GFX, lower thirds, videos and cues all work. Live monitor loads only when you tap it.');
+if(LITE)status('Lite mode (phone): tap a scene to select it, then TAKE. GFX, lower thirds, videos and cues all work.');
 </script>
 <script>
 /* ===== Dec 12 2026 integrator inline: slate / director / clock panels ===== */

@@ -722,9 +722,7 @@ return hex;}
           (stale ? '  (stale ' + Math.round((now() - lastLevelAt) / 1000) + 's)' : '');
     }
 
-    /* local cue/preview metering: real analyser on the local cue
-       Audio element; preview iframe media attempted same-origin,
-       honest state-only label if attach fails. */
+    /* local cue metering: real analyser on the local cue Audio element. */
     var actx = null, cueAnalyser = null, cueMeteredEl = null, cueBuf = null;
     function ensureCtx() {
       if (actx) {
@@ -741,18 +739,7 @@ return hex;}
       var el = null, what = null;
       try { el = eval("typeof localCue !== 'undefined' ? localCue : null"); } catch (e) {}
       if (el && !el.paused && !el.ended) what = 'cue';
-      else {
-        el = null;
-        var f = $('pvwframe');
-        try {
-          var d = f && f.contentDocument;
-          if (d) {
-            var vids = d.querySelectorAll('video');
-            for (var i = 0; i < vids.length; i++)
-              if (!vids[i].paused && !vids[i].ended && !vids[i].muted) { el = vids[i]; what = 'preview'; break; }
-          }
-        } catch (e) {}
-      }
+      /* Preview monitor removed Dec 13 2026: cue metering only. */
       if (!el) return { db: null, label: 'idle' };
       var ctx = ensureCtx();
       if (!ctx || ctx.state !== 'running')

@@ -261,33 +261,18 @@
         : '';
       drawGraph(now);
     }
-    /* LIVE MONITOR MIRROR (Luke, Dec 13: control/OBS all different).
-       Every channel page runs its OWN rotation, so the monitor iframe
-       can never match OBS by itself. OBS is truth: its heartbeat
-       (scene + startedAt, 60s lease) drives the monitor — on each
-       beat the monitor is cut to the scene OBS reported. Between
-       beats it may drift a scene; the label says so honestly. */
-    var mirrorScene = null;
+    /* ON-AIR STATUS TEXT (Luke, Dec 13 2026: Preview + Live
+       monitors removed). OBS heartbeat scene drives the text
+       strip only — no monitor iframe to mirror into. */
     function mirrorMonitor(env) {
       if (!env || (env.type !== 'obs' && env.type !== 'channel') || !env.scene) return;
       var name = String(env.scene).replace(/^scene-/, '');
-      var pgm = doc.getElementById('pgmname');
-      if (pgm) pgm.textContent = 'OBS: ' + name + ' (heartbeat mirror)';
+      var oa = doc.getElementById('onairname');
+      if (oa) oa.textContent = name;
       var ss = doc.getElementById('ss-live');
       if (ss) ss.textContent = 'PROGRAM (OBS): ' + name;
-      var note = doc.getElementById('syncnote');
-      if (note) note.textContent = 'Live monitor mirrors the OBS scene from its heartbeat (up to ~60s behind). ' +
-        'OBS is the truth — if they differ, trust OBS. Preview is independent until you TAKE.';
-      if (env.scene === mirrorScene) return;
-      mirrorScene = env.scene;
-      var f = doc.getElementById('pgmframe');
-      try {
-        var w = f && f.contentWindow;
-        if (w && typeof w.showScene === 'function') {
-          var cur = w.document.querySelector('.scene.on');
-          if (!cur || cur.id !== env.scene) w.showScene(env.scene);
-        }
-      } catch (e) {}
+      var note = doc.getElementById('onairnote');
+      if (note) note.textContent = 'Scene reported by OBS heartbeat (up to ~60s behind). OBS is the truth.';
     }
     function ingest(env, o) {
       o = o || {};

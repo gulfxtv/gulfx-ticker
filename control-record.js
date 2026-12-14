@@ -31,14 +31,10 @@
     var host = doc.getElementById('tab-cues') || doc.getElementById('tab-settings') || doc.body;
     var sec = doc.createElement('div'); sec.id = 'cb-record-sec';
     sec.innerHTML =
-      '<h3>Record preview clip</h3>' +
-      '<p class="note">Grabs the playing video in Preview (or the LIVE monitor — silent, it is force-muted) ' +
-      'as a downloadable .webm. Video scenes only; graphics/radar scenes and cross-origin embeds cannot be ' +
-      'captured in-page — OBS records the real program (see OBS-RECORDING.md).</p>' +
-      '<div class="row" style="flex-wrap:wrap"><button class="big" id="cb-rec-start">● Record preview</button>' +
-      '<button id="cb-rec-live">● Record LIVE monitor</button>' +
-      '<button id="cb-rec-stop" disabled>■ Stop + download</button></div>' +
-      '<p class="note" id="cb-rec-msg" style="margin-top:8px">Not recording.</p>';
+      '<h3>Record clip</h3>' +
+      '<p class="note">Preview/Live monitors were removed (Dec 13, 2026), so in-page clip recording is off. ' +
+      'Record the real program in OBS (see OBS-RECORDING.md).</p>' +
+      '<p class="note" id="cb-rec-msg" style="margin-top:8px">Recording here is disabled — use OBS.</p>';
     host.appendChild(sec);
     var $ = function (id) { return doc.getElementById(id); };
     var rec = null, chunks = [], startedAt = 0, tick = null, label = '';
@@ -78,8 +74,7 @@
         t.addEventListener('ended', function () { if (rec) rec.stop(); }); }); } catch (e) {}
       rec.start(1000);
       setTimeout(function () { if (rec) { msg('10-minute cap reached — stopping + downloading.'); rec.stop(); } }, 600000);
-      $('cb-rec-stop').disabled = false;
-      $('cb-rec-start').disabled = true; $('cb-rec-live').disabled = true;
+      var _rb=$('cb-rec-stop'); if(_rb)_rb.disabled=false;
       tick = setInterval(function () {
         var s = Math.round((Date.now() - startedAt) / 1000);
         var mb = chunks.reduce(function (a, c) { return a + c.size; }, 0) / 1048576;
@@ -90,8 +85,7 @@
     }
     function finish() {
       clearInterval(tick);
-      $('cb-rec-stop').disabled = true;
-      $('cb-rec-start').disabled = false; $('cb-rec-live').disabled = false;
+      var _rb2=$('cb-rec-stop'); if(_rb2)_rb2.disabled=true;
       var blob = new Blob(chunks, { type: 'video/webm' });
       rec = null;
       if (!blob.size) { msg('Recording produced no data (video may have stopped). Try again while it plays.'); return; }
@@ -103,9 +97,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 8000);
       msg('Downloaded ' + a.download + ' (' + (blob.size / 1048576).toFixed(1) + ' MB).');
     }
-    $('cb-rec-start').onclick = function () { begin('pvwframe', 'preview'); };
-    $('cb-rec-live').onclick = function () { begin('pgmframe', 'live-monitor'); };
-    $('cb-rec-stop').onclick = function () { if (rec) rec.stop(); };
+    /* record buttons removed with the monitors (Dec 13, 2026) */
     var api = { begin: begin, stop: function () { if (rec) rec.stop(); },
       recording: function () { return !!rec; } };
     global.__cbRecord = api;
