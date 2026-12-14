@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T09:17:08.732757+00:00",
+ "updated": "2026-12-14T09:46:15.729370+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
@@ -90,16 +90,6 @@
    "marked": false
   },
   {
-   "title": "MDES system offline after agency identifies cyberattack",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T03:36:28+00:00",
-   "summary": "MDES said the cyberattack was a part of \u201cbroader cyber activity affecting unemployment systems across the country.\u201d",
-   "url": "https://www.wlox.com/2026/12/14/mdes-system-offline-after-agency-identifies-cyberattack/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "NEWSBRIEF: TRUMP G20 AT DORAL, CONGRESS' UNFINISHED BUSINESS, TRUMP'S LISA COOK 'HEARING'",
    "source": "NPR News",
    "scope": "national",
@@ -146,16 +136,6 @@
    "published": "2026-12-14T05:52:11+00:00",
    "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
    "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "14 dead, more than 1,700 injured at explosives factory in Serbia",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T03:39:08+00:00",
-   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
-   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
    "breaking": false,
    "marked": false
   }
