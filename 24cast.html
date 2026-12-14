@@ -1068,7 +1068,7 @@
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
      muted clip, house tag top-left, lower-third title + source credit */
-  #scene-nasa, #scene-noaa, #scene-coast { background:linear-gradient(160deg,#0b2447,#071426); }
+  #scene-nasa, #scene-noaa, #scene-coast, #scene-cruisin { background:linear-gradient(160deg,#0b2447,#071426); }
   /* Dec 12: logo slate sits under the clip; the video fades in only
      once frames are playing, so the first seconds are the Coast
      Beacon slate — never a black rectangle. */
@@ -3063,6 +3063,14 @@
           <div class="pdsub" id="coastsub"></div>
           <div class="pdcredit" id="coastcredit">VIDEO: GULFX TV</div></div>
       </div>
+      <div class="scene" id="scene-cruisin"><!-- Cruisin' The Coast 26: Luke's uploaded clips (Dec 14, 2026) — one clip per pass, natural sound, right after Coast Moments in the videos-first block -->
+        <div class="tag">CRUISIN' THE COAST 26 <b>&bull; GULFX TV</b></div>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="cruisinvid" poster="coast-beacon-logo.png" playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="cruisintitle">—</div>
+          <div class="pdsub" id="cruisinsub"></div>
+          <div class="pdcredit" id="cruisincredit">VIDEO: GULFX TV</div></div>
+      </div>
       <div class="scene" id="scene-traffic" data-mode="snap"><!-- fixB-traffic-html -->
         <div class="tag">TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
         <img id="camsnap" alt="">
@@ -4193,7 +4201,7 @@ let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertemp
 let closingsOk=false, gasOk=false, bridgesOk=false, rampsOk=false, wmaOk=false,
     jackpotsOk=false, hsscoresOk=false, helpOk=false, jobfairsOk=false, realestateOk=false,
     birthsOk=false, foodtrucksOk=false, nightlifeOk=false, airuvOk=false, roadclosuresOk=false, portOk=false;
-const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-airuv','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-ramps','scene-seasons','scene-wma','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-jackpots','scene-eats','scene-foodtrucks','scene-crawfish','scene-kingcake','scene-music','scene-nightlife','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-bridges','scene-cams','scene-morningcams','scene-map','scene-tfboard','scene-mdotprojects','scene-roadclosures','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-port','scene-gpt','scene-flapboard','scene-stocks','scene-markets','scene-economy','scene-jobs','scene-jobfairs','scene-realestate','scene-gas','scene-sports','scene-hsgame','scene-hsscores','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-closings','scene-health','scene-downdetector','scene-outages','scene-church','scene-help','scene-births','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-cruisin','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-airuv','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-ramps','scene-seasons','scene-wma','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-jackpots','scene-eats','scene-foodtrucks','scene-crawfish','scene-kingcake','scene-music','scene-nightlife','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-bridges','scene-cams','scene-morningcams','scene-map','scene-tfboard','scene-mdotprojects','scene-roadclosures','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-port','scene-gpt','scene-flapboard','scene-stocks','scene-markets','scene-economy','scene-jobs','scene-jobfairs','scene-realestate','scene-gas','scene-sports','scene-hsgame','scene-hsscores','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-closings','scene-health','scene-downdetector','scene-outages','scene-church','scene-help','scene-births','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -5193,6 +5201,7 @@ function showScene(id, idx){
   const _nv=$('nasavid'); if(_nv && id!=='scene-nasa') _nv.pause();
   const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
   const _cv=$('coastvid'); if(_cv && id!=='scene-coast') _cv.pause();
+  const _crv=$('cruisinvid'); if(_crv && id!=='scene-cruisin') _crv.pause();
   const _tv=$('ntvvid'); if(_tv && id!=='scene-nasatv') _tv.pause();
   const _ctv=$('ctlvid'); if(_ctv && id!=='scene-ctlvideo') _ctv.pause();
   if(id==='scene-forecast') forecastEnter();
@@ -5284,6 +5293,7 @@ function showScene(id, idx){
   if(id==='scene-nasa') pdEnter('nasa');
   if(id==='scene-noaa') pdEnter('noaa');
   if(id==='scene-coast') pdEnter('coast');
+  if(id==='scene-cruisin') pdEnter('cruisin');
   if(id==='scene-intro') introEnter();
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
@@ -5323,7 +5333,7 @@ function showScene(id, idx){
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
   else if(id==='scene-intro') holdUntil=Date.now()+introHoldMs; /* set by introEnter from the video itself */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
-  else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
+  else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast' || id==='scene-cruisin') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-nasatv') holdUntil=Date.now()+ntvHoldMs; /* 90s bounded visit — NASA TV never ends, so an unbounded lock would swallow the channel; Congress still preempts it */
   else if(id==='scene-isslive') holdUntil=Date.now()+issHoldMs; /* 90s bounded visit, same reason */
   else if(id==='scene-livegov') holdUntil=Date.now()+govHoldMs; /* status card 13s; a LIVE gov feed has no clock at all — govLock holds it until the stream ends */
@@ -5360,7 +5370,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-foodtrucks':()=>foodtrucksOk, 'scene-nightlife':()=>nightlifeOk, 'scene-airuv':()=>airuvOk,
   'scene-roadclosures':()=>roadclosuresOk, 'scene-port':()=>portOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
-  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-congress':()=>congressOk(),
+  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-cruisin':()=>pdOk.cruisin, 'scene-congress':()=>congressOk(),
   'scene-nasatv':()=>lfOk() && Date.now()>ntvDeadUntil && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live&&/^https:\/\//.test(livefeedsData.nasa_tv.stream||'')), /* fixB-nasa-gate */
   'scene-isslive':()=>true, /* Earth From Space film — always airs (Luke Dec 13, ISS embed black) */
   'scene-livegov':()=>lfOk() && !!govLiveFeed(),
@@ -10696,8 +10706,25 @@ const PD_CLIPS={
   {f:'video/luke-coast-07.mp4', d:13, t:'Marching Down Main Street', s:'The band brings the parade to life', c:'VIDEO: GULFX TV'},
   {f:'video/luke-coast-08.mp4', d:38, t:'Parade Day', s:'Crowds line the street for the bands', c:'VIDEO: GULFX TV'},
   {f:'video/luke-coast-09.mp4', d:85, t:'Cockpit View', s:'Up and away over the Coast', c:'VIDEO: GULFX TV'},
-  {f:'video/luke-coast-10.mp4', d:101, t:'Fireworks over the Water', s:'The Coast lights up the night sky', c:'VIDEO: GULFX TV'}]};
-let pdOk={nasa:true, noaa:true, coast:true}, pdHoldMs=40000;
+  {f:'video/luke-coast-10.mp4', d:101, t:'Fireworks over the Water', s:'The Coast lights up the night sky', c:'VIDEO: GULFX TV'}],
+ cruisin:[
+  {f:'video/cruisin26-01.mp4', d:9, t:'Yellow Corvette', s:'Cruisin\u2019 The Coast 26 — chrome and sunshine, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-02.mp4', d:57, t:'Sunset Cruise', s:'Cruisin\u2019 The Coast 26 — rolling into golden hour', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-03.mp4', d:30, t:'Main Street Classics', s:'Cruisin\u2019 The Coast 26 — red trucks and muscle cars', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-04.mp4', d:17, t:'Downtown from Above', s:'Cruisin\u2019 The Coast 26 — the crowd fills the brick streets', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-05.mp4', d:14, t:'Hoods Up, Crowd Out', s:'Cruisin\u2019 The Coast 26 — folks out enjoying the classics', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-06.mp4', d:15, t:'Red Truck, Big Engine', s:'Cruisin\u2019 The Coast 26 — under the hood', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-07.mp4', d:18, t:'Blue Truck on the Grass', s:'Cruisin\u2019 The Coast 26 — hood up in the shade', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-08.mp4', d:22, t:'Cone Course', s:'Cruisin\u2019 The Coast 26 — autocross in the lot', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-09.mp4', d:10, t:'Low and Long', s:'Cruisin\u2019 The Coast 26 — black Lincoln cruising Main Street', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-10.mp4', d:19, t:'Street Scene', s:'Cruisin\u2019 The Coast 26 — classics up and down the street', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-11.mp4', d:14, t:'Hoods Up on the Grass', s:'Cruisin\u2019 The Coast 26 — engines on display', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-12.mp4', d:8, t:'Mustang and a Brown Truck', s:'Cruisin\u2019 The Coast 26 — hood-up classics', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-13.mp4', d:11, t:'Mustang Engine', s:'Cruisin\u2019 The Coast 26 — under the hood', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-14.mp4', d:3, t:'Red and White Classic', s:'Cruisin\u2019 The Coast 26 — whitewalls on Main Street', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-15.mp4', d:18, t:'Engines Row', s:'Cruisin\u2019 The Coast 26 — red SS and friends', c:'VIDEO: GULFX TV'},
+  {f:'video/cruisin26-16.mp4', d:11, t:'Cream Chevrolet', s:'Cruisin\u2019 The Coast 26 — chrome up close', c:'VIDEO: GULFX TV'}]};
+let pdOk={nasa:true, noaa:true, coast:true, cruisin:true}, pdHoldMs=40000;
 function pdEnter(k){
   const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v||!clips.length) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
@@ -10712,9 +10739,9 @@ function pdEnter(k){
   v.onplaying=()=>v.classList.add('playing');
   if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
   try{ v.currentTime=0; }catch(e){}
-  v.muted=(k!=='coast'); if(k==='coast') v.volume=1; /* final audit: coast clips measure ~-19.5 LUFS, quietest thing on channel */
+  v.muted=(k!=='coast' && k!=='cruisin'); if(k==='coast' || k==='cruisin') v.volume=1; /* final audit: coast clips measure ~-19.5 LUFS, quietest thing on channel */
   v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+900); };
-  const pr=v.play(); if(pr) pr.catch(()=>{ if(k==='coast' && !v.muted){ v.muted=true; const p2=v.play(); if(p2) p2.catch(()=>{}); } });
+  const pr=v.play(); if(pr) pr.catch(()=>{ if((k==='coast' || k==='cruisin') && !v.muted){ v.muted=true; const p2=v.play(); if(p2) p2.catch(()=>{}); } });
   /* stall guard: still at frame zero 12s in means the file never came
      (12, not 7 — a cold GitHub Pages fetch through a slow link can
      legitimately take a few seconds to first frame) */
@@ -10728,7 +10755,7 @@ function pdEnter(k){
 /* prime both players at page load with the clip their cursor is on, so
    the first visit in the rotation starts on a warm cache, not a cold
    fetch (verified need: cold live loads can take >5s to first frame) */
-(function(){ ['nasa','noaa','coast'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
+(function(){ ['nasa','noaa','coast','cruisin'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
   i=((i%clips.length)+clips.length)%clips.length; v.src=clips[i].f; v.load(); }); })();
 /* =====================================================================
