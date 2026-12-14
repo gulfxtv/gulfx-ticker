@@ -2781,7 +2781,7 @@
         </div>
       </div>
       <div class="scene on" id="scene-intro"><!-- FIRST VIDEO (Luke, Dec 13, 2026): intro v13 opens the rotation, ahead of Coast Checks/NASA; also the top-of-hour opening -->
-        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v13-web.mp4"></video></div>
+        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v13-web.mp4?v=2"></video></div>
       </div>
       <div class="scene" id="scene-ccmorning">
         <div class="tag" id="cccardm">MORNING COAST CHECK</div>
@@ -3575,7 +3575,7 @@ async function loadSponsors(){
 let railIdx=0;
 function flipHTML(s){
   if(s.images && s.images.length>1)
-    return `<span class="flipstack"><img src="${escAttr(s.images[0])}" alt="" onload="this.parentElement.classList.add('ld')"><img class="flipb" src="${escAttr(s.images[1])}" alt=""></span>`;
+    return `<span class="flipstack"><img src="${escAttr(s.images[0])}" alt="" onload="this.parentElement&&this.parentElement.classList.add('ld')"><img class="flipb" src="${escAttr(s.images[1])}" alt=""></span>`;
   return '';
 }
 /* The advertise card is a RAIL-ONLY card appended after the sponsors —
@@ -3599,14 +3599,14 @@ function railLogoErr(img){
 }
 function railCardHTML(s){
   if(s.advertise)
-    return `<span class="advqr"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com" onload="this.parentElement.classList.add('ld')"></span>`+
+    return `<span class="advqr"><img src="qr-sponsor.png" alt="QR code — scan to open the Advertise with GulfX TV page at gulfxtv.com" onload="this.parentElement&&this.parentElement.classList.add('ld')"></span>`+
       `<div><div class="advhead">ADVERTISE YOUR<br>BUSINESS</div>`+
       `<div class="advsub">ON COAST BEACON</div>`+
       `<div class="advscan">SCAN &bull; info@gulfxtv.com</div></div>`;
   /* JUST the logo and the name — nothing else (Luke, Dec 9). Tagline,
      site, phone and social live on the full-screen sponsor scene. */
   const media=flipHTML(s) || (s.logo
-    ? `<span class="logopanel"><img src="${escAttr(s.logo)}" data-name="${escAttr(s.name)}" alt="" onload="this.parentElement.classList.add('ld')" onerror="railLogoErr(this)"></span>`
+    ? `<span class="logopanel"><img src="${escAttr(s.logo)}" data-name="${escAttr(s.name)}" alt="" onload="this.parentElement&&this.parentElement.classList.add('ld')" onerror="railLogoErr(this)"></span>`
     : `<span class="logopanel ld railfallback">${escAttr(s.name)}</span>`); /* lane D: no-logo sponsor still fills the card */
   return media+`<div><div class="sbname">${escAttr(s.name)}</div>${s.logo||flipHTML(s)?'':(s.tagline?`<div class="sbt">${escAttr(s.tagline)}</div>`:'')}</div>`;
 }
@@ -3622,7 +3622,7 @@ function renderRailCard(first){
   card.innerHTML=railCardHTML(s);
   /* cached logo whose onload already fired: reveal the panel now */
   card.querySelectorAll('.logopanel img').forEach(img=>{
-    if(img.complete&&img.naturalWidth>0) img.parentElement.classList.add('ld');
+    if(img.complete&&img.naturalWidth>0&&img.parentElement) img.parentElement.classList.add('ld');
     else if(img.complete) railLogoErr(img);
     /* Dec 13 launch eve: a logo still loading 2.5s in (boot
        contention) left an empty card — reveal the name panel instead */
@@ -7221,7 +7221,7 @@ async function loadCamWall(){
   try{
     const j=await (await fetch('cams-inventory.json?t='+Date.now())).json();
     camWall=j.cams||[];
-    probeCams();
+    setTimeout(probeCams,45000); /* Dec 13: 12 thumbnail probes deferred past the intro */
     camWallOffset=camCursorGet();
     if(!camWallActive) renderCamPage();
   }catch(e){}
@@ -10227,7 +10227,7 @@ function radarLoop(imgId, bbox, W, H, opts){
    frame-set install, and a short dwell on the newest frame before
    the wrap — one full smooth loop in ~9.7s, inside the 10s hold. */
 radarLoop('radarimg', '-91.7632,28.8928,-86.4224,31.842', null, null, /* Dec 13: aspect-true bbox, states no longer stretched */
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime', bootDelay:1200 });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, dryChip:'raddry', scene:'scene-radar', chip:'radtime', bootDelay:40000 });
 /* NATIONAL radar (Luke, Dec 9): same MRMS stack, same treatment as
    the local fix — 2 min x 20 frames, atomic preload, 420ms steps
    with 300ms crossfades and a dwell on the newest frame. The old
@@ -10237,7 +10237,7 @@ radarLoop('radarimg', '-91.7632,28.8928,-86.4224,31.842', null, null, /* Dec 13:
    big CONUS frames were still loading, racing NEXRAD n0q requests
    against the MRMS stack. */
 radarLoop('natimg', '-122.9838,19.4,-63.0162,50.8', 1750, 1120,
-  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime', bootDelay:3500 });
+  { n:20, step:2, ms:420, fade:300, dwell:4, atomic:true, scene:'scene-national', chip:'nattime', bootDelay:45000 });
 /* RADAR LOOP scene (Luke, Dec 12, 2026): last 60 min, 30 frames x
    2 min (MRMS native cadence) at 620ms/frame with the same 300ms
    crossfades + atomic preload as scene-radar — one full pass in
@@ -10247,7 +10247,7 @@ radarLoop('natimg', '-122.9838,19.4,-63.0162,50.8', 1750, 1120,
    NEXRAD n0q fallback is inherited from radarLoop() unchanged. */
 radarLoop('radarloopimg', '-91.7632,28.8928,-86.4224,31.842', null, null,
   { n:30, step:2, ms:620, fade:300, dwell:4, atomic:true,
-    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time', bootDelay:6000 });
+    dryChip:'radarloop-dry', scene:'scene-radarloop', chip:'radarloop-time', bootDelay:55000 });
 /* STATE BOUNDARIES + LABELS on both radar scenes (Luke, Dec 10):
    bright white state lines + abbreviations drawn from the static
    us-states.json (Natural Earth-derived, coords rounded to 3dp),
