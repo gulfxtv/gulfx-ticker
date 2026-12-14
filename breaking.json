@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T21:46:09.332821+00:00",
+ "updated": "2026-12-14T22:16:08.465477+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 16 in 6h window"
+   "note": "20 items in feed, 17 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 23 in 6h window"
+   "note": "30 items in feed, 22 in 6h window"
   }
  },
  "items": [
@@ -50,13 +50,23 @@
    "marked": false
   },
   {
-   "title": "Teenagers indicted on murder charges after death of homeless man",
+   "title": "Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-14T22:00:22+00:00",
+   "summary": "WASHINGTON (AP) \u2014 President Donald Trump on Saturday signed legislation that averted a potential government shutdown and funds most federal agencies through March 19. Senators had passed the short-term measure Friday night, hours before a midnight deadline. The bill sets up anoth",
+   "url": "https://www.wxxv25.com/trump-signs-bill-that-keeps-the-government-open-and-averts-shutdown-the-next-deadline-is-in-march/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jackson County to open warming station as temperatures drop Tuesday night",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-14T20:17:11+00:00",
-   "summary": "A New York district attorney\u2019s office announced the indictment of five teenagers on charges related to the death of a man in May.",
-   "url": "https://www.wlox.com/2026/12/14/teenagers-indicted-murder-charges-after-death-homeless-man/",
-   "breaking": true,
+   "published": "2026-12-14T21:50:00+00:00",
+   "summary": "Jackson County officials said the station will be open from 6 p.m. Tuesday through 9 a.m. Wednesday.",
+   "url": "https://www.wlox.com/2026/12/14/jackson-county-open-warming-station-temperatures-drop-tuesday-night/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -116,6 +126,16 @@
    "published": "2026-12-14T20:59:21+00:00",
    "summary": "A filing late last week states that the new maps reduce the Black voting-age population by 2% in the Central District.",
    "url": "https://www.wlox.com/2026/12/14/new-mississippi-supreme-court-map-could-be-challenged-ongoing-federal-lawsuit/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Teenagers indicted on murder charges after death of homeless man",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T20:17:11+00:00",
+   "summary": "A New York district attorney\u2019s office announced the indictment of five teenagers on charges related to the death of a man in May.",
+   "url": "https://www.wlox.com/2026/12/14/teenagers-indicted-murder-charges-after-death-homeless-man/",
    "breaking": false,
    "marked": false
   },
@@ -410,32 +430,12 @@
    "marked": false
   },
   {
-   "title": "Two killed in Friday crash on Highway 53 in Harrison County",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T16:00:32+00:00",
-   "summary": "HARRISON COUNTY, Miss. (WXXV)- The Mississippi Highway Patrol is sharing details about a fatal crash in Harrison County. The incident happened on Highway 53 around 6 p.m. Friday. A truck driven by Amy Price of Saucier was driving south when it hit Kenneth Jenkins of Perkinston as",
-   "url": "https://www.wxxv25.com/two-killed-in-friday-crash-on-highway-53-in-harrison-county/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A 17-year-old charged in Brooklyn subway killing should be tried as an adult, judge says",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T16:00:27+00:00",
-   "summary": "By PHILIP MARCELO NEW YORK (AP) \u2014 A 17-year-old charged with murder in the fatal beating of a Chinese immigrant in the New York City subway will be tried as an adult after a prosecutor described him Monday as the \u201cprimary antagonist\u201d in a killing that has sparked outrage in Asia ",
-   "url": "https://www.wxxv25.com/a-17-year-old-charged-in-brooklyn-subway-killing-should-be-tried-as-an-adult-judge-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Congress juggles major legislation on key issues in final days",
+   "title": "DOJ attempting to use long-dormant \"alien terrorist\" court again",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T21:33:31+00:00",
-   "summary": "Several key pieces of legislation remain in flux this week as Congress hurtles toward the end of the year, with only days left to approve long-sought bills.",
-   "url": "https://www.cbsnews.com/news/congress-legislation-ndaa-fisa-college-sports/",
+   "published": "2026-12-14T22:10:16+00:00",
+   "summary": "For the second time in 30 years, the Justice Department is invoking a long-dormant national security court to attempt to deport an Iraqi refugee.",
+   "url": "https://www.cbsnews.com/news/doj-using-dormant-alien-terrorist-court-to-deport-iraqi-refugee/",
    "breaking": false,
    "marked": false
   }
