@@ -24,12 +24,12 @@
      logo (baked beam removed, rings restored) so the CSS beam is the
      only beam; lamp sits at 50% / 27.5% of the 92px mark. */
   #topbar .logowrap { position:relative; width:92px; height:92px; flex:none; }
-  #topbar .logobeam { position:absolute; left:50%; top:27.5%; width:132px; height:132px;
-    margin:-66px 0 0 -66px; border-radius:50%; pointer-events:none; mix-blend-mode:screen;
-    background:conic-gradient(from -19deg, rgba(255,220,120,0) 0deg, rgba(255,214,90,.38) 13deg,
-      rgba(255,244,200,.92) 19deg, rgba(255,214,90,.38) 25deg, rgba(255,220,120,0) 38deg, transparent 38deg);
-    -webkit-mask-image:radial-gradient(circle, #000 0 14%, rgba(0,0,0,.9) 48%, transparent 74%);
-            mask-image:radial-gradient(circle, #000 0 14%, rgba(0,0,0,.9) 48%, transparent 74%);
+  #topbar .logobeam { position:absolute; left:50%; top:27.5%; width:150px; height:150px;
+    margin:-75px 0 0 -75px; border-radius:50%; pointer-events:none; mix-blend-mode:screen;
+    background:conic-gradient(from -26deg, rgba(255,220,120,0) 0deg, rgba(255,214,90,.50) 17deg,
+      rgba(255,246,210,.96) 26deg, rgba(255,214,90,.50) 35deg, rgba(255,220,120,0) 52deg, transparent 52deg);
+    -webkit-mask-image:radial-gradient(circle, #000 0 14%, rgba(0,0,0,.92) 52%, transparent 80%);
+            mask-image:radial-gradient(circle, #000 0 14%, rgba(0,0,0,.92) 52%, transparent 80%);
     animation:logobeamspin 7s linear infinite; will-change:transform; }
   #topbar .lampglow { position:absolute; left:50%; top:27.5%; width:26px; height:26px;
     margin:-13px 0 0 -13px; border-radius:50%; pointer-events:none; mix-blend-mode:screen;
