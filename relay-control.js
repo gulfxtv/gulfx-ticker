@@ -179,10 +179,12 @@ return hex;}
         stats.sent++; global.__relayLastSent = now();
         return true;
       }).catch(function () {
-        /* Simple-request POST: a CORS-blocked response still means it
-           was sent. Treat as sent-unconfirmed; ack/state confirms. */
-        stats.sent++; global.__relayLastSent = now();
-        return true;
+        /* Dec 14: ntfy sends CORS headers, so a rejected fetch means
+           the POST never landed (network/proxy down). Do NOT claim
+           sent — Luke hit TAKE, saw "sent", nothing aired. */
+        stats.sendFail++;
+        status('Relay send FAILED (network) — command did NOT go out. Check connection, then TAKE again.');
+        return false;
       });
     }
     /* Large patches (round 4): instead of dropping >3900B, split.
@@ -234,7 +236,20 @@ return hex;}
     function publishWithAck(env, label) {
       env.id = envId();
       pendingAcks[env.id] = { label: label, at: now() };
-      setTimeout(function () { delete pendingAcks[env.id]; }, 15000);
+      setTimeout(function () {
+        if (!pendingAcks[env.id]) return;
+        delete pendingAcks[env.id];
+        /* Dec 14: silent no-ack = TAKE looked dead. Say so loudly
+           with the fix (OBS cache is the usual culprit). */
+        status('No confirmation from channel for ' + label +
+          ' — OBS may be on a stale cached page. In OBS: right-click Browser source > Refresh cache of current page, then TAKE again.');
+        var L = $('landing');
+        if (L) {
+          L.style.display = 'block';
+          L.textContent = 'Not confirmed on air: ' + label +
+            '. Refresh OBS cache, then TAKE again.';
+        }
+      }, 6000);
       return publish(env);
     }
 
