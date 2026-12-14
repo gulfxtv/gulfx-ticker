@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T06:49:19.834699+00:00",
+ "updated": "2026-12-14T07:17:30.222129+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Earthquake in China kills at least 61 as rescuers search in freezing temperatures",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-14T06:46:24+00:00",
+   "summary": "A strong earthquake struck northwestern China early Monday, killing at least 61 people, according to state media. Rescuers searched for people trapped in the rubble in freezing temperatures.",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "At least 61 killed in strong earthquake in China",
    "source": "CBS News",
