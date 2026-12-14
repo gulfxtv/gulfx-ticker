@@ -592,12 +592,12 @@ function markLive(label){
   const el=$('scene-'+previewSel.idx);if(el)el.classList.add('pgm');}
 }
 applyLiteUI();
-if(!LITE)setTimeout(loadLive,250);
+if(!LITE){const _ll=()=>setTimeout(loadLive,400);(window.requestIdleCallback?requestIdleCallback(_ll,{timeout:2500}):setTimeout(_ll,1500));}
 setInterval(()=>{ /* keep program monitor muted; it is a monitor, not speakers */
  if(!pgmLoaded)return;
  try{const d=$('pgmframe').contentDocument;
   if(d)d.querySelectorAll('video').forEach(v=>{v.muted=true;});}catch(e){}
-},1500);
+},4000);
 /* ---- token / GitHub ---- */
 function status(m){$('status').textContent=m;}
 function token(){return localStorage.getItem('cb_control_token')||'';}
@@ -1442,23 +1442,23 @@ studioClockTick(); setInterval(studioClockTick,1000);
 <!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
 <script src="relay-control.js?v=20261213-signed1"></script>
 <script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
-<script src="control-proof.js"></script>
-<script src="control-shoutout.js"></script>
-<script src="ticker-lt-templates.js"></script>
-<script src="ticker-lt-control.js"></script>
-<script src="graphics-shared.js"></script>
-<script src="graphics-control.js"></script>
-<script src="control-sponsors.js"></script>
-<script src="control-audience.js?v=20261213-signed1"></script>
-<script src="control-alerts.js"></script>
-<script src="control-ads.js"></script>
-<script src="control-record.js"></script>
-<script src="control-backup-plan.js"></script>
-<script src="control-setup.js?v=20261212-relay1"></script>
-<script src="control-stream.js"></script>
-<script src="control-fbcomments.js?v=20261213-fbexp1"></script>
-<script src="control-tests.js"></script>
-<script src="control-music.js?v=20261213-duck1"></script>
-<script src="control-ships.js"></script>
-<script src="control-security.js"></script>
+<script defer src="control-proof.js"></script>
+<script defer src="control-shoutout.js"></script>
+<script defer src="ticker-lt-templates.js"></script>
+<script defer src="ticker-lt-control.js"></script>
+<script defer src="graphics-shared.js"></script>
+<script defer src="graphics-control.js"></script>
+<script defer src="control-sponsors.js"></script>
+<script defer src="control-audience.js?v=20261213-signed1"></script>
+<script defer src="control-alerts.js"></script>
+<script defer src="control-ads.js"></script>
+<script defer src="control-record.js"></script>
+<script defer src="control-backup-plan.js"></script>
+<script defer src="control-setup.js?v=20261212-relay1"></script>
+<script defer src="control-stream.js"></script>
+<script defer src="control-fbcomments.js?v=20261213-fbexp1"></script>
+<script defer src="control-tests.js"></script>
+<script defer src="control-music.js?v=20261213-duck1"></script>
+<script defer src="control-ships.js"></script>
+<script defer src="control-security.js"></script>
 </body></html>
