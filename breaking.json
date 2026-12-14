@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T02:16:32.852014+00:00",
+ "updated": "2026-12-14T02:47:08.530925+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Milwaukee Islamic center comes together after targeted shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:20:29+00:00",
+   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
+   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Latest developments after deadly factory explosions in Serbia",
    "source": "CBS News",
@@ -50,13 +60,13 @@
    "marked": false
   },
   {
-   "title": "Milwaukee Islamic center comes together after targeted shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T01:28:41+00:00",
-   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
-   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
-   "breaking": true,
+   "title": "Christmas shoppers find vintage gifts at Mississippi Antique Galleria",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T02:42:22+00:00",
+   "summary": "At the Mississippi Antique Galleria vendors said some shoppers are looking to expand collections like cast iron dishes.",
+   "url": "https://www.wlox.com/2026/12/14/christmas-shoppers-find-vintage-gifts-mississippi-antique-galleria/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -170,32 +180,42 @@
    "marked": false
   },
   {
-   "title": "MDOT investigating possible cybersecurity data breach",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-13T20:40:58+00:00",
-   "summary": "JACKSON, Miss. (WXXV) \u2013 The Mississippi Department of Transportation (MDOT) is investigating a recent cybersecurity incident that impacted agency systems and may have resulted in a data breach. According to MDOT, its cybersecurity defense systems detected the attack early, allowi",
-   "url": "https://www.wxxv25.com/mdot-investigating-possible-cybersecurity-data-breach/",
+   "title": "What to know as Trump prepares to host G20 summit at Doral resort",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:27:08+00:00",
+   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
+   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "State Auditor Shad White discusses gubernatorial campaign",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T20:35:52+00:00",
-   "summary": "White said that he has seen \u201ca ton of corruption, waste, [and] abuse of taxpayer funds in state government\u201d during his time as auditor.",
-   "url": "https://www.wlox.com/2026/12/13/state-auditor-shad-white-discusses-gubernatorial-campaign/",
+   "title": "Nationwide calls for action in Jacky Liang's death continue across U.S.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:23:00+00:00",
+   "summary": "Demonstrators across the U.S. continued to demand justice in the death of a Chinese immigrant over the weekend. Jacky Liang was brutally beaten on a New York City subway platform. Jarred Hill has more details on the juvenile suspects.",
+   "url": "https://www.cbsnews.com/video/nationwide-calls-action-jacky-liangs-death-continue-across-us/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "\u2018Grave concerns\u2019: Department of Labor penalizes Kroger over hiring practices",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T20:32:17+00:00",
-   "summary": "The U.S. Department of Labor has suspended processing of applications for some foreign workers for The Kroger Co.",
-   "url": "https://www.wlox.com/2026/12/13/grave-concerns-department-labor-penalizes-kroger-over-hiring-practices/",
+   "title": "Lee Majors, star of \"The Six Million Dollar Man,\" dies at 87",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:20:57+00:00",
+   "summary": "Lee Majors, who was among the biggest names in television and American pop culture in the 1970s and '80s, has died.",
+   "url": "https://www.cbsnews.com/news/lee-majors-actor-six-million-dollar-man-fall-guy-dies-87/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Chicago's Christkindlmarket captures Germany's holiday magic: \"It absolutely feels like home\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:12:57+00:00",
+   "summary": "The sights, sounds and smells of the holidays are captured at Chicago's Christkindlmarket. Ian Lee reports on the festive fun that's been around for 30 years.",
+   "url": "https://www.cbsnews.com/video/chicagos-christkindlmarket-captures-germanys-holiday-magic-feels-like-home/",
    "breaking": false,
    "marked": false
   },
@@ -236,16 +256,6 @@
    "published": "2026-12-14T01:59:29+00:00",
    "summary": "President Trump will host leaders of several of the world's largest economies at his private club in Doral, Florida, for the G20 summit. Olivia Gazis has more details from West Palm Beach.",
    "url": "https://www.cbsnews.com/video/trump-preparing-host-g20-summit-florida-golf-resort/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What to know as Trump prepares to host G20 summit at Doral resort",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T01:19:39+00:00",
-   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
-   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
    "breaking": false,
    "marked": false
   },
@@ -360,22 +370,22 @@
    "marked": false
   },
   {
-   "title": "Dario Amodei: The 60 Minutes Interview",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
-   "url": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T00:00:00+00:00",
    "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Dario Amodei: The 60 Minutes Interview",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:00+00:00",
+   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
+   "url": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/",
    "breaking": false,
    "marked": false
   },
@@ -426,16 +436,6 @@
    "published": "2026-12-13T20:49:38+00:00",
    "summary": "A federal judge on Saturday ordered a historic golf course and public park in Washington, D.C., to remain open indefinitely, further scuttling President Trump's plan to overhaul the area and turn it into a championship-style course.",
    "url": "https://www.cbsnews.com/news/judge-orders-d-c-golf-course-and-park-to-remain-open-indefinitely/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Transcript: Neel Kashkari, Minneapolis Fed president and CEO, on \"Face the Nation with Margaret Brennan,\" Dec. 13, 2026",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T20:26:52+00:00",
-   "summary": "The following is the transcript of the interview with Neel Kashkari, Minneapolis Fed president and CEO, that aired on \"Face the Nation with Margaret Brennan\" on Dec. 13, 2026.",
-   "url": "https://www.cbsnews.com/news/neel-kashkari-minneapolis-fed-face-the-nation-transcript-12-13-2026/",
    "breaking": false,
    "marked": false
   }
