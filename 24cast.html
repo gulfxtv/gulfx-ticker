@@ -5244,6 +5244,9 @@ function schedCheck(){
 function schedTry(){
   if(!schedPending) return;
   if(Date.now()-schedPending.at>5*60000){ schedPending=null; return; }
+  try{ if(schedChicagoNow().date===LAUNCH_CAP_DATE && schedPending.entry
+    && schedPending.entry.id==='cc-pm'){ schedPending=null; return; } /* launch cap airs it as a scene break today */
+    if(launchCapActive) return; }catch(e){}
   if(pnLocked()) return; /* Congress/gov live floor keeps the channel */
   try{ if(severeMode&&severeAlerts.length&&
     ($('scene-alert').classList.contains('on')||!alertAlt)) return; }catch(e){}
@@ -5630,6 +5633,92 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-crawfish':()=>crawfishOk, 'scene-kingcake':()=>kingcakeOk,
   'scene-watertemp':()=>watertempOk, 'scene-drought':()=>droughtOk, 'scene-flu':()=>fluOk,
   'scene-quakespace':()=>quakespaceOk, 'scene-meetings':()=>meetingsOk && mtgUpcoming().length>0 };
+
+/* ===== LAUNCH-DAY CONGRESS CAP (Luke, Dec 14, 2026, 6:48 AM) =====
+   TODAY ONLY (Mon Dec 14, 2026, America/Chicago): a live Congress
+   floor still locks the channel, but it breaks for Coast Notes
+   (3:30 PM CT) and the Evening Coast Check (6:30 PM CT), then
+   Congress re-locks on its own if a chamber is still live.
+   Tomorrow the date gate closes and the Dec 11 lock rule is back
+   untouched -- nothing to remember to undo.
+   Each break waits inside its window for TODAY's edition to publish
+   (Coast Notes builds ~3:30, Evening Coast Check ~6:30; the page
+   normally re-reads daily-channel.json/coastcheck.json only every
+   30 min, so a pending break polls every 45s). Coast Notes falls
+   back to the freshest in-rotation edition at 4:10 PM if today's
+   build never lands; the Evening Coast Check never airs stale
+   (ccFresh is today-only). A new severe warning, the emergency
+   slate, a rundown, or Luke's control hold still outrank a break --
+   it defers inside its window. Fired state is in-memory only: an
+   OBS refresh inside the window re-airs the break once instead of
+   losing it. */
+const LAUNCH_CAP_DATE='2026-12-14';
+const LAUNCH_CAP_BREAKS=[
+ {id:'coastnotes', scene:'scene-coastnotes', start:15*60+30, end:16*60+30,
+  file:'coastnotes.mp4',
+  ready:(mins)=>{ const info=dailyInfo.coastnotes||{};
+    return dailyFresh('coastnotes') && (info.date===LAUNCH_CAP_DATE || mins>=16*60+10); },
+  poll:()=>loadDailyChannel()},
+ {id:'ccevening', scene:'scene-ccevening', start:18*60+30, end:19*60+30,
+  file:'coastcheck-evening.mp4',
+  ready:()=>ccFresh('evening'),
+  poll:()=>loadCoastCheck()}
+];
+let launchCapActive=null, launchCapFired=new Set(), launchCapPollAt=0;
+function launchCapTick(fakeNow){
+  if(PREVIEW && !fakeNow) return false;
+  const now=fakeNow||schedChicagoNow();
+  if(now.date!==LAUNCH_CAP_DATE){ launchCapActive=null; return false; }
+  /* break on air: hold the screen (Congress/gov pre-emption, queued
+     videos and rotation all wait in the rotator below) until the
+     program's own hold runs out, then release -- cngPreemptTick
+     re-locks Congress the same tick if a floor is still live. A NEW
+     severe warning still breaks in at once, like it does on the
+     Congress lock. */
+  if(launchCapActive){
+    const el=$(launchCapActive.scene);
+    if(el && el.classList.contains('on') && Date.now()<holdUntil){
+      try{ if(severeMode && severeAlerts.length && alertBreakIn){
+        launchCapActive=null; alertAlt=true;
+        renderAlertScene(); showScene('scene-alert'); return true; } }catch(e){}
+      return true;
+    }
+    launchCapActive=null;
+    return false;
+  }
+  const br=LAUNCH_CAP_BREAKS.find(b=>now.mins>=b.start && now.mins<b.end && !launchCapFired.has(b.id));
+  if(!br) return false;
+  /* already airing (rotation reached it, or the auto-director cued
+     the file): adopt it as the break so Congress cannot stomp it */
+  const ctl=$('ctlvid');
+  const ctlAiring=!!($('scene-ctlvideo') && $('scene-ctlvideo').classList.contains('on')
+    && ctl && String(ctl.getAttribute('src')||'').indexOf(br.file)>=0);
+  if(($(br.scene) && $(br.scene).classList.contains('on')) || ctlAiring){
+    launchCapFired.add(br.id);
+    launchCapActive={id:br.id, scene:ctlAiring?'scene-ctlvideo':br.scene};
+    return Date.now()<holdUntil;
+  }
+  if(!br.ready(now.mins)){
+    if(Date.now()-launchCapPollAt>45000){ launchCapPollAt=Date.now(); try{br.poll();}catch(e){} }
+    return false; /* Congress/rotation carries on until today's edition lands */
+  }
+  /* warning card on air finishes first; break takes the next tick */
+  if($('scene-alert') && $('scene-alert').classList.contains('on') && Date.now()<holdUntil) return true;
+  /* a NEW warning (or a due alternate card while unlocked) outranks
+     the break; while locked, the lock's own warning cadence has
+     already had its say and must not defer the break forever */
+  try{ let _locked=false; try{ _locked=!!(cngLock||govLock); }catch(e){}
+    if(severeMode && severeAlerts.length && (alertBreakIn || (!_locked && !alertAlt))) return false; }catch(e){}
+  if(typeof slateOn!=='undefined' && slateOn) return false;
+  if(window.__rdActive || ctlHold) return false;
+  launchCapFired.add(br.id);
+  launchCapActive={id:br.id, scene:br.scene};
+  showScene(br.scene); /* showScene tears down any Congress/gov lock cleanly */
+  return true;
+}
+window.__launchCapTick=launchCapTick;
+window.__launchCapState=()=>({active:launchCapActive, fired:[...launchCapFired]});
+
 setInterval(()=>{
   if(PREVIEW) return; /* preview monitor: scene holds, no rotation/preempt */
   refreshRotScenes(); /* the Dec 14 gate flips at midnight with no reload */
@@ -5638,6 +5727,7 @@ setInterval(()=>{
     severeAlerts=severeAlerts.filter(f=>{ const p=(f&&f.properties)||{};
       const e=Date.parse(p.ends||p.expires||''); return !isFinite(e)||e>_now; });
     if(!severeAlerts.length){ severeMode=false; alertBreakIn=false; } }
+  if(launchCapTick()) return; /* LAUNCH-DAY CAP (Luke, Dec 14, 2026): today only, the lock breaks for Coast Notes 3:30 PM + Evening Coast Check 6:30 PM CT, then re-locks */
   if(cngLockTick()) return; /* CONGRESS LIVE-LOCK (Luke, Dec 11, 2026): a live floor keeps the channel until it ends; only a Coast warning breaks in, then straight back */
   if(cngPreemptTick()) return; /* GAVEL-IN (Luke, Dec 11, 2026): a chamber detected live pre-empts rotation at once, holds included — only a warning card already on air finishes first */
   if(govLockTick()) return; /* GOV LIVE-LOCK (Luke, Dec 11, 2026): a live White House / MS Legislature / council feed holds the channel until it ends; only a Coast warning breaks in, then straight back */
@@ -14840,6 +14930,7 @@ function openingTick(fakeDate){
   let blocked=false;
   try{ blocked=!!(cngLock||govLock||(severeMode&&severeAlerts.length)); }catch(e){}
   /* r5 priority: severe > Congress > control queue > opening */
+  try{ if(window.__launchCapState && window.__launchCapState().active) blocked=true; }catch(e){}
   if(blocked||window.__rdActive||cbCamVisible||ctlHold||slateOn||ctlPending||pnPending||schedPending) return 'queued';
   if($('scene-ctlvideo')&&$('scene-ctlvideo').classList.contains('on')&&Date.now()<holdUntil) return 'queued';
   if($('scene-intro')&&$('scene-intro').classList.contains('on')) return 'queued'; /* intro already airing in rotation */
