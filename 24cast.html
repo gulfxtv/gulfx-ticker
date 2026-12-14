@@ -1068,7 +1068,7 @@
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
      muted clip, house tag top-left, lower-third title + source credit */
-  #scene-nasa, #scene-noaa, #scene-coast, #scene-cruisin { background:linear-gradient(160deg,#0b2447,#071426); }
+  #scene-nasa, #scene-noaa, #scene-coast, #scene-cruisin, #scene-july4, #scene-mardigras26, #scene-tunnels, #scene-adventures, #scene-coastadv, #scene-mg25 { background:linear-gradient(160deg,#0b2447,#071426); }
   /* Dec 12: logo slate sits under the clip; the video fades in only
      once frames are playing, so the first seconds are the Coast
      Beacon slate — never a black rectangle. */
@@ -1086,6 +1086,22 @@
   .pdtitle { font-size:44px; font-weight:800; color:#fff; line-height:1.08; letter-spacing:.5px;
              text-shadow:0 2px 14px rgba(0,0,0,.7); }
   .pdsub { font-size:25px; color:#cfe2f7; margin-top:7px; font-weight:600; }
+
+  /* NEWS SEGMENT package (Luke, Dec 14 2026): every Luke video
+     segment airs like a news section — animated segment intro
+     slate, news lower third, segment outro slate. */
+  .newsintro,.newsoutro{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 90px;background:linear-gradient(100deg,rgba(4,18,38,.96) 55%,rgba(4,18,38,.55));opacity:0;pointer-events:none;transition:opacity .45s ease}
+  .newsintro.on,.newsoutro.on{opacity:1}
+  .newskick{font-size:26px;font-weight:800;letter-spacing:6px;color:#f5b921}
+  .newsbig{font-size:86px;font-weight:900;line-height:1.02;color:#fff;text-transform:uppercase;margin:14px 0 10px;max-width:1050px}
+  .newsbar{width:0;height:10px;background:linear-gradient(90deg,#e11d2e,#f5b921);transition:width .8s ease .15s}
+  .newsintro.on .newsbar,.newsoutro.on .newsbar{width:520px}
+  .newssub2{font-size:30px;font-weight:600;color:#cfe2f7;margin-top:16px}
+  .newsbug{position:absolute;top:26px;right:34px;z-index:5;background:#e11d2e;color:#fff;font-size:22px;font-weight:900;letter-spacing:3px;padding:9px 16px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .newsseg .pdshade{left:34px;right:auto;bottom:34px;max-width:980px;padding:20px 30px 18px 26px;background:linear-gradient(90deg,rgba(4,18,38,.94),rgba(4,18,38,.78));border-left:12px solid #e11d2e;border-bottom:5px solid #f5b921;border-radius:0 10px 10px 0;transform:translateX(-60px);opacity:0;transition:all .55s ease .1s}
+  .newsseg.newson .pdshade{transform:none;opacity:1}
+  .newsseg .pdtitle{font-size:42px;text-transform:uppercase}
+  .newsseg .pdcredit{color:#f5b921}
   .pdcredit { font-size:21px; color:#f5b921; margin-top:9px; font-weight:700; letter-spacing:2px; }
   #spbody { display:flex; flex-direction:column; align-items:center; gap:18px; }
   #spvid { height:400px; max-width:1000px; border-radius:16px; box-shadow:0 18px 60px rgba(0,0,0,.5); background:#000; }
@@ -3071,6 +3087,38 @@
           <div class="pdsub" id="cruisinsub"></div>
           <div class="pdcredit" id="cruisincredit">VIDEO: GULFX TV</div></div>
       </div>
+      <div class="scene" id="scene-tunnels"><!-- Tunnels to Towers 26: Luke's uploaded clips (Dec 14, 2026) — one clip per pass, natural sound, videos-first block; 28 unique of 30 uploaded (2 visual dupes dropped) -->
+        <div class="tag">TUNNELS TO TOWERS 26 <b>&bull; GULFX TV</b></div>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="tunnelsvid" poster="coast-beacon-logo.png" playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="tunnelstitle">—</div>
+          <div class="pdsub" id="tunnelssub"></div>
+          <div class="pdcredit" id="tunnelscredit">VIDEO: GULFX TV</div></div>
+      </div>
+      <div class="scene" id="scene-july4"><!-- July 4th 26: Luke's uploaded fireworks clips + photo (Dec 14, 2026) — one clip per pass, natural sound, after Cruisin' in the videos-first block -->
+        <div class="tag">JULY 4TH 26 <b>&bull; GULFX TV</b></div>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="july4vid" poster="coast-beacon-logo.png" playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="july4title">—</div>
+          <div class="pdsub" id="july4sub"></div>
+          <div class="pdcredit" id="july4credit">VIDEO: GULFX TV</div></div>
+      </div>
+      <div class="scene" id="scene-mardigras26"><!-- Mardi Gras 26: Luke's uploaded clips (Dec 14, 2026) — news segment, one clip per pass -->
+        <div class="tag">MARDI GRAS 26 <b>&bull; GULFX TV</b></div>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="mardigras26vid" poster="coast-beacon-logo.png" playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="mardigras26title">—</div>
+          <div class="pdsub" id="mardigras26sub"></div>
+          <div class="pdcredit" id="mardigras26credit">VIDEO: GULFX TV</div></div>
+      </div>
+      <div class="scene" id="scene-mg25"><!-- Mardi Gras 25 D'Iberville: Luke's uploaded parade clips (Dec 14, 2026) — news segment, one clip per pass, natural sound, videos-first block -->
+        <div class="tag">MARDI GRAS 25 &bull; D'IBERVILLE <b>&bull; GULFX TV</b></div>
+        <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
+        <video class="pdvid" id="mg25vid" poster="coast-beacon-logo.png" playsinline preload="auto"></video>
+        <div class="pdshade"><div class="pdtitle" id="mg25title">—</div>
+          <div class="pdsub" id="mg25sub"></div>
+          <div class="pdcredit" id="mg25credit">VIDEO: GULFX TV</div></div>
+      </div>
       <div class="scene" id="scene-traffic" data-mode="snap"><!-- fixB-traffic-html -->
         <div class="tag">TRAFFIC <b>&bull; MDOT COAST CAMERAS</b></div>
         <img id="camsnap" alt="">
@@ -4201,7 +4249,7 @@ let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertemp
 let closingsOk=false, gasOk=false, bridgesOk=false, rampsOk=false, wmaOk=false,
     jackpotsOk=false, hsscoresOk=false, helpOk=false, jobfairsOk=false, realestateOk=false,
     birthsOk=false, foodtrucksOk=false, nightlifeOk=false, airuvOk=false, roadclosuresOk=false, portOk=false;
-const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-cruisin','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-airuv','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-ramps','scene-seasons','scene-wma','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-jackpots','scene-eats','scene-foodtrucks','scene-crawfish','scene-kingcake','scene-music','scene-nightlife','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-bridges','scene-cams','scene-morningcams','scene-map','scene-tfboard','scene-mdotprojects','scene-roadclosures','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-port','scene-gpt','scene-flapboard','scene-stocks','scene-markets','scene-economy','scene-jobs','scene-jobfairs','scene-realestate','scene-gas','scene-sports','scene-hsgame','scene-hsscores','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-closings','scene-health','scene-downdetector','scene-outages','scene-church','scene-help','scene-births','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-cruisin','scene-tunnels','scene-july4','scene-mardigras26','scene-mg25','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-airuv','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-ramps','scene-seasons','scene-wma','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-jackpots','scene-eats','scene-foodtrucks','scene-crawfish','scene-kingcake','scene-music','scene-nightlife','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-bridges','scene-cams','scene-morningcams','scene-map','scene-tfboard','scene-mdotprojects','scene-roadclosures','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-port','scene-gpt','scene-flapboard','scene-stocks','scene-markets','scene-economy','scene-jobs','scene-jobfairs','scene-realestate','scene-gas','scene-sports','scene-hsgame','scene-hsscores','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-closings','scene-health','scene-downdetector','scene-outages','scene-church','scene-help','scene-births','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -5202,6 +5250,10 @@ function showScene(id, idx){
   const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
   const _cv=$('coastvid'); if(_cv && id!=='scene-coast') _cv.pause();
   const _crv=$('cruisinvid'); if(_crv && id!=='scene-cruisin') _crv.pause();
+  const _tv=$('tunnelsvid'); if(_tv && id!=='scene-tunnels') _tv.pause();
+  const _jv=$('july4vid'); if(_jv && id!=='scene-july4') _jv.pause();
+  const _mgv=$('mardigras26vid'); if(_mgv && id!=='scene-mardigras26') _mgv.pause();
+  const _mg25v=$('mg25vid'); if(_mg25v && id!=='scene-mg25') _mg25v.pause();
   const _tv=$('ntvvid'); if(_tv && id!=='scene-nasatv') _tv.pause();
   const _ctv=$('ctlvid'); if(_ctv && id!=='scene-ctlvideo') _ctv.pause();
   if(id==='scene-forecast') forecastEnter();
@@ -5294,6 +5346,10 @@ function showScene(id, idx){
   if(id==='scene-noaa') pdEnter('noaa');
   if(id==='scene-coast') pdEnter('coast');
   if(id==='scene-cruisin') pdEnter('cruisin');
+  if(id==='scene-tunnels') pdEnter('tunnels');
+  if(id==='scene-july4') pdEnter('july4');
+  if(id==='scene-mardigras26') pdEnter('mardigras26');
+  if(id==='scene-mg25') pdEnter('mg25');
   if(id==='scene-intro') introEnter();
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
@@ -5333,7 +5389,7 @@ function showScene(id, idx){
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
   else if(id==='scene-intro') holdUntil=Date.now()+introHoldMs; /* set by introEnter from the video itself */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
-  else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast' || id==='scene-cruisin') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
+  else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast' || id==='scene-cruisin' || id==='scene-july4' || id==='scene-mardigras26' || id==='scene-tunnels' || id==='scene-adventures' || id==='scene-coastadv' || id==='scene-mg25') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-nasatv') holdUntil=Date.now()+ntvHoldMs; /* 90s bounded visit — NASA TV never ends, so an unbounded lock would swallow the channel; Congress still preempts it */
   else if(id==='scene-isslive') holdUntil=Date.now()+issHoldMs; /* 90s bounded visit, same reason */
   else if(id==='scene-livegov') holdUntil=Date.now()+govHoldMs; /* status card 13s; a LIVE gov feed has no clock at all — govLock holds it until the stream ends */
@@ -5370,7 +5426,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-foodtrucks':()=>foodtrucksOk, 'scene-nightlife':()=>nightlifeOk, 'scene-airuv':()=>airuvOk,
   'scene-roadclosures':()=>roadclosuresOk, 'scene-port':()=>portOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
-  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-cruisin':()=>pdOk.cruisin, 'scene-congress':()=>congressOk(),
+  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-cruisin':()=>pdOk.cruisin, 'scene-tunnels':()=>pdOk.tunnels, 'scene-july4':()=>pdOk.july4, 'scene-mardigras26':()=>pdOk.mardigras26, 'scene-mg25':()=>pdOk.mg25, 'scene-congress':()=>congressOk(),
   'scene-nasatv':()=>lfOk() && Date.now()>ntvDeadUntil && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live&&/^https:\/\//.test(livefeedsData.nasa_tv.stream||'')), /* fixB-nasa-gate */
   'scene-isslive':()=>true, /* Earth From Space film — always airs (Luke Dec 13, ISS embed black) */
   'scene-livegov':()=>lfOk() && !!govLiveFeed(),
@@ -10723,8 +10779,90 @@ const PD_CLIPS={
   {f:'video/cruisin26-13.mp4', d:11, t:'Mustang Engine', s:'Cruisin\u2019 The Coast 26 — under the hood', c:'VIDEO: GULFX TV'},
   {f:'video/cruisin26-14.mp4', d:3, t:'Red and White Classic', s:'Cruisin\u2019 The Coast 26 — whitewalls on Main Street', c:'VIDEO: GULFX TV'},
   {f:'video/cruisin26-15.mp4', d:18, t:'Engines Row', s:'Cruisin\u2019 The Coast 26 — red SS and friends', c:'VIDEO: GULFX TV'},
-  {f:'video/cruisin26-16.mp4', d:11, t:'Cream Chevrolet', s:'Cruisin\u2019 The Coast 26 — chrome up close', c:'VIDEO: GULFX TV'}]};
-let pdOk={nasa:true, noaa:true, coast:true, cruisin:true}, pdHoldMs=40000;
+  {f:'video/cruisin26-16.mp4', d:11, t:'Cream Chevrolet', s:'Cruisin\u2019 The Coast 26 — chrome up close', c:'VIDEO: GULFX TV'}],
+ tunnels:[
+  {f:'video/tunnels26-01.mp4', d:11, t:'At the Start', s:'Tunnels to Towers 26 — runners gather at the start, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-02.mp4', d:11, t:'Gear on the Ground', s:'Tunnels to Towers 26 — turnout gear ready to go, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-03.mp4', d:11, t:'Runners on the Course', s:'Tunnels to Towers 26 — the 5K field on the move, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-04.mp4', d:12, t:'Under the Ladder', s:'Tunnels to Towers 26 — fire trucks frame the course, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-05.mp4', d:6, t:'Team in Red', s:'Tunnels to Towers 26 — race day smiles in red, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-06.mp4', d:8, t:'Honor Line', s:'Tunnels to Towers 26 — service members line the route, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-07.mp4', d:40, t:'Wall of Heroes', s:'Tunnels to Towers 26 — honoring the fallen heroes, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-08.mp4', d:7, t:'On the Move', s:'Tunnels to Towers 26 — walkers and runners together, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-09.mp4', d:8, t:'Marching the Route', s:'Tunnels to Towers 26 — marching in formation, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-10.mp4', d:19, t:'The Memorial Wall', s:'Tunnels to Towers 26 — faces on the memorial wall, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-11.mp4', d:10, t:'Firefighters Together', s:'Tunnels to Towers 26 — crews together on race day, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-12.mp4', d:9, t:'Crowd at the Start', s:'Tunnels to Towers 26 — the crowd builds before the run, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-13.mp4', d:35, t:'In Full Gear', s:'Tunnels to Towers 26 — firefighters running in gear, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-14.mp4', d:11, t:'At the 5K Tent', s:'Tunnels to Towers 26 — race day at the 5K tent, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-15.mp4', d:24, t:'Registration Table', s:'Tunnels to Towers 26 — signing up to run, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-16.mp4', d:17, t:'Bikes and Ladders', s:'Tunnels to Towers 26 — motorcycles and ladder trucks, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-17.mp4', d:3, t:'Ladder in the Sky', s:'Tunnels to Towers 26 — the flag flies from the ladder, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-18.mp4', d:6, t:'Firefighter in the Crowd', s:'Tunnels to Towers 26 — in the middle of the crowd, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-19.mp4', d:11, t:'Gathering Before the Run', s:'Tunnels to Towers 26 — friends and families gather, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-20.mp4', d:8, t:'Flag Flying High', s:'Tunnels to Towers 26 — Old Glory over race day, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-21.mp4', d:7, t:'Checking In', s:'Tunnels to Towers 26 — checking in for the 5K, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-22.mp4', d:11, t:'Flag over the Truck', s:'Tunnels to Towers 26 — the flag over the fire truck, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-23.mp4', d:9, t:'At the Tables', s:'Tunnels to Towers 26 — race day tables busy, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-24.mp4', d:9, t:'Signing In', s:'Tunnels to Towers 26 — names on the list, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-25.mp4', d:7, t:'Race Day Check-In', s:'Tunnels to Towers 26 — getting ready to run, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-26.mp4', d:23, t:'PFD Fire Rescue', s:'Tunnels to Towers 26 — fire rescue on the course, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-27.mp4', d:18, t:'Under the Tents', s:'Tunnels to Towers 26 — tents up, crowd out, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/tunnels26-28.mp4', d:9, t:'Race Day Crowd', s:'Tunnels to Towers 26 — the Coast shows up, shot by GulfX TV', c:'VIDEO: GULFX TV'}],
+ july4:[
+  {f:'video/july4-26-00.mp4', d:8, t:'Fireworks over the Water', s:'July 4th 26 — red bursts reflecting off the Coast, shot by GulfX TV', c:'PHOTO: GULFX TV'},
+  {f:'video/july4-26-01.mp4', d:101, t:'The Full Show', s:'July 4th 26 — the whole fireworks show over the water', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-02.mp4', d:6, t:'Quick Burst', s:'July 4th 26 — a fast pop of color', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-03.mp4', d:23, t:'Red, White and Boom', s:'July 4th 26 — shells over the harbor', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-04.mp4', d:10, t:'Sky Lights Up', s:'July 4th 26 — fireworks over the Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-05.mp4', d:101, t:'Finale Run', s:'July 4th 26 — the long finale over the water', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-06.mp4', d:32, t:'Harbor Fireworks', s:'July 4th 26 — reflections on the water', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-07.mp4', d:25, t:'Coast Celebration', s:'July 4th 26 — the Coast lights up', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-08.mp4', d:29, t:'Night Sky Show', s:'July 4th 26 — burst after burst', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-09.mp4', d:26, t:'Over the Water', s:'July 4th 26 — fireworks and reflections', c:'VIDEO: GULFX TV'},
+  {f:'video/july4-26-10.mp4', d:25, t:'Last Shells', s:'July 4th 26 — closing bursts over the Coast', c:'VIDEO: GULFX TV'}] ,
+ mardigras26:[
+  {f:'video/mardigras26-01.mp4', d:21, t:'Parade Route', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-02.mp4', d:38, t:'Throws in the Air', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-03.mp4', d:13, t:'Krewe Rolling By', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-04.mp4', d:4, t:'Quick Look', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-05.mp4', d:27, t:'Bands and Beads', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-06.mp4', d:22, t:'Street Celebration', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-07.mp4', d:22, t:'Floats on Parade', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-08.mp4', d:13, t:'Crowd on the Route', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-09.mp4', d:18, t:'Mardi Gras Energy', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras26-10.mp4', d:12, t:'Closing Roll', s:'Mardi Gras 26 — shot by GulfX TV on the Mississippi Gulf Coast', c:'VIDEO: GULFX TV'} ]},
+ mg25:[
+  {f:'video/mardigras25-diberville-01.mp4', d:21, t:'Marine Corps Float Rolls', s:'Mardi Gras 25 \u2014 D\u2019Iberville: the crowd reaches for throws, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-02.mp4', d:12, t:'Purple, Green and Gold', s:'Mardi Gras 25 \u2014 D\u2019Iberville: a classic Mardi Gras float rolls by, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-03.mp4', d:25, t:'Hands Up for Throws', s:'Mardi Gras 25 \u2014 D\u2019Iberville: the route is lined and ready, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-04.mp4', d:24, t:'Crowd Lines the Route', s:'Mardi Gras 25 \u2014 D\u2019Iberville: families out for parade day, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-05.mp4', d:13, t:'Shark Float Steals the Show', s:'Mardi Gras 25 \u2014 D\u2019Iberville: an inflatable shark rides the parade, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-06.mp4', d:27, t:'Pirate Ship Sails the Route', s:'Mardi Gras 25 \u2014 D\u2019Iberville: the crew tosses throws to the crowd, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-07.mp4', d:9, t:'Fringe and Beats', s:'Mardi Gras 25 \u2014 D\u2019Iberville: purple, green and gold fringe, music up, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-08.mp4', d:25, t:'Double-Decker Party Float', s:'Mardi Gras 25 \u2014 D\u2019Iberville: keeping the good times rolling, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-09.mp4', d:25, t:'Throws from the Truck', s:'Mardi Gras 25 \u2014 D\u2019Iberville: flags flying, beads in the air, shot by GulfX TV', c:'VIDEO: GULFX TV'},
+  {f:'video/mardigras25-diberville-10.mp4', d:15, t:'Mask Float in Full Color', s:'Mardi Gras 25 \u2014 D\u2019Iberville: feathers and color down the route, shot by GulfX TV', c:'VIDEO: GULFX TV'}]};
+let pdOk={nasa:true, noaa:true, coast:true, cruisin:true, tunnels:true, july4:true, mardigras26:true, mg25:true}, pdHoldMs=40000;
+
+const PD_NEWS={coast:'Coast Moments',cruisin:"Cruisin' The Coast 26",tunnels:'Tunnels to Towers 26',july4:'July 4th 26',adventures:'Coast Adventures',coastadv:'Coast Adventures',mardigras26:'Mardi Gras 26',newyear:'New Year 26',mg25:"Mardi Gras 25 D'Iberville"};
+function pdNews(k,c){
+  const seg=PD_NEWS[k]||((k!=='nasa'&&k!=='noaa')?((c.s||'').split(' — ')[0]||c.t):null); const sc=$('scene-'+k); if(!sc) return;
+  sc.querySelectorAll('.newsintro,.newsoutro,.newsbug').forEach(e=>e.remove());
+  sc.classList.remove('newsseg','newson');
+  if(!seg) return;
+  sc.classList.add('newsseg');
+  const mk=(cls,kick,big,sub)=>{const d=document.createElement('div');d.className=cls;d.innerHTML='<div class="newskick">'+kick+'</div><div class="newsbig">'+big+'</div><div class="newsbar"></div><div class="newssub2">'+sub+'</div>';sc.appendChild(d);return d;};
+  const intro=mk('newsintro','COAST BEACON NEWS',seg,c.t+' &bull; GulfX TV');
+  const outro=mk('newsoutro','COAST BEACON NEWS',seg,'More Coast coverage coming up &bull; GulfX TV');
+  const bug=document.createElement('div');bug.className='newsbug';bug.textContent='COAST BEACON NEWS';sc.appendChild(bug);
+  requestAnimationFrame(()=>intro.classList.add('on'));
+  setTimeout(()=>{intro.classList.remove('on');sc.classList.add('newson');},2600);
+  const v=$(k+'vid');
+  const showOutro=()=>{outro.classList.add('on');sc.classList.remove('newson');};
+  v.ontimeupdate=()=>{ if(v.duration && v.duration-v.currentTime<2.6) showOutro(); };
+  return showOutro;
+}
 function pdEnter(k){
   const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v||!clips.length) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
@@ -10732,16 +10870,17 @@ function pdEnter(k){
   try{ localStorage.setItem('cc24_'+k+'_idx', String(i+1)); }catch(e){}
   const c=clips[i];
   $(k+'title').textContent=c.t; $(k+'sub').textContent=c.s; $(k+'credit').textContent=c.c;
-  pdHoldMs=c.d*1000+600;
+  const _outro=pdNews(k,c);
+  pdHoldMs=c.d*1000+((k!=='nasa'&&k!=='noaa')?3200:600);
   const bail=()=>{ holdUntil=Date.now(); }; /* broken/slow clip: leave this visit, retry next rotation — one Pages hiccup must not ban the scene until OBS reloads */
   v.onerror=bail;
   v.classList.remove('playing'); /* slate shows until frames play */
   v.onplaying=()=>v.classList.add('playing');
   if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
   try{ v.currentTime=0; }catch(e){}
-  v.muted=(k!=='coast' && k!=='cruisin'); if(k==='coast' || k==='cruisin') v.volume=1; /* final audit: coast clips measure ~-19.5 LUFS, quietest thing on channel */
-  v.onended=()=>{ holdUntil=Math.min(holdUntil, Date.now()+900); };
-  const pr=v.play(); if(pr) pr.catch(()=>{ if((k==='coast' || k==='cruisin') && !v.muted){ v.muted=true; const p2=v.play(); if(p2) p2.catch(()=>{}); } });
+  v.muted=(k==='nasa'||k==='noaa'); if(!v.muted) v.volume=1; if(k==='coast' || k==='cruisin' || k==='july4') v.volume=1; /* final audit: coast clips measure ~-19.5 LUFS, quietest thing on channel */
+  v.onended=()=>{ if(_outro)_outro(); holdUntil=Math.min(holdUntil, Date.now()+((k!=='nasa'&&k!=='noaa')?2600:900)); };
+  const pr=v.play(); if(pr) pr.catch(()=>{ if(k!=='nasa'&&k!=='noaa' && !v.muted){ v.muted=true; const p2=v.play(); if(p2) p2.catch(()=>{}); } });
   /* stall guard: still at frame zero 12s in means the file never came
      (12, not 7 — a cold GitHub Pages fetch through a slow link can
      legitimately take a few seconds to first frame) */
@@ -10755,7 +10894,7 @@ function pdEnter(k){
 /* prime both players at page load with the clip their cursor is on, so
    the first visit in the rotation starts on a warm cache, not a cold
    fetch (verified need: cold live loads can take >5s to first frame) */
-(function(){ ['nasa','noaa','coast','cruisin'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
+(function(){ ['nasa','noaa','coast','cruisin','tunnels','july4','mardigras26','mg25'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
   i=((i%clips.length)+clips.length)%clips.length; v.src=clips[i].f; v.load(); }); })();
 /* =====================================================================
