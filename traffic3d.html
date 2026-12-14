@@ -63,7 +63,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <div id="storm-status" style="font-size:11px;color:#9dbbd6;margin-top:6px">Storm tracks: loading NWS/NHC…</div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
-<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: IEM NEXRAD (Iowa State Mesonet). Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
+<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
 </div>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
@@ -180,8 +180,13 @@ function popup(lngLat,html){new maplibregl.Popup({offset:14}).setLngLat(lngLat).
 map.on("load",async()=>{
  map.addSource("sat",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Esri World Imagery (Maxar)"});
  map.addLayer({id:"satellite",type:"raster",source:"sat",layout:{visibility:"none"},paint:{"raster-opacity":.96,"raster-fade-duration":200}},"roads-casing");
- map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:256,minzoom:0,maxzoom:14,attribution:"IEM NEXRAD"});
- map.addLayer({id:"radar",type:"raster",source:"radar",layout:{visibility:"none"},paint:{"raster-opacity":.62,"raster-fade-duration":200}},"road-names");
+ /* Smoothed radar (Luke Dec 14): RainViewer smooth=1 tiles (TV-style blended
+    cells, no hard pixel blocks) via loadRadar(); source capped maxzoom 7 +
+    tileSize 512 so MapLibre overzoom-scales smoothly and never requests the
+    "Zoom Level Not Supported" placeholder tiles past z7. IEM NEXRAD fallback
+    in loadRadar() if the RainViewer index fetch fails. */
+ map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:512,minzoom:0,maxzoom:7,attribution:"RainViewer / IEM NEXRAD"});
+ map.addLayer({id:"radar",type:"raster",source:"radar",layout:{visibility:"none"},paint:{"raster-opacity":.62,"raster-resampling":"linear","raster-fade-duration":300}},"road-names");
  loadRadar(); setInterval(loadRadar,5*60*1000);
  map.addSource("saved",{type:"geojson",data:savedFC()});
  map.addLayer({id:"saved-places",type:"circle",source:"saved",paint:{"circle-radius":10,"circle-color":"#dcb96f","circle-stroke-color":"#10263c","circle-stroke-width":2}});
@@ -413,10 +418,17 @@ document.querySelectorAll("#cities button").forEach(b=>b.onclick=()=>{const c=CI
  if(c[0].includes("Statewide"))map.flyTo({center:[c[2],c[1]],zoom:6.4,pitch:35,bearing:0,duration:2200});
  else map.flyTo({center:[c[2],c[1]],zoom:13,pitch:62,duration:2000});});
 // --- satellite / radar / saved places (Luke Dec 14) ---
-function loadRadar(){/* IEM NEXRAD primary: real tiles to z14, overzoom beyond; 5-min cache-bust refresh */
- const src=map.getSource("radar");const ts=Math.floor(Date.now()/300000);
- if(src&&src.setTiles)src.setTiles(["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png?_ts="+ts]);
- const b=document.getElementById("t-radar");if(b)b.title="IEM NEXRAD radar, updated "+new Date().toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";}
+async function loadRadar(){/* RainViewer smoothed radar (smooth=1, scheme 2); IEM NEXRAD fallback; refresh 5 min */
+ const src=map.getSource("radar");if(!src||!src.setTiles)return;
+ const b=document.getElementById("t-radar");
+ try{const r=await fetch("https://api.rainviewer.com/public/weather-maps.json",{cache:"no-store"});
+  const j=await r.json();const past=j&&j.radar&&j.radar.past;const last=past&&past[past.length-1];
+  if(!last)throw new Error("no frames");
+  src.setTiles([j.host+last.path+"/512/{z}/{x}/{y}/2/1_1.png"]);
+  if(b)b.title="Smoothed radar (RainViewer) "+new Date(last.time*1000).toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";
+ }catch(e){const ts=Math.floor(Date.now()/300000);
+  src.setTiles(["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png?_ts="+ts]);
+  if(b)b.title="IEM NEXRAD radar (fallback), updated "+new Date().toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";}}
 function savedPlaces(){try{return JSON.parse(localStorage.getItem("coast-traffic-saved-places")||"[]")}catch(e){return[]}}
 function savedFC(){return{type:"FeatureCollection",features:savedPlaces().map(pl=>({type:"Feature",properties:{name:pl.name},geometry:{type:"Point",coordinates:[pl.lon,pl.lat]}}))}}
 function renderPlaces(){const el=document.getElementById("places");const list=savedPlaces();
