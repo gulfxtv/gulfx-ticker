@@ -1,0 +1,82 @@
+{
+ "source": "OpenStreetMap contributors via Overpass API (amenity=charging_station) \u2014 directory only, not live availability",
+ "updated": "2026-12-14T10:05:48.554748+00:00",
+ "status": "ok",
+ "note": "Mapped public charging stations in the six Coast counties. Availability and pricing are not in this feed \u2014 check the operator's app before you go.",
+ "stations": [
+  {
+   "name": "Tesla Supercharger",
+   "operator": "Tesla",
+   "city": "D'Iberville",
+   "street": "Sangani Boulevard",
+   "capacity": 12,
+   "sockets": {
+    "nacs": 12
+   },
+   "lat": 30.45907,
+   "lon": -88.89329,
+   "fee": "yes",
+   "access": "yes"
+  },
+  {
+   "name": "Tesla Supercharger",
+   "operator": "Tesla, Inc.",
+   "city": "Pass Christian",
+   "street": "Firetower Road",
+   "capacity": 24,
+   "sockets": {
+    "nacs": 24,
+    "type1_combo": 24
+   },
+   "lat": 30.40495,
+   "lon": -89.25021,
+   "fee": "yes",
+   "access": "yes"
+  },
+  {
+   "name": "EVgo",
+   "operator": "EVgo",
+   "city": "",
+   "street": "",
+   "capacity": 4,
+   "sockets": {
+    "type1_combo": 4
+   },
+   "lat": 30.4381595,
+   "lon": -88.528308,
+   "fee": null,
+   "access": null
+  },
+  {
+   "name": "Electrify America",
+   "operator": "Electrify America",
+   "city": "",
+   "street": "",
+   "capacity": 6,
+   "sockets": {
+    "chademo": 1,
+    "type1_combo": 6
+   },
+   "lat": 30.4304141,
+   "lon": -89.0976459,
+   "fee": null,
+   "access": null
+  },
+  {
+   "name": "VIALYNK",
+   "operator": "VIALYNK",
+   "city": "",
+   "street": "",
+   "capacity": 2,
+   "sockets": {},
+   "lat": 30.5433971,
+   "lon": -89.646956,
+   "fee": null,
+   "access": null
+  }
+ ],
+ "by_city": {
+  "D'Iberville": 1,
+  "Pass Christian": 1
+ }
+}

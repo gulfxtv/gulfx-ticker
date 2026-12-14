@@ -1,0 +1,114 @@
+{
+ "generated": "2026-12-14T04:01:00-06:00",
+ "source": "MDOT incidents (traffic-data.json) \u00b7 city-published notices (cityalerts.json) \u00b7 parade closures as published (mardigras.json)",
+ "note": "Closures exactly as published by each source. No machine-readable parade/road-closure permit list is published by Coast cities that we have found, so permit status is not claimed.",
+ "sources": {
+  "mdot": {
+   "file": "traffic-data.json",
+   "updated": "2026-12-14T09:53:46.041872+00:00",
+   "rows": 2
+  },
+  "city": {
+   "file": "cityalerts.json",
+   "updated": "2026-12-14",
+   "rows": 4
+  },
+  "parade": {
+   "file": "mardigras.json",
+   "rows": 6,
+   "note": "6 of 17 upcoming parades publish closures"
+  }
+ },
+ "closures": [
+  {
+   "kind": "mdot",
+   "label": "MDOT \u2014 ROAD CLOSED",
+   "title": "US 90 between MS 604 and Camp Rd",
+   "detail": "Road closed   Westbound \u00b7 The US 90 drawbridge over the Pearl River will be closed for emergency repairs. Detour signage will be in place to direct motorists. Motorists should use an alternate route.",
+   "until": "12/29/28 04:00 PM"
+  },
+  {
+   "kind": "mdot",
+   "label": "MDOT \u2014 LANE CLOSED",
+   "title": "I-10 between MS 605 / Lorraine Cowan Rd EX 38 and US 49 N / Hattiesburg EX 34B",
+   "detail": "Right lane closed   Westbound \u00b7 Road Work - Other",
+   "until": "12/18/26 04:30 PM"
+  },
+  {
+   "kind": "city",
+   "label": "CITY NOTICE \u2014 GULFPORT",
+   "title": "Scheduled Road Closure - Texas Avenue 12/10/2026",
+   "detail": "Scheduled Road Closure - Texas Avenue 12/10/2026",
+   "date": "2026-12-10"
+  },
+  {
+   "kind": "city",
+   "label": "CITY NOTICE \u2014 GULFPORT",
+   "title": "Rescheduled Lane Closure - Pass Road 12/09/2026",
+   "detail": "Rescheduled Lane Closure - Pass Road 12/09/2026",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "city",
+   "label": "CITY NOTICE \u2014 GULFPORT",
+   "title": "Scheduled Road Closure - Beach Drive 12/04/2026",
+   "detail": "Scheduled Road Closure - Beach Drive 12/04/2026",
+   "date": "2026-12-04"
+  },
+  {
+   "kind": "city",
+   "label": "CITY NOTICE \u2014 GULFPORT",
+   "title": "Scheduled Lane Closure - Pass Road 12/04/2026",
+   "detail": "Scheduled Lane Closure - Pass Road 12/04/2026",
+   "date": "2026-12-04"
+  },
+  {
+   "kind": "parade",
+   "label": "PARADE CLOSURES",
+   "title": "Ocean Springs Elks & Krewe Unique Parade \u2014 Ocean Springs",
+   "detail": "Route roads close & are barricaded ~1 hr before roll time; side streets along the route barricaded; no parking on Government St, Washington Ave & Porter Ave; Front Beach one-way westbound during staging (City of Ocean Springs / Chamber announcement)",
+   "date": "2027-01-23",
+   "time": null
+  },
+  {
+   "kind": "parade",
+   "label": "PARADE CLOSURES",
+   "title": "Ocean Springs Carnival Association Night Parade \u2014 Ocean Springs",
+   "detail": "Route roads close & are barricaded ~1 hr before roll time; side streets along the route barricaded; no parking on Government St, Washington Ave & Porter Ave; Front Beach one-way westbound during staging (City of Ocean Springs / Chamber announcement)",
+   "date": "2027-02-05",
+   "time": null
+  },
+  {
+   "kind": "parade",
+   "label": "PARADE CLOSURES",
+   "title": "Second Liners Mardi Gras Club Parade \u2014 Biloxi",
+   "detail": "Howard Ave at Bellman St closes for staging; the rest of the route closes before roll time (City of Biloxi traffic plan)",
+   "date": "2027-02-06",
+   "time": null
+  },
+  {
+   "kind": "parade",
+   "label": "PARADE CLOSURES",
+   "title": "Jackson County Carnival Association Parade \u2014 Pascagoula",
+   "detail": "Route roads close 1 hr before the noon roll; detours in place (City of Pascagoula)",
+   "date": "2027-02-06",
+   "time": "12:00 PM"
+  },
+  {
+   "kind": "parade",
+   "label": "PARADE CLOSURES",
+   "title": "Krewe of Neptune Night Parade \u2014 Biloxi",
+   "detail": "Route closes before roll time; eastbound Beach Blvd reduced to one lane for float return (City of Biloxi traffic plan)",
+   "date": "2027-02-06",
+   "time": null
+  },
+  {
+   "kind": "parade",
+   "label": "PARADE CLOSURES",
+   "title": "GCCA Mardi Gras Day Parade \u2014 Biloxi",
+   "detail": "Route closes at midday on Fat Tuesday; eastbound Beach Blvd reduced to one lane for float return (City of Biloxi traffic plan)",
+   "date": "2027-02-09",
+   "time": null
+  }
+ ]
+}

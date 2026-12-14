@@ -2729,6 +2729,38 @@
   #scene-port .ptport p{font-size:19px;line-height:1.3;color:#c7d8ee;margin:0}
   #scene-port #ptfoot{font-size:19px;color:#8fb8e8;line-height:1.35}
   #scene-port.play .ptcard,#scene-port.play .ptcol,#scene-port.play .ptport{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*110ms)}
+  /* add-all fit fixes Dec 14 (verified overflow at live data) */
+  #scene-bridges #brwrap{padding:104px 56px 24px;gap:10px}
+  #scene-bridges #brsum{font-size:28px}
+  #scene-bridges .brcard{padding:11px 18px}
+  #scene-bridges .brname{font-size:24px}
+  #scene-bridges .brwhere{font-size:19px;margin:1px 0 5px}
+  #scene-bridges .brstat{font-size:21px}
+  #scene-bridges .brdetail{font-size:18px;line-height:1.25;margin-top:4px}
+  #scene-bridges #brferry{font-size:24px;padding:11px 24px}
+  #scene-bridges #brfoot{font-size:18px}
+  #scene-port #ptwrap{padding:104px 56px 22px;gap:10px}
+  #scene-port .ptcard{padding:13px 22px}
+  #scene-port .ptbig{font-size:35px}
+  #scene-port .ptsub{font-size:21px}
+  #scene-port .ptcol{padding:12px 20px;gap:7px;overflow:hidden}
+  #scene-port .ptrow{padding-top:7px}
+  #scene-port .ptrow .d{min-width:158px;font-size:22px}
+  #scene-port .ptrow .m{font-size:20px;line-height:1.25}
+  #scene-port .ptport{padding:9px 15px}
+  #scene-port .ptport p{font-size:17px}
+  #scene-port #ptfoot{font-size:17px}
+  #scene-hsscores .bbrow{padding:10px 24px}
+  #scene-hsscores .hsteams{font-size:28px}
+  #scene-hsscores .hsscore{font-size:33px}
+  #scene-help .bbrow{padding:11px 24px}
+  #scene-help .bbmeta{font-size:22px;line-height:1.25}
+  #scene-roadclosures #rcwrap{padding:104px 56px 24px;gap:11px}
+  #scene-roadclosures .rcrow{padding:11px 24px}
+  #scene-roadclosures .rctitle{font-size:30px}
+  #scene-roadclosures .rcmeta{font-size:21px}
+  #scene-jobs .jobrow{padding:7px 24px}
+  #jobhead{margin-bottom:12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="maplibre-gl.css?v=20261213a" rel="stylesheet">
@@ -12138,7 +12170,7 @@ loadJackpots(); setInterval(loadJackpots,1800000);
 async function loadHsScores(){
   try{
     const j=await (await fetch('hsscores.json?t='+Date.now())).json();
-    const gs=(j.games||[]).filter(g=>dateAgeDays(g.date)<=10).slice(0,7);
+    const gs=(j.games||[]).filter(g=>dateAgeDays(g.date)<=10).slice(0,6);
     hsscoresOk=gs.length>0 && dateAgeDays(j.updated)<=7;
     if(!hsscoresOk) return;
     $('hsrows').innerHTML=gs.map((g,i)=>{
@@ -12343,9 +12375,9 @@ async function loadPort(){
     const row=(d,main,sub)=>`<div class="ptrow"><div class="d">${bdDay(d)}<span>${bdAway(d)}</span></div><div class="m"><b>${escW(main)}</b>${sub?'<br>'+escW(sub):''}</div></div>`;
     $('ptcols').innerHTML=
       `<div class="ptcol" style="--i:2"><h3>DEPARTURES — MOBILE</h3>`+
-      deps.slice(0,4).map(s=>row(s.departure,s.ship+' — '+(s.itinerary||''),s.ports||'')).join('')+`</div>`+
+      deps.slice(0,3).map(s=>row(s.departure,s.ship+' — '+(s.itinerary||''),s.ports||'')).join('')+`</div>`+
       `<div class="ptcol" style="--i:3"><h3>ARRIVALS BACK IN MOBILE</h3>`+
-      arrs.slice(0,4).map(s=>row(s.arrival,s.ship+' returns','from '+(s.itinerary||''))).join('')+`</div>`;
+      arrs.slice(0,3).map(s=>row(s.arrival,s.ship+' returns','from '+(s.itinerary||''))).join('')+`</div>`;
     $('ptports').innerHTML=(j.ports||[]).slice(0,3).map((p,i)=>
       `<div class="ptport" style="--i:${i+4}"><h4>${escW(p.name)}</h4><p>${escW(p.fact)}</p></div>`).join('');
     $('ptfoot').textContent=(j.note||'')+' '+(j.cargo_note||'');

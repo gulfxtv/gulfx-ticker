@@ -1,0 +1,92 @@
+{
+ "source": "MDOT traffic alerts (mdottraffic.com)",
+ "updated": "2026-12-14T10:02:55.868334+00:00",
+ "feed_updated": "2026-12-14T10:02:55.868334+00:00",
+ "status": "ok",
+ "note": "Status is MDOT alert presence only: 'no MDOT closure alert' means MDOT has posted no closure/restriction for that crossing. Live drawbridge openings are not published in this feed.",
+ "crossings": [
+  {
+   "name": "US 90 Pearl River Drawbridge",
+   "where": "Pearl River, LA line",
+   "status": "alert",
+   "alert": {
+    "title": "US 90 between MS 604 and Camp Rd",
+    "impact": "Closed",
+    "lanes": "Road closed \u00a0 Westbound",
+    "end": "12/29/28 04:00 PM",
+    "detail": "The US 90 drawbridge over the Pearl River will be closed for emergency repairs. Detour signage will be in place to direct motorists. Motorists should use an alternate route."
+   }
+  },
+  {
+   "name": "I-10 Pearl River Bridge",
+   "where": "Pearl River, LA line",
+   "status": "no-alert",
+   "alert": null
+  },
+  {
+   "name": "US 98 Pearl River Bridge",
+   "where": "Pearl River County",
+   "status": "alert",
+   "alert": {
+    "title": "US 98 at Pearl River Bridge",
+    "impact": "High",
+    "lanes": "Expect delays \u00a0 Both Directions",
+    "end": "01/04/27 10:00 AM",
+    "detail": "Westbound traffic will be placed on the newly constructed Eastbound bridge in a head-to-head configuration until the Westbound bridge replacement project is complete. No wide loads over 10 feet."
+   }
+  },
+  {
+   "name": "Bay St. Louis Bridge (US 90)",
+   "where": "Bay St. Louis\u2013Pass Christian",
+   "status": "no-alert",
+   "alert": null
+  },
+  {
+   "name": "Biloxi Bay Bridge (US 90)",
+   "where": "Biloxi\u2013Ocean Springs",
+   "status": "no-alert",
+   "alert": null
+  },
+  {
+   "name": "I-110 / Back Bay Bridge",
+   "where": "Biloxi\u2013D'Iberville",
+   "status": "no-alert",
+   "alert": null
+  },
+  {
+   "name": "Popp's Ferry Bridge",
+   "where": "Biloxi",
+   "status": "no-alert",
+   "alert": null
+  },
+  {
+   "name": "I-10 Pascagoula River Bridge",
+   "where": "Pascagoula",
+   "status": "no-alert",
+   "alert": null
+  },
+  {
+   "name": "US 90 Pascagoula Bridge",
+   "where": "Pascagoula\u2013Gautier",
+   "status": "no-alert",
+   "alert": null
+  }
+ ],
+ "alerts": [
+  {
+   "title": "US 90 between MS 604 and Camp Rd",
+   "impact": "Closed",
+   "lanes": "Road closed \u00a0 Westbound",
+   "end": "12/29/28 04:00 PM",
+   "detail": "The US 90 drawbridge over the Pearl River will be closed for emergency repairs. Detour signage will be in place to direct motorists. Motorists should use an alternate route."
+  },
+  {
+   "title": "US 98 at Pearl River Bridge",
+   "impact": "High",
+   "lanes": "Expect delays \u00a0 Both Directions",
+   "end": "01/04/27 10:00 AM",
+   "detail": "Westbound traffic will be placed on the newly constructed Eastbound bridge in a head-to-head configuration until the Westbound bridge replacement project is complete. No wide loads over 10 feet."
+  }
+ ],
+ "alert_count": 2
+}

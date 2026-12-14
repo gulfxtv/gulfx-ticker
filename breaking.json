@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T09:46:15.729370+00:00",
+ "updated": "2026-12-14T10:24:17.972423+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,72 +30,62 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 5 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Mississippi Gulf Coast Ballet Theatre performs \u2018The Nutcracker\u2019 at Biloxi\u2019s Saenger Theatre",
+   "title": "Man indicted on murder charge after boy dies 5 years following shooting",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-14T04:20:14+00:00",
-   "summary": "Sunday\u2019s show was the company\u2019s last of the season and its first at the theater in nine years",
-   "url": "https://www.wlox.com/2026/12/14/mississippi-gulf-coast-ballet-theatre-performs-nutcracker-biloxis-saenger-theatre/",
+   "published": "2026-12-14T09:57:19+00:00",
+   "summary": "A man faces a murder charge after Marcellus Whitehead, 13, died from injuries suffered in a 2021 Cincinnati shooting, police said.",
+   "url": "https://www.wlox.com/2026/12/14/man-indicted-murder-charge-after-boy-dies-5-years-following-shooting/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Hawley moves to ban U.S. AI tech exports and diversions to China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T10:01:14+00:00",
+   "summary": "Senator Josh Hawley is introducing the No AI Chips to China Act on Monday to prevent the export or diversion of AI technology.",
+   "url": "https://www.cbsnews.com/news/artificial-intelligence-china-ai-chips-technology-exports-diversion-new-bill/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Jackson County Holiday Fest partners with Santa Wears a Badge to collect gifts for children",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T04:17:59+00:00",
-   "summary": "The 3rd annual Holiday Fest brought community members and arts-and-crafts vendors together for a weekend event at the Jackson County Fairgrounds. The event partnered with the Santa Wears a Badge program, which the Jackson County Sheriff\u2019s Office coordinates.",
-   "url": "https://www.wlox.com/2026/12/14/jackson-county-holiday-fest-partners-with-santa-wears-badge-collect-gifts-children/",
+   "title": "Medicaid fraying under Trump's work rules: \"This is ridiculous\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T10:00:07+00:00",
+   "summary": "Millions of Americans have turned to Medicaid after life-altering medical diagnoses or job loss. But work rules included in President Trump's signature tax-and-domestic-policy law are starting to have an impact.",
+   "url": "https://www.cbsnews.com/news/medicaid-coverage-trump-work-rules/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "North Gulfport community land conservancy holds first hat show fundraiser honoring founder",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T04:17:52+00:00",
-   "summary": "The event honored founder Rose Johnson and more than 22 years of work since she started the organization. Guests also celebrated the group\u2019s environmental outreach and advocacy in North Gulfport, along with progress on its education center. President Howard Page said a hat fundra",
-   "url": "https://www.wlox.com/2026/12/14/north-gulfport-community-land-conservancy-holds-first-hat-show-fundraiser-honoring-founder/",
+   "title": "Meat grown from animal cells is showing up on menus. What is it?",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-14T10:00:00+00:00",
+   "summary": "Cultivated meat \u2014 which is grown in the lab with no live animals \u2014 is entering some restaurants for consumption but also being met with questions and in some cases opposition.",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-6071930/chicken-lab-meat-cultivated-cells",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "James Patterson gives Manhattan University a record $50M gift, boosting scholarships and more",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T04:00:47+00:00",
-   "summary": "By HILLEL ITALIE NEW YORK (AP) \u2014 James Patterson, mega-selling novelist and Manhattan University alumnus, is sharing his success with his alma mater. The author is donating $50 million, the school announced. \u201cHis gift reaches every part of this University, from scholarships to ou",
-   "url": "https://www.wxxv25.com/james-patterson-gives-manhattan-university-a-record-50m-gift-boosting-scholarships-and-more/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Project Search interns gaining experience at Singing River Health System",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T04:00:29+00:00",
-   "summary": "Singing River Health System is sharing their Project Search interns are adding lifesaving skills to their healthcare experience. They participated in a heart-saver class, learning how to recognize and respond to a medical emergency, and how to perform CPR. Through Project Search,",
-   "url": "https://www.wxxv25.com/project-search-interns-gaining-experience-at-singing-river-health-system/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "NEWSBRIEF: TRUMP G20 AT DORAL, CONGRESS' UNFINISHED BUSINESS, TRUMP'S LISA COOK 'HEARING'",
+   "title": "Morning News Brief",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-14T09:02:32+00:00",
    "summary": "Trump hosts G20 leaders in Florida, How will Republicans use the last week on the legislative calendar, White House holds an unusual \"hearing\" to weigh charges against a sitting Fed governor.",
-   "url": "https://www.npr.org/2026/12/14/nx-s1-6071913/newsbrief-trump-g20-at-doral-congress-unfinished-business-trumps-lisa-cook-hearing",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-6071913/morning-news-brief",
    "breaking": false,
    "marked": false
   },
@@ -120,11 +110,11 @@
    "marked": false
   },
   {
-   "title": "Earthquake in China kills at least 61 as rescuers search in freezing temperatures",
+   "title": "Earthquake in China kills at least 62 as rescuers search in freezing temperatures",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-14T06:46:24+00:00",
-   "summary": "A strong earthquake struck northwestern China early Monday, killing at least 61 people, according to state media. Rescuers searched for people trapped in the rubble in freezing temperatures.",
+   "summary": "A strong earthquake struck northwestern China early Monday, killing at least 62 people, according to state media. Rescuers searched for people trapped in the rubble in freezing temperatures.",
    "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china",
    "breaking": false,
    "marked": false
