@@ -4405,7 +4405,7 @@ function pulseDetail(detail,title,lanes){
   return out.join(' ');
 }
 let breakingData=null, breakingCrawlItems=[];
-const BK_MAX_AGE=3*3600000, BK_PAGE_MS=7000;
+const BK_MAX_AGE=3*3600000, BK_PAGE_MS=14000;
 function freshBreaking(){
   if(!breakingData || !Array.isArray(breakingData.items)) return [];
   const now=Date.now();
@@ -4684,7 +4684,7 @@ function breakingEnter(){
   bkPage=0;
   renderBreakingPage();
   /* hold the scene for one full pass through its pages */
-  holdUntil=Date.now()+Math.max(13000, items.length*BK_PAGE_MS+1500);
+  holdUntil=Date.now()+Math.max(25000, items.length*BK_PAGE_MS+1500);
   if(items.length>1){
     bkTimer=setInterval(()=>{
       if(!$('scene-breaking').classList.contains('on')){ breakingLeave(); return; }
@@ -4698,7 +4698,7 @@ function breakingLeave(){
   if(bkTimer){ clearInterval(bkTimer); bkTimer=null; }
 }
 let rotIdx=0, alertAlt=false, alertVisit=0, alertBreakIn=false, alertSeenKeys=new Set(); /* r5: a NEW warning breaks in at once, cadence after */ /* 0, not 1: the first rotator tick must land on the opening video scene, not skip past it (videos-first, Luke Dec 10) */
-/* per-scene hold seconds (see showScene) — RETIMED Dec 9 evening, round 3
+/* per-scene hold seconds (see showScene) — LENGTHENED Dec 14 5:11 AM (Luke: stories ran through with no time): short slides 20s, long slides 25s, boards 32-40s. Was RETIMED Dec 9 evening, round 3
    (Luke's final numbers: shorter slides 10s, longer slides 13s; he first
    said 15–17s for everything, then corrected to 10 / 13). Weather Almanac
    stays 18 — Luke said it looks good, no complaints, DO NOT retime it.
@@ -4707,32 +4707,32 @@ let rotIdx=0, alertAlt=false, alertVisit=0, alertBreakIn=false, alertSeenKeys=ne
    map + Mardi Gras plans keep their own lengths. The forecast's per-visit
    persisted city advance (cc24_fc_city_idx) is unaffected — at 13s the
    old 19.5s mid-scene swap simply never fires mid-visit. */
-const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 'scene-radarloop':20,
-  'scene-forecast':13, 'scene-marine':13, 'scene-tides':13, 'scene-sun':13, 'scene-beaches':13, 'scene-pollen':13, 'scene-pestwatch':13, 'scene-fishing':13,
-  'scene-seasons':13, 'scene-model':13, 'scene-futurecast':14, 'scene-spcoutlook':13, 'scene-lightning':13, 'scene-skywatch':13, 'scene-almanac':18,
-  'scene-happenings':13, 'scene-casinos':13, 'scene-poll':10, 'scene-beacon':10,
-  'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13, 'scene-morningcams':20,
-  'scene-evac':13, 'scene-flights':18, 'scene-flightdeck':20, 'scene-flightwall':20, 'scene-ships':13, 'scene-stocks':13, 'scene-sports':13,
-  'scene-lottery':26, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10, 'scene-tfboard':13, 'scene-mdotprojects':13, 'scene-flapboard':20, 'scene-breaking':13, 'scene-sponsorcta':13,
-  'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
-  'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
-  'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
-  'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':120, 'scene-downdetector':20, 'scene-church':20,
-  'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
-  'scene-blood':54, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
-  'scene-thennow':13, 'scene-intro':32, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13,
-  'scene-nasatv':90, 'scene-isslive':42, 'scene-livegov':13,
+const SCENE_HOLD={ 'scene-radar':20, 'scene-national':20, 'scene-satellite':20, 'scene-radarloop':35,
+  'scene-forecast':25, 'scene-marine':25, 'scene-tides':25, 'scene-sun':25, 'scene-beaches':25, 'scene-pollen':25, 'scene-pestwatch':25, 'scene-fishing':25,
+  'scene-seasons':25, 'scene-model':25, 'scene-futurecast':28, 'scene-spcoutlook':25, 'scene-lightning':25, 'scene-skywatch':25, 'scene-almanac':18,
+  'scene-happenings':25, 'scene-casinos':25, 'scene-poll':20, 'scene-beacon':20,
+  'scene-history':25, 'scene-countdown':25, 'scene-traffic':20, 'scene-cams':25, 'scene-morningcams':35,
+  'scene-evac':25, 'scene-flights':32, 'scene-flightdeck':35, 'scene-flightwall':35, 'scene-ships':25, 'scene-stocks':25, 'scene-sports':25,
+  'scene-lottery':40, 'scene-trains':25, 'scene-safety':25, 'scene-shelter':25,
+  'scene-alert':20, 'scene-tfboard':25, 'scene-mdotprojects':25, 'scene-flapboard':40, 'scene-breaking':25, 'scene-sponsorcta':25,
+  'scene-beachsafety':25, 'scene-eats':25, 'scene-krewe':25, 'scene-historyday':25,
+  'scene-weekend':25, 'scene-photo':25, 'scene-hsgame':25, 'scene-nonprofit':25,
+  'scene-lunch':25, 'scene-movies':45, 'scene-shoutouts':25, 'scene-openings':25,
+  'scene-tournaments':25, 'scene-boilwater':25, 'scene-health':180, 'scene-downdetector':35, 'scene-church':35,
+  'scene-music':25, 'scene-gpt':60, 'scene-outages':25, 'scene-hourly':25,
+  'scene-blood':90, 'scene-connect':25, 'scene-obits':108, 'scene-markets':32, 'scene-economy':25,
+  'scene-thennow':25, 'scene-intro':32, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':25,
+  'scene-nasatv':90, 'scene-isslive':42, 'scene-livegov':25,
   /* Dec 11 nine scenes: Luke's 10s short / 13s long — data specs asked for
      longer holds, Luke's rule wins; rows capped/paged instead */
-  'scene-launches':13, 'scene-iss':13, 'scene-crawfish':13, 'scene-kingcake':13,
-  'scene-watertemp':10, 'scene-drought':13, 'scene-flu':13, 'scene-quakespace':13,
-  'scene-meetings':13,
+  'scene-launches':25, 'scene-iss':25, 'scene-crawfish':25, 'scene-kingcake':25,
+  'scene-watertemp':20, 'scene-drought':25, 'scene-flu':25, 'scene-quakespace':25,
+  'scene-meetings':25,
   /* Dec 14 add-all A-D: 10s short / 13s long */
-  'scene-closings':10, 'scene-gas':13, 'scene-bridges':13, 'scene-ramps':13, 'scene-wma':13,
-  'scene-jackpots':10, 'scene-hsscores':13, 'scene-help':13, 'scene-jobs':13, 'scene-jobfairs':13,
-  'scene-realestate':13, 'scene-births':13, 'scene-foodtrucks':13, 'scene-nightlife':13,
-  'scene-airuv':13, 'scene-roadclosures':13, 'scene-port':13 };
+  'scene-closings':20, 'scene-gas':25, 'scene-bridges':25, 'scene-ramps':25, 'scene-wma':25,
+  'scene-jackpots':20, 'scene-hsscores':25, 'scene-help':25, 'scene-jobs':25, 'scene-jobfairs':25,
+  'scene-realestate':25, 'scene-births':25, 'scene-foodtrucks':25, 'scene-nightlife':25,
+  'scene-airuv':25, 'scene-roadclosures':25, 'scene-port':25 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -5265,7 +5265,7 @@ function flightsEnter(){
        localStorage.setItem('cc24_fl_airport', String(flAirportIdx+1)); }catch(e){}
   paintFlights();
   if(flPageTimer) clearInterval(flPageTimer);
-  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 6000);
+  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 12000);
 }
 function flightsLeave(){ flActive=false; stopFlDots(); flFbTimers.forEach(clearTimeout); flFbTimers=[];
   if(flPageTimer){ clearInterval(flPageTimer); flPageTimer=null; }
@@ -5449,15 +5449,15 @@ function showScene(id, idx){
   else if(id==='scene-map') holdUntil=Date.now()+mapSceneMs;
   else if(id==='scene-mardigras') holdUntil=Date.now()+mgSceneMs;
   else if(id==='scene-sponsor') holdUntil=Date.now()+15000; /* placeholder — sponsorEnter (called below) sets the exact one-pass hold */
-  else if(id==='scene-obits') holdUntil=Date.now()+Math.max(1,obtPageCount)*12000; /* 12s per page — every listing airs (SCENE_HOLD value is the fallback) */
-  else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*9000; /* 9s per page — every drive in the 14-day window airs (SCENE_HOLD value is the fallback) */
-  else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*10000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
-  else if(id==='scene-movies') holdUntil=Date.now()+Math.max(1,document.querySelectorAll('#scene-movies .mvpage').length)*9000; /* 9s per theater actually on the board */
-  else if(id==='scene-gpt') holdUntil=Date.now()+Math.max(13000, gptPageCount*9000+400); /* gptEnter's dynamic hold, no longer overwritten by SCENE_HOLD */
-  else if(id==='scene-music') holdUntil=Date.now()+Math.max(13000, musPageCount*6500);
-  else if(id==='scene-casinos') holdUntil=Date.now()+Math.max(13000, casPageCount*6500); /* 6.5s a page, 13s floor — 12 shows = 2 pages in Luke's 13s */
-  else if(id==='scene-lunch') holdUntil=Date.now()+Math.max(13000, lunchPageCount*6500); /* 6.5s a page, 13s floor — a 9th district earns its own page time */
-  else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
+  else if(id==='scene-obits') holdUntil=Date.now()+Math.max(1,obtPageCount)*18000; /* 12s per page — every listing airs (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-blood') holdUntil=Date.now()+Math.max(1,bloodPageCount)*15000; /* 9s per page — every drive in the 14-day window airs (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-health') holdUntil=Date.now()+Math.max(1,healthPageCount)*15000; /* 10s per page — every facility airs (SCENE_HOLD value is the fallback) */
+  else if(id==='scene-movies') holdUntil=Date.now()+Math.max(1,document.querySelectorAll('#scene-movies .mvpage').length)*15000; /* 9s per theater actually on the board */
+  else if(id==='scene-gpt') holdUntil=Date.now()+Math.max(25000, gptPageCount*15000+400); /* gptEnter's dynamic hold, no longer overwritten by SCENE_HOLD */
+  else if(id==='scene-music') holdUntil=Date.now()+Math.max(25000, musPageCount*12000);
+  else if(id==='scene-casinos') holdUntil=Date.now()+Math.max(25000, casPageCount*12000); /* 6.5s a page, 13s floor — 12 shows = 2 pages in Luke's 13s */
+  else if(id==='scene-lunch') holdUntil=Date.now()+Math.max(25000, lunchPageCount*12000); /* 6.5s a page, 13s floor — a 9th district earns its own page time */
+  else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(25000, mtgPageCount*12000); /* 6.5s a page, 13s floor */
   else if(id==='scene-intro') holdUntil=Date.now()+introHoldMs; /* set by introEnter from the video itself */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
   else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast' || id==='scene-cruisin' || id==='scene-july4' || id==='scene-mardigras26' || id==='scene-tunnels' || id==='scene-adventures' || id==='scene-coastadv' || id==='scene-mg25' || id==='scene-newyear' || id==='scene-snowjan25' || id==='scene-ida') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
@@ -6158,7 +6158,7 @@ loadEconomy(); setInterval(loadEconomy, 1800000);
    starts falls back to the status card — never a frozen black box.
    Gated out while congress.json is missing or fetched_at is >6h old.
    ===================================================================== */
-let congressData=null, congressHoldMs=13000, congressHls=null, congressGen=0, cngWatch=null, cngStaleLive=false;
+let congressData=null, congressHoldMs=25000, congressHls=null, congressGen=0, cngWatch=null, cngStaleLive=false;
 /* LIVE-LOCK state (Luke, Dec 11, 2026). null = normal rotation.
    While set, cngLockTick() owns the rotator outright — this is an
    explicit lock, never a giant holdMs, so warnings can still break
@@ -6341,7 +6341,7 @@ function congressEnter(){
   cngStaleLive=!(isFinite(_age) && _age<=90*60000 && _age>=-3600000);
   const live=cngLiveChambers(); /* fresh + live + not ended + not cooling down — rotation entry obeys the same guards as the jump */
   if(!live.length){
-    congressHoldMs=13000;
+    congressHoldMs=25000;
     if(house.in_session || senate.in_session)
       cngShowCard('CONGRESS ON THE FLOOR','A chamber is in session, but its official floor feed is unavailable right now.');
     else
@@ -6381,7 +6381,7 @@ function congressEnter(){
   const onAir=()=>gen===congressGen && $('scene-congress').classList.contains('on');
   const releaseCard=(title, sub, ms)=>{
     if(gen!==congressGen) return;
-    cngLock=null; congressHoldMs=13000; congressTeardown();
+    cngLock=null; congressHoldMs=25000; congressTeardown();
     cngShowCard(title, sub);
     holdUntil=Date.now()+(ms||10000);
   };
@@ -6556,7 +6556,7 @@ function congressEnter(){
    re-jumps on the same video id.
    ===================================================================== */
 let livefeedsData=null, govLock=null, govGen=0;
-let ntvHoldMs=90000, issHoldMs=90000, govHoldMs=13000, ntvHls=null, ntvGen=0, ntvWatch=null, ntvRetries=0;
+let ntvHoldMs=90000, issHoldMs=90000, govHoldMs=25000, ntvHls=null, ntvGen=0, ntvWatch=null, ntvRetries=0;
 let ntvDeadUntil=0; /* fixB-nasa-vars: client-proven dead feed gates out 30 min */
 let govCoolUntil={}, govFailCount={}, govEndedSigs=new Set();
 const LF_JSON_GRACE=5*60*1000;  /* livefeeds.json says ended but the stream may still be tailing: bounded grace, as Congress */
@@ -6662,7 +6662,7 @@ function nasatvEnter(){
   const d=(livefeedsData||{}).nasa_tv||{};
   const card=$('ntvcard'), bar=$('ntvbar'), v=$('ntvvid');
   if(!d.live || !d.stream){
-    ntvHoldMs=13000; bar.style.display='none'; card.style.display='flex';
+    ntvHoldMs=25000; bar.style.display='none'; card.style.display='flex';
     card.innerHTML='<div class="lfhead">NASA TV OFF AIR</div><div class="lfsub">NASA\u2019s live television channel is not answering right now — the feed itself is down from here, so nothing is faked in its place.</div><div class="lffoot">Official feed: NASA — public domain. The channel returns automatically when the feed answers again.</div>';
     return;
   }
@@ -6798,7 +6798,7 @@ function govEnter(){
   const feed=govLiveFeed();
   const card=$('govcard'), bar=$('govbar');
   if(!feed){
-    govHoldMs=13000;
+    govHoldMs=25000;
     govShowCard('NO GOVERNMENT FEED LIVE', 'Nothing is in session right now — here is who is next.');
     return;
   }
@@ -6813,7 +6813,7 @@ function govEnter(){
   const onAir=()=>gen===govGen && $('scene-livegov').classList.contains('on');
   const releaseCard=(title, sub, ms)=>{
     if(gen!==govGen) return;
-    govLock=null; govHoldMs=13000;
+    govLock=null; govHoldMs=25000;
     govShowCard(title, sub);
     holdUntil=Date.now()+(ms||10000);
   };
@@ -6822,7 +6822,7 @@ function govEnter(){
     govEndedSigs.add(govSig(feed.key, feed.c)); /* proven ended: this video never re-jumps the channel */
     const nx=govLiveFeed();
     if(nx && nx.key!==feed.key){ govLock=null; govEnter(); return; }
-    if(govLock.played){ govLock=null; govHoldMs=13000; holdUntil=0; return; }
+    if(govLock.played){ govLock=null; govHoldMs=25000; holdUntil=0; return; }
     releaseCard('FEED ENDED', 'That live feed has ended — here is the current status.', 13000);
   };
   govLock.checkJson=()=>{
@@ -6993,7 +6993,7 @@ function stocksEnter(){ playEnter('scene-stocks'); stkPageIdx=0;
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   const l=$('stkpg'); if(l) l.textContent=(p2&&p2.children.length)?'WATCHLIST \u2014 PAGE 1 OF 2':'WATCHLIST';
   if(stkTimer) clearInterval(stkTimer);
-  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on') && stkPageIdx===0) stkFlip(); }, 6500); } /* one flip per 13s visit, no half-faded wrap at exit */
+  stkTimer=setInterval(()=>{ if($('scene-stocks').classList.contains('on') && stkPageIdx===0) stkFlip(); }, 12000); } /* one flip per 13s visit, no half-faded wrap at exit */
 function stocksLeave(){ if(stkTimer){ clearInterval(stkTimer); stkTimer=null; } }
 /* happenings pages crossfade — pages ONCE through and STOPS on
    page 2, same pattern as the seasons fix (Luke, Dec 9 evening: he
@@ -7011,7 +7011,7 @@ function hapEnter(){ const sc=$('scene-happenings'); if(sc){ sc.classList.remove
   hapPageIdx=0; const p1=$('happage1'), p2=$('happage2');
   if(p1) p1.classList.add('on'); if(p2) p2.classList.remove('on');
   if(hapTimer) clearInterval(hapTimer);
-  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 6000); }
+  hapTimer=setInterval(()=>{ if($('scene-happenings').classList.contains('on')) hapFlip(); }, 12000); }
 function hapLeave(){ if(hapTimer){ clearInterval(hapTimer); hapTimer=null; } }
 function itemText(a){ if(Array.isArray(a)) return String(a[1]||a[0]||''); if(a&&typeof a==='object') return String(a.title||a.text||''); return String(a||''); }
 function matchCity(text){ const t=String(text||'').toLowerCase();
@@ -7779,7 +7779,7 @@ function sznPaginate(rows, emptyHtml){
   if(pages.length===1) return pages[0].join('');
   return pages.map((pg,i)=>`<div class="sznpage${i===0?' on':''}"><div class="sznpg">PAGE ${i+1} OF ${pages.length}</div>${pg.join('')}</div>`).join('');
 }
-let sznTimer=null, sznHoldSec=13;
+let sznTimer=null, sznHoldSec=25;
 /* each column pages ONCE through and STOPS on its last page (Luke, Dec 9
    evening: the seasons board was repeating itself — the old shared index
    wrapped modulo the page count, so page 1 came back around mid-visit).
@@ -7808,7 +7808,7 @@ function seasonsEnter(){ playEnter('scene-seasons'); sznPageReset();
   if(sznTimer) clearInterval(sznTimer);
   /* pages split the 13s evenly (2 pages = 6.5s each, clean cut) instead
      of page 1 taking 8s + a 1.1s ghost and page 2 getting 3.9s */
-  if(maxPages>1) sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, Math.floor(13000/maxPages)); }
+  if(maxPages>1) sznTimer=setInterval(()=>{ if($('scene-seasons').classList.contains('on')) sznFlip(); }, Math.floor(25000/maxPages)); }
 function seasonsLeave(){ if(sznTimer){ clearInterval(sznTimer); sznTimer=null; } }
 /* Coast Cams scene — MDOT live camera wall (cams-inventory.json, built
    by the cam inventory pass: every URL verified hotlinkable with a
@@ -8514,15 +8514,15 @@ function buildTourPlan(){
      glide to its worst incident so that incident's pointer popup
      sits on its exact spot for the read. No multi-stop touring,
      no regional leg, no long dwell. */
-  const plan=[{ type:'city', h:feat, n:mine.length, ms:7200, glide:6400 }];
-  if(mine.length) plan.push({ type:'incident', a:mine[0], ms:7800, glide:3600 });
+  const plan=[{ type:'city', h:feat, n:mine.length, ms:12000, glide:6400 }];
+  if(mine.length) plan.push({ type:'incident', a:mine[0], ms:13000, glide:3600 });
   let total=0; for(const leg of plan) total+=leg.ms;
   tourExtra=0;
   if(tourCurrentKey){
     const i=plan.findIndex(l=>legKey(l)===tourCurrentKey);
     if(i>=0) tourIdx=i+1;
   }
-  tourPlan=plan; mapSceneMs=Math.max(13000, total);
+  tourPlan=plan; mapSceneMs=Math.max(25000, total);
 }
 let tourCurrentKey='';
 const legKey=l=> l.type==='incident' ? (l.a.title+'|'+l.a.lat+'|'+l.a.lon) : (l.type==='city' ? 'city|'+l.h.name : l.type);
@@ -8874,7 +8874,7 @@ function fbEnter(){
   const page=fbPages[idx%fbPages.length];
   try{ localStorage.setItem('cc24_fb_page', String((idx+1)%fbPages.length)); }catch(e){}
   const seq=page.group||[page];
-  seq.forEach((pg,i)=>{ if(i===0) fbRender(pg); else fbTimers.push(setTimeout(()=>{ if($('scene-flapboard').classList.contains('on')) fbRender(pg); }, i*6500)); });
+  seq.forEach((pg,i)=>{ if(i===0) fbRender(pg); else fbTimers.push(setTimeout(()=>{ if($('scene-flapboard').classList.contains('on')) fbRender(pg); }, i*12000)); });
   fbLoad();
 }
 
@@ -9811,7 +9811,7 @@ function renderMardiGras(){
   const rest=MG_PARADES.filter(p=>p!==feat);
   const fd=new Date(feat.date+'T12:00:00');
   const rp=(MG_ROUTE && MG_ROUTE.routeGeo) ? MG_ROUTE : (MG_PARADES.find(x=>x.routeGeo && x.routeGeo.length>2) || null);
-  MG_ROUTE=rp; mgSceneMs = rp ? 44000 : 20000;
+  MG_ROUTE=rp; mgSceneMs = rp ? 44000 : 25000;
   /* The 3D map lives in a persistent full-width row under the board
      (see #mgmaprow): label it here, and only tear the live map down
      when the routed parade actually changes — a data refresh for the
@@ -10998,13 +10998,14 @@ function pdEnter(k){
   let start=0; try{ start=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
   start=((start%clips.length)+clips.length)%clips.length;
   /* Luke, Dec 14, 5:04 AM: play 2 or 3 videos back-to-back per pass
-     instead of ~30s of video then a full-screen graphic. Queue 3 clips,
-     stopping at 2 once the pass already runs ~70s+ (long clips), so a
-     pass lands roughly 70-150s. Single-clip segments just play theirs. */
+     instead of ~30s of video then a full-screen graphic. Queue clips
+     until the pass runs ~60s+ (min 2, max 5 short ones — Luke Dec 14
+     5:11 AM: stories ran through with no time). Every clip plays FULL:
+     the hold re-arms from the video's actual duration when it starts. */
   const queue=[]; let totalSec=0;
-  for(let n=0;n<Math.min(3,clips.length);n++){
+  for(let n=0;n<Math.min(5,clips.length);n++){
     const c=clips[(start+n)%clips.length]; queue.push(c); totalSec+=(c.d||30);
-    if(queue.length>=2 && totalSec>=70) break;
+    if(queue.length>=2 && totalSec>=60) break;
   }
   const gen=pdGen[k]=(pdGen[k]||0)+1;
   const pass={pos:0,total:queue.length};
@@ -11029,7 +11030,14 @@ function pdEnter(k){
     const advance=()=>{ if(gen!==pdGen[k] || !onAir()) return; playClip(pos+1); };
     v.onerror=advance; /* broken clip: skip to the next in the pass */
     v.classList.remove('playing'); /* slate shows until frames play */
-    v.onplaying=()=>v.classList.add('playing');
+    v.onplaying=()=>{ v.classList.add('playing');
+      /* FULL CLIP (Luke, Dec 14): nominal d can run short and a cold
+         load eats seconds before first frame — re-arm the hold from
+         the real remaining time so rotation never cuts a clip off. */
+      if(gen===pdGen[k] && onAir() && isFinite(v.duration) && v.duration>0){
+        let restSec=0; for(let n=pos+1;n<queue.length;n++) restSec+=(queue[n].d||30);
+        holdUntil=Math.max(holdUntil, Date.now()+(v.duration-v.currentTime)*1000+restSec*1000+tailMs);
+      } };
     if(!v.src.endsWith(c.f)){ v.src=c.f; v.load(); }
     try{ v.currentTime=0; }catch(e){}
     v.muted=true; /* Luke Dec 14 4:50 AM: ALL video scenes muted — sound only for sponsor spots, Coast Checks, intro VO, cues/sound bites, live speech feeds. Natural-sound clips air silent; music bed carries audio. */
@@ -12017,7 +12025,7 @@ function casFlip(){
 }
 function casinosEnter(){ playEnter('scene-casinos'); casPageIdx=0; casRenderPage();
   if(casTimer) clearInterval(casTimer);
-  if(casPageCount>1) casTimer=setInterval(()=>{ if($('scene-casinos').classList.contains('on')) casFlip(); }, 6500); }
+  if(casPageCount>1) casTimer=setInterval(()=>{ if($('scene-casinos').classList.contains('on')) casFlip(); }, 12000); }
 function casinosLeave(){ if(casTimer){ clearInterval(casTimer); casTimer=null; } }
 async function loadCasinos(){
   try{
@@ -12107,7 +12115,7 @@ function lunchFlip(){
 function lunchEnter(){ const sc=$('scene-lunch'); if(sc){ sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); }
   lunchPageIdx=0; lunchRenderPage();
   if(lunchTimer) clearInterval(lunchTimer);
-  if(lunchPageCount>1) lunchTimer=setInterval(()=>{ if($('scene-lunch').classList.contains('on')) lunchFlip(); }, 6500); }
+  if(lunchPageCount>1) lunchTimer=setInterval(()=>{ if($('scene-lunch').classList.contains('on')) lunchFlip(); }, 12000); }
 function lunchLeave(){ if(lunchTimer){ clearInterval(lunchTimer); lunchTimer=null; } }
 loadLunch(); setInterval(loadLunch, 1800000);
 /* =====================================================================
@@ -12173,7 +12181,7 @@ function moviesEnter(){
     mvPageTimer=setInterval(()=>{
       if(mvPageIdx>=els.length-1){ clearInterval(mvPageTimer); mvPageTimer=null; return; }
       mvPageIdx++; mvShowPage(mvPageIdx);
-    }, 9000);
+    }, 15000);
   }
 }
 function moviesLeave(){
@@ -12741,7 +12749,7 @@ function healthEnter(){
   playEnter('scene-health');
   healthPageIdx=0; healthRenderPage();
   if(healthFlipTimer) clearInterval(healthFlipTimer);
-  healthFlipTimer=setInterval(healthFlip, 10000);
+  healthFlipTimer=setInterval(healthFlip, 15000);
 }
 function healthLeave(){
   if(healthFlipTimer){ clearInterval(healthFlipTimer); healthFlipTimer=null; }
@@ -12811,7 +12819,7 @@ function ddEnter(){
   playEnter('scene-downdetector');
   ddPageIdx=0; ddRenderPage();
   if(ddFlipTimer) clearInterval(ddFlipTimer);
-  ddFlipTimer=setInterval(ddFlip, 10000);
+  ddFlipTimer=setInterval(ddFlip, 15000);
 }
 function ddLeave(){
   if(ddFlipTimer){ clearInterval(ddFlipTimer); ddFlipTimer=null; }
@@ -12876,7 +12884,7 @@ function churchEnter(){
   playEnter('scene-church');
   churchPageIdx=0; churchRenderPage();
   if(churchFlipTimer) clearInterval(churchFlipTimer);
-  churchFlipTimer=setInterval(churchFlip, 10000);
+  churchFlipTimer=setInterval(churchFlip, 15000);
 }
 function churchLeave(){
   if(churchFlipTimer){ clearInterval(churchFlipTimer); churchFlipTimer=null; }
@@ -12921,7 +12929,7 @@ function musFlip(){
 }
 function musicEnter(){ playEnter('scene-music'); musPageIdx=0; musRenderPage();
   if(musFlipTimer) clearInterval(musFlipTimer);
-  if(musPageCount>1) musFlipTimer=setInterval(()=>{ if($('scene-music').classList.contains('on')) musFlip(); }, 6500); }
+  if(musPageCount>1) musFlipTimer=setInterval(()=>{ if($('scene-music').classList.contains('on')) musFlip(); }, 12000); }
 function musicLeave(){ if(musFlipTimer){ clearInterval(musFlipTimer); musFlipTimer=null; } }
 async function loadMusic(){
   try{
@@ -13028,13 +13036,13 @@ function gptEnter(){
   gptPageIdx=0; gptRenderPages(true);
   /* hold = one full pass at 9s/page (flap settles ~2.7s, then ~6s of
      still board to read); never wraps back to page 1 mid-visit. */
-  if(typeof holdUntil!=='undefined') holdUntil=Date.now()+Math.max(13000, gptPageCount*9000+500);
+  if(typeof holdUntil!=='undefined') holdUntil=Date.now()+Math.max(25000, gptPageCount*15000+500);
   if(gptFlipTimer) clearInterval(gptFlipTimer);
   gptFlipTimer=setInterval(()=>{
     if(!$('scene-gpt').classList.contains('on')) return;
     if(gptPageIdx>=gptPageCount-1){ clearInterval(gptFlipTimer); gptFlipTimer=null; return; }
     gptPageIdx++; gptRenderPages(true);
-  }, 9000);
+  }, 15000);
 }
 function gptLeave(){
   if(gptFlipTimer){ clearInterval(gptFlipTimer); gptFlipTimer=null; }
@@ -13283,7 +13291,7 @@ function bloodEnter(){
   playEnter('scene-blood');
   bloodPageIdx=0; bloodRenderPage();
   if(bloodFlipTimer) clearInterval(bloodFlipTimer);
-  bloodFlipTimer=setInterval(bloodFlip, 9000);
+  bloodFlipTimer=setInterval(bloodFlip, 15000);
 }
 function bloodLeave(){
   if(bloodFlipTimer){ clearInterval(bloodFlipTimer); bloodFlipTimer=null; }
@@ -13377,7 +13385,7 @@ function obtFlip(){
 function obtEnter(){
   obtPageIdx=0; obtRenderPage();
   if(obtFlipTimer) clearInterval(obtFlipTimer);
-  obtFlipTimer=setInterval(obtFlip, 12000);
+  obtFlipTimer=setInterval(obtFlip, 18000);
 }
 function obtLeave(){
   if(obtFlipTimer){ clearInterval(obtFlipTimer); obtFlipTimer=null; }
@@ -13449,7 +13457,7 @@ function marketsEnter(){
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
   mktPageIdx=0; mktRenderPage();
   if(mktFlipTimer) clearInterval(mktFlipTimer);
-  mktFlipTimer=setInterval(mktFlip, 9000);
+  mktFlipTimer=setInterval(mktFlip, 15000);
 }
 function marketsLeave(){
   if(mktFlipTimer){ clearInterval(mktFlipTimer); mktFlipTimer=null; }
@@ -14367,7 +14375,7 @@ function meetingsEnter(){
       i=Math.min(i+1,pgs.length-1);
       pgs.forEach((p,k)=>p.classList.toggle('on',k===i));
       $('mtgfoot').textContent=$('mtgfoot').textContent.replace(/page \d+ of/,'page '+(i+1)+' of');
-    },6500); }
+    },12000); }
 }
 function meetingsLeave(){ if(mtgTimer){ clearInterval(mtgTimer); mtgTimer=null; } }
 async function loadMeetings(){
