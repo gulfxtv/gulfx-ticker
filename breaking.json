@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T13:16:50.631957+00:00",
+ "updated": "2026-12-14T13:46:52.323530+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 10 in 6h window"
+   "note": "30 items in feed, 15 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Family of skier killed in avalanche claims guides ignored warnings",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T13:44:47+00:00",
+   "summary": "The avalanche near Donner Summit was the nation's deadliest in nearly half a century.",
+   "url": "https://www.cbsnews.com/news/skier-killed-california-avalanche-family-lawsuit/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
    "source": "NPR News",
@@ -48,6 +58,16 @@
    "url": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "MDOT investigates data breach after cyberattack",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-14T13:20:00+00:00",
+   "summary": "MEMPHIS, Tenn. -- The Mississippi Department of Transportation says it's investigating a cybersecurity incident and a potential data breach that has impacted the agency's systems. MDOT said all its systems are currently operational. MDOT said it is working closely with the Missis",
+   "url": "https://www.wjtv.com/news/state/mdot-investigates-data-breach-after-cyberattack/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Winter weather brings health and safety risks for older adults",
@@ -146,6 +166,46 @@
    "published": "2026-12-14T09:57:19+00:00",
    "summary": "A man faces a murder charge after Marcellus Whitehead, 13, died from injuries suffered in a 2021 Cincinnati shooting, police said.",
    "url": "https://www.wlox.com/2026/12/14/man-indicted-murder-charge-after-boy-dies-5-years-following-shooting/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "$25,000 in a CD vs. a money market account: Which could earn more in 2027?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T13:31:16+00:00",
+   "summary": "Both deposit accounts offer hefty returns on your savings, but the difference in earnings could be significant.",
+   "url": "https://www.cbsnews.com/news/25000-1-year-cd-vs-money-market-account-2027/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Meta and Microsoft hit with Instagram, Facebook, Azure outages",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T13:28:31+00:00",
+   "summary": "Microsoft users are reporting problems accessing Azure and other 365 apps, while another outage affected Meta's Instagram and Facebook platforms.",
+   "url": "https://www.cbsnews.com/news/meta-microsoft-365-azure-outages-instagram-facebook/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What happens if your pet needs emergency surgery and you don't have insurance?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T13:25:56+00:00",
+   "summary": "An unexpected pet surgery can come with a high price tag, but there are ways to make the vet costs more manageable.",
+   "url": "https://www.cbsnews.com/news/what-happens-pet-needs-emergency-surgery-without-insurance/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What is term life insurance?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T13:24:16+00:00",
+   "summary": "Term life insurance may be cheaper than permanent life policies, but it has some drawbacks to consider, too.",
+   "url": "https://www.cbsnews.com/news/what-is-term-life-insurance-costs-coverage/",
    "breaking": false,
    "marked": false
   },

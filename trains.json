@@ -1,6 +1,6 @@
 {
  "source": "Schedule: Amtrak Mardi Gras Service timetable \u2022 Live status: Amtrak data via Amtraker (amtraker.com)",
- "updated": "2026-12-14T13:14:55.817528+00:00",
+ "updated": "2026-12-14T13:44:52.208077+00:00",
  "trains": [
   {
    "num": "23",
@@ -33,27 +33,28 @@
    "live": {
     "state": "Active",
     "msg": " ",
-    "lat": 30.37147,
-    "lon": -88.57892,
-    "speed": 30,
+    "lat": 30.39899,
+    "lon": -88.8914,
+    "speed": 0,
+    "stoppedAt": "Biloxi",
     "next": "Next Coast stop: Biloxi",
     "lastDep": {
      "name": "Pascagoula",
      "time": "7:11 AM",
      "lateMin": 0
     },
-    "lateMin": 0,
+    "lateMin": 3,
     "nextStop": {
-     "name": "Biloxi",
-     "eta": "7:37 AM",
-     "sched": "7:37 AM",
-     "lateMin": 0
+     "name": "Gulfport",
+     "eta": "7:59 AM",
+     "sched": "7:56 AM",
+     "lateMin": 3
     },
     "dest": {
      "name": "New Orleans",
-     "eta": "9:35 AM",
+     "eta": "9:38 AM",
      "sched": "10:13 AM",
-     "lateMin": -38
+     "lateMin": -35
     }
    }
   },
@@ -86,17 +87,22 @@
     }
    ],
    "live": {
-    "state": "Predeparture",
+    "state": "Active",
     "msg": " ",
-    "lat": 29.94581,
-    "lon": -90.07751,
-    "speed": 0,
+    "lat": 29.97489,
+    "lon": -90.11103,
+    "speed": 30,
     "next": "Next Coast stop: Bay St. Louis",
+    "lastDep": {
+     "name": "New Orleans",
+     "time": "7:35 AM",
+     "lateMin": 0
+    },
     "lateMin": 0,
     "nextStop": {
-     "name": "New Orleans",
-     "eta": "7:35 AM",
-     "sched": "7:35 AM",
+     "name": "Bay St. Louis",
+     "eta": "8:57 AM",
+     "sched": "8:57 AM",
      "lateMin": 0
     },
     "dest": {
