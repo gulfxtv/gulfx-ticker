@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T10:24:17.972423+00:00",
+ "updated": "2026-12-14T11:17:58.001218+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 5 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Mississippi averages more homicides than any other state",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-14T10:30:00+00:00",
+   "summary": "Mississippi's most recent homicide rate of 19.7 homicides for every 100,000 people in 2024 is so high it has surpassed what Mexico reported in 2025, a rate of 17.5 per 100,000 people.",
+   "url": "https://mississippitoday.org/2026/12/14/mississippi-more-homicides-mexico/?utm_medium=rss",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Man indicted on murder charge after boy dies 5 years following shooting",
    "source": "WLOX",
@@ -50,12 +60,32 @@
    "marked": false
   },
   {
+   "title": "Jonathan the tortoise, the world\u2019s oldest living land animal, has reached a new birthday milestone",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T10:50:20+00:00",
+   "summary": "Jonathan, a Seychelles giant tortoise recognized as the world\u2019s oldest-known living land animal, has reached his estimated 194th birthday.",
+   "url": "https://www.wlox.com/2026/12/14/jonathan-tortoise-worlds-oldest-living-land-animal-has-reached-new-birthday-milestone/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Hawley moves to ban U.S. AI tech exports and diversions to China",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T10:01:14+00:00",
+   "published": "2026-12-14T11:12:18+00:00",
    "summary": "Senator Josh Hawley is introducing the No AI Chips to China Act on Monday to prevent the export or diversion of AI technology.",
    "url": "https://www.cbsnews.com/news/artificial-intelligence-china-ai-chips-technology-exports-diversion-new-bill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New Israeli foreign minister says government will change",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T10:57:22+00:00",
+   "summary": "Israeli Foreign Minister Yair Lapid said \"human tragedy\" in Gaza contributes nothing to Israel's security.",
+   "url": "https://www.cbsnews.com/news/israel-yair-lapid-palestinians-gaza-new-government/",
    "breaking": false,
    "marked": false
   },
