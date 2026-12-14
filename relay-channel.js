@@ -392,6 +392,8 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
     function musicAudio() {
       if (!musicBedAudio) {
         musicBedAudio = new global.Audio(); musicBedAudio.id = 'musicbed';
+        musicBedAudio.style.display = 'none';
+        try { doc.body.appendChild(musicBedAudio); } catch (e) {}
         musicBedAudio.addEventListener('ended', function () {
           if (musicMode) musicNext();
         });
