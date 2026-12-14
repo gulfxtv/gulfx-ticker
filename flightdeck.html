@@ -1452,16 +1452,17 @@ function refreshBoard(){
      Dec 13, 2026: "everything freezes" — a minute-only clock gave
      no visible tick). A/P suffix keeps it honest in 24 cols:
      "NEXT KBTR 12:49:07A CT" = 22. */
-  const parts=new Intl.DateTimeFormat("en-US",
+  const parts=(refreshBoard.fmt||(refreshBoard.fmt=
+    new Intl.DateTimeFormat("en-US",
     {timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",
-     second:"2-digit",hour12:true}).formatToParts(new Date());
+     second:"2-digit",hour12:true}))).formatToParts(new Date());
   const pv={}; parts.forEach(p=>pv[p.type]=p.value);
   const clock=pv.hour+":"+pv.minute+":"+pv.second+
     (pv.dayPeriod==="AM"?"A":"P");
   rows.push(["NEXT "+next+" "+clock+" CT","dim","next"]);
   boardSet(rows);
 }
-setInterval(refreshBoard,1000);
+setTimeout(()=>setInterval(refreshBoard,1000),350);
 
 /* ---- header / footer state ---- */
 const el=id=>document.getElementById(id);
@@ -1531,9 +1532,12 @@ function frame(t){
         AIRPORTS[cur].rwys.forEach((rw,i)=>drawRunwayLights(rw,t,i,act));
         drawBeacon(t); }
   const onScreen=drawPlanes(t);
-  const v=ctx.createRadialGradient(MAPW()/2,H/2,H*0.42,MAPW()/2,H/2,H*0.95);
-  v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.16)");
-  ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  if(!frame.vig||frame.vigW!==MAPW()||frame.vigH!==H){
+    frame.vigW=MAPW(); frame.vigH=H;
+    const v=ctx.createRadialGradient(MAPW()/2,H/2,H*0.42,MAPW()/2,H/2,H*0.95);
+    v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(0,0,0,.16)");
+    frame.vig=v; }
+  ctx.fillStyle=frame.vig; ctx.fillRect(0,0,W,H);
   /* eased fade-in on airport switch — no hard cut, no tile pop */
   const fp=Math.min((t-fadeStart)/500,1);
   if(fp<1&&passStart>1000){ const e=1-Math.pow(1-fp,3);

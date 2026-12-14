@@ -222,15 +222,74 @@ map.on("load",async()=>{
  map.addSource("planes",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
  map.addLayer({id:"planes",type:"symbol",source:"planes",layout:{"icon-image":"ico-plane","icon-size":.8,"icon-rotate":["get","track"],"icon-rotation-alignment":"map","icon-allow-overlap":true,"text-field":["get","flight"],"text-size":11,"text-offset":[0,1.6],"text-allow-overlap":true},paint:{"text-color":"#fff","text-halo-color":"#10263c","text-halo-width":1.5}});
  let flightMetar={};
+ /* Smooth plane motion (Luke Dec 14: "not smooth, glitches").
+    The feed lands every ~4 min; planes used to sit frozen then
+    teleport miles on the 60 s poll. Each plane now dead-reckons
+    every frame from groundspeed/track and eases onto each new
+    fix — continuous motion, no jumps, speed never exaggerated. */
+ const planeState=new Map(); let planeTickAt=0;
+ function planeAdvance(st,dt){
+  if(st.ground||!(st.gs>0))return;
+  const nm=st.gs*dt/3600,tr=st.track*Math.PI/180;
+  st.lat+=nm*Math.cos(tr)/60;
+  st.lon+=nm*Math.sin(tr)/(60*Math.cos(st.lat*Math.PI/180));
+  st.tlat+=nm*Math.cos(tr)/60;
+  st.tlon+=nm*Math.sin(tr)/(60*Math.cos(st.tlat*Math.PI/180));
+ }
+ function planeTick(now){
+  requestAnimationFrame(planeTick);
+  if(document.hidden||now-planeTickAt<66)return; /* ~15 fps is smooth at map zoom, cheap */
+  const dt=Math.min((now-planeTickAt)/1000,1); planeTickAt=now;
+  if(!planeState.size||!map.getLayer("planes")||
+     map.getLayoutProperty("planes","visibility")==="none")return;
+  const feats=[];
+  for(const st of planeState.values()){
+   planeAdvance(st,dt);
+   /* ease displayed onto the (also advancing) fix target */
+   const eLat=(st.tlat-st.lat)*60,
+         eLon=(st.tlon-st.lon)*60*Math.cos(st.lat*Math.PI/180),
+         err=Math.hypot(eLat,eLon);
+   if(err>3){st.lat=st.tlat;st.lon=st.tlon;}
+   else if(err>0.001){
+    const cap=Math.max(0.02,(st.gs||0)*0.6/3600),
+          step=Math.min(err,Math.min(err*0.45*dt,cap*dt));
+    st.lat+=eLat/err*step/60;
+    st.lon+=eLon/err*step/(60*Math.cos(st.lat*Math.PI/180));}
+   feats.push({type:"Feature",properties:st.props,
+    geometry:{type:"Point",coordinates:[st.lon,st.lat]}});
+  }
+  const src=map.getSource("planes");
+  if(src)src.setData({type:"FeatureCollection",features:feats});
+ }
+ requestAnimationFrame(planeTick);
  async function loadFlights(){try{const r=await fetch("flightdeck.json?x="+Date.now());const d=await r.json();
-  const seen={},feats=[];flightMetar={};
+  const seen=new Set();flightMetar={};
   for(const code in d.airports){flightMetar[code]=d.airports[code].metar;
-   for(const pl of (d.airports[code].planes||[])){if(seen[pl.hex]||pl.lat==null)continue;seen[pl.hex]=1;
-    feats.push({type:"Feature",properties:{flight:(pl.flight||pl.r||"").trim(),type:pl.t||"",alt:pl.alt_baro,gs:pl.gs,track:pl.track||0,reg:pl.r||""},geometry:{type:"Point",coordinates:[pl.lon,pl.lat]}});}}
-  const src=map.getSource("planes");if(src)src.setData({type:"FeatureCollection",features:feats});
-  const b=document.getElementById("t-flights");if(b)b.title=feats.length+" live planes · adsb.lol · updated "+new Date(d.updated_at).toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";
+   const age=Math.min(Math.max((Date.now()-Date.parse(
+     d.airports[code].fetched_at||d.updated_at))/1000,0),360);
+   for(const pl of (d.airports[code].planes||[])){
+    if(!pl.hex||seen.has(pl.hex)||pl.lat==null)continue;seen.add(pl.hex);
+    /* dead-reckon the fix to now before using it as the target */
+    let tlat=pl.lat,tlon=pl.lon;const gs=pl.gs||0,tr=(pl.track||0)*Math.PI/180;
+    if(gs>0&&pl.alt_baro!=="ground"){
+     const nm=gs*Math.min(age+(pl.seen_pos||0),360)/3600;
+     tlat+=nm*Math.cos(tr)/60;
+     tlon+=nm*Math.sin(tr)/(60*Math.cos(tlat*Math.PI/180));}
+    const props={flight:(pl.flight||pl.r||"").trim(),type:pl.t||"",
+     alt:pl.alt_baro,gs:pl.gs,track:pl.track||0,reg:pl.r||""};
+    const st=planeState.get(pl.hex);
+    if(st){st.tlat=tlat;st.tlon=tlon;st.gs=gs;st.track=pl.track||0;
+     st.ground=pl.alt_baro==="ground";st.props=props;
+     if(st.ground){st.lat=tlat;st.lon=tlon;}}
+    else planeState.set(pl.hex,{lat:tlat,lon:tlon,tlat,tlon,gs,
+     track:pl.track||0,ground:pl.alt_baro==="ground",props});
+   }}
+  for(const hex of [...planeState.keys()])
+   if(!seen.has(hex))planeState.delete(hex);
+  const b=document.getElementById("t-flights");
+  if(b)b.title=seen.size+" live planes · adsb.lol · updated "+new Date(d.updated_at).toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";
  }catch(e){}}
- loadFlights();setInterval(loadFlights,60000);
+ loadFlights();setInterval(loadFlights,20000);
  map.on("click","planes",e=>{const p=e.features[0].properties;
   popup(e.lngLat,"<b>✈ "+esc(p.flight||p.reg)+"</b><br>"+esc(p.type)+(p.reg?" · "+esc(p.reg):"")+"<br>Alt "+esc(p.alt)+" ft · "+Math.round(p.gs||0)+" kt · Hdg "+Math.round(p.track)+"°");});
  map.on("click","airports",e=>{const p=e.features[0].properties,m=flightMetar[p.code];
@@ -522,8 +581,9 @@ document.getElementById("camclose").onclick=()=>{
 // --- animated flow dashes ---
 const DASH=[[0,2,2],[.5,2,1.5],[1,2,1],[1.5,2,.5],[2,2,0],[0,1.5,1.5,1],[0,1,1,2],[0,.5,.5,3]];
 let dashI=0;
-setInterval(()=>{if(map.getLayer("flow"))
- map.setPaintProperty("flow","line-dasharray",DASH[dashI++%DASH.length]);},140);
+setInterval(()=>{if(!document.hidden&&map.getLayer("flow")&&
+ map.getLayoutProperty("flow","visibility")!=="none")
+ map.setPaintProperty("flow","line-dasharray",DASH[dashI++%DASH.length]);},280);
 // --- auto-rotate: OFF by default (it fought Luke's drag, Dec 14).
 // When switched on it pauses the instant he grabs the map and only
 // resumes 15s after he lets go, so it can never fight a drag. ---
