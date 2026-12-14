@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T01:16:41.258447+00:00",
+ "updated": "2026-12-14T01:46:42.458856+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 9 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 24 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Milwaukee Islamic center comes together after targeted shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T01:28:41+00:00",
+   "summary": "The older brother of the victim, David Alston, 21, called his sibling \"a beautiful soul.\"",
+   "url": "https://www.cbsnews.com/news/milwaukee-islamic-center-mourns-comes-together-fatal-targeted-shooting/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Passing showers, gusty winds overnight",
    "source": "WLOX",
@@ -190,12 +200,12 @@
    "marked": false
   },
   {
-   "title": "Journey drummer Deen Castronovo dies after medical emergency, family says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T19:21:04+00:00",
-   "summary": "Deen Castronovo, longtime Journey drummer, died after a medical emergency at Scottsdale Stadium, police say. He was 62.",
-   "url": "https://www.wlox.com/2026/12/13/journey-drummer-deen-castronovo-dies-after-medical-emergency-family-says/",
+   "title": "What to know as Trump prepares to host G20 summit at Doral resort",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T01:19:39+00:00",
+   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
+   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
    "breaking": false,
    "marked": false
   },
@@ -230,16 +240,6 @@
    "marked": false
   },
   {
-   "title": "What to know as Trump prepares to host G20 summit at Doral resort",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:24:53+00:00",
-   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
-   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Ecuador's president says control of 1 port city could solve half the U.S. cocaine trade | 60 Minutes",
    "source": "CBS News",
    "scope": "national",
@@ -260,22 +260,22 @@
    "marked": false
   },
   {
-   "title": "60 Minutes Transcript: Changes at the Louvre after jewel heist",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:22+00:00",
-   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
-   "url": "https://www.cbsnews.com/news/louvre-changing-after-crown-jewel-heist-60-minutes-transcript/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Louvre pushes ahead with security updates, modernization after crown jewel heist | 60 Minutes",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T00:00:22+00:00",
    "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
    "url": "https://www.cbsnews.com/video/louvre-shakeup-60-minutes-video-2026-12-13/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "60 Minutes Transcript: Changes at the Louvre after jewel heist",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:22+00:00",
+   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
+   "url": "https://www.cbsnews.com/news/louvre-changing-after-crown-jewel-heist-60-minutes-transcript/",
    "breaking": false,
    "marked": false
   },
@@ -290,6 +290,16 @@
    "marked": false
   },
   {
+   "title": "60 Minutes Transcript: Ecuador now a priority in U.S. war on drugs",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:17+00:00",
+   "summary": "Ecuador is a global transit hub for cocaine, even though it produces almost none of it. Ecuadorian President Daniel Noboa is working with the U.S. to fight traffickers and to try to save his country.",
+   "url": "https://www.cbsnews.com/news/ecuador-new-frontier-of-trump-administrations-war-on-cocaine-60-minutes-transcript/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Coming up on 60 Minutes: Going backstage with Olivia Rodrigo",
    "source": "CBS News",
    "scope": "national",
@@ -300,12 +310,12 @@
    "marked": false
   },
   {
-   "title": "60 Minutes Transcript: Ecuador now a priority in U.S. war on drugs",
+   "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T00:00:17+00:00",
-   "summary": "Ecuador is a global transit hub for cocaine, even though it produces almost none of it. Ecuadorian President Daniel Noboa is working with the U.S. to fight traffickers and to try to save his country.",
-   "url": "https://www.cbsnews.com/news/ecuador-new-frontier-of-trump-administrations-war-on-cocaine-60-minutes-transcript/",
+   "published": "2026-12-14T00:00:00+00:00",
+   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
+   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
    "breaking": false,
    "marked": false
   },
@@ -326,16 +336,6 @@
    "published": "2026-12-14T00:00:00+00:00",
    "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
    "url": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
-   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
    "breaking": false,
    "marked": false
   },
