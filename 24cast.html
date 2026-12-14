@@ -2188,6 +2188,18 @@
   #tfbrows.dense .tfbw { font-size:19px; line-height:1.28; }
   .tfbmore { font-size:22px; font-weight:800; color:#f5b921; letter-spacing:1px; padding:4px 2px; }
   #scene-tfboard, #scene-boilwater, #scene-health { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
+  #scene-mdotprojects { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
+  #mdpwrap { height:100%; display:flex; flex-direction:column; padding:34px 54px 26px; box-sizing:border-box; }
+  #mdptitle { font-size:44px; font-weight:900; letter-spacing:1px; color:#fff; }
+  #mdptitle b { color:#f5b921; }
+  #mdprows { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:13px; overflow:hidden; }
+  .mdprow { background:rgba(255,255,255,.06); border-left:8px solid #f5b921; border-radius:12px; padding:13px 20px; }
+  .mdprow.done { border-left-color:#22c55e; }
+  .mdph { font-size:27px; font-weight:900; color:#fff; line-height:1.15; }
+  .mdph .mdpwhen { color:#f5b921; font-size:23px; white-space:nowrap; }
+  .mdprow.done .mdpwhen { color:#4ade80; }
+  .mdpw { font-size:21px; color:#c7d8ee; line-height:1.3; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #mdpfoot { font-size:20px; color:#8fb0d8; padding-top:12px; }
   .incpop { width:330px; }
   .incpop .ip-what { font-size:18px; }
   /* boil water / health light pages fill their frame */
@@ -2843,6 +2855,11 @@
         <div class="tag">TRAFFIC BOARD <b>&bull; ONE CITY AT A TIME &mdash; WEST TO EAST</b></div>
         <div id="tfbwrap"><div id="tfbcity">&mdash;</div><div id="tfbrows"></div>
         <div id="tfbfoot">Live MDOT traffic &mdash; refreshed every 15 minutes. The board rotates city by city across visits; a city with no incidents is skipped.</div></div>
+      </div>
+      <div class="scene" id="scene-mdotprojects">
+        <div class="tag">MDOT PROJECTS <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div id="mdpwrap"><div id="mdptitle">ROAD WORK <b>DOWN HERE</b></div><div id="mdprows"></div>
+        <div id="mdpfoot">Mississippi Department of Transportation &mdash; major projects and live roadwork across Hancock, Harrison, Jackson, Pearl River, Stone and George counties.</div></div>
       </div>
       <div class="scene" id="scene-alert">
         <div id="alertwrap">
@@ -3819,7 +3836,7 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-mdotprojects','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -4227,7 +4244,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':18, 'scene-flightdeck':20, 'scene-flightwall':20, 'scene-ships':13, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':26, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10, 'scene-tfboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
+  'scene-alert':10, 'scene-tfboard':13, 'scene-mdotprojects':13, 'scene-breaking':13, 'scene-sponsorcta':13,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
   'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
   'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
@@ -4866,6 +4883,7 @@ function showScene(id, idx){
   if(id==='scene-tfboard' || id==='scene-evac'){ try{ initFlMap(); if(flMap) flMap.resize(); }catch(e){} } /* scenes right before flights: keep its map warm + sized */
   if(id==='scene-map') mapEnter(); else mapLeave();
   if(id==='scene-tfboard') tfbEnter();
+  if(id==='scene-mdotprojects') mdpEnter();
   if(id==='scene-cams') camsEnter(); else camsLeave();
   if(id==='scene-mardigras') mgEnter(); else mgLeave();
   /* flexible scene lengths: the 3D map tour and the Mardi Gras route
@@ -4958,6 +4976,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-history':()=>HISTORY.length>0,
   'scene-countdown':()=>Date.now()<CD_TARGET,
   'scene-traffic':()=>trafficOk,
+  'scene-mdotprojects':()=>mdpOk,
   'scene-cams':()=>camWallOk,
   'scene-map':()=>!!window.maplibregl,
   'scene-ships':()=>!!document.getElementById('scene-ships'),
@@ -8089,6 +8108,49 @@ function tfbEnter(){
   if(tfbAlerts===null){ tfbLoad().then(render); } else { render(); tfbLoad(); }
 }
 tfbLoad(); setInterval(tfbLoad, 900000);
+/* MDOT PROJECTS (Luke, Dec 13, 2026): major projects from
+   roadprojects.json (MDOT Oct 19, 2026 Southern District release,
+   update_roadprojects.py) alternating per visit with live Coast
+   roadwork from traffic-data.json (existing 15-min traffic refresh).
+   Coast bbox only; nothing invented. */
+let mdpProjects=null, mdpOk=false;
+async function mdpLoad(){
+  try{ const j=await (await fetch('roadprojects.json?t='+Date.now())).json();
+    if(!Array.isArray(j.projects)||!j.projects.length) throw new Error('no projects');
+    mdpProjects=j.projects; mdpOk=true;
+  }catch(e){ if(!mdpProjects) mdpOk=false; }
+}
+function mdpEnter(){
+  playEnter('scene-mdotprojects');
+  const render=()=>{
+    const rowsEl=$('mdprows'), titleEl=$('mdptitle'), footEl=$('mdpfoot');
+    if(!rowsEl) return;
+    let page=0;
+    try{ page=parseInt(localStorage.getItem('cc24_mdp_page')||'0',10)||0; }catch(e){}
+    try{ localStorage.setItem('cc24_mdp_page', String((page+1)%2)); }catch(e){}
+    const road=(tfbAlerts||[]).filter(a=>isFinite(a.lat)&&isFinite(a.lon)
+      && a.lat>=30.1&&a.lat<=31.05&&a.lon>=-89.9&&a.lon<=-88.3
+      && /construction|closed/i.test(a.type||''))
+      .sort((x,y)=>sevRankOf(x)-sevRankOf(y));
+    if(page%2===1 && road.length){
+      titleEl.innerHTML='LIVE ROADWORK <b>RIGHT NOW</b>';
+      rowsEl.innerHTML=road.slice(0,5).map(a=>{ const L=incidentLabel(a);
+        return `<div class="mdprow" style="border-left-color:${L.sev}"><div class="mdph">${escW(expandText(L.head))} <span class="mdpwhen">${escW(a.end?'thru '+a.end:'')}</span></div><div class="mdpw">${escW(incidentStory(a))}</div></div>`; }).join('')
+        +(road.length>5?`<div class="tfbmore">+ ${road.length-5} MORE ROADWORK ALERTS — SEE THE TRAFFIC BOARD AND THE PULSE</div>`:'');
+      footEl.textContent='Live MDOT roadwork — Mississippi 511, refreshed every 15 minutes. Expect delays near crews; move over for roadside workers.';
+      return;
+    }
+    titleEl.innerHTML='MDOT MAJOR PROJECTS <b>ON THE COAST</b>';
+    const projs=(mdpProjects||[]).slice(0,6);
+    rowsEl.innerHTML=projs.map(pr=>{
+      const done=/complete/i.test(pr.timeframe||'');
+      return `<div class="mdprow${done?' done':''}"><div class="mdph">${escW(pr.name)} <span class="mdpwhen">${escW(pr.timeframe||'')}</span></div><div class="mdpw">${escW(pr.location||'')} — ${escW(pr.work||'')}</div></div>`; }).join('');
+    footEl.textContent='Source: Mississippi Department of Transportation, Southern District project update, Oct. 19, 2026. Live roadwork on the next visit.';
+  };
+  if(mdpProjects===null){ mdpLoad().then(()=>{ if(tfbAlerts===null) tfbLoad().then(render); else render(); }); }
+  else { render(); mdpLoad(); }
+}
+mdpLoad(); setInterval(mdpLoad, 21600000);
 async function loadModel(){
   try{
     const j=await (await fetch('https://gulfxtv.github.io/gulfx-ticker/viper-model.json?t='+Date.now())).json();
