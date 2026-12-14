@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T11:17:58.001218+00:00",
+ "updated": "2026-12-14T11:46:33.614754+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -50,13 +50,23 @@
    "marked": false
   },
   {
-   "title": "Man indicted on murder charge after boy dies 5 years following shooting",
+   "title": "At least 62 killed in strong earthquake in China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T11:27:51+00:00",
+   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
+   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "A warm Monday break before the chill: South Mississippi faces a midweek freeze",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-14T09:57:19+00:00",
-   "summary": "A man faces a murder charge after Marcellus Whitehead, 13, died from injuries suffered in a 2021 Cincinnati shooting, police said.",
-   "url": "https://www.wlox.com/2026/12/14/man-indicted-murder-charge-after-boy-dies-5-years-following-shooting/",
-   "breaking": true,
+   "published": "2026-12-14T11:42:53+00:00",
+   "summary": "Keep an umbrella handy Monday, then get ready to protect people, pets and plants before temperatures plunge Tuesday night.",
+   "url": "https://www.wlox.com/2026/12/14/warm-monday-break-before-chill-south-mississippi-faces-midweek-freeze/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -66,6 +76,16 @@
    "published": "2026-12-14T10:50:20+00:00",
    "summary": "Jonathan, a Seychelles giant tortoise recognized as the world\u2019s oldest-known living land animal, has reached his estimated 194th birthday.",
    "url": "https://www.wlox.com/2026/12/14/jonathan-tortoise-worlds-oldest-living-land-animal-has-reached-new-birthday-milestone/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Man indicted on murder charge after boy dies 5 years following shooting",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T09:57:19+00:00",
+   "summary": "A man faces a murder charge after Marcellus Whitehead, 13, died from injuries suffered in a 2021 Cincinnati shooting, police said.",
+   "url": "https://www.wlox.com/2026/12/14/man-indicted-murder-charge-after-boy-dies-5-years-following-shooting/",
    "breaking": false,
    "marked": false
   },
@@ -146,16 +166,6 @@
    "published": "2026-12-14T06:46:24+00:00",
    "summary": "A strong earthquake struck northwestern China early Monday, killing at least 62 people, according to state media. Rescuers searched for people trapped in the rubble in freezing temperatures.",
    "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "At least 61 killed in strong earthquake in China",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T05:52:11+00:00",
-   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
-   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
    "breaking": false,
    "marked": false
   }
