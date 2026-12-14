@@ -446,6 +446,22 @@
   /* severe alert takeover scene */
   #scene-alert { background:linear-gradient(165deg,#5c0d08,#2a0503); }
 #scene-slate{background:radial-gradient(120% 90% at 50% 0%,#12325e 0%,#0b2447 45%,#071426 100%);overflow:hidden}
+  /* Luke Dec 14: slate = Mississippi outline + major roads, radar sweep from Gulfport */
+  #slate-msmap{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85;pointer-events:none}
+  .slate-state{fill:rgba(53,196,255,.10);stroke:none}
+  .slate-state-line{fill:none;stroke:rgba(159,194,232,.75);stroke-width:3;filter:drop-shadow(0 0 7px rgba(53,196,255,.55))}
+  .slate-ring{fill:none;stroke:rgba(53,196,255,.20);stroke-width:1.6}
+  .slate-road{fill:none;stroke:rgba(159,194,232,.70);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+  .slate-interstate{stroke:rgba(245,185,33,.78);stroke-width:4.5;filter:drop-shadow(0 0 5px rgba(245,185,33,.45))}
+  .slate-city{fill:#eaf4ff;stroke:#35c4ff;stroke-width:2}
+  .slate-citylabel{fill:rgba(234,244,255,.82);font-size:19px;font-weight:800;letter-spacing:2px}
+  .slate-roadlabel{fill:rgba(245,185,33,.9);font-size:18px;font-weight:900;letter-spacing:1px}
+  .slate-origin{fill:#f5b921;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 12px rgba(245,185,33,.9))}
+  .slate-sweepg{animation:slatesweep 7s linear infinite}
+  .slate-wedge{fill:rgba(53,255,170,.16)}
+  .slate-sweepline{stroke:rgba(120,255,205,.9);stroke-width:3}
+  @keyframes slatesweep{to{transform:rotate(360deg)}}
+  #scene-slate #slate-wrap{text-shadow:0 3px 22px rgba(0,0,0,.85),0 0 44px rgba(4,12,24,.9)}
   #slate-beam{position:absolute;left:50%;top:-46%;width:150%;padding-top:150%;transform:translateX(-50%);
     background:conic-gradient(from 0deg,transparent 0deg,rgba(245,185,33,.13) 14deg,transparent 30deg,
       transparent 180deg,rgba(245,185,33,.13) 194deg,transparent 210deg);
@@ -3222,7 +3238,34 @@
         </div>
       </div>
       <div class="scene" id="scene-slate">
-        <div id="slate-beam"></div>
+        <svg id="slate-msmap" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><clipPath id="slate-msclip"><path d="M906,75 L1275,75 L1275,131 L1228,131 L1228,735 L1240,832 L1212,841 L1154,836 L1119,841 L1077,850 L1023,870 L995,737 L881,735 L750,735 L715,643 L776,570 L806,512 L768,422 L753,337 L802,257 L860,207 L881,141 L906,75 Z"/></clipPath></defs>
+        <path class="slate-state" d="M906,75 L1275,75 L1275,131 L1228,131 L1228,735 L1240,832 L1212,841 L1154,836 L1119,841 L1077,850 L1023,870 L995,737 L881,735 L750,735 L715,643 L776,570 L806,512 L768,422 L753,337 L802,257 L860,207 L881,141 L906,75 Z"/>
+        <g clip-path="url(#slate-msclip)">
+        <circle class="slate-ring" cx="1119" cy="839" r="140"/>
+        <circle class="slate-ring" cx="1119" cy="839" r="280"/>
+        <circle class="slate-ring" cx="1119" cy="839" r="420"/>
+        <circle class="slate-ring" cx="1119" cy="839" r="560"/>
+        <circle class="slate-ring" cx="1119" cy="839" r="700"/>
+        <path class="slate-road slate-interstate" d="M951,75 L995,278 L928,521 L881,695 L881,735"><title>I-55</title></path>
+        <path class="slate-road slate-interstate" d="M806,512 L928,521 L1187,511 L1228,512"><title>I-20</title></path>
+        <path class="slate-road slate-interstate" d="M1187,511 L1084,681 L1016,813 L995,867"><title>I-59</title></path>
+        <path class="slate-road slate-interstate" d="M1023,842 L1077,849 L1119,839 L1154,834 L1212,839 L1240,831"><title>I-10</title></path>
+        <path class="slate-road slate-interstate" d="M960,83 L1016,96 L1133,159 L1187,197 L1249,207"><title>I-22</title></path>
+        <path class="slate-road" d="M1119,839 L1110,758 L1084,681 L928,521"><title>US 49</title></path>
+        <path class="slate-road" d="M1034,852 L1077,850 L1119,841 L1154,836 L1212,841"><title>US 90</title></path>
+        <path class="slate-road" d="M715,643 L881,695 L1084,681 L1228,752"><title>US 98</title></path>
+        <path class="slate-road" d="M753,337 L928,319 L1167,331 L1235,324"><title>US 82</title></path>
+        <path class="slate-road" d="M906,92 L860,207 L753,337 L806,512 L715,643"><title>US 61</title></path>
+        <path class="slate-road" d="M1219,85 L1187,197 L1187,511 L1198,624 L1228,702"><title>US 45</title></path>
+        </g>
+        <path class="slate-state-line" d="M906,75 L1275,75 L1275,131 L1228,131 L1228,735 L1240,832 L1212,841 L1154,836 L1119,841 L1077,850 L1023,870 L995,737 L881,735 L750,735 L715,643 L776,570 L806,512 L768,422 L753,337 L802,257 L860,207 L881,141 L906,75 Z"/>
+        <circle class="slate-city" cx="1119" cy="839" r="6"/><text class="slate-citylabel" x="1133" y="845">GULFPORT</text>
+        <text class="slate-roadlabel" x="1164" y="824">I-10</text>
+        <text class="slate-roadlabel" x="1143" y="149">I-22</text>
+        <g clip-path="url(#slate-msclip)"><g class="slate-sweepg" style="transform-origin:1119px 839px"><path class="slate-wedge" d="M1119,839 L1119,139 A700,700 0 0 1 1671,408 Z"/><line class="slate-sweepline" x1="1119" y1="839" x2="1119" y2="139"/></g></g>
+        <circle class="slate-origin" cx="1119" cy="839" r="10"/>
+        </svg>
         <div id="slate-wrap">
           <div id="slate-brand">COAST <span>BEACON</span></div>
           <div id="slate-brandsub">GulfX TV &bull; Mississippi Gulf Coast &bull; Always On</div>
