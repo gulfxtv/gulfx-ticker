@@ -2217,13 +2217,20 @@
   .fbtile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(0,0,0,.7); }
   .fbtile.accent { background:linear-gradient(180deg,#ffc93c 0%,#f5b921 49%,#d99a0d 50%,#eaa914 100%); color:#1a1408; }
   .fbtile.accent::after { background:rgba(90,60,0,.45); }
-  #fbboard[data-theme="blue"] .fbtile.accent { background:linear-gradient(180deg,#5db9f5 0%,#38a3e8 49%,#1f83c4 50%,#2b94d8 100%); color:#04121f; }
-  #fbboard[data-theme="green"] .fbtile.accent { background:linear-gradient(180deg,#4ade80 0%,#2fbf63 49%,#1e9c4c 50%,#27ad58 100%); color:#04170b; }
-  #fbboard[data-theme="red"] .fbtile.accent { background:linear-gradient(180deg,#f87171 0%,#ef4444 49%,#c92f2f 50%,#dd3a3a 100%); color:#1f0505; }
-  #fbboard[data-theme="white"] .fbtile.accent { background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 49%,#d9d9d9 50%,#e8e8e8 100%); color:#111; }
+  .fboard[data-theme="blue"] .fbtile.accent { background:linear-gradient(180deg,#5db9f5 0%,#38a3e8 49%,#1f83c4 50%,#2b94d8 100%); color:#04121f; }
+  .fboard[data-theme="green"] .fbtile.accent { background:linear-gradient(180deg,#4ade80 0%,#2fbf63 49%,#1e9c4c 50%,#27ad58 100%); color:#04170b; }
+  .fboard[data-theme="red"] .fbtile.accent { background:linear-gradient(180deg,#f87171 0%,#ef4444 49%,#c92f2f 50%,#dd3a3a 100%); color:#1f0505; }
+  .fboard[data-theme="white"] .fbtile.accent { background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 49%,#d9d9d9 50%,#e8e8e8 100%); color:#111; }
   .fbtile.flip { animation:fbflip .16s ease-in-out; }
   @keyframes fbflip { 0%{transform:rotateX(0)} 50%{transform:rotateX(-72deg)} 100%{transform:rotateX(0)} }
   #fbfoot { font-size:18px; color:#8a7a55; margin-top:20px; letter-spacing:3px; font-weight:700; }
+  /* FLIGHT INFORMATION Festaboard rebuild (Luke, Dec 14, 2026) */
+  #scene-flights { background:radial-gradient(1300px 760px at 50% 42%,#1a1408,#050505 78%); }
+  #flfbwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:88px 30px 24px; box-sizing:border-box; }
+  #flfbtitle { font-size:30px; font-weight:900; letter-spacing:6px; color:#f5ead2; margin-bottom:4px; }
+  #flfbtitle b { color:#f5b921; }
+  #flfbsub { font-size:18px; letter-spacing:5px; color:#a08c5f; margin-bottom:20px; font-weight:700; }
+  #flfbfoot { font-size:18px; color:#8a7a55; margin-top:20px; letter-spacing:3px; font-weight:700; text-align:center; }
 
   #mdpwrap { height:100%; display:flex; flex-direction:column; padding:92px 54px 26px; box-sizing:border-box; }
   #mdptitle { font-size:44px; font-weight:900; letter-spacing:1px; color:#fff; }
@@ -2905,7 +2912,7 @@
 <div class="scene" id="scene-flapboard">
         <div class="tag">COAST BOARD <b>&bull; FESTABOARD STYLE</b></div>
         <div id="fbwrap"><div id="fbtitle">THE COAST <b>BOARD</b></div><div id="fbsub">FLIGHTS &bull; WEATHER &bull; EVENTS &bull; TIDES</div>
-        <div id="fbboard"></div>
+        <div id="fbboard" class="fboard"></div>
         <div id="fbfoot">COAST BEACON &bull; ALWAYS ON</div></div>
       </div>
       <div class="scene" id="scene-alert">
@@ -2942,9 +2949,10 @@
         </div>
       </div>
       <div class="scene" id="scene-flights">
-        <div class="tag">FLIGHT DELAYS <b>&bull; REGIONAL AIRPORTS</b></div>
-        <div id="flplane">✈</div>
-        <div id="flwrap"><div id="flboard"><div class="flb-head"><span>AIRPORT</span><span>STATUS</span><span>FAA DETAILS</span></div><div id="flrows"></div></div><div id="flbottom"><div id="flmap"><div class="flmtitle">GETTING THERE — FROM GULFPORT ★</div><div id="flmap3d"></div><div class="flmleg"><span><i style="background:#22c55e"></i>No FAA delay</span><span><i style="background:#f5b921"></i>Delay</span><span><i style="background:#ef4444"></i>Severe · Closed</span><span><i style="background:#a855f7"></i>Emergency</span></div></div><div id="flstrip"><div class="fls-title">DRIVE &amp; LEAVE-EARLIER CHECK — TYPICAL DRIVE FROM GULFPORT</div><div id="flsrows"></div></div></div><div id="flfoot">Delay status: FAA NAS — no delay program reads “No delays reported.” Drive times: planning estimates, not live traffic. <span id="flasof"></span><span id="flpageind"></span></div></div>
+        <div class="tag">FLIGHT INFORMATION <b>&bull; REGIONAL AIRPORTS</b></div>
+        <div id="flfbwrap"><div id="flfbtitle">FLIGHT <b>INFORMATION</b></div><div id="flfbsub">FAA STATUS &bull; REGIONAL AIRPORTS</div>
+        <div id="flfbboard" class="fboard"></div>
+        <div id="flfbfoot">FAA NAS DELAY STATUS &bull; <span id="flasof"></span><span id="flpageind"></span></div></div>
       </div>
       <div class="scene" id="scene-flightdeck">
         <iframe id="fdframe" title="Coast Flight Deck — live aircraft" scrolling="no"></iframe>
@@ -4828,31 +4836,12 @@ if(PREVIEW){
 function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
-  flActive=true; initFlMap();
-  /* Luke, Dec 10: no map resize/refit at enter — it blocks the main
-     thread and stalls the fade + flap clock (measured: first frame
-     3.7s late headless). The map is precached and pre-fitted during
-     the preceding scenes; only refit if that never happened, and
-     then after the opening flap has settled. */
-  if(!flFitted) setTimeout(()=>fitFlMap(), 3200);
-  if(flMapReady) startFlDots();
-  flPageIdx=0;
-  /* Luke, Dec 10: paint page 1 synchronously at enter (.on is
-     already applied by showScene) so the first frame the viewer
-     sees is scrambled tiles mid-flip — never the old pre-settled
-     board, and never a flip that ran off-screen during the fade.
-     The .25s flights fade above keeps the clock honest. */
+  flActive=true; flPageIdx=0;
   paintFlights();
   if(flPageTimer) clearInterval(flPageTimer);
-  /* Luke, Dec 10: slow the Vista board down — the split-flap was
-     being cut off. Flap now settles in ~2.5-3.3s (slowed Dec 10
-     2nd pass), so each page holds 9s: animation completes, then ~6s of
-     still board to read. Scene hold is 18s (2 pages x 9s) and
-     flFlip never wraps back to page 1 mid-visit, so no fresh flap
-     animation starts right as the scene leaves. */
-  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 9000);
+  flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 6000);
 }
-function flightsLeave(){ flActive=false; stopFlDots();
+function flightsLeave(){ flActive=false; stopFlDots(); flFbTimers.forEach(clearTimeout); flFbTimers=[];
   if(flPageTimer){ clearInterval(flPageTimer); flPageTimer=null; }
   clearFlapTimers(); }
 function playEnter(id){
@@ -9986,57 +9975,41 @@ function flapifyPlain(el, text, rowIdx, step, pool){
   },45);
   (pool||flFlapTimers).push(iv);
 }
+let flFbTimers=[];
 function paintFlights(){
   const list=FL_LIST; if(!list.length) return;
   const pages=flPages();
   if(flPageIdx>=pages) flPageIdx=0;
   const slice=flSlice(flPageIdx);
-  const paint=()=>{
-    clearFlapTimers();
-    $('flrows').innerHTML=slice.map((a,i)=>{ const st=flLevel(a);
-      return `<div class="flb-row" style="--i:${i}"><div class="flb-apt"><span class="flb-code">${escW(a.code)}</span><span class="flb-city">${escW(a.city||'')}</span></div>`+
-      `<span class="flb-status ${st.cls}"><span class="flb-dot"></span><span class="flb-slab">${escW(st.label)}</span></span><div class="flb-det"></div></div>`;
-    }).join('');
-    slice.forEach((a,i)=>{ const row=$('flrows').children[i]; if(!row) return;
-      /* whole row flips in split-flap style: code tiles, then the
-         status label and details letters lock left-to-right — the
-         status DOT is solid color from the first frame, and
-         everything settles over ~2.5-3.3s like a real Solari board
-         (Luke, Dec 10: slow flap), then sits crisp.
-         The CITY NAME is never scrambled (Luke, Dec 9): the glyph
-         scramble spelled "Gulfport–Biloxi" as random letters for
-         ~half a second on every paint, and the wider random glyphs
-         overflowed the column so the name also read as cut off —
-         the city prints clean and complete from the first frame. */
-      flapify(row.querySelector('.flb-code'), a.code, i);
-      const cityEl=row.querySelector('.flb-city'); if(cityEl) cityEl.textContent=a.city||'';
-      flapifyPlain(row.querySelector('.flb-slab'), flLevel(a).label, i);
-      const det=row.querySelector('.flb-det');
-      if(a.delayed){ const parts=[];
-        if(a.avgDelay) parts.push('Average delay '+a.avgDelay);
-        if(a.reason) parts.push(a.reason);
-        flapifyPlain(det, parts.length?parts.join(' — '):'Delay program in effect (FAA)', i, 42);
-      } else { /* FAA details only — the drive-corridor status lives
-         in the strip below; repeating the full MDOT incident title
-         here wrapped to 3 lines, inflated every row, and crushed
-         the map + drive strip (Luke, Dec 10: overlapping) */
-        flapifyPlain(det, 'No delays reported', i, 42); }
+  flFbTimers.forEach(clearTimeout); flFbTimers=[];
+  const worst=Math.max(...slice.map(a=>flLevel(a).level));
+  const theme=worst>=3?'red':worst===2?'amber':'green';
+  const rows=[fbCenter('FLIGHT INFORMATION')];
+  slice.forEach(a=>{ const st=flLevel(a);
+    let line=a.code+' '+st.label;
+    if(a.delayed&&a.avgDelay) line+=' '+String(a.avgDelay).toUpperCase().replace(' MIN','M').replace(' MINS','M');
+    rows.push(fbLine(line)); });
+  while(rows.length<FB_ROWS) rows.push(fbCenter('COAST BEACON'));
+  const sub=$('flfbsub'); if(sub) sub.textContent='FAA STATUS - REGIONAL AIRPORTS'+(pages>1?' - PAGE '+(flPageIdx+1)+' OF '+pages:'');
+  const board=$('flfbboard'); if(!board) return;
+  board.innerHTML=''; board.dataset.theme=theme;
+  const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  rows.slice(0,FB_ROWS).forEach((row,r)=>{
+    const rowEl=document.createElement('div'); rowEl.className='fbrow';
+    row.split('').forEach((ch,c)=>{
+      const t=document.createElement('div');
+      t.className='fbtile'+(r===0&&ch!==' '?' accent':'');
+      t.textContent=' '; rowEl.appendChild(t);
+      if(ch===' ') return;
+      const steps=3+((r*7+c*3)%5);
+      for(let stp=0;stp<=steps;stp++){
+        flFbTimers.push(setTimeout(()=>{ t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
+          t.textContent = stp===steps ? ch : glyphs[(r*13+c*7+stp*11)%glyphs.length]; }, 120+r*160+c*45+stp*150));
+      }
     });
-    $('flsrows').innerHTML=slice.map(a=>{
-      const apt=APT[a.code]||{}; const cor=corridorFor(a.code);
-      const warn=a.delayed || !!cor.found;
-      return `<div class="fls-row"><span class="fls-code">${escW(a.code)}</span>`+
-      `<span class="fls-drive">🚗 ${escW(apt.drive||'')}</span>`+
-      `<span class="fls-corr">${escW(cor.road)}: ${cor.found?escW(cor.found.title):'no incidents reported'}</span>`+
-      `<span class="fls-flag ${warn?'warn':'ok'}">${warn?'⚠ Leave earlier':'✓ Normal travel'}</span></div>`;
-    }).join('');
-    const ind=$('flpageind'); if(ind) ind.textContent=pages>1?`• AIRPORTS PAGE ${flPageIdx+1} OF ${pages}`:'';
-    renderFlMap(list); };
-  /* paint immediately — the old 310ms fade-out/in blanked the whole
-     board on every page flip, stacking dead time on top of the rise
-     and the letter scramble (a big part of why the status read as
-     unreadable). The split-flap flip IS the transition now. */
-  paint();
+    board.appendChild(rowEl);
+  });
+  const ind=$('flpageind'); if(ind) ind.textContent=pages>1?'PAGE '+(flPageIdx+1)+' OF '+pages:'';
 }
 function flFlip(){
   const pages=flPages();
@@ -10046,7 +10019,7 @@ function flFlip(){
 }
 let flMap=null, flMapReady=false, flMarkers=[], flDots=[], flDotRAF=null, flActive=false, flFitted=false;
 function initFlMap(){
-  if(flMap || !window.maplibregl) return;
+  if(flMap || !window.maplibregl || !$('flmap3d')) return;
   /* Luke, Dec 10: same 3D map as the traffic scene — same Liberty
      basemap, 45° tilt, 3D buildings, navy background */
   flMap=new maplibregl.Map({ container:'flmap3d', style:'https://tiles.openfreemap.org/styles/liberty',
