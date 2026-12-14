@@ -238,14 +238,24 @@ outer.set(opad);outer.set(ih,64);
 var oh=cbSha256(outer),hex='';
 for(i=0;i<32;i++)hex+=('0'+oh[i].toString(16)).slice(-2);
 return hex;}
+function cbCanon(v){if(v===null||typeof v!=='object')return JSON.stringify(v);
+if(Array.isArray(v))return '['+v.map(cbCanon).join(',')+']';
+return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cbCanon(v[k]);}).join(',')+'}';}
   function verifyEnv(env) {
     if (!env || typeof env.sig !== 'string' || !/^[0-9a-f]{64}$/.test(env.sig)) return false;
     var copy = {};
     Object.keys(env).forEach(function (k) { if (k !== 'sig') copy[k] = env[k]; });
-    var want = cbHmacHex(CB_SIGN_KEY, JSON.stringify(copy));
-    var diff = 0;
-    for (var i = 0; i < 64; i++) diff |= want.charCodeAt(i) ^ env.sig.charCodeAt(i);
-    return diff === 0;
+    /* Dec 14 diag: canonical (sorted-key) signing first so any key-order
+       mangling in transit cannot break verification; legacy order second
+       so older cached control pages still verify. */
+    var cands = [cbHmacHex(CB_SIGN_KEY, cbCanon(copy)),
+                 cbHmacHex(CB_SIGN_KEY, JSON.stringify(copy))];
+    for (var c = 0; c < cands.length; c++) {
+      var diff = 0;
+      for (var i = 0; i < 64; i++) diff |= cands[c].charCodeAt(i) ^ env.sig.charCodeAt(i);
+      if (diff === 0) return true;
+    }
+    return false;
   }
   /* statePatch allowlist (Dec 13): relay may never move the topic,
      server, alert topic, or persistence-only keys — those only ever
@@ -322,7 +332,7 @@ return hex;}
           try { handleEnvelope(JSON.parse(payload)); } catch (e) {}
         },
         function (up) { mqttUp = up;
-          if (up) { log('[relay] MQTT connected'); publishState({ reason: 'hello-mqtt' }); } });
+          if (up) { log('[relay] MQTT connected'); publishState({ reason: 'hello-mqtt' }); publishDiag('mqtt-up'); } });
     }
 
     try { /* replay dedupe survives an OBS source refresh */
@@ -368,12 +378,12 @@ return hex;}
       if (isLevel) leaseLevelSent++;
       if (mqtt && env.kind !== 'level') {
         mqtt.publish('coastbeacon/' + topic + '-up', body);
-        if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state'))
+        if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state' || env.kind === 'diag'))
           mqtt.publish('coastbeacon/' + DEFAULT_TOPIC + '-up', body);
       }
       /* Dec 14 self-heal: ack/state also to built-in topic's up feed
          when this page cached a different (rotated) topic. */
-      if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state')) {
+      if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state' || env.kind === 'diag')) {
         fetchFn(server + '/' + DEFAULT_TOPIC + '-up', { method: 'POST', body: body,
           headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
       }
@@ -396,10 +406,46 @@ return hex;}
         return true;
       });
     }
+    /* Dec 14 diag beacon: proves to the control room that this page is
+       alive, which transports are up, and WHY commands were rejected.
+       kind:'diag' bypasses the daily state cap; cadence below keeps
+       ntfy quota sane (2min x10 after load, then 10min). */
+    var lastReject = null, lastRejectAckAt = 0, diagCount = 0;
+    function noteReject(env, reason) {
+      lastReject = { reason: reason, kind: env && env.kind || null,
+        at: now(), envAt: env && Number(env.at) || null,
+        skewMs: env && Number(env.at) ? now() - Number(env.at) : null };
+      log('[relay] rejected ' + (env && env.kind) + ': ' + reason);
+      /* ack the rejection (throttled) so control shows the real reason
+         instead of a silent no-confirmation. Unsigned included: the ack
+         grants nothing, it only reports. */
+      if (ackEnabled && env && env.id && (env.kind === 'cmd' || env.kind === 'mute' || env.kind === 'ping')
+          && now() - lastRejectAckAt > 4000) {
+        lastRejectAckAt = now();
+        publishUp({ kind: 'ack', ackId: env.id, result: 'rejected:' + reason,
+          skewMs: lastReject.skewMs }, false);
+      }
+    }
+    function publishDiag(reason) {
+      var st = currentSource();
+      return publishUp({ kind: 'diag', reason: reason || 'tick', scene: st.scene,
+        transport: transport, mqttUp: mqttUp, topicIsDefault: topic === DEFAULT_TOPIC,
+        rx: stats.rx, applied: stats.applied, rejected: stats.rejected,
+        unsigned: stats.unsigned || 0, deduped: stats.deduped,
+        lastReject: lastReject, diagV: 1 }, false);
+    }
+    setTimeout(function () { publishDiag('boot+20s'); }, 20000);
+    setInterval(function () {
+      diagCount++;
+      if (diagCount > 10 && diagCount % 5 !== 0) return; /* -> 10min cadence */
+      publishDiag('tick');
+    }, 120000);
     function publishState(extra) {
       var st = currentSource();
       var env = { kind: 'state', scene: st.scene, src: st.src, playing: st.playing,
-                  muted: st.muted, masterMute: masterMuted, transport: transport };
+                  muted: st.muted, masterMute: masterMuted, transport: transport,
+                  mqttUp: mqttUp, rx: stats.rx, rejected: stats.rejected,
+                  lastReject: lastReject };
       if (extra) Object.keys(extra).forEach(function (k) { env[k] = extra[k]; });
       return publishUp(env, false);
     }
@@ -589,9 +635,10 @@ return hex;}
       var t = Number(at);
       if (!isFinite(t) || t <= 0) return false;
       if (t < 1e12) t *= 1000; /* accept epoch seconds too */
-      /* Dec 13: 3-min replay window (was 10) — relay is instant,
-         anything older is a replay or a badly skewed clock */
-      return now() - t <= 3 * 60000 && t - now() <= 60000;
+      /* Dec 14: widened (was 3min/1min) — a skewed OBS-PC clock silently
+         ate every TAKE with no ack. Replay still stopped by persisted
+         env-id + cmd-id dedupe below. */
+      return now() - t <= 10 * 60000 && t - now() <= 5 * 60000;
     }
     function validateCmd(cmd) {
       if (!cmd || typeof cmd !== 'object' ||
@@ -599,7 +646,7 @@ return hex;}
       var id = Number(cmd.id);
       /* r5: id is a Date.now() ms stamp — a huge/future id would poison
          ctlCmdSeen and dedupe every later legit TAKE forever */
-      if (!Number.isInteger(id) || id <= 0 || id > now() + 60000) return null;
+      if (!Number.isInteger(id) || id <= 0 || id > now() + 5 * 60000) return null;
       if (!fresh(cmd.at)) return null;
       var out = { type: cmd.type, id: id, at: Number(cmd.at) > 1e12 ? Math.floor(cmd.at / 1000) : Number(cmd.at) };
       if (cmd.type === 'cut') {
@@ -640,7 +687,7 @@ return hex;}
     }
     function applyCmd(cmd) {
       var seen = Number(g('ctlCmdSeen')) || 0;
-      if (seen > now() + 60000) { /* poisoned dedupe self-heal */
+      if (seen > now() + 5 * 60000) { /* poisoned dedupe self-heal */
         seen = 0; setG('ctlCmdSeen', 0);
         try { global.localStorage.setItem('cc24_ctl_cmd', '0'); } catch (e) {}
       }
@@ -786,12 +833,12 @@ return hex;}
     }
     function handleEnvelope(env) {
       stats.rx++;
-      if (!env || env.v !== 1 || typeof env.kind !== 'string') { stats.rejected++; return; }
-      if (!env.id || typeof env.id !== 'string' || env.id.length > 48) { stats.rejected++; return; }
-      if (!fresh(env.at)) { stats.rejected++; return; }
+      if (!env || env.v !== 1 || typeof env.kind !== 'string') { stats.rejected++; noteReject(env, 'bad-shape'); return; }
+      if (!env.id || typeof env.id !== 'string' || env.id.length > 48) { stats.rejected++; noteReject(env, 'bad-id'); return; }
+      if (!fresh(env.at)) { stats.rejected++; noteReject(env, 'stale-or-future-clock'); return; }
       if (!verifyEnv(env)) { /* unsigned/forged: topic alone is not enough */
         stats.rejected++; stats.unsigned = (stats.unsigned || 0) + 1;
-        log('[relay] rejected unsigned/badly-signed ' + env.kind);
+        noteReject(env, 'bad-signature');
         return;
       }
       if (!rememberEnv(env.id)) { stats.deduped++; return; }
@@ -806,12 +853,12 @@ return hex;}
       var result = null;
       if (env.kind === 'cmd') {
         var cmd = validateCmd(env.cmd);
-        if (!cmd) { stats.rejected++; return; }
+        if (!cmd) { stats.rejected++; noteReject(env, 'cmd-invalid(scene/clock/id)'); return; }
         result = applyCmd(cmd);
         if (ackEnabled) publishUp({ kind: 'ack', ackId: env.id, cmdId: cmd.id,
           cmdType: cmd.type, result: result }, false);
       } else if (env.kind === 'mute') {
-        if (typeof env.muted !== 'boolean') { stats.rejected++; return; }
+        if (typeof env.muted !== 'boolean') { stats.rejected++; noteReject(env, 'mute-invalid'); return; }
         setMasterMute(env.muted, Number(env.at));
         stats.applied++;
         if (ackEnabled) publishUp({ kind: 'ack', ackId: env.id, cmdType: 'mute',
@@ -867,7 +914,7 @@ return hex;}
         catch (e) { sseFailures++; scheduleReconnect(); return; }
         var opened = false;
         es.onopen = function () { opened = true; backoffMs = 1000; lastEventAt = now();
-          log('[relay] SSE connected'); publishState({ reason: 'hello' }); };
+          log('[relay] SSE connected'); publishState({ reason: 'hello' }); publishDiag('sse-up'); };
         es.onmessage = function (e) { handleNtfyMessage(e.data); };
         es.onerror = function () {
           if (!opened) sseFailures++;
@@ -881,7 +928,7 @@ return hex;}
         try { ws = new WS(wsUrl); }
         catch (e) { scheduleReconnect(); return; }
         ws.onopen = function () { backoffMs = 1000; lastEventAt = now();
-          log('[relay] WS connected'); publishState({ reason: 'hello' }); };
+          log('[relay] WS connected'); publishState({ reason: 'hello' }); publishDiag('ws-up'); };
         ws.onmessage = function (e) { handleNtfyMessage(e.data); };
         ws.onerror = function () { try { ws.close(); } catch (e) {} };
         ws.onclose = function () { ws = null; transport = null; scheduleReconnect(); };

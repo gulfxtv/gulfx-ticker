@@ -95,10 +95,12 @@ outer.set(opad);outer.set(ih,64);
 var oh=cbSha256(outer),hex='';
 for(i=0;i<32;i++)hex+=('0'+oh[i].toString(16)).slice(-2);
 return hex;}
-  function signEnv(env) {
+  function cbCanon(v){if(v===null||typeof v!=='object')return JSON.stringify(v);
+if(Array.isArray(v))return '['+v.map(cbCanon).join(',')+']';
+return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cbCanon(v[k]);}).join(',')+'}';}
+function signEnv(env) {
     delete env.sig;
-    env.sig = cbHmacHex(CB_SIGN_KEY, JSON.stringify(env));
-    return env;
+    env.sig = cbHmacHex(CB_SIGN_KEY, cbCanon(env));
   }
   /* ==== MQTT fallback transport (Dec 14 2026) ====
      ntfy appears blocked/dead on Luke's OBS path (TAKE sent, no
@@ -222,6 +224,22 @@ return hex;}
     var backoffMs = 1000, reconnectTimer = null, lastEventAt = 0, sseFailures = 0;
     var lastLevel = null, lastLevelAt = 0, lastState = null, sponsorLog = [];
     var pendingAcks = {}; /* envId -> {label, at} */
+    var chanLink = null; /* Dec 14: last channel diag/state beacon */
+    var controlBootAt = now();
+    function chanLinkText() {
+      if (!chanLink) return now() - controlBootAt > 30000
+        ? 'Channel: NO BEACON — OBS page not running/receiving relay (check OBS source URL + refresh cache)'
+        : 'Channel: waiting for beacon…';
+      var age = Math.round((now() - chanLink.at) / 1000);
+      var t = 'Channel: seen ' + age + 's ago · ntfy ' + (chanLink.transport || 'down') +
+        ' · MQTT ' + (chanLink.mqttUp ? 'up' : 'down') +
+        (chanLink.scene ? ' · ' + chanLink.scene : '');
+      if (chanLink.lastReject && now() - chanLink.lastReject.at < 600000)
+        t += ' · last reject: ' + chanLink.lastReject.reason +
+          (chanLink.lastReject.skewMs != null
+            ? ' (clock skew ' + Math.round(chanLink.lastReject.skewMs / 1000) + 's)' : '');
+      return t;
+    }
     var leaseTimer = null, meterWanted = false;
     var stats = { sent: 0, sendFail: 0, acks: 0, levels: 0, sponsors: 0, chunked: 0 };
     var mqttUp = false;
@@ -341,7 +359,8 @@ return hex;}
         /* Dec 14: silent no-ack = TAKE looked dead. Say so loudly
            with the fix (OBS cache is the usual culprit). */
         status('No confirmation from channel for ' + label +
-          ' — sent on BOTH relays (ntfy + MQTT backup). OBS may be on a stale cached page: right-click Browser source > Refresh cache of current page, then TAKE again. (control.json backup only works with a GitHub token in Settings.)');
+          ' — sent on BOTH relays (ntfy + MQTT backup). ' + chanLinkText() +
+          '. OBS: right-click Browser source > Refresh cache of current page, then TAKE again.');
         var L = $('landing');
         if (L) {
           L.style.display = 'block';
@@ -510,8 +529,17 @@ return hex;}
         sponsorLog.unshift({ name: String(env.name || ''), at: Number(env.at) || now() });
         sponsorLog = sponsorLog.slice(0, 30);
         renderSponsorLog();
-      } else if (env.kind === 'state') {
-        lastState = env; lastEventAt = now();
+      } else if (env.kind === 'diag' || env.kind === 'state') {
+        if (env.kind === 'state') lastState = env;
+        lastEventAt = now();
+        chanLink = { at: now(), transport: env.transport || null,
+          mqttUp: !!env.mqttUp, scene: env.scene || null,
+          lastReject: env.lastReject || null };
+        if (env.ackId && pendingAcks[env.ackId]) { /* ping reply */
+          var pp = pendingAcks[env.ackId]; delete pendingAcks[env.ackId];
+          status('Relay ping OK — channel replied in ' +
+            ((now() - pp.at) / 1000).toFixed(1) + 's. ' + chanLinkText());
+        }
         if (typeof env.masterMute === 'boolean' && env.masterMute !== masterMuted) {
           masterMuted = env.masterMute; setMuteUI();
         }
@@ -522,6 +550,15 @@ return hex;}
         if (p) {
           delete pendingAcks[env.ackId];
           var ms = now() - p.at;
+          if (String(env.result || '').indexOf('rejected:') === 0) {
+            status('Channel REJECTED ' + p.label + ': ' + env.result.slice(9) +
+              (env.skewMs != null ? ' (clock skew ' + Math.round(env.skewMs / 1000) +
+                's — check the OBS PC clock)' : '') + '. ' + chanLinkText());
+            var Lr = $('landing');
+            if (Lr) { Lr.style.display = 'block';
+              Lr.textContent = 'Rejected by channel: ' + env.result.slice(9); }
+            return;
+          }
           status('On air via relay in ' + (ms / 1000).toFixed(1) + 's: ' + p.label +
                  ' (' + (env.result || 'applied') + '). control.json copy deduped.');
           var L = $('landing');
@@ -582,6 +619,7 @@ return hex;}
       }
       updateRelayDot();
     }
+    setInterval(updateRelayDot, 5000); /* beacon age tick */
     setInterval(function () { /* watchdog */
       if (topic && (es || ws) && now() - lastEventAt > 100000) {
         sseFailures = 0; connect();
@@ -592,9 +630,11 @@ return hex;}
     function updateRelayDot() {
       var d = $('cb-relay-dot'), t = $('cb-relay-text');
       if (!d) return;
-      d.style.background = (relayUp || mqttUp) ? '#2fae57' : '#e03a3a';
-      if (t) t.textContent = (relayUp || mqttUp) ? 'Relay: instant (' + (mqttUp ? 'mqtt' : transport) + ') — no token needed'
-        : 'Relay: connecting…';
+      var chanFresh = chanLink && now() - chanLink.at < 180000;
+      d.style.background = chanFresh ? '#2fae57' : (relayUp || mqttUp) ? '#e0a83a' : '#e03a3a';
+      if (t) t.textContent = 'Relay: ' + ((relayUp || mqttUp)
+          ? 'instant (' + (mqttUp ? 'mqtt' : transport) + ')' : 'connecting…') +
+        ' · ' + chanLinkText();
     }
     function updateMeterNote() {
       var n = $('cb-meter-note');
