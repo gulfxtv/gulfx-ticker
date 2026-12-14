@@ -1,6 +1,6 @@
 {
  "source": "Government live feeds only: NASA TV (HLS) + official YouTube live webcasts (NASA/ISS, White House, Mississippi Legislature, Coast city councils). No C-SPAN, no commercial video.",
- "fetched_at": "2026-12-14T10:54:11.208209-06:00",
+ "fetched_at": "2026-12-14T10:49:10.852513-06:00",
  "notes": "Council feeds: only cities with a verified official YouTube channel are listed; unverified cities are left out, never guessed.",
  "nasa_tv": {
   "live": false,
@@ -15,14 +15,14 @@
   "video_id": null,
   "title": null,
   "label": "ISS Live \u2014 Earth View",
-  "detail": null,
+  "detail": "YouTube probe returned HTTP 403",
   "credit": "Official feed: NASA \u2014 public domain",
   "source": "https://www.youtube.com/@NASA/live"
  },
  "whitehouse": {
-  "live": false,
-  "video_id": null,
-  "title": null,
+  "live": true,
+  "video_id": "BBqtdu4nmqI",
+  "title": "President Trump Participates in a G20 Plenary Session",
   "label": "The White House",
   "detail": null,
   "credit": "Official feed: whitehouse.gov / The White House \u2014 public domain",
