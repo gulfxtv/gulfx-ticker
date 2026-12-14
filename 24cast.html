@@ -2892,7 +2892,7 @@
       </div>
 <div class="scene" id="scene-flapboard">
         <div class="tag">COAST BOARD <b>&bull; SPLIT-FLAP</b></div>
-        <div id="fbwrap"><div id="fbtitle">THE COAST <b>BOARD</b></div><div id="fbsub">WEATHER &bull; EVENTS &bull; FLIGHTS</div>
+        <div id="fbwrap"><div id="fbtitle">THE COAST <b>BOARD</b></div><div id="fbsub">WEATHER &bull; EVENTS &bull; FLIGHTS &bull; TIDES</div>
         <div id="fbboard"></div>
         <div id="fbfoot">Coast Beacon &mdash; always on</div></div>
       </div>
@@ -4281,7 +4281,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 
   'scene-history':13, 'scene-countdown':13, 'scene-traffic':10, 'scene-cams':13,
   'scene-evac':13, 'scene-flights':18, 'scene-flightdeck':20, 'scene-flightwall':20, 'scene-ships':13, 'scene-stocks':13, 'scene-sports':13,
   'scene-lottery':26, 'scene-trains':13, 'scene-safety':13, 'scene-shelter':13,
-  'scene-alert':10, 'scene-tfboard':13, 'scene-mdotprojects':13, 'scene-flapboard':18, 'scene-breaking':13, 'scene-sponsorcta':13,
+  'scene-alert':10, 'scene-tfboard':13, 'scene-mdotprojects':13, 'scene-flapboard':13, 'scene-breaking':13, 'scene-sponsorcta':13,
   'scene-beachsafety':13, 'scene-eats':13, 'scene-krewe':13, 'scene-historyday':13,
   'scene-weekend':13, 'scene-photo':13, 'scene-hsgame':13, 'scene-nonprofit':13,
   'scene-lunch':13, 'scene-movies':27, 'scene-shoutouts':13, 'scene-openings':13,
@@ -8274,7 +8274,7 @@ mdpLoad(); setInterval(mdpLoad, 21600000);
 /* COAST BOARD split-flap (Luke, Dec 14, 2026): 22x6 tile board,
    own build in the Vestaboard style. Pages rotate per visit:
    weather (Storm Viper Model) / events (events.json) / GPT flights
-   (gptflights.json). Real data only; gated until a page exists. */
+   (gptflights.json) / tides (tides.json, NOAA). Real data only; gated until a page exists. */
 let fbPages=[], fbOk=false, fbTimers=[];
 const FB_COLS=22, FB_ROWS=6;
 function fbLine(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9 .\/:%+\-']/g,' ').slice(0,FB_COLS).padEnd(FB_COLS,' '); }
@@ -8310,9 +8310,25 @@ async function fbLoad(){
       const now=Date.now();
       const up=j.flights.filter(f=>{ const t=Date.parse(f.est_raw||f.sched_raw||''); return isFinite(t)&&t>now-3600000; }).slice(0,5);
       if(up.length){ const rows=[fbCenter('GPT FLIGHTS')];
-        up.forEach(f=>rows.push(fbLine((f.dir==='ARR'?'IN ':'OUT')+' '+(f.code||'')+' '+(f.est||f.sched||'')+' '+(f.flight||''))));
+        up.forEach(f=>rows.push(fbLine((f.dir==='ARR'?'IN':'OUT')+' '+(f.code||'')+' '+String(f.est||f.sched||'').replace(' AM','A').replace(' PM','P')+' '+String(f.flight||'').replace(' ',''))));
         while(rows.length<FB_ROWS) rows.push(fbCenter('GULFPORT-BILOXI GPT'));
         pages.push({sub:'FLIGHTS - GULFPORT-BILOXI GPT', rows, gold:[0]}); } }
+  }catch(e){}
+  try{ const j=await (await fetch('tides.json?t='+Date.now())).json();
+    if(j.date===ccChicagoToday() && Array.isArray(j.stations)){
+      const nowCT=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(',','');
+      const rows=[fbCenter('COAST TIDES (FT)')];
+      j.stations.forEach(st=>{
+        const nm=/Gulfport/.test(st.name)?'GPT':'BIL';
+        ['H','L'].forEach(ty=>{
+          const e=(st.events||[]).find(x=>x.type===ty && x.t>=nowCT);
+          if(e){ const hh=+e.t.slice(11,13), ap=hh>=12?'P':'A';
+            const dow=['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(e.t.slice(0,10)+'T12:00:00').getDay()];
+            rows.push(fbLine(nm+' '+(ty==='H'?'HI':'LO')+' '+dow+' '+((hh%12)||12)+':'+e.t.slice(14,16)+ap+' '+Number(e.v).toFixed(1))); }
+        });
+      });
+      if(rows.length>1){ while(rows.length<FB_ROWS) rows.push(fbCenter('NOAA PREDICTIONS'));
+        pages.push({sub:'TIDES - NOAA', rows:rows.slice(0,FB_ROWS), gold:[0]}); } }
   }catch(e){}
   if(pages.length){ fbPages=pages; fbOk=true; }
 }
