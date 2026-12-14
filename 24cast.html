@@ -2793,7 +2793,7 @@
         </div>
       </div>
       <div class="scene on" id="scene-intro"><!-- FIRST VIDEO (Luke, Dec 13, 2026): intro v13 opens the rotation, ahead of Coast Checks/NASA; also the top-of-hour opening -->
-        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v13-web.mp4?v=2"></video></div>
+        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v14-web.mp4"></video></div>
       </div>
       <div class="scene" id="scene-ccmorning">
         <div class="tag" id="cccardm">MORNING COAST CHECK</div>
@@ -13179,7 +13179,7 @@ setInterval(()=>{
   const f=$('cb-camera');
   if(f&&!PREVIEW) f.style.display=(cbCamVisible&&!alertOn)?'block':'none';
 },500);
-/* --- top-of-hour opening (coast-beacon-intro-v13-web.mp4, 32s; Luke Dec 13) ---
+/* --- top-of-hour opening (coast-beacon-intro-v14-web.mp4, 32s; Luke Dec 13) ---
    Chicago top of hour, once per hour (localStorage guard), queues
    behind Congress/gov live-lock, severe warning, rundown, camera;
    dropped if still blocked 15 min past the hour. */
@@ -13222,7 +13222,7 @@ function openingTick(fakeDate){
   if($('scene-intro')&&$('scene-intro').classList.contains('on')) return 'queued'; /* intro already airing in rotation */
   try{ localStorage.setItem('cc24_opening_hour',hourKey); }catch(e){}
   openingPendingHour='';
-  ctlPlayVideo({video:'coast-beacon-intro-v13-web.mp4',loop:false});
+  ctlPlayVideo({video:'coast-beacon-intro-v14-web.mp4',loop:false});
   return 'played';
 }
 window.__openingTick=openingTick;

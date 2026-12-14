@@ -33,7 +33,7 @@
     ['Marine', 'scene-marine'], ['Tides', 'scene-tides'],
     ['Traffic', 'scene-traffic'], ['Cameras', 'scene-cams'],
     ['Flights Board', 'scene-flights'], ['GPT Board', 'scene-gpt'],
-    ['Intro v13 — First Video', 'scene-intro'],
+    ['Intro v14 — First Video', 'scene-intro'],
     ['Congress', 'scene-congress'], ['NASA', 'scene-nasa'],
     ['NOAA Deep Gulf', 'scene-noaa'], ['Coast Moments', 'scene-coast'],
     ['Happenings', 'scene-happenings'], ['Mardi Gras', 'scene-mardigras'],
@@ -52,7 +52,7 @@
   var DEFAULT_VIDEOS = [
     { label: 'Coast Check AM (video)', file: 'coastcheck-morning.mp4' },
     { label: 'Coast Check PM (video)', file: 'coastcheck-evening.mp4' },
-    { label: 'Coast Beacon Intro v13', file: 'coast-beacon-intro-v13-web.mp4' },
+    { label: 'Coast Beacon Intro v14', file: 'coast-beacon-intro-v14-web.mp4' },
     { label: 'Green Owl Ad 1', file: 'green-owl-ad-1.mp4' },
     { label: 'Green Owl Ad 2', file: 'green-owl-ad-2.mp4' }
   ];
