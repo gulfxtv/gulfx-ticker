@@ -2201,7 +2201,7 @@
   #tfbrows.dense .tfbh { font-size:23px; }
   #tfbrows.dense .tfbw { font-size:19px; line-height:1.28; }
   .tfbmore { font-size:22px; font-weight:800; color:#f5b921; letter-spacing:1px; padding:4px 2px; }
-  #scene-tfboard, #scene-boilwater, #scene-health { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
+  #scene-tfboard, #scene-boilwater, #scene-health, #scene-airuv, #scene-roadclosures, #scene-port { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
   #scene-mdotprojects { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
   /* COAST BOARD split-flap (Luke, Dec 14, 2026): Festaboard-style
      fullscreen 22x6 board, theme per page, clock page, own build */
@@ -2579,6 +2579,156 @@
   #stagebox:has(>#scene-nasatv.on) #ctl-lt,
   #stagebox:has(>#scene-livegov.on) #ctl-lt,
   #stagebox:has(>#scene-congress.on) #ctl-lt { bottom:118px; }
+  /* ===== ADD-ALL BATCH Dec 14 2026 (batches A-D) ===== */
+  /* school closings scene — closings.json (update_closings.py) */
+  #scene-closings { background:linear-gradient(160deg,#0a1e38,#071426 75%); }
+  #scene-closings #clwrap{padding:118px 64px 40px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+  #scene-closings #clhead{display:flex;align-items:center;gap:34px;background:rgba(255,255,255,.05);border:2px solid rgba(245,185,33,.45);border-radius:16px;padding:22px 34px}
+  #scene-closings #clbig{font-size:64px;font-weight:900;line-height:1;color:#7dd87d;min-width:340px;text-align:center}
+  #scene-closings #clhead.alert #clbig{color:#f5b921;font-size:110px;min-width:220px}
+  #scene-closings #cllab{font-size:27px;font-weight:800;letter-spacing:2px;color:#eef4fb;line-height:1.35}
+  #scene-closings #clrows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  #scene-closings .clrow{background:rgba(64,10,10,.78);border:2px solid #b91c1c;border-left:10px solid #ef4444;border-radius:14px;padding:16px 28px}
+  #scene-closings .cldist{font-size:36px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-closings .clmeta{font-size:26px;color:#fecaca;margin-top:4px}
+  #scene-closings .clclear{text-align:center;font-size:30px;color:#dbeafe;line-height:1.45;padding:0 60px}
+  #scene-closings #clfoot{font-size:23px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
+  #scene-closings.play .clrow{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*70ms)}
+  /* gas + EV scene — gas.json (EIA) + evchargers.json (OSM) */
+  #scene-gas { background:linear-gradient(160deg,#0a1e38,#071426 75%); }
+  #scene-gas #gaswrap{padding:118px 64px 40px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+  #scene-gas #gasgrid{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:18px;min-height:0}
+  #scene-gas .gaspanel{background:rgba(255,255,255,.05);border:2px solid rgba(185,201,221,.25);border-radius:16px;padding:24px 30px;display:flex;flex-direction:column;gap:10px}
+  #scene-gas .gasph{font-size:25px;font-weight:800;letter-spacing:3px;color:#f5b921;text-transform:uppercase}
+  #scene-gas .gasrow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(185,201,221,.18);padding:8px 0}
+  #scene-gas .gaslab{font-size:30px;font-weight:700;color:#eef4fb}
+  #scene-gas .gasprice{font-size:52px;font-weight:900;color:#fff;line-height:1}
+  #scene-gas .gasprice small{font-size:24px;color:#b9c9dd;font-weight:700}
+  #scene-gas .gasyoy{font-size:24px;color:#b9c9dd;line-height:1.4}
+  #scene-gas .evrow{border-bottom:1px solid rgba(185,201,221,.18);padding:8px 0}
+  #scene-gas .evname{font-size:29px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-gas .evmeta{font-size:23px;color:#b9c9dd;margin-top:2px}
+  #scene-gas .evnone{font-size:26px;color:#dbeafe;line-height:1.45}
+  #scene-gas #gasfoot{font-size:23px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
+  #scene-gas.play .gaspanel{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*90ms)}
+  /* bridges + ferry scene — bridges.json (MDOT) + ferry.json */
+  #scene-bridges { background:linear-gradient(160deg,#0a1e38,#071426 75%); }
+  #scene-bridges #brwrap{padding:118px 64px 40px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+  #scene-bridges #brsum{font-size:31px;font-weight:800;color:#fff}
+  #scene-bridges #brsum .bad{color:#fbbf24}
+  #scene-bridges #brgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;flex:1;align-content:start}
+  #scene-bridges .brcard{background:rgba(255,255,255,.05);border:2px solid rgba(185,201,221,.25);border-radius:14px;padding:16px 22px}
+  #scene-bridges .brcard.alert{border-color:rgba(245,185,33,.65);border-left:10px solid #f5b921}
+  #scene-bridges .brname{font-size:27px;font-weight:800;color:#fff;line-height:1.15}
+  #scene-bridges .brwhere{font-size:21px;color:#9fc2e8;margin:2px 0 8px}
+  #scene-bridges .brstat{font-size:23px;font-weight:800;color:#7dd87d}
+  #scene-bridges .brcard.alert .brstat{color:#f5b921}
+  #scene-bridges .brdetail{font-size:21px;color:#dbeafe;line-height:1.3;margin-top:6px}
+  #scene-bridges #brferry{text-align:center;font-size:28px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0e3a5c,#14608f);border:2px solid #38bdf8;border-radius:14px;padding:16px 28px;line-height:1.35}
+  #scene-bridges #brfoot{font-size:22px;color:#b9c9dd;text-align:center}
+  #scene-bridges.play .brcard{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*55ms)}
+  /* Batch B Dec 14: ramps/wma/jackpots/hsscores/help */
+  #scene-ramps,#scene-wma,#scene-jackpots,#scene-hsscores,#scene-help{background:linear-gradient(165deg,#0a1e38,#071426 75%)}
+  .bbwrap{padding:118px 64px 40px;height:100%;display:flex;flex-direction:column;gap:14px}
+  .bbrows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0}
+  .bbrow{background:rgba(6,32,54,.78);border:2px solid #155e75;border-left:10px solid #2dd4bf;border-radius:14px;padding:14px 26px}
+  .bblabel{font-size:22px;font-weight:800;letter-spacing:3px;color:#5eead4;text-transform:uppercase}
+  .bbname{font-size:34px;font-weight:800;color:#fff;line-height:1.15;margin-top:2px}
+  .bbmeta{font-size:25px;color:#cfe2f5;margin-top:4px;line-height:1.3}
+  .bbfoot{text-align:center;font-size:24px;color:#b9c9dd}
+  #scene-ramps.play .bbrow,#scene-wma.play .bbrow,#scene-jackpots.play .bbrow,#scene-hsscores.play .bbrow,#scene-help.play .bbrow{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*100ms)}
+  #scene-jackpots .jkamt{font-size:110px;font-weight:900;color:#f5c542;line-height:1;text-align:center}
+  #scene-jackpots .jkname{font-size:40px;font-weight:800;color:#fff;text-align:center}
+  #scene-jackpots .jkmeta{font-size:28px;color:#ffe9a8;text-align:center;line-height:1.35}
+  #scene-hsscores .hsrow{display:flex;align-items:center;gap:24px}
+  #scene-hsscores .hsteams{flex:1;font-size:32px;font-weight:700;color:#fff;line-height:1.2}
+  #scene-hsscores .hsscore{font-size:38px;font-weight:900;color:#f5c542;white-space:nowrap}
+  #scene-hsscores .hsdate{font-size:23px;font-weight:700;letter-spacing:2px;color:#5eead4;text-transform:uppercase;white-space:nowrap}
+  #scene-help .bbrow.shelter{border-color:#7c2d12;border-left-color:#fb923c}
+  #scene-help .bbrow.shelter .bblabel{color:#fdba74}
+  /* ===== Batch C Dec 14: jobfairs / realestate / births / foodtrucks / nightlife ===== */
+  #scene-jobfairs,#scene-realestate,#scene-births,#scene-foodtrucks,#scene-nightlife{background:linear-gradient(165deg,#0a1e38,#071426)}
+  .bcwrap{padding:118px 64px 40px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+  .bchead{font-size:22px;font-weight:800;letter-spacing:3px;color:#f5b921;border-bottom:3px solid rgba(245,185,33,.55);padding-bottom:8px}
+  .bcrows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+  .bcrow{display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(159,194,232,.22);border-left:10px solid #f5b921;border-radius:14px;padding:16px 28px}
+  .bcmain{flex:1;min-width:0}
+  .bctitle{font-size:34px;font-weight:800;color:#fff;line-height:1.15}
+  .bcmeta{font-size:27px;color:#d7e4f2;line-height:1.3;margin-top:4px}
+  .bcside{text-align:right;white-space:nowrap}
+  .bctime{font-size:31px;font-weight:800;color:#f5b921}
+  .bccity{font-size:23px;font-weight:700;letter-spacing:2px;color:#9fc2e8;text-transform:uppercase;margin-top:2px}
+  .bcfoot{font-size:23px;color:#b9c9dd;border-top:2px solid rgba(185,201,221,.35);padding-top:12px;text-align:center}
+  #scene-births{background:linear-gradient(165deg,#2a1a2e,#0a1420 78%)}
+  #scene-births .bcrow{border-left-color:#f2a7c3}
+  #scene-births .bchead{color:#f2a7c3;border-bottom-color:rgba(242,167,195,.55)}
+  #scene-births .bctime{color:#f2a7c3}
+  #scene-realestate .regrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1;min-height:0}
+  #scene-realestate .recard{background:rgba(255,255,255,.05);border:1px solid rgba(159,194,232,.25);border-top:8px solid #f5b921;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  #scene-realestate .recounty{font-size:27px;font-weight:800;letter-spacing:2px;color:#9fc2e8;text-transform:uppercase}
+  #scene-realestate .reprice{font-size:62px;font-weight:800;color:#fff;line-height:1.05}
+  #scene-realestate .relab{font-size:22px;font-weight:700;letter-spacing:1px;color:#b9c9dd;text-transform:uppercase}
+  #scene-realestate .rerow{font-size:29px;color:#eaf2fb;line-height:1.35}
+  #scene-realestate .rerow b{color:#f5b921}
+  #scene-realestate .reyoy{font-size:24px;font-weight:700}
+  .play .bcrow{animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*70ms)}
+  /* batch D (Luke, Dec 14, 2026): air/UV, road closures, port schedule */
+  #scene-airuv #auwrap{padding:118px 64px 36px;height:100%;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+  #scene-airuv #autop{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  #scene-airuv .aucard{background:rgba(255,255,255,.055);border:1px solid rgba(159,194,232,.25);border-top:8px solid #38bdf8;border-radius:14px;padding:20px 26px}
+  #scene-airuv .aucard.uv{border-top-color:#f5b921}
+  #scene-airuv .aucard.pol{border-top-color:#4ade80}
+  #scene-airuv .aulab{font-size:22px;font-weight:800;letter-spacing:2px;color:#9fc2e8;text-transform:uppercase}
+  #scene-airuv .aubig{font-size:84px;font-weight:800;color:#fff;line-height:1.05;font-variant-numeric:tabular-nums}
+  #scene-airuv .aubig small{font-size:32px;color:#9fc2e8}
+  #scene-airuv .auchip{display:inline-block;font-size:24px;font-weight:800;padding:4px 16px;border-radius:999px;background:rgba(74,222,128,.18);color:#7ef0c1}
+  #scene-airuv .auchip.warn{background:rgba(245,185,33,.20);color:#ffe9a8}
+  #scene-airuv .auchip.bad{background:rgba(248,113,113,.20);color:#ffb4b4}
+  #scene-airuv .ausub{font-size:24px;color:#c7d8ee;line-height:1.35;margin-top:8px}
+  #scene-airuv #auchips{display:flex;gap:12px;flex-wrap:wrap}
+  #scene-airuv .auchip2{background:rgba(255,255,255,.06);border:1px solid rgba(159,194,232,.30);border-radius:999px;padding:8px 18px;font-size:22px;font-weight:700;color:#eaf2fb}
+  #scene-airuv .auchip2 b{color:#f5b921}
+  #scene-airuv #audays{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:auto}
+  #scene-airuv .auday{background:rgba(255,255,255,.05);border:1px solid rgba(159,194,232,.20);border-radius:12px;padding:14px 10px;text-align:center}
+  #scene-airuv .auday .d{font-size:20px;font-weight:800;color:#fff}
+  #scene-airuv .auday .v{font-size:40px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  #scene-airuv .auday .l{font-size:18px;font-weight:700;color:#9fc2e8}
+  #scene-airuv #aufoot{font-size:20px;color:#8fb8e8}
+  #scene-airuv.play .aucard,#scene-airuv.play .auday{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*110ms)}
+  #scene-roadclosures #rcwrap{padding:118px 64px 36px;height:100%;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+  #scene-roadclosures #rcrows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+  #scene-roadclosures .rcrow{background:rgba(64,32,10,.72);border:2px solid #b45309;border-left:10px solid #f59e0b;border-radius:14px;padding:16px 28px}
+  #scene-roadclosures .rcrow.city{border-color:#0369a1;border-left-color:#38bdf8;background:rgba(8,47,73,.72)}
+  #scene-roadclosures .rcrow.parade{border-color:#6d28a8;border-left-color:#f5c542;background:rgba(38,16,64,.72)}
+  #scene-roadclosures .rclab{font-size:22px;font-weight:800;letter-spacing:3px;color:#fcd34d;text-transform:uppercase}
+  #scene-roadclosures .rcrow.city .rclab{color:#7dd3fc}
+  #scene-roadclosures .rcrow.parade .rclab{color:#f5c542}
+  #scene-roadclosures .rctitle{font-size:34px;font-weight:800;color:#fff;line-height:1.15;margin-top:2px}
+  #scene-roadclosures .rcmeta{font-size:24px;color:#e7e5e4;margin-top:4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #scene-roadclosures .rcmeta .rcdate{color:#fde68a;font-weight:700}
+  #scene-roadclosures .rcmore{font-size:25px;font-weight:800;color:#fcd34d;text-align:center}
+  #scene-roadclosures #rcsrc{font-size:20px;color:#d6d3d1;text-align:center}
+  #scene-roadclosures.play .rcrow{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*110ms)}
+  #scene-port #ptwrap{padding:118px 64px 32px;height:100%;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+  #scene-port #pthero{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #scene-port .ptcard{background:rgba(255,255,255,.055);border:1px solid rgba(159,194,232,.25);border-left:10px solid #38bdf8;border-radius:14px;padding:18px 26px}
+  #scene-port .ptcard.back{border-left-color:#4ade80}
+  #scene-port .ptlab{font-size:22px;font-weight:800;letter-spacing:2px;color:#9fc2e8;text-transform:uppercase}
+  #scene-port .ptbig{font-size:44px;font-weight:800;color:#fff;line-height:1.1;margin-top:4px}
+  #scene-port .ptsub{font-size:24px;color:#c7d8ee;line-height:1.35;margin-top:4px}
+  #scene-port #ptcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+  #scene-port .ptcol{background:rgba(255,255,255,.04);border:1px solid rgba(159,194,232,.20);border-radius:14px;padding:16px 24px;display:flex;flex-direction:column;gap:10px}
+  #scene-port .ptcol h3{font-size:22px;letter-spacing:2px;color:#f5b921;font-weight:800;margin:0}
+  #scene-port .ptrow{display:flex;gap:16px;align-items:baseline;border-top:1px solid rgba(159,194,232,.15);padding-top:10px}
+  #scene-port .ptrow .d{flex:none;min-width:190px;font-size:25px;font-weight:800;color:#fff}
+  #scene-port .ptrow .d span{display:block;font-size:19px;color:#9fc2e8;font-weight:700}
+  #scene-port .ptrow .m{font-size:23px;color:#dbe7f5;line-height:1.3}
+  #scene-port #ptports{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  #scene-port .ptport{background:rgba(255,255,255,.05);border:1px solid rgba(159,194,232,.20);border-radius:12px;padding:12px 18px}
+  #scene-port .ptport h4{font-size:20px;letter-spacing:1px;color:#fff;font-weight:900;margin:0 0 4px}
+  #scene-port .ptport p{font-size:19px;line-height:1.3;color:#c7d8ee;margin:0}
+  #scene-port #ptfoot{font-size:19px;color:#8fb8e8;line-height:1.35}
+  #scene-port.play .ptcard,#scene-port.play .ptcol,#scene-port.play .ptport{animation:fcrise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*110ms)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="maplibre-gl.css?v=20261213a" rel="stylesheet">
@@ -2847,7 +2997,7 @@
         </div>
       </div>
       <div class="scene on" id="scene-intro"><!-- FIRST VIDEO (Luke, Dec 13, 2026): intro v13 opens the rotation, ahead of Coast Checks/NASA; also the top-of-hour opening -->
-        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v16-web.mp4"></video></div>
+        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v17-web.mp4"></video></div>
       </div>
       <div class="scene" id="scene-ccmorning">
         <div class="tag" id="cccardm">MORNING COAST CHECK</div>
@@ -3438,6 +3588,109 @@
         </div>
       </div>
 
+      <div class="scene" id="scene-closings">
+        <div class="tag">SCHOOL CLOSINGS &amp; DELAYS <b>• MISSISSIPPI GULF COAST</b></div>
+        <div id="clwrap">
+          <div id="clhead"><div id="clbig">—</div><div id="cllab">CHECKING COAST SCHOOL DISTRICTS…</div></div>
+          <div id="clrows"></div>
+          <div id="clfoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-gas">
+        <div class="tag">GAS PRICES &amp; EV CHARGING <b>• GULF COAST</b></div>
+        <div id="gaswrap">
+          <div id="gasgrid">
+            <div class="gaspanel" style="--i:0"><div class="gasph" id="gasph">⛽ Fuel — Gulf Coast average</div><div id="gasrows"></div><div class="gasyoy" id="gasyoy"></div></div>
+            <div class="gaspanel" style="--i:1"><div class="gasph">🔌 EV chargers on the Coast</div><div id="evrows"></div></div>
+          </div>
+          <div id="gasfoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-bridges">
+        <div class="tag">BRIDGES &amp; FERRY <b>• MISSISSIPPI GULF COAST</b></div>
+        <div id="brwrap">
+          <div id="brsum">Checking Coast crossings…</div>
+          <div id="brgrid"></div>
+          <div id="brferry"></div>
+          <div id="brfoot">Bridge status: MDOT traffic alerts — “no closure alert” means MDOT has posted none; live drawbridge openings are not published. Ferry: Ship Island Excursions published schedule.</div>
+        </div>
+      </div>
+      <div class="scene" id="scene-ramps">
+        <div class="tag">BOAT RAMPS &amp; BAIT <b>• MISSISSIPPI GULF COAST</b></div>
+        <div class="bbwrap"><div class="bbrows" id="ramprows"></div><div class="bbfoot" id="rampfoot"></div></div>
+      </div>
+      <div class="scene" id="scene-wma">
+        <div class="tag">WILDLIFE MANAGEMENT AREAS <b>• NEAR THE COAST</b></div>
+        <div class="bbwrap"><div class="bbrows" id="wmarows"></div><div class="bbfoot" id="wmafoot"></div></div>
+      </div>
+      <div class="scene" id="scene-jackpots">
+        <div class="tag">CASINO JACKPOTS <b>• PROGRESSIVES ON THE COAST</b></div>
+        <div class="bbwrap"><div class="bbrows" id="jkrows"></div><div class="bbfoot" id="jkfoot"></div></div>
+      </div>
+      <div class="scene" id="scene-hsscores">
+        <div class="tag">HIGH SCHOOL SCORES <b>• COAST FINALS</b></div>
+        <div class="bbwrap"><div class="bbrows" id="hsrows"></div><div class="bbfoot" id="hsfoot"></div></div>
+      </div>
+      <div class="scene" id="scene-help">
+        <div class="tag">FOOD &amp; SHELTER HELP <b>• MISSISSIPPI GULF COAST</b></div>
+        <div class="bbwrap"><div class="bbrows" id="helprows"></div><div class="bbfoot" id="helpfoot"></div></div>
+      </div>
+      <div class="scene" id="scene-foodtrucks">
+        <div class="tag">FOOD TRUCKS <b id="fttagb">&bull; TODAY ON THE COAST</b></div>
+        <div class="bcwrap"><div class="bchead" id="fthead">FOOD TRUCKS TODAY</div>
+          <div class="bcrows" id="ftrows"></div>
+          <div class="bcfoot">Stops from Coast event listings and trucks' own published schedules — check with the truck before you go</div></div>
+      </div>
+      <div class="scene" id="scene-nightlife">
+        <div class="tag">KARAOKE &amp; TRIVIA <b id="nltagb">&bull; TONIGHT ON THE COAST</b></div>
+        <div class="bcwrap"><div class="bchead" id="nlhead">KARAOKE &amp; TRIVIA TONIGHT</div>
+          <div class="bcrows" id="nlrows"></div>
+          <div class="bcfoot">From Coast event listings and venues' own weekly nights — check with the venue before you go</div></div>
+      </div>
+      <div class="scene" id="scene-births">
+        <div class="tag">WELCOME TO THE COAST <b>&bull; NEW ARRIVALS</b></div>
+        <div class="bcwrap"><div class="bchead">WELCOME TO THE COAST — NEW ARRIVALS</div>
+          <div class="bcrows" id="bthrows"></div>
+          <div class="bcfoot">Birth announcements shared by Coast families — send yours in at gulfxtv.com</div></div>
+      </div>
+      <div class="scene" id="scene-jobfairs">
+        <div class="tag">JOB FAIRS &amp; HIRING EVENTS <b>&bull; MISSISSIPPI GULF COAST</b></div>
+        <div class="bcwrap"><div class="bchead">JOB FAIRS &amp; HIRING EVENTS — NEXT 45 DAYS</div>
+          <div class="bcrows" id="jfrows"></div>
+          <div class="bcfoot">From Coast community event listings — bring ID and your résumé; check with the organizer before you go</div></div>
+      </div>
+      <div class="scene" id="scene-realestate">
+        <div class="tag">COAST REAL ESTATE &amp; RENTALS <b>&bull; HANCOCK &bull; HARRISON &bull; JACKSON</b></div>
+        <div class="bcwrap"><div class="bchead" id="rehead">COAST REAL ESTATE &amp; RENTALS</div>
+          <div class="regrid" id="regrid"></div>
+          <div class="bcfoot" id="refoot">County market aggregates — median listing price, homes for sale, days on market and typical rent</div></div>
+      </div>
+      <div class="scene" id="scene-airuv">
+        <div class="tag">AIR &amp; SUN <b>&bull; AIR QUALITY &bull; UV &bull; POLLEN — GULFPORT</b></div>
+        <div id="auwrap">
+          <div id="autop"></div>
+          <div id="auchips"></div>
+          <div id="audays"></div>
+          <div id="aufoot"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-roadclosures">
+        <div class="tag">ROAD CLOSURES <b>&bull; MDOT &bull; CITY NOTICES &bull; PARADE CLOSURES</b></div>
+        <div id="rcwrap">
+          <div id="rcrows"></div>
+          <div id="rcsrc"></div>
+        </div>
+      </div>
+      <div class="scene" id="scene-port">
+        <div class="tag">SHIPS &amp; PORTS <b>&bull; CRUISE SCHEDULE — MOBILE</b></div>
+        <div id="ptwrap">
+          <div id="pthero"></div>
+          <div id="ptcols"></div>
+          <div id="ptports"></div>
+          <div id="ptfoot"></div>
+        </div>
+      </div>
+
       <div class="scene" id="scene-ctlvideo"><video id="ctlvid" playsinline></video></div>
       <iframe id="cb-camera" title="Camera / guest receiver" allow="autoplay; camera; microphone" allowfullscreen></iframe>
       <div id="ctloverlay">
@@ -3904,7 +4157,11 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-morningcams','scene-map','scene-tfboard','scene-mdotprojects','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-gpt','scene-flapboard','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+/* Dec 14 add-all batches A-D — gate flags (loaders at end of script) */
+let closingsOk=false, gasOk=false, bridgesOk=false, rampsOk=false, wmaOk=false,
+    jackpotsOk=false, hsscoresOk=false, helpOk=false, jobfairsOk=false, realestateOk=false,
+    birthsOk=false, foodtrucksOk=false, nightlifeOk=false, airuvOk=false, roadclosuresOk=false, portOk=false;
+const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-airuv','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-ramps','scene-seasons','scene-wma','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-jackpots','scene-eats','scene-foodtrucks','scene-crawfish','scene-kingcake','scene-music','scene-nightlife','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-bridges','scene-cams','scene-morningcams','scene-map','scene-tfboard','scene-mdotprojects','scene-roadclosures','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-port','scene-gpt','scene-flapboard','scene-stocks','scene-markets','scene-economy','scene-jobs','scene-jobfairs','scene-realestate','scene-gas','scene-sports','scene-hsgame','scene-hsscores','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-closings','scene-health','scene-downdetector','scene-outages','scene-church','scene-help','scene-births','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -4325,7 +4582,12 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 
      longer holds, Luke's rule wins; rows capped/paged instead */
   'scene-launches':13, 'scene-iss':13, 'scene-crawfish':13, 'scene-kingcake':13,
   'scene-watertemp':10, 'scene-drought':13, 'scene-flu':13, 'scene-quakespace':13,
-  'scene-meetings':13 };
+  'scene-meetings':13,
+  /* Dec 14 add-all A-D: 10s short / 13s long */
+  'scene-closings':10, 'scene-gas':13, 'scene-bridges':13, 'scene-ramps':13, 'scene-wma':13,
+  'scene-jackpots':10, 'scene-hsscores':13, 'scene-help':13, 'scene-jobs':13, 'scene-jobfairs':13,
+  'scene-realestate':13, 'scene-births':13, 'scene-foodtrucks':13, 'scene-nightlife':13,
+  'scene-airuv':13, 'scene-roadclosures':13, 'scene-port':13 };
 let holdUntil=0; /* video scenes (sponsor spot / promo) hold the rotation until their video ends */
 let fcCityIdx=1, fcShownIdx=-1, fcSwapTimer=null, GPT_DAILY=null;
 /* the 7-day city rotation PERSISTS across page/OBS refreshes: cc24_fc_city_idx
@@ -4890,7 +5152,7 @@ function showScene(id, idx){
     holdUntil=Date.now()+700;
     return;
   }
-  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate','scene-jobs']) /* fixE jobs TAKE-able, still off rotation */.forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
+  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate']) /* Dec 14 batchC: jobs in rotation, gated on jobsOk */.forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   const _iv=$('introvid'); if(_iv && id!=='scene-intro') _iv.pause();
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
@@ -4961,6 +5223,22 @@ function showScene(id, idx){
   if(id==='scene-blood') bloodEnter(); else bloodLeave();
   if(id==='scene-connect') playEnter('scene-connect');
   if(id==='scene-markets') marketsEnter(); else marketsLeave();
+  if(id==='scene-closings') playEnter('scene-closings');
+  if(id==='scene-gas') playEnter('scene-gas');
+  if(id==='scene-bridges') playEnter('scene-bridges');
+  if(id==='scene-ramps') playEnter('scene-ramps');
+  if(id==='scene-wma') playEnter('scene-wma');
+  if(id==='scene-jackpots') playEnter('scene-jackpots');
+  if(id==='scene-hsscores') playEnter('scene-hsscores');
+  if(id==='scene-help') playEnter('scene-help');
+  if(id==='scene-jobfairs') playEnter('scene-jobfairs');
+  if(id==='scene-realestate') playEnter('scene-realestate');
+  if(id==='scene-births') playEnter('scene-births');
+  if(id==='scene-foodtrucks') playEnter('scene-foodtrucks');
+  if(id==='scene-nightlife') playEnter('scene-nightlife');
+  if(id==='scene-airuv') playEnter('scene-airuv');
+  if(id==='scene-roadclosures') playEnter('scene-roadclosures');
+  if(id==='scene-port') playEnter('scene-port');
   if(id==='scene-thennow'){ playEnter('scene-thennow'); thennowEnter(); }
   if(id==='scene-launches'){ playEnter(id); renderLaunches(); } /* countdown + passed rows, fresh at air */
   if(id==='scene-iss'){ playEnter(id); renderIss(); } /* passes already set drop here */
@@ -5044,7 +5322,11 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-boilwater':()=>boilwaterOk, 'scene-health':()=>healthOk, 'scene-downdetector':()=>ddOk, 'scene-church':()=>churchOk,
   'scene-music':()=>musicOk, 'scene-gpt':()=>gptOk, 'scene-outages':()=>outagesOk,
   'scene-hourly':()=>hourlyOk && Date.now()-hourlyAt<6*36e5, 'scene-blood':()=>bloodOk, 'scene-obits':()=>obitsOk,
-  'scene-markets':()=>marketsOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
+  'scene-markets':()=>marketsOk, 'scene-closings':()=>closingsOk, 'scene-gas':()=>gasOk, 'scene-bridges':()=>bridgesOk,
+  'scene-ramps':()=>rampsOk, 'scene-wma':()=>wmaOk, 'scene-jackpots':()=>jackpotsOk, 'scene-hsscores':()=>hsscoresOk, 'scene-help':()=>helpOk,
+  'scene-jobs':()=>jobsOk, 'scene-jobfairs':()=>jobfairsOk, 'scene-realestate':()=>realestateOk, 'scene-births':()=>birthsOk,
+  'scene-foodtrucks':()=>foodtrucksOk, 'scene-nightlife':()=>nightlifeOk, 'scene-airuv':()=>airuvOk,
+  'scene-roadclosures':()=>roadclosuresOk, 'scene-port':()=>portOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
   'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-congress':()=>congressOk(),
   'scene-nasatv':()=>lfOk() && Date.now()>ntvDeadUntil && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live&&/^https:\/\//.test(livefeedsData.nasa_tv.stream||'')), /* fixB-nasa-gate */
@@ -8694,9 +8976,6 @@ async function loadHappenings(){
     p2.innerHTML='<div class="hapg">PAGE 2 OF 2</div>'+cards.slice(half).join(''); }
   p1.classList.add('on'); p2.classList.remove('on'); hapPageIdx=0;
 }
-/* Ship Island ferry: OFF AIR at Luke's direction (Dec 9, out of
-   season) — update_ferry.py + ferry.json stay in place dormant;
-   nothing ferry-related renders until he brings it back. */
 loadHappenings(); setInterval(loadHappenings, 1800000);
 /* =====================================================================
    COAST BEACHES — MDEQ beach monitoring stations (beaches.json,
@@ -11673,20 +11952,407 @@ let boilwaterOk=false;
 async function loadBoilwater(){
   try{
     const j=await (await fetch('boilwater.json?t='+Date.now())).json();
-    const allNs=(j.notices||[]); const ns=allNs.slice(0,4);
+    const boil=(j.notices||[]).map(n=>({kind:'boil',system:n.system,
+      meta:[n.area,n.reason].filter(Boolean).join(' — '),issued:n.issued}));
+    /* water outages / main breaks / service interruptions from the
+       same city notice pages (cityalerts.json) — boil titles are
+       already above, road closures stay on traffic/Pulse */
+    let water=[];
+    try{
+      const ca=await fetchJSONT('cityalerts.json?t='+Date.now(),8000);
+      if(dateAgeDays(ca.updated)<=14)
+        water=(ca.alerts||[])
+          .filter(a=>/water outage|water main|water service|main break/i.test(a.title||'')
+                     && !/boil/i.test(a.title||'') && !channelBlocked(a))
+          .map(a=>({kind:'water',system:a.city+' — '+a.title,meta:'',issued:a.date}));
+    }catch(e){}
+    const allNs=boil.concat(water), ns=allNs.slice(0,4);
     boilwaterOk = ns.length>0 && dateAgeDays(j.updated)<=14;
     if(!ns.length) return;
     $('bwrows').innerHTML=ns.map(n=>{
       let when='';
       if(n.issued){ const d=new Date(n.issued+'T12:00:00');
-        when=` • <span class="bwdate">Issued ${d.toLocaleDateString('en-US',{month:'long', day:'numeric', year:'numeric'})}</span>`; }
-      const meta=[n.area?escW(n.area):'', n.reason?escW(n.reason):''].filter(Boolean).join(' — ');
-      return `<div class="bwrow"><div class="bwlabel">⚠ Boil Water Notice</div><div class="bwsys">${escW(n.system)}</div><div class="bwmeta">${meta}${when}</div></div>`;
-    }).join('')+(allNs.length>4?`<div class="bwmore">+ ${allNs.length-4} MORE ACTIVE NOTICES — FULL LIST AT MSDH</div>`:'');
+        when=` • <span class="bwdate">${n.kind==='boil'?'Issued':'Posted'} ${d.toLocaleDateString('en-US',{month:'long', day:'numeric', year:'numeric'})}</span>`; }
+      const label=n.kind==='boil'?'⚠ Boil Water Notice':'🚰 Water Outage / Service Notice';
+      return `<div class="bwrow"><div class="bwlabel">${label}</div><div class="bwsys">${escW(n.system)}</div><div class="bwmeta">${escW(n.meta||'')}${when}</div></div>`;
+    }).join('')+(allNs.length>4?`<div class="bwmore">+ ${allNs.length-4} MORE ACTIVE NOTICES — FULL LIST AT MSDH / YOUR CITY</div>`:'');
+    $('bwguide').textContent=boil.length
+      ? 'Boil all drinking water for one minute before use.'
+      : 'Water service notice above — check with your city utility for restoration times.';
     $('bwsrc').textContent='Source: Mississippi Dept. of Health & city utility notices • Updated '+plainDate(j.updated||'');
   }catch(e){}
 }
 loadBoilwater(); setInterval(loadBoilwater, 1800000);
+
+/* ===== ADD-ALL BATCH Dec 14 2026 loaders (A-D) ===== */
+/* SCHOOL CLOSINGS — closings.json (update_closings.py: district
+   homepages + WLOX/WXXV closings pages). Pulse keeps its own
+   loadClosings(); this scene loader is separate. All-clear airs
+   (like outages) only while the file is fresh (<=2 days). */
+async function loadClosingsScene(){
+  try{
+    const j=await fetchJSONT('closings.json?t='+Date.now(),8000);
+    const cs=j.closings||[];
+    const srcs=Object.values(j.sources||{});
+    const okSrc=srcs.filter(s=>s.status==='ok').length;
+    closingsOk=dateAgeDays(j.updated)<=2 && okSrc>=6;
+    if(!closingsOk) return;
+    const head=$('clhead');
+    if(cs.length){
+      head.classList.add('alert');
+      $('clbig').textContent=cs.length;
+      $('cllab').textContent='COAST DISTRICT'+(cs.length>1?'S':'')+' REPORTING A CLOSING, DELAY OR EARLY RELEASE';
+      $('clrows').innerHTML=cs.slice(0,6).map((c,i)=>
+        `<div class="clrow" style="--i:${i}"><div class="cldist">${escW(c.district||'School district')}</div>`+
+        `<div class="clmeta">${escW(c.type||'Closed')}${c.detail?' — '+escW(c.detail):''}</div></div>`).join('')
+        +(cs.length>6?`<div class="clclear">+ ${cs.length-6} more — check your district</div>`:'');
+    }else{
+      head.classList.remove('alert');
+      $('clbig').textContent='ALL CLEAR';
+      $('cllab').textContent='NO COAST SCHOOL DISTRICT IS REPORTING A CLOSING OR DELAY';
+      $('clrows').innerHTML='<div class="clclear">Districts checked: Harrison County, Gulfport, Biloxi, Jackson County, Hancock County, Bay St. Louis-Waveland, Long Beach, Pass Christian, Ocean Springs, Pascagoula-Gautier, Pearl River County and Poplarville. Weather can change plans fast — your district has the final word.</div>';
+    }
+    $('clfoot').textContent='Source: district websites + WLOX/WXXV closings pages ('+okSrc+' of '+srcs.length+' checked) • Updated '+plainDate(j.updated||'');
+  }catch(e){ closingsOk=false; }
+}
+loadClosingsScene(); setInterval(loadClosingsScene, 900000);
+/* GAS + EV — gas.json (update_gas.py: EIA weekly PADD 3 Gulf Coast
+   average, labeled regional — never a station price) +
+   evchargers.json (update_evchargers.py: OpenStreetMap directory,
+   NOT live availability). Pulse keeps its own loadGas(). */
+async function loadGasScene(){
+  try{
+    const j=await fetchJSONT('gas.json?t='+Date.now(),8000);
+    gasOk=j.regular!=null && dateAgeDays(j.week_of)<=21;
+    if(!gasOk) return;
+    const wk=j.week_of?new Date(j.week_of+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'}):'';
+    $('gasph').textContent='⛽ '+(j.label||'Gulf Coast average')+' — week of '+wk;
+    const rows=[['Regular',j.regular],['Mid-grade',j.mid_grade],['Premium',j.premium],['Diesel',j.diesel]]
+      .filter(r=>r[1]!=null);
+    $('gasrows').innerHTML=rows.map(r=>
+      `<div class="gasrow"><div class="gaslab">${escW(r[0])}</div>`+
+      `<div class="gasprice">$${Number(r[1]).toFixed(3)} <small>/ gal</small></div></div>`).join('');
+    const ya=j.year_ago||{};
+    $('gasyoy').textContent=(ya.regular!=null&&j.regular!=null)
+      ? 'A year ago regular averaged $'+Number(ya.regular).toFixed(3)+' — '+
+        (j.regular>=ya.regular?'up ':'down ')+'$'+Math.abs(j.regular-ya.regular).toFixed(3)+' since then. EIA surveys the whole Gulf Coast district weekly; your station will differ.'
+      : 'EIA surveys the whole Gulf Coast district weekly; your station will differ.';
+    let evHtml='<div class="evnone">Charger directory is updating — check your charging app for stations near you.</div>';
+    try{
+      const ev=await fetchJSONT('evchargers.json?t='+Date.now(),8000);
+      const sts=(ev.stations||[]).filter(s=>!channelBlocked(s));
+      if(ev.status==='ok'&&sts.length){
+        evHtml=sts.slice(0,5).map(s=>{
+          const bits=[s.city,s.street,s.capacity?s.capacity+' ports':''].filter(Boolean).join(' • ');
+          return `<div class="evrow"><div class="evname">${escW(s.name)}</div>`+
+                 (bits?`<div class="evmeta">${escW(bits)}</div>`:'')+'</div>';
+        }).join('')+(sts.length>5?`<div class="evmeta">+ ${sts.length-5} more mapped on the Coast</div>`:'')
+        +'<div class="evmeta" style="margin-top:8px">Mapped in OpenStreetMap — not every charger, and no live availability. Check the operator app before you go.</div>';
+      }
+    }catch(e){}
+    $('evrows').innerHTML=evHtml;
+    $('gasfoot').textContent='Fuel: U.S. Energy Information Administration (EIA), weekly Gulf Coast (PADD 3) average • EV: OpenStreetMap contributors';
+  }catch(e){ gasOk=false; }
+}
+loadGasScene(); setInterval(loadGasScene, 1800000);
+/* BRIDGES + FERRY — bridges.json (update_bridges.py: MDOT alerts;
+   a crossing is 'alert' only when a current MDOT bridge/drawbridge
+   alert matches it) + ferry.json (update_ferry.py: Ship Island
+   Excursions seasons; in season = next boat, out = honest ended
+   card, per Luke Dec 14 superseding the Dec 9 off-air note). */
+async function loadBridges(){
+  try{
+    const j=await fetchJSONT('bridges.json?t='+Date.now(),8000);
+    const cs=j.crossings||[];
+    bridgesOk=j.status==='ok' && cs.length>=5 && stampAgeH(j.updated)<6;
+    if(!bridgesOk) return;
+    const alerts=cs.filter(c=>c.status==='alert');
+    $('brsum').innerHTML=alerts.length
+      ? `<span class="bad">⚠ ${alerts.length} Coast crossing${alerts.length>1?'s':''} with an MDOT alert</span> — plan your route`
+      : '✓ No MDOT closure alerts on Coast bridges right now';
+    $('brgrid').innerHTML=cs.map((c,i)=>{
+      const a=c.alert||{};
+      const stat=c.status==='alert'
+        ? '⚠ '+(a.impact?escW(a.impact).toUpperCase()+' — ':'')+'MDOT ALERT'
+        : '✓ NO CLOSURE ALERT';
+      const det=c.status==='alert'
+        ? `<div class="brdetail">${escW((a.detail||a.title||'').slice(0,180))}${a.end?' • Until '+escW(a.end):''}</div>` : '';
+      return `<div class="brcard${c.status==='alert'?' alert':''}" style="--i:${i}">`+
+        `<div class="brname">${escW(c.name)}</div><div class="brwhere">${escW(c.where||'')}</div>`+
+        `<div class="brstat">${stat}</div>${det}</div>`;
+    }).join('');
+    try{
+      const f=await fetchJSONT('ferry.json?t='+Date.now(),8000);
+      $('brferry').textContent='⛴ '+(f.card&&f.card.text?f.card.text:'Ship Island Ferry — schedule at msshipisland.com');
+    }catch(e){ $('brferry').textContent='⛴ Ship Island Ferry — schedule at msshipisland.com'; }
+  }catch(e){ bridgesOk=false; }
+}
+loadBridges(); setInterval(loadBridges, 900000);
+/* =====================================================================
+   BATCH B (Luke, Dec 14 2026): boat ramps & bait (ramps.json,
+   update_ramps.py: MDWFP Fisheries ArcGIS), Coast WMAs (wma.json,
+   update_wma.py: MDWFP WMA pages), casino jackpots (jackpots.json,
+   update_jackpots.py: casinos' own promo pages; Scarlet Pearl
+   channel-blocked, never listed), HS finals (hsscores.json,
+   update_hsscores.py: MaxPreps), food & shelter help (help.json,
+   update_help.py: orgs' own pages). Empty/stale = gated out.
+   ===================================================================== */
+async function loadRamps(){
+  try{
+    const j=await (await fetch('ramps.json?t='+Date.now())).json();
+    const ramps=j.ramps||[], bait=j.bait_shops||[];
+    rampsOk=ramps.length>0 && dateAgeDays(j.updated)<=30;
+    if(!rampsOk) return;
+    const day=Math.floor(Date.now()/864e5);
+    const slice=(a,n)=>{ if(!a.length) return []; const o=(day*n)%a.length;
+      return Array.from({length:Math.min(n,a.length)},(_,i)=>a[(o+i)%a.length]); };
+    $('ramprows').innerHTML=
+      slice(ramps,4).map((r,i)=>`<div class="bbrow" style="--i:${i}"><div class="bblabel">⚓ Boat Ramp • ${escW(r.county)} County${r.fee==='none'?' • No launch fee':(r.fee?' • Launch fee':'')}</div><div class="bbname">${escW(r.name)}</div><div class="bbmeta">${escW(r.waterbody)}${r.directions?' — '+escW(r.directions):''}${r.amenities&&r.amenities.length?' • '+escW(r.amenities.join(' • ')):''}</div></div>`).join('')+
+      slice(bait,2).map((b,i)=>`<div class="bbrow" style="--i:${i+4}"><div class="bblabel">🪱 Bait Shop • ${escW(b.county)} County</div><div class="bbname">${escW(b.name)}${b.city?' — '+escW(b.city):''}</div><div class="bbmeta">${escW(b.address)}${b.phone?' • '+escW(b.phone):''}${b.bait&&b.bait.length?' • Bait: '+escW(b.bait.join(', ')):''}</div></div>`).join('');
+    $('rampfoot').textContent=ramps.length+' Coast boat ramps + '+bait.length+' bait shops in the MDWFP map data — a new set every day • Source: MDWFP (mdwfp.com) • Updated '+plainDate(j.updated||'');
+  }catch(e){}
+}
+loadRamps(); setInterval(loadRamps,1800000);
+async function loadWma(){
+  try{
+    const j=await (await fetch('wma.json?t='+Date.now())).json();
+    const ws=(j.wmas||[]).slice(0,6);
+    wmaOk=ws.length>0 && dateAgeDays(j.updated)<=30;
+    if(!wmaOk) return;
+    $('wmarows').innerHTML=ws.map((w,i)=>`<div class="bbrow" style="--i:${i}"><div class="bbname" style="font-size:30px">${escW(w.name)}</div><div class="bbmeta">${escW(w.location)}${w.permit?' '+escW(w.permit):''}</div></div>`).join('');
+    $('wmafoot').textContent='Check in and confirm current WMA rules, seasons and permit requirements at mdwfp.com before you hunt • Updated '+plainDate(j.updated||'');
+  }catch(e){}
+}
+loadWma(); setInterval(loadWma,1800000);
+async function loadJackpots(){
+  try{
+    const j=await (await fetch('jackpots.json?t='+Date.now())).json();
+    const js=(j.jackpots||[]).filter(x=>x.amount);
+    jackpotsOk=js.length>0 && dateAgeDays(j.updated)<=7;
+    if(!jackpotsOk) return;
+    $('jkrows').innerHTML=js.map((x,i)=>`<div class="bbrow" style="--i:${i}"><div class="jkname">${escW(x.casino)}<br>${escW(x.name)}</div><div class="jkamt">${escW(x.amount)}</div><div class="jkmeta">${escW(x.schedule)}${x.detail?'<br>'+escW(x.detail):''}</div></div>`).join('');
+    $('jkfoot').textContent='Jackpot as published by the casino — amount grows until won, confirm at the casino • Updated '+plainDate(j.updated||'');
+  }catch(e){}
+}
+loadJackpots(); setInterval(loadJackpots,1800000);
+async function loadHsScores(){
+  try{
+    const j=await (await fetch('hsscores.json?t='+Date.now())).json();
+    const gs=(j.games||[]).filter(g=>dateAgeDays(g.date)<=10).slice(0,7);
+    hsscoresOk=gs.length>0 && dateAgeDays(j.updated)<=7;
+    if(!hsscoresOk) return;
+    $('hsrows').innerHTML=gs.map((g,i)=>{
+      const d=new Date(g.date+'T12:00:00');
+      const win=g.home_score>g.away_score?g.home:g.away;
+      return `<div class="bbrow hsrow" style="--i:${i}"><div class="hsdate">${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</div><div class="hsteams">${escW(g.away)} at ${escW(g.home)}<div class="bbmeta">${escW(g.sport)} • Final — ${escW(win)} wins</div></div><div class="hsscore">${g.away_score}–${g.home_score}</div></div>`;
+    }).join('');
+    $('hsfoot').textContent='Final scores as reported by MaxPreps (maxpreps.com) • Updated '+plainDate(j.updated||'');
+  }catch(e){}
+}
+loadHsScores(); setInterval(loadHsScores,1800000);
+async function loadHelp(){
+  try{
+    const j=await (await fetch('help.json?t='+Date.now())).json();
+    const items=(j.items||[]).slice(0,4);
+    helpOk=items.length>0 && dateAgeDays(j.updated)<=30;
+    if(!helpOk) return;
+    const clip=s=>{ s=String(s||''); return s.length>230?s.slice(0,227).trim()+'…':s; };
+    $('helprows').innerHTML=items.map((it,i)=>`<div class="bbrow ${it.kind==='shelter'?'shelter':''}" style="--i:${i}"><div class="bblabel">${it.kind==='shelter'?'🏠 Shelter':'🥫 Food Help'}</div><div class="bbname" style="font-size:30px">${escW(it.name)}</div><div class="bbmeta">${escW(clip(it.detail))}</div></div>`).join('');
+    $('helpfoot').textContent='Call ahead to confirm hours and eligibility • Details from each organization • Updated '+plainDate(j.updated||'');
+  }catch(e){}
+}
+loadHelp(); setInterval(loadHelp,1800000);
+/* ===== Batch C Dec 14, 2026: jobfairs / realestate / births /
+   foodtrucks / nightlife. Every loader: channelBlocked filter (Scarlet
+   Pearl / Raising Cane's off air), freshness/date re-check client-side,
+   gate flag false on empty/stale so the rotator skips the scene. ===== */
+function bcRow(title,meta,side,city,i){
+  return `<div class="bcrow" style="--i:${i}"><div class="bcmain"><div class="bctitle">${escW(title)}</div>${meta?`<div class="bcmeta">${escW(cleanLoc(meta))}</div>`:''}</div><div class="bcside">${side?`<div class="bctime">${escW(side)}</div>`:''}${city?`<div class="bccity">${escW(city)}</div>`:''}</div></div>`;
+}
+function bcDayLabel(ds){ const t=ccChicagoToday(); if(ds===t) return 'TODAY';
+  const d=new Date(ds+'T12:00:00'); return isNaN(d)?ds:d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase(); }
+async function loadJobfairs(){
+  try{
+    const j=await (await fetch('jobfairs.json?t='+Date.now())).json();
+    const t=ccChicagoToday();
+    const items=((j&&j.items)||[]).filter(it=>!channelBlocked(it)&&it.title&&it.date>=t&&stampAgeH(j.generated)<=96).slice(0,6);
+    jobfairsOk=items.length>0;
+    if(jobfairsOk) $('jfrows').innerHTML=items.map((it,i)=>bcRow(it.title,it.venue||'',bcDayLabel(it.date)+(it.time?' • '+it.time:''),it.city||'',i)).join('');
+  }catch(e){ jobfairsOk=false; }
+}
+loadJobfairs(); setInterval(loadJobfairs,1800000);
+async function loadBirths(){
+  try{
+    const j=await (await fetch('births.json?t='+Date.now())).json();
+    const items=((j&&j.items)||[]).filter(it=>!channelBlocked(it)&&it.baby&&it.parents&&dateAgeDays(it.born)<=14&&dateAgeDays(it.born)>=0).slice(0,6);
+    birthsOk=items.length>0;
+    if(birthsOk) $('bthrows').innerHTML=items.map((it,i)=>bcRow('Welcome, '+it.baby,'Born to '+it.parents+(it.hospital?' • '+it.hospital:''),plainDate(it.born),it.city||'',i)).join('');
+  }catch(e){ birthsOk=false; }
+}
+loadBirths(); setInterval(loadBirths,1800000);
+async function loadFoodtrucks(){
+  try{
+    const j=await (await fetch('foodtrucks.json?t='+Date.now())).json();
+    const t=ccChicagoToday();
+    const items=((j&&j.items)||[]).filter(it=>!channelBlocked(it)&&it.title&&it.date>=t&&j.for_date===t).slice(0,6);
+    foodtrucksOk=items.length>0;
+    if(foodtrucksOk){
+      const today=items.some(it=>it.date===t);
+      $('fttagb').innerHTML=today?'&bull; TODAY ON THE COAST':'&bull; THIS WEEK ON THE COAST';
+      $('fthead').textContent=today?'FOOD TRUCKS TODAY':'FOOD TRUCKS THIS WEEK';
+      $('ftrows').innerHTML=items.map((it,i)=>bcRow(it.title,it.venue||'',bcDayLabel(it.date)+(it.time?' • '+it.time:''),it.city||'',i)).join('');
+    }
+  }catch(e){ foodtrucksOk=false; }
+}
+loadFoodtrucks(); setInterval(loadFoodtrucks,1800000);
+async function loadNightlife(){
+  try{
+    const j=await (await fetch('nightlife.json?t='+Date.now())).json();
+    const t=ccChicagoToday(), tm=new Date(t+'T12:00:00'); tm.setDate(tm.getDate()+1);
+    const tom=tm.toISOString().slice(0,10);
+    const items=((j&&(j.for_date===t||j.for_date===tom))?(j.items||[]):[]).filter(it=>!channelBlocked(it)&&it.title).slice(0,6);
+    nightlifeOk=items.length>0;
+    if(nightlifeOk){
+      const tomorrow=j.label==='TOMORROW NIGHT';
+      $('nltagb').innerHTML=tomorrow?'&bull; TOMORROW NIGHT':'&bull; TONIGHT ON THE COAST';
+      $('nlhead').textContent=tomorrow?'KARAOKE & TRIVIA — TOMORROW NIGHT':'KARAOKE & TRIVIA TONIGHT';
+      $('nlrows').innerHTML=items.map((it,i)=>bcRow(it.title,it.venue||'',it.time||it.time_label||'',(it.kind?it.kind+' • ':'')+(it.city||''),i)).join('');
+    }
+  }catch(e){ nightlifeOk=false; }
+}
+loadNightlife(); setInterval(loadNightlife,1800000);
+async function loadRealestate(){
+  try{
+    const j=await (await fetch('realestate.json?t='+Date.now())).json();
+    const cs=((j&&j.counties)||[]).filter(c=>c.county&&c.median_list);
+    /* monthly aggregates: gate on data month within 4 months, file <=45d */
+    const fresh=cs.length>=2&&stampAgeH(j.generated)<=45*24&&cs.every(c=>/^\d{4}-\d{2}$/.test(c.data_month||'')&&dateAgeDays(c.data_month+'-01')<=125);
+    realestateOk=fresh;
+    if(!fresh) return;
+    const money=v=>v==null?'—':'$'+Number(v).toLocaleString('en-US');
+    const yoy=v=>v==null?'':` <span class="reyoy" style="color:${v>0?'#7fe2a0':v<0?'#f2a7a7':'#b9c9dd'}">${v>0?'▲':v<0?'▼':'■'} ${Math.abs(v)}% vs last year</span>`;
+    const mon=ds=>{const d=new Date(ds+'-15T12:00:00');return isNaN(d)?ds:d.toLocaleDateString('en-US',{month:'long',year:'numeric'});};
+    $('rehead').textContent='COAST REAL ESTATE & RENTALS — '+mon(cs[0].data_month).toUpperCase();
+    $('regrid').innerHTML=cs.map(c=>`<div class="recard"><div class="recounty">${escW(c.county)}</div>`
+      +`<div class="reprice">${money(c.median_list)}</div><div class="relab">Median listing price${yoy(c.median_list_yoy_pct)}</div>`
+      +`<div class="rerow"><b>${c.active_listings==null?'—':Number(c.active_listings).toLocaleString('en-US')}</b> homes for sale</div>`
+      +`<div class="rerow"><b>${c.median_days_on_market==null?'—':c.median_days_on_market+' days'}</b> median time on market</div>`
+      +`<div class="rerow">Typical rent <b>${money(c.typical_rent)}/mo</b>${yoy(c.typical_rent_yoy_pct)}</div></div>`).join('');
+    $('refoot').textContent='Listing data: Realtor.com via FRED (St. Louis Fed), '+mon(cs[0].data_month)+' • Typical rent: Zillow Research (ZORI)'+(cs[0].rent_month?', '+mon(cs[0].rent_month):'')+' • County aggregates, not individual listings';
+  }catch(e){ realestateOk=false; }
+}
+loadRealestate(); setInterval(loadRealestate,1800000);
+/* =====================================================================
+   BATCH D (Luke, Dec 14, 2026) — AIR & SUN / ROAD CLOSURES / SHIPS &
+   PORTS. Each loader reads its own JSON (see the matching
+   ~/workspace/update_*.py header for sources and honesty rules),
+   applies that file's gate, and stays out of the rotation while the
+   data is empty or stale. 13s holds; rows capped, time not stretched.
+   ===================================================================== */
+function bdDay(ds){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(ds||'')); if(!m) return String(ds||'');
+  return new Date(+m[1],+m[2]-1,+m[3],12).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+function bdDaysAway(ds){ const t=ccChicagoToday();
+  return Math.round((Date.parse(ds+'T12:00:00')-Date.parse(t+'T12:00:00'))/864e5); }
+function bdAway(ds){ const d=bdDaysAway(ds);
+  return d<=0?'TODAY':d===1?'TOMORROW':'IN '+d+' DAYS'; }
+function bdHour(iso){ const m=/T(\d{2}):(\d{2})/.exec(String(iso||'')); if(!m) return '';
+  let h=+m[1]; const ap=h>=12?'PM':'AM'; h=h%12||12; return h+(m[2]==='00'?'':':'+m[2])+' '+ap; }
+
+/* ---- AIR & SUN — airuv.json (Open-Meteo AQI/UV; Pollen.com merged
+   only when fresh today, otherwise the pollen card says so).
+   Gate: generated <=12h and a real AQI. ---- */
+async function loadAirUv(){
+  try{
+    const j=await (await fetch('airuv.json?t='+Date.now())).json();
+    airuvOk = !!(j.air && j.air.us_aqi!=null && stampAgeH(j.generated)<=12);
+    if(!airuvOk) return;
+    const a=j.air, u=j.uv||{}, p=j.pollen;
+    const aqiCls=a.us_aqi<=50?'':a.us_aqi<=100?' warn':' bad';
+    const uvCls=(u.peak_today&&u.peak_today.uv_index>=8)?' bad':(u.peak_today&&u.peak_today.uv_index>=6)?' warn':'';
+    const polCard=p
+      ? `<div class="aucard pol" style="--i:2"><div class="aulab">🌿 Pollen — Gulfport</div>`+
+        `<div class="aubig">${(+p.today.index).toFixed(1)}<small> / 12</small></div>`+
+        `<span class="auchip">${escW(p.today.level||'')}</span>`+
+        `<div class="ausub">${escW(p.today.description||'')}</div></div>`
+      : `<div class="aucard pol" style="--i:2"><div class="aulab">🌿 Pollen — Gulfport</div>`+
+        `<div class="aubig">—</div><div class="ausub">${escW(j.pollen_note||'Pollen count not fresh today.')}</div></div>`;
+    $('autop').innerHTML=
+      `<div class="aucard" style="--i:0"><div class="aulab">🌫 Air Quality — US AQI</div>`+
+      `<div class="aubig">${a.us_aqi}</div><span class="auchip${aqiCls}">${escW(a.aqi_category||'')}</span>`+
+      (a.aqi_peak_today?`<div class="ausub">Today's peak ${a.aqi_peak_today.us_aqi} (${escW(a.aqi_peak_today.aqi_category||'')}) around ${bdHour(a.aqi_peak_today.time_local)}</div>`:'')+`</div>`+
+      `<div class="aucard uv" style="--i:1"><div class="aulab">☀️ UV Index — Today</div>`+
+      `<div class="aubig">${u.peak_today?Math.round(u.peak_today.uv_index):'—'}<small> peak</small></div>`+
+      (u.peak_today?`<span class="auchip${uvCls}">${escW(u.peak_today.uv_label||'')}</span>`+
+      `<div class="ausub">Peak around ${bdHour(u.peak_today.time_local)}${u.uv_now!=null?' · right now '+Math.round(u.uv_now)+' ('+escW(u.uv_now_label||'')+')':''}</div>`:'')+`</div>`+
+      polCard;
+    const chips=[['PM2.5',a.pm2_5_ug_m3,'µg/m³'],['PM10',a.pm10_ug_m3,'µg/m³'],
+                 ['Ozone',a.ozone_ug_m3,'µg/m³'],['NO₂',a.nitrogen_dioxide_ug_m3,'µg/m³']]
+      .filter(c=>c[1]!=null)
+      .map(c=>`<span class="auchip2">${c[0]} <b>${c[1]}</b> ${c[2]}</span>`).join('');
+    $('auchips').innerHTML=chips;
+    $('audays').innerHTML=(u.days||[]).slice(0,5).map((d,i)=>
+      `<div class="auday" style="--i:${i+3}"><div class="d">${i===0?'Today':bdDay(d.date)}</div>`+
+      `<div class="v">${Math.round(d.uv_max)}</div><div class="l">UV ${escW(d.uv_label||'')}</div></div>`).join('');
+    $('aufoot').textContent=(j.source||'')+' · Updated '+plainDate(String(j.generated||'').slice(0,10));
+  }catch(e){ airuvOk=false; }
+}
+loadAirUv(); setInterval(loadAirUv, 900000);
+
+/* ---- ROAD CLOSURES — roadclosures.json (MDOT closed/lane-closed +
+   city closure notices + parade closures as published; permit
+   status is never claimed — no machine-readable permit list exists).
+   Gate: generated <=72h and at least one row. Cap 5 rows + more. ---- */
+async function loadRoadClosures(){
+  try{
+    const j=await (await fetch('roadclosures.json?t='+Date.now())).json();
+    const rows=(j.closures||[]).filter(x=>x&&x.title&&!channelBlocked(x));
+    roadclosuresOk = rows.length>0 && stampAgeH(j.generated)<=72;
+    if(!roadclosuresOk) return;
+    $('rcrows').innerHTML=rows.slice(0,5).map((r,i)=>{
+      const when=r.until?` · <span class="rcdate">Until ${escW(r.until)}</span>`
+        :r.date?` · <span class="rcdate">${bdDay(r.date)}${r.time?' · '+escW(r.time):''}</span>`:'';
+      return `<div class="rcrow ${escW(r.kind||'')}" style="--i:${i}"><div class="rclab">🚧 ${escW(r.label||'Road closure')}</div>`+
+        `<div class="rctitle">${escW(r.title)}</div>`+
+        `<div class="rcmeta">${escW(r.detail||'')}${when}</div></div>`;
+    }).join('')+(rows.length>5?`<div class="rcmore">+ ${rows.length-5} MORE PUBLISHED CLOSURES — FULL PARADE GUIDE ON THE MARDI GRAS BOARD</div>`:'');
+    $('rcsrc').textContent='Closures exactly as published by MDOT, Coast cities and parade organizers · Updated '+plainDate(String(j.generated||'').slice(0,10));
+  }catch(e){ roadclosuresOk=false; }
+}
+loadRoadClosures(); setInterval(loadRoadClosures, 1800000);
+
+/* ---- SHIPS & PORTS — port.json (published Mobile cruise calendar;
+   arrival = return date, labeled; no sailing times are published,
+   so none air; cargo schedule honestly not shown — no free AIS).
+   Gate: generated <=7d and a future departure at render time. ---- */
+async function loadPort(){
+  try{
+    const j=await (await fetch('port.json?t='+Date.now())).json();
+    const today=ccChicagoToday();
+    const deps=(j.departures||[]).filter(s=>s&&s.departure>=today&&!channelBlocked(s));
+    const arrs=(j.arrivals||[]).filter(s=>s&&s.arrival>=today&&!channelBlocked(s));
+    portOk = deps.length>0 && stampAgeH(j.generated)<=168;
+    if(!portOk) return;
+    const nx=deps[0], nb=arrs[0];
+    $('pthero').innerHTML=
+      `<div class="ptcard" style="--i:0"><div class="ptlab">🛳 Next Sailing — Mobile</div>`+
+      `<div class="ptbig">${escW(nx.ship)} · ${bdDay(nx.departure)}</div>`+
+      `<div class="ptsub">${bdAway(nx.departure)} · ${escW(nx.itinerary||'')} (${nx.nights} nights)${nx.ports?'<br>'+escW(nx.ports):''}</div></div>`+
+      (nb?`<div class="ptcard back" style="--i:1"><div class="ptlab">⚓ Next Ship Back in Mobile</div>`+
+      `<div class="ptbig">${escW(nb.ship)} · ${bdDay(nb.arrival)}</div>`+
+      `<div class="ptsub">${bdAway(nb.arrival)} · returning from ${escW(nb.itinerary||'')}</div></div>`:'');
+    const row=(d,main,sub)=>`<div class="ptrow"><div class="d">${bdDay(d)}<span>${bdAway(d)}</span></div><div class="m"><b>${escW(main)}</b>${sub?'<br>'+escW(sub):''}</div></div>`;
+    $('ptcols').innerHTML=
+      `<div class="ptcol" style="--i:2"><h3>DEPARTURES — MOBILE</h3>`+
+      deps.slice(0,4).map(s=>row(s.departure,s.ship+' — '+(s.itinerary||''),s.ports||'')).join('')+`</div>`+
+      `<div class="ptcol" style="--i:3"><h3>ARRIVALS BACK IN MOBILE</h3>`+
+      arrs.slice(0,4).map(s=>row(s.arrival,s.ship+' returns','from '+(s.itinerary||''))).join('')+`</div>`;
+    $('ptports').innerHTML=(j.ports||[]).slice(0,3).map((p,i)=>
+      `<div class="ptport" style="--i:${i+4}"><h4>${escW(p.name)}</h4><p>${escW(p.fact)}</p></div>`).join('');
+    $('ptfoot').textContent=(j.note||'')+' '+(j.cargo_note||'');
+  }catch(e){ portOk=false; }
+}
+loadPort(); setInterval(loadPort, 1800000);
+
 /* =====================================================================
    HEALTH INSPECTIONS — healthviolations.json (update_healthviolations.py:
    MSDH Online Health Inspection Database, District IX Grade C
@@ -12610,7 +13276,7 @@ async function loadHistoryDay(){
   }catch(e){}
 }
 loadHistoryDay(); setInterval(loadHistoryDay, 1800000);
-/* LOCAL JOBS BOARD — OFF AIR per Luke Dec 10, 2026 (scene removed from rotation; loader kept so it can return when listings are back).
+/* LOCAL JOBS BOARD — IN ROTATION per Luke Dec 14, 2026 (batchC), gated on jobsOk: >=3 listings posted <=45d AND jobs.json generated <=96h ago.
    jobs.json (update_jobs.py, LinkedIn guest API).
    Freshness enforced twice: the updater writes only listings posted
    within 45 days; loadJobs re-checks before rendering. jobsOk only
@@ -12624,7 +13290,7 @@ async function loadJobs(){
       const t=Date.parse(it.posted||'');
       return it.title && it.employer && it.city && !isNaN(t) && t<=Date.now() && t>=cutoff;
     }).slice(0,8);
-    if(items.length>=3){
+    if(items.length>=3 && stampAgeH(j.generated)<=96){ /* batchC: fresh jobs.json only — stale board never airs */
       $('joblist').innerHTML=items.map(it=>{
         const d=new Date(it.posted+'T12:00:00');
         const when=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
@@ -12891,6 +13557,14 @@ async function loadBeachSafety(){
       ${b.rip_statement?`<div class="bsstmt">${escW(b.rip_statement)}</div>`:''}
       ${b.water&&b.water.sampled?`<div class="bssamp">Water last sampled ${escW(isNaN(Date.parse(b.water.sampled))?b.water.sampled:new Date(b.water.sampled).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))} &middot; MDEQ</div>`:''}
     </div>`).join('');
+    /* jellyfish: seasonal guidance only (jellyfish.json) — shown
+       in season (May–Oct) as general guidance, never as a daily
+       report; out of season nothing renders */
+    try{
+      const jf=await fetchJSONT('jellyfish.json?t='+Date.now(),8000);
+      if(jf.in_season && jf.note && !$('bsfoot').innerHTML.startsWith('🪼'))
+        $('bsfoot').innerHTML='🪼 '+escW(jf.note)+'<br>'+$('bsfoot').innerHTML;
+    }catch(e){}
   }catch(e){ beachsafetyOk=false; }
 }
 loadBeachSafety(); setInterval(loadBeachSafety, 1800000);
@@ -13524,7 +14198,7 @@ setInterval(()=>{
   const f=$('cb-camera');
   if(f&&!PREVIEW) f.style.display=(cbCamVisible&&!alertOn)?'block':'none';
 },500);
-/* --- top-of-hour opening (coast-beacon-intro-v16-web.mp4, 32s; Luke Dec 13) ---
+/* --- top-of-hour opening (coast-beacon-intro-v17-web.mp4, 32s; Luke Dec 13) ---
    Chicago top of hour, once per hour (localStorage guard), queues
    behind Congress/gov live-lock, severe warning, rundown, camera;
    dropped if still blocked 15 min past the hour. */
@@ -13567,7 +14241,7 @@ function openingTick(fakeDate){
   if($('scene-intro')&&$('scene-intro').classList.contains('on')) return 'queued'; /* intro already airing in rotation */
   try{ localStorage.setItem('cc24_opening_hour',hourKey); }catch(e){}
   openingPendingHour='';
-  ctlPlayVideo({video:'coast-beacon-intro-v16-web.mp4',loop:false});
+  ctlPlayVideo({video:'coast-beacon-intro-v17-web.mp4',loop:false});
   return 'played';
 }
 window.__openingTick=openingTick;
