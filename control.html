@@ -240,6 +240,57 @@ details#slatectl[open]>summary::after{content:"\25BE tap to close"}
  #studioclock .sc-time{font-size:34px}
  #menubar{gap:6px 10px}
 }
+
+/* declutter v2 (Luke, Dec 14 2026): primary tabs + More, slim header */
+#menubar{padding:8px 20px 2px}
+#menubar .menu{display:none}
+#conn{gap:8px}
+#conn button{flex:0 0 auto;width:auto;min-width:84px;height:44px}
+#status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:0}
+main{max-width:1280px;padding-top:4px}
+#studioclock{gap:12px;padding:2px 0 6px}
+#studioclock .sc-time{font-size:26px}
+#studioclock .sc-date{font-size:13px}
+#dock{margin-top:4px;border-radius:12px}
+.tabs button{order:1}
+#moretabs{order:99;flex:0 0 auto!important;color:var(--acc)!important;font-weight:900}
+body:not(.tabs-more) .tabs button[data-tab="setup"],
+body:not(.tabs-more) .tabs button[data-tab="graphics"],
+body:not(.tabs-more) .tabs button[data-tab="score"],
+body:not(.tabs-more) .tabs button[data-tab="music"],
+body:not(.tabs-more) .tabs button[data-tab="shoutouts"],
+body:not(.tabs-more) .tabs button[data-tab="audience"],
+body:not(.tabs-more) .tabs button[data-tab="fbcomments"],
+body:not(.tabs-more) .tabs button[data-tab="ads"],
+body:not(.tabs-more) .tabs button[data-tab="proof"],
+body:not(.tabs-more) .tabs button[data-tab="ships"],
+body:not(.tabs-more) .tabs button[data-tab="stream"],
+body:not(.tabs-more) .tabs button[data-tab="deck"],
+body:not(.tabs-more) .tabs button[data-tab="tests"],
+body:not(.tabs-more) .tabs button[data-tab="settings"]{display:none!important}
+.tabpage{padding:16px 18px}
+details#slatectl{border-width:1px!important;padding:2px 14px!important;margin-bottom:10px!important}
+details#slatectl>summary{font-size:13px;min-height:40px}
+#scenelist{gap:8px;grid-auto-rows:48px;margin-top:10px!important}
+.sceneitem{height:48px;min-height:48px!important}
+.scenegroup{margin-top:14px;padding-top:10px;border-top:1px solid var(--edge)}
+.scenegroup:first-child{margin-top:0;padding-top:0;border-top:0}
+@media(max-width:900px){
+ #menubar{padding:8px 12px 2px}
+ #menubar .title{font-size:14px;letter-spacing:1px}
+ #conn{width:auto;margin-left:auto;flex-wrap:nowrap}
+ #conntext{display:none}
+ #conn button{min-width:64px;height:44px;padding:6px 8px;font-size:13px}
+ #status{font-size:12px}
+ #studioclock{flex-wrap:nowrap;gap:8px}
+ #studioclock .sc-time{font-size:24px;order:0;flex-basis:auto}
+ #studioclock .sc-date{font-size:11px}
+ #studioclock .sc-zone{display:none}
+ .tabpage{padding:14px 12px}
+ #cb-relay-text{display:none}
+ #scenelist{grid-template-columns:1fr 1fr}
+ .sceneitem{font-size:13px;padding:8px 10px}
+}
 </style></head><body>
 
 <div id="menubar">
@@ -1627,4 +1678,33 @@ studioClockTick(); setInterval(studioClockTick,1000);
 <script defer src="control-music.js?v=20261213-duck1"></script>
 <script defer src="control-ships.js"></script>
 <script defer src="control-security.js"></script>
+
+<script>
+/* declutter v2: More toggle for secondary tabs (Luke, Dec 14 2026) */
+(function(){
+ var SECONDARY=['setup','graphics','score','music','shoutouts','audience','fbcomments','ads','proof','ships','stream','deck','tests','settings'];
+ var bar=document.querySelector('#dock .tabs'); if(!bar) return;
+ var btn=document.createElement('button'); btn.id='moretabs'; btn.type='button';
+ btn.setAttribute('aria-expanded','false');
+ function paint(){var open=document.body.classList.contains('tabs-more');
+  btn.textContent=open?'Less \u25B4':'More \u25BE';
+  btn.setAttribute('aria-expanded',open?'true':'false');}
+ function setMore(open){document.body.classList.toggle('tabs-more',!!open);
+  try{localStorage.setItem('cb_tabs_more',open?'1':'0');}catch(e){} paint();}
+ btn.onclick=function(){setMore(!document.body.classList.contains('tabs-more'));};
+ bar.appendChild(btn);
+ var saved=false; try{saved=localStorage.getItem('cb_tabs_more')==='1';}catch(e){}
+ if(saved) document.body.classList.add('tabs-more');
+ paint();
+ var origTab=window.tab;
+ if(typeof origTab==='function'){
+  window.tab=function(t){ if(SECONDARY.indexOf(t)>=0) setMore(true); return origTab(t); };
+ }
+ var st=document.getElementById('status');
+ if(st&&window.MutationObserver){
+  new MutationObserver(function(){st.title=st.textContent;}).observe(st,{childList:true,characterData:true,subtree:true});
+  st.title=st.textContent;
+ }
+})();
+</script>
 </body></html>
