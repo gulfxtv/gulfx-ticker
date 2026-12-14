@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T12:47:13.710476+00:00",
+ "updated": "2026-12-14T13:16:50.631957+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 9 in 6h window"
+   "note": "30 items in feed, 10 in 6h window"
   }
  },
  "items": [
@@ -44,19 +44,39 @@
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-14T12:42:40+00:00",
-   "summary": "Three years after Hamas launched attacks from Gaza, Israel's new prime minister Gadi Eisenkot has launched a long-delayed independent investigation into the country's intelligence failures",
+   "summary": "Three years after Hamas launched attacks from Gaza, Israel's new Prime Minister Gadi Eisenkot has launched a long-delayed independent investigation into the country's intelligence failures.",
    "url": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
    "breaking": true,
    "marked": true
   },
   {
-   "title": "At least 62 killed in strong earthquake in China",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T11:27:51+00:00",
-   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
-   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
-   "breaking": true,
+   "title": "Winter weather brings health and safety risks for older adults",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T13:01:39+00:00",
+   "summary": "Winter brings added health and safety risks for older adults. Our experts share what you should know about checking carbon monoxide and smoke detectors, watching for fall hazards and finding heating assistance.",
+   "url": "https://www.wlox.com/2026/12/14/winter-weather-brings-health-safety-risks-older-adults/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Tree work prompts lane closures on Pass Road in Gulfport",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T12:58:27+00:00",
+   "summary": "Officials urge residents to proceed with caution and follow all traffic markers and flagger instructions in the area.",
+   "url": "https://www.wlox.com/2026/12/14/tree-work-prompts-lane-closures-pass-road-gulfport/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What to plan for on a holiday road trip with aging loved ones",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T12:54:37+00:00",
+   "summary": "Traveling with aging family members during the holidays requires a different mindset than a trip for younger adults.",
+   "url": "https://www.wlox.com/2026/12/14/what-plan-holiday-road-trip-with-aging-loved-ones/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -126,6 +146,16 @@
    "published": "2026-12-14T09:57:19+00:00",
    "summary": "A man faces a murder charge after Marcellus Whitehead, 13, died from injuries suffered in a 2021 Cincinnati shooting, police said.",
    "url": "https://www.wlox.com/2026/12/14/man-indicted-murder-charge-after-boy-dies-5-years-following-shooting/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Judge orders D.C. golf course and park to remain open indefinitely",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T13:03:03+00:00",
+   "summary": "A federal judge on Saturday ordered a historic golf course and public park in Washington, D.C., to remain open indefinitely, further scuttling President Trump's plan to overhaul the area and turn it into a championship-style course.",
+   "url": "https://www.cbsnews.com/news/judge-orders-d-c-golf-course-and-park-to-remain-open-indefinitely/",
    "breaking": false,
    "marked": false
   },
@@ -200,6 +230,16 @@
    "marked": false
   },
   {
+   "title": "At least 62 killed in strong earthquake in China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T11:27:51+00:00",
+   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
+   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Medicaid fraying under Trump's work rules: \"This is ridiculous\"",
    "source": "CBS News",
    "scope": "national",
@@ -216,6 +256,16 @@
    "published": "2026-12-14T10:00:00+00:00",
    "summary": "Cultivated meat \u2014 which is grown in the lab with no live animals \u2014 is entering some restaurants for consumption but also being met with questions and in some cases opposition.",
    "url": "https://www.npr.org/2026/12/14/nx-s1-6071930/chicken-lab-meat-cultivated-cells",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump's Florida G20 summit begins Monday with some notable absences",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-14T09:03:21+00:00",
+   "summary": "The Saudi Crown Prince is missing this year's summit. Russian President Vladimir Putin will only attend virtually, while Trump has barred South Africa's President Cyril Ramaphosa.",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
    "breaking": false,
    "marked": false
   },
