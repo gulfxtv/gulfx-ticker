@@ -2892,7 +2892,7 @@
           <div id="slate-lines"></div>
           <div id="slate-contact"></div>
         </div>
-        <div id="slate-foot"><span><span class="slate-dot"></span>Please stand by</span><b id="slate-clock"></b></div>
+        <div id="slate-foot"><span><span class="slate-dot"></span>Please stand by</span><b id="slate-date"></b><b id="slate-clock"></b></div>
       </div>
       <div class="scene" id="scene-breaking">
         <div id="bkwrap">
@@ -4636,8 +4636,10 @@ function slateTick(force){
     showScene('scene-slate'); /* pauses every video scene, like any cut */
     holdUntil=Date.now()+10000; /* 10s segment, re-armed while slate is on */
     alertAlt=false; /* a warning may pre-empt again after this segment */
-    const c=$('slate-clock');
-    if(c) c.textContent=new Date().toLocaleTimeString('en-US',
+    const c=$('slate-clock'), sd=$('slate-date'), nowD=new Date();
+    if(sd) sd.textContent=nowD.toLocaleDateString('en-US',
+      {timeZone:'America/Chicago',weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    if(c) c.textContent=nowD.toLocaleTimeString('en-US',
       {timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT';
   }
   return true;
