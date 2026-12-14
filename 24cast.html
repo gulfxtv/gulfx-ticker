@@ -4726,9 +4726,19 @@ async function ctlPoll(){
   if(PREVIEW) return;
   try{
     const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
-    if(j&&j.state) window.__controlState=j.state;
-    if(j&&j.state&&Number(j.state.updated)>ctlStateAt){
-      ctlStateAt=Number(j.state.updated); ctlApplyState(j.state); }
+    /* Dec 13 countdown fix: a stale control.json (GitHub save is
+       optional; relay is instant) must never clobber newer relay
+       state — the unconditional assignment killed the countdown
+       (and every relay overlay) at the next 10s poll. Newer file
+       wins outright; older file only fills keys relay hasn't set. */
+    if(j&&j.state){
+      const upd=Number(j.state.updated)||0;
+      if(upd>ctlStateAt){ ctlStateAt=upd;
+        window.__controlState=j.state; ctlApplyState(j.state); }
+      else if(!window.__controlState) window.__controlState=j.state;
+      else if(upd<ctlStateAt)
+        window.__controlState=Object.assign({},j.state,window.__controlState);
+    }
     const cmd=j&&j.command, id=Number(cmd&&cmd.id)||0;
     $('ctl-conn').style.display=(j&&(Date.now()-(Number(j.state&&j.state.updated)||0)<3600e3||Date.now()-(Number(cmd&&cmd.at)||0)*1000<3600e3))?'block':'none';
     if(!cmd||id<=ctlCmdSeen) return;
