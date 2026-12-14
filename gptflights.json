@@ -1,6 +1,6 @@
 {
  "source": "FlightAware (managed connector CLI: airport-flights KGPT all) \u2014 gate times, America/Chicago",
- "generated": "2026-12-13T20:47:47-06:00",
+ "generated": "2026-12-13T21:16:37-06:00",
  "date": "2026-12-13",
  "airport": "Gulfport-Biloxi International (GPT)",
  "flights": [
@@ -162,8 +162,8 @@
    "code": "DFW",
    "sched": "5:53 PM",
    "sched_raw": "2026-12-13T17:53-06:00",
-   "est": "8:46 PM",
-   "est_raw": "2026-12-13T20:46-06:00",
+   "est": "8:14 PM",
+   "est_raw": "2026-12-13T20:14-06:00",
    "act": null,
    "act_raw": null,
    "status": "Arrived",
@@ -211,7 +211,7 @@
    "est_raw": null,
    "act": null,
    "act_raw": null,
-   "status": "En Route",
+   "status": "Landed",
    "cancelled": false
   },
   {
@@ -222,11 +222,11 @@
    "code": "ATL",
    "sched": "9:57 PM",
    "sched_raw": "2026-12-13T21:57-06:00",
-   "est": null,
-   "est_raw": null,
+   "est": "9:58 PM",
+   "est_raw": "2026-12-13T21:58-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Taxiing",
+   "status": "En Route",
    "cancelled": false
   },
   {
@@ -237,8 +237,8 @@
    "code": "DFW",
    "sched": "11:30 PM",
    "sched_raw": "2026-12-13T23:30-06:00",
-   "est": "12:10 AM",
-   "est_raw": "2026-12-14T00:10-06:00",
+   "est": "11:59 PM",
+   "est_raw": "2026-12-13T23:59-06:00",
    "act": null,
    "act_raw": null,
    "status": "Scheduled",
@@ -482,6 +482,21 @@
    "act": "6:24 PM",
    "act_raw": "2026-12-13T18:24-06:00",
    "status": "Departed",
+   "cancelled": false
+  },
+  {
+   "dir": "DEP",
+   "flight": "AA 5397",
+   "airline": "American",
+   "city": "Dallas-Fort Worth",
+   "code": "DFW",
+   "sched": "6:23 PM",
+   "sched_raw": "2026-12-13T18:23-06:00",
+   "est": "9:13 PM",
+   "est_raw": "2026-12-13T21:13-06:00",
+   "act": null,
+   "act_raw": null,
+   "status": "En Route",
    "cancelled": false
   },
   {

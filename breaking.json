@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T02:47:08.530925+00:00",
+ "updated": "2026-12-14T03:16:02.631234+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Earthquake in northwestern China kills more than 3 dozen people",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:54:52+00:00",
+   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
+   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Milwaukee Islamic center comes together after targeted shooting",
    "source": "CBS News",
@@ -66,6 +76,16 @@
    "published": "2026-12-14T02:42:22+00:00",
    "summary": "At the Mississippi Antique Galleria vendors said some shoppers are looking to expand collections like cast iron dishes.",
    "url": "https://www.wlox.com/2026/12/14/christmas-shoppers-find-vintage-gifts-mississippi-antique-galleria/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Two more suspected overdoses reported in Vicksburg; additional information released about pills under investigation",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T02:38:18+00:00",
+   "summary": "Two people were hospitalized following suspected overdoses Sunday evening in Vicksburg, adding to a series of overdose incidents reported over the weekend.",
+   "url": "https://www.wlox.com/2026/12/14/two-more-suspected-overdoses-reported-vicksburg-additional-information-released-about-pills-under-investigation/",
    "breaking": false,
    "marked": false
   },
@@ -310,22 +330,22 @@
    "marked": false
   },
   {
-   "title": "60 Minutes Transcript: Changes at the Louvre after jewel heist",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:22+00:00",
-   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
-   "url": "https://www.cbsnews.com/news/louvre-changing-after-crown-jewel-heist-60-minutes-transcript/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Louvre pushes ahead with security updates, modernization after crown jewel heist | 60 Minutes",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T00:00:22+00:00",
    "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
    "url": "https://www.cbsnews.com/video/louvre-shakeup-60-minutes-video-2026-12-13/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "60 Minutes Transcript: Changes at the Louvre after jewel heist",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:22+00:00",
+   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
+   "url": "https://www.cbsnews.com/news/louvre-changing-after-crown-jewel-heist-60-minutes-transcript/",
    "breaking": false,
    "marked": false
   },
@@ -360,16 +380,6 @@
    "marked": false
   },
   {
-   "title": "Anthropic CEO says AI extinction risk is \"much lower\" than 10%",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Dario Amodei tells \"60 Minutes\" correspondent Ross Douthat that any future AI models should have \"very close to a 0% chance\" of wiping out humanity.",
-   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
    "source": "CBS News",
    "scope": "national",
@@ -390,6 +400,16 @@
    "marked": false
   },
   {
+   "title": "Anthropic CEO says AI extinction risk is \"much lower\" than 10%",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:00+00:00",
+   "summary": "Dario Amodei tells \"60 Minutes\" correspondent Ross Douthat that any future AI models should have \"very close to a 0% chance\" of wiping out humanity.",
+   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Philadelphia will host 2028 Democratic National Convention",
    "source": "CBS News",
    "scope": "national",
@@ -400,42 +420,22 @@
    "marked": false
   },
   {
+   "title": "12/13: CBS Weekend News",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-13T23:30:00+00:00",
+   "summary": "President Trump hosts G20 leaders in Florida; deadly blasts at an explosives factory in Serbia.",
+   "url": "https://www.cbsnews.com/video/121326-cbs-weekend-news/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "After 8 days on the lam in an Indian forest, an escaped tiger has been captured",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-13T22:28:54+00:00",
    "summary": "The tiger killed two people before being brought to the wildlife rescue center, according to Indian officials.",
    "url": "https://www.npr.org/2026/12/13/nx-s1-6077505/tiger-caught-india",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "At least 14 dead, more than 1,700 injured in blasts at explosives factory",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T22:23:37+00:00",
-   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
-   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump expected to meet with new Israeli prime minister, sources say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T22:07:45+00:00",
-   "summary": "President Trump is expected to meet with Israeli Prime Minister Gadi Eisenkot next week at his Mar-a-Lago resort, multiple sources say.",
-   "url": "https://www.cbsnews.com/news/trump-israeli-prime-minister-gadi-eisenkot-expected-meeting-florida/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Judge orders D.C. golf course and park to remain open indefinitely",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-13T20:49:38+00:00",
-   "summary": "A federal judge on Saturday ordered a historic golf course and public park in Washington, D.C., to remain open indefinitely, further scuttling President Trump's plan to overhaul the area and turn it into a championship-style course.",
-   "url": "https://www.cbsnews.com/news/judge-orders-d-c-golf-course-and-park-to-remain-open-indefinitely/",
    "breaking": false,
    "marked": false
   }
