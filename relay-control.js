@@ -100,6 +100,91 @@ return hex;}
     env.sig = cbHmacHex(CB_SIGN_KEY, JSON.stringify(env));
     return env;
   }
+  /* ==== MQTT fallback transport (Dec 14 2026) ====
+     ntfy appears blocked/dead on Luke's OBS path (TAKE sent, no
+     ack). Dual-publish/subscribe via public MQTT-over-WSS brokers
+     (EMQX, then HiveMQ). Same signed envelopes, channel dedupes
+     by env id, so dual delivery is harmless. Minimal MQTT 3.1.1
+     QoS0 client — no library. */
+  var CB_MQTT_BROKERS = ['wss://broker.emqx.io:8084/mqtt',
+                         'wss://broker.hivemq.com:8884/mqtt'];
+  function cbMqttClient(topics, onPayload, onState) {
+    var ws = null, brokerIdx = 0, connected = false, closed = false;
+    var queue = [], pingTimer = null, retryTimer = null, backoff = 1000;
+    function encLen(n) { var o = []; do { var b = n % 128; n = Math.floor(n / 128);
+      if (n > 0) b |= 128; o.push(b); } while (n > 0); return o; }
+    function encStr(s) { var b = cbUtf8(s);
+      return [Math.floor(b.length / 256), b.length % 256].concat(
+        Array.prototype.slice.call(b)); }
+    function packet(type, body) {
+      return new Uint8Array([type].concat(encLen(body.length), body)); }
+    function send(bytes) { if (ws && ws.readyState === 1) ws.send(bytes); }
+    function publish(topic, payload) {
+      var body = encStr(topic).concat(
+        Array.prototype.slice.call(cbUtf8(payload)));
+      var p = packet(0x30, body);
+      if (connected) send(p);
+      else { queue.push(p); if (queue.length > 20) queue.shift(); }
+    }
+    function connect() {
+      if (closed || typeof WebSocket === 'undefined') return;
+      var url = CB_MQTT_BROKERS[brokerIdx % CB_MQTT_BROKERS.length];
+      try { ws = new WebSocket(url, ['mqtt']); } catch (e) { retry(); return; }
+      ws.binaryType = 'arraybuffer';
+      var opened = false;
+      ws.onopen = function () {
+        opened = true;
+        var cid = 'cb-' + Math.random().toString(16).slice(2, 14);
+        var body = encStr('MQTT').concat([4, 2, 0, 60], encStr(cid));
+        send(packet(0x10, body));
+      };
+      ws.onmessage = function (ev) {
+        var buf = new Uint8Array(ev.data), pos = 0;
+        while (pos < buf.length) {
+          var type = buf[pos] >> 4, mul = 1, len = 0, b;
+          var p = pos + 1;
+          do { b = buf[p++]; len += (b & 127) * mul; mul *= 128; } while (b & 128);
+          var end = p + len;
+          if (type === 2) { /* CONNACK */
+            if (buf[p + 1] !== 0) { try { ws.close(); } catch (e) {} return; }
+            connected = true; backoff = 1000;
+            var sub = [0, 1];
+            topics.forEach(function (t) { sub = sub.concat(encStr(t), [0]); });
+            send(packet(0x82, sub));
+            queue.forEach(send); queue = [];
+            if (onState) onState(true, url);
+            clearInterval(pingTimer);
+            pingTimer = setInterval(function () {
+              send(new Uint8Array([0xc0, 0])); }, 30000);
+          } else if (type === 3) { /* PUBLISH QoS0 */
+            var tl = buf[p] * 256 + buf[p + 1];
+            var payload = buf.slice(p + 2 + tl, end);
+            try { onPayload(new TextDecoder().decode(payload)); } catch (e) {}
+          }
+          pos = end;
+        }
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+      ws.onclose = function () {
+        connected = false; clearInterval(pingTimer);
+        if (onState) onState(false, url);
+        if (!opened) brokerIdx++; /* try next broker */
+        retry();
+      };
+    }
+    function retry() {
+      if (closed) return;
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(connect, backoff);
+      backoff = Math.min(30000, backoff * 2);
+    }
+    connect();
+    return { publish: publish,
+             isConnected: function () { return connected; },
+             close: function () { closed = true;
+               clearTimeout(retryTimer); clearInterval(pingTimer);
+               if (ws) try { ws.close(); } catch (e) {} } };
+  }
   function now() { return Date.now(); }
   function randHex(bytes) {
     var a = new Uint8Array(bytes);
@@ -139,6 +224,11 @@ return hex;}
     var pendingAcks = {}; /* envId -> {label, at} */
     var leaseTimer = null, meterWanted = false;
     var stats = { sent: 0, sendFail: 0, acks: 0, levels: 0, sponsors: 0, chunked: 0 };
+    var mqttUp = false;
+    var mqtt = topic ? cbMqttClient(
+      ['coastbeacon/' + topic + '-up', 'coastbeacon/' + DEFAULT_TOPIC + '-up'],
+      function (payload) { try { handleUp(JSON.parse(payload)); } catch (e) {} },
+      function (up) { mqttUp = up; updateRelayDot(); }) : null;
 
     function status(m) {
       if (typeof global.status === 'function') global.status(m);
@@ -162,6 +252,8 @@ return hex;}
       return publishRaw(body);
     }
     function publishRaw(body) {
+      if (mqtt) { mqtt.publish('coastbeacon/' + topic, body);
+        if (topic !== DEFAULT_TOPIC) mqtt.publish('coastbeacon/' + DEFAULT_TOPIC, body); }
       /* Dec 14 self-heal: if this browser stored a rotated topic the
          channel never learned (GitHub save failing), also publish to
          the built-in topic the channel always listens to. */
@@ -249,7 +341,7 @@ return hex;}
         /* Dec 14: silent no-ack = TAKE looked dead. Say so loudly
            with the fix (OBS cache is the usual culprit). */
         status('No confirmation from channel for ' + label +
-          ' — OBS may be on a stale cached page. In OBS: right-click Browser source > Refresh cache of current page, then TAKE again.');
+          ' — sent on BOTH relays (ntfy + MQTT backup). OBS may be on a stale cached page: right-click Browser source > Refresh cache of current page, then TAKE again. (control.json backup only works with a GitHub token in Settings.)');
         var L = $('landing');
         if (L) {
           L.style.display = 'block';
@@ -500,8 +592,8 @@ return hex;}
     function updateRelayDot() {
       var d = $('cb-relay-dot'), t = $('cb-relay-text');
       if (!d) return;
-      d.style.background = relayUp ? '#2fae57' : '#e03a3a';
-      if (t) t.textContent = relayUp ? 'Relay: instant (' + transport + ') — no token needed'
+      d.style.background = (relayUp || mqttUp) ? '#2fae57' : '#e03a3a';
+      if (t) t.textContent = (relayUp || mqttUp) ? 'Relay: instant (' + (mqttUp ? 'mqtt' : transport) + ') — no token needed'
         : 'Relay: connecting…';
     }
     function updateMeterNote() {

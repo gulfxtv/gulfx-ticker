@@ -4787,7 +4787,7 @@ async function ctlPoll(){
   }catch(e){}
 }
 setTimeout(ctlPoll,3000);
-setInterval(ctlPoll,10000);
+setInterval(ctlPoll,5000); /* Dec 14: faster control.json fallback */
 setInterval(ctlTry,2000);
 /* preview-monitor init: hold the requested scene/video forever */
 if(PREVIEW){
@@ -13427,7 +13427,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261214dual1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261214mqtt1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

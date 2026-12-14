@@ -74,6 +74,91 @@
   var CAM_ACTIONS = { show: 1, hide: 1, mute: 1, unmute: 1, name: 1, reset: 1 };
   var LT_STYLES = { beacon: 1, viper: 1, gulfx: 1, minimal: 1 };
 
+  /* ==== MQTT fallback transport (Dec 14 2026) ====
+     ntfy appears blocked/dead on Luke's OBS path (TAKE sent, no
+     ack). Dual-publish/subscribe via public MQTT-over-WSS brokers
+     (EMQX, then HiveMQ). Same signed envelopes, channel dedupes
+     by env id, so dual delivery is harmless. Minimal MQTT 3.1.1
+     QoS0 client — no library. */
+  var CB_MQTT_BROKERS = ['wss://broker.emqx.io:8084/mqtt',
+                         'wss://broker.hivemq.com:8884/mqtt'];
+  function cbMqttClient(topics, onPayload, onState) {
+    var ws = null, brokerIdx = 0, connected = false, closed = false;
+    var queue = [], pingTimer = null, retryTimer = null, backoff = 1000;
+    function encLen(n) { var o = []; do { var b = n % 128; n = Math.floor(n / 128);
+      if (n > 0) b |= 128; o.push(b); } while (n > 0); return o; }
+    function encStr(s) { var b = cbUtf8(s);
+      return [Math.floor(b.length / 256), b.length % 256].concat(
+        Array.prototype.slice.call(b)); }
+    function packet(type, body) {
+      return new Uint8Array([type].concat(encLen(body.length), body)); }
+    function send(bytes) { if (ws && ws.readyState === 1) ws.send(bytes); }
+    function publish(topic, payload) {
+      var body = encStr(topic).concat(
+        Array.prototype.slice.call(cbUtf8(payload)));
+      var p = packet(0x30, body);
+      if (connected) send(p);
+      else { queue.push(p); if (queue.length > 20) queue.shift(); }
+    }
+    function connect() {
+      if (closed || typeof WebSocket === 'undefined') return;
+      var url = CB_MQTT_BROKERS[brokerIdx % CB_MQTT_BROKERS.length];
+      try { ws = new WebSocket(url, ['mqtt']); } catch (e) { retry(); return; }
+      ws.binaryType = 'arraybuffer';
+      var opened = false;
+      ws.onopen = function () {
+        opened = true;
+        var cid = 'cb-' + Math.random().toString(16).slice(2, 14);
+        var body = encStr('MQTT').concat([4, 2, 0, 60], encStr(cid));
+        send(packet(0x10, body));
+      };
+      ws.onmessage = function (ev) {
+        var buf = new Uint8Array(ev.data), pos = 0;
+        while (pos < buf.length) {
+          var type = buf[pos] >> 4, mul = 1, len = 0, b;
+          var p = pos + 1;
+          do { b = buf[p++]; len += (b & 127) * mul; mul *= 128; } while (b & 128);
+          var end = p + len;
+          if (type === 2) { /* CONNACK */
+            if (buf[p + 1] !== 0) { try { ws.close(); } catch (e) {} return; }
+            connected = true; backoff = 1000;
+            var sub = [0, 1];
+            topics.forEach(function (t) { sub = sub.concat(encStr(t), [0]); });
+            send(packet(0x82, sub));
+            queue.forEach(send); queue = [];
+            if (onState) onState(true, url);
+            clearInterval(pingTimer);
+            pingTimer = setInterval(function () {
+              send(new Uint8Array([0xc0, 0])); }, 30000);
+          } else if (type === 3) { /* PUBLISH QoS0 */
+            var tl = buf[p] * 256 + buf[p + 1];
+            var payload = buf.slice(p + 2 + tl, end);
+            try { onPayload(new TextDecoder().decode(payload)); } catch (e) {}
+          }
+          pos = end;
+        }
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+      ws.onclose = function () {
+        connected = false; clearInterval(pingTimer);
+        if (onState) onState(false, url);
+        if (!opened) brokerIdx++; /* try next broker */
+        retry();
+      };
+    }
+    function retry() {
+      if (closed) return;
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(connect, backoff);
+      backoff = Math.min(30000, backoff * 2);
+    }
+    connect();
+    return { publish: publish,
+             isConnected: function () { return connected; },
+             close: function () { closed = true;
+               clearTimeout(retryTimer); clearInterval(pingTimer);
+               if (ws) try { ws.close(); } catch (e) {} } };
+  }
   function now() { return Date.now(); }
   function clamp01(x, dflt) {
     var n = Number(x);
@@ -226,6 +311,19 @@ return hex;}
     var leaseUntil = 0, leaseLevelSent = 0, upBlockedUntil = 0;
     var relayCueAudio = null;
     var stats = { rx: 0, applied: 0, rejected: 0, deduped: 0, upSent: 0, up429: 0, reconnects: 0 };
+    var mqtt = null, mqttUp = false;
+    function mqttStart() {
+      if (mqtt || !topic) return;
+      mqtt = cbMqttClient(
+        ['coastbeacon/' + topic, 'coastbeacon/' + DEFAULT_TOPIC],
+        function (payload) {
+          lastEventAt = now();
+          if (payload.length > 3900) { stats.rejected++; return; }
+          try { handleEnvelope(JSON.parse(payload)); } catch (e) {}
+        },
+        function (up) { mqttUp = up;
+          if (up) { log('[relay] MQTT connected'); publishState({ reason: 'hello-mqtt' }); } });
+    }
 
     try { /* replay dedupe survives an OBS source refresh */
       (JSON.parse(global.localStorage.getItem('cc24_relay_seen') || '[]') || [])
@@ -268,6 +366,11 @@ return hex;}
       var body = JSON.stringify(env);
       if (body.length > 3900) return Promise.resolve(false); /* ntfy 4096B cap */
       if (isLevel) leaseLevelSent++;
+      if (mqtt && env.kind !== 'level') {
+        mqtt.publish('coastbeacon/' + topic + '-up', body);
+        if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state'))
+          mqtt.publish('coastbeacon/' + DEFAULT_TOPIC + '-up', body);
+      }
       /* Dec 14 self-heal: ack/state also to built-in topic's up feed
          when this page cached a different (rotated) topic. */
       if (topic !== DEFAULT_TOPIC && (env.kind === 'ack' || env.kind === 'state')) {
@@ -807,7 +910,7 @@ return hex;}
       topic = t; sseFailures = 0; backoffMs = 1000;
       try { global.localStorage.setItem('cc24_relay_topic', topic); } catch (e) {}
       log('[relay] topic learned, connecting');
-      connect();
+      connect(); mqttStart();
     }
     if (opts.topic) setTopic(opts.topic);
     else {
@@ -852,7 +955,7 @@ return hex;}
       handleEnvelope: handleEnvelope, /* test hook */
       stats: function () {
         return Object.assign({}, stats, { topic: topic ? 'set' : null,
-          transport: transport, masterMuted: masterMuted,
+          transport: transport, mqttUp: mqttUp, masterMuted: masterMuted,
           leaseUntil: leaseUntil, leaseLevelSent: leaseLevelSent });
       }
     };
