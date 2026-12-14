@@ -1,16 +1,16 @@
 {
  "source": "American Red Cross drive search (redcrossblood.org JSON drive service) + LifeSouth Community Blood Centers donor portal (donors.lifesouth.org)",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "window_days": 14,
  "sources": {
   "American Red Cross": {
    "status": "ok",
-   "note": "drive API parsed (141 drive listings returned across 10 ZIP searches, before dedup), 139 passed the Coast-county / 14-day filter",
-   "drives": 139
+   "note": "drive API parsed (155 drive listings returned across 10 ZIP searches, before dedup), 153 passed the Coast-county / 14-day filter",
+   "drives": 153
   },
   "LifeSouth": {
    "status": "ok",
-   "note": "zip search parsed (4/10 ZIPs with results, 10 mobile drives), 4 in Coast counties after detail-page address check",
+   "note": "zip search parsed (4/10 ZIPs with results, 12 mobile drives), 4 in Coast counties after detail-page address check",
    "drives": 4
   }
  },
@@ -194,6 +194,24 @@
    "location": "Greer's Market - Hurley",
    "city": "Moss Point",
    "address": "7100 Hwy 614, Moss Point, MS 39562"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-28",
+   "start": "12:00 PM",
+   "end": "4:00 PM",
+   "location": "Chick-fil-A",
+   "city": "Gulfport",
+   "address": "11001 Highway 49, Gulfport, MS 39503"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-28",
+   "start": "1:00 PM",
+   "end": "6:00 PM",
+   "location": "Union Baptist Church of Pascagoula",
+   "city": "Pascagoula",
+   "address": "1509 Du Ponte Avenue, Pascagoula, MS 39567"
   }
  ]
 }
