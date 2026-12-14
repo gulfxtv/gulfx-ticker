@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T16:16:09.331822+00:00",
+ "updated": "2026-12-14T16:47:13.855645+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -70,16 +70,6 @@
    "marked": false
   },
   {
-   "title": "At least 62 killed in strong earthquake in China",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:49:00+00:00",
-   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
-   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
-   "breaking": true,
-   "marked": false
-  },
-  {
    "title": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
    "source": "NPR News",
    "scope": "national",
@@ -88,6 +78,16 @@
    "url": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "Man accused of cyberstalking OnlyFans model after her photos were used to catfish him, court docs say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T16:23:38+00:00",
+   "summary": "Court documents say an Ohio man allegedly cyberstalked a woman after another person used her OnlyFans photos to catfish him.",
+   "url": "https://www.wlox.com/2026/12/14/man-accused-cyberstalking-onlyfans-model-after-her-photos-were-used-catfish-him-court-docs-say/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Speaking Up for South Mississippi: Holiday Safety",
@@ -220,12 +220,32 @@
    "marked": false
   },
   {
-   "title": "Mississippi averages more homicides than any other state",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-14T10:30:00+00:00",
-   "summary": "Mississippi's most recent homicide rate of 19.7 homicides for every 100,000 people in 2024 is so high it has surpassed what Mexico reported in 2025, a rate of 17.5 per 100,000 people.",
-   "url": "https://mississippitoday.org/2026/12/14/mississippi-more-homicides-mexico/?utm_medium=rss",
+   "title": "Canadian pilot who dropped leaflets over Cuba arrested in Florida",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T16:44:12+00:00",
+   "summary": "Steven Mylrea flew a small plane over the Cuban capital on Dec. 4\u200b, dropping leaflets calling for free elections and free speech on the island.",
+   "url": "https://www.cbsnews.com/news/canadian-pilot-leaflets-cuba-arrested-florida/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ohio confirms teen measles death, its 1st fatal case in decades",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T16:43:39+00:00",
+   "summary": "A 17-year-old died in Ohio from health complications of measles, the state's health director said Monday.",
+   "url": "https://www.cbsnews.com/news/ohio-teen-dies-measles-complications-first-death-decades/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Why tangible assets are becoming more appealing to investors",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T16:23:00+00:00",
+   "summary": "Physical assets are drawing renewed interest from investors looking to protect and diversify their wealth, but why?",
+   "url": "https://www.cbsnews.com/news/why-tangible-assets-becoming-more-appealing-investors/",
    "breaking": false,
    "marked": false
   },
@@ -380,6 +400,16 @@
    "marked": false
   },
   {
+   "title": "At least 62 killed in strong earthquake in China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T14:49:00+00:00",
+   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
+   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Police force resigns after bodycam footage shows 70-year-old pepper-sprayed, tased at traffic stop",
    "source": "CBS News",
    "scope": "national",
@@ -406,36 +436,6 @@
    "published": "2026-12-14T14:44:12+00:00",
    "summary": "World leaders are gathering in Doral, Florida, for the G20 summit to discuss trade and other economic issues. CBS News' Ed O'Keefe and Aidan Stretch report.",
    "url": "https://www.cbsnews.com/video/latest-news-on-g20-as-trump-prepares-to-face-world-leaders-with-trade-ai-and-tariff-concerns/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Protests erupt in Israel as Gadi Eisenkot becomes new prime minister",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:43:09+00:00",
-   "summary": "Gadi Eisenkot became Israel's new prime minister last week, sparking major protests in Israel. Leigh Kiniry reports.",
-   "url": "https://www.cbsnews.com/video/protests-erupt-in-israel-as-gadi-eisenkot-becomes-new-prime-minister/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gold Star family demands answers about deadly Iran war attacks: \"They should just be honest\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:39:09+00:00",
-   "summary": "26-year-old Sgt. Ben Pennington died after an Iranian attack on his unit's position in Saudi Arabia. His family describes the anguish of not knowing what occurred before his death. CBS News' Jonah Kaplan reports.",
-   "url": "https://www.cbsnews.com/video/gold-star-family-demands-answers-about-deadly-iran-war-attacks-they-should-just-be-honest/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Details emerge on 21-year-old killed in Milwaukee mosque shooting as his community mourns",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:37:28+00:00",
-   "summary": "More details are emerging on 21-year-old David \"Dawud\" Alston, who died Friday protecting a Milwaukee mosque where a gunman opened fire. Ash-har Quraishi reports.",
-   "url": "https://www.cbsnews.com/video/details-emerge-on-21-year-old-killed-in-milwaukee-mosque-shooting-as-his-community-mourns/",
    "breaking": false,
    "marked": false
   }
