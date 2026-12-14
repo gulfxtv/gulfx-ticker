@@ -18,7 +18,7 @@ button:hover,button.on{background:#e3b959;color:#081c30;font-weight:700}
 .item:hover{border-color:#e3b959}.item b{font-size:13px}.item span{display:block;font-size:12px;color:#c2daf2;margin-top:2px}
 .item .pill,.maplibregl-popup-content .pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700;color:#081c30}
 .Closed{background:#ff5a5a}.High{background:#ff9f43}.Moderate{background:#ffd166}.Low{background:#8ce99a}
-#legend{position:absolute;z-index:5;right:12px;bottom:28px;background:#0d2a47e8;border:1px solid #2c5682;border-radius:10px;padding:9px 12px;font-size:12px}
+#legend{pointer-events:none;position:absolute;z-index:5;right:12px;bottom:28px;background:#0d2a47e8;border:1px solid #2c5682;border-radius:10px;padding:9px 12px;font-size:12px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .maplibregl-popup-content{background:#0d2a47;color:#f2f8ff;border:1px solid #e3b959;border-radius:10px;max-width:300px}
 .maplibregl-popup-content img{width:100%;border-radius:6px}
@@ -35,13 +35,13 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 </style></head><body>
 <div id="map"></div>
 <header><h1>COAST TRAFFIC <b>3D</b></h1><div><div id="stamp">Loading MDOT…</div>
-<div class="hint" style="font-size:12px;color:#c2daf2">Drag to explore · scroll to zoom · click a camera for live video</div></div></header>
+<div class="hint" style="font-size:12px;color:#c2daf2">Left-drag to pan · right-drag to rotate/tilt · scroll to zoom · click a camera for live video</div></div></header>
 <div id="panel">
 <h2>Jump to</h2><div class="row" id="cities"></div>
 <h2>Layers</h2><div class="row">
 <button id="t-inc" class="on">⚠ Incidents</button><button id="t-cam" class="on">📷 Cameras</button>
 <button id="t-proj" class="on">🚧 Projects</button><button id="t-3d" class="on">🏙 3D buildings</button>
-<button id="t-flow" class="on">🌊 Traffic flow</button><button id="t-sig" class="on">🚦 Lights &amp; stops</button><button id="t-rot" class="on">🔄 Auto-rotate</button><button id="tour">▶ Auto-tour</button><button id="reset">⟲ Reset view</button></div>
+<button id="t-flow" class="on">🌊 Traffic flow</button><button id="t-sig" class="on">🚦 Lights &amp; stops</button><button id="t-rot">🔄 Auto-rotate</button><button id="tour">▶ Auto-tour</button><button id="reset">⟲ Reset view</button></div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
 <p style="font-size:11px;color:#8fb3d9">Incidents/cameras: MDOT / MDOTtraffic.com, refreshed with the channel traffic feed. Traffic lights/stop signs/crossings: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
@@ -67,7 +67,7 @@ const PROJECTS=[
 const CITIES=[["Bay St. Louis",30.31,-89.33],["Gulfport",30.37,-89.09],["Biloxi",30.40,-88.89],
  ["Ocean Springs",30.41,-88.83],["Pascagoula",30.37,-88.56],["Waveland",30.29,-89.38],["Diamondhead",30.39,-89.37]];
 const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
- sources:{ofm:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},layers:[
+ sources:{ofm:{type:"vector",url:"https://tiles.openfreemap.org/planet",maxzoom:14}},layers:[
  {id:"bg",type:"background",paint:{"background-color":"#0d2a47"}},
  {id:"water",type:"fill",source:"ofm","source-layer":"water",paint:{"fill-color":"#15537f"}},
  {id:"landcover",type:"fill",source:"ofm","source-layer":"landcover",paint:{"fill-color":"#1c4468","fill-opacity":.8}},
@@ -75,12 +75,12 @@ const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{
  {id:"roads-casing",type:"line",source:"ofm","source-layer":"transportation",minzoom:11,
   filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary","tertiary","minor"]]],
   layout:{"line-cap":"round","line-join":"round"},
-  paint:{"line-color":"#06182c","line-width":["interpolate",["linear"],["zoom"],11,2,14,7,17,22]}},
+  paint:{"line-color":"#06182c","line-width":["interpolate",["linear"],["zoom"],11,2,14,7,17,22,19,34]}},
  {id:"roads-minor",type:"line",source:"ofm","source-layer":"transportation",
   filter:["in",["get","class"],["literal",["minor","service","track","path"]]],
   layout:{"line-cap":"round","line-join":"round"},
   paint:{"line-color":["interpolate",["linear"],["zoom"],11,"#527fae",15,"#8fb3d9"],
-  "line-width":["interpolate",["linear"],["zoom"],8,.5,12,1.3,14,3.5,16,7,18,14]}},
+  "line-width":["interpolate",["linear"],["zoom"],8,.5,12,1.3,14,3.5,16,7,18,14,19,20]}},
  {id:"lanes-center",type:"line",source:"ofm","source-layer":"transportation",minzoom:14,
   filter:["all",["in",["get","class"],["literal",["primary","secondary","tertiary","minor"]]],
    ["!=",["get","oneway"],1]],
@@ -100,12 +100,17 @@ const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{
   paint:{"text-color":"#f2f8ff","text-halo-color":"#081c30","text-halo-width":1.2}},
  {id:"roads-major",type:"line",source:"ofm","source-layer":"transportation",
   filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary","tertiary"]]],
-  paint:{"line-color":"#e3b959","line-width":["interpolate",["linear"],["zoom"],8,1.3,12,2.8,16,9]}},
+  paint:{"line-color":"#e3b959","line-width":["interpolate",["linear"],["zoom"],8,1.3,12,2.8,16,9,18,16,19,22]}},
+ {id:"flow-glow",type:"line",source:"ofm","source-layer":"transportation",
+  filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary"]]],
+  layout:{"line-cap":"round","line-join":"round"},
+  paint:{"line-color":"#2ecc71","line-opacity":.35,"line-blur":3,
+  "line-width":["interpolate",["linear"],["zoom"],8,7,12,13,16,26,18,40]}},
  {id:"flow",type:"line",source:"ofm","source-layer":"transportation",
-  filter:["in",["get","class"],["literal",["motorway","trunk","primary"]]],
-  layout:{"line-cap":"round"},
-  paint:{"line-color":"#2ecc71","line-opacity":.5,
-  "line-width":["interpolate",["linear"],["zoom"],8,2.5,12,5,16,13],
+  filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary"]]],
+  layout:{"line-cap":"round","line-join":"round"},
+  paint:{"line-color":"#2ecc71","line-opacity":.95,
+  "line-width":["interpolate",["linear"],["zoom"],8,4,12,7,16,16,18,24],
   "line-dasharray":[0,2,2]}},
  {id:"buildings",type:"fill-extrusion",source:"ofm","source-layer":"building",minzoom:13,
   paint:{"fill-extrusion-color":"#2c5682","fill-extrusion-height":["coalesce",["get","render_height"],8],
@@ -128,7 +133,12 @@ const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{
   "text-font":["Noto Sans Bold"]},
   paint:{"text-color":"#f2f8ff","text-halo-color":"#06182c","text-halo-width":2.2}}]};
 const HOME={center:[-88.95,30.42],zoom:9.4,pitch:55,bearing:-12};
-const map=new maplibregl.Map({container:"map",style:STYLE,...HOME,maxPitch:75});
+const map=new maplibregl.Map({container:"map",style:STYLE,...HOME,maxPitch:75,maxZoom:18,minZoom:7,fadeDuration:0,maxTileCacheSize:512,refreshExpiredTiles:false,
+ dragPan:true,dragRotate:true,scrollZoom:true,doubleClickZoom:true,
+ touchZoomRotate:true,touchPitch:true,keyboard:true});
+// Luke Dec 14: right-drag must rotate/tilt, never pop the browser menu
+map.getCanvas().addEventListener("contextmenu",e=>e.preventDefault());
+map.dragPan.enable();map.dragRotate.enable();map.touchZoomRotate.enable();
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
 map.addControl(new maplibregl.ScaleControl(),"bottom-left");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -185,7 +195,7 @@ map.on("load",async()=>{
  map.addLayer({id:"flow-halo",type:"circle",source:"incidents",paint:{
   "circle-radius":["match",["get","impact"],"Closed",26,"High",22,18],
   "circle-color":["match",["get","impact"],"Closed","#ff5a5a","High","#ff9f43","#ffd166"],
-  "circle-opacity":.28,"circle-blur":.6}},"incidents");
+  "circle-opacity":.45,"circle-blur":.5}},"incidents");
  map.on("click","projects",e=>{const p=e.features[0].properties;
   popup(e.lngLat,"<b>🚧 "+esc(p.name)+"</b><br>Target: "+esc(p.eta)+"<br><small>MDOT Southern District</small>")});
  map.on("click","incidents",e=>{const p=e.features[0].properties;
@@ -221,7 +231,7 @@ document.querySelectorAll("#cities button").forEach(b=>b.onclick=()=>{const c=CI
 function toggle(id,layers){const b=document.getElementById(id);b.onclick=()=>{b.classList.toggle("on");
  const v=b.classList.contains("on")?"visible":"none";layers.forEach(l=>map.setLayoutProperty(l,"visibility",v));}}
 toggle("t-inc",["incidents","incident-labels"]);toggle("t-cam",["cams"]);
-toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals","crossings"]);
+toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-glow","flow-halo"]);toggle("t-sig",["signals","crossings"]);
 document.getElementById("reset").onclick=()=>map.flyTo({...HOME,duration:1600});
 let tourTimer=null;
 function startTour(){const stops=[...alerts.slice(0,6).map(a=>[a.lon,a.lat,a.title]),
@@ -242,21 +252,44 @@ function playView(view){
  const v=document.getElementById("camvideo"),img=document.getElementById("camimg");
  const url="https://"+view.host+"/rtplive/"+view.stream+"/playlist.m3u8";
  const badge=document.getElementById("cambadge");
- const snapshot=()=>{v.style.display="none";img.style.display="block";
-  badge.className="snap";badge.textContent="LIVE SNAPSHOT";
+ let attempt=0,settled=false;
+ const snapshot=()=>{ // LAST resort only, clearly labeled; keep retrying HLS behind it
+  if(settled)return;
+  v.style.display="none";img.style.display="block";
+  badge.className="snap";badge.textContent="SNAPSHOT — retrying video…";
   const tick=()=>img.src="https://"+view.host+"/thumbnail?application=rtplive&streamname="+
    view.stream+"&size=640x480&format=jpg&fitmode=stretch&t="+Date.now();
-  tick();snapTimer=setInterval(tick,5000);};
- v.style.display="block";img.style.display="none";
- badge.className="live";badge.textContent="● LIVE";
- if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=url;v.play().catch(snapshot);
-  v.onerror=snapshot;}
- else if(window.Hls&&Hls.isSupported()){hls=new Hls({liveSyncDurationCount:2});
-  hls.loadSource(url);hls.attachMedia(v);
-  hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
-  hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)snapshot();});}
- else snapshot();
- setTimeout(()=>{if(v.style.display!=="none"&&v.readyState<2&&v.currentTime===0)snapshot();},14000);}
+  tick();clearInterval(snapTimer);snapTimer=setInterval(tick,5000);
+  setTimeout(()=>{if(!settled)tryHls();},8000);};
+ const live=()=>{settled=true;clearInterval(snapTimer);
+  img.style.display="none";v.style.display="block";
+  badge.className="live";badge.textContent="● LIVE VIDEO";};
+ v.onplaying=live;
+ function tryHls(){
+  attempt++;
+  if(hls){hls.destroy();hls=null;}
+  v.style.display="block";img.style.display="none";
+  badge.className="live";badge.textContent="● LIVE VIDEO"+(attempt>1?" (retry "+attempt+")":"");
+  if(v.canPlayType("application/vnd.apple.mpegurl")){
+   v.src=url;v.play().catch(()=>{});
+   v.onerror=()=>{if(attempt<5)setTimeout(tryHls,1500*attempt);else snapshot();};}
+  else if(window.Hls&&Hls.isSupported()){
+   hls=new Hls({liveSyncDurationCount:2,maxBufferLength:10,
+    manifestLoadingMaxRetry:6,levelLoadingMaxRetry:6,fragLoadingMaxRetry:6,
+    manifestLoadingRetryDelay:1000,levelLoadingRetryDelay:1000,fragLoadingRetryDelay:1000});
+   hls.loadSource(url);hls.attachMedia(v);
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
+   hls.on(Hls.Events.ERROR,(e,d)=>{
+    if(!d.fatal)return;
+    if(d.type===Hls.ErrorTypes.NETWORK_ERROR){try{hls.startLoad();}catch(_){}}
+    else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){try{hls.recoverMediaError();}catch(_){}}
+    else if(attempt<5)setTimeout(tryHls,1500*attempt);
+    else snapshot();});}
+  else snapshot();
+  // generous: only fall to snapshot after repeated attempts fail to produce a frame
+  setTimeout(()=>{if(!settled&&v.readyState<2){
+   if(attempt<5)tryHls();else snapshot();}},12000);}
+ tryHls();}
 function openCam(title,views){
  document.getElementById("campanel").classList.add("open");
  document.getElementById("camtitle").innerHTML="📷 "+esc(title)+'<span id="cambadge" class="live">● LIVE</span>';
@@ -273,14 +306,23 @@ const DASH=[[0,2,2],[.5,2,1.5],[1,2,1],[1.5,2,.5],[2,2,0],[0,1.5,1.5,1],[0,1,1,2
 let dashI=0;
 setInterval(()=>{if(map.getLayer("flow"))
  map.setPaintProperty("flow","line-dasharray",DASH[dashI++%DASH.length]);},140);
-// --- auto-rotate (pauses while exploring, resumes when idle) ---
-let rotating=true,lastTouch=0;
+// --- auto-rotate: OFF by default (it fought Luke's drag, Dec 14).
+// When switched on it pauses the instant he grabs the map and only
+// resumes 15s after he lets go, so it can never fight a drag. ---
+let rotating=false,lastTouch=0,pointerDown=false;
 const rotBtn=document.getElementById("t-rot");
-rotBtn.onclick=()=>{rotating=!rotating;rotBtn.classList.toggle("on",rotating);};
-for(const ev of["dragstart","wheel","touchstart","zoomstart"])
+rotBtn.onclick=()=>{rotating=!rotating;rotBtn.classList.toggle("on",rotating);
+ lastTouch=Date.now();};
+const canvas=map.getCanvas();
+canvas.addEventListener("pointerdown",()=>{pointerDown=true;lastTouch=Date.now();});
+for(const ev of["pointerup","pointercancel"])
+ window.addEventListener(ev,()=>{pointerDown=false;lastTouch=Date.now();});
+canvas.addEventListener("wheel",()=>lastTouch=Date.now(),{passive:true});
+for(const ev of["dragstart","drag","dragend","rotatestart","rotate","rotateend",
+ "pitchstart","pitch","pitchend","zoomstart","zoom","zoomend","touchstart","touchend"])
  map.on(ev,()=>lastTouch=Date.now());
 (function spin(){requestAnimationFrame(spin);
  const now=performance.now(),dt=Math.min(now-(spin.t||now),100);spin.t=now;
- if(rotating&&!tourTimer&&Date.now()-lastTouch>8000&&!map.isMoving())
+ if(rotating&&!tourTimer&&!pointerDown&&Date.now()-lastTouch>15000&&!map.isMoving())
   map.setBearing(map.getBearing()+dt*0.0006);})();
 </script></body></html>
