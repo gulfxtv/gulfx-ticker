@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T11:46:33.614754+00:00",
+ "updated": "2026-12-14T12:16:30.069592+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,25 +30,15 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 6 in 6h window"
+   "note": "30 items in feed, 8 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Mississippi averages more homicides than any other state",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-14T10:30:00+00:00",
-   "summary": "Mississippi's most recent homicide rate of 19.7 homicides for every 100,000 people in 2024 is so high it has surpassed what Mexico reported in 2025, a rate of 17.5 per 100,000 people.",
-   "url": "https://mississippitoday.org/2026/12/14/mississippi-more-homicides-mexico/?utm_medium=rss",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "At least 62 killed in strong earthquake in China",
    "source": "CBS News",
@@ -57,6 +47,26 @@
    "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
    "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Marshall Ramsey: Gerrymander Our Plan",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-14T12:00:00+00:00",
+   "summary": "Marshall Ramsey's editorial cartoon depicts elephants laughing at the thought of considering cost-of-living issues after a Democrat won a statewide race; the Republicans, instead, redraw legislative districts to change the rules in their favor.",
+   "url": "https://mississippitoday.org/2026/12/14/marshall-ramsey-gerrymander-our-plan/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T11:55:39+00:00",
+   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
+   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -80,6 +90,16 @@
    "marked": false
   },
   {
+   "title": "Mississippi averages more homicides than any other state",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-14T10:30:00+00:00",
+   "summary": "Mississippi's most recent homicide rate of 19.7 homicides for every 100,000 people in 2024 is so high it has surpassed what Mexico reported in 2025, a rate of 17.5 per 100,000 people.",
+   "url": "https://mississippitoday.org/2026/12/14/mississippi-more-homicides-mexico/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Man indicted on murder charge after boy dies 5 years following shooting",
    "source": "WLOX",
    "scope": "local",
@@ -90,22 +110,52 @@
    "marked": false
   },
   {
-   "title": "Hawley moves to ban U.S. AI tech exports and diversions to China",
+   "title": "Read full episode transcripts of \"Face the Nation with Margaret Brennan\" from 2026",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T11:12:18+00:00",
-   "summary": "Senator Josh Hawley is introducing the No AI Chips to China Act on Monday to prevent the export or diversion of AI technology.",
-   "url": "https://www.cbsnews.com/news/artificial-intelligence-china-ai-chips-technology-exports-diversion-new-bill/",
+   "published": "2026-12-14T12:08:08+00:00",
+   "summary": "Browse all of our full episode transcripts from 2026 of \"Face the Nation with Margaret Brennan.\"",
+   "url": "https://www.cbsnews.com/face-the-nation/transcripts/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "New Israeli foreign minister says government will change",
+   "title": "Trump hosts G20 summit in Florida. And, White House holds a 'hearing' for Lisa Cook",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-14T12:02:02+00:00",
+   "summary": "World leaders are expected to talk about key issues, including artificial intelligence, at the summit. And, today's hearing comes after Trump attempted to fire Cook over mortgage fraud allegations.",
+   "url": "https://www.npr.org/2026/12/14/g-s1-159140/up-first-newsletter-g20-summit-congress-lisa-cook-white-house-hearing",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New Israeli foreign minister vows government will change",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T10:57:22+00:00",
+   "published": "2026-12-14T11:59:42+00:00",
    "summary": "Israeli Foreign Minister Yair Lapid said \"human tragedy\" in Gaza contributes nothing to Israel's security.",
    "url": "https://www.cbsnews.com/news/israel-yair-lapid-palestinians-gaza-new-government/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Man who remotely orchestrated robberies sentenced to death",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T11:54:36+00:00",
+   "summary": "It was the first time the death sentence had been imposed for robberies resulting in one death, rather than multiple fatalities, NHK reported.",
+   "url": "https://www.cbsnews.com/news/crime-boss-robberies-sentenced-to-death-japan/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Hawley moves to ban U.S. AI tech exports and diversions to China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T11:54:21+00:00",
+   "summary": "Republican Sen. Josh Hawley of Missouri is introducing the No AI Chips to China Act on Monday to prevent the export or diversion of AI technology.",
+   "url": "https://www.cbsnews.com/news/artificial-intelligence-china-ai-chips-technology-exports-diversion-new-bill/",
    "breaking": false,
    "marked": false
   },
