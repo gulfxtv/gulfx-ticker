@@ -1098,7 +1098,7 @@
   #qrbox img { width:188px; height:188px; display:block; }
   #qrlabel { color:#0a1c33; font-weight:800; letter-spacing:2px; font-size:21px; margin-top:9px; }
   /* coast check video scenes */
-  #scene-intro, #scene-ccmorning, #scene-ccevening { background:#000; }
+  #scene-intro, #scene-ccmorning, #scene-ccevening, #scene-historybit, #scene-coastnotes { background:#000; }
   .ccwrap { position:absolute; inset:0; z-index:1; }
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
@@ -2180,7 +2180,7 @@
      so no sponsor/cam/Coast Check ghosting mid-flip */
   .scene { opacity:0; visibility:hidden; transition:opacity .35s ease,visibility 0s; }
   .scene.on { opacity:1; visibility:visible; }
-  #scene-intro,#scene-ccmorning,#scene-ccevening,#scene-sponsor,#scene-cams,#scene-ctlvideo { transition:none; }
+  #scene-intro,#scene-ccmorning,#scene-ccevening,#scene-historybit,#scene-coastnotes,#scene-sponsor,#scene-cams,#scene-ctlvideo { transition:none; }
   #scene-forecast, body.fcfull .scene { transition:none; } /* full-bleed forecast cuts, never stretches the outgoing scene */
   .sznpage,.happage,.mgboard,.stkpage,#scene-lunch .lunchpage,#scene-health .hpage,
   #scene-church .churchpage,#scene-music .muspage,#scene-blood .bldpage,
@@ -3088,6 +3088,14 @@
       <div class="scene" id="scene-ccevening">
         <div class="tag" id="cccarde">EVENING COAST CHECK</div>
         <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="metadata" src="coastcheck-evening.mp4"></video></div>
+      </div>
+      <div class="scene" id="scene-historybit">
+        <div class="tag" id="hbcard">HISTORY BIT</div>
+        <div class="ccwrap"><img id="hbimg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+      <div class="scene" id="scene-coastnotes">
+        <div class="tag" id="cncard">COAST NOTES</div>
+        <div class="ccwrap"><video class="ccvid" id="cnvid" playsinline preload="metadata" src="coastnotes.mp4"></video></div>
       </div>
       <div class="scene" id="scene-nasa"><!-- videos first (Luke Dec 10); intro v13 is the boot/first scene (Luke Dec 13), then Coast Checks, then NASA -->
         <div class="tag">NASA <b>&bull; FROM THE COAST TO SPACE</b></div>
@@ -4347,7 +4355,18 @@ const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-cruis
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
    by ~/workspace/publish_coastcheck.py after each briefing build. */
-const CC_SCENES=['scene-ccmorning','scene-ccevening'];
+const CC_SCENES=['scene-ccmorning','scene-ccevening','scene-historybit','scene-coastnotes'];
+let dailyInfo={};
+function dailyFresh(key){
+  const info=dailyInfo[key]; if(!info) return false;
+  const t=Date.parse(info.published||''); if(isNaN(t)) return false;
+  const age=Date.now()-t; if(age<-3600000||age>=36*3600000) return false;
+  return key==='historybit' ? info.date===ccChicagoToday() : true;
+}
+async function loadDailyChannel(){
+  try{ const j=await (await fetch('daily-channel.json?t='+Date.now())).json(); if(j&&typeof j==='object') dailyInfo=j; }catch(e){}
+  refreshRotScenes();
+}
 let ccInfo={};
 let rotScenes=scenes.slice();
 function ccChicagoToday(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }catch(e){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); } }
@@ -4383,6 +4402,12 @@ function refreshRotScenes(){
        Gulf / Congress — but intro v13 stays FIRST (Luke, Dec 13). */
     if(add.length) list.splice(list.indexOf('scene-intro')+1, 0, ...add);
   }
+  /* Luke Dec 14: History Bit + Coast Notes in rotation, after Coast Checks */
+  { const add2=[]; if(dailyFresh('historybit')) add2.push('scene-historybit');
+    if(dailyFresh('coastnotes')) add2.push('scene-coastnotes');
+    if(add2.length){ let at=list.indexOf('scene-intro')+1;
+      while(at<list.length && (list[at]==='scene-ccmorning'||list[at]==='scene-ccevening')) at++;
+      list.splice(at,0,...add2); } }
   rotScenes=list;
 }
 async function loadCoastCheck(){
@@ -4390,6 +4415,7 @@ async function loadCoastCheck(){
   refreshRotScenes();
 }
 loadCoastCheck(); setInterval(loadCoastCheck, 1800000);
+loadDailyChannel(); setInterval(loadDailyChannel, 1800000);
 /* =====================================================================
    BREAKING NEWS — fed by breaking.json (~/workspace/update_breaking.py,
    local WLOX/WXXV/Mississippi Today/WJTV + national NPR/CBS RSS).
@@ -5346,6 +5372,7 @@ function showScene(id, idx){
   const _iv=$('introvid'); if(_iv && id!=='scene-intro') _iv.pause();
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
+  const _cn=$('cnvid'); if(_cn && id!=='scene-coastnotes') _cn.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
   const _nv=$('nasavid'); if(_nv && id!=='scene-nasa') _nv.pause();
   const _ov=$('noaavid'); if(_ov && id!=='scene-noaa') _ov.pause();
@@ -5462,6 +5489,8 @@ function showScene(id, idx){
   if(id==='scene-intro') introEnter();
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
+  if(id==='scene-historybit') hbEnter();
+  if(id==='scene-coastnotes') cnEnter();
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
   if(id==='scene-cams'){ try{ initMap(); }catch(e){} } /* scene right before the map: keep it warm */
   if(id==='scene-tfboard' || id==='scene-evac'){ try{ initFlMap(); if(flMap) flMap.resize(); }catch(e){} } /* scenes right before flights: keep its map warm + sized */
@@ -5497,7 +5526,9 @@ function showScene(id, idx){
   else if(id==='scene-lunch') holdUntil=Date.now()+Math.max(25000, lunchPageCount*12000); /* 6.5s a page, 13s floor — a 9th district earns its own page time */
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(25000, mtgPageCount*12000); /* 6.5s a page, 13s floor */
   else if(id==='scene-intro') holdUntil=Date.now()+introHoldMs; /* set by introEnter from the video itself */
-  else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
+  else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs;
+  else if(id==='scene-historybit') holdUntil=Date.now()+25000;
+  else if(id==='scene-coastnotes') holdUntil=Date.now()+cnHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
   else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast' || id==='scene-cruisin' || id==='scene-july4' || id==='scene-mardigras26' || id==='scene-tunnels' || id==='scene-adventures' || id==='scene-coastadv' || id==='scene-mg25' || id==='scene-newyear' || id==='scene-snowjan25' || id==='scene-ida') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-nasatv') holdUntil=Date.now()+ntvHoldMs; /* 90s bounded visit — NASA TV never ends, so an unbounded lock would swallow the channel; Congress still preempts it */
   else if(id==='scene-isslive') holdUntil=Date.now()+issHoldMs; /* 90s bounded visit, same reason */
@@ -5577,7 +5608,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-safety':()=>true,
   /* Dec 14 audit: explicit freshness gate for EVERY rotation scene */
   'scene-intro':()=>true, 'scene-ccmorning':()=>ccFresh('morning'),
-  'scene-ccevening':()=>ccFresh('evening'), 'scene-breaking':()=>freshBreaking().length>0,
+  'scene-ccevening':()=>ccFresh('evening'), 'scene-historybit':()=>dailyFresh('historybit'), 'scene-coastnotes':()=>dailyFresh('coastnotes'), 'scene-breaking':()=>freshBreaking().length>0,
   'scene-flightdeck':()=>flightsOk, 'scene-flightwall':()=>flightsOk,
   'scene-evac':()=>{ const t=ccChicagoToday(); return t>='2027-06-01'&&t<='2027-11-30'; },
   'scene-connect':()=>true,
@@ -10755,6 +10786,29 @@ function introEnter(){
       if(v.duration && v.currentTime>0.15)
         holdUntil=Math.max(holdUntil, Math.min(_cap, Date.now()+(v.duration-v.currentTime)*1000+900));
     },1000); }
+}
+let cnHoldMs=55000;
+function hbEnter(){
+  const info=dailyInfo.historybit||{}; const img=$('hbimg');
+  const card=$('hbcard'); if(card) card.textContent='HISTORY BIT'+(info.date?' \u2014 '+info.date:'');
+  if(img){ const want='historybit.png?v='+encodeURIComponent(info.published||info.date||'');
+    if(img.dataset.src!==want){ img.dataset.src=want; img.src=want; } }
+}
+function cnEnter(){
+  const v=$('cnvid'); if(!v){ cnHoldMs=4000; return; }
+  const info=dailyInfo.coastnotes||{};
+  const card=$('cncard'); if(card) card.textContent='COAST NOTES'+(info.date?' \u2014 '+info.date:'');
+  const want='coastnotes.mp4?v='+encodeURIComponent(info.published||info.date||'');
+  if(v.dataset.src!==want){ v.dataset.src=want; v.src=want; v.load(); }
+  cnHoldMs=(v.readyState>=1&&v.duration)?v.duration*1000+1500:55000;
+  v.onloadedmetadata=()=>{ cnHoldMs=(v.duration||50)*1000+1500;
+    if($('scene-coastnotes').classList.contains('on')) holdUntil=Date.now()+cnHoldMs; };
+  v.onerror=()=>{ if($('scene-coastnotes').classList.contains('on')) holdUntil=Math.min(holdUntil,Date.now()+1500); };
+  v.onended=()=>{ if($('scene-coastnotes').classList.contains('on')) holdUntil=Math.min(holdUntil,Date.now()+900); };
+  try{ v.currentTime=0; }catch(e){}
+  v.loop=false; v.muted=false; v.volume=1; /* narrated — sound on, like Coast Check */
+  const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+  setTimeout(()=>{ if($('scene-coastnotes').classList.contains('on')&&v.currentTime<0.15&&!v.ended) holdUntil=Date.now(); },12000);
 }
 function ccEnter(ed){
   const v=$(ed==='morning'?'ccvidm':'ccvide'); if(!v){ ccHoldMs=4000; return; }
