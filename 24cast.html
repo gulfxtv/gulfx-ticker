@@ -2203,23 +2203,27 @@
   .tfbmore { font-size:22px; font-weight:800; color:#f5b921; letter-spacing:1px; padding:4px 2px; }
   #scene-tfboard, #scene-boilwater, #scene-health { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
   #scene-mdotprojects { background:linear-gradient(165deg,#0a1e38,#071426 75%); }
-  /* COAST BOARD split-flap (Luke, Dec 14, 2026): Vestaboard-style
-     22x6 tile board, own build, Coast data */
-  #scene-flapboard { background:radial-gradient(1200px 700px at 50% 30%,#10283f,#050d18 75%); }
-  #fbwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:96px 40px 30px; box-sizing:border-box; }
-  #fbtitle { font-size:42px; font-weight:900; letter-spacing:3px; color:#fff; margin-bottom:6px; }
+  /* COAST BOARD split-flap (Luke, Dec 14, 2026): Festaboard-style
+     fullscreen 22x6 board, theme per page, clock page, own build */
+  #scene-flapboard { background:radial-gradient(1300px 760px at 50% 42%,#1a1408,#050505 78%); }
+  #fbwrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:88px 30px 24px; box-sizing:border-box; }
+  #fbtitle { font-size:30px; font-weight:900; letter-spacing:6px; color:#f5ead2; margin-bottom:4px; }
   #fbtitle b { color:#f5b921; }
-  #fbsub { font-size:21px; letter-spacing:4px; color:#8fb0d8; margin-bottom:26px; font-weight:700; }
-  #fbboard { background:#0a0f16; border:3px solid #26384f; border-radius:18px; padding:26px 28px; box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.06); }
+  #fbsub { font-size:18px; letter-spacing:5px; color:#a08c5f; margin-bottom:20px; font-weight:700; }
+  #fbboard { background:#0b0b0c; border:2px solid #2b2b2e; border-radius:22px; padding:30px 32px; box-shadow:0 30px 80px rgba(0,0,0,.75), inset 0 2px 0 rgba(255,255,255,.07); }
   .fbrow { display:flex; gap:5px; margin-bottom:5px; }
   .fbrow:last-child { margin-bottom:0; }
-  .fbtile { width:52px; height:74px; background:linear-gradient(180deg,#1c2735 0%,#141e2b 49%,#0d1622 50%,#111c2a 100%); border-radius:6px; position:relative; display:flex; align-items:center; justify-content:center; font-family:'Arial Narrow',Arial,sans-serif; font-size:44px; font-weight:700; color:#f2f5f9; overflow:hidden; }
-  .fbtile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(0,0,0,.65); }
-  .fbtile.gold { color:#f5b921; }
-  .fbtile.green { color:#4ade80; }
+  .fbtile { width:52px; height:78px; background:linear-gradient(180deg,#26262a 0%,#1b1b1f 49%,#121215 50%,#19191d 100%); border-radius:7px; position:relative; display:flex; align-items:center; justify-content:center; font-family:'Arial Narrow',Arial,sans-serif; font-size:48px; font-weight:700; color:#f7f3ea; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+  .fbtile::after { content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(0,0,0,.7); }
+  .fbtile.accent { background:linear-gradient(180deg,#ffc93c 0%,#f5b921 49%,#d99a0d 50%,#eaa914 100%); color:#1a1408; }
+  .fbtile.accent::after { background:rgba(90,60,0,.45); }
+  #fbboard[data-theme="blue"] .fbtile.accent { background:linear-gradient(180deg,#5db9f5 0%,#38a3e8 49%,#1f83c4 50%,#2b94d8 100%); color:#04121f; }
+  #fbboard[data-theme="green"] .fbtile.accent { background:linear-gradient(180deg,#4ade80 0%,#2fbf63 49%,#1e9c4c 50%,#27ad58 100%); color:#04170b; }
+  #fbboard[data-theme="red"] .fbtile.accent { background:linear-gradient(180deg,#f87171 0%,#ef4444 49%,#c92f2f 50%,#dd3a3a 100%); color:#1f0505; }
+  #fbboard[data-theme="white"] .fbtile.accent { background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 49%,#d9d9d9 50%,#e8e8e8 100%); color:#111; }
   .fbtile.flip { animation:fbflip .16s ease-in-out; }
   @keyframes fbflip { 0%{transform:rotateX(0)} 50%{transform:rotateX(-72deg)} 100%{transform:rotateX(0)} }
-  #fbfoot { font-size:20px; color:#8fb0d8; margin-top:24px; letter-spacing:1px; }
+  #fbfoot { font-size:18px; color:#8a7a55; margin-top:20px; letter-spacing:3px; font-weight:700; }
 
   #mdpwrap { height:100%; display:flex; flex-direction:column; padding:92px 54px 26px; box-sizing:border-box; }
   #mdptitle { font-size:44px; font-weight:900; letter-spacing:1px; color:#fff; }
@@ -2899,10 +2903,10 @@
         <div id="mdpfoot">Mississippi Department of Transportation &mdash; major projects and live roadwork across Hancock, Harrison, Jackson, Pearl River, Stone and George counties.</div></div>
       </div>
 <div class="scene" id="scene-flapboard">
-        <div class="tag">COAST BOARD <b>&bull; SPLIT-FLAP</b></div>
+        <div class="tag">COAST BOARD <b>&bull; FESTABOARD STYLE</b></div>
         <div id="fbwrap"><div id="fbtitle">THE COAST <b>BOARD</b></div><div id="fbsub">WEATHER &bull; EVENTS &bull; FLIGHTS &bull; TIDES</div>
         <div id="fbboard"></div>
-        <div id="fbfoot">Coast Beacon &mdash; always on</div></div>
+        <div id="fbfoot">COAST BEACON &bull; ALWAYS ON</div></div>
       </div>
       <div class="scene" id="scene-alert">
         <div id="alertwrap">
@@ -8311,7 +8315,7 @@ function mdpEnter(){
 }
 mdpLoad(); setInterval(mdpLoad, 21600000);
 /* COAST BOARD split-flap (Luke, Dec 14, 2026): 22x6 tile board,
-   own build in the Vestaboard style. Pages rotate per visit:
+   own build in the Festaboard style. Pages rotate per visit:
    weather (Storm Viper Model) / events (events.json) / GPT flights
    (gptflights.json) / tides (tides.json, NOAA). Real data only; gated until a page exists. */
 let fbPages=[], fbOk=false, fbTimers=[];
@@ -8331,7 +8335,7 @@ async function fbLoad(){
         fbLine('GUSTS TO '+(d0.gust_max_mph??'-')+' MPH')];
       const nx=days[days.indexOf(d0)+1];
       rows.push(nx?fbLine(dn[new Date(nx.date+'T12:00:00').getDay()]+' '+nx.hi+'/'+nx.lo+' RAIN '+(nx.rain_chance_pct??'-')+'%'):fbCenter('STORM VIPER MODEL'));
-      pages.push({sub:'WEATHER - STORM VIPER MODEL', rows, gold:[0]});
+      pages.push({sub:'WEATHER - STORM VIPER MODEL', rows, gold:[0], theme:'amber'});
     }
   }catch(e){}
   try{ const j=await (await fetch('events.json?t='+Date.now())).json();
@@ -8342,16 +8346,18 @@ async function fbLoad(){
         const when=e.date===today?'TODAY':dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase();
         rows.push(fbLine(when+' '+String(e.title||'').replace(/\s+/g,' '))); });
       while(rows.length<FB_ROWS) rows.push(fbCenter('GULFXTV.COM'));
-      pages.push({sub:'EVENTS - COASTAL MISSISSIPPI', rows, gold:[0]}); }
+      pages.push({sub:'EVENTS - COASTAL MISSISSIPPI', rows, gold:[0], theme:'green'}); }
   }catch(e){}
   try{ const j=await (await fetch('gptflights.json?t='+Date.now())).json();
     if(j.date===ccChicagoToday() && Array.isArray(j.flights) && j.flights.length){
       const now=Date.now();
-      const up=j.flights.filter(f=>{ const t=Date.parse(f.est_raw||f.sched_raw||''); return isFinite(t)&&t>now-3600000; }).slice(0,5);
-      if(up.length){ const rows=[fbCenter('GPT FLIGHTS')];
-        up.forEach(f=>rows.push(fbLine((f.dir==='ARR'?'IN':'OUT')+' '+(f.code||'')+' '+String(f.est||f.sched||'').replace(' AM','A').replace(' PM','P')+' '+String(f.flight||'').replace(' ',''))));
-        while(rows.length<FB_ROWS) rows.push(fbCenter('GULFPORT-BILOXI GPT'));
-        pages.push({sub:'FLIGHTS - GULFPORT-BILOXI GPT', rows, gold:[0]}); } }
+      [['ARR','GPT ARRIVALS','green'],['DEP','GPT DEPARTURES','red']].forEach(([dir,title,theme])=>{
+        const up=j.flights.filter(f=>f.dir===dir && (()=>{ const t=Date.parse(f.est_raw||f.sched_raw||''); return isFinite(t)&&t>now-3600000; })()).slice(0,5);
+        if(up.length){ const rows=[fbCenter(title)];
+          up.forEach(f=>rows.push(fbLine(String(f.est||f.sched||'').replace(' AM','A').replace(' PM','P')+' '+(f.code||'')+' '+String(f.flight||'').replace(' ',''))));
+          while(rows.length<FB_ROWS) rows.push(fbCenter('GULFPORT-BILOXI GPT'));
+          pages.push({sub:(dir==='ARR'?'ARRIVALS':'DEPARTURES')+' - GULFPORT-BILOXI GPT', rows, gold:[0], theme}); }
+      }); }
   }catch(e){}
   try{ const j=await (await fetch('tides.json?t='+Date.now())).json();
     if(j.date===ccChicagoToday() && Array.isArray(j.stations)){
@@ -8367,8 +8373,12 @@ async function fbLoad(){
         });
       });
       if(rows.length>1){ while(rows.length<FB_ROWS) rows.push(fbCenter('NOAA PREDICTIONS'));
-        pages.push({sub:'TIDES - NOAA', rows:rows.slice(0,FB_ROWS), gold:[0]}); } }
+        pages.push({sub:'TIDES - NOAA', rows:rows.slice(0,FB_ROWS), gold:[0], theme:'blue'}); } }
   }catch(e){}
+  { const now=new Date(); const ct=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}).formatToParts(now);
+    const g=t=>(ct.find(x=>x.type===t)||{}).value||'';
+    const clock=[fbCenter('COAST BEACON'),fbCenter(g('weekday')),fbCenter(g('month')+' '+g('day')),fbCenter(g('hour')+':'+g('minute')+' '+(g('dayPeriod')||'')),fbCenter('MISSISSIPPI GULF COAST'),fbCenter('ALWAYS ON')];
+    pages.unshift({sub:'CLOCK - CENTRAL TIME', rows:clock, gold:[0], theme:'white'}); }
   if(pages.length){ fbPages=pages; fbOk=true; }
 }
 function fbEnter(){
@@ -8379,13 +8389,13 @@ function fbEnter(){
   const page=fbPages[idx%fbPages.length];
   try{ localStorage.setItem('cc24_fb_page', String((idx+1)%fbPages.length)); }catch(e){}
   $('fbsub').textContent=page.sub;
-  const board=$('fbboard'); board.innerHTML='';
+  const board=$('fbboard'); board.innerHTML=''; board.dataset.theme=page.theme||'amber';
   const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   page.rows.slice(0,FB_ROWS).forEach((row,r)=>{
     const rowEl=document.createElement('div'); rowEl.className='fbrow';
     row.split('').forEach((ch,c)=>{
       const t=document.createElement('div');
-      t.className='fbtile'+((page.gold||[]).includes(r)?' gold':'');
+      t.className='fbtile'+((page.gold||[]).includes(r)&&ch!==' '?' accent':'');
       t.textContent=' '; rowEl.appendChild(t);
       if(ch===' ') return;
       const steps=3+((r*7+c*3)%5);
