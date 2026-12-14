@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coast Flight Deck — Coast Beacon</title>
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<!-- cold-load: fetch the map library in parallel with first paint;
-     it is still executed lazily by initMap() after the board/slate -->
-<link rel="preload" as="script" href="maplibre-gl.js">
-<link rel="preload" as="style" href="maplibre-gl.css">
+<!-- Board only (Luke, Dec 14, 2026): "just show the vestaboard on
+     those" — no map, no radar sweep on the flight deck. MapLibre
+     is not loaded at all; the split-flap board is full screen. -->
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#04101f;
     font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#fff}
@@ -60,13 +58,15 @@
     padding:9px 18px;font-size:13px;gap:14px;color:#b9c9dd;white-space:nowrap;overflow:hidden}
   #foot b{color:#fff;letter-spacing:2px}
   #upd{font-variant-numeric:tabular-nums}
-  /* Vestaboard sidebar (Luke, Dec 12): split-flap tiles, right 30% */
-  #board{position:absolute;right:0;top:0;width:576px;height:100%;z-index:6;
-    background:#08090c;border-left:3px solid #f5b921;overflow:hidden;
-    padding:12px 12px;box-sizing:border-box;
+  /* Vestaboard full screen (Luke, Dec 14, 2026): board only,
+     no map/sweep/head/foot overlays on the flight deck. */
+  #map,#cv,#mapfail,#loadslate,#head,#livepill,#quietbanner,#foot{display:none!important}
+  #board{position:absolute;left:0;right:0;top:0;width:100%;height:100%;z-index:6;
+    background:#08090c;overflow:hidden;
+    padding:26px 34px;box-sizing:border-box;
     display:flex;flex-direction:column;justify-content:space-between;
     font-family:"Courier New",ui-monospace,monospace}
-  #board .brow{display:flex;gap:2px;margin-bottom:5px;height:var(--rowh,42px);
+  #board .brow{display:flex;gap:4px;margin-bottom:7px;height:var(--rowh,42px);
     flex:none;perspective:420px}
   #board .bcell{flex:1;border-radius:3px;color:#f2f5f9;font-size:var(--bfont,32px);
     font-weight:700;text-align:center;position:relative}
@@ -96,7 +96,7 @@
   #board .brow.big{height:var(--bigh,54px)}
   #board .brow.big .bcell{font-size:var(--bigfont,36px)}
   #board .brow.big .bhalf .ch{line-height:var(--bigh,54px)}
-  #board .bgap{height:10px;flex:none}
+  #board .bgap{height:14px;flex:none}
 </style>
 </head>
 <body>
@@ -194,7 +194,7 @@ window.addEventListener("message",e=>{
 const cv=document.getElementById("cv");
 let ctx=cv.getContext("2d");
 let W=1920,H=1080, SS=1;
-const SBW=()=>Math.min(720,Math.round(W*0.4));
+const SBW=()=>W; /* board only: full screen */
 const MAPW=()=>W-SBW();
 const CX=()=>MAPW()/2, CY=()=>H/2;
 let map=null, mapReady=false, mapIdle=false, mapFailed=false;
@@ -227,7 +227,7 @@ function fit(soft){
   W=nW; H=nH;
   const bd=document.getElementById("board");
   bd.style.width=SBW()+"px";
-  const cellW=(SBW()-24-46)/24, sc=Math.min(1,H/900);
+  const cellW=(SBW()-68-92)/24, sc=Math.min(1,H/900);
   bd.style.setProperty("--rowh",Math.round(42*sc)+"px");
   bd.style.setProperty("--bigh",Math.round(54*sc)+"px");
   bd.style.setProperty("--bfont",Math.min(32*sc,cellW*1.5)+"px");
@@ -1220,10 +1220,10 @@ function boardSet(rows){
   /* scale rows to fill board height — no dead black third */
   const gaps=rows.filter(r=>r[1]==="gap").length;
   const units=(rows.length-gaps)+0.35;
-  const rowh=Math.max(30,Math.min(80,Math.floor((H-28-gaps*15-rows.length*5)/units)));
+  const rowh=Math.max(30,Math.min(96,Math.floor((H-52-gaps*21-rows.length*7)/units)));
   boardEl.style.setProperty("--rowh",rowh+"px");
   boardEl.style.setProperty("--bigh",Math.round(rowh*1.28)+"px");
-  const cellW=(SBW()-24-46)/24;
+  const cellW=(SBW()-68-92)/24;
   boardEl.style.setProperty("--bfont",Math.min(rowh*0.76,cellW*1.5)+"px");
   boardEl.style.setProperty("--bigfont",Math.min(rowh*0.85,cellW*1.55)+"px");
   const force=boardForce; boardForce=false;
@@ -1421,6 +1421,7 @@ function refreshBoard(){
   const clock=pv.hour+":"+pv.minute+":"+pv.second+
     (pv.dayPeriod==="AM"?"A":"P");
   rows.push(["NEXT "+next+" "+clock+" CT","dim","next"]);
+  rows.push(["COAST BEACON \u00b7 ADSB.LOL","dim","credit"]);
   boardSet(rows);
 }
 setTimeout(()=>setInterval(refreshBoard,1000),350);
@@ -1450,7 +1451,7 @@ function setAirport(code){
      hidden/preload and same-airport enter pre-settle */
   if(airportSets>1&&!sameAirport&&!document.hidden) boardForce=true;
   refreshBoard();
-  setTimeout(prefetchNext,4000);
+  /* board only: no tile prefetch */
 }
 function refreshHead(onScreen){
   const a=airportFeed(), age=dataAgeS();
@@ -1523,10 +1524,10 @@ document.addEventListener("visibilitychange",()=>{
   boardSnapAll(); boardInstant=true;
   loadFeedSoon(); loadDelaysSoon(); refreshBoard();
 });
-fit(); initMap();
+fit(); mapFailed=true; /* board only: no map init */
 refreshBoard(); /* board readable immediately, data fills in */
 setAirport(cur);
-requestAnimationFrame(frame);
+/* board only: no canvas/map frame loop; board+feed timers run it */
 window.__fd={setAirport,airport:()=>cur,planes:()=>planesSnapshot(1500).length,
   planePos:()=>planesSnapshot(1500).map(p=>({f:(p.flight||"").trim(),hex:p.hex,
     lat:p.dlat,lon:p.dlon,alt:p.dalt,gs:p.gs,xy:proj(p.dlat,p.dlon)})),
