@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-14T05:52:18.248494Z",
+ "fetched_at": "2026-12-14T07:52:20.532784Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -32,7 +32,7 @@
  "days": [
   {
    "day": 1,
-   "label": "Tomorrow",
+   "label": "Today",
    "date": "2026-12-14",
    "category": "TSTM",
    "category_label": "General Thunderstorms",
@@ -53,35 +53,27 @@
   {
    "day": 2,
    "label": "Tomorrow",
-   "date": "2026-12-14",
-   "category": "TSTM",
-   "category_label": "General Thunderstorms",
-   "dn": 1,
-   "valid": "2026-12-14T12:00:00+00:00",
-   "valid_end": "2026-12-15T12:00:00+00:00",
-   "issue": "2026-12-13T17:28:00+00:00",
-   "forecaster": "Squitieri",
-   "areas": {
-    "TSTM": [
-     "Baton Rouge",
-     "Jackson",
-     "Mobile",
-     "New Orleans",
-     "Pensacola"
-    ]
-   }
-  },
-  {
-   "day": 3,
-   "label": "Tue",
    "date": "2026-12-15",
    "category": "NONE",
    "category_label": "No risk",
    "dn": 0,
    "valid": "2026-12-15T12:00:00+00:00",
    "valid_end": "2026-12-16T12:00:00+00:00",
-   "issue": "2026-12-13T19:24:00+00:00",
-   "forecaster": "Squitieri",
+   "issue": "2026-12-14T06:24:00+00:00",
+   "forecaster": "Leitman",
+   "areas": {}
+  },
+  {
+   "day": 3,
+   "label": "Wed",
+   "date": "2026-12-16",
+   "category": "NONE",
+   "category_label": "No risk",
+   "dn": 0,
+   "valid": "2026-12-16T12:00:00+00:00",
+   "valid_end": "2026-12-17T12:00:00+00:00",
+   "issue": "2026-12-14T07:15:00+00:00",
+   "forecaster": "Leitman",
    "areas": {}
   }
  ],
@@ -89,12 +81,12 @@
   "category": "TSTM",
   "category_label": "General Thunderstorms",
   "day": 1,
-  "label": "Tomorrow",
+  "label": "Today",
   "date": "2026-12-14"
  },
- "map_day": 3,
+ "map_day": 2,
  "map": {
-  "day": 3,
+  "day": 2,
   "window": [
    -97.5,
    27.5,
@@ -113,8 +105,8 @@
        26.48
       ],
       [
-       -83.0422,
-       27.4278
+       -82.9256,
+       27.2346
       ]
      ]
     ]
