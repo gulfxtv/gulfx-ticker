@@ -10167,27 +10167,49 @@ function ccEnter(ed){
   const want=file+(ver?'?v='+encodeURIComponent(ver):'');
   if(v.dataset.src!==want){ v.dataset.src=want; v.src=want; v.load(); }
   else if(v.error){ v.load(); } /* a past network error retries this visit instead of sitting on black */
-  /* +4s slack for a slow first frame; onended releases the rotation the moment the video actually finishes, so the slack never airs as black */
-  ccHoldMs=(v.readyState>=1 && v.duration) ? v.duration*1000+4000 : 150000;
-  v.onloadedmetadata=()=>{ ccHoldMs=(v.duration||120)*1000+4000;
-    if($(sceneId).classList.contains('on')) holdUntil=Date.now()+ccHoldMs; };
-  v.onerror=()=>{ if($(sceneId).classList.contains('on')) holdUntil=Math.min(holdUntil, Date.now()+1500); };
-  v.onended=()=>{ if($(sceneId).classList.contains('on')) holdUntil=Math.min(holdUntil, Date.now()+1200); };
+  /* PLAY ONCE, THEN ADVANCE (Luke, Dec 14, 2026, 1:06 AM: OBS stuck
+     replaying the Morning Coast Check). The old watchdog extended the
+     hold by the video's remaining time up to a 240s cap, so a video
+     that looped/wrapped instead of firing 'ended' replayed inside the
+     hold. Now: loop is forced OFF, 'ended' releases at once, and a
+     fallback watchdog ends the visit on near-end, on a currentTime
+     wrap (loop/replay), or at a hard deadline (duration+20s, max
+     155s wall) that buffering can never push past. */
+  const _tok=(v._ccTok=(v._ccTok||0)+1), _t0=Date.now();
+  let _done=false, _prevCt=0;
+  let _deadline=_t0+((v.readyState>=1 && isFinite(v.duration) && v.duration>0)
+    ? Math.min(155000, Math.max(45000, v.duration*1000+20000)) : 150000);
+  ccHoldMs=_deadline-_t0;
+  const _finish=()=>{ if(_done || v._ccTok!==_tok) return; _done=true;
+    v.loop=false; try{ v.pause(); }catch(e){}
+    if($(sceneId).classList.contains('on'))
+      holdUntil=Math.min(holdUntil||Date.now()+900, Date.now()+900); };
+  v.loop=false; v.removeAttribute('loop');
+  v.onloadedmetadata=()=>{ if(v._ccTok!==_tok || _done) return;
+    if(isFinite(v.duration) && v.duration>0)
+      _deadline=Math.min(_t0+155000, Math.max(_t0+45000, _t0+v.duration*1000+20000));
+    ccHoldMs=Math.max(1000, _deadline-Date.now());
+    if($(sceneId).classList.contains('on'))
+      holdUntil=Math.min(_deadline, Date.now()+Math.max(0,(v.duration||120)-v.currentTime)*1000+4000); };
+  v.onerror=()=>{ if(v._ccTok===_tok) _finish(); };
+  v.onended=()=>{ if(v._ccTok===_tok) _finish(); };
   try{ v.currentTime=0; }catch(e){}
   v.muted=false; v.volume=1; /* WITH SOUND — the muted retry below only fires if the browser refuses unmuted autoplay outright, so the picture still airs */
-  const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
-  /* stall guard, same as NASA/NOAA: still at frame zero 12s in means
-     the file never came — leave this visit, retry next rotation */
-  setTimeout(()=>{ if($(sceneId).classList.contains('on') && v.currentTime<0.15 && !v.ended) holdUntil=Date.now(); }, 12000);
-  /* STALL-PROOF HOLD (Dec 13 launch eve, same fix as intro): a
-     buffering Coast Check extends by its own remaining time instead
-     of being cut at duration+4s wall time; 240s cap. */
-  { const _cap=Date.now()+240000;
-    const _wd=setInterval(()=>{
-      if(!$(sceneId).classList.contains('on') || v.ended || Date.now()>_cap){ clearInterval(_wd); return; }
-      if(v.duration && v.currentTime>0.15)
-        holdUntil=Math.max(holdUntil, Math.min(_cap, Date.now()+(v.duration-v.currentTime)*1000+1200));
-    },1000); }
+  const pr=v.play(); if(pr) pr.catch(()=>{ if(!_done){ v.muted=true; v.play().catch(()=>{}); } });
+  /* stall guard: still at frame zero 12s in means the file never
+     came — leave this visit, retry next rotation */
+  setTimeout(()=>{ if(v._ccTok===_tok && $(sceneId).classList.contains('on') && v.currentTime<0.15 && !v.ended) _finish(); }, 12000);
+  const _wd=setInterval(()=>{
+    if(_done || v._ccTok!==_tok || !$(sceneId).classList.contains('on')){ clearInterval(_wd); return; }
+    v.loop=false; /* nothing may re-arm looping mid-visit */
+    const ct=v.currentTime||0, dur=(isFinite(v.duration)&&v.duration>0)?v.duration:0;
+    if(v.ended || Date.now()>=_deadline){ clearInterval(_wd); _finish(); return; }
+    if(_prevCt>5 && ct<_prevCt-2){ clearInterval(_wd); _finish(); return; } /* wrapped = replaying: end the visit */
+    if(dur && ct>0.15 && dur-ct<=0.4){ clearInterval(_wd); _finish(); return; } /* near-end fallback if 'ended' never fires */
+    _prevCt=Math.max(_prevCt, ct);
+    if(dur && ct>0.15)
+      holdUntil=Math.max(holdUntil, Math.min(_deadline, Date.now()+(dur-ct)*1000+1200));
+  },500);
 }
 /* =====================================================================
    PUBLIC-DOMAIN VIDEO SCENES (Luke, Dec 10) — federal sources only.
