@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T19:05:31.051325+00:00",
+ "updated": "2026-12-14T19:15:59.970732+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -56,16 +56,6 @@
    "published": "2026-12-14T17:48:31+00:00",
    "summary": "VICKSBURG, Miss. (WJTV) - A 63-year-old Vicksburg man died during a house fire. The Vicksburg Post reported the fire occurred at a home on Openwood Lane on December 12, 2026. Firefighters responded to the fire just before 10:00 p.m. Vicksburg Fire Chief Trey Martin identified the",
    "url": "https://www.wjtv.com/news/local-news/63-year-old-vicksburg-man-dies-in-house-fire/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "\u2018No danger to the community\u2019 after flames observed shooting out of Chevron refinery in Pascagoula",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T17:37:16+00:00",
-   "summary": "You may have noticed a release of chemicals into the air near the Chevron plant Monday morning. Viewers reported seeing a column of flames shooting up from the refinery.",
-   "url": "https://www.wlox.com/2026/12/14/no-danger-community-after-flames-observed-shooting-out-chevron-refinery-pascagoula/",
    "breaking": true,
    "marked": false
   },
@@ -190,12 +180,22 @@
    "marked": false
   },
   {
-   "title": "Mississippi unemployment site down following cyberattack",
+   "title": "Mississippi unemployment system down following cyberattack",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-14T17:42:27+00:00",
    "summary": "JACKSON, Miss. (WJTV) - The Mississippi Department of Employment Security (MDES) announced the agency identified a \"coordinated cyberattack\" that targeted its unemployment insurance system. According to MDES, the attack was part of broader cyber activity affecting unemployment sy",
    "url": "https://www.wjtv.com/news/state/mississippi-unemployment-site-down-following-cyberattack/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\u2018No danger to the community\u2019 after flames observed shooting out of Chevron refinery in Pascagoula",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T17:37:16+00:00",
+   "summary": "You may have noticed a release of chemicals into the air near the Chevron plant Monday morning. Viewers reported seeing a column of flames shooting up from the refinery.",
+   "url": "https://www.wlox.com/2026/12/14/no-danger-community-after-flames-observed-shooting-out-chevron-refinery-pascagoula/",
    "breaking": false,
    "marked": false
   },
@@ -350,6 +350,16 @@
    "marked": false
   },
   {
+   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-14T19:04:49+00:00",
+   "summary": "Chief Raoni Metuktire became a global symbol of the fight to protect the Amazon and Indigenous rights over decades of advocacy.",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Entire police force resigns after bodycam shows woman's arrest",
    "source": "CBS News",
    "scope": "national",
@@ -426,16 +436,6 @@
    "published": "2026-12-14T18:08:29+00:00",
    "summary": "President Trump delivered opening remarks at the G20 summit, where he touted U.S. economic success. This comes as world leaders grapple with Mr. Trump's policies and the impact of several conflicts around the world.",
    "url": "https://www.cbsnews.com/video/trump-touts-us-economic-success-during-g20-opening-remarks/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Repaying student loans? You have until year-end for a rate cut.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T18:06:37+00:00",
-   "summary": "Savings will vary depending on the size of a borrower's loan, the repayment timeline and the original interest rate.",
-   "url": "https://www.cbsnews.com/news/student-loan-autopay-rate-reduction-deadline/",
    "breaking": false,
    "marked": false
   }
