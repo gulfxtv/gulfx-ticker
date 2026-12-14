@@ -62,7 +62,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <button id="t-flow" class="on">🌊 Traffic flow</button><button id="t-sat">🛰 Satellite</button><button id="t-flights" class="on">✈ Flights</button><button id="t-radar">🌧 Weather radar</button><button id="t-sig" class="on">🚦 Lights &amp; stops</button><button id="t-rot">🔄 Auto-rotate</button><button id="tour">▶ Auto-tour</button><button id="reset">⟲ Reset view</button></div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
-<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer. Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
+<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: IEM NEXRAD (Iowa State Mesonet). Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
 </div>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
@@ -179,7 +179,7 @@ function popup(lngLat,html){new maplibregl.Popup({offset:14}).setLngLat(lngLat).
 map.on("load",async()=>{
  map.addSource("sat",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Esri World Imagery (Maxar)"});
  map.addLayer({id:"satellite",type:"raster",source:"sat",layout:{visibility:"none"},paint:{"raster-opacity":.96,"raster-fade-duration":200}},"roads-casing");
- map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:256,maxzoom:7,attribution:"RainViewer / NEXRAD"});
+ map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:256,minzoom:0,maxzoom:14,attribution:"IEM NEXRAD"});
  map.addLayer({id:"radar",type:"raster",source:"radar",layout:{visibility:"none"},paint:{"raster-opacity":.62,"raster-fade-duration":200}},"road-names");
  loadRadar(); setInterval(loadRadar,5*60*1000);
  map.addSource("saved",{type:"geojson",data:savedFC()});
@@ -310,11 +310,10 @@ document.querySelectorAll("#cities button").forEach(b=>b.onclick=()=>{const c=CI
  if(c[0].includes("Statewide"))map.flyTo({center:[c[2],c[1]],zoom:6.4,pitch:35,bearing:0,duration:2200});
  else map.flyTo({center:[c[2],c[1]],zoom:13,pitch:62,duration:2000});});
 // --- satellite / radar / saved places (Luke Dec 14) ---
-async function loadRadar(){try{const d=await(await fetch("https://api.rainviewer.com/public/weather-maps.json")).json();
- const frames=(d.radar&&d.radar.past)||[];if(!frames.length)return;const f=frames[frames.length-1];
- const src=map.getSource("radar");if(src&&src.setTiles)src.setTiles([d.host+f.path+"/256/{z}/{x}/{y}/2/1_1.png"]);
- const b=document.getElementById("t-radar");if(b)b.title="Radar "+new Date(f.time*1000).toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";
- }catch(e){/* IEM NEXRAD fallback tiles already set */}}
+function loadRadar(){/* IEM NEXRAD primary: real tiles to z14, overzoom beyond; 5-min cache-bust refresh */
+ const src=map.getSource("radar");const ts=Math.floor(Date.now()/300000);
+ if(src&&src.setTiles)src.setTiles(["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png?_ts="+ts]);
+ const b=document.getElementById("t-radar");if(b)b.title="IEM NEXRAD radar, updated "+new Date().toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";}
 function savedPlaces(){try{return JSON.parse(localStorage.getItem("coast-traffic-saved-places")||"[]")}catch(e){return[]}}
 function savedFC(){return{type:"FeatureCollection",features:savedPlaces().map(pl=>({type:"Feature",properties:{name:pl.name},geometry:{type:"Point",coordinates:[pl.lon,pl.lat]}}))}}
 function renderPlaces(){const el=document.getElementById("places");const list=savedPlaces();
