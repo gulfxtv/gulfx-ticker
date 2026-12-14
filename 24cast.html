@@ -843,7 +843,7 @@
   @keyframes skyfall2 { 0% { transform:translateY(0); opacity:0; } 30% { opacity:1; } 100% { transform:translateY(5px); opacity:0; } }
   #hours .wxi { width:22px; height:22px; }
   #nowtemp { font-size:80px; }
-  #alertlist { max-height:118px; }
+  #alertlist { max-height:none; }
   #hours .hr { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*90ms); }
   /* (hour rain-% text no longer drifts — the animated .wxi icons carry the motion) */
   #hours .hr.now .ht { color:#f5b921; font-weight:800; }
@@ -1367,11 +1367,11 @@
   #rail { width:520px; padding:16px 24px; display:flex; flex-direction:column; gap:8px; overflow:hidden; box-sizing:border-box;
           background:linear-gradient(180deg,#0a1c33,#071426); border-left:2px solid rgba(245,185,33,.35); }
   #rail > .panel { flex:none; }
-  #alertpanel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  #alertpanel { flex:1 1 0; min-height:196px; display:flex; flex-direction:column; } /* Luke Dec 14: active warnings under Next Hours, guaranteed space */
   #alertlist { flex:1; min-height:0; }
   .panel { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-radius:16px; padding:11px 14px; }
   .panel h3 { font-size:20px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:6px; }
-  #nowtemp { font-size:88px; font-weight:800; line-height:.95; color:#fff; }
+  #nowtemp { font-size:80px; font-weight:800; line-height:.95; color:#fff; }
   #nowcond { font-size:26px; color:#f5b921; font-weight:700; }
   .nowgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; margin-top:6px; font-size:18px; color:#cfe2f5; }
   .nowgrid > div { display:flex; justify-content:space-between; align-items:baseline; white-space:nowrap; gap:8px; min-width:0; }
@@ -1388,7 +1388,7 @@
   #alertpanel { border-color:rgba(245,185,33,.4); }
   #alertpanel.ok h3 { color:#7fe2a0; }
   #alertpanel h3 { font-size:20px; letter-spacing:2px; white-space:nowrap; }
-  #alertlist { font-size:24px; line-height:1.35; color:#fff; max-height:118px; overflow:hidden; }
+  #alertlist { font-size:24px; line-height:1.35; color:#fff; max-height:none; overflow:hidden; }
   #alertlist .none { color:#7fe2a0; font-weight:700; }
   /* Weather Alerts rail rotation (Luke, Dec 14): one county, then its
      cities, cycling under the Weather Alerts heading */
@@ -1403,6 +1403,16 @@
   .alrot-status.warn { color:#ffb3ab; }
   .alrot-status.watch { color:#ffd97a; }
   .alrot-status.ok { color:#7fe2a0; }
+  /* active-warnings summary (Luke Dec 14 2:20 PM): every distinct
+     active alert loads at the top of the panel under Next Hours,
+     above the rotating county/city card */
+  .alwarn { display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+            font-size:20px; line-height:1.25; font-weight:700; padding:3px 0;
+            border-bottom:1px solid rgba(159,194,232,.16); white-space:nowrap; overflow:hidden; }
+  .alwarn b { overflow:hidden; text-overflow:ellipsis; }
+  .alwarn span { flex:none; font-size:17px; font-weight:600; color:#cfe2f5; }
+  .alwarn.warn { color:#ffb3ab; } .alwarn.watch { color:#ffd97a; } .alwarn.more { color:#9fc2e8; font-size:18px; }
+  .alrot { margin-top:7px; }
   .al { padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); }
   .al b { color:#ffb3ab; }
   /* sponsor scene (full-screen spot) */
@@ -1435,7 +1445,7 @@
   #spwrap .spsocial { font-size:36px; font-weight:700; letter-spacing:.5px; opacity:.95; line-height:1.25; }
   /* rail sponsor zone (rotating cards) — fixed slot: the card can never
      grow past its space or collide with the alerts panel / crawl */
-  #sponsorzone { margin-top:auto; flex:none; }
+  #sponsorzone { margin-top:0; flex:none; }
   #sponsorzone .szlabel { display:inline-block; background:#f5b921; color:#12233c; font-size:25px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:6px 18px; border-radius:10px; margin-bottom:8px; }
   #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:none; background:#fff; color:#12233c; } /* lane D: no ghost-fade */
@@ -2200,7 +2210,7 @@
   #scene-blood .bldpage.on,#scene-obits .obtpage.on,#scene-markets .mktpage.on,
   #scene-gpt .gptpage.on,.caspage.on { opacity:1; visibility:visible; }
   #alertpanel h3 { font-size:18px; letter-spacing:1px; }
-  #alertlist { font-size:22px; max-height:146px; }
+  #alertlist { font-size:22px; max-height:none; }
   #safesub { margin-top:6px; }
   .mgmark { font-size:16px; padding:4px 10px; }
   .mgrowtop { align-items:flex-start; }
@@ -3914,7 +3924,7 @@
         </div>
       </div>
       <div class="panel" id="hourspanel"><h3>Next Hours</h3><div id="hours"><div class="hrload">Loading hourly forecast…</div></div></div>
-      <div class="panel ok" id="alertpanel"><h3>Weather Alerts — Counties &amp; Cities</h3><div id="alertlist"><span class="none" style="color:#9fc2e8">Checking NWS alerts…</span></div></div>
+      <div class="panel ok" id="alertpanel"><h3>Active Alerts — Counties &amp; Cities</h3><div id="alertlist"><span class="none" style="color:#9fc2e8">Checking NWS alerts…</span></div></div>
       <div id="sponsorzone"><div class="szlabel">Brought to you by</div><div id="railcard"></div></div>
     </div>
   </div>
@@ -7542,7 +7552,21 @@ function renderRailAlertPlace(){
     status='<div class="alrot-status ok">✓ No active alerts</div>';
   }
   const sub=pl.kind==='COUNTY'?pl.sub:(pl.county+' County');
-  list.innerHTML='<div class="alrot"><div class="alrot-top"><div class="alrot-place">'+escW(pl.name)+'</div>'
+  /* ALL active warnings/watches/advisories, distinct, worst first */
+  const sev=e=>/Warning|Emergency/.test(e)?0:/Watch/.test(e)?1:2;
+  const seen=new Set(), distinct=[];
+  railAlertFeats.slice().sort((a,b)=>sev(String((a.properties||{}).event||''))-sev(String((b.properties||{}).event||'')))
+    .forEach(f=>{ const p=f.properties||{}, ev=String(p.event||'Weather Alert');
+      const key=ev+'|'+(p.ends||p.expires||''); if(seen.has(key)) return; seen.add(key); distinct.push(p); });
+  let summary='';
+  if(distinct.length){
+    summary=distinct.slice(0,3).map(p=>{ const ev=String(p.event||'Weather Alert');
+      const exp=p.ends||p.expires;
+      const until=exp&&isFinite(Date.parse(exp))?'until '+ctFmt(new Date(exp))+' CT':'';
+      return '<div class="alwarn '+(sev(ev)===0?'warn':'watch')+'"><b>⚠ '+escW(ev)+'</b><span>'+escW(until)+'</span></div>'; }).join('')
+      +(distinct.length>3?'<div class="alwarn more"><b>+'+(distinct.length-3)+' more active</b></div>':'');
+  }
+  list.innerHTML=summary+'<div class="alrot"><div class="alrot-top"><div class="alrot-place">'+escW(pl.name)+'</div>'
     +'<div class="alrot-kind'+(pl.kind==='CITY'?' city':'')+'">'+pl.kind+' '+(railAlertPlaceIdx%ALERT_PLACES.length+1)+'/'+ALERT_PLACES.length+'</div></div>'
     +'<div class="alrot-sub">'+escW(sub)+'</div>'+status+'</div>';
 }
