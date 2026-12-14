@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T20:47:01.998969+00:00",
+ "updated": "2026-12-14T21:16:29.200668+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 15 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -40,6 +40,16 @@
  },
  "items": [
   {
+   "title": "Hunter in his 70s found dead in creek, EMA says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T20:53:11+00:00",
+   "summary": "A man in his 70s who left home to hunt in east Alabama was found dead in a creek. The Cherokee County EMA said the death appears accidental.",
+   "url": "https://www.wlox.com/2026/12/14/hunter-his-70s-found-dead-creek-ema-says/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Teenagers indicted on murder charges after death of homeless man",
    "source": "WLOX",
    "scope": "local",
@@ -47,6 +57,36 @@
    "summary": "A New York district attorney\u2019s office announced the indictment of five teenagers on charges related to the death of a man in May.",
    "url": "https://www.wlox.com/2026/12/14/teenagers-indicted-murder-charges-after-death-homeless-man/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "US, Vietnam sign trade deal that includes Boeing planes and end to nearly all tariffs on US goods",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-14T21:00:34+00:00",
+   "summary": "By DIDI TANG DORAL, Fla. (AP) \u2014 U.S. and Vietnamese leaders have signed a trade deal that includes the purchase of Boeing planes and ending nearly all tariffs on American goods, President Donald Trump said Monday on the sidelines of the Group of 20 summit. Vietnamese authorities ",
+   "url": "https://www.wxxv25.com/us-vietnam-sign-trade-deal-that-includes-boeing-planes-and-end-to-nearly-all-tariffs-on-us-goods/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Christmas on the Avenue brings holiday cheer to Biloxi",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-14T21:00:26+00:00",
+   "summary": "BILOXI, Miss. (WXXV)- The City of Biloxi was filled with holiday cheer this weekend as residents and visitors gathered downtown for Christmas on the Avenue. Saturday\u2019s festivities kicked off with the Merry Marketplace, bringing a variety of local vendors to Downtown Biloxi. The c",
+   "url": "https://www.wxxv25.com/christmas-on-the-avenue-brings-holiday-cheer-to-biloxi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New Mississippi Supreme Court map could be challenged in ongoing federal lawsuit",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T20:59:21+00:00",
+   "summary": "A filing late last week states that the new maps reduce the Black voting-age population by 2% in the Central District.",
+   "url": "https://www.wlox.com/2026/12/14/new-mississippi-supreme-court-map-could-be-challenged-ongoing-federal-lawsuit/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -370,72 +410,32 @@
    "marked": false
   },
   {
-   "title": "Gulfport mayor highlights downtown development, I-10 overpass construction",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T15:01:56+00:00",
-   "summary": "Gulfport Mayor Hugh Keating highlighted growth during his state of the city address.",
-   "url": "https://www.wlox.com/2026/12/14/gulfport-mayor-highlights-downtown-development-i-10-overpass-construction/",
+   "title": "Warren Buffett leaves Berkshire HQ workers at least $100,000 each",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T21:08:49+00:00",
+   "summary": "The billionaire's will leaves $100 million to his wife, while his three kids will each get $20 million. He also provided gifts for his assistant and longtime employees.",
+   "url": "https://www.cbsnews.com/news/warren-buffett-will-wife-children-employees-bequests/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Europeans challenge Putin on Ukraine invasion during G20 summit",
+   "title": "Judge dismisses DOJ's latest attempt to charge James Comey",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T20:43:59+00:00",
+   "published": "2026-12-14T21:02:46+00:00",
+   "summary": "A federal judge on Monday dismissed the Justice Department's third attempt to charge former FBI Director James Comey, after his defense lawyers had argued that the statute of limitations had long since passed.",
+   "url": "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Europeans challenge Putin on Ukraine invasion at G20 summit",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T20:59:00+00:00",
    "summary": "President Trump didn't challenge Russian President Vladimir Putin's claims about his Ukraine invasion, but European leaders did.",
    "url": "https://www.cbsnews.com/news/trump-g20-european-leaders-russia-putin-ukraine-invasion-g20/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Principal 401(k) users can access accounts again after disruption",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T20:40:38+00:00",
-   "summary": "Principal Financial's CEO said the company is restoring its systems after shutting them down earlier this month due to \"suspicious activity.\"",
-   "url": "https://www.cbsnews.com/news/principal-financial-group-account-access-restored-ceo/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Maps and charts show record number of measles cases in U.S. this year",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T19:57:05+00:00",
-   "summary": "CBS News has been tracking a record number of measles cases and outbreaks around the country in 2026. The majority of cases are among those who haven't been vaccinated.",
-   "url": "https://www.cbsnews.com/news/measles-outbreak-us-map-2026/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What the new hemp ban means for THC-infused products",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T19:30:56+00:00",
-   "summary": "New federal rules taking effect on December 11 lower the amount of hemp-derived THC allowed in edibles, beverages and other products.",
-   "url": "https://www.cbsnews.com/news/hemp-ban-thc-products-farm-bill-loophole/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Russian confirms Ukraine ceasefire over Christmas, New Year holidays",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T19:22:26+00:00",
-   "summary": "Russia declared a holiday ceasefire Monday, which Ukraine looks set to accept as President Trump pushes to end the conflict.",
-   "url": "https://www.cbsnews.com/news/russia-ukraine-war-ceasefire-christmas-new-year-holidays/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Russia confirms 3 holiday ceasefires in Ukraine",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T19:19:28+00:00",
-   "summary": "Russia has declared a ceasefire in its war with Ukraine for the Christmas and New Year holidays. CBS News' Aidan Stretch has more.",
-   "url": "https://www.cbsnews.com/video/russia-confirms-3-holiday-ceasefires-in-ukraine/",
    "breaking": false,
    "marked": false
   }

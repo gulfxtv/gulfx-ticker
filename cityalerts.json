@@ -4,8 +4,8 @@
  "sources": {
   "Gulfport": {
    "status": "ok",
-   "note": "408 documents listed, 5 active in window",
-   "alerts": 5
+   "note": "409 documents listed, 6 active in window",
+   "alerts": 6
   },
   "Biloxi": {
    "status": "ok",
@@ -18,8 +18,8 @@
    "alerts": 0
   },
   "Ocean Springs": {
-   "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "status": "ok",
+   "note": "Alert Center fetched, 0 on-topic alerts in 45-day window",
    "alerts": 0
   },
   "Bay St. Louis": {
@@ -38,8 +38,8 @@
    "alerts": 0
   },
   "Gautier": {
-   "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "status": "ok",
+   "note": "Alert Center fetched: no active alerts",
    "alerts": 0
   },
   "Wiggins": {
@@ -64,6 +64,13 @@
   }
  },
  "alerts": [
+  {
+   "title": "Road Closure Extended - Texas Avenue 12/14/2026",
+   "city": "Gulfport",
+   "date": "2026-12-14",
+   "summary": "Road Closure Extended - Texas Avenue 12/14/2026",
+   "url": "https://www.gulfport-ms.gov/Road%20Closure%20Extended%20-%20Texas%20Avenue%2012.14.2026.pdf?t=202612141613140"
+  },
   {
    "title": "Boil Water Notice - Belmede Place 12/12/2026",
    "city": "Gulfport",
