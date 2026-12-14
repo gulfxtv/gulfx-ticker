@@ -62,7 +62,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <button id="t-flow" class="on">🌊 Traffic flow</button><button id="t-sat">🛰 Satellite</button><button id="t-radar">🌧 Weather radar</button><button id="t-sig" class="on">🚦 Lights &amp; stops</button><button id="t-rot">🔄 Auto-rotate</button><button id="tour">▶ Auto-tour</button><button id="reset">⟲ Reset view</button></div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
-<p style="font-size:11px;color:#9dbbd6">Incidents/cameras: MDOT / MDOTtraffic.com, refreshed with the channel traffic feed. Satellite: USGS National Map. Radar: RainViewer. Traffic lights/stop signs/crossings: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
+<p style="font-size:11px;color:#9dbbd6">Incidents/cameras: MDOT / MDOTtraffic.com, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer. Traffic lights/stop signs/crossings: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
 </div>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
@@ -176,7 +176,7 @@ function fc(items,props){return{type:"FeatureCollection",features:items.filter(i
 let alerts=[];
 function popup(lngLat,html){new maplibregl.Popup({offset:14}).setLngLat(lngLat).setHTML(html).addTo(map)}
 map.on("load",async()=>{
- map.addSource("sat",{type:"raster",tiles:["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:18,attribution:"USGS National Map imagery"});
+ map.addSource("sat",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Esri World Imagery (Maxar)"});
  map.addLayer({id:"satellite",type:"raster",source:"sat",layout:{visibility:"none"},paint:{"raster-opacity":.96,"raster-fade-duration":200}},"roads-casing");
  map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:256,attribution:"RainViewer / NEXRAD"});
  map.addLayer({id:"radar",type:"raster",source:"radar",layout:{visibility:"none"},paint:{"raster-opacity":.62,"raster-fade-duration":200}},"road-names");
