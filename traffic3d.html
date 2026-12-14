@@ -59,7 +59,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <h2>Layers</h2><div class="row">
 <button id="t-inc" class="on">⚠ Incidents</button><button id="t-cam" class="on">📷 Cameras</button>
 <button id="t-proj" class="on">🚧 Projects</button><button id="t-3d" class="on">🏙 3D buildings</button>
-<button id="t-flow" class="on">🌊 Traffic flow</button><button id="t-sat">🛰 Satellite</button><button id="t-radar">🌧 Weather radar</button><button id="t-sig" class="on">🚦 Lights &amp; stops</button><button id="t-rot">🔄 Auto-rotate</button><button id="tour">▶ Auto-tour</button><button id="reset">⟲ Reset view</button></div>
+<button id="t-flow" class="on">🌊 Traffic flow</button><button id="t-sat">🛰 Satellite</button><button id="t-flights" class="on">✈ Flights</button><button id="t-radar">🌧 Weather radar</button><button id="t-sig" class="on">🚦 Lights &amp; stops</button><button id="t-rot">🔄 Auto-rotate</button><button id="tour">▶ Auto-tour</button><button id="reset">⟲ Reset view</button></div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
 <p style="font-size:11px;color:#9dbbd6">Incidents/cameras: MDOT / MDOTtraffic.com, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer. Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
@@ -203,6 +203,31 @@ map.on("load",async()=>{
  map.on("click","cams",e=>{const f=e.features[0];
   map.flyTo({center:f.geometry.coordinates,zoom:Math.max(map.getZoom(),12.5),pitch:62,duration:1400});
   openCam(f.properties.title,JSON.parse(f.properties.views));});
+ // --- flight info: airport pins + live planes (Luke Dec 14) ---
+ const AIRPORTS=[["KGPT","Gulfport Biloxi Intl",30.405582,-89.069836],["KMSY","New Orleans Intl",29.993401,-90.264673],["KPNS","Pensacola Intl",30.472718,-87.186639],["KMOB","Mobile Regional",30.6912,-88.242798],["KVPS","Destin-Fort Walton",30.481315,-86.515839],["KECP","NW Florida Beaches",30.357106,-85.795414],["KBTR","Baton Rouge Metro",30.533199,-91.149597],["KJAN","Jackson Intl",32.311199,-90.075897]];
+ map.addSource("airports",{type:"geojson",data:{type:"FeatureCollection",features:AIRPORTS.map(a=>({type:"Feature",properties:{code:a[0],name:a[1]},geometry:{type:"Point",coordinates:[a[3],a[2]]}}))}});
+ map.addLayer({id:"airports",type:"circle",source:"airports",paint:{"circle-radius":11,"circle-color":"#123a5c","circle-stroke-color":"#dcb96f","circle-stroke-width":2}});
+ map.addLayer({id:"airport-labels",type:"symbol",source:"airports",layout:{"text-field":["concat","✈ ",["get","code"]],"text-size":13,"text-offset":[0,1.4],"text-allow-overlap":true},paint:{"text-color":"#ffe9b0","text-halo-color":"#10263c","text-halo-width":1.5}});
+ {const c=document.createElement("canvas");c.width=c.height=48;const g=c.getContext("2d");
+  g.fillStyle="#ffe9b0";g.strokeStyle="#10263c";g.lineWidth=2;g.beginPath();
+  g.moveTo(24,3);g.lineTo(28,18);g.lineTo(43,30);g.lineTo(43,35);g.lineTo(28,30);g.lineTo(28,40);g.lineTo(34,45);g.lineTo(34,47);g.lineTo(24,44);g.lineTo(14,47);g.lineTo(14,45);g.lineTo(20,40);g.lineTo(20,30);g.lineTo(5,35);g.lineTo(5,30);g.lineTo(20,18);g.closePath();g.fill();g.stroke();
+  map.addImage("ico-plane",g.getImageData(0,0,48,48));}
+ map.addSource("planes",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+ map.addLayer({id:"planes",type:"symbol",source:"planes",layout:{"icon-image":"ico-plane","icon-size":.8,"icon-rotate":["get","track"],"icon-rotation-alignment":"map","icon-allow-overlap":true,"text-field":["get","flight"],"text-size":11,"text-offset":[0,1.6],"text-allow-overlap":true},paint:{"text-color":"#fff","text-halo-color":"#10263c","text-halo-width":1.5}});
+ let flightMetar={};
+ async function loadFlights(){try{const r=await fetch("flightdeck.json?x="+Date.now());const d=await r.json();
+  const seen={},feats=[];flightMetar={};
+  for(const code in d.airports){flightMetar[code]=d.airports[code].metar;
+   for(const pl of (d.airports[code].planes||[])){if(seen[pl.hex]||pl.lat==null)continue;seen[pl.hex]=1;
+    feats.push({type:"Feature",properties:{flight:(pl.flight||pl.r||"").trim(),type:pl.t||"",alt:pl.alt_baro,gs:pl.gs,track:pl.track||0,reg:pl.r||""},geometry:{type:"Point",coordinates:[pl.lon,pl.lat]}});}}
+  const src=map.getSource("planes");if(src)src.setData({type:"FeatureCollection",features:feats});
+  const b=document.getElementById("t-flights");if(b)b.title=feats.length+" live planes · adsb.lol · updated "+new Date(d.updated_at).toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";
+ }catch(e){}}
+ loadFlights();setInterval(loadFlights,60000);
+ map.on("click","planes",e=>{const p=e.features[0].properties;
+  popup(e.lngLat,"<b>✈ "+esc(p.flight||p.reg)+"</b><br>"+esc(p.type)+(p.reg?" · "+esc(p.reg):"")+"<br>Alt "+esc(p.alt)+" ft · "+Math.round(p.gs||0)+" kt · Hdg "+Math.round(p.track)+"°");});
+ map.on("click","airports",e=>{const p=e.features[0].properties,m=flightMetar[p.code];
+  popup(e.lngLat,"<b>✈ "+esc(p.code)+" — "+esc(p.name)+"</b>"+(m?"<br>"+esc(m.fltCat||"")+" · "+Math.round(m.temp*9/5+32)+"°F · wind "+esc(m.wdir)+"° at "+esc(m.wspd)+" kt<br><span style='font-size:11px'>"+esc(m.rawOb||"")+"</span>":""));});
  {const c=document.createElement("canvas");c.width=c.height=40;const g=c.getContext("2d");
   g.fillStyle="#f2f8ff";g.strokeStyle="#081c30";g.lineWidth=2;g.beginPath();
   g.moveTo(34,20);g.lineTo(14,8);g.lineTo(18,20);g.lineTo(14,32);g.closePath();g.fill();g.stroke();
@@ -307,7 +332,7 @@ renderPlaces();
 function toggle(id,layers){const b=document.getElementById(id);b.onclick=()=>{b.classList.toggle("on");
  const v=b.classList.contains("on")?"visible":"none";layers.forEach(l=>map.setLayoutProperty(l,"visibility",v));}}
 toggle("t-inc",["incidents","incident-labels"]);toggle("t-cam",["cams"]);
-toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-glow","flow-halo"]);toggle("t-sig",["signals"]);toggle("t-sat",["satellite"]);document.getElementById("t-sat").addEventListener("click",()=>{const on=document.getElementById("t-sat").classList.contains("on");try{map.setPaintProperty("buildings","fill-extrusion-opacity",on?.12:.85);map.setPaintProperty("flow","line-opacity",on?.45:.95);map.setPaintProperty("landuse","fill-opacity",on?0:.5);map.setPaintProperty("landcover","fill-opacity",on?0:.5);}catch(e){}});toggle("t-radar",["radar"]);
+toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-glow","flow-halo"]);toggle("t-sig",["signals"]);toggle("t-sat",["satellite"]);document.getElementById("t-sat").addEventListener("click",()=>{const on=document.getElementById("t-sat").classList.contains("on");try{map.setPaintProperty("buildings","fill-extrusion-opacity",on?.12:.85);map.setPaintProperty("flow","line-opacity",on?.45:.95);map.setPaintProperty("landuse","fill-opacity",on?0:.5);map.setPaintProperty("landcover","fill-opacity",on?0:.5);}catch(e){}});toggle("t-radar",["radar"]);toggle("t-flights",["airports","airport-labels","planes"]);
 document.getElementById("reset").onclick=()=>map.flyTo({...HOME,duration:1600});
 let tourTimer=null;
 function startTour(){const stops=[...alerts.slice(0,6).map(a=>[a.lon,a.lat,a.title]),
