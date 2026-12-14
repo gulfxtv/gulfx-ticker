@@ -245,6 +245,14 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
    <div id="proof-list" style="margin-top:12px;font-size:14px"></div>
    <p class="note">Airings are logged by the channel (OBS) and sent here live.
    This report keeps what this control room has received — keep it open during shows.</p></div>
+  <div class="tabpage" id="tab-music"><h2>Music library — CC0 beds</h2>
+   <p class="note">11 public-domain (CC0) tracks — commercial/stream use allowed, no credit required.
+   Preview plays here; <b>Air</b> plays on the channel (ride it with the Audio Board Music fader).</p>
+   <div class="row" style="margin-bottom:10px;align-items:center">
+    <button style="background:var(--red);color:#fff;font-weight:900" onclick="musicStop()">■ Stop music on channel</button>
+    <label style="flex:0 0 auto"><input type="checkbox" id="musicloop" checked style="width:auto"> Loop</label>
+    <span class="note" id="musicstate">Nothing playing.</span></div>
+   <div id="musiclist"></div></div>
   <div class="tabpage" id="tab-audio"><h2>Digital audio board</h2>
    <div id="board"></div>
    <div class="row" style="margin-top:12px;align-items:center">
@@ -492,7 +500,7 @@ function rdClear(){rundown=[];rdSave();rdRender();}
 rdRender();
 const TABS=[['videos','Videos'],['scorebug','Scorebug'],['shoutouts','Shout-Outs'],
  ['slate','Slate'],['cues','Cues'],['ticker','Ticker'],['sponsors','Sponsors'],
- ['audio','Audio Board'],['proof','Proof'],['settings','Settings']];
+ ['music','Music'],['audio','Audio Board'],['proof','Proof'],['settings','Settings']];
 $('tabbar').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
 function tab(t){document.querySelectorAll('#tabbar button').forEach(b=>
   b.classList.toggle('on',b.dataset.tab===t));
@@ -687,6 +695,31 @@ function boardMeter(ch,db){const el=$('meter-'+ch);if(!el)return;
  el.style.height=(db==null?0:Math.max(0,Math.min(100,(db+60)/60*100)))+'%';}
 boardRender();
 proofRender();
+/* ---- CC0 music library (Luke, Dec 14 2026) ---- */
+let musicTracks=[],musicPreview=null;
+fetch('music-library.json?t='+Date.now()).then(r=>r.json()).then(j=>{
+ musicTracks=j.tracks||[];
+ $('musiclist').innerHTML=musicTracks.map((t,i)=>
+  '<div style="display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--edge);border-radius:8px;margin-bottom:6px;background:var(--panel2)">'+
+  '<b style="flex:1">'+t.title.replace(/</g,'&lt;')+' <span class="note">'+t.artist.replace(/</g,'&lt;')+
+  ' · '+t.use+' · '+Math.round(t.durationSec)+'s · '+t.license+'</span></b>'+
+  '<button data-mp="'+i+'" style="min-height:40px">▶ Preview</button>'+
+  '<button data-ma="'+i+'" style="min-height:40px;background:var(--red);color:#fff;font-weight:900">AIR</button></div>').join('')
+  ||'<p class="note">Library empty.</p>';
+ document.querySelectorAll('#musiclist [data-mp]').forEach(b=>b.onclick=()=>{
+  const t=musicTracks[+b.dataset.mp];
+  try{if(musicPreview)musicPreview.pause();
+   musicPreview=new Audio(t.file);musicPreview.volume=.7;musicPreview.play().catch(()=>{});}catch(e){}
+  $('musicstate').textContent='Previewing here: '+t.title;});
+ document.querySelectorAll('#musiclist [data-ma]').forEach(b=>b.onclick=()=>{
+  const t=musicTracks[+b.dataset.ma];
+  sendPatch({musicBed:{file:t.file,title:t.title,playing:true,
+   loop:$('musicloop').checked,at:Date.now()}},'music '+t.title);
+  $('musicstate').textContent='On channel: '+t.title+' ('+t.license+')';});
+}).catch(()=>{$('musiclist').innerHTML='<p class="note">Could not load music-library.json.</p>';});
+function musicStop(){try{if(musicPreview)musicPreview.pause();}catch(e){}
+ sendPatch({musicBed:{playing:false,at:Date.now()}},'music stop');
+ $('musicstate').textContent='Music stopped on channel.';}
 document.addEventListener('keydown',e=>{
  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if(e.key==='Enter'||e.key.toLowerCase()==='t')take();

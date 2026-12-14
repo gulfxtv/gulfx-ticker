@@ -264,7 +264,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
     breakingText:1, clock:1, slate:1, cue:1, camera:1, replay:1, schedule:1,
     scoreboard:1, shoutout:1, countdown:1, wxAlert:1, featuredComment:1, graphic:1,
     sponsorCard:1, sponsorNext:1, sponsor:1, rundown:1, adSchedule:1,
-    alerts:1, audienceLease:1, masterMute:1, audioBoard:1 };
+    alerts:1, audienceLease:1, masterMute:1, audioBoard:1, musicBed:1 };
 
   function start(opts) {
     opts = opts || {};
@@ -326,7 +326,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       if (_bs) board = _bs; } catch (e) {}
     function boardChan(el) {
       if (el === relayCueAudio || el === g('ctlCueAudio')) return 'cues';
-      if (el.id === 'spvid' || el.id === 'introvid') return 'music';
+      if (el.id === 'spvid' || el.id === 'introvid' || el.id === 'musicbed' || el === musicBedAudio) return 'music';
       return 'program';
     }
     function boardGain(ch) {
@@ -367,8 +367,30 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       publishState({ reason: 'audio-board' });
       return true;
     }
+    function setMusicBed(m) {
+      if (!m || typeof m !== 'object') return false;
+      var at = Number(m.at) || now();
+      if (at < musicBedAt) return false;
+      musicBedAt = at;
+      try { global.localStorage.setItem('cc24_music_bed', JSON.stringify(m)); } catch (e) {}
+      if (!m.playing) {
+        if (musicBedAudio) try { musicBedAudio.pause(); } catch (e) {}
+        return true;
+      }
+      if (!/^music\/[a-z0-9-]+\.mp3$/.test(String(m.file || ''))) return false;
+      if (!musicBedAudio) { musicBedAudio = new global.Audio(); musicBedAudio.id = 'musicbed'; }
+      if (musicBedAudio.getAttribute('src') !== m.file) musicBedAudio.src = m.file;
+      musicBedAudio.loop = m.loop !== false;
+      musicBedAudio.volume = boardGain('music');
+      musicBedAudio.muted = boardGain('music') === 0;
+      var pr = musicBedAudio.play(); if (pr && pr.catch) pr.catch(function () {});
+      return true;
+    }
+    try { var _mb = JSON.parse(global.localStorage.getItem('cc24_music_bed') || 'null');
+      if (_mb && _mb.playing) setTimeout(function () { setMusicBed(_mb); }, 1500); } catch (e) {}
     var leaseUntil = 0, leaseLevelSent = 0, upBlockedUntil = 0;
     var relayCueAudio = null;
+    var musicBedAudio = null, musicBedAt = 0;
     var stats = { rx: 0, applied: 0, rejected: 0, deduped: 0, upSent: 0, up429: 0, reconnects: 0 };
     var mqtt = null, mqttUp = false;
     function mqttStart() {
@@ -509,6 +531,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       var cue = g('ctlCueAudio');
       if (cue && list.indexOf(cue) < 0) list.push(cue);
       if (relayCueAudio && list.indexOf(relayCueAudio) < 0) list.push(relayCueAudio);
+      if (musicBedAudio && list.indexOf(musicBedAudio) < 0) list.push(musicBedAudio);
       return list;
     }
     function sweepMute() {
@@ -830,6 +853,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       if (clean.masterMute && typeof clean.masterMute === 'object')
         setMasterMute(!!clean.masterMute.muted, Number(clean.masterMute.at) || now());
       if (clean.audioBoard) setBoard(clean.audioBoard);
+      if (clean.musicBed) setMusicBed(clean.musicBed);
       if (hooks.onStatePatch) { hooks.onStatePatch(clean); return true; }
       var cur = global.__controlState || {};
       var merged = Object.assign({}, cur, clean);
