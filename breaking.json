@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T15:16:14.062615+00:00",
+ "updated": "2026-12-14T15:45:54.977763+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Mississippi man accused of fatally shooting parents held on $2M bond",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-14T15:40:57+00:00",
+   "summary": "MEMPHIS, Tenn. -- A man accused of fatally shooting his adoptive parents in Senatobia, Mississippi, is now being held on a $2 million bond. Gregory Matthew Simmons, 40, was charged with two counts of first-degree murder in connection with the deaths of Barbara Simmons and Patrick",
+   "url": "https://www.wjtv.com/news/state/mississippi-man-accused-of-fatally-shooting-parents-held-on-2m-bond/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "At least 62 killed in strong earthquake in China",
    "source": "CBS News",
@@ -60,26 +70,6 @@
    "marked": false
   },
   {
-   "title": "Family of skier killed in avalanche claims guides ignored warnings",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T13:54:14+00:00",
-   "summary": "The avalanche near Donner Summit was the nation's deadliest in nearly half a century.",
-   "url": "https://www.cbsnews.com/news/skier-killed-california-avalanche-family-lawsuit/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Huge earthquake rocks China",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T13:51:40+00:00",
-   "summary": "A major earthquake struck China and killed dozens of people, according to state media. CBS News' Ramy Inocencio reports.",
-   "url": "https://www.cbsnews.com/video/huge-earthquake-rocks-china/",
-   "breaking": true,
-   "marked": false
-  },
-  {
    "title": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
    "source": "NPR News",
    "scope": "national",
@@ -88,6 +78,26 @@
    "url": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "Speaking Up for South Mississippi: Holiday Safety",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T15:22:46+00:00",
+   "summary": "The holidays are a great time to get together with family and friends to celebrate the season and close out the year. Have fun and stay safe. Morris Bart shares some tips and reminders to keep in mind this holiday season.",
+   "url": "https://www.wlox.com/sponsored/morris-bart/speaking-up-south-mississippi-holiday-safety/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Supreme Court rebuffs challenge to laws requiring Ten Commandments in public schools",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-14T15:20:59+00:00",
+   "summary": "By LINDSAY WHITEHURST WASHINGTON (AP) \u2014 The Supreme Court declined Monday to hear challenges to laws in Texas and Louisiana requiring public schools to display the Ten Commandments in classrooms. Families in Texas and Louisiana have challenged the laws, arguing they violate First",
+   "url": "https://www.wxxv25.com/supreme-court-rebuffs-challenge-to-laws-requiring-ten-commandments-in-public-schools/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Gulfport mayor highlights downtown development, I-10 overpass construction",
@@ -216,6 +226,56 @@
    "published": "2026-12-14T09:57:19+00:00",
    "summary": "A man faces a murder charge after Marcellus Whitehead, 13, died from injuries suffered in a 2021 Cincinnati shooting, police said.",
    "url": "https://www.wlox.com/2026/12/14/man-indicted-murder-charge-after-boy-dies-5-years-following-shooting/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Meta and Microsoft hit with Instagram, Facebook, Azure outages",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T15:36:44+00:00",
+   "summary": "Microsoft users are reporting problems accessing Azure and other 365 apps, while another outage affected Meta's Instagram and Facebook platforms.",
+   "url": "https://www.cbsnews.com/news/meta-microsoft-365-azure-outages-instagram-facebook/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Supreme Court rejects cases over Ten Commandments in schools",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T15:35:23+00:00",
+   "summary": "The Supreme Court turned away a pair of cases over state laws that require the Ten Commandments to be displayed in every public school classroom.",
+   "url": "https://www.cbsnews.com/news/supreme-court-texas-louisiana-ten-commandments-public-schools/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ford faces mounting litigation over carbon monoxide risk",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T15:31:48+00:00",
+   "summary": "Plaintiffs allege that Ford concealed a defect that poses a potentially lethal risk to owners of some Escape and Bronco Sport vehicles.",
+   "url": "https://www.cbsnews.com/news/ford-class-action-lawsuits-carbon-monoxide-recall/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Easy, impactful holiday centerpieces you can make in a snap",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T15:27:21+00:00",
+   "summary": "Tu Bloom, who's designed the florals for the Grammy Awards for the past 20 years, joins \"CBS Mornings\" to share tips for creating easy, impactful holiday centerpieces.",
+   "url": "https://www.cbsnews.com/video/easy-impactful-holiday-centerpieces-you-can-make-in-a-snap/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Behind the scenes of the first live broadcast of \"The Price Is Right\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T15:19:30+00:00",
+   "summary": "\"The Price Is Right\" made history on Sunday with its first live broadcast in the show's 54-year history. On Tuesday, a special celebrates Drew Carey's 20 seasons as its host, and Jo Ling Kent sat down with Carey to discuss.",
+   "url": "https://www.cbsnews.com/video/behind-the-scenes-of-the-first-live-broadcast-of-the-price-is-right/",
    "breaking": false,
    "marked": false
   },
@@ -376,66 +436,6 @@
    "published": "2026-12-14T14:16:28+00:00",
    "summary": "These debt relief companies could help you cut your debt, but there are some things to know before signing up.",
    "url": "https://www.cbsnews.com/news/best-debt-relief-companies-plus-advice-borrowers-need-to-know-now/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Russian confirms Ukraine ceasefire over Christmas, New Year holidays",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:15:29+00:00",
-   "summary": "Russia declared a holiday ceasefire Monday, which Ukraine looks set to accept as President Trump pushes to end the conflict.",
-   "url": "https://www.cbsnews.com/news/russia-ukraine-war-ceasefire-christmas-new-year-holidays/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\"60 Minutes\" pressed Anthropic's Dario Amodei about AI killing all humans. An expert reacts.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:06:20+00:00",
-   "summary": "Anthropic CEO Dario Amodei is weighing in on the threat that humans could face as AI grows stronger. Massachusetts Institute of Technology professor and physicist Max Tegmark joins with his take on Amodei's remarks on \"60 Minutes.\"",
-   "url": "https://www.cbsnews.com/video/60-minutes-pressed-anthropics-dario-amodei-about-ai-killing-all-humans-an-expert-reacts/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Meta and Microsoft hit with Instagram, Facebook, Azure outages",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T14:01:24+00:00",
-   "summary": "Microsoft users are reporting problems accessing Azure and other 365 apps, while another outage affected Meta's Instagram and Facebook platforms.",
-   "url": "https://www.cbsnews.com/news/meta-microsoft-365-azure-outages-instagram-facebook/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eye Opener: Massive storms on East Coast",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T13:56:01+00:00",
-   "summary": "Massive storms are bringing wind and rain to the East Coast. All that and all that matters in today's Eye Opener.",
-   "url": "https://www.cbsnews.com/video/eye-opener-massive-storms-on-east-coast/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nithya Raman sworn in as Los Angeles mayor",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T13:54:41+00:00",
-   "summary": "Raman is set to become LA's 44th mayor after defeating the incumbent Karen Bass in November.",
-   "url": "https://www.cbsnews.com/news/nithya-raman-sworn-in-los-angeles-mayor/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "$25,000 in a CD vs. a money market account: Which could earn more in 2027?",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T13:31:00+00:00",
-   "summary": "Both deposit accounts offer hefty returns on your savings, but the difference in earnings could be significant.",
-   "url": "https://www.cbsnews.com/news/25000-1-year-cd-vs-money-market-account-2027/",
    "breaking": false,
    "marked": false
   }
