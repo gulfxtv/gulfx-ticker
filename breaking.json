@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T05:46:35.652121+00:00",
+ "updated": "2026-12-14T06:16:22.193411+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 15 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "At least 61 killed in strong earthquake in China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T05:52:11+00:00",
+   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
+   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Mississippi Gulf Coast Ballet Theatre performs \u2018The Nutcracker\u2019 at Biloxi\u2019s Saenger Theatre",
    "source": "WLOX",
@@ -150,42 +160,12 @@
    "marked": false
   },
   {
-   "title": "Triad of Jackson County hosting holiday safety event",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T00:00:53+00:00",
-   "summary": "JACKSON COUNTY, Miss. (WXXV)- Triad of Jackson County is hosting an event that aims to keep senior citizens safe during the holidays. This is only open to residents 60 and older. The event will feature practical safety tips and resources to keep seniors safe, aware, and protected",
-   "url": "https://www.wxxv25.com/triad-of-jackson-county-hosting-holiday-safety-event/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Sword Napoleon carried into battle on his path to emperor sells for $3.4 million in Paris",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T00:00:31+00:00",
-   "summary": "By THOMAS ADAMSON and OLEG CETINIC PARIS (AP) \u2014 A sword Napoleon Bonaparte carried into battle on his path to becoming emperor sold for $3.4 million at auction in Paris on Thursday, Sotheby\u2019s said. The price of 3.155 million euros, including fees, was about a third less than the ",
-   "url": "https://www.wxxv25.com/sword-napoleon-carried-into-battle-on-his-path-to-emperor-sells-for-3-4-million-in-paris/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "14 dead, more than 1,700 injured at explosives factory in Serbia",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T03:39:08+00:00",
    "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
    "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Earthquake in northwestern China kills more than 3 dozen people",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T03:17:51+00:00",
-   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
-   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
    "breaking": false,
    "marked": false
   },
@@ -316,116 +296,6 @@
    "published": "2026-12-14T00:26:51+00:00",
    "summary": "Dario Amodei, the man behind Anthropic's $1.5 trillion IPO, discusses AI's risks and benefits, its capacity for medical breakthroughs, and the need for guardrails to slow recursive self-improvement.",
    "url": "https://www.cbsnews.com/video/extended-interview-anthropic-ceo-dario-amodei/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "The Louvre, dealing with dated infrastructure, looks to modernize",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:25+00:00",
-   "summary": "After last year's jewel heist, the Louvre is looking to beef up its security. The museum also faces the challenges of dated infrastructure, all while showcasing art masterpieces to millions of visitors every year.",
-   "url": "https://www.cbsnews.com/news/the-louvre-lift-60-minutes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "60 Minutes Transcript: Changes at the Louvre after jewel heist",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:22+00:00",
-   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
-   "url": "https://www.cbsnews.com/news/louvre-changing-after-crown-jewel-heist-60-minutes-transcript/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Control of port city could cut cocaine supply in half, Noboa says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:19+00:00",
-   "summary": "The \"new frontier\" of the Trump administration's war on cocaine is a country that produces almost none of it: Ecuador. The country has transformed into a global cocaine hub in recent years.",
-   "url": "https://www.cbsnews.com/news/ecuador-drug-trade-us-pipeline-noboa-trump-administration-60-minutes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "60 Minutes Transcript: Ecuador now a priority in U.S. war on drugs",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:17+00:00",
-   "summary": "Ecuador is a global transit hub for cocaine, even though it produces almost none of it. Ecuadorian President Daniel Noboa is working with the U.S. to fight traffickers and to try to save his country.",
-   "url": "https://www.cbsnews.com/news/ecuador-new-frontier-of-trump-administrations-war-on-cocaine-60-minutes-transcript/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "12/13/2026: Dario Amodei; Cocaine Wars; The Louvre Lift",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "First, Dario Amodei: The 60 Minutes Interview. Then, combating cocaine from Ecuador to the U.S. And, a shake-up at Louvre after crown jewel heist.",
-   "url": "https://www.cbsnews.com/video/60minutes-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Ecuador's president says control of 1 port city could solve half the U.S. cocaine trade | 60 Minutes",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Ecuador is a global transit hub for cocaine, even though it produces almost none of it. Ecuadorian President Daniel Noboa is working with the U.S. to fight traffickers and to try to save his country.",
-   "url": "https://www.cbsnews.com/video/ecuador-coaine-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Louvre pushes ahead with security updates, modernization after crown jewel heist | 60 Minutes",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
-   "url": "https://www.cbsnews.com/video/louvre-shakeup-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Coming up on 60 Minutes: Going backstage with Olivia Rodrigo",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Next Sunday, 60 Minutes heads backstage with Olivia Rodrigo on her sold out arena tour. The singer gives an up-close look at how she wrote her latest album, \"you seem pretty sad for a girl so in love.\"",
-   "url": "https://www.cbsnews.com/video/olivia-rodrigo-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Anthropic CEO says AI extinction risk is \"much lower\" than 10%",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Dario Amodei tells \"60 Minutes\" correspondent Ross Douthat that any future AI models should have \"very close to a 0% chance\" of wiping out humanity.",
-   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Dario Amodei: The 60 Minutes Interview",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
-   "url": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
-   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
    "breaking": false,
    "marked": false
   }
