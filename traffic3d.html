@@ -37,7 +37,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 #trip-go{width:100%;background:#dcb96f;color:#10263c;font-weight:800;padding:10px;font-size:14px;margin-top:8px}
 .route{border:1px solid #3d658c;border-radius:10px;padding:9px;margin:7px 0;cursor:pointer;background:#1a3a57}
 .route.on{border-color:#dcb96f;box-shadow:0 0 0 1px #dcb96f}.route span{display:block;font-size:12px;color:#c9ddef;margin-top:3px;line-height:1.5}
-.planemk{width:34px;height:34px;cursor:pointer;will-change:transform;pointer-events:auto}.planemk svg{width:34px;height:34px;display:block;filter:drop-shadow(0 1px 2px #000a)}.planemk .pl{position:absolute;left:50%;top:32px;transform:translateX(-50%);font:700 11px system-ui;color:#fff;text-shadow:0 1px 3px #10263c,0 0 4px #10263c;white-space:nowrap;pointer-events:none}
+.planemk{width:34px;height:34px;cursor:pointer;will-change:transform;pointer-events:auto}.planemk svg{width:34px;height:34px;display:block;filter:drop-shadow(0 1px 2px #000a)}.planemk .pl{position:absolute;left:50%;top:32px;transform:translateX(-50%);font:700 11px/1.25 system-ui;color:#fff;text-align:center;text-shadow:0 1px 3px #10263c,0 0 4px #10263c;white-space:pre;pointer-events:none}.planemk .pl .sp{color:#ffe9b0;font-size:10px}
 .gaspin{background:#dcb96f;color:#10263c;font-weight:800;font-size:11px;padding:2px 6px;border-radius:99px;border:2px solid #10263c;white-space:nowrap;cursor:pointer}
 </style></head><body>
 <div id="map"></div>
@@ -64,7 +64,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <div id="storm-status" style="font-size:11px;color:#9dbbd6;margin-top:6px">Storm tracks: loading NWS/NHC…</div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
-<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
+<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Flights: live ADS-B via adsb.lol (ODbL), refreshed ~4 min, planes dead-reckoned between fixes; label = flight, speed, altitude; trail = last ~3 min; click a plane for full info. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
 </div>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
@@ -211,13 +211,48 @@ map.on("load",async()=>{
  map.addSource("airports",{type:"geojson",data:{type:"FeatureCollection",features:AIRPORTS.map(a=>({type:"Feature",properties:{code:a[0],name:a[1]},geometry:{type:"Point",coordinates:[a[3],a[2]]}}))}});
  map.addLayer({id:"airports",type:"circle",source:"airports",paint:{"circle-radius":11,"circle-color":"#123a5c","circle-stroke-color":"#dcb96f","circle-stroke-width":2}});
  map.addLayer({id:"airport-labels",type:"symbol",source:"airports",layout:{"text-field":["concat","✈ ",["get","code"]],"text-size":13,"text-offset":[0,1.4],"text-allow-overlap":true},paint:{"text-color":"#ffe9b0","text-halo-color":"#10263c","text-halo-width":1.5}});
+ /* Flight trails (Luke Dec 14): one fading line per plane behind it,
+    color by altitude. Points accumulate live from the dead-reckoned
+    position every ~3 s (last ~3 min kept); a short seed behind each
+    new plane is projected back along its current track so the trail
+    is visible immediately, then real points take over. Source is
+    refreshed at most every 2.5 s — no per-frame GeoJSON churn. */
+ map.addSource("plane-trails",{type:"geojson",lineMetrics:true,
+  data:{type:"FeatureCollection",features:[]}});
+ const trailColor=["step",["get","alt"], "#7fd4a8",10000,"#6fc3df",
+  20000,"#7fa8e0",30000,"#c9a8e8"];
+ map.addLayer({id:"plane-trails-glow",type:"line",source:"plane-trails",
+  layout:{"line-cap":"round","line-join":"round"},
+  paint:{"line-color":trailColor,"line-opacity":.38,
+   "line-width":["interpolate",["linear"],["zoom"],7,5,11,9,14,13]}},
+  "airports");
+ map.addLayer({id:"plane-trails",type:"line",source:"plane-trails",
+  layout:{"line-cap":"round","line-join":"round"},
+  paint:{"line-width":["interpolate",["linear"],["zoom"],7,2.2,11,3.4,14,4.6],
+   "line-gradient":["interpolate",["linear"],["line-progress"],
+    0,"rgba(255,233,176,0)",.55,"rgba(255,233,176,.45)",
+    1,"rgba(255,233,176,.95)"]}},
+  "airports");
  let flightMetar={};
  /* Smooth plane motion (Luke Dec 14: "not smooth, glitches").
     The feed lands every ~4 min; planes used to sit frozen then
     teleport miles on the 60 s poll. Each plane now dead-reckons
     every frame from groundspeed/track and eases onto each new
     fix — continuous motion, no jumps, speed never exaggerated. */
- const planeState=new Map(); let planeTickAt=0;
+ const planeState=new Map(); let planeTickAt=0, trailAt=0;
+ function refreshTrails(now){
+  if(now-trailAt<2500)return; trailAt=now;
+  if(!document.getElementById("t-flights").classList.contains("on"))return;
+  const feats=[];
+  for(const st of planeState.values()){
+   if(st.ground||!st.trail||st.trail.length<2)continue;
+   feats.push({type:"Feature",
+    properties:{alt:typeof st.props.alt==="number"?st.props.alt:0},
+    geometry:{type:"LineString",
+     coordinates:[...st.trail,[st.lon,st.lat]]}});}
+  const src=map.getSource("plane-trails");
+  if(src)src.setData({type:"FeatureCollection",features:feats});
+ }
  function planeAdvance(st,dt){
   if(st.ground||!(st.gs>0))return;
   const nm=st.gs*dt/3600,tr=st.track*Math.PI/180;
@@ -247,7 +282,15 @@ map.on("load",async()=>{
     const rot=st.track-bearing;
     if(Math.abs(rot-(st.rot??999))>.5){st.rot=rot;
      st.mk.getElement().firstChild.style.transform="rotate("+rot+"deg)";}}
+   if(!st.ground&&st.gs>20&&now-(st.trailPtAt||0)>3000){
+    st.trailPtAt=now; st.trail=st.trail||[];
+    const last=st.trail[st.trail.length-1];
+    if(!last||Math.hypot((st.lat-last[1])*60,
+        (st.lon-last[0])*60*Math.cos(st.lat*Math.PI/180))>.12){
+     st.trail.push([st.lon,st.lat]);
+     if(st.trail.length>60)st.trail.splice(0,st.trail.length-60);}}
   }
+  refreshTrails(now);
  }
  requestAnimationFrame(planeTick);
  window.__traffic={map,planeState};
@@ -257,7 +300,13 @@ map.on("load",async()=>{
    const age=Math.min(Math.max((Date.now()-Date.parse(
      d.airports[code].fetched_at||d.updated_at))/1000,0),360);
    for(const pl of (d.airports[code].planes||[])){
-    if(!pl.hex||seen.has(pl.hex)||pl.lat==null)continue;seen.add(pl.hex);
+    if(!pl.hex||pl.lat==null)continue;
+    if(seen.has(pl.hex)){ /* same plane near 2 airports: keep nearest */
+     const ex=planeState.get(pl.hex);
+     if(ex&&pl.dst!=null&&(ex.props.dst==null||pl.dst<ex.props.dst)){
+      ex.props.airport=code;ex.props.dst=pl.dst;}
+     continue;}
+    seen.add(pl.hex);
     /* dead-reckon the fix to now before using it as the target */
     let tlat=pl.lat,tlon=pl.lon;const gs=pl.gs||0,tr=(pl.track||0)*Math.PI/180;
     if(gs>0&&pl.alt_baro!=="ground"){
@@ -265,20 +314,49 @@ map.on("load",async()=>{
      tlat+=nm*Math.cos(tr)/60;
      tlon+=nm*Math.sin(tr)/(60*Math.cos(tlat*Math.PI/180));}
     const props={flight:(pl.flight||pl.r||"").trim(),type:pl.t||"",
-     alt:pl.alt_baro,gs:pl.gs,track:pl.track||0,reg:pl.r||""};
+     alt:pl.alt_baro,gs:pl.gs,track:pl.track||0,reg:pl.r||"",
+     rate:pl.baro_rate,squawk:pl.squawk||"",airport:code,dst:pl.dst};
     let st=planeState.get(pl.hex);
     if(st){st.tlat=tlat;st.tlon=tlon;st.gs=gs;st.track=pl.track||0;
      st.ground=pl.alt_baro==="ground";st.props=props;
      if(st.ground){st.lat=tlat;st.lon=tlon;}}
     else{st={lat:tlat,lon:tlon,tlat,tlon,gs,track:pl.track||0,
-     ground:pl.alt_baro==="ground",props};planeState.set(pl.hex,st);
+     ground:pl.alt_baro==="ground",props,trail:[]};
+     if(gs>20&&!st.ground)for(let s=180;s>=15;s-=15){
+      const nm=gs*s/3600;
+      st.trail.push([tlon-nm*Math.sin(tr)/(60*Math.cos(tlat*Math.PI/180)),
+                     tlat-nm*Math.cos(tr)/60]);}
+     planeState.set(pl.hex,st);
      const el=document.createElement("div");el.className="planemk";
      el.innerHTML='<svg viewBox="0 0 48 48"><path d="M24 3 L28 18 L43 30 L43 35 L28 30 L28 40 L34 45 L34 47 L24 44 L14 47 L14 45 L20 40 L20 30 L5 35 L5 30 L20 18 Z" fill="#ffe9b0" stroke="#10263c" stroke-width="2"/></svg><span class="pl"></span>';
-     el.onclick=()=>{const q=st.props;popup([st.lon,st.lat],"<b>✈ "+esc(q.flight||q.reg)+"</b><br>"+esc(q.type)+(q.reg?" · "+esc(q.reg):"")+"<br>Alt "+esc(q.alt)+" ft · "+Math.round(q.gs||0)+" kt · Hdg "+Math.round(q.track)+"°");};
+     el.onclick=e=>{e.stopPropagation();const q=st.props,
+       dirs=["N","NE","E","SE","S","SW","W","NW"],
+       dir=dirs[Math.round(((q.track%360)+360)%360/45)%8],
+       altTxt=q.alt==="ground"?"On ground":
+        Number(q.alt).toLocaleString()+" ft"+
+        (q.alt>=18000?" (FL"+Math.round(q.alt/100)+")":""),
+       rateTxt=q.rate==null||Math.abs(q.rate)<100?"level":
+        (q.rate>0?"▲ climbing ":"▼ descending ")+
+        Math.abs(Math.round(q.rate)).toLocaleString()+" ft/min";
+      popup([st.lon,st.lat],
+       "<b>✈ "+esc(q.flight||q.reg||"Aircraft")+"</b><br>"+
+       esc(q.type||"Type unknown")+(q.reg?" · "+esc(q.reg):"")+"<br>"+
+       "<b>Speed "+Math.round(q.gs||0)+" kt</b> ("+
+       Math.round((q.gs||0)*1.15078)+" mph)<br>"+
+       "Altitude "+altTxt+" · "+rateTxt+"<br>"+
+       "Heading "+Math.round(q.track)+"° "+dir+
+       (q.dst!=null?"<br>"+Math.round(q.dst)+" nm from "+esc(q.airport):"")+
+       (q.squawk?"<br>Squawk "+esc(q.squawk):"")+
+       "<br><span style='font-size:11px'>Live ADS-B via adsb.lol · trail = last ~3 min</span>");};
      st.mk=new maplibregl.Marker({element:el,anchor:"center",subpixelPositioning:true}).setLngLat([tlon,tlat]).addTo(map);
      if(!document.getElementById("t-flights").classList.contains("on"))el.style.display="none";}
-    const lab=st.mk.getElement().querySelector(".pl");
-    if(lab.textContent!==props.flight)lab.textContent=props.flight;
+    const lab=st.mk.getElement().querySelector(".pl"),
+     labTxt=props.flight+(props.gs>20?"\n"+Math.round(props.gs)+" kt"+
+      (typeof props.alt==="number"?" · "+
+       (Math.round(props.alt/100)*100).toLocaleString()+" ft":""):"");
+    if(lab.dataset.t!==labTxt){lab.dataset.t=labTxt;
+     lab.innerHTML=esc(props.flight)+(props.gs>20?
+      '\n<span class="sp">'+esc(labTxt.split("\n")[1])+"</span>":"");}
    }}
   for(const hex of [...planeState.keys()])
    if(!seen.has(hex)){const st=planeState.get(hex);
@@ -502,7 +580,7 @@ renderPlaces();
 function toggle(id,layers){const b=document.getElementById(id);b.onclick=()=>{b.classList.toggle("on");
  const v=b.classList.contains("on")?"visible":"none";layers.forEach(l=>map.setLayoutProperty(l,"visibility",v));}}
 toggle("t-inc",["incidents","incident-labels"]);toggle("t-cam",["cams"]);
-toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals"]);toggle("t-sat",["satellite"]);document.getElementById("t-sat").addEventListener("click",()=>{const on=document.getElementById("t-sat").classList.contains("on");try{map.setPaintProperty("buildings","fill-extrusion-opacity",on?.12:.85);map.setPaintProperty("flow","line-opacity",on?.45:.95);map.setPaintProperty("landuse","fill-opacity",on?0:.5);map.setPaintProperty("landcover","fill-opacity",on?0:.5);map.setLayoutProperty("osm-streets","visibility",on?"none":"visible");}catch(e){}});toggle("t-radar",["radar"]);toggle("t-flights",["airports","airport-labels"]);document.getElementById("t-flights").addEventListener("click",()=>{const on=document.getElementById("t-flights").classList.contains("on");for(const st of planeState.values())if(st.mk)st.mk.getElement().style.display=on?"":"none";});toggle("t-storm",["storm-poly-fill","storm-poly-line","storm-track","storm-cell","storm-eta","nhc-cone","nhc-track","nhc-points"]);
+toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals"]);toggle("t-sat",["satellite"]);document.getElementById("t-sat").addEventListener("click",()=>{const on=document.getElementById("t-sat").classList.contains("on");try{map.setPaintProperty("buildings","fill-extrusion-opacity",on?.12:.85);map.setPaintProperty("flow","line-opacity",on?.45:.95);map.setPaintProperty("landuse","fill-opacity",on?0:.5);map.setPaintProperty("landcover","fill-opacity",on?0:.5);map.setLayoutProperty("osm-streets","visibility",on?"none":"visible");}catch(e){}});toggle("t-radar",["radar"]);toggle("t-flights",["airports","airport-labels","plane-trails","plane-trails-glow"]);document.getElementById("t-flights").addEventListener("click",()=>{const on=document.getElementById("t-flights").classList.contains("on");for(const st of planeState.values())if(st.mk)st.mk.getElement().style.display=on?"":"none";});toggle("t-storm",["storm-poly-fill","storm-poly-line","storm-track","storm-cell","storm-eta","nhc-cone","nhc-track","nhc-points"]);
 document.getElementById("reset").onclick=()=>map.flyTo({...HOME,duration:1600});
 let tourTimer=null;
 function startTour(){const stops=[...alerts.slice(0,6).map(a=>[a.lon,a.lat,a.title]),
