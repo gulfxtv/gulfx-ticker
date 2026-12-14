@@ -1049,7 +1049,7 @@
   #qrbox img { width:188px; height:188px; display:block; }
   #qrlabel { color:#0a1c33; font-weight:800; letter-spacing:2px; font-size:21px; margin-top:9px; }
   /* coast check video scenes */
-  #scene-ccmorning, #scene-ccevening { background:#000; }
+  #scene-intro, #scene-ccmorning, #scene-ccevening { background:#000; }
   .ccwrap { position:absolute; inset:0; z-index:1; }
   .ccvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
   /* public-domain video scenes — NASA / NOAA (Luke, Dec 10): full-bleed
@@ -2116,7 +2116,7 @@
      so no sponsor/cam/Coast Check ghosting mid-flip */
   .scene { opacity:0; visibility:hidden; transition:opacity .35s ease,visibility 0s; }
   .scene.on { opacity:1; visibility:visible; }
-  #scene-ccmorning,#scene-ccevening,#scene-sponsor,#scene-cams,#scene-ctlvideo { transition:none; }
+  #scene-intro,#scene-ccmorning,#scene-ccevening,#scene-sponsor,#scene-cams,#scene-ctlvideo { transition:none; }
   #scene-forecast, body.fcfull .scene { transition:none; } /* full-bleed forecast cuts, never stretches the outgoing scene */
   .sznpage,.happage,.mgboard,.stkpage,#scene-lunch .lunchpage,#scene-health .hpage,
   #scene-church .churchpage,#scene-music .muspage,#scene-blood .bldpage,
@@ -2780,6 +2780,9 @@
           </div>
         </div>
       </div>
+      <div class="scene on" id="scene-intro"><!-- FIRST VIDEO (Luke, Dec 13, 2026): intro v13 opens the rotation, ahead of Coast Checks/NASA; also the top-of-hour opening -->
+        <div class="ccwrap"><video class="ccvid" id="introvid" playsinline preload="auto" poster="coast-beacon-logo.png" src="coast-beacon-intro-v13.mp4"></video></div>
+      </div>
       <div class="scene" id="scene-ccmorning">
         <div class="tag" id="cccardm">MORNING COAST CHECK</div>
         <div class="ccwrap"><video class="ccvid" id="ccvidm" playsinline preload="metadata" src="coastcheck-morning.mp4"><!-- fixE cc preload --></video></div>
@@ -2788,7 +2791,7 @@
         <div class="tag" id="cccarde">EVENING COAST CHECK</div>
         <div class="ccwrap"><video class="ccvid" id="ccvide" playsinline preload="metadata" src="coastcheck-evening.mp4"></video></div>
       </div>
-      <div class="scene on" id="scene-nasa"><!-- videos first (Luke Dec 10): NASA is the boot scene; the first rotator tick formally enters rotScenes[0] (a Coast Check once that gate opens and its JSON is in) -->
+      <div class="scene" id="scene-nasa"><!-- videos first (Luke Dec 10); intro v13 is the boot/first scene (Luke Dec 13), then Coast Checks, then NASA -->
         <div class="tag">NASA <b>&bull; FROM THE COAST TO SPACE</b></div>
         <div class="pdslate"><img src="coast-beacon-logo.png" alt="" onerror="this.style.display='none'"><div>COAST <b>BEACON</b></div></div>
         <video class="pdvid" id="nasavid" poster="coast-beacon-logo.png" muted playsinline preload="auto"></video>
@@ -3797,8 +3800,9 @@ function clockApply(st){
   const legacy=$('ctl-clock'); if(legacy) legacy.style.display='none';
   tickClock();
 }
-/* scene rotation — VIDEOS FIRST (Luke, Dec 10): Coast Checks (when their
-   gate opens Dec 14) → NASA → Deep Gulf/NOAA → Congress floor, then the
+/* scene rotation — VIDEOS FIRST (Luke, Dec 10): intro v13 FIRST (Luke,
+   Dec 13) → Coast Checks (gate opens Dec 14) → NASA → Deep Gulf/NOAA →
+   Congress floor, then the
    slideshows in their existing order (radar → national → satellite →
    forecast → marine → fishing → model → happenings → poll → history →
    countdown → traffic cams → 3D map → ...), sponsor pass last.
@@ -3811,7 +3815,7 @@ let pestOk=false, WXNOW=null;
 /* Dec 11 nine scenes — gate flags (loaders at the end of the script) */
 let launchesOk=false, issOk=false, crawfishOk=false, kingcakeOk=false, watertempOk=false,
     droughtOk=false, fluOk=false, quakespaceOk=false, meetingsOk=false;
-const scenes=['scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
+const scenes=['scene-intro','scene-nasa','scene-noaa','scene-coast','scene-nasatv','scene-isslive','scene-congress','scene-livegov','scene-meetings','scene-radar','scene-national','scene-satellite','scene-radarloop','scene-forecast','scene-hourly','scene-marine','scene-tides','scene-watertemp','scene-sun','scene-beaches','scene-pollen','scene-flu','scene-pestwatch','scene-beachsafety','scene-fishing','scene-seasons','scene-model','scene-futurecast','scene-spcoutlook','scene-lightning','scene-drought','scene-lottery','scene-launches','scene-iss','scene-skywatch','scene-almanac','scene-happenings','scene-weekend','scene-photo','scene-casinos','scene-eats','scene-crawfish','scene-kingcake','scene-music','scene-mardigras','scene-krewe','scene-poll','scene-beacon','scene-history','scene-historyday','scene-thennow','scene-countdown','scene-traffic','scene-cams','scene-map','scene-tfboard','scene-evac','scene-flights','scene-flightdeck','scene-flightwall','scene-ships','scene-gpt','scene-stocks','scene-markets','scene-economy','scene-sports','scene-hsgame','scene-lunch','scene-lottery','scene-movies','scene-trains','scene-safety','scene-quakespace','scene-shelter','scene-nonprofit','scene-blood','scene-openings','scene-tournaments','scene-boilwater','scene-health','scene-downdetector','scene-outages','scene-church','scene-obits','scene-shoutouts','scene-connect','scene-sponsor','scene-sponsorcta'];
 /* COAST CHECK scenes — date-gated: they join the rotation only on/after
    Monday, December 14, 2026 (America/Chicago), and only while that
    edition's video is fresh (<36h old). Fed by coastcheck.json, written
@@ -3846,9 +3850,9 @@ function refreshRotScenes(){
     const add=[];
     if(ccFresh('morning')) add.push('scene-ccmorning');
     if(ccFresh('evening')) add.push('scene-ccevening');
-    /* VIDEOS FIRST (Luke, Dec 10): the Coast Checks open the rotation,
-       ahead of NASA / Deep Gulf / Congress and every slideshow. */
-    if(add.length) list.splice(0, 0, ...add);
+    /* VIDEOS FIRST (Luke, Dec 10): Coast Checks ahead of NASA / Deep
+       Gulf / Congress — but intro v13 stays FIRST (Luke, Dec 13). */
+    if(add.length) list.splice(list.indexOf('scene-intro')+1, 0, ...add);
   }
   rotScenes=list;
 }
@@ -4226,7 +4230,7 @@ const SCENE_HOLD={ 'scene-radar':10, 'scene-national':10, 'scene-satellite':10, 
   'scene-tournaments':13, 'scene-boilwater':13, 'scene-health':120, 'scene-downdetector':20, 'scene-church':20,
   'scene-music':13, 'scene-gpt':36, 'scene-outages':13, 'scene-hourly':13,
   'scene-blood':54, 'scene-connect':13, 'scene-obits':72, 'scene-markets':18, 'scene-economy':13,
-  'scene-thennow':13, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13,
+  'scene-thennow':13, 'scene-intro':32, 'scene-nasa':40, 'scene-noaa':40, 'scene-congress':13,
   'scene-nasatv':90, 'scene-isslive':90, 'scene-livegov':13,
   /* Dec 11 nine scenes: Luke's 10s short / 13s long — data specs asked for
      longer holds, Luke's rule wins; rows capped/paged instead */
@@ -4490,7 +4494,7 @@ function ctlPlayVideo(cmd){
   v.onended=()=>{ if(!cmd.loop){ holdUntil=0; } };
   v.onerror=()=>{ holdUntil=0; };
   if(v.getAttribute('src')!==cmd.video) v.src=cmd.video;
-  v.classList.toggle('fill',/coast-beacon-opening/i.test(cmd.video||'')); /* lane D */
+  v.classList.toggle('fill',/coast-beacon-(opening|intro)/i.test(cmd.video||'')); /* lane D */
   showScene('scene-ctlvideo');
   v.currentTime=0;
   const pr=v.play();
@@ -4686,7 +4690,7 @@ if(PREVIEW){
   setTimeout(()=>{
     if(PREVIEW.indexOf('video:')===0){
       const v=$('ctlvid'); v.muted=true; v.loop=true;
-      v.src=PREVIEW.slice(6); v.classList.toggle('fill',/coast-beacon-opening/i.test(v.src)); /* lane D */
+      v.src=PREVIEW.slice(6); v.classList.toggle('fill',/coast-beacon-(opening|intro)/i.test(v.src)); /* lane D */
       showScene('scene-ctlvideo');
       const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
     }else if(PREVIEW==='camera'||PREVIEW==='scene-camera'){
@@ -4768,6 +4772,7 @@ function showScene(id, idx){
   }
   scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate','scene-jobs']) /* fixE jobs TAKE-able, still off rotation */.forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
   document.body.classList.toggle('fcfull', id==='scene-forecast');
+  const _iv=$('introvid'); if(_iv && id!=='scene-intro') _iv.pause();
   const _cm=$('ccvidm'); if(_cm && id!=='scene-ccmorning') _cm.pause();
   const _ce=$('ccvide'); if(_ce && id!=='scene-ccevening') _ce.pause();
   const _sv=$('spvid'); if(_sv && id!=='scene-sponsor') _sv.pause();
@@ -4849,6 +4854,7 @@ function showScene(id, idx){
   if(id==='scene-nasa') pdEnter('nasa');
   if(id==='scene-noaa') pdEnter('noaa');
   if(id==='scene-coast') pdEnter('coast');
+  if(id==='scene-intro') introEnter();
   if(id==='scene-ccmorning') ccEnter('morning');
   if(id==='scene-ccevening') ccEnter('evening');
   if(id==='scene-traffic') trafficEnter(); else trafficLeave();
@@ -4882,6 +4888,7 @@ function showScene(id, idx){
   else if(id==='scene-casinos') holdUntil=Date.now()+Math.max(13000, casPageCount*6500); /* 6.5s a page, 13s floor — 12 shows = 2 pages in Luke's 13s */
   else if(id==='scene-lunch') holdUntil=Date.now()+Math.max(13000, lunchPageCount*6500); /* 6.5s a page, 13s floor — a 9th district earns its own page time */
   else if(id==='scene-meetings') holdUntil=Date.now()+Math.max(13000, mtgPageCount*6500); /* 6.5s a page, 13s floor */
+  else if(id==='scene-intro') holdUntil=Date.now()+introHoldMs; /* set by introEnter from the video itself */
   else if(id==='scene-ccmorning' || id==='scene-ccevening') holdUntil=Date.now()+ccHoldMs; /* set by ccEnter from the video itself — the old fixed 150s here OVERWROTE ccEnter's hold, so a broken file sat on black for 2.5 min (dry-run, Dec 10) */
   else if(id==='scene-nasa' || id==='scene-noaa' || id==='scene-coast') holdUntil=Date.now()+pdHoldMs; /* the clip's real length, set by pdEnter */
   else if(id==='scene-nasatv') holdUntil=Date.now()+ntvHoldMs; /* 90s bounded visit — NASA TV never ends, so an unbounded lock would swallow the channel; Congress still preempts it */
@@ -9814,6 +9821,26 @@ function ccPoster(ed,show){
   }
   p.style.display='flex';
 }
+/* intro v13 — FIRST video in the rotation + top-of-hour opening
+   (Luke, Dec 13, 2026). Same treatment as Coast Checks: from the top,
+   WITH SOUND, hold = real duration, muted retry only if unmuted
+   autoplay is refused, stall/error bails this visit (retry next pass). */
+let introHoldMs=33000;
+function introEnter(){
+  const v=$('introvid'); if(!v){ introHoldMs=4000; return; }
+  if(!PREVIEW){ /* rotation airing counts as this hour's opening — no top-of-hour replay right behind it */
+    try{ const o=openingParts(serverNow());
+      localStorage.setItem('cc24_opening_hour', o.year+'-'+o.month+'-'+o.day+'-'+o.hour); }catch(e){} }
+  introHoldMs=(v.readyState>=1 && v.duration) ? v.duration*1000+1500 : 33500;
+  v.onloadedmetadata=()=>{ introHoldMs=(v.duration||32)*1000+1500;
+    if($('scene-intro').classList.contains('on')) holdUntil=Date.now()+introHoldMs; };
+  v.onerror=()=>{ if($('scene-intro').classList.contains('on')) holdUntil=Math.min(holdUntil, Date.now()+1500); };
+  v.onended=()=>{ if($('scene-intro').classList.contains('on')) holdUntil=Math.min(holdUntil, Date.now()+900); };
+  try{ v.currentTime=0; }catch(e){}
+  v.muted=!!PREVIEW; v.volume=1; v.loop=!!PREVIEW; /* preview monitor loops muted */
+  const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+  setTimeout(()=>{ if($('scene-intro').classList.contains('on') && v.currentTime<0.15 && !v.ended) holdUntil=Date.now(); }, 12000);
+}
 function ccEnter(ed){
   const v=$(ed==='morning'?'ccvidm':'ccvide'); if(!v){ ccHoldMs=4000; return; }
   /* Preview before the Dec 14 gate: poster slate, not black video.
@@ -13041,7 +13068,7 @@ setInterval(()=>{
   const f=$('cb-camera');
   if(f&&!PREVIEW) f.style.display=(cbCamVisible&&!alertOn)?'block':'none';
 },500);
-/* --- top-of-hour opening (coast-beacon-opening-v1.mp4, ~32s) ---
+/* --- top-of-hour opening (coast-beacon-intro-v13.mp4, 32s; Luke Dec 13) ---
    Chicago top of hour, once per hour (localStorage guard), queues
    behind Congress/gov live-lock, severe warning, rundown, camera;
    dropped if still blocked 15 min past the hour. */
@@ -13081,9 +13108,10 @@ function openingTick(fakeDate){
   /* r5 priority: severe > Congress > control queue > opening */
   if(blocked||window.__rdActive||cbCamVisible||ctlHold||slateOn||ctlPending||pnPending||schedPending) return 'queued';
   if($('scene-ctlvideo')&&$('scene-ctlvideo').classList.contains('on')&&Date.now()<holdUntil) return 'queued';
+  if($('scene-intro')&&$('scene-intro').classList.contains('on')) return 'queued'; /* intro already airing in rotation */
   try{ localStorage.setItem('cc24_opening_hour',hourKey); }catch(e){}
   openingPendingHour='';
-  ctlPlayVideo({video:'coast-beacon-opening-v1.mp4',loop:false});
+  ctlPlayVideo({video:'coast-beacon-intro-v13.mp4',loop:false});
   return 'played';
 }
 window.__openingTick=openingTick;
