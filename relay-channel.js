@@ -512,7 +512,16 @@ return hex;}
           out.transition = cmd.transition;
       } else if (cmd.type === 'slate') {
         out.on = !!cmd.on;
-        if (cmd.message != null) out.message = cleanText(cmd.message, 240);
+        if (cmd.message != null) out.message = cleanText(cmd.message, 600);
+        if (cmd.headline != null) out.headline = cleanText(cmd.headline, 90);
+        if (cmd.sub != null) out.sub = cleanText(cmd.sub, 90);
+        if (cmd.contact != null) out.contact = cleanText(cmd.contact, 120);
+        if (['technical','info','warning','emergency'].indexOf(cmd.severity) >= 0)
+          out.severity = cmd.severity;
+        if (Array.isArray(cmd.lines))
+          out.lines = cmd.lines.slice(0, 6).map(function (x) {
+            return cleanText(x, 160).trim();
+          }).filter(Boolean);
       } else if (cmd.type === 'camera') {
         if (!Object.prototype.hasOwnProperty.call(CAM_ACTIONS, cmd.action)) return null;
         out.action = cmd.action;

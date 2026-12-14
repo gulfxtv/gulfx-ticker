@@ -432,6 +432,17 @@
   #slate-sub{font-size:40px;font-weight:700;letter-spacing:3px;color:#f5b921;text-transform:uppercase;margin-top:22px}
   #slate-msg{display:none;font-size:34px;line-height:1.45;color:#eaf4ff;max-width:1150px;margin-top:36px;
     background:rgba(4,12,24,.55);border:1.5px solid rgba(245,185,33,.5);border-radius:14px;padding:22px 34px}
+  #slate-lines{display:none;margin-top:26px;max-width:1150px;text-align:left}
+  #slate-lines div{font-size:32px;line-height:1.35;color:#fff;font-weight:700;padding:8px 0 8px 34px;position:relative}
+  #slate-lines div:before{content:'\25B8';position:absolute;left:0;color:var(--slate-accent,#f5b921)}
+  #slate-contact{display:none;margin-top:30px;font-size:30px;font-weight:800;letter-spacing:2px;color:var(--slate-accent,#f5b921);
+    border:2px solid var(--slate-accent,#f5b921);border-radius:12px;padding:14px 30px;background:rgba(4,12,24,.55)}
+  #scene-slate.sev-emergency{--slate-accent:#ff4d42;background:radial-gradient(120% 90% at 50% 0%,#7a1408 0%,#4a0d06 48%,#220503 100%)}
+  #scene-slate.sev-warning{--slate-accent:#ff9f1a;background:radial-gradient(120% 90% at 50% 0%,#6e3d05 0%,#42250a 48%,#1d1003 100%)}
+  #scene-slate.sev-info{--slate-accent:#35c4ff}
+  #scene-slate.sev-technical{--slate-accent:#f5b921}
+  #scene-slate.sev-emergency #slate-sub,#scene-slate.sev-warning #slate-sub{color:var(--slate-accent)}
+  #slate-head.long{font-size:76px}
   #slate-foot{position:absolute;left:0;right:0;bottom:44px;z-index:2;display:flex;justify-content:center;gap:26px;
     font-size:23px;letter-spacing:3px;color:#9fc2e8;text-transform:uppercase}
   #slate-foot b{color:#fff;font-variant-numeric:tabular-nums}
@@ -1193,29 +1204,29 @@
   .mrbig { font-size:96px; font-weight:800; color:#fff; line-height:1; }
   .mrsub { font-size:25px; color:#9fc2e8; margin-top:8px; }
   /* ---------- tide chart scene (Coast Beacon, Dec 10) ---------- */
-  #tideswrap { padding:96px 40px 28px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:16px; }
+  #tideswrap { padding:88px 40px 18px; height:100%; box-sizing:border-box; background:linear-gradient(165deg,#082238,#071426); display:flex; flex-direction:column; gap:12px; }
   #tidecols { display:grid; grid-template-columns:1fr 1fr; gap:26px; flex:1; min-height:0; }
-  .tidecol { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:20px 28px 16px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .tidecol { background:rgba(255,255,255,.05); border:1px solid rgba(159,194,232,.25); border-radius:16px; padding:14px 28px 12px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
   .tidecol h3 { font-size:30px; font-weight:800; color:#fff; letter-spacing:1px; }
   .tidecol h3 span { color:#9fc2e8; font-size:21px; font-weight:700; letter-spacing:1px; margin-left:12px; }
-  .tidenow { display:flex; align-items:baseline; gap:18px; margin-top:10px; }
-  .tidenow .th { font-size:64px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
+  .tidenow { display:flex; align-items:baseline; gap:18px; margin-top:6px; }
+  .tidenow .th { font-size:60px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
   .tidenow .th small { font-size:30px; color:#9fc2e8; }
   .tidenow .td { font-size:24px; font-weight:800; letter-spacing:1px; padding:8px 16px; border-radius:999px; border:1px solid; white-space:nowrap; }
   .tidenow .td.up { color:#4ade80; border-color:rgba(74,222,128,.55); background:rgba(74,222,128,.10); }
   .tidenow .td.dn { color:#7fd0ff; border-color:rgba(127,208,255,.55); background:rgba(127,208,255,.10); }
   .tidenow .tsub { font-size:20px; color:#9fc2e8; margin-top:6px; }
-  .tidecurve { margin-top:12px; background:rgba(56,189,248,.06); border:1px solid rgba(56,189,248,.25); border-radius:12px; padding:6px 10px 2px; }
+  .tidecurve { margin-top:8px; background:rgba(56,189,248,.06); border:1px solid rgba(56,189,248,.25); border-radius:12px; padding:6px 10px 2px; }
   .tidecurve svg { width:100%; height:180px; display:block; }
   .tidecurve .tclab { font-size:16px; fill:#9fc2e8; font-weight:700; letter-spacing:1px; }
   .tidecurve .tcev { font-size:17px; fill:#fff; font-weight:800; }
-  .tidegrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px; }
+  .tidegrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px; }
   .tidecell { background:rgba(255,255,255,.04); border:1px solid rgba(159,194,232,.16); border-radius:10px; padding:9px 14px 10px; }
   .tidecell .k { font-size:15px; letter-spacing:1px; color:#9fc2e8; text-transform:uppercase; font-weight:700; }
-  .tidecell .v { font-size:26px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .tidecell .v { font-size:24px; font-weight:800; color:#fff; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .tidecell .v small { font-size:18px; color:#9fc2e8; font-weight:700; }
   .tidecell.hot .v { color:#f5b921; }
-  .tideevs { margin-top:12px; }
+  .tideevs { margin-top:8px; }
   .tideevs .te { display:flex; justify-content:space-between; font-size:22px; padding:7px 0; border-bottom:1px solid rgba(159,194,232,.15); color:#eaf2fb; }
   .tideevs .te:last-child { border-bottom:none; }
   .tideevs .te b { color:#fff; font-variant-numeric:tabular-nums; }
@@ -2436,9 +2447,9 @@
   .kpbar .kpmark { position:absolute; top:-7px; width:6px; height:36px; background:#fff; border-radius:3px; box-shadow:0 0 10px rgba(0,0,0,.7); }
   .kpbar .kpaur { position:absolute; top:-4px; width:3px; height:30px; background:#12233c; }
   .kplab { display:flex; justify-content:space-between; font-size:19px; color:#9fc2e8; font-weight:700; }
-  .tidecurve svg { height:215px; }
-  .tideevs .te { font-size:24px; padding:10px 0; }
-  .tidecome { margin-top:14px; background:rgba(56,189,248,.07); border:1px solid rgba(56,189,248,.28); border-radius:12px; padding:12px 18px; }
+  .tidecurve svg { height:172px; }
+  .tideevs .te { font-size:21px; padding:6px 0; }
+  .tidecome { margin-top:10px; background:rgba(56,189,248,.07); border:1px solid rgba(56,189,248,.28); border-radius:12px; padding:9px 18px; }
   .tidecome .k { font-size:17px; letter-spacing:2px; color:#9fc2e8; font-weight:800; text-transform:uppercase; margin-bottom:4px; }
   .sznrow { padding:16px 0; } .sznname { font-size:33px; } .sznmeta { font-size:24px; }
   #sznsummary { font-size:25px; color:#eaf2fb; text-align:center; background:rgba(255,255,255,.05);
@@ -2878,6 +2889,8 @@
           <div id="slate-head">We&rsquo;ll Be<br>Right Back</div>
           <div id="slate-sub">Technical Difficulties</div>
           <div id="slate-msg"></div>
+          <div id="slate-lines"></div>
+          <div id="slate-contact"></div>
         </div>
         <div id="slate-foot"><span><span class="slate-dot"></span>Please stand by</span><b id="slate-clock"></b></div>
       </div>
@@ -4552,22 +4565,46 @@ function ctlTry(){
    ticks above it keep the channel; slateTick itself yields to a
    warning that is due, then alternates 10s slate / 10s warning. */
 let slateOn=false, slateMsg='';
+let slateData={headline:'',sub:'',message:'',lines:[],contact:'',severity:'technical'};
+function slateClean(v){
+  const o=(v&&typeof v==='object')?v:{};
+  const sev=['technical','info','warning','emergency'].includes(o.severity)?o.severity:'technical';
+  return {headline:String(o.headline||'').slice(0,90),
+    sub:String(o.sub||'').slice(0,90),
+    message:String(o.message||'').slice(0,600),
+    lines:(Array.isArray(o.lines)?o.lines:[]).map(x=>String(x||'').trim().slice(0,160)).filter(Boolean).slice(0,6),
+    contact:String(o.contact||'').slice(0,120),severity:sev};
+}
 function slatePaint(){
+  const d=slateData, sc=$('scene-slate');
+  if(sc) sc.className='scene sev-'+d.severity+(sc.classList.contains('on')?' on':'');
+  const head=$('slate-head');
+  if(head){ head.textContent=d.headline||"We'll Be Right Back";
+    head.classList.toggle('long',(d.headline||'').length>26); }
+  const sub=$('slate-sub');
+  if(sub){ sub.textContent=d.sub||'Technical Difficulties';
+    sub.style.display=(d.sub||!d.headline)?'block':'none'; }
   const m=$('slate-msg');
-  if(m){ m.textContent=slateMsg; m.style.display=slateMsg?'block':'none'; }
+  if(m){ m.textContent=d.message; m.style.display=d.message?'block':'none'; }
+  const ln=$('slate-lines');
+  if(ln){ ln.innerHTML=''; d.lines.forEach(t=>{const r=document.createElement('div');
+      r.textContent=t; ln.appendChild(r);});
+    ln.style.display=d.lines.length?'block':'none'; }
+  const ct=$('slate-contact');
+  if(ct){ ct.textContent=d.contact; ct.style.display=d.contact?'block':'none'; }
 }
 function slateApply(st){
   const s=(st&&st.slate)||{};
-  slateMsg=String(s.message||'').slice(0,240);
+  slateData=slateClean(s); slateMsg=slateData.message;
   slatePaint();
   const was=slateOn;
   slateOn=!!s.on;
   if(!slateOn&&was) holdUntil=0; /* released: rotation resumes next tick */
 }
 function slateCommand(cmd){
-  slateApply({slate:{on:!!cmd.on,
-    message:(cmd.message!=null?cmd.message:slateMsg)}});
-  if(slateOn) slateTick(true); /* take now, don't wait for the rotator */
+  const merged=Object.assign({},slateData,cmd);
+  slateApply({slate:Object.assign(merged,{on:!!cmd.on})});
+  if(slateOn) slateTick(true); /* take/update now, don't wait for the rotator */
 }
 function slateTick(force){
   if(!slateOn) return false;
@@ -5220,7 +5257,7 @@ function tideRenderPanel(st){
   const pad=(mx-mn)*0.25+0.1; mn-=pad; mx+=pad;
   const W=620, H=180, X=t=>((t-t0)/(t1-t0)*W).toFixed(1), Y=h=>(H-14-(h-mn)/(mx-mn)*(H-28)).toFixed(1);
   const line=pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
-  const marks=todayEvs.map(e=>{ const tx=Math.min(Math.max(parseFloat(X(e.t)),72),W-72); /* audit Dec 12: HIGH label clipped at chart edge */ return `<circle cx="${X(e.t)}" cy="${Y(e.v)}" r="5.5" fill="${e.type==='H'?'#4ade80':'#7fd0ff'}" stroke="#fff" stroke-width="1.6"/><text class="tcev" x="${tx.toFixed(1)}" y="${(parseFloat(Y(e.v))-12).toFixed(1)}" text-anchor="middle">${e.type==='H'?'HIGH':'LOW'} ${tideFmtT(e.t)}</text>`; }).join('');
+  const marks=todayEvs.map(e=>{ const tx=Math.min(Math.max(parseFloat(X(e.t)),72),W-72); /* audit Dec 12: HIGH label clipped at chart edge */ return `<circle cx="${X(e.t)}" cy="${Y(e.v)}" r="5.5" fill="${e.type==='H'?'#4ade80':'#7fd0ff'}" stroke="#fff" stroke-width="1.6"/><text class="tcev" x="${tx.toFixed(1)}" y="${(parseFloat(Y(e.v))<46?parseFloat(Y(e.v))+26:parseFloat(Y(e.v))-12).toFixed(1)}" text-anchor="middle">${e.type==='H'?'HIGH':'LOW'} ${tideFmtT(e.t)}</text>`; }).join('');
   const nowX=X(now), nowY=hNow!=null?Y(hNow):null;
   const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><text class="tclab" x="0" y="12">TODAY — MIDNIGHT TO MIDNIGHT</text><path d="${line} L${W} ${H} L0 ${H} Z" fill="rgba(56,189,248,.20)"/><path d="${line}" fill="none" stroke="#38bdf8" stroke-width="3"/>${marks}${nowY!=null?`<circle id="tidedot-${escW(st.id)}" cx="${nowX}" cy="${nowY}" r="7" fill="#f5b921" stroke="#fff" stroke-width="2.5"/>`:''}</svg>`;
   col.innerHTML=
@@ -5230,10 +5267,10 @@ function tideRenderPanel(st){
     `<div class="tidecurve">${svg}</div>`+
     `<div class="tidegrid"><div class="tidecell"><div class="k">Next high</div><div class="v">${nextHigh?tideFmtT(nextHigh.t):'—'} <small>${nextHigh?nextHigh.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell"><div class="k">Next low</div><div class="v">${nextLow?tideFmtT(nextLow.t):'—'} <small>${nextLow?nextLow.v.toFixed(1)+' ft':''}</small></div></div><div class="tidecell hot"><div class="k">Next tide in</div><div class="v" data-tidecd="${escW(st.id)}">—</div></div></div>`+
     `<div class="tideevs">${todayEvs.map(e=>`<div class="te"><span><span class="thl">${e.type==='H'?'High tide':'Low tide'}</span> — today</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')||'<div class="te"><span>No tide events today</span></div>'}</div>`+
-    `<div class="tsub" style="margin-top:10px">${range!==null?`Today's range ${range} ft &middot; `:''}Datum MLLW</div>`+
+    `<div class="tsub" style="margin-top:6px">${range!==null?`Today's range ${range} ft &middot; `:''}Datum MLLW</div>`+
     (()=>{ const up=evs.filter(e=>e.t>now).slice(0,3);
       return up.length?`<div class="tidecome"><div class="k">Coming up — ${escW(st.name)}</div>`+
-        up.map(e=>`<div class="te" style="display:flex;justify-content:space-between;font-size:24px;padding:7px 0;color:#eaf2fb"><span><span class="thl" style="color:#f5b921;font-weight:800">${e.type==='H'?'High tide':'Low tide'}</span> — ${e.t.toLocaleDateString('en-US',{weekday:'short',timeZone:CT_TZ})}</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')+'</div>':''; })();
+        up.map(e=>`<div class="te" style="display:flex;justify-content:space-between;font-size:21px;padding:5px 0;color:#eaf2fb"><span><span class="thl" style="color:#f5b921;font-weight:800">${e.type==='H'?'High tide':'Low tide'}</span> — ${e.t.toLocaleDateString('en-US',{weekday:'short',timeZone:CT_TZ})}</span><b>${tideFmtT(e.t)} &middot; ${e.v.toFixed(1)} ft</b></div>`).join('')+'</div>':''; })();
   TIDE_PANELS[st.id]={ evs, nextT:next?next.t.getTime():0, t0, t1, mn, mx };
 }
 async function loadTides(){
@@ -6927,7 +6964,7 @@ async function loadWire(){
   if(items.length) crawlItems=items;
   if(alertHtml){ $('alertlist').innerHTML=alertHtml; $('alertpanel').classList.remove('ok'); }
   else if(nwsOk||tickerOk){ $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>'; $('alertpanel').classList.add('ok'); }
-  else { /* neither source answered: NEVER claim all-clear (Dec 12) */
+  else if(Date.now()-((typeof railAlertsOkAt!=='undefined'?railAlertsOkAt:0))>180000) { /* neither source answered: NEVER claim all-clear (Dec 12); don't clobber fresh rail loader paint */
     $('alertlist').innerHTML='<span class="none" style="color:#f5b921">Alerts unavailable — retrying…</span>';
     $('alertpanel').classList.remove('ok'); }
   $('crawl').classList.toggle('severe', severe);
@@ -6986,6 +7023,41 @@ function startCrawl(){
 /* BOOT PRIORITY (Dec 12): rail weather + Pulse/alerts start NOW;
    wire.json config loads in parallel and re-paints the crawl when it
    lands — it no longer gates the whole rail behind its fetch. */
+
+/* RAIL ALERTS dedicated loader (Luke Dec 13: "weather alerts are not
+   loading in the sidebar"): independent of loadWire coalescing/gen
+   guards — fetch NWS six counties with retries, paint at once, refresh
+   60s. Zero features = honest No active alerts, never stuck Checking. */
+let railAlertsOkAt=0;
+async function loadRailAlerts(){
+  const url='https://api.weather.gov/alerts/active?zone=MSC039,MSC045,MSC047,MSC059,MSC109,MSC131';
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const aj=await fetchJSONT(url,8000,{headers:{Accept:'application/geo+json'}});
+      const feats=(Array.isArray(aj.features)?aj.features:[]).filter(f=>{
+        const e=Date.parse((f.properties||{}).ends||(f.properties||{}).expires||'');
+        return !isFinite(e)||e>Date.now();});
+      railAlertsOkAt=Date.now();
+      if(feats.length){
+        const coastArea=s2=>{const keep=String(s2||'').split(';').map(x=>x.trim()).filter(x=>/^(Hancock|Harrison|Jackson|Pearl River|Stone|George)\b/.test(x));
+          return keep.length?keep.join('; '):String(s2||'');};
+        $('alertlist').innerHTML=feats.slice(0,3).map(f=>'<div class="al"><b>'+escW(f.properties.event)+'</b> — '+escW(coastArea(f.properties.areaDesc))+'</div>').join('')
+          +(feats.length>3?'<div class="al"><b>+'+(feats.length-3)+' more</b> Coast alerts in The Pulse</div>':'');
+        $('alertpanel').classList.remove('ok');
+      }else{
+        $('alertlist').innerHTML='<span class="none">✓ No active alerts</span>';
+        $('alertpanel').classList.add('ok');
+      }
+      return;
+    }catch(e){ if(attempt<2) await new Promise(r=>setTimeout(r,1500*(attempt+1))); }
+  }
+  if(Date.now()-railAlertsOkAt>180000){
+    $('alertlist').innerHTML='<span class="none" style="color:#f5b921">Alerts unavailable — retrying…</span>';
+    $('alertpanel').classList.remove('ok');
+  }
+}
+loadRailAlerts(); setInterval(loadRailAlerts,60000);
+
 loadCities(); loadWire();
 loadWireConfig().then(()=>loadWire());
 loadStocks(); loadSports(); loadLottery();

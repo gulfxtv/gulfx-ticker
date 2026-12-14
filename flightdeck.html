@@ -911,9 +911,22 @@ function planeSize(p){
   return 26;
 }
 function drawPlane(p,x,y,t,ghost){
-  const s=planeSize(p), trk=(p.track==null?0:p.track)*Math.PI/180;
+  const s=planeSize(p)*1.32;
   const ground=p.alt_baro==="ground";
-  ctx.save(); ctx.translate(x,y); ctx.rotate(trk); ctx.globalAlpha=ghost?0.45:1;
+  /* ORIENTATION (Luke Dec 13: "planes orientation horrible"): icon nose
+     is -y, but rotating by raw track ignores map bearing (runway axis)
+     and pitch foreshortening, so noses pointed wrong on screen. Project
+     a point ahead along track and aim the nose along the SCREEN vector
+     of travel — same math as the velocity vector, always matches motion. */
+  let ang=(p.track==null?0:p.track)*Math.PI/180;
+  if(p.track!=null&&typeof p.dlat==="number"){
+    const trk=p.track*Math.PI/180, nm=2.5;
+    const aLat=p.dlat+nm*Math.cos(trk)/60;
+    const aLon=p.dlon+nm*Math.sin(trk)/(60*Math.cos(p.dlat*Math.PI/180));
+    const axy=proj(aLat,aLon), dx=axy[0]-x, dy=axy[1]-y;
+    if(Math.hypot(dx,dy)>2) ang=Math.atan2(dy,dx)+Math.PI/2;
+  }
+  ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.globalAlpha=ghost?0.45:1;
   if(!ground){ ctx.fillStyle="rgba(0,0,0,.35)";
     ctx.beginPath(); ctx.ellipse(7,10,s*0.55,s*0.2,0,0,7); ctx.fill(); }
   const heli=p.category==="A7";

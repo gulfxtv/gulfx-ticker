@@ -48,7 +48,7 @@ main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
 #studioclock .sc-time{color:#ff2020;font-size:clamp(34px,3.4vw,52px);font-weight:900;line-height:1.05;letter-spacing:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,32,32,.45);white-space:nowrap}
 #studioclock .sc-zone{color:#ff5a5a;font-size:12px;font-weight:800;letter-spacing:3px}
 @media(max-width:760px){#studioclock{gap:8px 12px;padding:0 0 10px}#studioclock .sc-time{font-size:44px;order:-1;flex-basis:100%}#studioclock .sc-date{font-size:13px}}
-#landing{display:none;margin-top:14px;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center}
+#landing{display:none;margin-top:10px;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center}
 /* transition */
 #transbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:20px 0 6px}
 #transbar select{width:auto}
@@ -56,7 +56,7 @@ main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
 #cutbtn{font-size:17px;font-weight:800;padding:16px 30px;border-radius:12px}
 #holdbtn.on{background:#1d7a3a;border-color:var(--grn)}
 /* one bottom dock */
-#dock{margin-top:22px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+#dock{margin-top:14px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
 .tabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#0f1a29}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;background:transparent;border:0;border-radius:0;padding:16px 18px;font-size:14px;font-weight:700;letter-spacing:.6px;color:var(--dim);min-height:54px}
@@ -184,13 +184,41 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
  .row>input,.row>select{flex:1 1 160px;min-width:0}
  .sdkey{font-size:11px;padding:4px;word-break:break-word}
 }
+
+/* action buttons = fixed right sidebar (Luke, Dec 13 2026) */
+#transbar .sidehead{color:var(--dim);font-size:12px;font-weight:900;letter-spacing:2px;
+ text-transform:uppercase;border-top:1px solid var(--edge);padding-top:14px;margin-top:4px;text-align:center}
+@media(min-width:901px){
+ body{padding-right:240px}
+ #transbar{position:fixed;top:0;right:0;bottom:0;width:240px;z-index:60;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  background:#0f1a29;border-left:1px solid var(--edge);overflow-y:auto;overscroll-behavior:contain}
+ #transbar::before{content:"ACTIONS";color:var(--dim);font-size:12px;font-weight:900;
+  letter-spacing:2px;text-align:center}
+ #transbar select,#transbar button{width:100%;height:52px;min-height:52px;flex:none;
+  padding:8px 12px;white-space:normal}
+ #transbar .sidecue{height:44px;min-height:44px;font-size:15px;font-weight:800}
+}
+@media(max-width:900px){
+ body{padding-bottom:calc(242px + env(safe-area-inset-bottom))}
+ #transbar{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:60;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(15,26,41,.97);border-top:1px solid var(--edge);
+  max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
+ #transbar::before{content:none}
+ #transbar .sidehead{display:none}
+ #transbar select,#transbar button{width:100%;height:48px;min-height:48px;
+  padding:4px 2px;font-size:13px;white-space:normal}
+ #transbar #take{font-size:17px}
+ #transbar .sidecue{height:48px;min-height:48px;font-size:13px;font-weight:800}
+}
 </style></head><body>
 
 <div id="menubar">
   <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
   <div class="menu">GulfX TV</div>
-  <span id="ss-live" style="color:var(--red);font-weight:700;font-size:13px">PROGRAM (OBS): waiting for heartbeat…</span>
-  <span id="ss-pvw" style="color:var(--grn);font-weight:700;font-size:13px">SELECTED: —</span>
   <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
     <button id="litebtn" onclick="toggleLite()" title="Lite mode: no live thumbnails (saves memory on phones)">Lite</button>
     <button onclick="tab('settings')">Connect</button></div>
@@ -203,14 +231,6 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
     <div class="sc-time" id="sc-time">--:--:--</div>
     <div class="sc-zone">CENTRAL</div>
   </div>
-  <div id="onairbar">
-    <div class="oacell pgm"><div class="oalab">ON AIR (OBS)</div>
-      <div class="oaname" id="onairname">Waiting for heartbeat…</div>
-      <div class="oanote" id="onairnote">Scene reported by OBS heartbeat (up to ~60s behind). OBS is the truth.</div></div>
-    <div class="oacell pvw"><div class="oalab">SELECTED — NEXT TAKE</div>
-      <div class="oaname" id="selname">—</div>
-      <div class="oanote">Tap a scene or video to select it, then TAKE.</div></div>
-  </div>
   <div id="landing" role="status" aria-live="polite"></div>
   <div id="transbar">
     <select id="transition" title="Transition" aria-label="Transition">
@@ -220,6 +240,14 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
     <button id="cutbtn" onclick="take('cut')">CUT</button>
     <button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold Live</button>
     <button onclick="resumeRotation()">&#9654; Resume rotation</button>
+    <div class="sidehead">Cues</div>
+    <button class="sidecue" onclick="fireCue('Sting','cues/cue-sting.mp3')">&#9654; Sting</button>
+    <button class="sidecue" onclick="fireCue('Alert','cues/cue-alert.mp3')">&#9654; Alert</button>
+    <button class="sidecue" onclick="fireCue('Applause','cues/cue-applause.mp3')">&#9654; Applause</button>
+    <button class="sidecue" onclick="fireCue('Drumroll','cues/cue-drumroll.mp3')">&#9654; Drumroll</button>
+    <button class="sidecue" onclick="fireCue('Air Horn','cues/cue-horn.mp3')">&#9654; Air Horn</button>
+    <button class="sidecue" onclick="fireCue('Whoosh','cues/cue-whoosh.mp3')">&#9654; Whoosh</button>
+    <button class="sidecue" onclick="stopCue()">&#9632; Stop cue</button>
   </div>
 
   <div id="dock">
@@ -239,15 +267,55 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
 
     <div class="tabpage on" id="tab-scenes">
       <div id="slatectl" style="border:2px solid var(--red);border-radius:12px;padding:16px;margin-bottom:18px">
-        <h3 style="margin-top:0;color:#ff8a8a">Emergency Slate</h3>
-        <p class="note">Full-screen &ldquo;We&rsquo;ll be right back / Technical difficulties.&rdquo;
-          Overrides rotation. A real NWS warning and a live Congress floor still outrank it.</p>
-        <label for="slatemsg">Message on slate (optional)</label>
-        <input id="slatemsg" maxlength="240" placeholder="e.g. Back in 10 minutes — storm knocked us offline">
+        <h3 style="margin-top:0;color:#ff8a8a">Emergency Slate — Editor</h3>
+        <p class="note">Full-screen slate, overrides rotation. Edit anything below, preview it,
+          then TAKE SLATE. While it is on air, UPDATE LIVE changes the screen instantly.
+          A real NWS warning and a live Congress floor still outrank it.</p>
+        <div class="row">
+          <div><label for="slatesev">Severity / color</label>
+            <select id="slatesev" onchange="slatePreview()">
+              <option value="technical">Technical — navy / gold</option>
+              <option value="info">Info — navy / blue</option>
+              <option value="warning">Warning — amber</option>
+              <option value="emergency">Emergency — red</option>
+            </select></div>
+          <div><label for="slatepreset">Preset</label>
+            <select id="slatepreset" onchange="slateLoadPreset(this.value)"></select></div>
+        </div>
+        <label for="slatehead">Headline (big text)</label>
+        <input id="slatehead" maxlength="90" placeholder="We'll Be Right Back" oninput="slatePreview()">
+        <label for="slatesub">Sub-headline</label>
+        <input id="slatesub" maxlength="90" placeholder="Technical Difficulties" oninput="slatePreview()">
+        <label for="slatemsg">Message body</label>
+        <textarea id="slatemsg" maxlength="600" rows="3"
+          placeholder="e.g. Storm knocked us offline — crew is working on it now." oninput="slatePreview()"></textarea>
+        <label>Message lines (bullets on screen)</label>
+        <div id="slatelines"></div>
+        <button onclick="slateAddLine('')" style="margin-top:8px">+ Add line</button>
+        <label for="slatecontact">Contact / info line (bottom box)</label>
+        <input id="slatecontact" maxlength="120" placeholder="e.g. Updates: facebook.com/GulfXTV" oninput="slatePreview()">
+        <label>Preview — what viewers see</label>
+        <div id="slateprev" style="border-radius:12px;padding:22px 18px;text-align:center;color:#fff;
+             background:radial-gradient(120% 90% at 50% 0%,#12325e 0%,#0b2447 48%,#071426 100%)">
+          <div style="font-weight:900;letter-spacing:4px">COAST <span style="color:#f5b921">BEACON</span></div>
+          <div id="slateprev-head" style="font-size:34px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-top:14px">We&rsquo;ll Be Right Back</div>
+          <div id="slateprev-sub" style="font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f5b921;margin-top:8px">Technical Difficulties</div>
+          <div id="slateprev-msg" style="display:none;margin:14px auto 0;max-width:560px;background:rgba(4,12,24,.55);
+               border:1.5px solid rgba(245,185,33,.5);border-radius:10px;padding:12px 16px"></div>
+          <div id="slateprev-lines" style="display:none;margin:12px auto 0;max-width:560px;text-align:left;font-weight:700"></div>
+          <div id="slateprev-contact" style="display:none;margin:14px auto 0;width:fit-content;font-weight:800;
+               letter-spacing:1px;border:2px solid #f5b921;border-radius:10px;padding:8px 18px;color:#f5b921"></div>
+        </div>
         <div class="row" style="margin-top:14px">
           <button id="slatetake" style="background:var(--red);color:#fff;font-weight:900;letter-spacing:1px"
             onclick="slateTake()">TAKE SLATE</button>
+          <button id="slateupdate" onclick="slateTake()">UPDATE LIVE</button>
           <button id="slaterelease" onclick="slateRelease()">RELEASE — BACK TO ROTATION</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button onclick="slateSavePreset()">Save as preset</button>
+          <button onclick="slateDeletePreset()">Delete preset</button>
+          <button onclick="slateClear()">Clear editor</button>
         </div>
         <p class="note" id="slatestate" style="margin-top:10px"></p>
       </div>
@@ -550,7 +618,6 @@ document.addEventListener('keydown',e=>{
 /* ---- selection (no monitors; text status only) ---- */
 function setPreview(sel){
  previewSel=sel;
- $('selname').textContent=sel.label;
  document.querySelectorAll('.sceneitem').forEach(el=>{el.classList.remove('pvw');el.setAttribute('aria-pressed','false');});
  document.querySelectorAll('.vid').forEach(el=>el.classList.remove('pvw'));
  if(sel.kind==='scene'&&sel.idx!=null){const el=$('scene-'+sel.idx);if(el){el.classList.add('pvw');el.setAttribute('aria-pressed','true');}}
@@ -559,7 +626,7 @@ function setPreview(sel){
 function previewScene(i){const s=SCENES[i];
  setPreview({kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:i});}
 function markLive(label){
- liveLabel=label;$('onairname').textContent=label;
+ liveLabel=label;
  document.querySelectorAll('.sceneitem').forEach(el=>el.classList.remove('pgm'));
  if(previewSel&&previewSel.kind==='scene'&&previewSel.idx!=null){
   const el=$('scene-'+previewSel.idx);if(el)el.classList.add('pgm');}
@@ -678,8 +745,7 @@ async function take(force){
  }
 }
 async function resumeRotation(){hold=false;syncHold();
- await sendCmd({type:'resume'},'resume rotation');
- $('onairname').textContent='Rotation';}
+ await sendCmd({type:'resume'},'resume rotation');}
 function syncHold(){$('holdbtn').classList.toggle('on',hold);
  $('holdbtn').innerHTML=hold?'&#9654; Release Hold':'&#10073;&#10073; Hold Live';}
 async function toggleHold(){hold=!hold;syncHold();
@@ -708,8 +774,7 @@ async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);eyeSy
    audio:{volume:1,muted:false},
    custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},
    clock:{on:true,size:100,corner:'tr'},updated:Date.now()});
-  d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');
- $('onairname').textContent='Rotation';}
+  d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');}
 /* ---- videos ---- */
 const KNOWN=[
  ['Coast Beacon Intro v14','coast-beacon-intro-v14-web.mp4'],
@@ -799,14 +864,12 @@ applyLiteUI();if(!LITE&&thumbsOn)lazyThumbs();
 /* keep status bar + input borders in sync */
 const _setPreview=setPreview;
 setPreview=function(sel){_setPreview(sel);
- $('ss-pvw').textContent='SELECTED: '+sel.label;
  document.querySelectorAll('.inputtile').forEach((el,i)=>{
   el.classList.toggle('pvw',sel.kind==='scene'&&INPUTS[i][1]===sel.scene&&(INPUTS[i][2]||null)===(sel.airport||null));});
  if(typeof drawDeck==='function')drawDeck();
 };
 const _markLive=markLive;
 markLive=function(label){_markLive(label);
- $('ss-live').textContent='PROGRAM (OBS): '+label;
  document.querySelectorAll('.inputtile').forEach(el=>el.classList.remove('pgm'));
  if(previewSel&&previewSel.kind==='scene')INPUTS.forEach((inp,i)=>{
   if(inp[1]===previewSel.scene&&(inp[2]||null)===(previewSel.airport||null))
@@ -1185,41 +1248,139 @@ try{var _sb=document.querySelector('#overlays-panel section');if(_sb)document.ge
 (function(){
  const s=SCENES[1];
  previewSel={kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:1};
- $('selname').textContent=s[0];
- $('ss-pvw').textContent='SELECTED: '+s[0];
  const el=$('scene-1'); if(el){el.classList.add('pvw');el.setAttribute('aria-pressed','true');}
 })();
 if(LITE)status('Lite mode (phone): tap a scene to select it, then TAKE. GFX, lower thirds, videos and cues all work.');
 </script>
 <script>
 /* ===== Dec 12 2026 integrator inline: slate / director / clock panels ===== */
+/* ===== EMERGENCY SLATE EDITOR (Luke, Dec 13, 2026) ===== */
+const SLATE_BUILTIN=[
+ {name:'Technical difficulties',headline:"We'll Be Right Back",sub:'Technical Difficulties',
+  message:'',lines:[],contact:'',severity:'technical'},
+ {name:'Severe weather — stay safe',headline:'Severe Weather',sub:'Stay Safe, Coast',
+  message:'Dangerous weather is moving through the Mississippi Gulf Coast.',
+  lines:['Stay indoors and away from windows','Never drive through flooded roads','We will update you as conditions change'],
+  contact:'',severity:'emergency'},
+ {name:'Power outage',headline:'Power Outage',sub:'We Are Working On It',
+  message:'We have lost power at the studio and will be back as soon as it is restored.',
+  lines:[],contact:'',severity:'warning'},
+ {name:'Back soon — info',headline:'Back Soon',sub:'Coast Beacon',
+  message:'',lines:[],contact:'',severity:'info'}];
+function slatePresets(){
+  let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
+  return SLATE_BUILTIN.concat(Array.isArray(mine)?mine:[]);
+}
+function slatePresetRefresh(sel){
+  const el=$('slatepreset'); if(!el) return;
+  el.innerHTML='<option value="">Load a preset…</option>'+
+    slatePresets().map((p,i)=>'<option value="'+i+'">'+
+      String(p.name||('Preset '+(i+1))).replace(/</g,'&lt;')+'</option>').join('');
+  if(sel!=null) el.value=String(sel);
+}
+function slateCollect(){
+  return {headline:$('slatehead').value.trim().slice(0,90),
+    sub:$('slatesub').value.trim().slice(0,90),
+    message:$('slatemsg').value.trim().slice(0,600),
+    lines:[...document.querySelectorAll('#slatelines input')]
+      .map(i=>i.value.trim().slice(0,160)).filter(Boolean).slice(0,6),
+    contact:$('slatecontact').value.trim().slice(0,120),
+    severity:$('slatesev').value};
+}
+function slateFill(d){
+  d=d||{};
+  $('slatehead').value=d.headline||''; $('slatesub').value=d.sub||'';
+  $('slatemsg').value=d.message||''; $('slatecontact').value=d.contact||'';
+  $('slatesev').value=['technical','info','warning','emergency'].includes(d.severity)?d.severity:'technical';
+  $('slatelines').innerHTML='';
+  (Array.isArray(d.lines)?d.lines:[]).forEach(t=>slateAddLine(t));
+  slatePreview();
+}
+function slateAddLine(text){
+  const wrap=$('slatelines');
+  if(wrap.children.length>=6){$('slatestate').textContent='Six lines max on the slate.';return;}
+  const row=document.createElement('div'); row.className='row'; row.style.marginTop='8px';
+  const inp=document.createElement('input'); inp.maxLength=160; inp.value=text||'';
+  inp.placeholder='e.g. Shelter open at the Biloxi Civic Center';
+  inp.oninput=slatePreview;
+  const del=document.createElement('button'); del.textContent='Remove'; del.style.flex='0 0 auto';
+  del.onclick=()=>{row.remove();slatePreview();};
+  row.appendChild(inp); row.appendChild(del); wrap.appendChild(row);
+  slatePreview();
+}
+const SLATE_SEV={technical:['#12325e','#071426','#f5b921'],info:['#12325e','#071426','#35c4ff'],
+  warning:['#6e3d05','#1d1003','#ff9f1a'],emergency:['#7a1408','#220503','#ff4d42']};
+function slatePreview(){
+  const d=slateCollect(), c=SLATE_SEV[d.severity]||SLATE_SEV.technical;
+  const pv=$('slateprev'); if(!pv) return;
+  pv.style.background='radial-gradient(120% 90% at 50% 0%,'+c[0]+' 0%,'+c[1]+' 100%)';
+  $('slateprev-head').textContent=d.headline||"We'll Be Right Back";
+  const sub=$('slateprev-sub');
+  sub.textContent=d.sub||'Technical Difficulties'; sub.style.color=c[2];
+  sub.style.display=(d.sub||!d.headline)?'block':'none';
+  const m=$('slateprev-msg'); m.textContent=d.message;
+  m.style.display=d.message?'block':'none';
+  const ln=$('slateprev-lines'); ln.innerHTML='';
+  d.lines.forEach(t=>{const r=document.createElement('div');
+    r.textContent='▸ '+t; r.style.padding='3px 0'; ln.appendChild(r);});
+  ln.style.display=d.lines.length?'block':'none';
+  const ct=$('slateprev-contact'); ct.textContent=d.contact;
+  ct.style.display=d.contact?'block':'none';
+  ct.style.color=c[2]; ct.style.borderColor=c[2];
+}
+function slateLoadPreset(i){
+  if(i==='') return;
+  const p=slatePresets()[+i]; if(p) slateFill(p);
+}
+function slateSavePreset(){
+  const d=slateCollect();
+  const name=(prompt('Preset name:',d.headline||'My slate')||'').trim();
+  if(!name) return;
+  let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
+  mine=mine.filter(p=>p.name!==name); mine.push(Object.assign({name},d));
+  try{localStorage.setItem('cb_slate_presets',JSON.stringify(mine));}catch(e){}
+  slatePresetRefresh(SLATE_BUILTIN.length+mine.length-1);
+  $('slatestate').textContent='Preset "'+name+'" saved on this device.';
+}
+function slateDeletePreset(){
+  const i=+$('slatepreset').value;
+  if(i<SLATE_BUILTIN.length){$('slatestate').textContent='Built-in presets stay — pick one of yours to delete.';return;}
+  let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
+  const gone=mine.splice(i-SLATE_BUILTIN.length,1)[0];
+  try{localStorage.setItem('cb_slate_presets',JSON.stringify(mine));}catch(e){}
+  slatePresetRefresh('');
+  $('slatestate').textContent=gone?('Preset "'+gone.name+'" deleted.'):'Nothing deleted.';
+}
+function slateClear(){ slateFill({}); $('slatepreset').value='';
+  $('slatestate').textContent='Editor cleared — slate on air is unchanged until you TAKE / UPDATE.'; }
 async function slateTake(){
-  const msg=$('slatemsg').value.trim().slice(0,240);
-  const ok=await writeControl(d=>{
-    d.state=d.state||{};
-    d.state.slate={on:true,message:msg};
-    d.state.updated=Date.now();
-    d.command={type:'slate',on:true,message:msg,
-      id:Date.now(),at:Math.floor(Date.now()/1000)};
+  const d=slateCollect();
+  const ok=await writeControl(w=>{
+    w.state=w.state||{};
+    w.state.slate=Object.assign({on:true},d);
+    w.state.updated=Date.now();
+    w.command=Object.assign({type:'slate',on:true},d,
+      {id:Date.now(),at:Math.floor(Date.now()/1000)});
   },'slate take');
-  $('slatestate').textContent=ok?'Slate is ON — sent via relay.':'Slate take failed.';
+  $('slatestate').textContent=ok?'Slate is ON with your text — sent via relay. UPDATE LIVE edits it on screen.':'Slate take failed.';
 }
 async function slateRelease(){
-  const ok=await writeControl(d=>{
-    d.state=d.state||{};
-    d.state.slate={on:false,message:$('slatemsg').value.trim().slice(0,240)};
-    d.state.updated=Date.now();
-    d.command={type:'slate',on:false,
-      id:Date.now(),at:Math.floor(Date.now()/1000)};
+  const d=slateCollect();
+  const ok=await writeControl(w=>{
+    w.state=w.state||{};
+    w.state.slate=Object.assign({on:false},d);
+    w.state.updated=Date.now();
+    w.command={type:'slate',on:false,id:Date.now(),at:Math.floor(Date.now()/1000)};
   },'slate release');
   $('slatestate').textContent=ok?'Slate released — rotation resumes.':'Slate release failed.';
 }
 /* reflect the slate state already in control.json on load */
+slatePresetRefresh(''); slatePreview();
 (async()=>{ try{
   const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
   const s=j&&j.state&&j.state.slate;
-  if(s){ if(s.message) $('slatemsg').value=s.message;
-    $('slatestate').textContent=s.on?'Slate is currently ON.':'Slate is off.'; }
+  if(s){ slateFill(s);
+    $('slatestate').textContent=s.on?'Slate is currently ON — editor loaded with what is on screen.':'Slate is off.'; }
 }catch(e){} })();
 const SCHED_ACTIONS=[
   ['video:coastcheck-morning.mp4','Video — Coast Check AM'],
