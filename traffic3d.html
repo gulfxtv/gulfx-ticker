@@ -158,10 +158,30 @@ map.on("load",async()=>{
  map.addSource("signals",{type:"geojson",data:{type:"FeatureCollection",
   features:SIGNALS.map(a=>({type:"Feature",properties:{k:a[2]},
    geometry:{type:"Point",coordinates:[a[0],a[1]]}}))}});
+ const mkIcon=draw=>{const c=document.createElement("canvas");c.width=c.height=56;
+  const g=c.getContext("2d");draw(g);return g.getImageData(0,0,56,56);};
+ map.addImage("ico-light",mkIcon(g=>{g.fillStyle="#111";g.strokeStyle="#ffd166";g.lineWidth=3;
+  g.beginPath();g.roundRect(18,4,20,48,6);g.fill();g.stroke();
+  ["#ff5a5a","#ffd166","#2ecc71"].forEach((col,i)=>{g.fillStyle=col;
+   g.beginPath();g.arc(28,15+i*14,5.5,0,7);g.fill();});}));
+ map.addImage("ico-stop",mkIcon(g=>{g.fillStyle="#c0392b";g.strokeStyle="#fff";g.lineWidth=3;
+  g.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;
+   const x=28+24*Math.cos(a),y=28+24*Math.sin(a);i?g.lineTo(x,y):g.moveTo(x,y);}
+  g.closePath();g.fill();g.stroke();g.fillStyle="#fff";g.font="bold 13px Arial";
+  g.textAlign="center";g.textBaseline="middle";g.fillText("STOP",28,29);}));
+ map.addImage("ico-cross",mkIcon(g=>{g.fillStyle="#ffd166";g.strokeStyle="#111";g.lineWidth=3;
+  g.beginPath();g.moveTo(28,4);g.lineTo(52,28);g.lineTo(28,52);g.lineTo(4,28);
+  g.closePath();g.fill();g.stroke();g.fillStyle="#111";g.font="bold 24px Arial";
+  g.textAlign="center";g.textBaseline="middle";g.fillText("✚",28,30);}));
+ map.addLayer({id:"crossings",type:"symbol",source:"signals",minzoom:15,
+  filter:["==",["get","k"],2],
+  layout:{"icon-image":"ico-cross","icon-size":.42,
+  "icon-allow-overlap":true,"icon-ignore-placement":true}});
  map.addLayer({id:"signals",type:"symbol",source:"signals",minzoom:13,
-  layout:{"text-field":["match",["get","k"],0,"🚦",1,"🛑","🚸"],
-  "text-size":["interpolate",["linear"],["zoom"],13,13,16,22],
-  "text-allow-overlap":true,"text-ignore-placement":true}});
+  filter:["<",["get","k"],2],
+  layout:{"icon-image":["match",["get","k"],0,"ico-light",1,"ico-stop","ico-cross"],
+  "icon-size":["interpolate",["linear"],["zoom"],13,.32,15,.5,17,.75],
+  "icon-allow-overlap":true,"icon-ignore-placement":true}});
  map.addLayer({id:"flow-halo",type:"circle",source:"incidents",paint:{
   "circle-radius":["match",["get","impact"],"Closed",26,"High",22,18],
   "circle-color":["match",["get","impact"],"Closed","#ff5a5a","High","#ff9f43","#ffd166"],
@@ -201,7 +221,7 @@ document.querySelectorAll("#cities button").forEach(b=>b.onclick=()=>{const c=CI
 function toggle(id,layers){const b=document.getElementById(id);b.onclick=()=>{b.classList.toggle("on");
  const v=b.classList.contains("on")?"visible":"none";layers.forEach(l=>map.setLayoutProperty(l,"visibility",v));}}
 toggle("t-inc",["incidents","incident-labels"]);toggle("t-cam",["cams"]);
-toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals"]);
+toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals","crossings"]);
 document.getElementById("reset").onclick=()=>map.flyTo({...HOME,duration:1600});
 let tourTimer=null;
 function startTour(){const stops=[...alerts.slice(0,6).map(a=>[a.lon,a.lat,a.title]),
