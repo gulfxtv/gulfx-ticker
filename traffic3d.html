@@ -86,11 +86,22 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 #view3d{position:absolute;z-index:6;right:12px;top:168px;padding:10px 14px;border-radius:99px;font-weight:800;font-size:14px;box-shadow:0 6px 20px #0008}
 #view3d.on{background:#dcb96f;color:#10263c;border-color:#dcb96f}
 @media(max-width:700px){#view3d{right:8px;top:158px;padding:9px 12px;font-size:13px}}
+/* Flight-deck frame + HUD, only while 3D View is on */
+#deckframe{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;
+ background:linear-gradient(#7fb2dd33,transparent 22%,transparent 78%,#0a1c2e55),
+ radial-gradient(ellipse at center,transparent 62%,#0a1c2e66 100%)}
+body.view3d #deckframe{display:block}
+#deckhud{position:absolute;z-index:6;top:64px;left:50%;transform:translateX(-50%);display:none;
+ background:#0e2438cc;border:1px solid #dcb96f;border-radius:99px;padding:6px 16px;
+ font:700 12.5px/1 system-ui;letter-spacing:1.2px;color:#ffe9b0;white-space:nowrap;pointer-events:none}
+body.view3d #deckhud{display:block}
+@media(max-width:700px){#deckhud{top:52px;font-size:11px;padding:5px 12px}}
 .gaspin{background:#dcb96f;color:#10263c;font-weight:800;font-size:11px;padding:2px 6px;border-radius:99px;border:2px solid #10263c;white-space:nowrap;cursor:pointer}
 </style></head><body>
 <div id="map"></div>
 <header><h1>COAST TRAFFIC <b>3D</b></h1><div><div id="stamp">Loading MDOT…</div>
 <div class="hint" style="font-size:12px;color:#c9ddef">Left-drag to pan · right-drag to rotate/tilt · scroll to zoom · click a camera for live video</div></div></header>
+<div id="deckframe"></div><div id="deckhud">🧭 —° · PITCH —° · ZOOM —</div>
 <button id="view3d" class="on" type="button" aria-pressed="true" title="Toggle 3D view — pitched camera, terrain and buildings">🏙 3D View</button>
 <div id="panel"><div id="sheetbar"><span class="stitle">Map info</span><span class="grab"></span><button id="sheethide" type="button">Hide ▾</button></div><div id="panelbody">
 <h2>🧭 Road Trip Planner</h2>
@@ -196,8 +207,8 @@ const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{
   paint:{"line-color":"#ffffff","line-opacity":.95,"line-dasharray":[.55,.55],
   "line-width":["interpolate",["linear"],["zoom"],15,3,17,6,18,9]}},
  {id:"buildings",type:"fill-extrusion",source:"ofm","source-layer":"building",minzoom:13,
-  paint:{"fill-extrusion-color":"#5b84ab","fill-extrusion-height":["min",["coalesce",["get","render_height"],8],25],
-  "fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":["interpolate",["linear"],["zoom"],13,.9,15.5,.75,17,.3,18,.15]}},
+  paint:{"fill-extrusion-color":"#5b84ab","fill-extrusion-height":["min",["coalesce",["get","render_height"],9],45],
+  "fill-extrusion-base":["coalesce",["get","render_min_height"],0],"fill-extrusion-opacity":["interpolate",["linear"],["zoom"],13,.95,15.5,.9,17,.65,18,.45]}},
  {id:"road-names",type:"symbol",source:"ofm","source-layer":"transportation_name",minzoom:12,
   filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary","tertiary"]]],
   layout:{"text-field":["coalesce",["get","name"],["get","ref"]],"text-size":15,
@@ -233,23 +244,37 @@ map.addControl(new maplibregl.ScaleControl(),"bottom-left");
    top-down map (pitch/bearing 0, terrain/buildings/hillshade off).
    The panel Buildings button stays as a sub-toggle inside 3D. */
 let view3d=true;
-function applyView3D(){try{
- if(map.getLayer("buildings"))map.setLayoutProperty("buildings","visibility",view3d?"visible":"none");
- if(map.getLayer("hillshade"))map.setLayoutProperty("hillshade","visibility",view3d?"visible":"none");
- map.setTerrain(view3d?{source:"dem",exaggeration:1.5}:null);
-}catch(e){}}
+function applyView3D(){
+ try{if(map.getLayer("buildings"))map.setLayoutProperty("buildings","visibility",view3d?"visible":"none");}catch(e){}
+ try{if(map.getLayer("hillshade"))map.setLayoutProperty("hillshade","visibility",view3d?"visible":"none");}catch(e){}
+ try{map.setTerrain(view3d?{source:"dem",exaggeration:1.5}:null);}catch(e){}
+ try{if(map.setSky)map.setSky(view3d?{"sky-color":"#6fa8d8","horizon-color":"#dcebf7",
+  "fog-color":"#b9d2e8","sky-horizon-blend":.6,"horizon-fog-blend":.7,
+  "fog-ground-blend":.45,"atmosphere-blend":["interpolate",["linear"],["zoom"],9,.75,14,.35]}:{});}catch(e){}}
 function setView3D(on,animate=true){view3d=!!on;
  const b=document.getElementById("view3d");
  b.classList.toggle("on",view3d);b.setAttribute("aria-pressed",String(view3d));
  b.textContent=view3d?"🏙 3D View":"🗺 2D View";
  const tb=document.getElementById("t-3d");if(tb)tb.classList.toggle("on",view3d);
+ document.body.classList.toggle("view3d",view3d);updateDeckHud();
  applyView3D();
- if(animate){if(view3d)map.easeTo({pitch:62,zoom:Math.max(map.getZoom(),13.8),duration:1400});
+ if(animate){if(view3d)map.easeTo({pitch:68,zoom:Math.max(map.getZoom(),14.2),duration:1600});
   else map.easeTo({pitch:0,bearing:0,duration:1100});}}
 document.getElementById("view3d").onclick=()=>setView3D(!view3d);
 map.on("load",applyView3D);
 map.on("sourcedata",e=>{if(e.sourceId==="dem"&&e.isSourceLoaded&&view3d&&!map.getTerrain())applyView3D();});
 map.on("idle",()=>{if(view3d&&!map.getTerrain())applyView3D();});
+/* style/DEM can lag on slow networks — keep applying until terrain sticks */
+let view3dRetry=setInterval(()=>{if(!view3d){clearInterval(view3dRetry);return;}
+ if(map.getTerrain()&&map.getSky&&map.getSky()["sky-color"]){clearInterval(view3dRetry);return;}
+ applyView3D();},2000);
+setTimeout(()=>clearInterval(view3dRetry),90000);
+function updateDeckHud(){const h=document.getElementById("deckhud");if(!h)return;
+ const brg=((Math.round(map.getBearing())%360)+360)%360;
+ h.textContent="🧭 "+String(brg).padStart(3,"0")+"° · PITCH "+Math.round(map.getPitch())+"° · ZOOM "+map.getZoom().toFixed(1);}
+let hudRaf=false;map.on("move",()=>{if(hudRaf||!view3d)return;hudRaf=true;
+ requestAnimationFrame(()=>{hudRaf=false;updateDeckHud();});});
+document.body.classList.add("view3d");updateDeckHud();applyView3D();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fc(items,props){return{type:"FeatureCollection",features:items.filter(i=>i.lat&&i.lon).map(i=>(
  {type:"Feature",properties:props(i),geometry:{type:"Point",coordinates:[i.lon,i.lat]}}))}}
