@@ -217,7 +217,7 @@
     };
     function add() {
       var v = $('cbtick-new').value.trim();
-      if (!v) return;
+      if (!v) { status('Type a ticker message first, then Add.'); $('cbtick-new').focus(); return; }
       if (ticker.items.length >= 30) { status('Ticker is full (30 messages). Remove one first.'); return; }
       ticker.items.push(v.slice(0, 240));
       $('cbtick-new').value = '';

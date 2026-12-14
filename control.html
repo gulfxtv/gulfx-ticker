@@ -214,6 +214,32 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
  #transbar #take{font-size:17px}
  #transbar .sidecue{height:48px;min-height:48px;font-size:13px;font-weight:800}
 }
+
+/* declutter (Luke, Dec 13 2026): compact header/clock, wrapped tab rows,
+   collapsed slate editor, phone action bar = essentials only */
+#menubar{padding:10px 20px 6px;gap:10px}
+#menubar .title{font-size:16px}
+#status{font-size:12.5px;padding-bottom:2px}
+#studioclock{padding:0 0 8px}
+#studioclock .sc-time{font-size:clamp(28px,2.6vw,38px)}
+#dock{margin-top:8px}
+.tabpage{padding:18px}
+.tabpage h3{margin:18px 0 8px}
+@media(min-width:901px){
+ .tabs{flex-wrap:wrap;overflow-x:visible}
+ .tabs button{flex:1 1 96px;width:auto;height:46px;min-height:46px;padding:6px 8px;font-size:13px;white-space:normal;line-height:1.15}
+}
+details#slatectl>summary{cursor:pointer;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+ color:#ff8a8a;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details#slatectl>summary::-webkit-details-marker{display:none}
+details#slatectl>summary::after{content:"\25B8 tap to open";color:var(--dim);font-size:12px;letter-spacing:.5px;text-transform:none}
+details#slatectl[open]>summary::after{content:"\25BE tap to close"}
+@media(max-width:900px){
+ #transbar .sidecue{display:none}
+ body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+ #studioclock .sc-time{font-size:34px}
+ #menubar{gap:6px 10px}
+}
 </style></head><body>
 
 <div id="menubar">
@@ -266,8 +292,8 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
     </div>
 
     <div class="tabpage on" id="tab-scenes">
-      <div id="slatectl" style="border:2px solid var(--red);border-radius:12px;padding:16px;margin-bottom:18px">
-        <h3 style="margin-top:0;color:#ff8a8a">Emergency Slate — Editor</h3>
+      <details id="slatectl" style="border:2px solid var(--red);border-radius:12px;padding:10px 16px;margin-bottom:14px">
+        <summary>Emergency Slate — Editor</summary>
         <p class="note">Full-screen slate, overrides rotation. Edit anything below, preview it,
           then TAKE SLATE. While it is on air, UPDATE LIVE changes the screen instantly.
           A real NWS warning and a live Congress floor still outrank it.</p>
@@ -318,8 +344,8 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
           <button onclick="slateClear()">Clear editor</button>
         </div>
         <p class="note" id="slatestate" style="margin-top:10px"></p>
-      </div>
-      <p class="note">Click = Preview. Double-click = straight to air.</p>
+      </details>
+      <p class="note">Click = select, then TAKE. Double-click = straight to air.</p>
       <div id="scenelist" style="margin-top:14px"></div>
       <h3>Inputs</h3>
       <label class="chk"><input type="checkbox" id="thumbtoggle" onchange="setThumbs(this.checked)"> Live thumbnails (off = static tiles, saves memory)</label>
@@ -327,7 +353,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
     </div>
 
     <div class="tabpage" id="tab-videos">
-      <p class="note">Click = Preview, then TAKE to air.</p>
+      <p class="note">Click Select, then TAKE to air.</p>
       <label class="chk"><input type="checkbox" id="loop"> Loop video until I resume rotation</label>
       <div id="videos">Loading list&hellip;</div>
       <h3>Upload</h3>
@@ -526,7 +552,7 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
         </p>
       </div>
       <h3>Help</h3>
-      <p class="note">Preview shows the exact scene/video full-frame. Live is a monitor of the broadcast page &mdash; it lags OBS by the publish/poll delay, it is not the encoder. REC: not recording here, OBS records. Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops.</p>
+      <p class="note">Select a scene/video, then TAKE &mdash; OBS is the truth for what is on air. REC: not recording here, OBS records. Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops.</p>
     </div>
   </div>
 </main>
@@ -686,14 +712,14 @@ async function writeControl(mut,label){
     this command instantly before we get here. GitHub/control.json
     is OPTIONAL persistence — no token or a failed write NEVER
     blocks or errors a live command. */
- if(!token()){status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString()+' — landing on air in about 1-2 seconds. (No token needed.)');
+ if(!token()){status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT — landing on air in about 1-2 seconds. (No token needed.)');
   return true;}
  status('Sent via relay: '+label+' — saving copy to GitHub...');
  try{const cur=await readControl();const d=cur.data||{};mut(d);d.version=1;
   const body={message:'Coast Beacon control: '+label,content:b64(JSON.stringify(d))};
   if(cur.sha)body.sha=cur.sha;
   await gh('control.json',{method:'PUT',body:JSON.stringify(body)});
-  status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString()+' — on air in about 1-2 seconds. Copy saved.');
+  status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT — on air in about 1-2 seconds. Copy saved.');
   return true;}
  catch(e){status('Sent via relay: '+label+' — on air in about 1-2 seconds. (Optional GitHub save failed; live control unaffected.)');
   return true;}}
