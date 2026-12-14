@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T20:16:51.241454+00:00",
+ "updated": "2026-12-14T20:47:01.998969+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Teenagers indicted on murder charges after death of homeless man",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T20:17:11+00:00",
+   "summary": "A New York district attorney\u2019s office announced the indictment of five teenagers on charges related to the death of a man in May.",
+   "url": "https://www.wlox.com/2026/12/14/teenagers-indicted-murder-charges-after-death-homeless-man/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds",
    "source": "WXXV",
@@ -370,12 +380,22 @@
    "marked": false
   },
   {
-   "title": "Mississippi redistricting shifts dozens of North Mississippi precincts into new House and Senate districts",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T14:34:13+00:00",
-   "summary": "Mississippi lawmakers have approved new state House and Senate district maps that will move dozens of precincts across North Mississippi into different districts ahead of the 2027 elections.",
-   "url": "https://www.wlox.com/2026/12/14/mississippi-redistricting-shifts-dozens-north-mississippi-precincts-into-new-house-senate-districts/",
+   "title": "Europeans challenge Putin on Ukraine invasion during G20 summit",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T20:43:59+00:00",
+   "summary": "President Trump didn't challenge Russian President Vladimir Putin's claims about his Ukraine invasion, but European leaders did.",
+   "url": "https://www.cbsnews.com/news/trump-g20-european-leaders-russia-putin-ukraine-invasion-g20/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Principal 401(k) users can access accounts again after disruption",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T20:40:38+00:00",
+   "summary": "Principal Financial's CEO said the company is restoring its systems after shutting them down earlier this month due to \"suspicious activity.\"",
+   "url": "https://www.cbsnews.com/news/principal-financial-group-account-access-restored-ceo/",
    "breaking": false,
    "marked": false
   },
@@ -416,26 +436,6 @@
    "published": "2026-12-14T19:19:28+00:00",
    "summary": "Russia has declared a ceasefire in its war with Ukraine for the Christmas and New Year holidays. CBS News' Aidan Stretch has more.",
    "url": "https://www.cbsnews.com/video/russia-confirms-3-holiday-ceasefires-in-ukraine/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-14T19:04:49+00:00",
-   "summary": "Chief Raoni Metuktire became a global symbol of the fight to protect the Amazon and Indigenous rights over decades of advocacy.",
-   "url": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Entire police force resigns after bodycam shows woman's arrest",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T18:56:00+00:00",
-   "summary": "Disturbing body camera footage of a traffic stop in Oklahoma led a rural town's police force to resign after the video showed an officer pepper-spraying and tasering a 70-year-old woman.",
-   "url": "https://www.cbsnews.com/news/body-cam-footage-traffic-stop-ends-oklahoma-town-police-force-resigning/",
    "breaking": false,
    "marked": false
   }
