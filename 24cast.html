@@ -1122,7 +1122,6 @@
   .newsbar{width:0;height:10px;background:linear-gradient(90deg,#e11d2e,#f5b921);transition:width .8s ease .15s}
   .newsintro.on .newsbar,.newsoutro.on .newsbar{width:520px}
   .newssub2{font-size:30px;font-weight:600;color:#cfe2f7;margin-top:16px}
-  .newsbug{position:absolute;top:26px;right:34px;z-index:5;background:#e11d2e;color:#fff;font-size:22px;font-weight:900;letter-spacing:3px;padding:9px 16px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
   .newsseg .pdshade{left:34px;right:auto;bottom:34px;max-width:980px;padding:20px 30px 18px 26px;background:linear-gradient(90deg,rgba(4,18,38,.94),rgba(4,18,38,.78));border-left:12px solid #e11d2e;border-bottom:5px solid #f5b921;border-radius:0 10px 10px 0;transform:translateX(-60px);opacity:0;transition:all .55s ease .1s}
   .newsseg.newson .pdshade{transform:none;opacity:1}
   .newsseg .pdtitle{font-size:42px;text-transform:uppercase}
@@ -10984,12 +10983,11 @@ function pdNews(k,c,pass){
   const mk=(cls,kick,big,sub)=>{const d=document.createElement('div');d.className=cls;d.innerHTML='<div class="newskick">'+kick+'</div><div class="newsbig">'+big+'</div><div class="newsbar"></div><div class="newssub2">'+sub+'</div>';sc.appendChild(d);return d;};
   const intro=mk('newsintro','COAST BEACON NEWS',seg,c.t+' &bull; GulfX TV');
   const outro=mk('newsoutro','COAST BEACON NEWS',seg,'More Coast coverage coming up &bull; GulfX TV');
-  const bug=document.createElement('div');bug.className='newsbug';bug.textContent='COAST BEACON NEWS';sc.appendChild(bug);
   requestAnimationFrame(()=>intro.classList.add('on'));
   setTimeout(()=>{intro.classList.remove('on');sc.classList.add('newson');},2600);
   const showOutro=()=>{outro.classList.add('on');sc.classList.remove('newson');};
   /* outro only at the end of the LAST clip in the pass — intermediate
-     clips in the 2-3 clip chain keep the lower third + bug (Luke, Dec 14) */
+     clips in the 2-3 clip chain keep the lower third (Luke, Dec 14) */
   v.ontimeupdate=()=>{ if(pass && pass.pos<pass.total-1) return;
     if(v.duration && v.duration-v.currentTime<2.6) showOutro(); };
   return showOutro;
