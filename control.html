@@ -1312,6 +1312,7 @@ const SLATE_SEV={technical:['#12325e','#071426','#f5b921'],info:['#12325e','#071
   warning:['#6e3d05','#1d1003','#ff9f1a'],emergency:['#7a1408','#220503','#ff4d42']};
 function slatePreview(){
   const d=slateCollect(), c=SLATE_SEV[d.severity]||SLATE_SEV.technical;
+  if(d.headline||d.sub||d.message||d.lines.length||d.contact) slateDirty=true;
   const pv=$('slateprev'); if(!pv) return;
   pv.style.background='radial-gradient(120% 90% at 50% 0%,'+c[0]+' 0%,'+c[1]+' 100%)';
   $('slateprev-head').textContent=d.headline||"We'll Be Right Back";
@@ -1328,9 +1329,18 @@ function slatePreview(){
   ct.style.display=d.contact?'block':'none';
   ct.style.color=c[2]; ct.style.borderColor=c[2];
 }
+let slateDirty=false, slateLastPreset='';
 function slateLoadPreset(i){
   if(i==='') return;
-  const p=slatePresets()[+i]; if(p) slateFill(p);
+  const p=slatePresets()[+i];
+  if(!p){ $('slatestate').textContent='That preset could not be loaded.'; return; }
+  slateDirty=true; slateLastPreset=String(i);
+  slateFill(p);
+  /* reset the dropdown so picking the SAME preset again re-fires
+     onchange (a select only fires on value change) */
+  $('slatepreset').value='';
+  $('slatestate').textContent='Preset loaded: '+(p.name||'preset')+
+    ' — edit anything, then TAKE SLATE to put it on air.';
 }
 function slateSavePreset(){
   const d=slateCollect();
@@ -1343,7 +1353,7 @@ function slateSavePreset(){
   $('slatestate').textContent='Preset "'+name+'" saved on this device.';
 }
 function slateDeletePreset(){
-  const i=+$('slatepreset').value;
+  const i=+($('slatepreset').value||slateLastPreset);
   if(i<SLATE_BUILTIN.length){$('slatestate').textContent='Built-in presets stay — pick one of yours to delete.';return;}
   let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
   const gone=mine.splice(i-SLATE_BUILTIN.length,1)[0];
@@ -1351,7 +1361,7 @@ function slateDeletePreset(){
   slatePresetRefresh('');
   $('slatestate').textContent=gone?('Preset "'+gone.name+'" deleted.'):'Nothing deleted.';
 }
-function slateClear(){ slateFill({}); $('slatepreset').value='';
+function slateClear(){ slateDirty=true; slateFill({}); $('slatepreset').value='';
   $('slatestate').textContent='Editor cleared — slate on air is unchanged until you TAKE / UPDATE.'; }
 async function slateTake(){
   const d=slateCollect();
@@ -1362,7 +1372,11 @@ async function slateTake(){
     w.command=Object.assign({type:'slate',on:true},d,
       {id:Date.now(),at:Math.floor(Date.now()/1000)});
   },'slate take');
-  $('slatestate').textContent=ok?'Slate is ON with your text — sent via relay. UPDATE LIVE edits it on screen.':'Slate take failed.';
+  $('slatestate').textContent=!ok
+    ?'Slate NOT sent — control room is locked (Viewer role) or the write failed. Unlock with the Role button, then TAKE again.'
+    :('Slate sent via relay: "'+(d.headline||"We'll Be Right Back")+
+      '" — on air in about 1-2s. UPDATE LIVE edits it on screen.'+
+      (window.__relayControl?'':' WARNING: relay script did not load — hard-refresh this page.'));
 }
 async function slateRelease(){
   const d=slateCollect();
@@ -1372,14 +1386,15 @@ async function slateRelease(){
     w.state.updated=Date.now();
     w.command={type:'slate',on:false,id:Date.now(),at:Math.floor(Date.now()/1000)};
   },'slate release');
-  $('slatestate').textContent=ok?'Slate released — rotation resumes.':'Slate release failed.';
+  $('slatestate').textContent=ok?'Slate released — rotation resumes.'
+    :'Slate release NOT sent — locked (Viewer) or write failed. Unlock, then RELEASE again.';
 }
 /* reflect the slate state already in control.json on load */
 slatePresetRefresh(''); slatePreview();
 (async()=>{ try{
   const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
   const s=j&&j.state&&j.state.slate;
-  if(s){ slateFill(s);
+  if(s&&!slateDirty){ slateFill(s);
     $('slatestate').textContent=s.on?'Slate is currently ON — editor loaded with what is on screen.':'Slate is off.'; }
 }catch(e){} })();
 const SCHED_ACTIONS=[
@@ -1565,7 +1580,7 @@ studioClockTick(); setInterval(studioClockTick,1000);
 
 </script>
 <!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
-<script src="relay-control.js?v=20261213-signed1"></script>
+<script src="relay-control.js?v=20261213-slate2"></script>
 <script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
 <script defer src="control-proof.js"></script>
 <script defer src="control-shoutout.js"></script>

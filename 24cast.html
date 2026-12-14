@@ -4432,7 +4432,11 @@ setInterval(pnTry,2000); /* queued jump lands as soon as a lock/warning clears *
    keeps working untouched. Missing/stale control.json = normal
    rotation, no overlays forced. ===== */
 let ctlHold=false, ctlHoldSec=0, ctlVidHoldMs=30000, ctlStateAt=0, ctlCmdSeen=0, ctlPending=null, ctlWxAt=0, ctlCueAt=0, ctlCueAudio=null;
-try{ ctlCmdSeen=parseInt(localStorage.getItem('cc24_ctl_cmd')||'0',10)||0; }catch(e){}
+try{ ctlCmdSeen=parseInt(localStorage.getItem('cc24_ctl_cmd')||'0',10)||0;
+  /* Dec 13: a future-dated seen id (clock skew / other device) would
+     dedupe every later TAKE forever — heal it at boot */
+  if(ctlCmdSeen>Date.now()+60000){ ctlCmdSeen=0;
+    localStorage.setItem('cc24_ctl_cmd','0'); } }catch(e){}
 const CTL_SPONSORS={greenowl:['sponsor-greenowl.jpg','GREEN OWL SERVICES PEST CONTROL'],
  sound228:['sponsor-sound228.jpg','THE SOUND 228'],burgerbar:['sponsor-burgerbar.jpg','THE BURGER BAR'],
  shirtshack:['sponsor-shirtshack.jpg','SHIRT SHACK'],gulfx:[null,'GULFX TV']};
@@ -4600,6 +4604,12 @@ function slateApply(st){
   const was=slateOn;
   slateOn=!!s.on;
   if(!slateOn&&was) holdUntil=0; /* released: rotation resumes next tick */
+  /* Dec 13 slate fix: state is persistent truth — if slate is ON,
+     show it from state alone (relay statePatch / control.json poll),
+     not only from the instant command. Covers a deduped/rejected
+     cmd, a stale OBS cache, or UPDATE LIVE text arriving by patch.
+     slateTick still yields to Congress lock + warning alternation. */
+  if(slateOn) try{ slateTick(false); }catch(e){}
 }
 function slateCommand(cmd){
   const merged=Object.assign({},slateData,cmd);
@@ -13306,7 +13316,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261213-signed1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261213-slate2"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

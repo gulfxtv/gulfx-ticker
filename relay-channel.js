@@ -531,6 +531,10 @@ return hex;}
     }
     function applyCmd(cmd) {
       var seen = Number(g('ctlCmdSeen')) || 0;
+      if (seen > now() + 60000) { /* poisoned dedupe self-heal */
+        seen = 0; setG('ctlCmdSeen', 0);
+        try { global.localStorage.setItem('cc24_ctl_cmd', '0'); } catch (e) {}
+      }
       if (cmd.id <= seen) { stats.deduped++; return 'deduped'; }
       /* mark seen BEFORE applying, exactly like ctlPoll, so the later
          control.json poll of the same command is a no-op */
