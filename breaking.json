@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T12:16:30.069592+00:00",
+ "updated": "2026-12-14T12:47:13.710476+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 8 in 6h window"
+   "note": "30 items in feed, 9 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-14T12:42:40+00:00",
+   "summary": "Three years after Hamas launched attacks from Gaza, Israel's new prime minister Gadi Eisenkot has launched a long-delayed independent investigation into the country's intelligence failures",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
+   "breaking": true,
+   "marked": true
+  },
   {
    "title": "At least 62 killed in strong earthquake in China",
    "source": "CBS News",
@@ -47,6 +57,16 @@
    "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
    "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "\u2018All we can do is just pray\u2019: Woman, 2 young children seriously hurt when SUV crashes into home",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T12:10:09+00:00",
+   "summary": "A woman and two children were seriously injured when an SUV crashed into their Mableton, Georgia, home. The driver was also seriously hurt.",
+   "url": "https://www.wlox.com/2026/12/14/all-we-can-do-is-just-pray-woman-2-young-children-seriously-hurt-when-suv-crashes-into-home/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -110,6 +130,36 @@
    "marked": false
   },
   {
+   "title": "U.K. accuses Russia of energy sector cyberattack",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T12:44:34+00:00",
+   "summary": "The cyberattack, which occurred in June, was the first Russian \"state-inspired attack\" on U.K. infrastructure, according to Andy Burnham, who has vowed to \"call out\" Vladimir Putin at the G20.",
+   "url": "https://www.cbsnews.com/news/russia-uk-britain-energy-cyberattack-hack/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What to know as G20 summit kicks off at Trump's Doral resort",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T12:38:15+00:00",
+   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
+   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Man who remotely orchestrated robberies sentenced to death",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T12:29:57+00:00",
+   "summary": "It was the first time the death sentence had been imposed for robberies resulting in one death, rather than multiple fatalities, NHK reported.",
+   "url": "https://www.cbsnews.com/news/crime-boss-robberies-sentenced-to-death-japan/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Read full episode transcripts of \"Face the Nation with Margaret Brennan\" from 2026",
    "source": "CBS News",
    "scope": "national",
@@ -136,16 +186,6 @@
    "published": "2026-12-14T11:59:42+00:00",
    "summary": "Israeli Foreign Minister Yair Lapid said \"human tragedy\" in Gaza contributes nothing to Israel's security.",
    "url": "https://www.cbsnews.com/news/israel-yair-lapid-palestinians-gaza-new-government/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Man who remotely orchestrated robberies sentenced to death",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T11:54:36+00:00",
-   "summary": "It was the first time the death sentence had been imposed for robberies resulting in one death, rather than multiple fatalities, NHK reported.",
-   "url": "https://www.cbsnews.com/news/crime-boss-robberies-sentenced-to-death-japan/",
    "breaking": false,
    "marked": false
   },
@@ -190,32 +230,12 @@
    "marked": false
   },
   {
-   "title": "Russia likely behind energy hack, British prime minister says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T08:27:23+00:00",
-   "summary": "The cyberattack, which occurred in June, was the first Russian \"state-inspired attack on U.K. infrastructure, according to Andy Burnham.",
-   "url": "https://www.cbsnews.com/news/russia-uk-britain-energy-cyberattack-hack/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Canadian pilot who dropped leaflets over Cuba arrested in South Florida",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T08:18:57+00:00",
    "summary": "Steven Mylrea flew a small plane over the Cuban capital on Dec. 4\u200b, dropping leaflets calling for free elections and free speech on the island.",
    "url": "https://www.cbsnews.com/miami/news/canadian-pilot-leaflets-cuba-arrested-south-florida-dec-13-26/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Earthquake in China kills at least 62 as rescuers search in freezing temperatures",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-14T06:46:24+00:00",
-   "summary": "A strong earthquake struck northwestern China early Monday, killing at least 62 people, according to state media. Rescuers searched for people trapped in the rubble in freezing temperatures.",
-   "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china",
    "breaking": false,
    "marked": false
   }
