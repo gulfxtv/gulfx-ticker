@@ -22,7 +22,23 @@ button:hover,button.on{background:#dcb96f;color:#10263c;font-weight:700}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .maplibregl-popup-content{background:#16324e;color:#eaf2fa;border:1px solid #dcb96f;border-radius:10px;max-width:300px}
 .maplibregl-popup-content img{width:100%;border-radius:6px}
-@media(max-width:700px){#panel{width:calc(100% - 24px);max-height:42%}}
+#sheetbar,#sheetshow{display:none}
+@media(max-width:700px){
+ header{padding:8px 10px;gap:8px}header h1{font-size:17px;white-space:nowrap}header .hint{display:none}#stamp{font-size:11px}
+ #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56dvh;border-radius:16px 16px 0 0;border-bottom:0;padding:0;display:flex;flex-direction:column;transition:transform .35s ease;z-index:7}
+ #panel.sheet-hidden{transform:translateY(105%)}
+ #sheetbar{display:flex;align-items:center;gap:10px;flex:none;padding:8px 12px 6px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+ #sheetbar .grab{width:44px;height:5px;border-radius:99px;background:#7fa3c4;margin:0 auto}
+ #sheetbar .stitle{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#dcb96f}
+ #sheethide{margin-left:auto;padding:5px 12px;font-size:12px}
+ #panelbody{overflow:auto;padding:2px 12px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+ #sheetshow{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 18px;border-radius:99px;font-weight:800;background:#dcb96f;color:#10263c;border:0;box-shadow:0 6px 20px #0008}
+ body.sheetoff #sheetshow{display:block}
+ #legend{display:none}
+ #campanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;z-index:8}
+ #campanel video,#campanel img{aspect-ratio:16/9}
+ .maplibregl-ctrl-bottom-left{display:none}
+}
 body.broadcast #panel,body.broadcast header .hint{display:none}
 #campanel{position:absolute;z-index:6;right:12px;top:64px;width:min(480px,calc(100% - 24px));background:#16324ef2;border:1px solid #dcb96f;border-radius:12px;padding:10px;display:none}
 #campanel.open{display:block}
@@ -43,7 +59,7 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <div id="map"></div>
 <header><h1>COAST TRAFFIC <b>3D</b></h1><div><div id="stamp">Loading MDOT…</div>
 <div class="hint" style="font-size:12px;color:#c9ddef">Left-drag to pan · right-drag to rotate/tilt · scroll to zoom · click a camera for live video</div></div></header>
-<div id="panel">
+<div id="panel"><div id="sheetbar"><span class="stitle">Map info</span><span class="grab"></span><button id="sheethide" type="button">Hide ▾</button></div><div id="panelbody">
 <h2>🧭 Road Trip Planner</h2>
 <input id="trip-from" value="Gulfport, MS" placeholder="From">
 <input id="trip-to" value="New Orleans, LA" placeholder="To">
@@ -65,7 +81,8 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
 <p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Flights: live ADS-B via adsb.lol (ODbL), refreshed ~4 min, planes dead-reckoned between fixes; label = flight, speed, altitude; trail = last ~3 min; click a plane for full info. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
-</div>
+</div></div>
+<button id="sheetshow" type="button">☰ Map info</button>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
 <div class="row" id="camviews"></div>
@@ -717,4 +734,21 @@ async function tPlan(){t$('trip-routes').innerHTML='<div class="route">Routing�
    if(gd.elements&&gd.elements.length)t$('trip-status').innerHTML+='<br>'+gd.elements.length+' gas stations pinned (OpenStreetMap).';}catch(e){}
  }catch(e){t$('trip-routes').innerHTML='<div class="route"><b style="color:#f2a09a">'+e.message+'</b></div>';}}
 t$('trip-go').onclick=tPlan;
-</script></body></html>
+</script>
+<script>
+// Mobile bottom sheet: info panel docks to bottom, hide/show + swipe down (Luke Dec 14)
+(function(){
+ var panel=document.getElementById('panel'),bar=document.getElementById('sheetbar');
+ function hide(){panel.classList.add('sheet-hidden');document.body.classList.add('sheetoff');panel.style.transform='';}
+ function show(){panel.classList.remove('sheet-hidden');document.body.classList.remove('sheetoff');panel.style.transform='';}
+ document.getElementById('sheethide').addEventListener('click',function(e){e.stopPropagation();hide();});
+ document.getElementById('sheetshow').addEventListener('click',show);
+ var y0=null,dy=0;
+ bar.addEventListener('pointerdown',function(e){if(e.target.id==='sheethide')return;y0=e.clientY;dy=0;panel.style.transition='none';bar.setPointerCapture(e.pointerId);});
+ bar.addEventListener('pointermove',function(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);panel.style.transform='translateY('+dy+'px)';});
+ function end(){if(y0===null)return;panel.style.transition='';if(dy>70)hide();else panel.style.transform='';y0=null;dy=0;}
+ bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+})();
+</script>
+</body>
+</html>
