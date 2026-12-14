@@ -32,11 +32,26 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 .live{display:inline-block;background:#c0392b;color:#fff;font-weight:700;font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px}
 .snap{display:inline-block;background:#e3b959;color:#081c30;font-weight:700;font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px}
 #camviews{margin-top:6px}
+#panel input{width:100%;padding:8px;border-radius:8px;border:1px solid #2c5682;background:#102f4f;color:#f2f8ff;font-size:14px;margin:2px 0}
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.tgrid label{font-size:10px;color:#e3b959;text-transform:uppercase}
+#trip-go{width:100%;background:#e3b959;color:#081c30;font-weight:800;padding:10px;font-size:14px;margin-top:8px}
+.route{border:1px solid #2c5682;border-radius:10px;padding:9px;margin:7px 0;cursor:pointer;background:#102f4f}
+.route.on{border-color:#e3b959;box-shadow:0 0 0 1px #e3b959}.route span{display:block;font-size:12px;color:#c2daf2;margin-top:3px;line-height:1.5}
+.gaspin{background:#e3b959;color:#081c30;font-weight:800;font-size:11px;padding:2px 6px;border-radius:99px;border:2px solid #081c30;white-space:nowrap;cursor:pointer}
 </style></head><body>
 <div id="map"></div>
 <header><h1>COAST TRAFFIC <b>3D</b></h1><div><div id="stamp">Loading MDOT…</div>
 <div class="hint" style="font-size:12px;color:#c2daf2">Left-drag to pan · right-drag to rotate/tilt · scroll to zoom · click a camera for live video</div></div></header>
 <div id="panel">
+<h2>🧭 Road Trip Planner</h2>
+<input id="trip-from" value="Gulfport, MS" placeholder="From">
+<input id="trip-to" value="New Orleans, LA" placeholder="To">
+<div class="tgrid"><div><label>MPG</label><input id="trip-mpg" type="number" value="28"></div>
+<div><label>Gas $/gal</label><input id="trip-price" type="number" value="3.16" step="0.01"></div>
+<div><label>Tank gal</label><input id="trip-tank" type="number" value="14"></div></div>
+<button id="trip-go">Plan my trip</button>
+<div id="trip-status" style="font-size:11px;color:#8fb3d9;margin-top:6px">Gas: AAA Mississippi avg $3.16/gal (Dec 13, 2026), editable. Pins show that average, not live station prices.</div>
+<div id="trip-routes"></div><div id="trip-traffic"></div>
 <h2>Jump to</h2><div class="row" id="cities"></div>
 <h2>Layers</h2><div class="row">
 <button id="t-inc" class="on">⚠ Incidents</button><button id="t-cam" class="on">📷 Cameras</button>
@@ -67,7 +82,7 @@ const PROJECTS=[
 const CITIES=[["Bay St. Louis",30.31,-89.33],["Gulfport",30.37,-89.09],["Biloxi",30.40,-88.89],
  ["Ocean Springs",30.41,-88.83],["Pascagoula",30.37,-88.56],["Waveland",30.29,-89.38],["Diamondhead",30.39,-89.37]];
 const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
- sources:{ofm:{type:"vector",url:"https://tiles.openfreemap.org/planet",maxzoom:14}},layers:[
+ sources:{ofm:{type:"vector",url:"https://tiles.openfreemap.org/planet"}},layers:[
  {id:"bg",type:"background",paint:{"background-color":"#0d2a47"}},
  {id:"water",type:"fill",source:"ofm","source-layer":"water",paint:{"fill-color":"#15537f"}},
  {id:"landcover",type:"fill",source:"ofm","source-layer":"landcover",paint:{"fill-color":"#1c4468","fill-opacity":.8}},
@@ -133,7 +148,7 @@ const STYLE={version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{
   "text-font":["Noto Sans Bold"]},
   paint:{"text-color":"#f2f8ff","text-halo-color":"#06182c","text-halo-width":2.2}}]};
 const HOME={center:[-88.95,30.42],zoom:9.4,pitch:55,bearing:-12};
-const map=new maplibregl.Map({container:"map",style:STYLE,...HOME,maxPitch:75,maxZoom:18,minZoom:7,fadeDuration:0,maxTileCacheSize:512,refreshExpiredTiles:false,
+const map=new maplibregl.Map({container:"map",style:STYLE,...HOME,maxPitch:75,maxZoom:18,minZoom:7,
  dragPan:true,dragRotate:true,scrollZoom:true,doubleClickZoom:true,
  touchZoomRotate:true,touchPitch:true,keyboard:true});
 // Luke Dec 14: right-drag must rotate/tilt, never pop the browser menu
@@ -325,4 +340,47 @@ for(const ev of["dragstart","drag","dragend","rotatestart","rotate","rotateend",
  const now=performance.now(),dt=Math.min(now-(spin.t||now),100);spin.t=now;
  if(rotating&&!tourTimer&&!pointerDown&&Date.now()-lastTouch>15000&&!map.isMoving())
   map.setBearing(map.getBearing()+dt*0.0006);})();
+
+// --- Road Trip Planner (Luke Dec 14): OSRM alternates + MDOT alerts + gas/fuel ---
+const t$=id=>document.getElementById(id);let tripRoutes=[],tripSel=0,tripGasMarkers=[];
+async function tGeo(q){const d=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
+ if(!d.length)throw new Error('Not found: '+q);return[+d[0].lon,+d[0].lat];}
+function tDist(a,b){const R=3959,dLa=(b[1]-a[1])*Math.PI/180,dLo=(b[0]-a[0])*Math.PI/180;
+ const h=Math.sin(dLa/2)**2+Math.cos(a[1]*Math.PI/180)*Math.cos(b[1]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function tNear(coords){return (typeof alerts!=='undefined'?alerts:[]).filter(a=>a.lat&&coords.some((c,i)=>i%8===0&&tDist(c,[a.lon,a.lat])<3));}
+function tDraw(){tripRoutes.forEach((rt,i)=>{const id='triproute'+i;
+  if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);
+  map.addSource(id,{type:'geojson',data:{type:'Feature',geometry:rt.geometry}});
+  map.addLayer({id,type:'line',source:id,paint:{'line-color':i===tripSel?'#e3b959':'#5b8fc4','line-width':i===tripSel?6:4,'line-opacity':i===tripSel?1:.75}});});
+ const c=tripRoutes[tripSel].geometry.coordinates,b=new maplibregl.LngLatBounds(c[0],c[0]);c.forEach(p=>b.extend(p));
+ map.fitBounds(b,{padding:60,pitch:35});}
+function tTraffic(){const near=tNear(tripRoutes[tripSel].geometry.coordinates);
+ t$('trip-traffic').innerHTML='<h2>Live traffic on this route (MDOT)</h2>'+(near.length?near.map(a=>
+  `<div class="route"><b style="color:${a.impact==='Closed'?'#ff8a8a':'#ffd166'}">${a.impact}: ${a.title}</b><span>${a.lanes}<br>${a.detail||''}<br>Until ${a.end||''}</span></div>`).join('')
+  :'<div class="route"><span style="color:#8ce99a">✓ Clear — no MDOT alerts within 3 miles of this route.</span></div>');}
+async function tPlan(){t$('trip-routes').innerHTML='<div class="route">Routing…</div>';t$('trip-traffic').innerHTML='';
+ try{const[a,b]=await Promise.all([tGeo(t$('trip-from').value),tGeo(t$('trip-to').value)]);
+  const d=await(await fetch(`https://router.project-osrm.org/route/v1/driving/${a};${b}?alternatives=3&overview=full&geometries=geojson&steps=true`)).json();
+  if(d.code!=='Ok')throw new Error('No route found');tripRoutes=d.routes;tripSel=0;
+  const mpg=+t$('trip-mpg').value||28,price=+t$('trip-price').value||3.16,tank=+t$('trip-tank').value||14;
+  t$('trip-routes').innerHTML=tripRoutes.map((rt,i)=>{const mi=rt.distance/1609.34,hrs=rt.duration/3600,gal=mi/mpg,cost=gal*price;
+   const near=tNear(rt.geometry.coordinates),closed=near.filter(x=>x.impact==='Closed').length;
+   const roads=[...new Set(rt.legs[0].steps.map(s=>s.name).filter(Boolean))].slice(0,4).join(' → ');
+   return `<div class="route ${i===0?'on':''}" data-i="${i}"><b>${i===0?'★ Fastest':'Alternate '+i} — ${mi.toFixed(0)} mi · ${Math.floor(hrs)}h ${Math.round(hrs%1*60)}m</b>
+   <span>${roads}</span><span>⛽ ${gal.toFixed(1)} gal · <b style="color:#e3b959">$${cost.toFixed(2)} one way</b> · $${(cost*2).toFixed(2)} round trip · ${Math.max(0,Math.ceil(gal/tank)-1)} fuel stop(s)</span>
+   <span style="color:${closed?'#ff8a8a':near.length?'#ffd166':'#8ce99a'}">${closed?'⛔ '+closed+' CLOSED near route':near.length?'⚠ '+near.length+' MDOT alert(s) near route':'✓ No MDOT alerts near route'}</span></div>`;}).join('')
+   +'<div style="font-size:11px;color:#8fb3d9">Drive time free-flow (OSRM); MDOT alerts live. Tap route to compare.</div>';
+  document.querySelectorAll('#trip-routes .route').forEach(el=>el.onclick=()=>{tripSel=+el.dataset.i;
+   document.querySelectorAll('#trip-routes .route').forEach(x=>x.classList.toggle('on',+x.dataset.i===tripSel));tDraw();tTraffic();});
+  tDraw();tTraffic();
+  tripGasMarkers.forEach(m=>m.remove());tripGasMarkers=[];
+  const coords=tripRoutes[0].geometry.coordinates,pts=[coords[0],coords[Math.floor(coords.length/2)],coords[coords.length-1]];
+  const q='[out:json][timeout:20];('+pts.map(p=>`node["amenity"="fuel"](around:6000,${p[1]},${p[0]});`).join('')+');out body 40;';
+  try{const gd=await(await fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)})).json();
+   (gd.elements||[]).slice(0,30).forEach(s2=>{const el=document.createElement('div');el.className='gaspin';el.textContent='⛽ $'+price.toFixed(2);
+    tripGasMarkers.push(new maplibregl.Marker({element:el}).setLngLat([s2.lon,s2.lat])
+    .setPopup(new maplibregl.Popup().setHTML('<b>'+((s2.tags&&(s2.tags.name||s2.tags.brand))||'Gas station')+'</b><br>Area average $'+price.toFixed(2)+'/gal (AAA MS avg) — not live pump price.')).addTo(map));});
+   if(gd.elements&&gd.elements.length)t$('trip-status').innerHTML+='<br>'+gd.elements.length+' gas stations pinned (OpenStreetMap).';}catch(e){}
+ }catch(e){t$('trip-routes').innerHTML='<div class="route"><b style="color:#ff8a8a">'+e.message+'</b></div>';}}
+t$('trip-go').onclick=tPlan;
 </script></body></html>
