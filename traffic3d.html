@@ -179,7 +179,7 @@ function popup(lngLat,html){new maplibregl.Popup({offset:14}).setLngLat(lngLat).
 map.on("load",async()=>{
  map.addSource("sat",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Esri World Imagery (Maxar)"});
  map.addLayer({id:"satellite",type:"raster",source:"sat",layout:{visibility:"none"},paint:{"raster-opacity":.96,"raster-fade-duration":200}},"roads-casing");
- map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:256,attribution:"RainViewer / NEXRAD"});
+ map.addSource("radar",{type:"raster",tiles:["https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png"],tileSize:256,maxzoom:7,attribution:"RainViewer / NEXRAD"});
  map.addLayer({id:"radar",type:"raster",source:"radar",layout:{visibility:"none"},paint:{"raster-opacity":.62,"raster-fade-duration":200}},"road-names");
  loadRadar(); setInterval(loadRadar,5*60*1000);
  map.addSource("saved",{type:"geojson",data:savedFC()});
