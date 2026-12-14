@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T07:25:44-06:00",
- "dataAsOf": "2026-12-14T12:00:49.584Z",
+ "generated": "2026-12-14T13:27:17-06:00",
+ "dataAsOf": "2026-12-14T19:15:16.704Z",
  "source": "Launch facts: Launch Library 2 by The Space Devs, via the SpaceNexus open feed \u2014 Data: SpaceNexus (spacenexus.us), CC BY 4.0 \u2022 Stennis: NASA",
  "visibilityNote": "Coast-region means a Florida or Starbase, TX pad \u2014 closest to the Coast. Actual visibility from Gulfport depends on trajectory, time and weather and is not claimed.",
  "launches": [
@@ -131,6 +131,24 @@
    "windowEndISO": "2026-12-19T20:35:00.000Z"
   },
   {
+   "rocket": "Starship V3",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "provider": "SpaceX",
+   "pad": "SpaceX Starbase, TX, USA",
+   "country": "USA",
+   "status": "To be confirmed",
+   "precision": "minute",
+   "coastRegion": true,
+   "dateChanges": 0,
+   "page": "https://spacenexus.us/launch/cmx7zuwsl2aenoje7ww3b1eny",
+   "netISO": "2026-12-20T21:00:00+00:00",
+   "date": "Sun Dec 20",
+   "time": "3:00 PM CT",
+   "timeApprox": false,
+   "windowStartISO": "2026-12-20T21:00:00.000Z",
+   "windowEndISO": "2026-12-20T22:15:00.000Z"
+  },
+  {
    "rocket": "Long March 8A",
    "mission": "SatNet LEO Group",
    "provider": "China Aerospace Science and Technology Corporation",
@@ -165,24 +183,6 @@
    "timeApprox": false,
    "windowStartISO": "2026-12-22T20:16:00.000Z",
    "windowEndISO": "2026-12-23T00:16:00.000Z"
-  },
-  {
-   "rocket": "Vega-C",
-   "mission": "IRIDE 1",
-   "provider": "Avio S.p.A",
-   "pad": "Guiana Space Centre, French Guiana",
-   "country": "GUF",
-   "status": "To be confirmed",
-   "precision": "minute",
-   "coastRegion": false,
-   "dateChanges": 0,
-   "page": "https://spacenexus.us/launch/cmuf4i8o406swqxt1gmn5p2di",
-   "netISO": "2026-12-23T09:44:00+00:00",
-   "date": "Wed Dec 23",
-   "time": "3:44 AM CT",
-   "timeApprox": false,
-   "windowStartISO": "2026-12-23T09:44:00.000Z",
-   "windowEndISO": "2026-12-23T09:44:00.000Z"
   }
  ],
  "nextCoastRegion": {
@@ -221,22 +221,6 @@
    "timeApprox": false
   },
   {
-   "rocket": "Starship V3",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "provider": "SpaceX",
-   "pad": "SpaceX Starbase, TX, USA",
-   "country": "USA",
-   "status": "Date not firm",
-   "precision": "month",
-   "coastRegion": true,
-   "dateChanges": 0,
-   "page": "https://spacenexus.us/launch/cmx7zuwsl2aenoje7ww3b1eny",
-   "netISO": null,
-   "date": "December 2026 \u2014 date not set",
-   "time": null,
-   "timeApprox": false
-  },
-  {
    "rocket": "Falcon 9 Block 5",
    "mission": "USSF-31",
    "provider": "SpaceX",
@@ -249,6 +233,22 @@
    "page": "https://spacenexus.us/launch/cmsp90bxzmpel3x6aazdpdkyr",
    "netISO": null,
    "date": "2026 \u2014 date not set",
+   "time": null,
+   "timeApprox": false
+  },
+  {
+   "rocket": "Falcon 9 Block 5",
+   "mission": "Axiom Space Mission 5",
+   "provider": "SpaceX",
+   "pad": "Cape Canaveral SFS, FL, USA",
+   "country": "USA",
+   "status": "Date not firm",
+   "precision": "month",
+   "coastRegion": true,
+   "dateChanges": 0,
+   "page": "https://spacenexus.us/launch/cmuf4i8qc06tuqxt178esz78g",
+   "netISO": null,
+   "date": "January 2027 \u2014 date not set",
    "time": null,
    "timeApprox": false
   }
