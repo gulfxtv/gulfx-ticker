@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T06:16:22.193411+00:00",
+ "updated": "2026-12-14T06:49:19.834699+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 15 in 6h window"
+   "note": "30 items in feed, 12 in 6h window"
   }
  },
  "items": [
@@ -150,16 +150,6 @@
    "marked": false
   },
   {
-   "title": "Passing showers, gusty winds overnight",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T00:26:00+00:00",
-   "summary": "WLOX First Alert Forecast",
-   "url": "https://www.wlox.com/2024/02/05/clouds-clear-tonight-gorgeous-weather-tuesday/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "14 dead, more than 1,700 injured at explosives factory in Serbia",
    "source": "CBS News",
    "scope": "national",
@@ -266,36 +256,6 @@
    "published": "2026-12-14T01:59:00+00:00",
    "summary": "President Trump will host leaders of several of the world's largest economies at his private club in Doral, Florida, for the G20 summit. Olivia Gazis has more details from West Palm Beach.",
    "url": "https://www.cbsnews.com/video/trump-preparing-host-g20-summit-florida-golf-resort/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Amodei on the promise of AI in medicine",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:27:21+00:00",
-   "summary": "Amodei said AI could make it more cost-effective to study rare diseases, which drug companies tend to neglect because relatively few people benefit from treatment.",
-   "url": "https://www.cbsnews.com/news/anthropics-amodei-on-how-ai-can-help-study-and-potentially-cure-disease-60-minutes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "9 takeaways from Anthropic CEO Dario Amodei's 60 Minutes interview",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:27:16+00:00",
-   "summary": "Anthropic CEO Dario Amodei spoke with 60 Minutes about the risks and benefits of AI, his meeting at the White House and why the industry needs to develop an \"ethos of deep concern about safety.\"",
-   "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Extended Interview: Anthropic CEO Dario Amodei",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:26:51+00:00",
-   "summary": "Dario Amodei, the man behind Anthropic's $1.5 trillion IPO, discusses AI's risks and benefits, its capacity for medical breakthroughs, and the need for guardrails to slow recursive self-improvement.",
-   "url": "https://www.cbsnews.com/video/extended-interview-anthropic-ceo-dario-amodei/",
    "breaking": false,
    "marked": false
   }
