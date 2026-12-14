@@ -4837,6 +4837,8 @@ function flightsEnter(){
   const sc=$('scene-flights'); if(!sc) return;
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
   flActive=true; flPageIdx=0;
+  try{ flAirportIdx=parseInt(localStorage.getItem('cc24_fl_airport')||'0',10)||0;
+       localStorage.setItem('cc24_fl_airport', String(flAirportIdx+1)); }catch(e){}
   paintFlights();
   if(flPageTimer) clearInterval(flPageTimer);
   flPageTimer=setInterval(()=>{ if(flActive && $('scene-flights').classList.contains('on')) flFlip(); }, 6000);
@@ -8371,7 +8373,7 @@ async function fbLoad(){
           fbLine('LIVE PLANES NEAR '+(deck.planes?deck.planes.length:0)),
           fbLine(nextDir('ARR')), fbLine(nextDir('DEP'))];
         grp.push({sub:'STATUS - '+ap.name+' '+ap.iata, rows:srows, gold:[0], theme:'blue'});
-        flightGroups.push({group:grp});
+        flightGroups.push({group:grp,code:ap.iata,name:ap.name});
       });
     }
   }catch(e){}
@@ -8396,7 +8398,7 @@ async function fbLoad(){
     const clock=[fbCenter('COAST BEACON'),fbCenter(g('weekday')),fbCenter(g('month')+' '+g('day')),fbCenter(g('hour')+':'+g('minute')+' '+(g('dayPeriod')||'')),fbCenter('MISSISSIPPI GULF COAST'),fbCenter('ALWAYS ON')];
     pages.unshift({sub:'CLOCK - CENTRAL TIME', rows:clock, gold:[0], theme:'white'}); }
   { const mixed=[]; let fi=0; pages.forEach(pg=>{ mixed.push(pg); if(fi<flightGroups.length) mixed.push(flightGroups[fi++]); }); while(fi<flightGroups.length) mixed.push(flightGroups[fi++]); pages.length=0; pages.push(...mixed); }
-  if(pages.length){ fbPages=pages; fbOk=true; }
+  window.__flGroups=flightGroups; if(pages.length){ fbPages=pages; fbOk=true; }
 }
 function fbEnter(){
   playEnter('scene-flapboard');
@@ -9975,8 +9977,35 @@ function flapifyPlain(el, text, rowIdx, step, pool){
   },45);
   (pool||flFlapTimers).push(iv);
 }
-let flFbTimers=[];
+let flFbTimers=[], flAirportIdx=0;
 function paintFlights(){
+  const groups=window.__flGroups||[];
+  if(groups.length){
+    const ap=groups[((flAirportIdx%groups.length)+groups.length)%groups.length];
+    const page=ap.group[Math.min(flPageIdx,ap.group.length-1)];
+    flFbTimers.forEach(clearTimeout); flFbTimers=[];
+    const sub=$('flfbsub'); if(sub) sub.textContent=page.sub+' - AIRPORT '+(((flAirportIdx%groups.length)+groups.length)%groups.length+1)+' OF '+groups.length;
+    const board=$('flfbboard'); if(!board) return;
+    board.innerHTML=''; board.dataset.theme=page.theme||'amber';
+    const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    page.rows.slice(0,FB_ROWS).forEach((row,r)=>{
+      const rowEl=document.createElement('div'); rowEl.className='fbrow';
+      row.split('').forEach((ch,c)=>{
+        const t=document.createElement('div');
+        t.className='fbtile'+((page.gold||[]).includes(r)&&ch!==' '?' accent':'');
+        t.textContent=' '; rowEl.appendChild(t);
+        if(ch===' ') return;
+        const steps=3+((r*7+c*3)%5);
+        for(let stp=0;stp<=steps;stp++){
+          flFbTimers.push(setTimeout(()=>{ t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
+            t.textContent = stp===steps ? ch : glyphs[(r*13+c*7+stp*11)%glyphs.length]; }, 120+r*160+c*45+stp*150));
+        }
+      });
+      board.appendChild(rowEl);
+    });
+    const ind=$('flpageind'); if(ind) ind.textContent=['ARRIVALS','DEPARTURES','STATUS'][Math.min(flPageIdx,2)]||'';
+    return;
+  }
   const list=FL_LIST; if(!list.length) return;
   const pages=flPages();
   if(flPageIdx>=pages) flPageIdx=0;
@@ -10012,6 +10041,7 @@ function paintFlights(){
   const ind=$('flpageind'); if(ind) ind.textContent=pages>1?'PAGE '+(flPageIdx+1)+' OF '+pages:'';
 }
 function flFlip(){
+  if((window.__flGroups||[]).length){ if(flPageIdx>=2) return; flPageIdx++; paintFlights(); return; }
   const pages=flPages();
   if(pages<=1 || flPageIdx>=pages-1) return; /* never wrap mid-visit: a page-1 repaint at scene end cut the flap off (Luke, Dec 10) */
   flPageIdx++;
