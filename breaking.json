@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T17:46:37.808303+00:00",
+ "updated": "2026-12-14T18:16:47.567198+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,20 +25,40 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 8 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Durant implements curfew following recent shootings",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-14T18:06:45+00:00",
+   "summary": "DURANT, Miss. (WJTV) - The City of Durant announced a curfew is underway after the city experienced multiple shooting incidents recently. According to Durant Mayor John Haynes, the city contacted the Mississippi Department of Public Safety (DPS), which has been conducting increas",
+   "url": "https://www.wjtv.com/news/local-news/durant-implements-curfew-following-recent-shootings/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "63-year-old Vicksburg man dies in house fire",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-14T17:48:31+00:00",
+   "summary": "VICKSBURG, Miss. (WJTV) - A 63-year-old Vicksburg man died during a house fire. The Vicksburg Post reported the fire occurred at a home on Openwood Lane on December 12, 2026. Firefighters responded to the fire just before 10:00 p.m. Vicksburg Fire Chief Trey Martin identified the",
+   "url": "https://www.wjtv.com/news/local-news/63-year-old-vicksburg-man-dies-in-house-fire/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "\u2018No danger to the community\u2019 after flames observed shooting out of Chevron refinery in Pascagoula",
    "source": "WLOX",
@@ -46,6 +66,16 @@
    "published": "2026-12-14T17:37:16+00:00",
    "summary": "You may have noticed a release of chemicals into the air near the Chevron plant Monday morning. Viewers reported seeing a column of flames shooting up from the refinery.",
    "url": "https://www.wlox.com/2026/12/14/no-danger-community-after-flames-observed-shooting-out-chevron-refinery-pascagoula/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Murderer who escaped jail in her daughter's clothes still at large",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T18:03:47+00:00",
+   "summary": "Jessica Lancini, serving a 30-year sentence for killing her ex-husband, made her dramatic getaway from Haren prison in Brussels on December 6.",
+   "url": "https://www.cbsnews.com/news/murderer-escapes-prison-daughters-clothes-police-hunt-partner-belgium/",
    "breaking": true,
    "marked": false
   },
@@ -60,12 +90,92 @@
    "marked": true
   },
   {
+   "title": "Oscar Mayer accepting applications for Wienermobile drivers",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T18:14:22+00:00",
+   "summary": "Oscar Mayer is hiring 12 recent college graduates to drive the Wienermobile. Applications for the yearlong job are open through Jan. 31, 2027.",
+   "url": "https://www.wlox.com/2026/12/14/oscar-mayer-accepting-applications-wienermobile-drivers/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Dangerous chemicals can be found in synthetic hair extensions. What\u2019s the solution?",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T18:12:17+00:00",
+   "summary": "Researchers are finding lead and other hazardous chemicals in synthetic braiding hair and extensions, even as most packages list few, if any ingredients, leaving stylists and clients in the dark. The lack of clear labeling and limited federal oversight has pushed some Black styli",
+   "url": "https://www.wlox.com/2026/12/14/dangerous-chemicals-can-be-found-synthetic-hair-extensions-whats-solution/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Keesler Federal Mississippi Gulf Coast Marathon Weekend wraps up",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-14T18:00:17+00:00",
+   "summary": "HARRISON COUNTY, Miss. (WXXV)- Thousands of runners made their way to the Coast this weekend for the Keesler Federal Mississippi Gulf Coast Marathon. More than 5,000 runners from 48 sates and around the world were expected to take part in this year\u2019s events in Gulfport and Biloxi",
+   "url": "https://www.wxxv25.com/keesler-federal-mississippi-gulf-coast-marathon-weekend-wraps-up/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Democrats choose Philadelphia to host the party\u2019s 2028 national convention",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-14T18:00:09+00:00",
+   "summary": "By JILL COLVIN NEW YORK (AP) \u2014 The Democratic National Committee announced Sunday that it has chosen Philadelphia to host the party\u2019s 2028 Democratic National Convention, opting for a city in a key swing state that last hosted the gathering in 2016. The event, where the party\u2019s n",
+   "url": "https://www.wxxv25.com/democrats-choose-philadelphia-to-host-the-partys-2028-national-convention/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Social Security increase could affect Mississippi SNAP benefits",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-14T17:55:27+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The Mississippi Department of Human Services (MDHS) announced potential changes in Supplemental Nutrition Assistance Program (SNAP) benefits for some clients ahead of a 2027 increase in Social Security and Supplemental Security Income (SSI). MDHS reminded ",
+   "url": "https://www.wjtv.com/news/state/social-security-increase-could-affect-mississippi-snap-benefits/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Daughter says her mother was stabbed 30 times weeks after winning election to town council",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T17:55:11+00:00",
+   "summary": "Liberty, Tennessee, alderman Connie Martin was found dead at her home weeks after winning a town council election. The TBI is investigating.",
+   "url": "https://www.wlox.com/2026/12/14/daughter-says-her-mother-was-stabbed-30-times-weeks-after-winning-election-town-council/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Food benefits may shrink or end in 2027 for some Social Security and SSI recipients, Mississippi officials say",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-14T17:49:25+00:00",
+   "summary": "Some Mississippi households could see their food assistance benefits decrease or end as their Social Security or Supplemental Security Income payments rise, the Mississippi Department of Human Services said Monday. Social Security and Supplemental Security Income benefits for 76 ",
+   "url": "https://mississippitoday.org/2026/12/14/food-benefits-may-shrink-or-end-in-2027-for-some-social-security-and-ssi-recipients-mississippi-officials-say/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Mississippi unemployment site down following cyberattack",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-14T17:42:27+00:00",
    "summary": "JACKSON, Miss. (WJTV) - The Mississippi Department of Employment Security (MDES) announced the agency identified a \"coordinated cyberattack\" that targeted its unemployment insurance system. According to MDES, the attack was part of broader cyber activity affecting unemployment sy",
    "url": "https://www.wjtv.com/news/state/mississippi-unemployment-site-down-following-cyberattack/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Social Security increase could affect SNAP benefits for some Mississippi households",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T17:36:27+00:00",
+   "summary": "Some Mississippi households could see changes to their food assistance benefits as Social Security and Supplemental Security Income payments increase, the Mississippi Department of Human Services said.",
+   "url": "https://www.wlox.com/2026/12/14/social-security-increase-could-affect-snap-benefits-some-mississippi-households/",
    "breaking": false,
    "marked": false
   },
@@ -250,32 +360,22 @@
    "marked": false
   },
   {
-   "title": "\u2018All we can do is just pray\u2019: Woman, 2 young children seriously hurt when SUV crashes into home",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T12:10:09+00:00",
-   "summary": "A woman and two children were seriously injured when an SUV crashed into their Mableton, Georgia, home. The driver was also seriously hurt.",
-   "url": "https://www.wlox.com/2026/12/14/all-we-can-do-is-just-pray-woman-2-young-children-seriously-hurt-when-suv-crashes-into-home/",
+   "title": "Repaying student loans? You have until year-end for a rate cut.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T18:06:37+00:00",
+   "summary": "Savings will vary depending on the size of a borrower's loan, the repayment timeline and the original interest rate.",
+   "url": "https://www.cbsnews.com/news/student-loan-autopay-rate-reduction-deadline/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Marshall Ramsey: Gerrymander Our Plan",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-14T12:00:00+00:00",
-   "summary": "Marshall Ramsey's editorial cartoon depicts elephants laughing at the thought of considering cost-of-living issues after a Democrat won a statewide race; the Republicans, instead, redraw legislative districts to change the rules in their favor.",
-   "url": "https://mississippitoday.org/2026/12/14/marshall-ramsey-gerrymander-our-plan/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T11:55:39+00:00",
-   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
-   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "title": "$25,000 in a CD vs. a money market account: Which could earn more in 2027?",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T18:04:18+00:00",
+   "summary": "Both deposit accounts offer hefty returns on your savings, but the difference in earnings could be significant.",
+   "url": "https://www.cbsnews.com/news/25000-1-year-cd-vs-money-market-account-2027/",
    "breaking": false,
    "marked": false
   },
@@ -336,106 +436,6 @@
    "published": "2026-12-14T17:15:25+00:00",
    "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
    "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Canadian pilot who dropped leaflets over Cuba arrested in Florida",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T16:49:08+00:00",
-   "summary": "Steven Mylrea flew a small plane over the Cuban capital on Dec. 4\u200b, dropping leaflets calling for free elections and free speech on the island.",
-   "url": "https://www.cbsnews.com/news/canadian-pilot-leaflets-cuba-arrested-florida/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eisenkot to meet with Trump after new prime minister announces probe on Oct. 7 security failures",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T16:48:45+00:00",
-   "summary": "New Israeli Prime Minister Gadi Eisenkot has launched an investigation into potential security failures before the Oct. 7, 2023, Hamas attacks. CBS News' Dov Lieber reports.",
-   "url": "https://www.cbsnews.com/video/eisenkot-to-meet-with-trump-after-new-prime-minister-announces-probe-on-oct-7-security-failures/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Ohio confirms teen measles death, its 1st fatal case in decades",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T16:43:39+00:00",
-   "summary": "A 17-year-old died in Ohio from health complications of measles, the state's health director said Monday.",
-   "url": "https://www.cbsnews.com/news/ohio-teen-dies-measles-complications-first-death-decades/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Why tangible assets are becoming more appealing to investors",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T16:23:00+00:00",
-   "summary": "Physical assets are drawing renewed interest from investors looking to protect and diversify their wealth, but why?",
-   "url": "https://www.cbsnews.com/news/why-tangible-assets-becoming-more-appealing-investors/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Supreme Court rejects cases over Ten Commandments in schools",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T16:12:45+00:00",
-   "summary": "The Supreme Court turned away a pair of cases over state laws that require the Ten Commandments to be displayed in every public school classroom.",
-   "url": "https://www.cbsnews.com/news/supreme-court-texas-louisiana-ten-commandments-public-schools/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Exclusive discounts from CBS Mornings Deals",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T16:03:41+00:00",
-   "summary": "On this edition of CBS Deals, we show you items that could help improve your everyday lifestyle. Visit cbsdeals.com to take advantage of these exclusive deals today. CBS earns commissions on purchases made through cbsdeals.com.",
-   "url": "https://www.cbsnews.com/video/exclusive-discounts-from-cbs-mornings-deals-190/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "She was the \"bus kid,\" they were the \"bench people.\" Now, they have an unbreakable bond.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T15:57:38+00:00",
-   "summary": "On this installment of Beg-Knows America, David Begnaud meets a student who connected with the owners of the house where she waited for the school bus.",
-   "url": "https://www.cbsnews.com/video/she-was-the-bus-kid-they-were-the-bench-people-now-they-have-an-unbreakable-bond/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Inside Ecuador's war on drugs",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T15:55:45+00:00",
-   "summary": "Matt Gutman traveled to Ecuador for \"60 Minutes\" to get an inside look at the front lines of the country's war on drugs.",
-   "url": "https://www.cbsnews.com/video/inside-ecuadors-war-on-drugs/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Traffic stop body cam video leads to entire police force resigning",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T15:54:15+00:00",
-   "summary": "Disturbing body camera footage of a traffic stop in Oklahoma led a rural town's police force to resign after the video showed an officer pepper-spraying and tasering a 70-year-old woman.",
-   "url": "https://www.cbsnews.com/news/body-cam-footage-traffic-stop-ends-oklahoma-town-police-force-resigning/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Meta and Microsoft hit with Instagram, Facebook, Azure outages",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T15:36:44+00:00",
-   "summary": "Microsoft users are reporting problems accessing Azure and other 365 apps, while another outage affected Meta's Instagram and Facebook platforms.",
-   "url": "https://www.cbsnews.com/news/meta-microsoft-365-azure-outages-instagram-facebook/",
    "breaking": false,
    "marked": false
   }
