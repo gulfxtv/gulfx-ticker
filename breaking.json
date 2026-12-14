@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-14T03:16:02.631234+00:00",
+ "updated": "2026-12-14T03:45:58.558159+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
@@ -43,7 +43,7 @@
    "title": "Earthquake in northwestern China kills more than 3 dozen people",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T02:54:52+00:00",
+   "published": "2026-12-14T03:17:51+00:00",
    "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
    "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
    "breaking": true,
@@ -60,13 +60,13 @@
    "marked": false
   },
   {
-   "title": "Latest developments after deadly factory explosions in Serbia",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T02:01:12+00:00",
-   "summary": "Serbia began its three days of national mourning on Sunday after powerful detonations went off at an explosives factory. At least 13 people were killed, and the death toll is expected to keep rising. Leigh Kiniry is tracking the latest developments.",
-   "url": "https://www.cbsnews.com/video/latest-developments-deadly-factory-explosions-serbia/",
-   "breaking": true,
+   "title": "MDES system offline after agency identifies cyberattack",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-14T03:36:28+00:00",
+   "summary": "MDES said the cyberattack was a part of \u201cbroader cyber activity affecting unemployment systems across the country.\u201d",
+   "url": "https://www.wlox.com/2026/12/14/mdes-system-offline-after-agency-identifies-cyberattack/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -170,32 +170,12 @@
    "marked": false
   },
   {
-   "title": "Saints lose 52-35 against the Panthers",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T21:20:58+00:00",
-   "summary": "The New Orleans Saints faced the Carolina Panthers and lost 52-35 Sunday",
-   "url": "https://www.wlox.com/2026/12/13/saints-lose-52-35-against-panthers/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Former principal accused of putting paper towels in special needs child\u2019s mouth found guilty",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T21:18:27+00:00",
-   "summary": "The jury has reached a verdict in the trial of former Indian Creek Elementary School principal Anastagia Carter.",
-   "url": "https://www.wlox.com/2026/12/13/former-principal-accused-putting-paper-towels-special-needs-childs-mouth-found-guilty/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "MDOT aware of cyberattack, working to assess impact",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-13T21:18:17+00:00",
-   "summary": "The Mississippi Department of Transportation (MDOT) has issued a statement saying they are aware of and investigating a cybersecurity threat and potential data breach.",
-   "url": "https://www.wlox.com/2026/12/13/mdot-aware-cyberattack-working-assess-impact/",
+   "title": "14 dead, more than 1,700 injured at explosives factory in Serbia",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T03:39:08+00:00",
+   "summary": "A detonation triggered a chain reaction at an explosives factory in Serbia, ripping through houses and forcing evacuations.",
+   "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion/",
    "breaking": false,
    "marked": false
   },
@@ -263,9 +243,19 @@
    "title": "New video shows volunteer security guard confronting gunman in Milwaukee attack",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T02:04:18+00:00",
+   "published": "2026-12-14T02:04:00+00:00",
    "summary": "New video from what police called a \"targeted attack\" on an Islamic center in Milwaukee, Wisconsin, showed a volunteer security guard moments before he confronted the gunman. Ash-har Quraishi reports.",
    "url": "https://www.cbsnews.com/video/new-video-shows-volunteer-security-guard-confronting-gunman-milwaukee-attack/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Latest developments after deadly factory explosions in Serbia",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T02:01:00+00:00",
+   "summary": "Serbia began its three days of national mourning on Sunday after powerful detonations went off at an explosives factory. At least 13 people were killed, and the death toll is expected to keep rising. Leigh Kiniry is tracking the latest developments.",
+   "url": "https://www.cbsnews.com/video/latest-developments-deadly-factory-explosions-serbia/",
    "breaking": false,
    "marked": false
   },
@@ -273,7 +263,7 @@
    "title": "Trump preparing to host G20 summit at his Florida golf resort",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-14T01:59:29+00:00",
+   "published": "2026-12-14T01:59:00+00:00",
    "summary": "President Trump will host leaders of several of the world's largest economies at his private club in Doral, Florida, for the G20 summit. Olivia Gazis has more details from West Palm Beach.",
    "url": "https://www.cbsnews.com/video/trump-preparing-host-g20-summit-florida-golf-resort/",
    "breaking": false,
@@ -330,22 +320,22 @@
    "marked": false
   },
   {
-   "title": "Louvre pushes ahead with security updates, modernization after crown jewel heist | 60 Minutes",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:22+00:00",
-   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
-   "url": "https://www.cbsnews.com/video/louvre-shakeup-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "60 Minutes Transcript: Changes at the Louvre after jewel heist",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T00:00:22+00:00",
    "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
    "url": "https://www.cbsnews.com/news/louvre-changing-after-crown-jewel-heist-60-minutes-transcript/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Louvre pushes ahead with security updates, modernization after crown jewel heist | 60 Minutes",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:22+00:00",
+   "summary": "The Louvre has a new leader, a renewed sense of urgency and a fresh business model after last fall's crown jewel heist. The iconic centuries-old French museum has been crumbling under the weight of time.",
+   "url": "https://www.cbsnews.com/video/louvre-shakeup-60-minutes-video-2026-12-13/",
    "breaking": false,
    "marked": false
   },
@@ -360,16 +350,6 @@
    "marked": false
   },
   {
-   "title": "Coming up on 60 Minutes: Going backstage with Olivia Rodrigo",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-14T00:00:17+00:00",
-   "summary": "Next Sunday, 60 Minutes heads backstage with Olivia Rodrigo on her sold out arena tour. The singer gives an up-close look at how she wrote her latest album, \"you seem pretty sad for a girl so in love.\"",
-   "url": "https://www.cbsnews.com/video/olivia-rodrigo-60-minutes-video-2026-12-13/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "60 Minutes Transcript: Ecuador now a priority in U.S. war on drugs",
    "source": "CBS News",
    "scope": "national",
@@ -380,12 +360,22 @@
    "marked": false
   },
   {
-   "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
+   "title": "Coming up on 60 Minutes: Going backstage with Olivia Rodrigo",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-14T00:00:17+00:00",
+   "summary": "Next Sunday, 60 Minutes heads backstage with Olivia Rodrigo on her sold out arena tour. The singer gives an up-close look at how she wrote her latest album, \"you seem pretty sad for a girl so in love.\"",
+   "url": "https://www.cbsnews.com/video/olivia-rodrigo-60-minutes-video-2026-12-13/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Anthropic CEO says AI extinction risk is \"much lower\" than 10%",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
-   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+   "summary": "Dario Amodei tells \"60 Minutes\" correspondent Ross Douthat that any future AI models should have \"very close to a 0% chance\" of wiping out humanity.",
+   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes/",
    "breaking": false,
    "marked": false
   },
@@ -400,12 +390,12 @@
    "marked": false
   },
   {
-   "title": "Anthropic CEO says AI extinction risk is \"much lower\" than 10%",
+   "title": "60 Minutes Transcript: Dario Amodei on AI's risks and benefits",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-14T00:00:00+00:00",
-   "summary": "Dario Amodei tells \"60 Minutes\" correspondent Ross Douthat that any future AI models should have \"very close to a 0% chance\" of wiping out humanity.",
-   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes/",
+   "summary": "Anthropic's Dario Amodei, heading up one of the world's leading artificial intelligence companies, talks about the promises and perils of the technology.",
+   "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
    "breaking": false,
    "marked": false
   },
