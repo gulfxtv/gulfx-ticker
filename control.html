@@ -246,12 +246,20 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
    <p class="note">Airings are logged by the channel (OBS) and sent here live.
    This report keeps what this control room has received — keep it open during shows.</p></div>
   <div class="tabpage" id="tab-music"><h2>Music library — CC0 beds</h2>
-   <p class="note">11 public-domain (CC0) tracks — commercial/stream use allowed, no credit required.
-   Preview plays here; <b>Air</b> plays on the channel (ride it with the Audio Board Music fader).</p>
-   <div class="row" style="margin-bottom:10px;align-items:center">
-    <button style="background:var(--red);color:#fff;font-weight:900" onclick="musicStop()">■ Stop music on channel</button>
-    <label style="flex:0 0 auto"><input type="checkbox" id="musicloop" checked style="width:auto"> Loop</label>
+   <p class="note"><span id="musiccount">Loading…</span> public-domain (CC0) tracks — commercial/stream use
+   allowed, no credit required. <b>Shuffle</b> runs nonstop on the channel (reshuffles forever,
+   survives OBS refresh). Preview plays here; <b>AIR</b> plays one track on the channel
+   (ride it with the Audio Board Music fader).</p>
+   <div class="row" style="margin-bottom:10px;align-items:center;flex-wrap:wrap">
+    <button style="background:var(--red);color:#fff;font-weight:900" onclick="musicModeSend('shuffle')">🔀 Shuffle all — nonstop</button>
+    <button onclick="musicModeSend('order')">▶ Play all in order</button>
+    <button onclick="musicNextSend()">⏭ Next track</button>
+    <button onclick="musicStop()">■ Stop music on channel</button>
+    <label style="flex:0 0 auto"><input type="checkbox" id="musicloop" checked style="width:auto"> Loop single</label>
     <span class="note" id="musicstate">Nothing playing.</span></div>
+   <div class="row" style="margin-bottom:10px;align-items:center;flex-wrap:wrap">
+    <input id="musicsearch" type="search" placeholder="Search title / artist…" style="flex:1;min-width:180px">
+    <select id="musicgenre" style="flex:0 0 auto"><option value="">All genres</option></select></div>
    <div id="musiclist"></div></div>
   <div class="tabpage" id="tab-audio"><h2>Digital audio board</h2>
    <div id="board"></div>
@@ -699,17 +707,22 @@ function boardMeter(ch,db){const el=$('meter-'+ch);if(!el)return;
  el.style.height=(db==null?0:Math.max(0,Math.min(100,(db+60)/60*100)))+'%';}
 boardRender();
 proofRender();
-/* ---- CC0 music library (Luke, Dec 14 2026) ---- */
+/* ---- CC0 music library (Luke, Dec 14 2026): 100+ tracks, shuffle/order
+   autoplay runs channel-side via relay musicBed mode ---- */
 let musicTracks=[],musicPreview=null;
-fetch('music-library.json?t='+Date.now()).then(r=>r.json()).then(j=>{
- musicTracks=j.tracks||[];
- $('musiclist').innerHTML=musicTracks.map((t,i)=>
+function musicEsc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function musicRender(){
+ const q=($('musicsearch').value||'').toLowerCase(), g=$('musicgenre').value;
+ const rows=musicTracks.map((t,i)=>({t,i})).filter(({t})=>
+  (!g||t.use===g)&&(!q||(t.title+' '+t.artist+' '+t.use).toLowerCase().includes(q)));
+ $('musiclist').innerHTML=rows.map(({t,i})=>
   '<div style="display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--edge);border-radius:8px;margin-bottom:6px;background:var(--panel2)">'+
-  '<b style="flex:1">'+t.title.replace(/</g,'&lt;')+' <span class="note">'+t.artist.replace(/</g,'&lt;')+
-  ' · '+t.use+' · '+Math.round(t.durationSec)+'s · '+t.license+'</span></b>'+
+  '<b style="flex:1">'+musicEsc(t.title)+' <span class="note">'+musicEsc(t.artist)+
+  ' · '+musicEsc(t.use)+' · '+Math.floor(t.durationSec/60)+':'+String(Math.round(t.durationSec%60)).padStart(2,'0')+
+  ' · '+t.license+'</span></b>'+
   '<button data-mp="'+i+'" style="min-height:40px">▶ Preview</button>'+
   '<button data-ma="'+i+'" style="min-height:40px;background:var(--red);color:#fff;font-weight:900">AIR</button></div>').join('')
-  ||'<p class="note">Library empty.</p>';
+  ||'<p class="note">No tracks match.</p>';
  document.querySelectorAll('#musiclist [data-mp]').forEach(b=>b.onclick=()=>{
   const t=musicTracks[+b.dataset.mp];
   try{if(musicPreview)musicPreview.pause();
@@ -720,7 +733,27 @@ fetch('music-library.json?t='+Date.now()).then(r=>r.json()).then(j=>{
   sendPatch({musicBed:{file:t.file,title:t.title,playing:true,
    loop:$('musicloop').checked,at:Date.now()}},'music '+t.title);
   $('musicstate').textContent='On channel: '+t.title+' ('+t.license+')';});
+}
+fetch('music-library.json?t='+Date.now()).then(r=>r.json()).then(j=>{
+ musicTracks=j.tracks||[];
+ const hrs=musicTracks.reduce((a,t)=>a+(t.durationSec||0),0)/3600;
+ $('musiccount').textContent=musicTracks.length+' tracks · '+hrs.toFixed(1)+' hours ·';
+ const genres=[...new Set(musicTracks.map(t=>t.use))].sort();
+ $('musicgenre').innerHTML='<option value="">All genres ('+musicTracks.length+')</option>'+
+  genres.map(g=>'<option value="'+musicEsc(g)+'">'+musicEsc(g)+' ('+
+   musicTracks.filter(t=>t.use===g).length+')</option>').join('');
+ $('musicsearch').oninput=musicRender; $('musicgenre').onchange=musicRender;
+ musicRender();
 }).catch(()=>{$('musiclist').innerHTML='<p class="note">Could not load music-library.json.</p>';});
+function musicModeSend(mode){
+ sendPatch({musicBed:{playing:true,mode:mode,at:Date.now()}},
+  mode==='shuffle'?'music shuffle nonstop':'music play all');
+ $('musicstate').textContent=mode==='shuffle'
+  ?'Channel: shuffling '+musicTracks.length+' tracks nonstop.'
+  :'Channel: playing all '+musicTracks.length+' tracks in order, then repeats.';}
+function musicNextSend(){
+ sendPatch({musicBed:{playing:true,action:'next',at:Date.now()}},'music next');
+ $('musicstate').textContent='Skipped to next track on channel.';}
 function musicStop(){try{if(musicPreview)musicPreview.pause();}catch(e){}
  sendPatch({musicBed:{playing:false,at:Date.now()}},'music stop');
  $('musicstate').textContent='Music stopped on channel.';}

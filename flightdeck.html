@@ -803,46 +803,7 @@ function drawRunwayLights(rw,t,rwIdx,active){
   for(let i=0;i<=n;i++){ const f=i/n, cx=a[0]+dx*f, cy=a[1]+dy*f;
     ctx.beginPath(); ctx.arc(cx+nx*(halfW+ppn*0.038),cy+ny*(halfW+ppn*0.038),2.7,0,7); ctx.fill(); }
 }
-/* Radar sweep (Luke, Dec 13, 2026: "everything freezes"): in the
-   quiet regional view the only motion was a plane at ~1.5 px/s and
-   a subtle pulse — true, but it read as a frozen frame on TV and
-   in recordings. A rotating sweep around the field (6 s/rev,
-   trailing fade) is the classic scope look and makes the scene
-   visibly live without exaggerating any aircraft speed. Decorative
-   scope element only — traffic positions stay true-scale. */
-let sweepSprite=null;
-function makeSweepSprite(){
-  /* pre-rendered once: redrawing 36 large wedge fills per frame
-     cost ~2/3 of the frame budget headless (38 -> 10 fps under
-     capture, Dec 13, 2026); rotating one sprite is near-free */
-  const S=1024, cv2=document.createElement("canvas");
-  cv2.width=cv2.height=S;
-  const g=cv2.getContext("2d"), c=S/2, R=S/2-4;
-  const slices=48, trail=1.15; /* radians of afterglow */
-  for(let i=slices;i>=1;i--){
-    const a1=-trail*i/slices, a0=-trail*(i-1)/slices;
-    const f=1-i/slices;
-    g.fillStyle="rgba(74,222,128,"+(0.02+0.18*f*f).toFixed(3)+")";
-    g.beginPath(); g.moveTo(c,c);
-    g.arc(c,c,R,a1,a0); g.closePath(); g.fill();
-  }
-  g.strokeStyle="rgba(134,255,180,.8)"; g.lineWidth=3;
-  g.beginPath(); g.moveTo(c,c); g.lineTo(c+R,c); g.stroke();
-  return cv2;
-}
-function drawSweep(t){
-  const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
-  if(c[0]<-9000) return;
-  if(!sweepSprite) sweepSprite=makeSweepSprite();
-  const R=regional?Math.min(30*pxPerNm(),Math.max(MAPW(),H)*0.72)
-                 :Math.min(MAPW(),H)*0.52;
-  const ang=(t/6000)*Math.PI*2-Math.PI/2;
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0,0,MAPW(),H); ctx.clip();
-  ctx.translate(c[0],c[1]); ctx.scale(1,0.86); ctx.rotate(ang);
-  ctx.drawImage(sweepSprite,-R,-R,R*2,R*2);
-  ctx.restore();
-}
+/* Radar sweep removed entirely (Luke, Dec 14, 2026). */
 function drawBeacon(t){
   const c=proj(AIRPORTS[cur].lat,AIRPORTS[cur].lon);
   const ang=t/900;
@@ -1526,7 +1487,6 @@ function frame(t){
   reservedRects=[[8,8,470,62],[8,H-66,MAPW()-16,58]];
   if(regional) reservedRects.push([8,68,820,62]); /* quiet banner */
   if(mapReady) updatePPN();
-  if(mapReady) drawSweep(t);
   if(regional) drawRegional(t);
   else{ const act=activeEnds();
         AIRPORTS[cur].rwys.forEach((rw,i)=>drawRunwayLights(rw,t,i,act));

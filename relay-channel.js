@@ -69,7 +69,23 @@
   var TOPIC_RE = /^[A-Za-z0-9_-]{16,64}$/;
   var VIDEO_RE = /^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i;
   var CUE_RE = /^cues\/[a-z0-9-]+\.mp3$/;
-  var DESIGN_MUTED = { camvideo: 1, nasavid: 1, noaavid: 1 };
+  /* Luke Dec 14 4:50 AM: ALL video scenes muted except sponsor
+     spots, Coast Checks, intro VO, cues/sound bites, live speech
+     (Congress/gov/NASA TV). Every pdvid clip scene + cams + Earth
+     film is muted-by-design; the audio board must never re-unmute
+     them on its 1s sweep. Generic class check covers future clip
+     scenes (Snow/Ida/etc.) without listing each id. */
+  var DESIGN_MUTED = { camvideo: 1, nasavid: 1, noaavid: 1, coastvid: 1,
+    cruisinvid: 1, tunnelsvid: 1, july4vid: 1, mardigras26vid: 1,
+    mg25vid: 1, newyearvid: 1, adventuresvid: 1, issvid: 1 };
+  function isDesignMuted(el) {
+    if (!el) return false;
+    if (el.id && DESIGN_MUTED[el.id]) return true;
+    if (el.classList && el.classList.contains('pdvid')) return true;
+    if (el.id === 'ctlvid' && el.dataset && el.dataset.cbMuted === '1') return true;
+    if (el.closest && el.closest('.camcell')) return true;
+    return false;
+  }
   var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1 };
   var CAM_ACTIONS = { show: 1, hide: 1, mute: 1, unmute: 1, name: 1, reset: 1 };
   var LT_STYLES = { beacon: 1, viper: 1, gulfx: 1, minimal: 1 };
@@ -339,7 +355,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
     function applyBoard() {
       allMedia().forEach(function (el) {
         try {
-          if (el.id && DESIGN_MUTED[el.id]) return;
+          if (isDesignMuted(el)) { el.muted = true; return; }
           var gain = boardGain(boardChan(el));
           el.volume = gain;
           if (gain === 0) el.muted = true;
@@ -367,23 +383,93 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       publishState({ reason: 'audio-board' });
       return true;
     }
+    /* CC0 music bed: single track, or nonstop shuffle/order autoplay
+       over music-library.json (Luke, Dec 14 2026 — channel runs 24/7).
+       Queue lives channel-side so it survives control closing; state
+       persists across OBS refresh. Only music/*.mp3 library files. */
+    var musicMode = null, musicQueue = [], musicLib = null,
+        musicNow = null, musicErrStreak = 0;
+    function musicAudio() {
+      if (!musicBedAudio) {
+        musicBedAudio = new global.Audio(); musicBedAudio.id = 'musicbed';
+        musicBedAudio.addEventListener('ended', function () {
+          if (musicMode) musicNext();
+        });
+        musicBedAudio.addEventListener('error', function () {
+          if (musicMode && ++musicErrStreak < 12) setTimeout(musicNext, 800);
+        });
+        musicBedAudio.addEventListener('playing', function () { musicErrStreak = 0; });
+      }
+      return musicBedAudio;
+    }
+    function musicPlayFile(file, title, loop) {
+      var a = musicAudio();
+      if (a.getAttribute('src') !== file) a.src = file;
+      a.loop = !!loop;
+      a.volume = boardGain('music');
+      a.muted = boardGain('music') === 0;
+      musicNow = { file: file, title: title || file };
+      var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
+      try { global.localStorage.setItem('cc24_music_bed', JSON.stringify(
+        { playing: true, mode: musicMode, file: file, title: musicNow.title,
+          loop: !!loop, at: musicBedAt })); } catch (e) {}
+      publishState({ reason: 'music', music: musicState() });
+    }
+    function musicState() {
+      return { mode: musicMode, title: musicNow ? musicNow.title : null,
+               file: musicNow ? musicNow.file : null,
+               queueLeft: musicQueue.length,
+               library: musicLib ? musicLib.length : 0 };
+    }
+    function musicRefill() {
+      if (!musicLib || !musicLib.length) return;
+      musicQueue = musicLib.slice();
+      if (musicMode === 'shuffle') {
+        for (var i = musicQueue.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = musicQueue[i]; musicQueue[i] = musicQueue[j]; musicQueue[j] = t;
+        }
+        /* never repeat the track that just ended across a reshuffle */
+        if (musicNow && musicQueue.length > 1 && musicQueue[0].file === musicNow.file) {
+          var t2 = musicQueue[0]; musicQueue[0] = musicQueue[1]; musicQueue[1] = t2;
+        }
+      }
+    }
+    function musicNext() {
+      if (!musicMode) return;
+      if (!musicQueue.length) musicRefill();
+      var t = musicQueue.shift();
+      if (t) musicPlayFile(t.file, t.title, false);
+    }
+    function musicStartMode(mode) {
+      musicMode = mode;
+      var begin = function () { musicRefill(); musicNext(); };
+      if (musicLib && musicLib.length) { begin(); return; }
+      fetch('music-library.json?t=' + Date.now()).then(function (r) { return r.json(); })
+        .then(function (j) {
+          musicLib = (j.tracks || []).filter(function (t) {
+            return /^music\/[a-z0-9-]+\.mp3$/.test(String(t.file || ''));
+          });
+          begin();
+        }).catch(function () {});
+    }
     function setMusicBed(m) {
       if (!m || typeof m !== 'object') return false;
       var at = Number(m.at) || now();
       if (at < musicBedAt) return false;
       musicBedAt = at;
-      try { global.localStorage.setItem('cc24_music_bed', JSON.stringify(m)); } catch (e) {}
       if (!m.playing) {
+        musicMode = null; musicQueue = []; musicNow = null;
+        try { global.localStorage.setItem('cc24_music_bed', JSON.stringify(m)); } catch (e) {}
         if (musicBedAudio) try { musicBedAudio.pause(); } catch (e) {}
+        publishState({ reason: 'music', music: musicState() });
         return true;
       }
+      if (m.action === 'next') { if (musicMode) musicNext(); return true; }
+      if (m.mode === 'shuffle' || m.mode === 'order') { musicStartMode(m.mode); return true; }
       if (!/^music\/[a-z0-9-]+\.mp3$/.test(String(m.file || ''))) return false;
-      if (!musicBedAudio) { musicBedAudio = new global.Audio(); musicBedAudio.id = 'musicbed'; }
-      if (musicBedAudio.getAttribute('src') !== m.file) musicBedAudio.src = m.file;
-      musicBedAudio.loop = m.loop !== false;
-      musicBedAudio.volume = boardGain('music');
-      musicBedAudio.muted = boardGain('music') === 0;
-      var pr = musicBedAudio.play(); if (pr && pr.catch) pr.catch(function () {});
+      musicMode = null; musicQueue = [];
+      musicPlayFile(m.file, m.title, m.loop !== false);
       return true;
     }
     try { var _mb = JSON.parse(global.localStorage.getItem('cc24_music_bed') || 'null');
@@ -515,6 +601,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       var st = currentSource();
       var env = { kind: 'state', scene: st.scene, src: st.src, playing: st.playing,
                   muted: st.muted, masterMute: masterMuted, board: board, transport: transport,
+                  music: (typeof musicState === 'function' ? musicState() : null),
                   mqttUp: mqttUp, rx: stats.rx, rejected: stats.rejected,
                   lastReject: lastReject };
       if (extra) Object.keys(extra).forEach(function (k) { env[k] = extra[k]; });
@@ -556,7 +643,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         allMedia().forEach(function (el) {
           try {
             if (el.paused || el.ended) return;
-            if (el.id && DESIGN_MUTED[el.id]) return;
+            if (isDesignMuted(el)) return;
             var scene = el.closest ? el.closest('.scene') : null;
             if (scene && !scene.classList.contains('on')) return;
             el.muted = false;
@@ -601,7 +688,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
     } catch (e) {}
     function eligible(el) {
       if (!el || el.paused || el.ended) return false;
-      if (el.id && DESIGN_MUTED[el.id]) return false;
+      if (isDesignMuted(el)) return false;
       var src = el.currentSrc || el.src || '';
       if (!src) return false;
       if (/^(blob:|data:)/.test(src)) return true; /* MSE (hls.js) / inline */
