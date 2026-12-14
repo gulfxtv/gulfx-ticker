@@ -841,7 +841,7 @@
   .wxi .wxd { animation:skyfall2 1.3s linear infinite; }
   .wxi .wxd.d2 { animation-delay:.45s; } .wxi .wxd.d3 { animation-delay:.9s; }
   @keyframes skyfall2 { 0% { transform:translateY(0); opacity:0; } 30% { opacity:1; } 100% { transform:translateY(5px); opacity:0; } }
-  #hours .wxi { width:22px; height:22px; }
+  #hours .wxi { width:18px; height:18px; }
   #nowtemp { font-size:80px; }
   #alertlist { max-height:none; }
   #hours .hr { animation:fcrise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i)*90ms); }
@@ -1367,13 +1367,13 @@
   #rail { width:520px; padding:16px 24px; display:flex; flex-direction:column; gap:8px; overflow:hidden; box-sizing:border-box;
           background:linear-gradient(180deg,#0a1c33,#071426); border-left:2px solid rgba(245,185,33,.35); }
   #rail > .panel { flex:none; }
-  #alertpanel { flex:1 1 0; min-height:196px; display:flex; flex-direction:column; } /* Luke Dec 14: active warnings under Next Hours, guaranteed space */
+  #alertpanel { flex:1 1 0; min-height:188px; display:flex; flex-direction:column; } /* Luke Dec 14: active warnings under Next Hours, guaranteed space */
   #alertlist { flex:1; min-height:0; }
   .panel { background:rgba(255,255,255,.055); border:1px solid rgba(159,194,232,.22); border-radius:16px; padding:11px 14px; }
   .panel h3 { font-size:20px; letter-spacing:3px; color:#9fc2e8; text-transform:uppercase; margin-bottom:6px; }
   #nowtemp { font-size:80px; font-weight:800; line-height:.95; color:#fff; }
-  #nowcond { font-size:26px; color:#f5b921; font-weight:700; }
-  .nowgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; margin-top:6px; font-size:18px; color:#cfe2f5; }
+  #nowcond { font-size:24px; color:#f5b921; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nowgrid { display:grid; grid-template-columns:1fr 1fr; gap:3px 14px; margin-top:4px; font-size:17px; color:#cfe2f5; }
   .nowgrid > div { display:flex; justify-content:space-between; align-items:baseline; white-space:nowrap; gap:8px; min-width:0; }
   .nowgrid b { color:#fff; font-variant-numeric:tabular-nums; }
   #hours { display:flex; justify-content:space-between; margin-top:2px; }
@@ -1383,7 +1383,7 @@
      cells — one line, slightly smaller, cells share width evenly */
   .hr .ht, .hr .hi2, .hr .hp { white-space:nowrap; }
   .hr .ht { font-size:15px; color:#9fc2e8; letter-spacing:0; }
-  .hr .hi2 { font-size:24px; font-weight:800; color:#fff; }
+  .hr .hi2 { font-size:22px; font-weight:800; color:#fff; }
   .hr .hp { font-size:16px; color:#7fd0ff; }
   #alertpanel { border-color:rgba(245,185,33,.4); }
   #alertpanel.ok h3 { color:#7fe2a0; }
@@ -1395,7 +1395,7 @@
   .alrot { animation:alrotIn .45s ease both; }
   @keyframes alrotIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
   .alrot-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .alrot-place { font-size:27px; font-weight:800; letter-spacing:.4px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .alrot-place { font-size:25px; font-weight:800; letter-spacing:.4px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .alrot-kind { font-size:14px; font-weight:800; letter-spacing:1.5px; color:#12233c; background:#f5b921; border-radius:999px; padding:3px 10px; white-space:nowrap; }
   .alrot-kind.city { background:#9fc2e8; }
   .alrot-sub { font-size:17px; color:#9fc2e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
@@ -1407,7 +1407,7 @@
      active alert loads at the top of the panel under Next Hours,
      above the rotating county/city card */
   .alwarn { display:flex; justify-content:space-between; align-items:baseline; gap:10px;
-            font-size:20px; line-height:1.25; font-weight:700; padding:3px 0;
+            font-size:20px; line-height:1.2; font-weight:700; padding:2px 0;
             border-bottom:1px solid rgba(159,194,232,.16); white-space:nowrap; overflow:hidden; }
   .alwarn b { overflow:hidden; text-overflow:ellipsis; }
   .alwarn span { flex:none; font-size:17px; font-weight:600; color:#cfe2f5; }
@@ -1446,7 +1446,7 @@
   /* rail sponsor zone (rotating cards) — fixed slot: the card can never
      grow past its space or collide with the alerts panel / crawl */
   #sponsorzone { margin-top:0; flex:none; }
-  #sponsorzone .szlabel { display:inline-block; background:#f5b921; color:#12233c; font-size:25px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:6px 18px; border-radius:10px; margin-bottom:8px; }
+  #sponsorzone .szlabel { display:inline-block; background:#f5b921; color:#12233c; font-size:21px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:4px 16px; border-radius:10px; margin-bottom:6px; }
   #railcard { border-radius:16px; padding:14px 18px; display:flex; gap:16px; align-items:center; height:152px; box-sizing:border-box; overflow:hidden;
               transition:none; background:#fff; color:#12233c; } /* lane D: no ghost-fade */
   #railcard > div { min-width:0; }
@@ -7560,11 +7560,11 @@ function renderRailAlertPlace(){
       const key=ev+'|'+(p.ends||p.expires||''); if(seen.has(key)) return; seen.add(key); distinct.push(p); });
   let summary='';
   if(distinct.length){
-    summary=distinct.slice(0,3).map(p=>{ const ev=String(p.event||'Weather Alert');
+    summary=distinct.slice(0,2).map(p=>{ const ev=String(p.event||'Weather Alert');
       const exp=p.ends||p.expires;
       const until=exp&&isFinite(Date.parse(exp))?'until '+ctFmt(new Date(exp))+' CT':'';
       return '<div class="alwarn '+(sev(ev)===0?'warn':'watch')+'"><b>⚠ '+escW(ev)+'</b><span>'+escW(until)+'</span></div>'; }).join('')
-      +(distinct.length>3?'<div class="alwarn more"><b>+'+(distinct.length-3)+' more active</b></div>':'');
+      +(distinct.length>2?'<div class="alwarn more"><b>+'+(distinct.length-2)+' more active</b></div>':'');
   }
   list.innerHTML=summary+'<div class="alrot"><div class="alrot-top"><div class="alrot-place">'+escW(pl.name)+'</div>'
     +'<div class="alrot-kind'+(pl.kind==='CITY'?' city':'')+'">'+pl.kind+' '+(railAlertPlaceIdx%ALERT_PLACES.length+1)+'/'+ALERT_PLACES.length+'</div></div>'
