@@ -1,1730 +1,393 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coast Beacon Control Room — GulfX TV</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coast Beacon — Control Room</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0d1420;--panel:#14202f;--panel2:#1a2a3d;--edge:#24344a;--txt:#eef2f7;--dim:#93a5ba;--acc:#f5b921;--grn:#2fae57;--red:#e03a3a}
-body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px;line-height:1.45}
-button{background:var(--panel2);color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;min-height:44px}
-button:hover{border-color:var(--acc)}button:active{background:var(--acc);color:#111}
-/* keyboard a11y (round 4): a focus ring you can actually see, on every
-   control incl. injected module panels; never remove outlines */
-:focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px!important}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{box-shadow:0 0 0 5px rgba(245,185,33,.35)}
-.tabs button:focus-visible{outline-offset:-3px!important}
-.inputtile:focus-visible,.sdkey:focus-visible,.sceneitem:focus-visible{outline-offset:3px!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-button.big{background:var(--acc);color:#111;font-weight:800;border-color:var(--acc)}
-input,select,textarea{background:#0a101a;color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:10px;font-size:15px;width:100%;min-height:44px}
-label{color:var(--dim);font-size:12px;display:block;margin:14px 0 5px;text-transform:uppercase;letter-spacing:.8px}
-a{color:var(--acc)} .note{color:var(--dim);font-size:13px;line-height:1.55}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--txt);margin:10px 0;text-transform:none;letter-spacing:0}
-.chk input{width:20px;height:20px;min-height:0}
-/* top bar */
-#menubar{display:flex;align-items:center;gap:16px;padding:14px 20px;flex-wrap:wrap;max-width:1500px;margin:0 auto}
-#menubar .title{font-weight:900;letter-spacing:1.5px;font-size:18px}
-#menubar .title span{color:var(--acc)}
-#menubar .menu{color:var(--dim);font-size:13px}
-#conn{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);flex-wrap:wrap;justify-content:flex-end;min-width:0}
-#conndot{width:11px;height:11px;border-radius:50%;background:#666;display:inline-block}
-#conndot.ok{background:var(--grn)}#conndot.bad{background:var(--red)}
-#litebtn.on{background:var(--acc);color:#111;font-weight:800}
-#status{max-width:1500px;margin:0 auto;padding:0 20px 6px;font-size:13.5px;color:var(--dim);white-space:pre-wrap}
-#streamstatus{display:none}
-main{max-width:1500px;margin:0 auto;padding:10px 20px 40px}
-/* on-air status strip (Luke, Dec 13 2026: Preview + Live monitors removed) */
-#onairbar{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1100px;margin:0 auto;width:100%}
-#onairbar .oacell{background:var(--panel);border:2px solid var(--edge);border-radius:12px;padding:14px 18px;min-width:0}
-#onairbar .oacell.pgm{border-color:var(--red)} #onairbar .oacell.pvw{border-color:var(--grn)}
-#onairbar .oalab{font-size:12px;font-weight:900;letter-spacing:2px}
-#onairbar .pgm .oalab{color:var(--red)} #onairbar .pvw .oalab{color:var(--grn)}
-#onairbar .oaname{font-size:clamp(20px,2.6vw,30px);font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#onairbar .oanote{color:var(--dim);font-size:13px}
-/* RED studio clock at the TOP, centered (Luke, Dec 12 2026) */
-#studioclock{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;padding:2px 0 12px;min-width:0}
-#studioclock .sc-date{color:#ff5a5a;font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
-#studioclock .sc-time{color:#ff2020;font-size:clamp(34px,3.4vw,52px);font-weight:900;line-height:1.05;letter-spacing:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,32,32,.45);white-space:nowrap}
-#studioclock .sc-zone{color:#ff5a5a;font-size:12px;font-weight:800;letter-spacing:3px}
-@media(max-width:760px){#studioclock{gap:8px 12px;padding:0 0 10px}#studioclock .sc-time{font-size:44px;order:-1;flex-basis:100%}#studioclock .sc-date{font-size:13px}}
-#landing{display:none;margin-top:10px;background:#5a4300;color:#ffe9a8;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;text-align:center}
-/* transition */
-#transbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:20px 0 6px}
+:root{--bg:#0a0f16;--panel:#121a26;--panel2:#0e1520;--edge:#24344a;--txt:#e8eef6;--dim:#8fa3ba;
+--red:#e03a3a;--green:#2fae57;--gold:#f5b921}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;color:var(--txt);background:#1a2637;border:1px solid var(--edge);
+border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:active{transform:translateY(1px)}
+input,select,textarea{font:inherit;color:var(--txt);background:#0c1320;border:1px solid var(--edge);
+border-radius:8px;padding:10px;width:100%}
+label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);display:block;margin:12px 0 4px}
+h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--panel2);
+border-bottom:2px solid var(--edge);flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:1px;font-size:19px}.logo span{color:var(--gold)}
+#clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px}
+#conn{margin-left:auto;font-size:13px;color:var(--dim)}
+main{display:grid;grid-template-columns:1fr 300px;gap:14px;padding:14px;max-width:1500px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px;margin-bottom:14px}
+.mons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mon{border-radius:10px;padding:16px;min-height:104px;border:3px solid var(--edge);background:#070b12}
+.mon.pgm{border-color:var(--red)}.mon.pvw{border-color:var(--green)}
+.mon .tag{font-weight:900;letter-spacing:2px;font-size:13px}
+.mon.pgm .tag{color:var(--red)}.mon.pvw .tag{color:var(--green)}
+.mon .name{font-size:clamp(22px,3.4vw,36px);font-weight:900;line-height:1.1;margin-top:8px;word-break:break-word}
+.mon .sub{color:var(--dim);font-size:13px;margin-top:4px}
+.bus{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:stretch}
+.bus .blabel{width:86px;flex:0 0 86px;font-weight:900;letter-spacing:1px;display:flex;align-items:center}
+.bus.pgm .blabel{color:var(--red)}.bus.pvw .blabel{color:var(--green)}
+.key{flex:1 1 104px;min-height:56px;font-weight:800;text-transform:uppercase;font-size:13px;
+background:linear-gradient(#22334c,#16233a);border-bottom:4px solid #060a11}
+.key.on-pgm{background:var(--red);color:#fff;border-color:#ff7a7a}
+.key.on-pvw{background:var(--green);color:#fff;border-color:#7be2a0}
+#transbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#takebtn{background:var(--red);color:#fff;font-size:24px;font-weight:900;letter-spacing:2px;
+padding:16px 44px;border-radius:12px;border:2px solid #ff7a7a;flex:1;min-width:180px}
+#cutbtn{font-size:18px;font-weight:900;padding:16px 26px}
 #transbar select{width:auto}
-#take{background:var(--red);color:#fff;font-size:22px;font-weight:900;letter-spacing:3px;padding:16px 52px;border-color:#ff6b6b;border-radius:12px}
-#cutbtn{font-size:17px;font-weight:800;padding:16px 30px;border-radius:12px}
-#holdbtn.on{background:#1d7a3a;border-color:var(--grn)}
-/* one bottom dock */
-#dock{margin-top:14px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
-.tabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#0f1a29}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1 0 auto;background:transparent;border:0;border-radius:0;padding:16px 18px;font-size:14px;font-weight:700;letter-spacing:.6px;color:var(--dim);min-height:54px}
-.tabs button.on{color:var(--txt);box-shadow:inset 0 -3px 0 var(--acc);background:var(--panel)}
-.tabpage{display:none;padding:22px}.tabpage.on{display:block}
-.tabpage h3{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:22px 0 10px}
-.tabpage h3:first-child{margin-top:0}
-/* scenes */
-#scenelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.scenegroup{grid-column:1/-1;color:var(--acc);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-top:10px}
-.sceneitem{text-align:left;padding:14px 16px;font-size:15px;border-radius:10px;background:var(--panel2)}
-.sceneitem.sub{font-size:14px;color:#cfd9e6}
-.sceneitem.pvw{box-shadow:inset 0 0 0 2px var(--grn);background:rgba(47,174,87,.18)}
-.sceneitem.pgm{box-shadow:inset 0 0 0 2px var(--red);background:rgba(224,58,58,.2)}
-#inputgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}
-.inputtile{background:#0a101a;border:2px solid var(--edge);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--txt)}
-.inputtile .thumb{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
-.inputtile .thumb iframe{position:absolute;left:0;top:0;width:1400px;height:896px;border:0;transform-origin:0 0;pointer-events:none}
-.inputtile .thumb .tilelabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1px;color:#cfd9e6;background:linear-gradient(160deg,#1c2f47,#0a101a);text-align:center;padding:8px}
-.inputtile .cap{display:flex;justify-content:space-between;padding:8px 10px;font-size:13px;font-weight:700}
-.inputtile.pvw{border-color:var(--grn)} .inputtile.pgm{border-color:var(--red)}
-/* lists */
-.srcrow,.vid{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--edge)}
-.srcrow .eye{background:transparent;border:0;font-size:18px;color:var(--dim);min-height:44px;min-width:44px}
-.srcrow .eye.on{color:var(--acc)} .srcrow b,.vid b{flex:1;font-weight:600}
-.vid.pvw{background:rgba(47,174,87,.15);border-radius:8px}
-progress{width:100%;height:16px;display:none;margin-top:8px}
-/* lower third */
-#ltprev{background:linear-gradient(160deg,#123058,#06101f);border-radius:12px;height:150px;position:relative;overflow:hidden;margin-top:14px}
-#ltprev .lt{position:absolute;left:18px;bottom:18px;background:rgba(4,12,24,.92);border-left:6px solid var(--acc);padding:10px 16px;border-radius:6px;max-width:92%}
-#ltprev .lt b{font-size:22px;display:block}#ltprev .lt span{color:#9fc2e8;font-size:14px}
-#ltprev .lt.viper{border-left-color:#7ee787}#ltprev .lt.gulfx{border-left-color:#ff7ab6}
-#ltprev .lt.minimal{background:rgba(0,0,0,.55);border-left:0}
-/* audio/cues/deck */
-.mixerrow{display:flex;align-items:center;gap:14px;padding:10px 0}
-.mixerrow b{min-width:70px}.mixerrow input[type=range]{flex:1;accent-color:var(--grn);min-height:0}
-.meter{width:10px;height:48px;background:#0a101a;border:1px solid var(--edge);position:relative;overflow:hidden;border-radius:4px}
-.meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--grn) 60%,#f5b921 82%,var(--red));height:0%}
-.cuegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.cuebtn{padding:20px 8px;font-weight:800;font-size:16px;border-radius:12px}
-#sdkeys{display:grid;gap:8px;margin-top:14px;max-width:640px}
-.sdkey{aspect-ratio:1;border-radius:10px;background:var(--panel2);border:1px solid var(--edge);color:var(--txt);font-size:12px;font-weight:700;padding:4px;overflow:hidden}
-.sdkey.pvw{background:rgba(47,174,87,.4)} .sdkey.pgm{background:rgba(224,58,58,.45)}
-kbd{background:#0a101a;border:1px solid var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12px}
-/* injected panels: flatten boxes-in-boxes */
-.schedrow{display:grid;grid-template-columns:auto 136px 1fr 1.2fr auto;gap:10px;align-items:center;
-    padding:12px 0;border-bottom:1px solid var(--edge)}
-  .schedrow.off{opacity:.45}
-  .schedrow input[type=checkbox]{width:24px;height:24px;min-height:0}
-  .schedrow .del{color:#ff8a8a}
-  @media(max-width:640px){.schedrow{grid-template-columns:auto 104px 1fr auto}
-    .schedrow .schedact{grid-column:2/5}}
-.cbovp section,#rundown-dock section{background:transparent!important;border:0!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;padding:6px 0 18px!important;margin:0 0 18px!important}
-/* r5 mobile: iOS no-zoom inputs, safe areas, 44px targets, landscape */
-@media(max-width:760px){input,select,textarea{font-size:16px!important}
- body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
-  padding-bottom:env(safe-area-inset-bottom)}
- .srcrow .eye{min-height:44px;min-width:44px}
- .chk{min-height:44px}.chk input,.schedrow input[type=checkbox]{width:28px;height:28px;flex:none}
- summary{min-height:44px;display:flex;align-items:center}
- .tabs button{min-height:54px}}
-@media(orientation:landscape) and (max-height:500px){
- #onairbar{grid-template-columns:1fr 1fr!important}
- #studioclock .sc-time{font-size:30px}.tabpage{padding:14px}}
-@media(max-width:760px){
- #onairbar{grid-template-columns:1fr}
- main{padding:6px 12px 32px}#menubar,#status{padding-left:12px;padding-right:12px}
- #conn{margin-left:0;width:100%;justify-content:flex-start}
- .tabpage{padding:16px}
- #take{padding:16px 40px}
-}
-/* uniform button sizing (Luke, Dec 13 2026): same size within each group */
-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
- text-align:center;line-height:1.2;min-height:52px;padding:8px 16px}
-.tabpage button{min-height:52px!important}
-.tabpage .sceneitem{min-height:52px!important}
-.tabpage .inputtile{min-height:0!important}
-.vid button{flex:0 0 96px;width:96px;height:52px}
-.cbovp-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.cbovp-btns>button{width:100%;min-width:0}
-.cbg-tpls{grid-auto-rows:1fr}
-.cbg-tpls>button{height:100%}
-.cbtick-mode,.cbtick-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cbtick-mode>button,.cbtick-seg>button{width:100%;min-width:0;padding:8px 6px}
-.row{align-items:stretch}
-.row>button{flex:1 1 0;min-width:0}
-#conn button{flex:0 0 116px;width:116px;height:48px;padding:8px 10px}
-.srcrow .eye{flex:0 0 48px;width:48px;height:48px;padding:0}
-#transbar{display:grid;grid-template-columns:110px repeat(5,176px);
- justify-content:center;align-items:stretch;padding:20px 0 6px}
-#transbar select{width:110px;height:60px;min-height:60px}
-#transbar button{width:176px;height:60px;padding:8px 12px;font-size:15px;white-space:nowrap}
-#transbar #take{font-size:22px}
-#transbar #cutbtn{font-size:17px}
-.tabs button{flex:0 0 132px;width:132px;height:54px;padding:8px 10px}
-#scenelist{grid-auto-rows:52px}
-.scenegroup{align-self:end;padding-bottom:2px}
-.sceneitem{justify-content:flex-start;height:52px;padding:8px 16px}
-#inputgrid{grid-auto-rows:1fr}
-.inputtile{display:block;height:100%;padding:0;min-height:0}
-.cuegrid{grid-auto-rows:64px}
-.cuebtn{height:64px;padding:8px}
-#sdkeys{grid-auto-rows:1fr}
-.sdkey{width:100%;height:100%;min-height:64px;padding:6px}
-.cbovp-btns>button{flex:1 1 150px;min-width:0}
-.cbg-seg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
-.cbg-seg>button{width:100%;height:48px;padding:8px 6px}
-.cbg-send{grid-auto-rows:1fr}
-.cbg-send>button{height:100%}
-.cblt-grid{grid-auto-rows:1fr}
-.cblt-grid>button{height:100%}
-.cbtick-row button{min-width:88px;height:48px}
-@media(max-width:1120px){
- #transbar{grid-template-columns:repeat(3,1fr);width:100%}
- #transbar select,#transbar button{width:100%}
-}
-@media(max-width:760px){
- #transbar{grid-template-columns:1fr 1fr}
- #transbar select,#transbar button{height:56px;min-height:56px}
- #take{padding:8px 12px}
- .tabs button{flex-basis:124px;width:124px}
- #conn button{flex-basis:108px;width:108px}
- .row{flex-wrap:wrap}
- .row>button{flex:1 1 140px!important}
- .row>input,.row>select{flex:1 1 160px;min-width:0}
- .sdkey{font-size:11px;padding:4px;word-break:break-word}
-}
-
-/* action buttons = fixed right sidebar (Luke, Dec 13 2026) */
-#transbar .sidehead{color:var(--dim);font-size:12px;font-weight:900;letter-spacing:2px;
- text-transform:uppercase;border-top:1px solid var(--edge);padding-top:14px;margin-top:4px;text-align:center}
-@media(min-width:901px){
- body{padding-right:240px}
- #transbar{position:fixed;top:0;right:0;bottom:0;width:240px;z-index:60;
-  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
-  gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
-  background:#0f1a29;border-left:1px solid var(--edge);overflow-y:auto;overscroll-behavior:contain}
- #transbar::before{content:"ACTIONS";color:var(--dim);font-size:12px;font-weight:900;
-  letter-spacing:2px;text-align:center}
- #transbar select,#transbar button{width:100%;height:52px;min-height:52px;flex:none;
-  padding:8px 12px;white-space:normal}
- #transbar .sidecue{height:44px;min-height:44px;font-size:15px;font-weight:800}
-}
-@media(max-width:900px){
- body{padding-bottom:calc(242px + env(safe-area-inset-bottom))}
- #transbar{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:60;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-  background:rgba(15,26,41,.97);border-top:1px solid var(--edge);
-  max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
- #transbar::before{content:none}
- #transbar .sidehead{display:none}
- #transbar select,#transbar button{width:100%;height:48px;min-height:48px;
-  padding:4px 2px;font-size:13px;white-space:normal}
- #transbar #take{font-size:17px}
- #transbar .sidecue{height:48px;min-height:48px;font-size:13px;font-weight:800}
-}
-
-/* declutter (Luke, Dec 13 2026): compact header/clock, wrapped tab rows,
-   collapsed slate editor, phone action bar = essentials only */
-#menubar{padding:10px 20px 6px;gap:10px}
-#menubar .title{font-size:16px}
-#status{font-size:12.5px;padding-bottom:2px}
-#studioclock{padding:0 0 8px}
-#studioclock .sc-time{font-size:clamp(28px,2.6vw,38px)}
-#dock{margin-top:8px}
-.tabpage{padding:18px}
-.tabpage h3{margin:18px 0 8px}
-@media(min-width:901px){
- .tabs{flex-wrap:wrap;overflow-x:visible}
- .tabs button{flex:1 1 96px;width:auto;height:46px;min-height:46px;padding:6px 8px;font-size:13px;white-space:normal;line-height:1.15}
-}
-details#slatectl>summary{cursor:pointer;font-weight:900;letter-spacing:1px;text-transform:uppercase;
- color:#ff8a8a;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
-details#slatectl>summary::-webkit-details-marker{display:none}
-details#slatectl>summary::after{content:"\25B8 tap to open";color:var(--dim);font-size:12px;letter-spacing:.5px;text-transform:none}
-details#slatectl[open]>summary::after{content:"\25BE tap to close"}
-@media(max-width:900px){
- #transbar .sidecue{display:none}
- body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
- #studioclock .sc-time{font-size:34px}
- #menubar{gap:6px 10px}
-}
-
-/* declutter v2 (Luke, Dec 14 2026): primary tabs + More, slim header */
-@media (max-width:900px){.tabs{flex-wrap:wrap;overflow-x:visible}}
-#menubar{padding:8px 20px 2px}
-#menubar .menu{display:none}
-#conn{gap:8px}
-#conn button{flex:0 0 auto;width:auto;min-width:84px;height:44px}
-#status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:0}
-main{max-width:1280px;padding-top:4px}
-#studioclock{gap:12px;padding:2px 0 6px}
-#studioclock .sc-time{font-size:26px}
-#studioclock .sc-date{font-size:13px}
-#dock{margin-top:4px;border-radius:12px}
-.tabs button{order:1}
-#moretabs{order:99;flex:0 0 auto!important;color:var(--acc)!important;font-weight:900}
-body:not(.tabs-more) .tabs button[data-tab="setup"],
-body:not(.tabs-more) .tabs button[data-tab="graphics"],
-body:not(.tabs-more) .tabs button[data-tab="score"],
-body:not(.tabs-more) .tabs button[data-tab="music"],
-body:not(.tabs-more) .tabs button[data-tab="shoutouts"],
-body:not(.tabs-more) .tabs button[data-tab="audience"],
-body:not(.tabs-more) .tabs button[data-tab="fbcomments"],
-body:not(.tabs-more) .tabs button[data-tab="ads"],
-body:not(.tabs-more) .tabs button[data-tab="proof"],
-body:not(.tabs-more) .tabs button[data-tab="ships"],
-body:not(.tabs-more) .tabs button[data-tab="stream"],
-body:not(.tabs-more) .tabs button[data-tab="deck"],
-body:not(.tabs-more) .tabs button[data-tab="tests"],
-body:not(.tabs-more) .tabs button[data-tab="settings"]{display:none!important}
-.tabpage{padding:16px 18px}
-details#slatectl{border-width:1px!important;padding:2px 14px!important;margin-bottom:10px!important}
-details#slatectl>summary{font-size:13px;min-height:40px}
-#scenelist{gap:8px;grid-auto-rows:48px;margin-top:10px!important}
-.sceneitem{height:48px;min-height:48px!important}
-.scenegroup{margin-top:14px;padding-top:10px;border-top:1px solid var(--edge)}
-.scenegroup:first-child{margin-top:0;padding-top:0;border-top:0}
-@media(max-width:900px){
- #menubar{padding:8px 12px 2px}
- #menubar .title{font-size:14px;letter-spacing:1px}
- #conn{width:auto;margin-left:auto;flex-wrap:nowrap}
- #conntext{display:none}
- #conn button{min-width:64px;height:44px;padding:6px 8px;font-size:13px}
- #status{font-size:12px}
- #studioclock{flex-wrap:nowrap;gap:8px}
- #studioclock .sc-time{font-size:24px;order:0;flex-basis:auto}
- #studioclock .sc-date{font-size:11px}
- #studioclock .sc-zone{display:none}
- .tabpage{padding:14px 12px}
- #cb-relay-text{display:none}
- #scenelist{grid-template-columns:1fr 1fr}
- .sceneitem{font-size:13px;padding:8px 10px}
-}
+#status{background:#070b12;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;
+font-size:14px;min-height:44px;white-space:pre-wrap}
+#landing{display:none;background:#3a2c05;border:1px solid var(--gold);color:#ffe9a8;
+border-radius:8px;padding:10px 12px;margin-top:8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid button{text-align:left;font-weight:700}
+.grid button.sel{outline:3px solid var(--green)}
+.grid button.live{outline:3px solid var(--red)}
+.group{grid-column:1/-1;color:var(--gold);font-weight:900;letter-spacing:2px;
+text-transform:uppercase;font-size:12px;margin-top:8px}
+#rundown{list-style:none;margin:0;padding:0}
+#rundown li{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--edge);
+border-radius:8px;margin-bottom:6px;background:var(--panel2)}
+#rundown li.next{border-color:var(--green)}#rundown li.done{opacity:.45}
+#rundown .n{font-weight:900;color:var(--dim);width:24px}
+#rundown b{flex:1;font-size:14px}
+#rundown button{min-height:36px;padding:4px 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button.on{background:var(--gold);color:#111;font-weight:900}
+.tabpage{display:none}.tabpage.on{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.note{color:var(--dim);font-size:13px}
+.cuegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.cuegrid button{min-height:60px;font-weight:900;font-size:16px}
+.spon{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.spon button{min-height:56px;font-weight:800}
+#slateprev{border-radius:10px;padding:20px;text-align:center;color:#fff;margin-top:12px;
+background:radial-gradient(120% 90% at 50% 0%,#12325e,#071426)}
 </style></head><body>
-
-<div id="menubar">
-  <div class="title">COAST <span>BEACON</span> CONTROL ROOM</div>
-  <div class="menu">GulfX TV</div>
-  <div id="conn"><span id="conndot"></span><span id="conntext">No token</span>
-    <button id="litebtn" onclick="toggleLite()" title="Lite mode: no live thumbnails (saves memory on phones)">Lite</button>
-    <button onclick="tab('settings')">Connect</button></div>
-</div>
-<div id="status" role="status" aria-live="polite">Ready. Pick a scene, then TAKE. Live control is built in via relay — no token, no setup. Commands land in about 1&ndash;2 seconds.</div>
-
+<header>
+ <div class="logo">COAST <span>BEACON</span> CONTROL</div>
+ <div id="clock">--:--:--</div>
+ <div id="conn"></div>
+</header>
 <main>
-  <div id="studioclock" aria-label="Studio clock, Central time">
-    <div class="sc-date" id="sc-date">—</div>
-    <div class="sc-time" id="sc-time">--:--:--</div>
-    <div class="sc-zone">CENTRAL</div>
-  </div>
-  <div id="landing" role="status" aria-live="polite"></div>
+<div>
+ <div class="panel"><div class="mons">
+  <div class="mon pgm"><div class="tag">● PROGRAM</div>
+   <div class="name" id="pgmname">Rotation</div><div class="sub" id="pgmsub">On air now</div></div>
+  <div class="mon pvw"><div class="tag">● PREVIEW</div>
+   <div class="name" id="pvwname">— select —</div><div class="sub">TAKE sends preview to air</div></div>
+ </div></div>
+ <div class="panel">
+  <div class="bus pgm"><div class="blabel">PROGRAM</div><div id="pgmbus" style="display:contents"></div></div>
+  <div class="bus pvw"><div class="blabel">PREVIEW</div><div id="pvwbus" style="display:contents"></div></div>
   <div id="transbar">
-    <select id="transition" title="Transition" aria-label="Transition">
-      <option value="cut">Cut</option><option value="fade" selected>Fade</option><option value="slide">Slide</option>
-    </select>
-    <button id="take" onclick="take()">TAKE</button>
-    <button id="cutbtn" onclick="take('cut')">CUT</button>
-    <button id="holdbtn" onclick="toggleHold()">&#10073;&#10073; Hold Live</button>
-    <button onclick="resumeRotation()">&#9654; Resume rotation</button>
-    <div class="sidehead">Cues</div>
-    <button class="sidecue" onclick="fireCue('Sting','cues/cue-sting.mp3')">&#9654; Sting</button>
-    <button class="sidecue" onclick="fireCue('Alert','cues/cue-alert.mp3')">&#9654; Alert</button>
-    <button class="sidecue" onclick="fireCue('Applause','cues/cue-applause.mp3')">&#9654; Applause</button>
-    <button class="sidecue" onclick="fireCue('Drumroll','cues/cue-drumroll.mp3')">&#9654; Drumroll</button>
-    <button class="sidecue" onclick="fireCue('Air Horn','cues/cue-horn.mp3')">&#9654; Air Horn</button>
-    <button class="sidecue" onclick="fireCue('Whoosh','cues/cue-whoosh.mp3')">&#9654; Whoosh</button>
-    <button class="sidecue" onclick="stopCue()">&#9632; Stop cue</button>
+   <select id="transition" aria-label="Transition">
+    <option value="cut">Cut</option><option value="fade" selected>Fade</option>
+    <option value="slide">Slide</option></select>
+   <button id="takebtn" onclick="take()">TAKE</button>
+   <button id="cutbtn" onclick="take('cut')">CUT</button>
+   <button id="holdbtn" onclick="toggleHold()">❚❚ Hold</button>
+   <button onclick="resumeRotation()">▶ Resume</button>
   </div>
-
-  <div id="dock">
-    <div class="tabs">
-      <button class="on" data-tab="scenes" onclick="tab('scenes')">Scenes</button>
-      <button data-tab="videos" onclick="tab('videos')">Videos</button>
-      <button data-tab="gfx" onclick="tab('gfx')">GFX</button>
-      <button data-tab="lower" onclick="tab('lower')">Lower Third</button>
-      <button data-tab="rundown" onclick="tab('rundown')">Rundown</button>
-      <button data-tab="director" onclick="tab('director')">Director</button>
-      <button data-tab="score" onclick="tab('score')">Score</button>
-      <button data-tab="cues" onclick="tab('cues')">Cues</button>
-      <button data-tab="camera" onclick="tab('camera')">Camera / Guest</button>
-      <button data-tab="deck" onclick="tab('deck')">Stream Deck</button>
-      <button data-tab="settings" onclick="tab('settings')">Settings</button>
-    </div>
-
-    <div class="tabpage on" id="tab-scenes">
-      <details id="slatectl" style="border:2px solid var(--red);border-radius:12px;padding:10px 16px;margin-bottom:14px">
-        <summary>Emergency Slate — Editor</summary>
-        <p class="note">Full-screen slate, overrides rotation. Edit anything below, preview it,
-          then TAKE SLATE. While it is on air, UPDATE LIVE changes the screen instantly.
-          A real NWS warning and a live Congress floor still outrank it.</p>
-        <div class="row">
-          <div><label for="slatesev">Severity / color</label>
-            <select id="slatesev" onchange="slatePreview()">
-              <option value="technical">Technical — navy / gold</option>
-              <option value="info">Info — navy / blue</option>
-              <option value="warning">Warning — amber</option>
-              <option value="emergency">Emergency — red</option>
-            </select></div>
-          <div><label for="slatepreset">Preset</label>
-            <select id="slatepreset" onchange="slateLoadPreset(this.value)"></select></div>
-        </div>
-        <label for="slatehead">Headline (big text)</label>
-        <input id="slatehead" maxlength="90" placeholder="We'll Be Right Back" oninput="slatePreview()">
-        <label for="slatesub">Sub-headline</label>
-        <input id="slatesub" maxlength="90" placeholder="Technical Difficulties" oninput="slatePreview()">
-        <label for="slatemsg">Message body</label>
-        <textarea id="slatemsg" maxlength="600" rows="3"
-          placeholder="e.g. Storm knocked us offline — crew is working on it now." oninput="slatePreview()"></textarea>
-        <label>Message lines (bullets on screen)</label>
-        <div id="slatelines"></div>
-        <button onclick="slateAddLine('')" style="margin-top:8px">+ Add line</button>
-        <label for="slatecontact">Contact / info line (bottom box)</label>
-        <input id="slatecontact" maxlength="120" placeholder="e.g. Updates: facebook.com/GulfXTV" oninput="slatePreview()">
-        <label>Preview — what viewers see</label>
-        <div id="slateprev" style="border-radius:12px;padding:22px 18px;text-align:center;color:#fff;
-             background:radial-gradient(120% 90% at 50% 0%,#12325e 0%,#0b2447 48%,#071426 100%)">
-          <div style="font-weight:900;letter-spacing:4px">COAST <span style="color:#f5b921">BEACON</span></div>
-          <div id="slateprev-head" style="font-size:34px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-top:14px">We&rsquo;ll Be Right Back</div>
-          <div id="slateprev-sub" style="font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f5b921;margin-top:8px">Technical Difficulties</div>
-          <div id="slateprev-msg" style="display:none;margin:14px auto 0;max-width:560px;background:rgba(4,12,24,.55);
-               border:1.5px solid rgba(245,185,33,.5);border-radius:10px;padding:12px 16px"></div>
-          <div id="slateprev-lines" style="display:none;margin:12px auto 0;max-width:560px;text-align:left;font-weight:700"></div>
-          <div id="slateprev-contact" style="display:none;margin:14px auto 0;width:fit-content;font-weight:800;
-               letter-spacing:1px;border:2px solid #f5b921;border-radius:10px;padding:8px 18px;color:#f5b921"></div>
-        </div>
-        <div class="row" style="margin-top:14px">
-          <button id="slatetake" style="background:var(--red);color:#fff;font-weight:900;letter-spacing:1px"
-            onclick="slateTake()">TAKE SLATE</button>
-          <button id="slateupdate" onclick="slateTake()">UPDATE LIVE</button>
-          <button id="slaterelease" onclick="slateRelease()">RELEASE — BACK TO ROTATION</button>
-        </div>
-        <div class="row" style="margin-top:10px">
-          <button onclick="slateSavePreset()">Save as preset</button>
-          <button onclick="slateDeletePreset()">Delete preset</button>
-          <button onclick="slateClear()">Clear editor</button>
-        </div>
-        <p class="note" id="slatestate" style="margin-top:10px"></p>
-      </details>
-      <p class="note">Click = select, then TAKE. Double-click = straight to air.</p>
-      <div id="scenelist" style="margin-top:14px"></div>
-      <h3>Inputs</h3>
-      <label class="chk"><input type="checkbox" id="thumbtoggle" onchange="setThumbs(this.checked)"> Live thumbnails (off = static tiles, saves memory)</label>
-      <div id="inputgrid"></div>
-    </div>
-
-    <div class="tabpage" id="tab-videos">
-      <p class="note">Click Select, then TAKE to air.</p>
-      <label class="chk"><input type="checkbox" id="loop"> Loop video until I resume rotation</label>
-      <div id="videos">Loading list&hellip;</div>
-      <h3>Upload</h3>
-      <div class="row"><input type="file" id="upfile" accept="video/mp4,video/*">
-      <button class="big" style="flex:0 0 auto" onclick="uploadVideo()">Upload</button></div>
-      <progress id="upprog" max="100" value="0"></progress>
-      <p class="note" style="margin-top:8px">Keep uploads under 25 MB if you can. Over 90 MB will be refused.</p>
-    </div>
-
-    <div class="tabpage" id="tab-gfx">
-      <h3>Overlays on air</h3>
-      <button id="allgfxoff" style="width:100%;margin-bottom:14px;background:#7a1414;color:#fff;font-weight:900;letter-spacing:1px" onclick="allGfxOff()">ALL GFX OFF — every pack</button>
-      <div id="overlays"></div>
-      <div id="clockctl" style="border:1px solid var(--edge);border-radius:12px;padding:14px 16px;margin:14px 0">
-        <div class="row" style="align-items:center">
-          <b style="flex:2">Clock — date + time (seconds, Central)</b>
-          <button id="clocktoggle" onclick="clockToggle()" style="flex:1">Clock: ON</button>
-        </div>
-        <div class="row">
-          <div><label for="clocksize">Size <span id="clocksizeval">100%</span></label>
-            <input id="clocksize" type="range" min="50" max="180" step="5" value="100"
-              oninput="$('clocksizeval').textContent=this.value+'%'" onchange="clockSave()"></div>
-          <div><label for="clockcorner">Corner</label>
-            <select id="clockcorner" onchange="clockSave()">
-              <option value="tr" selected>Top bar (right)</option>
-              <option value="tl">Top left</option>
-              <option value="bl">Bottom left</option>
-              <option value="br">Bottom right</option>
-            </select></div>
-        </div>
-        <p class="note" id="clockstate" style="margin-top:8px"></p>
-      </div>
-      <label for="sponsor">Sponsor card</label>
-      <select id="sponsor"><option value="greenowl">Green Owl Services Pest Control</option>
-      <option value="sound228">The Sound 228</option><option value="burgerbar">The Burger Bar</option>
-      <option value="shirtshack">Shirt Shack</option><option value="gulfx">GulfX TV (house)</option></select>
-      <label for="breaktext">Breaking-news banner text</label>
-      <input id="breaktext" placeholder="BREAKING: ...">
-      <label for="tickertext">Ticker override text (replaces The Pulse crawl)</label>
-      <input id="tickertext" placeholder="Your message scrolling on the bottom...">
-      <button class="big" style="width:100%;margin-top:16px" onclick="sendState()">Apply GFX</button>
-      <p class="note" style="margin-top:8px">Eye = on/off on air, applies right away via relay (no token needed). Featured comment can be manual paste here or pulled in the FB Comments tab — nothing airs until you feature it. A real NWS severe warning always covers this pack.</p>
-      <div id="overlays-panel" style="margin-top:10px"></div>
-    </div>
-
-    <div class="tabpage" id="tab-lower">
-      <label for="ltname">Name / headline</label><input id="ltname" placeholder="Luke Gray">
-      <label for="lttitle">Title / second line</label><input id="lttitle" placeholder="GulfX TV">
-      <div class="row"><div><label>Style</label><select id="ltstyle" onchange="ltPreview()">
-      <option value="beacon">Coast Beacon navy/gold</option><option value="viper">Storm Viper</option>
-      <option value="gulfx">GulfX TV</option><option value="minimal">Minimal</option></select></div>
-      <div><label>Auto-hide</label><select id="lthide">
-      <option value="5">5 seconds</option><option value="10" selected>10 seconds</option>
-      <option value="15">15 seconds</option><option value="0">Manual</option></select></div></div>
-      <div id="ltprev"><div class="lt" id="ltprevbox"><b id="ltprevname">Luke Gray</b><span id="ltprevtitle">GulfX TV</span></div></div>
-      <div class="row" style="margin-top:16px">
-      <button class="big" onclick="showLT()">Show on air</button>
-      <button onclick="hideLT()">Hide</button></div>
-    </div>
-
-    <div class="tabpage" id="tab-rundown">
-      <div class="row" style="flex-wrap:wrap">
-        <button onclick="replayNow('restart')">&#8635; Replay video from start</button>
-        <button onclick="replayNow('back30')">&#8635; Replay back 30s</button>
-      </div>
-      <p class="note" style="margin:10px 0 18px">Replay works on buffered play-now/rundown video only — live scenes cannot replay.</p>
-      <div id="rundown-dock"></div>
-    </div>
-
-    <div class="tabpage" id="tab-director">
-      <h3>Auto Director — Daily Schedule</h3>
-      <p class="note">The channel fires each enabled entry once a day at its time
-        (Central). A live Congress floor, an NWS warning, the emergency slate, a
-        running rundown, or a manual hold outrank the director — the entry queues
-        up to 5 minutes, then drops for the day. Two entries at the same minute:
-        the second queues to the next minute on save (shown below) instead of
-        silently never airing.</p>
-      <div id="schedlist"></div>
-      <div class="row" style="margin-top:16px;flex-wrap:wrap">
-        <button onclick="schedAdd()">+ ADD ENTRY</button>
-        <button class="big" onclick="schedSave()">SAVE SCHEDULE</button>
-      </div>
-      <h3>Preset packs (adds rows — review, then SAVE)</h3>
-      <div class="row" style="flex-wrap:wrap">
-        <button onclick="schedPreset('morning')">Morning pack</button>
-        <button onclick="schedPreset('evening')">Evening pack</button>
-        <button onclick="schedPreset('overnight')">Overnight pack</button>
-        <button onclick="schedPreset('weekend')">Weekend pack</button>
-      </div>
-      <p class="note" id="schedstate" style="margin-top:10px"></p>
-    </div>
-
-    <div class="tabpage" id="tab-score">
-      <div id="score-slot"></div>
-    </div>
-
-    <div class="tabpage" id="tab-cues">
-      <div class="cuegrid" id="cuegrid"></div>
-      <label for="cuevol">Cue volume</label>
-      <div class="mixerrow"><b>Cues</b>
-        <input type="range" id="cuevol" min="0" max="100" value="90" oninput="$('cuevolpct').textContent=this.value+'%'">
-        <span id="cuevolpct" style="width:48px;text-align:right">90%</span></div>
-      <button style="width:100%" onclick="stopCue()">&#9632; Stop cue on air</button>
-      <p class="note" style="margin-top:8px">Cue plays here instantly as a preview and on the broadcast in about 1–2 seconds via relay. In OBS, the browser source must not be muted for cues to air.</p>
-      <h3>Video audio</h3>
-      <div class="mixerrow"><b>Video</b>
-        <input type="range" id="vol" aria-label="Video volume" min="0" max="100" value="100" oninput="volLabel()">
-        <span id="volpct" style="width:48px;text-align:right">100%</span>
-        <div class="meter"><i id="volmeter"></i></div></div>
-      <label class="chk"><input type="checkbox" id="mute"> Mute play-now videos</label>
-      <button class="big" style="width:100%" onclick="sendState()">Apply audio</button>
-      <p class="note" style="margin-top:8px">Controls videos you take to air. Rotation scene audio (Congress, Coast Checks) keeps its own level.</p>
-    </div>
-
-    <div class="tabpage" id="tab-camera">
-      <p class="note"><b>How it really works:</b> the call lives in the exact receiver page that accepts the guest code. <b>(A) OBS:</b> add <code>camera.html?mode=receive</code> as its own OBS Browser Source, use OBS <b>Interact</b> to paste the guest code there, then show/hide that source in OBS. <b>(B) Channel receiver:</b> paste the guest code into the channel source via OBS Interact, then Show/Hide here. A code exchanged in the preview below does <b>not</b> transfer to the channel receiver.</p>
-      <label>Guest link (send this to your guest)</label>
-      <div class="row"><input id="guestlink" readonly value="https://gulfxtv.github.io/gulfx-ticker/guest.html">
-      <button class="big" style="flex:0 0 auto" onclick="copyGuestLink()">Copy</button></div>
-      <div class="row" style="margin-top:14px;flex-wrap:wrap">
-        <button onclick="window.open('camera.html?mode=send','_blank')">Open my camera (send)</button>
-        <button onclick="window.open('camera.html?mode=receive&amp;label=GUEST','_blank')">Open receiver tab</button>
-        <button onclick="loadCamPreview()">Load receiver preview (test codes)</button>
-        <button onclick="unloadCamPreview()">Unload preview</button>
-      </div>
-      <div id="campvwbox" style="display:none;margin-top:14px"><iframe id="campvw" title="Camera receiver preview" allow="autoplay; camera; microphone" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe></div>
-      <label for="camname">Guest / camera name (lower third)</label>
-      <input id="camname" placeholder="Sarah from Biloxi">
-      <div class="row" style="margin-top:14px;flex-wrap:wrap">
-        <button class="big" onclick="cameraState(true)">Show on air</button>
-        <button onclick="cameraState(false)">Hide</button>
-        <button onclick="cameraMute(true)">Mute guest</button>
-        <button onclick="cameraMute(false)">Unmute</button>
-        <button onclick="cameraReset()">Reset receiver</button>
-      </div>
-      <p class="note" id="camstate" style="margin-top:10px;font-weight:700"></p>
-      <p class="note" style="margin-top:6px">Show/Hide/mute/name land in about 1–2 seconds via relay. Guest codes never go through control.json. Same Wi-Fi works best. Shown/muted/name are remembered on this browser and re-read from the channel state on reload.</p>
-    </div>
-
-    <div class="tabpage" id="tab-deck">
-      <button class="big" style="width:100%" onclick="connectDeck()">Connect Stream Deck (USB)</button>
-      <p class="note" id="deckstate" style="margin-top:10px">WebHID needs Chrome/Edge on desktop. Safari/iPhone cannot — use the hotkeys below.</p>
-      <div class="row" style="margin-top:14px;flex-wrap:wrap">
-        <button onclick="deckPage(0)">Page 1 Scenes</button>
-        <button onclick="deckPage(1)">Page 2 GFX</button>
-        <button onclick="deckPage(2)">Page 3 Cues</button>
-        <button onclick="deckPage(3)">Page 4 Add-All</button></div>
-      <div id="sdkeys"></div>
-      <h3>Keyboard hotkeys</h3>
-      <p class="note"><kbd>1</kbd>–<kbd>9</kbd> select scene &bull; <kbd>T</kbd>/<kbd>Enter</kbd> TAKE &bull; <kbd>C</kbd> CUT &bull; <kbd>R</kbd> resume &bull; <kbd>H</kbd> hold &bull; <kbd>L</kbd> lower third &bull; <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> cue sting/alert/horn &bull; <kbd>Space</kbd> stop cue &bull; <kbd>M</kbd> master mute &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> move between tabs. Hotkeys never fire while typing in a field.</p>
-    </div>
-
-    <div class="tabpage" id="tab-settings">
-      <h3>Connect (one time)</h3>
-      <div id="connectdock">
-      <p class="note">Paste a GitHub token. Stored <b>only in this browser</b> &mdash; never in the page or repo. Do not share it with anyone, including Rico.</p>
-      <p class="note" style="margin-top:8px">Make one: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens</a>. Repository: <b>only gulfxtv/gulfx-ticker</b>. Permission: <b>Contents read/write</b>. Nothing else.</p>
-      <label for="token">GitHub token</label>
-      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-      <div class="row" style="margin-top:12px"><button class="big" onclick="saveToken()">Save</button>
-      <button onclick="testToken()">Test</button>
-      <button onclick="forgetToken()">Forget</button></div>
-      <p class="note" id="tokstate" style="margin-top:8px"></p>
-      </div>
-      <h3>Customization</h3>
-      <div class="row"><div><label>Accent color</label><input type="color" id="accent" value="#f5b921" style="height:48px"></div>
-      <div><label>Logo bug corner</label><select id="bugcorner">
-      <option value="tr">Top right</option><option value="tl">Top left</option>
-      <option value="br">Bottom right</option><option value="bl">Bottom left</option></select></div>
-      <div><label>Bug size</label><select id="bugsize">
-      <option value="70">Small</option><option value="100" selected>Medium</option><option value="140">Large</option></select></div></div>
-      <label>Scene hold override (seconds, 0 = normal)</label>
-      <input type="number" id="holdsec" value="0" min="0" max="300">
-      <div class="row" style="margin-top:16px"><button class="big" onclick="sendState()">Apply settings</button>
-      <button onclick="resetAll()">Reset defaults</button></div>
-      <!-- Coast Beacon BACKUP CHANNEL — Settings tab snippet.
-           Integration: paste inside <div class="tabpage" id="tab-settings"> in
-           control.html (after the Apply settings row). No JS required.
-           Links assume backup.html + the snapshot zip are deployed to
-           gulfxtv.github.io/gulfx-ticker/ alongside control.html. -->
-      <div class="row" style="margin-top:22px;border-top:1px solid #1e3a5f;padding-top:16px">
-        <h3 style="margin:0 0 8px">Backup channel</h3>
-        <p class="note" style="margin:0 0 12px">
-          If GitHub Pages goes down, the watchdog page swaps the channel to a
-          standby slate and brings it back automatically when the live site
-          answers again. Point the OBS Browser source at
-          <b>backup.html</b> instead of 24cast.html. For a full Pages outage,
-          keep the snapshot zip unzipped on the OBS machine and follow its
-          README (local-file / localhost steps).
-        </p>
-        <p style="margin:0">
-          <a class="big" style="display:inline-block;text-decoration:none;margin-right:10px"
-             href="backup.html" target="_blank" rel="noopener">Open backup.html</a>
-          <a class="big" style="display:inline-block;text-decoration:none"
-             href="coast-beacon-backup-2026-12-12.zip" download>Download backup snapshot (.zip)</a>
-        </p>
-      </div>
-      <h3>Help</h3>
-      <p class="note">Select a scene/video, then TAKE &mdash; OBS is the truth for what is on air. REC: not recording here, OBS records. Severe-weather warnings and a live Congress/gov floor outrank TAKE &mdash; it queues behind them up to 5 minutes, then drops.</p>
-    </div>
-  </div>
+  <div id="landing"></div>
+  <div id="status" style="margin-top:10px">Ready.</div>
+ </div>
+ <div class="panel"><h2>Scenes — tap to preview, double-tap to air</h2>
+  <div class="grid" id="scenelist"></div></div>
+ <div class="panel">
+  <div class="tabs" id="tabbar"></div>
+  <div class="tabpage" id="tab-videos"><h2>Videos</h2><div class="grid" id="videos"></div>
+   <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
+  <div class="tabpage" id="tab-slate"><h2>Emergency slate</h2>
+   <div class="row"><div><label>Severity</label><select id="slatesev" onchange="slatePreview()">
+    <option value="technical">Technical — navy/gold</option><option value="info">Info — navy/blue</option>
+    <option value="warning">Warning — amber</option><option value="emergency">Emergency — red</option></select></div>
+   <div><label>Preset</label><select id="slatepreset" onchange="slateLoadPreset(this.value)"></select></div></div>
+   <label>Headline</label><input id="slatehead" maxlength="90" placeholder="We'll Be Right Back" oninput="slatePreview()">
+   <label>Sub-headline</label><input id="slatesub" maxlength="90" placeholder="Technical Difficulties" oninput="slatePreview()">
+   <label>Message</label><textarea id="slatemsg" maxlength="600" rows="3" oninput="slatePreview()"></textarea>
+   <div id="slatelines"></div>
+   <button onclick="slateAddLine('')" style="margin-top:8px">+ Add line</button>
+   <label>Contact line</label><input id="slatecontact" maxlength="120" oninput="slatePreview()">
+   <div id="slateprev"><div id="slateprev-head" style="font-size:32px;font-weight:900;text-transform:uppercase">We'll Be Right Back</div>
+    <div id="slateprev-sub" style="font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f5b921">Technical Difficulties</div>
+    <div id="slateprev-msg"></div><div id="slateprev-lines" style="text-align:left"></div>
+    <div id="slateprev-contact" style="font-weight:800"></div></div>
+   <div class="row" style="margin-top:12px">
+    <button style="background:var(--red);color:#fff;font-weight:900" onclick="slateTake()">TAKE SLATE</button>
+    <button onclick="slateTake()">UPDATE LIVE</button>
+    <button onclick="slateRelease()">RELEASE</button></div>
+   <p class="note" id="slatestate"></p></div>
+  <div class="tabpage" id="tab-cues"><h2>Audio cues</h2>
+   <div class="cuegrid" id="cuegrid"></div>
+   <div class="row" style="margin-top:10px;align-items:center">
+    <button onclick="stopCue()">■ Stop cue</button>
+    <div><label>Cue volume</label><input type="range" id="cuevol" min="0" max="100" value="90"></div></div></div>
+  <div class="tabpage" id="tab-ticker"><h2>Ticker / breaking</h2>
+   <label>Ticker message</label><input id="tickertext" maxlength="240" placeholder="Type ticker message">
+   <label>Breaking banner</label><input id="breaktext" maxlength="160" placeholder="Breaking text">
+   <div class="row" style="margin-top:12px"><button onclick="sendTicker()">Send to air</button>
+   <button onclick="clearTicker()">Clear both</button></div></div>
+  <div class="tabpage" id="tab-sponsors"><h2>Sponsors</h2>
+   <div class="spon" id="sponlist"></div>
+   <p class="note">Tap = sponsor card on air. Scarlet Pearl / Raising Cane's are blocked from the channel.</p></div>
+  <div class="tabpage" id="tab-settings"><h2>Settings</h2>
+   <p class="note">Live control works over the built-in relay — no token needed.
+   Optional GitHub token saves a copy to control.json (fallback path).</p>
+   <label>GitHub token (optional)</label><input id="token" type="password" placeholder="Paste token">
+   <div class="row" style="margin-top:10px"><button onclick="saveToken()">Save token</button>
+   <button onclick="forgetToken()">Forget token</button></div>
+   <p class="note" id="tokstate"></p>
+   <button onclick="resetAll()">Reset overlays + resume rotation</button></div>
+ </div>
+</div>
+<aside><div class="panel"><h2>Rundown</h2>
+ <ol id="rundown"></ol>
+ <div class="row"><button onclick="rdAddSel()">+ Add preview</button>
+ <button onclick="rdNext()">▶ Next</button></div>
+ <button onclick="rdClear()" style="width:100%;margin-top:8px">Clear rundown</button>
+ <p class="note">Build a show order. Next airs the top item.</p></div>
+ <div class="panel"><h2>Quick</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+   <button onclick="quickScene('scene-intro','Intro')">Intro</button>
+   <button onclick="quickScene('scene-radar','Radar')">Radar</button>
+   <button onclick="quickScene('scene-sponsor','Sponsors')">Sponsors</button>
+   <button onclick="resumeRotation()">Rotation</button></div></div>
+</aside>
 </main>
-
-<script src="control-rundown.js?v=20261214btn1"></script>
-<script src="control-overlays-panel.js?v=20261214btn1"></script>
 <script>
-const OWNER='gulfxtv',REPO='gulfx-ticker',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+'use strict';
 const $=id=>document.getElementById(id);
-let hold=false, previewSel=null, liveLabel='Rotation', pendingCmd=null;
-/* ---- lite mode: iOS Safari dies with several live 24cast iframes ---- */
-const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function autoLite(){return IS_IOS||Math.min(screen.width,screen.height)<=760||window.innerWidth<=760;}
-let LITE=(()=>{const v=localStorage.getItem('cb_lite');return v==null?autoLite():v==='1';})();
-/* thumbnails default OFF everywhere incl. desktop (Luke, Dec 12 2026:
-   heavy); only an explicitly stored '1' turns them on — the toggle
-   in Scenes stays reversible and lite mode still forces them off */
-let thumbsOn=(()=>{const v=localStorage.getItem('cb_thumbs');return v==='1';})();
-let pvwLoaded=false,pgmLoaded=false,pvwWanted=false; /* monitors removed Dec 13 2026; flags kept for module compat */
-function applyLiteUI(){
- document.body.classList.toggle('lite',LITE);
- $('litebtn').classList.toggle('on',LITE);
- $('litebtn').textContent=LITE?'Lite: ON':'Lite: OFF';
- $('thumbtoggle').checked=thumbsOn&&!LITE;
- $('thumbtoggle').disabled=LITE;
-}
-function toggleLite(){LITE=!LITE;localStorage.setItem('cb_lite',LITE?'1':'0');
- if(LITE)unloadThumbs(); else if(thumbsOn)lazyThumbs();
- applyLiteUI();status(LITE?'Lite mode ON: static input tiles.':'Lite mode OFF'+(thumbsOn?' + thumbnails.':'; thumbnails off (toggle in Scenes).'));}
-/* Preview/Live monitors removed (Luke, Dec 13 2026): selection is
-   text-only now. Stubs kept so modules calling these never break. */
-function loadPreview(){}
-function unloadPreview(){pvwLoaded=false;}
-function loadLive(){}
-function unloadLive(){pgmLoaded=false;}
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden){if(typeof unloadThumbs==='function')unloadThumbs();}
- else if(!LITE&&thumbsOn&&typeof lazyThumbs==='function')lazyThumbs();
-});
+let previewSel=null,hold=false,lastKnownState={};
+function status(m){$('status').textContent=m;}
+setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('en-US',
+ {timeZone:'America/Chicago',hour12:true})+' CT';},500);
 const SCENES=[
  ['Flight Deck','group'],
- ['GPT — Gulfport','scene-flightdeck','KGPT','sub'],['MSY — New Orleans','scene-flightdeck','KMSY','sub'],
- ['PNS — Pensacola','scene-flightdeck','KPNS','sub'],['Mobile','scene-flightdeck','KMOB','sub'],
- ['Destin','scene-flightdeck','KVPS','sub'],['Panama City','scene-flightdeck','KECP','sub'],
- ['Baton Rouge','scene-flightdeck','KBTR','sub'],['Jackson','scene-flightdeck','KJAN','sub'],
+ ['GPT Gulfport','scene-flightdeck','KGPT'],['MSY New Orleans','scene-flightdeck','KMSY'],
+ ['PNS Pensacola','scene-flightdeck','KPNS'],['Mobile','scene-flightdeck','KMOB'],
+ ['Destin','scene-flightdeck','KVPS'],['Panama City','scene-flightdeck','KECP'],
+ ['Baton Rouge','scene-flightdeck','KBTR'],['Jackson','scene-flightdeck','KJAN'],
  ['Weather','group'],
- ['Radar','scene-radar'],['Radar Loop — Last Hour','scene-radarloop'],['Forecast','scene-forecast'],['Marine','scene-marine'],['Tides','scene-tides'],
+ ['Radar','scene-radar'],['Radar Loop','scene-radarloop'],['Forecast','scene-forecast'],
+ ['Marine','scene-marine'],['Tides','scene-tides'],
  ['Channel','group'],
- ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Flights Board','scene-flights'],['GPT Board','scene-gpt'],
- ['Intro v15 — First Video','scene-intro'],['Congress','scene-congress'],['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
+ ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Flights Board','scene-flights'],
+ ['GPT Board','scene-gpt'],['Intro','scene-intro'],['Congress','scene-congress'],
+ ['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
  ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
  ['Sports','scene-sports'],['Sponsors','scene-sponsor'],
  ['Coast Check AM','scene-ccmorning'],['Coast Check PM','scene-ccevening'],
  ['Flight Wall','scene-flightwall']];
-function sceneKey(s){return s[1]+'|'+(s[2]||'');}
-$('scenelist').innerHTML=SCENES.map((s,i)=>{
- if(s[1]==='group')return '<div class="scenegroup">'+s[0]+'</div>';
- return '<button class="sceneitem '+(s[3]||'')+'" id="scene-'+i+'" onclick="previewScene('+i+')" ondblclick="previewScene('+i+');take()">'+s[0]+'</button>';
-}).join('');
-const OVERLAYS=[
- ['logo','Logo bug (Coast Beacon)'],['live','LIVE bug'],
- ['weather','Weather bug (Gulfport)'],['sponsor','Sponsor card'],
- ['qr','Advertise QR card'],['breaking','Breaking-news banner'],['ticker','Ticker override']];
-$('overlays').innerHTML=OVERLAYS.map(o=>
- '<div class="srcrow"><button class="eye" id="eye-'+o[0]+'" title="Toggle on air" onclick="toggleEye(\''+o[0]+'\')">&#128065;</button>'+
- '<b>'+o[1]+'</b><input type="checkbox" id="ov-'+o[0]+'" style="width:18px;height:18px" onchange="eyeSync()"></div>').join('');
-function eyeSync(){OVERLAYS.forEach(o=>$('eye-'+o[0]).classList.toggle('on',$('ov-'+o[0]).checked));}
-function toggleEye(k){const c=$('ov-'+k);c.checked=!c.checked;eyeSync();sendState();}
-function tab(t){document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===t;
-  b.classList.toggle('on',on);b.setAttribute('role','tab');
-  b.setAttribute('aria-selected',on?'true':'false');});
- document.querySelectorAll('.tabpage').forEach(p=>{const on=p.id==='tab-'+t;
-  p.classList.toggle('on',on);p.setAttribute('role','tabpanel');});
- const ab=document.querySelector('#dock .tabs button[data-tab="'+t+'"]');
- if(ab&&ab.scrollIntoView)ab.scrollIntoView({block:'nearest',inline:'nearest'});}
-/* keyboard: Left/Right/Home/End move between tabs (roving via focus,
-   activation follows focus so the panel always matches the tab) */
-document.addEventListener('keydown',e=>{
- const bar=e.target&&e.target.closest?e.target.closest('#dock .tabs'):null;
- if(!bar||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- const btns=[...bar.querySelectorAll('button[data-tab]')].filter(b=>b.offsetParent!==null);
- const i=btns.indexOf(document.activeElement); if(i<0)return;
- e.preventDefault();
- const j=e.key==='Home'?0:e.key==='End'?btns.length-1:
-   (i+(e.key==='ArrowRight'?1:-1)+btns.length)%btns.length;
- btns[j].focus(); tab(btns[j].dataset.tab);
- btns[j].scrollIntoView({block:'nearest',inline:'nearest'});
-});
-/* ---- selection (no monitors; text status only) ---- */
-function setPreview(sel){
- previewSel=sel;
- document.querySelectorAll('.sceneitem').forEach(el=>{el.classList.remove('pvw');el.setAttribute('aria-pressed','false');});
- document.querySelectorAll('.vid').forEach(el=>el.classList.remove('pvw'));
- if(sel.kind==='scene'&&sel.idx!=null){const el=$('scene-'+sel.idx);if(el){el.classList.add('pvw');el.setAttribute('aria-pressed','true');}}
- if(sel.kind==='video'&&sel.el)sel.el.classList.add('pvw');
-}
-function previewScene(i){const s=SCENES[i];
- setPreview({kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:i});}
-function markLive(label){
- liveLabel=label;
- document.querySelectorAll('.sceneitem').forEach(el=>el.classList.remove('pgm'));
- if(previewSel&&previewSel.kind==='scene'&&previewSel.idx!=null){
-  const el=$('scene-'+previewSel.idx);if(el)el.classList.add('pgm');}
-}
-applyLiteUI();
-/* ---- token / GitHub ---- */
-function status(m){$('status').textContent=m;}
+const BUS=[['Radar','scene-radar'],['Forecast','scene-forecast'],['Traffic','scene-traffic'],
+ ['Flights','scene-flights'],['Deck GPT','scene-flightdeck','KGPT'],['Congress','scene-congress'],
+ ['NASA','scene-nasa'],['Intro','scene-intro'],['Sponsors','scene-sponsor'],['Moments','scene-coast']];
+function setPreview(sel){previewSel=sel;$('pvwname').textContent=sel?sel.label:'— select —';
+ document.querySelectorAll('#scenelist button,#videos button').forEach(b=>
+  b.classList.toggle('sel',!!sel&&b.dataset.key===sel.key));
+ document.querySelectorAll('#pvwbus .key').forEach(b=>
+  b.classList.toggle('on-pvw',!!sel&&b.dataset.key===sel.key));}
+function selScene(label,scene,airport){return{kind:'scene',scene,airport:airport||null,
+ label,key:scene+'|'+(airport||'')};}
+$('scenelist').innerHTML=SCENES.map(s=>s[1]==='group'
+ ?'<div class="group">'+s[0]+'</div>'
+ :'<button data-key="'+s[1]+'|'+(s[2]||'')+'" data-l="'+s[0]+'" data-s="'+s[1]+'" data-a="'+(s[2]||'')+'">'+s[0]+'</button>').join('');
+document.querySelectorAll('#scenelist button').forEach(b=>{
+ b.onclick=()=>setPreview(selScene(b.dataset.l,b.dataset.s,b.dataset.a||null));
+ b.ondblclick=()=>{setPreview(selScene(b.dataset.l,b.dataset.s,b.dataset.a||null));take();};});
+function busHTML(){return BUS.map(s=>'<button class="key" data-key="'+s[1]+'|'+(s[2]||'')+
+ '" data-l="'+s[0]+'" data-s="'+s[1]+'" data-a="'+(s[2]||'')+'">'+s[0]+'</button>').join('');}
+$('pgmbus').innerHTML=busHTML();$('pvwbus').innerHTML=busHTML();
+document.querySelectorAll('#pvwbus .key').forEach(b=>
+ b.onclick=()=>setPreview(selScene(b.dataset.l,b.dataset.s,b.dataset.a||null)));
+document.querySelectorAll('#pgmbus .key').forEach(b=>
+ b.onclick=()=>{setPreview(selScene(b.dataset.l,b.dataset.s,b.dataset.a||null));take('cut');});
+function markLive(sel){$('pgmname').textContent=sel.label;
+ $('pgmsub').textContent='On air · '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT';
+ document.querySelectorAll('#pgmbus .key').forEach(b=>
+  b.classList.toggle('on-pgm',b.dataset.key===sel.key));
+ document.querySelectorAll('#scenelist button').forEach(b=>
+  b.classList.toggle('live',b.dataset.key===sel.key));}
+function quickScene(scene,label){setPreview(selScene(label,scene));take();}
 function token(){return localStorage.getItem('cb_control_token')||'';}
-function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a token first.');return;}
- localStorage.setItem('cb_control_token',t);$('token').value='';tokState();status('Token saved in this browser only.');}
-function forgetToken(){localStorage.removeItem('cb_control_token');tokState();status('Token forgotten on this browser.');}
-function tokState(){const has=!!token();
- $('tokstate').textContent=has?'Token saved (optional persistence/uploads).':'No token — fine. Live control works via built-in relay; token is only for uploads/saving.';
- /* Dec 13 launch eve: never claim "Relay live" unconditionally —
-    the relay dot (relay-control.js) is the live truth; this label
-    only states token state. */
- $('conndot').className=has?'ok':'';
- $('conntext').textContent=has?'Token saved':'No token (relay only)';}
-tokState();
-window.cbTokenFixText='TOKEN FIX: your token can read but cannot write. On github.com: Settings \u2192 Developer settings \u2192 Fine-grained tokens \u2192 edit your token \u2192 Repository access: Only select repositories \u2192 gulfxtv/gulfx-ticker \u2192 Permissions \u2192 Contents: Read and write \u2192 Update. If Contents is already Read and write, regenerate the token with those settings. Then paste the new token in Setup (or Settings \u2192 Connect), Test + save, and TAKE again.';
-function ghErrText(e){const m=String(e&&e.message||e);
- if(/GitHub 403|Resource not accessible/.test(m))return 'GitHub said 403: this token is not allowed to write to gulfxtv/gulfx-ticker. Nothing was sent.\n'+window.cbTokenFixText;
- if(/GitHub 401/.test(m))return 'GitHub said 401: token invalid or expired. Make a fresh fine-grained token (repo gulfxtv/gulfx-ticker, Contents Read and write) and paste it in Setup.';
- return m;}
-async function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Accept':'application/vnd.github+json',
- 'Authorization':'Bearer '+token(),'X-GitHub-Api-Version':'2022-11-28'},opts.headers||{});
- const r=await fetch(API+path,opts);if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,200));return r.json();}
-async function ghWriteCheck(tok){const H={'Accept':'application/vnd.github+json','Authorization':'Bearer '+(tok||token()),'X-GitHub-Api-Version':'2022-11-28'};
- const rr=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO,{headers:H});
- if(rr.status===401)return{read:false,write:false,code:401};
- if(rr.status===403||rr.status===404)return{read:false,write:false,code:rr.status};
- if(!rr.ok)return{read:false,write:false,code:rr.status};
- let perms=null;try{perms=(await rr.json()).permissions;}catch(e){}
- if(perms&&perms.push===false)return{read:true,write:false,code:403};
- /* write probe: PUT with a bogus sha writes nothing. Write-allowed tokens get 409/422 (sha mismatch); read-only tokens get 403. */
- const pr=await fetch(API+'control.json',{method:'PUT',headers:H,body:JSON.stringify({message:'Coast Beacon token write check (no change)',content:b64('{}'),sha:'0000000000000000000000000000000000000000'})});
- if(pr.status===403)return{read:true,write:false,code:403};
- if(pr.status===409||pr.status===422||pr.ok)return{read:true,write:true,code:200};
- return{read:true,write:false,code:pr.status};}
-async function testToken(){if(!token()){status('No token saved. Paste one in Connect first.');return;}
- status('Testing token read + write…');
- try{const r=await ghWriteCheck();
-  if(r.read&&r.write){$('conndot').className='ok';$('conntext').textContent='Connected';
-   status('Connected. Token can read AND write gulfxtv/gulfx-ticker. TAKE is live.');}
-  else if(r.read){$('conndot').className='bad';$('conntext').textContent='Read-only token';
-   status('READ-ONLY TOKEN: it can read the repo but cannot write, so TAKE will fail.\n'+window.cbTokenFixText);}
-  else{$('conndot').className='bad';$('conntext').textContent='Connection failed';
-   status('Connection test failed: GitHub '+r.code+'.\n'+window.cbTokenFixText);}}
- catch(e){$('conndot').className='bad';$('conntext').textContent='Connection failed';
-  status('Connection test failed: '+ghErrText(e));}}
-function b64(s){return btoa(unescape(encodeURIComponent(s)));}
-async function readControl(){try{const j=await gh('control.json');
- return {sha:j.sha,data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))};}
- catch(e){if(String(e.message).includes('404'))return{sha:null,data:{}};throw e;}}
 async function writeControl(mut,label){
- /* Relay-first (Dec 12 2026): the relay wrapper already published
-    this command instantly before we get here. GitHub/control.json
-    is OPTIONAL persistence — no token or a failed write NEVER
-    blocks or errors a live command. */
- if(!token()){status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT — landing on air in about 1-2 seconds. (No token needed.)');
-  return true;}
- status('Sent via relay: '+label+' — saving copy to GitHub...');
- try{const cur=await readControl();const d=cur.data||{};mut(d);d.version=1;
-  const body={message:'Coast Beacon control: '+label,content:b64(JSON.stringify(d))};
-  if(cur.sha)body.sha=cur.sha;
-  await gh('control.json',{method:'PUT',body:JSON.stringify(body)});
-  status('Sent via relay: '+label+' at '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT — on air in about 1-2 seconds. Copy saved.');
-  return true;}
- catch(e){status('Sent via relay: '+label+' — on air in about 1-2 seconds. (Optional GitHub save failed; live control unaffected.)');
-  return true;}}
-function audioState(){return {volume:+$('vol').value/100,muted:$('mute').checked};}
-function volLabel(){$('volpct').textContent=$('vol').value+'%';
- $('volmeter').style.height=($('mute').checked?0:$('vol').value)+'%';}
-$('mute').addEventListener('change',volLabel);volLabel();
-function collectState(){const ov={};OVERLAYS.forEach(o=>ov[o[0]]=$('ov-'+o[0]).checked);
- return {overlays:ov,sponsorPick:$('sponsor').value,breakingText:$('breaktext').value.trim(),
-  tickerText:$('tickertext').value.trim(),audio:audioState(),
-  custom:{accent:$('accent').value,bugCorner:$('bugcorner').value,bugSize:+$('bugsize').value,
-   holdSec:Math.max(0,+$('holdsec').value||0)},updated:Date.now()};}
-async function sendState(){const st=collectState();
- await writeControl(d=>{d.state=Object.assign({},d.state,st);},'sources/settings');}
-async function sendCmd(cmd,label){
- cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
- const ok=await writeControl(d=>{d.command=cmd;},label||cmd.type);
- if(ok&&(cmd.type==='cut'||cmd.type==='video')){
-  pendingCmd={id:cmd.id,label:label,since:Date.now()};
-  const L=$('landing');L.style.display='block';
-  L.textContent='TAKE sent via relay: '+label+' — landing on air in about 1-2s…';
- }
- return ok;}
-/* confirm landing by polling published control.json */
-setInterval(async()=>{
- if(!pendingCmd)return;
- try{const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
-  if(j&&j.command&&Number(j.command.id)===pendingCmd.id){
-   $('landing').textContent='On air command confirmed: '+pendingCmd.label+'.';
-   markLive(pendingCmd.label.replace(/^(take|cut) to /i,''));
-   pendingCmd=null;
-   setTimeout(()=>$('landing').style.display='none',6000);
-  }else if(Date.now()-pendingCmd.since>180000){
-   $('landing').textContent='Relay sent. If it is not on air, refresh OBS cache once, then TAKE again.';
-   pendingCmd=null;
-  }}catch(e){}
-},8000);
-/* ---- TAKE / CUT / hold / resume ---- */
+ if(!token()){status('Sent via relay: '+label);return true;}
+ status('Sent via relay: '+label+' — saving copy…');
+ try{const H={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token(),
+   'X-GitHub-Api-Version':'2022-11-28'};
+  const API='https://api.github.com/repos/gulfxtv/gulfx-ticker/contents/control.json';
+  let sha=null,data={};
+  const r=await fetch(API,{headers:H});
+  if(r.ok){const j=await r.json();sha=j.sha;
+   data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));}
+  mut(data);data.version=1;
+  const body={message:'Coast Beacon control: '+label,
+   content:btoa(unescape(encodeURIComponent(JSON.stringify(data))))};
+  if(sha)body.sha=sha;
+  const w=await fetch(API,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  if(!w.ok)throw new Error('GitHub '+w.status);
+  status('Sent via relay: '+label+' — copy saved.');return true;
+ }catch(e){status('Sent via relay: '+label+' (GitHub copy failed: '+e.message+')');return true;}}
+function sendCmd(cmd,label){cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
+ return writeControl(d=>{d.command=cmd;},label||cmd.type);}
+function sendPatch(patch,label){return writeControl(d=>{
+ d.state=Object.assign({},d.state,patch,{updated:Date.now()});},label);}
 async function take(force){
  if(!previewSel){status('Select a scene or video first, then TAKE.');return;}
- const tr=force||$('transition').value;
- const sel=previewSel;
- if(sel.kind==='video'){
-  await sendCmd({type:'video',video:sel.path,loop:$('loop').checked,transition:tr,
-   volume:+$('vol').value/100,muted:$('mute').checked},'take video '+sel.label);
- }else{
-  await sendCmd({type:'cut',scene:sel.scene,airport:sel.airport||null,transition:tr},
-   'take to '+sel.label);
- }
-}
-async function resumeRotation(){hold=false;syncHold();
- await sendCmd({type:'resume'},'resume rotation');}
-function syncHold(){$('holdbtn').classList.toggle('on',hold);
- $('holdbtn').innerHTML=hold?'&#9654; Release Hold':'&#10073;&#10073; Hold Live';}
-async function toggleHold(){hold=!hold;syncHold();
- await sendCmd({type:hold?'hold':'release'},hold?'hold live scene':'release hold');}
-/* ---- lower third ---- */
-function ltPreview(){$('ltprevbox').className='lt '+$('ltstyle').value;
- $('ltprevbox').style.setProperty('--acc',$('accent').value);
- $('ltprevname').textContent=$('ltname').value||'Name';
- $('ltprevtitle').textContent=$('lttitle').value||'Title';}
-['ltname','lttitle','accent'].forEach(id=>$(id).addEventListener('input',ltPreview));ltPreview();
-async function showLT(){const lt={name:$('ltname').value.trim(),title:$('lttitle').value.trim(),
- style:$('ltstyle').value,hideSec:+$('lthide').value,shownAt:Date.now(),visible:true};
- if(!lt.name&&!lt.title){status('Type a name or headline first.');return;}
- await writeControl(d=>{d.state=d.state||{};d.state.lowerThird=lt;d.state.updated=Date.now();},
-  'show lower third "'+lt.name+'"');}
-async function hideLT(){await writeControl(d=>{d.state=d.state||{};
- d.state.lowerThird=Object.assign({},d.state.lowerThird,{visible:false});d.state.updated=Date.now();},
- 'hide lower third');}
-async function resetAll(){OVERLAYS.forEach(o=>$('ov-'+o[0]).checked=false);eyeSync();
- $('breaktext').value='';$('tickertext').value='';$('accent').value='#f5b921';$('holdsec').value=0;
- $('vol').value=100;$('mute').checked=false;volLabel();ltPreview();
- if($('sponsor'))$('sponsor').value='greenowl';
- if(typeof clockCfgUi!=='undefined'){clockCfgUi={on:true,size:100,corner:'tr'};
-   if(typeof clockPaint==='function')clockPaint();}
- await writeControl(d=>{d.state=Object.assign({},d.state,{overlays:{},lowerThird:{visible:false},
-   audio:{volume:1,muted:false},
-   custom:{accent:'#f5b921',bugCorner:'tr',bugSize:100,holdSec:0},
-   clock:{on:true,size:100,corner:'tr'},updated:Date.now()});
-  d.command={type:'resume',id:Date.now(),at:Math.floor(Date.now()/1000)};},'reset defaults + resume');}
-/* ---- videos ---- */
-const KNOWN=[
- ['Coast Beacon Intro v15','coast-beacon-intro-v15-web.mp4'],
+ const tr=force||$('transition').value,sel=previewSel;
+ if(sel.kind==='video')await sendCmd({type:'video',video:sel.path,
+  loop:$('loop').checked,transition:tr,volume:1,muted:false},'video '+sel.label);
+ else await sendCmd({type:'cut',scene:sel.scene,airport:sel.airport,transition:tr},
+  'take to '+sel.label);
+ markLive(sel);}
+function toggleHold(){hold=!hold;$('holdbtn').textContent=hold?'▶ Release':'❚❚ Hold';
+ sendCmd({type:hold?'hold':'release'},hold?'hold live':'release hold');}
+function resumeRotation(){hold=false;$('holdbtn').textContent='❚❚ Hold';
+ sendCmd({type:'resume'},'resume rotation');
+ $('pgmname').textContent='Rotation';$('pgmsub').textContent='On air now';}
+const VIDEOS=[['Intro v15','coast-beacon-intro-v15-web.mp4'],
  ['Morning Coast Check','coastcheck-morning.mp4'],['Evening Coast Check','coastcheck-evening.mp4'],
- ['NASA Artemis','video/nasa-artemis.mp4'],['NASA Stennis RS-25','video/nasa-stennis.mp4'],
- ['NASA Earth from ISS','video/nasa-earth.mp4'],['NASA Hurricane Helene','video/nasa-helene.mp4'],
+ ['NASA Artemis','video/nasa-artemis.mp4'],['NASA Stennis','video/nasa-stennis.mp4'],
+ ['NASA Earth','video/nasa-earth.mp4'],['NASA Helene','video/nasa-helene.mp4'],
  ['NOAA Jellyfish','video/noaa-jelly.mp4'],['NOAA Comb Jelly','video/noaa-cteno.mp4'],
- ['NOAA Giant Isopod','video/noaa-isopod.mp4'],['NOAA Shipwreck','video/noaa-wreck.mp4'],
+ ['NOAA Isopod','video/noaa-isopod.mp4'],['NOAA Shipwreck','video/noaa-wreck.mp4'],
  ['NOAA Goosefish','video/noaa-goose.mp4']];
-for(let i=1;i<=10;i++)KNOWN.push(['Coast Moments '+i,'video/luke-coast-'+String(i).padStart(2,'0')+'.mp4']);
-async function loadVideos(){const box=$('videos');let extra=[];
- if(token()){try{const list=await gh('video');
-   extra=list.filter(f=>/\.mp4$/i.test(f.name)&&!KNOWN.some(k=>k[1]==='video/'+f.name))
-     .map(f=>[f.name,'video/'+f.name]);}catch(e){}}
- const all=KNOWN.concat(extra);
- box.innerHTML='';
- all.forEach(v=>{
-  const row=document.createElement('div');row.className='vid';
-  const b=document.createElement('b');b.textContent=v[0];row.appendChild(b);
-  const pv=document.createElement('button');pv.textContent='Select';
-  pv.onclick=()=>setPreview({kind:'video',path:v[1],label:v[0],el:row});
-  const tk=document.createElement('button');tk.textContent='TAKE';tk.className='big';
-  tk.onclick=()=>{setPreview({kind:'video',path:v[1],label:v[0],el:row});take();};
-  row.appendChild(pv);row.appendChild(tk);
-  row.ondblclick=()=>{setPreview({kind:'video',path:v[1],label:v[0],el:row});take();};
-  box.appendChild(row);
- });
- const note=document.createElement('p');note.className='note';
- note.textContent='Coast Moments / opening play once their files finish publishing; if TAKE does nothing on air, the file is not live yet.';
- box.appendChild(note);}
-loadVideos();
-async function uploadVideo(){const f=$('upfile').files[0];
- if(!f){status('Pick an MP4 file first.');return;}
- if(!token()){status('Token needed to upload: Connect dock first.');
-  tab('settings');return;}
- const mb=f.size/1048576;
- if(mb>90){status('Refused: '+mb.toFixed(1)+' MB is too big. Compress under 25 MB if you can.');return;}
- if(mb>25&&!confirm(mb.toFixed(1)+' MB is large and will publish slowly. Upload anyway?'))return;
- const name='video/'+f.name.replace(/[^A-Za-z0-9._-]/g,'-');
- status('Uploading '+name+' ('+mb.toFixed(1)+' MB)... keep this page open.');
- const prog=$('upprog');prog.style.display='block';prog.value=10;
- try{const buf=await f.arrayBuffer();prog.value=40;
-  let bin='';const bytes=new Uint8Array(buf);
-  for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
-  prog.value=70;let sha=null;
-  try{sha=(await gh(name)).sha;}catch(e){}
-  const body={message:'Coast Beacon control upload: '+name,content:btoa(bin)};if(sha)body.sha=sha;
-  await gh(name,{method:'PUT',body:JSON.stringify(body)});prog.value=100;
-  status('Uploaded '+name+'. It joins Media after Pages publishes (~1 min).');
-  setTimeout(loadVideos,3000);}
- catch(e){status('Upload failed: '+e.message);}finally{setTimeout(()=>prog.style.display='none',2000);}}
-/* ---- input thumbnail grid (Livestream Studio style) ---- */
-const INPUTS=[
- ['Flight Deck GPT','scene-flightdeck','KGPT',1],['Flight Deck MSY','scene-flightdeck','KMSY',1],
- ['Radar','scene-radar',null,1],['Congress','scene-congress',null,1],
- ['Traffic','scene-traffic'],['Flights Board','scene-flights'],['NASA','scene-nasa'],
- ['NOAA','scene-noaa'],['Forecast','scene-forecast'],['Sponsors','scene-sponsor'],
- ['Flight Wall','scene-flightwall']];
-$('inputgrid').innerHTML='';
-INPUTS.forEach((inp,i)=>{
- const b=document.createElement('button');b.className='inputtile';b.id='input-'+i;
- const th=document.createElement('div');th.className='thumb';th.id='thumb-'+i;
- const d=document.createElement('div');d.className='tilelabel';d.textContent=inp[0].toUpperCase();th.appendChild(d);
- const cap=document.createElement('div');cap.className='cap';
- cap.innerHTML='<span>'+inp[0]+'</span><span style="color:var(--dim)">IN '+(i+1)+'</span>';
- b.appendChild(th);b.appendChild(cap);
- const sel=()=>({kind:'scene',scene:inp[1],airport:inp[2]||null,label:inp[0],idx:null});
+for(let i=1;i<=10;i++)VIDEOS.push(['Coast Moments '+i,'video/luke-coast-'+String(i).padStart(2,'0')+'.mp4']);
+$('videos').innerHTML=VIDEOS.map(v=>'<button data-key="video|'+v[1]+'" data-l="'+v[0]+
+ '" data-p="'+v[1]+'">'+v[0]+'</button>').join('');
+document.querySelectorAll('#videos button').forEach(b=>{
+ const sel=()=>({kind:'video',path:b.dataset.p,label:b.dataset.l,key:'video|'+b.dataset.p});
  b.onclick=()=>setPreview(sel());
- b.ondblclick=()=>{setPreview(sel());take();};
- $('inputgrid').appendChild(b);
-});
-let thumbTimers=[];
-function unloadThumbs(){thumbTimers.forEach(clearTimeout);thumbTimers=[];
- document.querySelectorAll('#inputgrid .thumb iframe').forEach(f=>{f.removeAttribute('src');f.remove();});}
-function lazyThumbs(){unloadThumbs();if(LITE||!thumbsOn)return;
- INPUTS.forEach((inp,i)=>{if(!inp[3])return;
-  thumbTimers.push(setTimeout(()=>{if(LITE||!thumbsOn||document.hidden)return;
-   const th=$('thumb-'+i);if(!th||th.querySelector('iframe'))return;
-   const f=document.createElement('iframe');
-   f.src='24cast.html?preview='+inp[1]+(inp[2]?'&airport='+inp[2]:'');
-   f.title=inp[0];f.loading='lazy';f.tabIndex=-1;th.appendChild(f);
-   const w=th.clientWidth||150;f.style.transform='scale('+(w/1400)+')';
-  },900+i*700));});}
-function setThumbs(on){thumbsOn=on;localStorage.setItem('cb_thumbs',on?'1':'0');
- if(on&&!LITE)lazyThumbs();else unloadThumbs();applyLiteUI();}
-applyLiteUI();if(!LITE&&thumbsOn)lazyThumbs();
-/* keep status bar + input borders in sync */
-const _setPreview=setPreview;
-setPreview=function(sel){_setPreview(sel);
- document.querySelectorAll('.inputtile').forEach((el,i)=>{
-  el.classList.toggle('pvw',sel.kind==='scene'&&INPUTS[i][1]===sel.scene&&(INPUTS[i][2]||null)===(sel.airport||null));});
- if(typeof drawDeck==='function')drawDeck();
-};
-const _markLive=markLive;
-markLive=function(label){_markLive(label);
- document.querySelectorAll('.inputtile').forEach(el=>el.classList.remove('pgm'));
- if(previewSel&&previewSel.kind==='scene')INPUTS.forEach((inp,i)=>{
-  if(inp[1]===previewSel.scene&&(inp[2]||null)===(previewSel.airport||null))
-   $('input-'+i).classList.add('pgm');});
- if(typeof drawDeck==='function')drawDeck();
-};
-/* ---- audio cues ---- */
+ b.ondblclick=()=>{setPreview(sel());take();};});
 const CUES=[['Sting','cues/cue-sting.mp3'],['Alert','cues/cue-alert.mp3'],
  ['Applause','cues/cue-applause.mp3'],['Drumroll','cues/cue-drumroll.mp3'],
  ['Air Horn','cues/cue-horn.mp3'],['Whoosh','cues/cue-whoosh.mp3']];
 let localCue=null;
-$('cuegrid').innerHTML='';
-CUES.forEach(c=>{const b=document.createElement('button');b.className='cuebtn';
- b.textContent='▶ '+c[0];b.onclick=()=>fireCue(c[0],c[1]);$('cuegrid').appendChild(b);});
-async function fireCue(label,file){
- try{if(localCue)localCue.pause();localCue=new Audio(file);
-  localCue.volume=+$('cuevol').value/100;localCue.play().catch(()=>{});}catch(e){}
- await writeControl(d=>{d.state=d.state||{};
-  d.state.cue={file:file,at:Date.now(),volume:+$('cuevol').value/100};
-  d.state.updated=Date.now();},'cue '+label);
-}
-async function stopCue(){
- try{if(localCue)localCue.pause();}catch(e){}
- await writeControl(d=>{d.state=d.state||{};
-  d.state.cue={stop:true,at:Date.now()};d.state.updated=Date.now();},'stop cue');
-}
-/* ---- keyboard hotkeys ---- */
-const HOTSCENES=[1,2,3,10,16,20,21,18,27]; /* +1 after Radar Loop insert */
-document.addEventListener('keydown',e=>{
- const t=(e.target&&e.target.tagName)||'';
- if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
- if(e.target&&e.target.isContentEditable)return;
- if(e.metaKey||e.ctrlKey||e.altKey)return;
- const k=e.key.toLowerCase();
- /* Enter/Space on a focused button/link = native click, not TAKE/stop */
- if((k==='enter'||k===' ')&&(t==='BUTTON'||t==='A'))return;
- if(k>='1'&&k<='9'){const i=HOTSCENES[+k-1];if(i!=null&&SCENES[i])previewScene(i);}
- else if(k==='t'||k==='enter')take();
- else if(k==='c')take('cut');
- else if(k==='r')resumeRotation();
- else if(k==='h')toggleHold();
- else if(k==='l'){const cb=$('cblt-show'),nm=$('cblt-name');
-   if(cb&&nm&&nm.value.trim())cb.click();else showLT();}
- else if(k==='q')fireCue(CUES[0][0],CUES[0][1]);
- else if(k==='w')fireCue(CUES[1][0],CUES[1][1]);
- else if(k==='e')fireCue(CUES[4][0],CUES[4][1]);
- else if(k===' '){e.preventDefault();stopCue();}
-});
-/* ---- ALL GFX OFF: every pack, not just the overlays pack ----
-   Base eyes/breaking/ticker-override, lower third, Graphics Studio
-   graphic, ticker editor crawl, clock, AND the overlays pack
-   (scorebug/wx takeover/countdown/featured comment/sponsor card)
-   via its own handleAction so its mirror stays honest. */
-async function allGfxOff(){
- OVERLAYS.forEach(o=>{const c=$('ov-'+o[0]);if(c)c.checked=false;});
- eyeSync();
- if($('breaktext'))$('breaktext').value='';
- if($('tickertext'))$('tickertext').value='';
- try{ if(window.__ovPanel)window.__ovPanel.handleAction('overlays.alloff'); }catch(e){}
- const clk=(typeof clockCfgUi!=='undefined')?Object.assign({},clockCfgUi,{on:false}):{on:false,size:100,corner:'tr'};
- if(typeof clockCfgUi!=='undefined'){clockCfgUi.on=false;if(typeof clockPaint==='function')clockPaint();}
- /* only touch the ticker-editor crawl if one was ever sent —
-    sending a blank ticker would wipe Luke's saved items */
- const tick=(lastKnownState&&lastKnownState.ticker&&typeof lastKnownState.ticker==='object')
-   ?Object.assign({},lastKnownState.ticker,{on:false}):null;
- await writeControl(d=>{d.state=d.state||{};
-  const ov={};OVERLAYS.forEach(o=>ov[o[0]]=false);ov.clock=false;
-  d.state.overlays=ov;
-  d.state.breakingText='';d.state.tickerText='';
-  d.state.lowerThird=Object.assign({},d.state.lowerThird,{visible:false});
-  d.state.graphic={mode:null,visible:false,shownAt:Date.now(),until:0};
-  if(tick)d.state.ticker=tick;
-  d.state.clock=clk;
-  d.state.sponsorCard={visible:false};d.state.sponsorNext=null;
-  d.state.wxAlert={visible:false};
-  d.state.featuredComment={visible:false};
-  if(d.state.scoreboard)d.state.scoreboard=Object.assign({},d.state.scoreboard,{visible:false});
-  if(d.state.countdown)d.state.countdown=Object.assign({},d.state.countdown,{visible:false});
-  d.state.updated=Date.now();},'ALL GFX OFF (every pack)');
- status('ALL GFX OFF sent — overlays, lower third, graphic, ticker, clock, scorebug, countdown, comment, sponsor card.');
-}
-window.allGfxOff=allGfxOff;
-/* deck MUTE key: master mute lives in relay-control.js (loads later),
-   so resolve at press time; label flips on redraw after toggle */
-function deckMuteKey(){return{
- get label(){return (window.__relayControl&&window.__relayControl.isMuted())?'UNMUTE':'MUTE';},
- bg:'#a02020',
- run:()=>{if(window.__relayControl)window.__relayControl.toggleMute();
-   else status('Master mute not loaded yet — try again in a second.');},
- state:()=>(window.__relayControl&&window.__relayControl.isMuted())?'pgm':''};}
-
-/* ---- Elgato Stream Deck (WebHID) ----
-   Protocol per Elgato HID docs / community implementations:
-   MK.2 (0x0080, 15 keys, 72px JPEG) + XL (0x006c, 32, 96px JPEG):
-     image = output report 2, header [7,key,last,lenLE16,pageLE16,0]
-   Mini (0x0063, 6, 80px BMP) + Original (0x0060, 15, 72px BMP):
-     image = output report 2, 16-byte header, BMP chunks
-   Input: report 1, key states after a small header (offset varies).
-   NOT tested on physical hardware — mocked-HID tested only. */
-const DECK_MODELS={0x0063:{name:'Stream Deck Mini',keys:6,cols:3,size:80,fmt:'bmp'},
- 0x0060:{name:'Stream Deck',keys:15,cols:5,size:72,fmt:'bmp'},
- 0x0080:{name:'Stream Deck MK.2',keys:15,cols:5,size:72,fmt:'jpeg'},
- 0x006c:{name:'Stream Deck XL',keys:32,cols:8,size:96,fmt:'jpeg'},
- 0x00a5:{name:'Stream Deck MK.2',keys:15,cols:5,size:72,fmt:'jpeg'}};
-let deck=null,deckModel=null,deckPageIdx=0,deckPrev=[];
-function deckActionsBase(page){
- const sc=(label,idx)=>({label,run:()=>previewScene(idx),
-  state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
- /* Stream Deck Mini has 6 keys: TAKE/CUT/Resume/Hold sit at keys
-    8-11 on page 0 and page-nav keys are equally unreachable, so a
-    Mini could only preview scenes and never take (audit Dec 12).
-    Compact page 0 for small decks; no page nav (it would strand
-    the Mini on a page whose '< Scenes' key it cannot reach). */
- if(deckModel&&deckModel.keys<=6)return[
-  {label:'TAKE',run:()=>take(),bg:'#a02020'},{label:'CUT',run:()=>take('cut')},
-  {label:'Resume',run:()=>resumeRotation()},{label:'Hold',run:()=>toggleHold()},
-  sc('Radar',10),deckMuteKey()];
- if(page===0)return[sc('GPT',1),sc('MSY',2),sc('PNS',3),sc('Radar',10),sc('Traffic',16),
-  sc('Congress',20),sc('NASA',21),{label:'TAKE',run:()=>take(),bg:'#a02020'},
-  {label:'CUT',run:()=>take('cut')},{label:'Resume',run:()=>resumeRotation()},
-  {label:'Hold',run:()=>toggleHold()},{label:'GFX >',run:()=>deckPage(1)},
-  {label:'Cues >',run:()=>deckPage(2)},{label:'AddAll >',run:()=>deckPage(3)}];
- if(page===1)return[
-  {label:'Logo',run:()=>toggleEye('logo')},{label:'LIVE',run:()=>toggleEye('live')},
-  {label:'Lower 3rd',run:()=>showLT()},{label:'Hide LT',run:()=>hideLT()},
-  {label:'Breaking',run:()=>toggleEye('breaking')},{label:'Sponsor',run:()=>toggleEye('sponsor')},
-  {label:'Ticker',run:()=>toggleEye('ticker')},{label:'QR',run:()=>toggleEye('qr')},
-  {label:'Clock',run:()=>clockToggle()},{label:'All GFX Off',run:()=>allGfxOff(),bg:'#7a1414'},
-  deckMuteKey(),{label:'< Scenes',run:()=>deckPage(0)},
-  {label:'Cues >',run:()=>deckPage(2)}];
- if(page===3){const ov=id=>()=>{if(window.__ovPanel)window.__ovPanel.handleAction(id);};
-  const fw=SCENES.findIndex(x=>x[1]==='scene-flightwall');
-  return[{label:'Home +1',run:ov('scoreboard.home+1')},{label:'Away +1',run:ov('scoreboard.away+1')},
-   {label:'Scorebug',run:ov('scoreboard.toggle')},{label:'Alert Fire',run:ov('wxalert.fire'),bg:'#a02020'},
-   {label:'Alert Clear',run:ov('wxalert.clear')},{label:'Count 5:00',run:ov('countdown.start5')},
-   {label:'Comment',run:ov('comment.show')},{label:'Sponsor Next',run:ov('sponsor.next')},
-   {label:'Flight Wall',run:()=>previewScene(fw)},{label:'Replay',run:()=>replayNow('restart')},
-   deckMuteKey(),{label:'Cam Show',run:()=>cameraState(true)},
-   {label:'Cam Hide',run:()=>cameraState(false)},{label:'All GFX Off',run:()=>allGfxOff(),bg:'#7a1414'},
-   {label:'< Scenes',run:()=>deckPage(0)}];}
- return CUES.map(c=>({label:c[0],run:()=>fireCue(c[0],c[1])}))
-  .concat([{label:'SLATE',run:()=>slateTake(),bg:'#a02020'},
-   {label:'Radar Loop',run:()=>previewScene(SCENES.findIndex(x=>x[1]==='scene-radarloop'))},
-   {label:'Stop Cue',run:()=>stopCue()},
-   {label:'Vol +',run:()=>{$('cuevol').value=Math.min(100,+$('cuevol').value+10);
-     $('cuevolpct').textContent=$('cuevol').value+'%';}},
-   {label:'Vol -',run:()=>{$('cuevol').value=Math.max(0,+$('cuevol').value-10);
-     $('cuevolpct').textContent=$('cuevol').value+'%';}},
-   {label:'< Scenes',run:()=>deckPage(0)},{label:'GFX >',run:()=>deckPage(1)}]);
-}
-/* Dec 13: XL (32-key) blank keys filled. Extras append AFTER the
-   15-key layout, so MK.2/Mini pages are unchanged; the on-screen
-   grid only renders as many keys as the connected model has. */
-function deckActions(page){
- const base=deckActionsBase(page);
- if(deckModel&&deckModel.keys<=6)return base;
- const sc=(label,idx)=>({label,run:()=>previewScene(idx),
-  state:()=>previewSel&&previewSel.idx===idx?(liveLabel===SCENES[idx][0]?'pgm':'pvw'):''});
- const byId=(label,id)=>sc(label,SCENES.findIndex(x=>x[1]===id));
- const ov=id=>()=>{if(window.__ovPanel)window.__ovPanel.handleAction(id);};
- const extras=[
-  byId('Forecast','scene-forecast'),byId('Marine','scene-marine'),
-  byId('Tides','scene-tides'),byId('Cams','scene-cams'),
-  byId('Flights','scene-flights'),byId('Happenings','scene-happenings'),
-  byId('Stocks','scene-stocks'),byId('Sports','scene-sports'),
-  byId('Sponsors','scene-sponsor'),byId('CC AM','scene-ccmorning'),
-  byId('CC PM','scene-ccevening'),byId('NOAA','scene-noaa'),
-  {label:'SLATE',run:()=>slateTake(),bg:'#a02020'},
-  {label:'Cam Show',run:()=>cameraState(true)},
-  {label:'Cam Hide',run:()=>cameraState(false)},
-  {label:'Replay',run:()=>replayNow('restart')},
-  {label:'Scorebug',run:ov('scoreboard.toggle')},
-  {label:'Home +1',run:ov('scoreboard.home+1')},
-  {label:'Away +1',run:ov('scoreboard.away+1')},
-  {label:'Alert Fire',run:ov('wxalert.fire'),bg:'#a02020'},
-  {label:'Alert Clear',run:ov('wxalert.clear')},
-  {label:'Count 5:00',run:ov('countdown.start5')},
-  {label:'Comment',run:ov('comment.show')},
-  {label:'Sponsor Next',run:ov('sponsor.next')},
-  {label:'Stop Cue',run:()=>stopCue()},
-  {label:'TAKE',run:()=>take(),bg:'#a02020'},
-  {label:'CUT',run:()=>take('cut')},
-  {label:'Resume',run:()=>resumeRotation()},
-  {label:'Hold',run:()=>toggleHold()},
-  {label:'All GFX Off',run:()=>allGfxOff(),bg:'#7a1414'}
- ];
- const have=new Set(base.map(a=>a&&a.label));
- return base.concat(extras.filter(a=>!have.has(a.label))).slice(0,32);
-}
-function deckPage(p){deckPageIdx=Math.max(0,Math.min(3,p|0));drawDeck();}
-function renderDeckGrid(){
- const model=deckModel||{keys:15,cols:5};
- const acts=deckActions(deckPageIdx);
- const grid=$('sdkeys');grid.style.gridTemplateColumns='repeat('+model.cols+',1fr)';
- grid.innerHTML='';
- for(let i=0;i<model.keys;i++){const a=acts[i];
-  const b=document.createElement('button');b.className='sdkey '+(a&&a.state?a.state():'');
-  b.textContent=a?a.label:'';if(a){b.onclick=a.run;b.setAttribute('aria-label','Stream Deck key: '+a.label);}
-  else{b.disabled=true;b.tabIndex=-1;b.setAttribute('aria-hidden','true');}
-  grid.appendChild(b);}
-}
-function keyImage(label,state,bg,size){
- const c=document.createElement('canvas');c.width=c.height=size;
- const x=c.getContext('2d');
- x.fillStyle=state==='pgm'?'#a02020':state==='pvw'?'#1d7a3a':(bg||'#22262d');
- x.fillRect(0,0,size,size);
- x.fillStyle='#fff';x.font='bold '+Math.round(size*0.24)+'px Arial';
- x.textAlign='center';x.textBaseline='middle';
- const words=String(label||'').split(' ');let lines=[],line='';
- words.forEach(w=>{if((line+' '+w).trim().length>8&&line){lines.push(line);line=w;}else line=(line+' '+w).trim();});
- if(line)lines.push(line);
- lines.slice(0,3).forEach((l,i)=>x.fillText(l,size/2,size/2+(i-(Math.min(lines.length,3)-1)/2)*size*0.28));
- return c;
-}
-function jpegPackets(key,bytes){
- const pkts=[];let page=0,off=0;
- while(off<bytes.length){const chunk=bytes.subarray(off,off+1016);
-  const last=(off+chunk.length>=bytes.length)?1:0;
-  const pkt=new Uint8Array(8+chunk.length);
-  pkt[0]=7;pkt[1]=key;pkt[2]=last;
-  pkt[3]=chunk.length&0xff;pkt[4]=(chunk.length>>8)&0xff;
-  pkt[5]=page&0xff;pkt[6]=(page>>8)&0xff;pkt[7]=0;
-  pkt.set(chunk,8);pkts.push(pkt);off+=chunk.length;page++;}
- return pkts;
-}
-function bmpBytes(canvas){
- const size=canvas.width,x=canvas.getContext('2d');
- const img=x.getImageData(0,0,size,size).data;
- const row=size*3,pad=(4-(row%4))%4,imgSize=(row+pad)*size;
- const buf=new ArrayBuffer(54+imgSize),v=new DataView(buf),u=new Uint8Array(buf);
- u[0]=0x42;u[1]=0x4d;v.setUint32(2,54+imgSize,true);v.setUint32(10,54,true);
- v.setUint32(14,40,true);v.setInt32(18,size,true);v.setInt32(22,size,true);
- v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,imgSize,true);
- let o=54;
- for(let yy=size-1;yy>=0;yy--){for(let xx=0;xx<size;xx++){
-   const i=(yy*size+xx)*4;u[o++]=img[i+2];u[o++]=img[i+1];u[o++]=img[i];}
-  o+=pad;}
- return u;
-}
-function bmpPackets(key,bytes){
- const pkts=[];let off=0;
- while(off<bytes.length){const chunk=bytes.subarray(off,off+1008);
-  const pkt=new Uint8Array(16+chunk.length);
-  pkt[0]=2;pkt[1]=1;pkt[5]=key+1;
-  pkt.set(chunk,16);pkts.push(pkt);off+=chunk.length;}
- return pkts;
-}
-let deckDrawing=false,deckRedraw=false;
-async function drawDeck(){
- renderDeckGrid();
- if(!deck||!deckModel)return;
- if(deckDrawing){deckRedraw=true;return;}
- deckDrawing=true;
- try{await drawDeckNow();}finally{deckDrawing=false;
-   if(deckRedraw){deckRedraw=false;drawDeck();}}
-}
-async function drawDeckNow(){
- const acts=deckActions(deckPageIdx);
- for(let i=0;i<deckModel.keys;i++){const a=acts[i];
-  const canvas=keyImage(a?a.label:'',a&&a.state?a.state():'',a&&a.bg,deckModel.size);
-  try{
-   if(deckModel.fmt==='jpeg'){
-    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85));
-    const bytes=new Uint8Array(await blob.arrayBuffer());
-    for(const pkt of jpegPackets(i,bytes))await deck.sendReport(2,pkt);
-   }else{
-    for(const pkt of bmpPackets(i,bmpBytes(canvas)))await deck.sendReport(2,pkt);
-   }
-  }catch(e){/* one bad key must not kill the deck */}
- }
-}
-async function connectDeck(){
- if(!navigator.hid){$('deckstate').textContent='WebHID not available in this browser. Use Chrome/Edge on desktop, or the hotkeys.';return;}
- try{
-  const devices=await navigator.hid.requestDevice({filters:
-   Object.keys(DECK_MODELS).map(id=>({vendorId:0x0fd9,productId:+id}))});
-  if(!devices.length){$('deckstate').textContent='No Stream Deck picked.';return;}
-  deck=devices[0];
-  deckModel=DECK_MODELS[deck.productId]||{name:deck.productName||'Stream Deck',keys:15,cols:5,size:72,fmt:'jpeg'};
-  if(!deck.opened)await deck.open();
-  deckPrev=new Array(deckModel.keys).fill(0);
-  deck.addEventListener('inputreport',e=>{
-   const d=new Uint8Array(e.data.buffer);
-   /* states sit after a 1-4 byte header depending on model */
-   const off=Math.max(0,d.length-deckModel.keys);
-   const acts=deckActions(deckPageIdx);
-   for(let i=0;i<deckModel.keys;i++){const v=d[off+i]||0;
-    if(v&&!deckPrev[i]&&acts[i])acts[i].run();
-    deckPrev[i]=v;}
-  });
-  $('deckstate').textContent='Connected: '+deckModel.name+' ('+deckModel.keys+' keys). Page '+(deckPageIdx+1)+' loaded.';
-  if(navigator.hid.addEventListener&&!connectDeck._discWired){
-    connectDeck._discWired=true;
-    navigator.hid.addEventListener('disconnect',e=>{
-      if(deck&&e.device===deck){deck=null;deckModel=null;deckPrev=[];
-        $('deckstate').textContent='Stream Deck disconnected. Plug it back in and tap Connect.';
-        renderDeckGrid();}
-    });
-  }
-  drawDeck();
- }catch(e){$('deckstate').textContent='Connect failed: '+e.message;}
-}
-window.__sdTest={jpegPackets,bmpPackets,bmpBytes,keyImage,deckActions,DECK_MODELS};
-renderDeckGrid();
-/* ---- ADD-ALL modules (Dec 12): rundown/replay/sponsor, overlays pack,
-   camera/guest. save() MERGES patches — other modules' keys
-   (rundown/overlays/camera/sponsorCard/sponsor) are never clobbered. ---- */
-let lastKnownState={};
-fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())
- .then(j=>{if(j&&j.state)lastKnownState=j.state;}).catch(()=>{});
-async function savePatch(patch,label){
- const ok=await writeControl(d=>{d.state=Object.assign({},d.state,patch);
-  d.state.updated=Date.now();},label||'add-all');
- if(ok)lastKnownState=Object.assign({},lastKnownState,patch,{updated:Date.now()});
- return ok;}
-window.__saveControlState=savePatch;
-function replayNow(mode){return savePatch({replay:{at:Date.now(),mode:mode}},'replay '+mode);}
-let camMuted=false,camVisible=false;
-/* Dec 13: shown/muted/name persist across reloads (localStorage +
-   re-read from control.json state.camera, which wins if present) */
-function camPaint(){const el=$('camstate');if(!el)return;
- el.textContent=camVisible?('Guest is SHOWN on air'+(camMuted?' (muted)':'')+
-   ($('camname').value.trim()?' — '+$('camname').value.trim():''))
-  :'Guest is hidden'+(camMuted?' (muted when shown)':'')+'.';
- el.style.color=camVisible?'var(--red,#e03a3a)':'';}
-function camPersist(){try{localStorage.setItem('cb_camera_ui',JSON.stringify(
- {visible:camVisible,muted:camMuted,name:$('camname').value.trim(),at:Date.now()}));}catch(e){}
- camPaint();}
-function cameraState(vis){camVisible=!!vis;camPersist();return savePatch({camera:{visible:camVisible,
- name:$('camname').value.trim(),label:$('camname').value.trim()||'GUEST',muted:camMuted}},
- vis?'show camera/guest':'hide camera/guest');}
-function cameraMute(m){camMuted=!!m;camPersist();return savePatch({camera:{visible:camVisible,
- name:$('camname').value.trim(),label:$('camname').value.trim()||'GUEST',muted:camMuted}},
- m?'mute guest':'unmute guest');}
-(function camRestore(){
- try{const s=JSON.parse(localStorage.getItem('cb_camera_ui')||'null');
-  if(s){camVisible=!!s.visible;camMuted=!!s.muted;
-   if(s.name&&!$('camname').value)$('camname').value=s.name;}}catch(e){}
- $('camname').addEventListener('input',camPersist);
- camPaint();
- fetch('control.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  const c=j&&j.state&&j.state.camera;if(!c)return;
-  camVisible=!!c.visible;camMuted=!!c.muted;
-  if(c.name&&!$('camname').value)$('camname').value=c.name;
-  camPersist();}).catch(()=>{});
-})();
-async function cameraReset(){
- await sendCmd({type:'camera',action:'reset'},'reset camera receiver');
- camVisible=false;camMuted=false;camPersist();
- return savePatch({camera:{visible:false,name:'',muted:false}},'camera off');}
-function copyGuestLink(){const i=$('guestlink');i.select();
- if(navigator.clipboard)navigator.clipboard.writeText(i.value).catch(()=>{});
- status('Guest link copied: '+i.value);}
-function loadCamPreview(){
- 
- $('campvwbox').style.display='block';
- $('campvw').src='camera.html?mode=receive&label=GUEST';
- status('Receiver preview loaded for code-exchange testing. A call connected HERE does not transfer to the channel — exchange codes in the receiver that will air (OBS Interact).');}
-function unloadCamPreview(){const f=$('campvw');f.removeAttribute('src');f.src='about:blank';
- $('campvwbox').style.display='none';}
-try{
- if(window.CoastBeaconRundownControl)CoastBeaconRundownControl.mount(
-  document.getElementById('rundown-dock'),{
-   save:(patch,label)=>savePatch(patch,label),
-   getState:()=>lastKnownState,
-   scenes:SCENES.filter(x=>x[1]!=='group').map(x=>({label:x[0],sceneId:x[1],airport:x[2]||null}))});
-}catch(e){status('Rundown panel failed to load: '+e.message);}
-try{
- if(window.CoastBeaconOverlaysPanel)window.__ovPanel=CoastBeaconOverlaysPanel.mount(
-  document.getElementById('overlays-panel'),{
-   save:(patch,label)=>savePatch(patch,label),
-   getState:()=>lastKnownState});
-}catch(e){status('Overlays panel failed to load: '+e.message);}
-try{var _sb=document.querySelector('#overlays-panel section');if(_sb)document.getElementById('score-slot').appendChild(_sb);}catch(e){}
-/* default selection: Flight Deck GPT (text only, no monitors) */
-(function(){
- const s=SCENES[1];
- previewSel={kind:'scene',scene:s[1],airport:s[2]||null,label:s[0],idx:1};
- const el=$('scene-1'); if(el){el.classList.add('pvw');el.setAttribute('aria-pressed','true');}
-})();
-if(LITE)status('Lite mode (phone): tap a scene to select it, then TAKE. GFX, lower thirds, videos and cues all work.');
-</script>
-<script>
-/* ===== Dec 12 2026 integrator inline: slate / director / clock panels ===== */
-/* ===== EMERGENCY SLATE EDITOR (Luke, Dec 13, 2026) ===== */
+$('cuegrid').innerHTML=CUES.map((c,i)=>'<button data-i="'+i+'">▶ '+c[0]+'</button>').join('');
+document.querySelectorAll('#cuegrid button').forEach(b=>b.onclick=()=>{
+ const c=CUES[+b.dataset.i];
+ try{if(localCue)localCue.pause();localCue=new Audio(c[1]);
+  localCue.volume=$('cuevol').value/100;localCue.play().catch(()=>{});}catch(e){}
+ sendPatch({cue:{file:c[1],at:Date.now(),volume:$('cuevol').value/100}},'cue '+c[0]);});
+function stopCue(){try{if(localCue)localCue.pause();}catch(e){}
+ sendPatch({cue:{stop:true,at:Date.now()}},'stop cue');}
+function sendTicker(){const t=$('tickertext').value.trim(),b=$('breaktext').value.trim();
+ if(!t&&!b){status('Type a ticker or breaking message first.');return;}
+ sendPatch({tickerText:t,breakingText:b,
+  overlays:Object.assign({},lastKnownState.overlays,{ticker:!!t,breaking:!!b})},'ticker');}
+function clearTicker(){$('tickertext').value='';$('breaktext').value='';
+ sendPatch({tickerText:'',breakingText:'',
+  overlays:Object.assign({},lastKnownState.overlays,{ticker:false,breaking:false})},'clear ticker');}
+const SPONSORS=[['greenowl','Green Owl Services Pest Control'],['sound228','The Sound 228'],
+ ['burgerbar','The Burger Bar'],['shirtshack','Shirt Shack'],['gulfx','GulfX TV (house)']];
+$('sponlist').innerHTML=SPONSORS.map(s=>'<button data-v="'+s[0]+'" data-l="'+s[1]+'">'+s[1]+'</button>').join('');
+document.querySelectorAll('#sponlist button').forEach(b=>b.onclick=async()=>{
+ await sendPatch({sponsorPick:b.dataset.v,
+  overlays:Object.assign({},lastKnownState.overlays,{sponsor:true})},'sponsor '+b.dataset.l);
+ setPreview(selScene('Sponsors','scene-sponsor'));take();});
 const SLATE_BUILTIN=[
  {name:'Technical difficulties',headline:"We'll Be Right Back",sub:'Technical Difficulties',
   message:'',lines:[],contact:'',severity:'technical'},
- {name:'Severe weather — stay safe',headline:'Severe Weather',sub:'Stay Safe, Coast',
-  message:'Dangerous weather is moving through the Mississippi Gulf Coast.',
-  lines:['Stay indoors and away from windows','Never drive through flooded roads','We will update you as conditions change'],
-  contact:'',severity:'emergency'},
+ {name:'Severe weather',headline:'Severe Weather',sub:'Stay Safe, Coast',
+  message:'',lines:[],contact:'',severity:'emergency'},
  {name:'Power outage',headline:'Power Outage',sub:'We Are Working On It',
-  message:'We have lost power at the studio and will be back as soon as it is restored.',
-  lines:[],contact:'',severity:'warning'},
- {name:'Back soon — info',headline:'Back Soon',sub:'Coast Beacon',
-  message:'',lines:[],contact:'',severity:'info'}];
-function slatePresets(){
-  let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
-  return SLATE_BUILTIN.concat(Array.isArray(mine)?mine:[]);
-}
-function slatePresetRefresh(sel){
-  const el=$('slatepreset'); if(!el) return;
-  el.innerHTML='<option value="">Load a preset…</option>'+
-    slatePresets().map((p,i)=>'<option value="'+i+'">'+
-      String(p.name||('Preset '+(i+1))).replace(/</g,'&lt;')+'</option>').join('');
-  if(sel!=null) el.value=String(sel);
-}
-function slateCollect(){
-  return {headline:$('slatehead').value.trim().slice(0,90),
-    sub:$('slatesub').value.trim().slice(0,90),
-    message:$('slatemsg').value.trim().slice(0,600),
-    lines:[...document.querySelectorAll('#slatelines input')]
-      .map(i=>i.value.trim().slice(0,160)).filter(Boolean).slice(0,6),
-    contact:$('slatecontact').value.trim().slice(0,120),
-    severity:$('slatesev').value};
-}
-function slateFill(d){
-  d=d||{};
-  $('slatehead').value=d.headline||''; $('slatesub').value=d.sub||'';
-  $('slatemsg').value=d.message||''; $('slatecontact').value=d.contact||'';
-  $('slatesev').value=['technical','info','warning','emergency'].includes(d.severity)?d.severity:'technical';
-  $('slatelines').innerHTML='';
-  (Array.isArray(d.lines)?d.lines:[]).forEach(t=>slateAddLine(t));
-  slatePreview();
-}
-function slateAddLine(text){
-  const wrap=$('slatelines');
-  if(wrap.children.length>=6){$('slatestate').textContent='Six lines max on the slate.';return;}
-  const row=document.createElement('div'); row.className='row'; row.style.marginTop='8px';
-  const inp=document.createElement('input'); inp.maxLength=160; inp.value=text||'';
-  inp.placeholder='e.g. Shelter open at the Biloxi Civic Center';
-  inp.oninput=slatePreview;
-  const del=document.createElement('button'); del.textContent='Remove'; del.style.flex='0 0 auto';
-  del.onclick=()=>{row.remove();slatePreview();};
-  row.appendChild(inp); row.appendChild(del); wrap.appendChild(row);
-  slatePreview();
-}
-const SLATE_SEV={technical:['#12325e','#071426','#f5b921'],info:['#12325e','#071426','#35c4ff'],
-  warning:['#6e3d05','#1d1003','#ff9f1a'],emergency:['#7a1408','#220503','#ff4d42']};
-function slatePreview(){
-  const d=slateCollect(), c=SLATE_SEV[d.severity]||SLATE_SEV.technical;
-  if(d.headline||d.sub||d.message||d.lines.length||d.contact) slateDirty=true;
-  const pv=$('slateprev'); if(!pv) return;
-  pv.style.background='radial-gradient(120% 90% at 50% 0%,'+c[0]+' 0%,'+c[1]+' 100%)';
-  $('slateprev-head').textContent=d.headline||"We'll Be Right Back";
-  const sub=$('slateprev-sub');
-  sub.textContent=d.sub||'Technical Difficulties'; sub.style.color=c[2];
-  sub.style.display=(d.sub||!d.headline)?'block':'none';
-  const m=$('slateprev-msg'); m.textContent=d.message;
-  m.style.display=d.message?'block':'none';
-  const ln=$('slateprev-lines'); ln.innerHTML='';
-  d.lines.forEach(t=>{const r=document.createElement('div');
-    r.textContent='▸ '+t; r.style.padding='3px 0'; ln.appendChild(r);});
-  ln.style.display=d.lines.length?'block':'none';
-  const ct=$('slateprev-contact'); ct.textContent=d.contact;
-  ct.style.display=d.contact?'block':'none';
-  ct.style.color=c[2]; ct.style.borderColor=c[2];
-}
-let slateDirty=false, slateLastPreset='';
-function slateLoadPreset(i){
-  if(i==='') return;
-  const p=slatePresets()[+i];
-  if(!p){ $('slatestate').textContent='That preset could not be loaded.'; return; }
-  slateDirty=true; slateLastPreset=String(i);
-  slateFill(p);
-  /* reset the dropdown so picking the SAME preset again re-fires
-     onchange (a select only fires on value change) */
-  $('slatepreset').value='';
-  $('slatestate').textContent='Preset loaded: '+(p.name||'preset')+
-    ' — edit anything, then TAKE SLATE to put it on air.';
-}
-function slateSavePreset(){
-  const d=slateCollect();
-  const name=(prompt('Preset name:',d.headline||'My slate')||'').trim();
-  if(!name) return;
-  let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
-  mine=mine.filter(p=>p.name!==name); mine.push(Object.assign({name},d));
-  try{localStorage.setItem('cb_slate_presets',JSON.stringify(mine));}catch(e){}
-  slatePresetRefresh(SLATE_BUILTIN.length+mine.length-1);
-  $('slatestate').textContent='Preset "'+name+'" saved on this device.';
-}
-function slateDeletePreset(){
-  const i=+($('slatepreset').value||slateLastPreset);
-  if(i<SLATE_BUILTIN.length){$('slatestate').textContent='Built-in presets stay — pick one of yours to delete.';return;}
-  let mine=[]; try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
-  const gone=mine.splice(i-SLATE_BUILTIN.length,1)[0];
-  try{localStorage.setItem('cb_slate_presets',JSON.stringify(mine));}catch(e){}
-  slatePresetRefresh('');
-  $('slatestate').textContent=gone?('Preset "'+gone.name+'" deleted.'):'Nothing deleted.';
-}
-function slateClear(){ slateDirty=true; slateFill({}); $('slatepreset').value='';
-  $('slatestate').textContent='Editor cleared — slate on air is unchanged until you TAKE / UPDATE.'; }
-async function slateTake(){
-  const d=slateCollect();
-  const ok=await writeControl(w=>{
-    w.state=w.state||{};
-    w.state.slate=Object.assign({on:true},d);
-    w.state.updated=Date.now();
-    w.command=Object.assign({type:'slate',on:true},d,
-      {id:Date.now(),at:Math.floor(Date.now()/1000)});
-  },'slate take');
-  $('slatestate').textContent=!ok
-    ?'Slate NOT sent — control room is locked (Viewer role) or the write failed. Unlock with the Role button, then TAKE again.'
-    :('Slate sent via relay: "'+(d.headline||"We'll Be Right Back")+
-      '" — on air in about 1-2s. UPDATE LIVE edits it on screen.'+
-      (window.__relayControl?'':' WARNING: relay script did not load — hard-refresh this page.'));
-}
-async function slateRelease(){
-  const d=slateCollect();
-  const ok=await writeControl(w=>{
-    w.state=w.state||{};
-    w.state.slate=Object.assign({on:false},d);
-    w.state.updated=Date.now();
-    w.command={type:'slate',on:false,id:Date.now(),at:Math.floor(Date.now()/1000)};
-  },'slate release');
-  $('slatestate').textContent=ok?'Slate released — rotation resumes.'
-    :'Slate release NOT sent — locked (Viewer) or write failed. Unlock, then RELEASE again.';
-}
-/* reflect the slate state already in control.json on load */
-slatePresetRefresh(''); slatePreview();
-(async()=>{ try{
-  const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
-  const s=j&&j.state&&j.state.slate;
-  if(s&&!slateDirty){ slateFill(s);
-    $('slatestate').textContent=s.on?'Slate is currently ON — editor loaded with what is on screen.':'Slate is off.'; }
-}catch(e){} })();
-const SCHED_ACTIONS=[
-  ['video:coastcheck-morning.mp4','Video — Coast Check AM'],
-  ['video:coastcheck-evening.mp4','Video — Coast Check PM'],
-  ['scene:scene-ccmorning','Scene — Coast Check AM'],
-  ['scene:scene-ccevening','Scene — Coast Check PM'],
-  ['scene:scene-radarloop','Scene — Radar Loop (last hour)'],
-  ['scene:scene-radar','Scene — Radar'],
-  ['scene:scene-forecast','Scene — Forecast'],
-  ['scene:scene-marine','Scene — Marine'],
-  ['scene:scene-tides','Scene — Tides'],
-  ['scene:scene-traffic','Scene — Traffic'],
-  ['scene:scene-cams','Scene — Coast Cams'],
-  ['scene:scene-flights','Scene — Flights Board'],
-  ['scene:scene-flightwall','Scene — Flight Wall'],
-  ['scene:scene-congress','Scene — Congress'],
-  ['scene:scene-nasa','Scene — NASA'],
-  ['scene:scene-noaa','Scene — NOAA Deep Gulf'],
-  ['scene:scene-coast','Scene — Coast Moments'],
-  ['scene:scene-happenings','Scene — Happenings'],
-  ['scene:scene-mardigras','Scene — Mardi Gras'],
-  ['scene:scene-stocks','Scene — Stocks'],
-  ['scene:scene-sports','Scene — Sports'],
-  ['scene:scene-sponsor','Scene — Sponsors']
-];
-const SCHED_PACKS={
- morning:[['05:30','Radar Loop','scene:scene-radarloop'],['06:30','Coast Check AM','video:coastcheck-morning.mp4'],
-  ['07:00','Forecast','scene:scene-forecast'],['07:30','Traffic','scene:scene-traffic'],
-  ['08:00','Happenings','scene:scene-happenings']],
- evening:[['17:00','Radar','scene:scene-radar'],['18:30','Coast Check PM','video:coastcheck-evening.mp4'],
-  ['19:00','Congress','scene:scene-congress'],['20:00','NASA','scene:scene-nasa'],
-  ['21:00','Sponsors','scene:scene-sponsor']],
- overnight:[['23:00','Radar Loop','scene:scene-radarloop'],['00:00','Marine','scene:scene-marine'],
-  ['02:00','Tides','scene:scene-tides'],['04:00','Flights Board','scene:scene-flights']],
- weekend:[['09:00','Happenings','scene:scene-happenings'],['10:00','Coast Cams','scene:scene-cams'],
-  ['12:00','Sports','scene:scene-sports'],['15:00','Coast Moments','scene:scene-coast']]
-};
-function schedPreset(name){
- const pack=SCHED_PACKS[name]||[];let added=0;
- pack.forEach(function(r){
-  if(schedRows.some(function(x){return x.time===r[0]&&x.action===r[2];}))return;
-  schedRows.push({id:'s'+Date.now().toString(36)+added,time:r[0],label:r[1],
-   enabled:true,action:r[2]});added++;});
- schedRows.sort(function(a,b){return a.time<b.time?-1:1;});
- schedRender();
- $('schedstate').textContent=added?('Added '+added+' '+name+' entries — review times, then SAVE SCHEDULE.')
-  :('Those '+name+' entries are already in the schedule.');
-}
-const SCHED_PRESETS_UI=[
-  {id:'cc-am',time:'06:30',label:'Coast Check AM',enabled:true,action:'video:coastcheck-morning.mp4'},
-  {id:'cc-pm',time:'18:30',label:'Coast Check PM',enabled:true,action:'video:coastcheck-evening.mp4'}
-];
-let schedRows=[];
-function schedEsc(s){return String(s||'').replace(/[&<>"']/g,c=>(
-  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function schedRender(){
-  $('schedlist').innerHTML=schedRows.map((r,i)=>{
-    const known=SCHED_ACTIONS.some(a=>a[0]===r.action);
-    const opts=SCHED_ACTIONS.map(a=>'<option value="'+schedEsc(a[0])+'"'+
-      (a[0]===r.action?' selected':'')+'>'+schedEsc(a[1])+'</option>').join('')+
-      (known?'':'<option value="'+schedEsc(r.action)+'" selected>'+schedEsc(r.action)+'</option>');
-    return '<div class="schedrow'+(r.enabled?'':' off')+'">'+
-      '<input type="checkbox" '+(r.enabled?'checked':'')+' onchange="schedRows['+i+'].enabled=this.checked;schedRender()" aria-label="Enabled">'+
-      '<input type="time" value="'+schedEsc(r.time)+'" onchange="schedRows['+i+'].time=this.value" aria-label="Time (Central)">'+
-      '<input value="'+schedEsc(r.label)+'" placeholder="Label" onchange="schedRows['+i+'].label=this.value" aria-label="Label">'+
-      '<select class="schedact" onchange="schedRows['+i+'].action=this.value" aria-label="Action">'+opts+'</select>'+
-      '<button class="del" onclick="schedRows.splice('+i+',1);schedRender()">Delete</button></div>';
-  }).join('')||'<p class="note" style="padding:14px 0">No entries — saving now turns the director OFF.</p>';
-}
-function schedAdd(){
-  schedRows.push({id:'s'+Date.now().toString(36),time:'12:00',label:'',
-    enabled:true,action:'scene:scene-radarloop'});
-  schedRender();
-}
-/* r5: same-minute collision — queue later enabled entries +1min each
-   (wrapping past 23:59 to 00:00+) so none silently never airs. */
-function schedStagger(rows){
-  const used=new Set(),moved=[];
-  const out=rows.map(r=>Object.assign({},r));
-  out.forEach(r=>{
-    if(!r.enabled){return;}
-    let t=r.time;
-    while(used.has(t)){
-      const m=(parseInt(t.slice(0,2),10)*60+parseInt(t.slice(3),10)+1)%1440;
-      t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-    }
-    if(t!==r.time){moved.push((r.label||r.action)+' '+r.time+'\u2192'+t);r.queuedFrom=r.time;r.time=t;}
-    used.add(r.time);
-  });
-  return {rows:out,moved};
-}
-window.__schedStagger=schedStagger;
-async function schedSave(){
-  const dropped=schedRows.filter(r=>!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)).length;
-  const raw=schedRows.filter(r=>/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))
-    .map(r=>({id:r.id||('s'+Math.random().toString(36).slice(2,9)),
-      time:r.time,label:String(r.label||'').slice(0,60),
-      enabled:!!r.enabled,action:r.action}));
-  const stag=schedStagger(raw), rows=stag.rows;
-  if(stag.moved.length){schedRows=rows.map(r=>Object.assign({},r));schedRender();}
-  const ok=await writeControl(d=>{
-    d.state=d.state||{}; d.state.schedule=rows; d.state.updated=Date.now();
-  },'schedule save');
-  $('schedstate').textContent=ok
-    ?('Saved '+rows.length+' entr'+(rows.length===1?'y':'ies')+' — channel picks it up in about 1–2 seconds via relay.'+
-      (stag.moved.length?' Same-minute queue: '+stag.moved.join(', ')+'.':'')+
-      (dropped?' WARNING: '+dropped+' entr'+(dropped===1?'y':'ies')+' with no valid time were NOT saved.':''))
-    :'Save failed.';
-}
-(async()=>{ try{
-  const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
-  const s=j&&j.state&&j.state.schedule;
-  schedRows=Array.isArray(s)?s.map(r=>Object.assign({},r)):SCHED_PRESETS_UI.slice();
-  if(!Array.isArray(s)) $('schedstate').textContent=
-    'Showing built-in presets — press SAVE SCHEDULE to make them editable truth.';
-}catch(e){ schedRows=SCHED_PRESETS_UI.slice(); }
-  schedRender(); })();
-let clockCfgUi={on:true,size:100,corner:'tr'};
-function clockPaint(){
-  $('clocktoggle').textContent='Clock: '+(clockCfgUi.on?'ON':'OFF');
-  $('clocksize').value=clockCfgUi.size;
-  $('clocksizeval').textContent=clockCfgUi.size+'%';
-  $('clockcorner').value=clockCfgUi.corner;
-}
-async function clockSave(){
-  clockCfgUi={on:clockCfgUi.on,
-    size:Math.max(50,Math.min(180,+$('clocksize').value||100)),
-    corner:$('clockcorner').value};
-  const cfg=Object.assign({},clockCfgUi);
-  const ok=await writeControl(d=>{
-    d.state=d.state||{}; d.state.clock=cfg; d.state.updated=Date.now();
-    /* kill the legacy overlay-clock flag so it can never double up
-       (clone: in-place mutation is invisible to the relay diff) */
-    if(d.state.overlays) d.state.overlays=Object.assign({},d.state.overlays,{clock:false});
-  },'clock '+(cfg.on?'on':'off')+' '+cfg.size+'% '+cfg.corner);
-  clockPaint();
-  $('clockstate').textContent=ok?'Saved via relay — channel applies in ~1-2s.'
-    :'Save failed.';
-}
-function clockToggle(){ clockCfgUi.on=!clockCfgUi.on; clockSave(); }
-(async()=>{ try{
-  const j=await (await fetch('control.json?t='+Date.now(),{cache:'no-store'})).json();
-  const c=j&&j.state&&j.state.clock;
-  if(c) clockCfgUi={on:c.on!==false,
-    size:Math.max(50,Math.min(180,Number(c.size)||100)),
-    corner:['tl','tr','bl','br'].indexOf(c.corner)>=0?c.corner:'tr'};
-}catch(e){} clockPaint(); })();
-
-/* ===== RED STUDIO CLOCK (Luke, Dec 12 2026): date + HH:MM:SS
-   ticking every second, America/Chicago, between the monitors ===== */
-function studioClockTick(){
-  const d=new Date();
-  const t=$('sc-time'), dt=$('sc-date'); if(!t||!dt) return;
-  t.textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',
-    hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
-  dt.textContent=d.toLocaleDateString('en-US',{timeZone:'America/Chicago',
-    weekday:'short',month:'short',day:'numeric',year:'numeric'});
-}
-studioClockTick(); setInterval(studioClockTick,1000);
-/* ===== clean tab order (integrator): group sensibly, scroll row ===== */
-(function(){
-  const ORDER=['setup','scenes','videos','director','rundown','gfx','graphics','lower','ticker',
-    'sponsors','score','cues','music','camera','shoutouts','audience','fbcomments','ads','proof','ships','stream','deck','tests','settings'];
-  let obs=null;
-  function reorder(){
-    const bar=document.querySelector('#dock .tabs'); if(!bar) return;
-    const cur=[...bar.querySelectorAll('button[data-tab]')].map(b=>b.dataset.tab);
-    const want=ORDER.filter(id=>cur.includes(id));
-    if(cur.join()===want.join()) return; /* already ordered: never move nodes under a tap */
-    if(obs)obs.disconnect();
-    ORDER.forEach(id=>{
-      const b=bar.querySelector('button[data-tab="'+id+'"]');
-      if(b) bar.appendChild(b);
-    });
-    if(obs)obs.observe(bar,{childList:true});
-  }
-  reorder();
-  document.addEventListener('DOMContentLoaded',reorder);
-  [300,900,2000,4000].forEach(ms=>setTimeout(reorder,ms));
-  const bar=document.querySelector('#dock .tabs');
-  if(bar&&window.MutationObserver){
-    let pend=false;
-    obs=new MutationObserver(()=>{if(pend)return;pend=true;
-      setTimeout(()=>{pend=false;reorder();},250);});
-    obs.observe(bar,{childList:true});
-  }
-})();
-
+  message:'',lines:[],contact:'',severity:'warning'},
+ {name:'Back soon',headline:'Back Soon',sub:'Coast Beacon',message:'',lines:[],contact:'',severity:'info'}];
+function slatePresets(){let mine=[];try{mine=JSON.parse(localStorage.getItem('cb_slate_presets')||'[]')||[];}catch(e){}
+ return SLATE_BUILTIN.concat(mine);}
+function slatePresetRefresh(){$('slatepreset').innerHTML='<option value="">Load a preset…</option>'+
+ slatePresets().map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('');}
+slatePresetRefresh();
+function slateCollect(){return{headline:$('slatehead').value.trim().slice(0,90),
+ sub:$('slatesub').value.trim().slice(0,90),message:$('slatemsg').value.trim().slice(0,600),
+ lines:[...document.querySelectorAll('#slatelines input')].map(i=>i.value.trim()).filter(Boolean).slice(0,6),
+ contact:$('slatecontact').value.trim().slice(0,120),severity:$('slatesev').value};}
+function slateFill(d){$('slatehead').value=d.headline||'';$('slatesub').value=d.sub||'';
+ $('slatemsg').value=d.message||'';$('slatecontact').value=d.contact||'';
+ $('slatesev').value=d.severity||'technical';$('slatelines').innerHTML='';
+ (d.lines||[]).forEach(slateAddLine);slatePreview();}
+function slateAddLine(text){if($('slatelines').children.length>=6)return;
+ const row=document.createElement('div');row.className='row';row.style.marginTop='8px';
+ const inp=document.createElement('input');inp.maxLength=160;inp.value=text||'';
+ inp.oninput=slatePreview;const del=document.createElement('button');del.textContent='Remove';
+ del.style.flex='0 0 auto';del.onclick=()=>{row.remove();slatePreview();};
+ row.appendChild(inp);row.appendChild(del);$('slatelines').appendChild(row);}
+const SEV={technical:['#12325e','#071426','#f5b921'],info:['#12325e','#071426','#35c4ff'],
+ warning:['#6e3d05','#1d1003','#ff9f1a'],emergency:['#7a1408','#220503','#ff4d42']};
+function slatePreview(){const d=slateCollect(),c=SEV[d.severity]||SEV.technical;
+ $('slateprev').style.background='radial-gradient(120% 90% at 50% 0%,'+c[0]+','+c[1]+')';
+ $('slateprev-head').textContent=d.headline||"We'll Be Right Back";
+ $('slateprev-sub').textContent=d.sub||'Technical Difficulties';
+ $('slateprev-sub').style.color=c[2];
+ $('slateprev-msg').textContent=d.message;
+ $('slateprev-lines').innerHTML=d.lines.map(t=>'<div>▸ '+t.replace(/</g,'&lt;')+'</div>').join('');
+ $('slateprev-contact').textContent=d.contact;$('slateprev-contact').style.color=c[2];}
+slatePreview();
+function slateLoadPreset(i){if(i==='')return;const p=slatePresets()[+i];if(!p)return;
+ slateFill(p);$('slatepreset').value='';
+ $('slatestate').textContent='Preset loaded: '+p.name+' — TAKE SLATE to air.';}
+async function slateTake(){const d=slateCollect();
+ await writeControl(w=>{w.state=w.state||{};w.state.slate=Object.assign({on:true},d);
+  w.state.updated=Date.now();
+  w.command=Object.assign({type:'slate',on:true},d,{id:Date.now(),at:Math.floor(Date.now()/1000)});},
+  'slate take');
+ $('slatestate').textContent='Slate sent — UPDATE LIVE edits it on screen.';
+ $('pgmname').textContent='SLATE';}
+async function slateRelease(){const d=slateCollect();
+ await writeControl(w=>{w.state=w.state||{};w.state.slate=Object.assign({on:false},d);
+  w.state.updated=Date.now();
+  w.command=Object.assign({type:'slate',on:false},d,{id:Date.now(),at:Math.floor(Date.now()/1000)});},
+  'slate release');resumeRotation();}
+let rundown=[];try{rundown=JSON.parse(localStorage.getItem('cb_rundown')||'[]');}catch(e){}
+function rdSave(){try{localStorage.setItem('cb_rundown',JSON.stringify(rundown));}catch(e){}}
+function rdRender(){$('rundown').innerHTML=rundown.map((r,i)=>
+ '<li class="'+(r.done?'done':(i===rundown.findIndex(x=>!x.done)?'next':''))+'">'+
+ '<span class="n">'+(i+1)+'</span><b>'+r.label.replace(/</g,'&lt;')+'</b>'+
+ '<button data-rd="air" data-i="'+i+'">Air</button>'+
+ '<button data-rd="del" data-i="'+i+'">✕</button></li>').join('')||
+ '<li><b class="note">Empty — add preview items.</b></li>';
+ document.querySelectorAll('#rundown button').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;
+  if(b.dataset.rd==='del'){rundown.splice(i,1);}
+  else{rundown[i].done=true;setPreview(rundown[i].sel);take();}
+  rdSave();rdRender();});}
+function rdAddSel(){if(!previewSel){status('Select a scene/video first.');return;}
+ rundown.push({label:previewSel.label,sel:previewSel,done:false});rdSave();rdRender();
+ status('Added to rundown: '+previewSel.label);}
+function rdNext(){const i=rundown.findIndex(r=>!r.done);
+ if(i<0){status('Rundown finished.');return;}
+ rundown[i].done=true;setPreview(rundown[i].sel);take();rdSave();rdRender();}
+function rdClear(){rundown=[];rdSave();rdRender();}
+rdRender();
+const TABS=[['videos','Videos'],['slate','Slate'],['cues','Cues'],
+ ['ticker','Ticker'],['sponsors','Sponsors'],['settings','Settings']];
+$('tabbar').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+function tab(t){document.querySelectorAll('#tabbar button').forEach(b=>
+  b.classList.toggle('on',b.dataset.tab===t));
+ document.querySelectorAll('.tabpage').forEach(p=>
+  p.classList.toggle('on',p.id==='tab-'+t));}
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+tab('videos');
+function tokState(){$('tokstate').textContent=token()?'Token saved in this browser.':'No token — relay only (fine).';}
+function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a token first.');return;}
+ localStorage.setItem('cb_control_token',t);$('token').value='';tokState();status('Token saved.');}
+function forgetToken(){localStorage.removeItem('cb_control_token');tokState();}
+tokState();
+function resetAll(){sendPatch({overlays:{},lowerThird:{visible:false},
+ audio:{volume:1,muted:false}},'reset');resumeRotation();}
+document.addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(e.key==='Enter'||e.key.toLowerCase()==='t')take();
+ if(e.key.toLowerCase()==='c')take('cut');
+ if(e.key.toLowerCase()==='h')toggleHold();
+ if(e.key.toLowerCase()==='r')resumeRotation();});
 </script>
-<!-- Dec 12 2026 control additions (integrator). Roles LAST. -->
-<script src="relay-control.js?v=20261214diag1"></script>
-<script>try{ window.__relayControl = CoastBeaconRelayControl.start(); }catch(e){}</script>
-<script defer src="control-proof.js?v=20261214btn1"></script>
-<script defer src="control-shoutout.js?v=20261214btn1"></script>
-<script defer src="ticker-lt-templates.js?v=20261214btn1"></script>
-<script defer src="ticker-lt-control.js?v=20261214btn1"></script>
-<script defer src="graphics-shared.js?v=20261214btn1"></script>
-<script defer src="graphics-control.js?v=20261214btn1"></script>
-<script defer src="control-sponsors.js?v=20261214btn1"></script>
-<script defer src="control-audience.js?v=20261214btn1"></script>
-<script defer src="control-alerts.js?v=20261214btn1"></script>
-<script defer src="control-ads.js?v=20261214btn1"></script>
-<script defer src="control-record.js?v=20261214btn1"></script>
-<script defer src="control-backup-plan.js?v=20261214btn1"></script>
-<script defer src="control-setup.js?v=20261214btn1"></script>
-<script defer src="control-stream.js?v=20261214btn1"></script>
-<script defer src="control-fbcomments.js?v=20261214btn1"></script>
-<script defer src="control-tests.js?v=20261214btn1"></script>
-<script defer src="control-music.js?v=20261214btn1"></script>
-<script defer src="control-ships.js?v=20261214btn1"></script>
-<script defer src="control-security.js?v=20261214btn1"></script>
-
-<script>
-/* declutter v2: More toggle for secondary tabs (Luke, Dec 14 2026) */
-(function(){
- var SECONDARY=['setup','graphics','score','music','shoutouts','audience','fbcomments','ads','proof','ships','stream','deck','tests','settings'];
- var bar=document.querySelector('#dock .tabs'); if(!bar) return;
- var btn=document.createElement('button'); btn.id='moretabs'; btn.type='button';
- btn.setAttribute('aria-expanded','false');
- function paint(){var open=document.body.classList.contains('tabs-more');
-  btn.textContent=open?'Less \u25B4':'More \u25BE';
-  btn.setAttribute('aria-expanded',open?'true':'false');}
- function setMore(open){document.body.classList.toggle('tabs-more',!!open);
-  try{localStorage.setItem('cb_tabs_more',open?'1':'0');}catch(e){} paint();}
- btn.onclick=function(){setMore(!document.body.classList.contains('tabs-more'));};
- bar.appendChild(btn);
- var saved=false; try{saved=localStorage.getItem('cb_tabs_more')==='1';}catch(e){}
- if(saved) document.body.classList.add('tabs-more');
- paint();
- var origTab=window.tab;
- if(typeof origTab==='function'){
-  window.tab=function(t){ if(SECONDARY.indexOf(t)>=0) setMore(true); return origTab(t); };
- }
- var st=document.getElementById('status');
- if(st&&window.MutationObserver){
-  new MutationObserver(function(){st.title=st.textContent;}).observe(st,{childList:true,characterData:true,subtree:true});
-  st.title=st.textContent;
- }
-})();
-</script>
-<script>
-/* locked-state banner: if role drops to Viewer, say so loudly (Luke Dec 14) */
-(function(){function paint(){var b=document.getElementById('cb-role-btn');
- var locked=b&&/viewer/i.test(b.textContent);
- var el=document.getElementById('cb-locked-banner');
- if(locked&&!el){el=document.createElement('div');el.id='cb-locked-banner';
-  el.style.cssText='background:#7a1d1d;color:#fff;font-weight:800;padding:12px 16px;text-align:center;border-radius:10px;margin:8px 20px;cursor:pointer';
-  el.textContent='\uD83D\uDD12 LOCKED \u2014 Viewer mode, controls disabled. Tap here (or Role) to unlock.';
-  el.onclick=function(){var r=document.getElementById('cb-role-btn');if(r)r.click();};
-  var m=document.querySelector('main');if(m)m.parentNode.insertBefore(el,m);}
- if(!locked&&el)el.remove();}
- setInterval(paint,1000);paint();})();
-</script>
+<script src="relay-control.js?v=20261214rebuild1"></script>
+<script>try{window.__relayControl=CoastBeaconRelayControl.start();}catch(e){}</script>
 </body></html>
