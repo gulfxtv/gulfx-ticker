@@ -53,7 +53,32 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 #trip-go{width:100%;background:#dcb96f;color:#10263c;font-weight:800;padding:10px;font-size:14px;margin-top:8px}
 .route{border:1px solid #3d658c;border-radius:10px;padding:9px;margin:7px 0;cursor:pointer;background:#1a3a57}
 .route.on{border-color:#dcb96f;box-shadow:0 0 0 1px #dcb96f}.route span{display:block;font-size:12px;color:#c9ddef;margin-top:3px;line-height:1.5}
-.planemk{width:34px;height:34px;cursor:pointer;will-change:transform;pointer-events:auto}.planemk svg{width:34px;height:34px;display:block;filter:drop-shadow(0 1px 2px #000a)}.planemk .pl{position:absolute;left:50%;top:32px;transform:translateX(-50%);font:700 11px/1.25 system-ui;color:#fff;text-align:center;text-shadow:0 1px 3px #10263c,0 0 4px #10263c;white-space:pre;pointer-events:none}.planemk .pl .sp{color:#ffe9b0;font-size:10px}
+.planemk{--ps:44px;width:var(--ps);height:var(--ps);cursor:pointer;will-change:transform;pointer-events:auto;transition:width .25s,height .25s}
+.planemk .planeart{width:100%;height:100%}
+.planemk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px #000c)}
+.planemk .ring{display:none;position:absolute;inset:-7px;border:2px solid #dcb96f;border-radius:50%;pointer-events:none;animation:planepulse 1.6s ease-out infinite}
+.planemk.sel .ring{display:block}
+.planemk.sel svg{filter:drop-shadow(0 0 7px #dcb96f) drop-shadow(0 2px 3px #000c)}
+.planemk.sel .pl{color:#ffe9b0;font-size:12px}
+@keyframes planepulse{0%{transform:scale(.82);opacity:.95}70%{transform:scale(1.18);opacity:.25}100%{transform:scale(1.28);opacity:0}}
+.planemk .rotor{transform-box:fill-box;transform-origin:center;animation:rotorspin .55s linear infinite}
+@keyframes rotorspin{to{transform:rotate(360deg)}}
+.planemk .pl{position:absolute;left:50%;top:calc(var(--ps) - 3px);transform:translateX(-50%);font:700 11px/1.25 system-ui;color:#fff;text-align:center;text-shadow:0 1px 3px #10263c,0 0 4px #10263c;white-space:pre;pointer-events:none}.planemk .pl .sp{color:#ffe9b0;font-size:10px}
+#followcard{position:absolute;z-index:9;right:12px;top:64px;width:min(330px,calc(100% - 24px));background:#16324ef5;border:1px solid #dcb96f;border-radius:14px;padding:12px;box-shadow:0 10px 30px #00000055;display:none}
+#followcard.open{display:block}
+.fc-head{display:flex;gap:12px;align-items:center}
+#fc-art{flex:none;width:76px;height:76px;background:radial-gradient(circle at 50% 42%,#2a547e,#122c46 72%);border:1px solid #3d658c;border-radius:12px;padding:5px}
+#fc-art svg{width:100%;height:100%;display:block}
+#fc-title{font-size:19px;font-weight:800;letter-spacing:.4px}
+#fc-sub{font-size:12.5px;color:#c9ddef;line-height:1.45}
+#fc-stop{margin-left:auto;align-self:flex-start;padding:4px 10px}
+#fc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
+#fc-grid div{background:#1a3a57;border:1px solid #3d658c;border-radius:9px;padding:6px 8px}
+#fc-grid b{display:block;font-size:15px;color:#ffe9b0}
+#fc-grid span{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#9dbbd6}
+.fc-btns{display:flex;gap:7px;margin-top:10px}.fc-btns button{flex:1}
+.fc-note{font-size:10.5px;color:#9dbbd6;margin-top:8px;line-height:1.45}
+@media(max-width:700px){#followcard{left:8px;right:8px;top:52px;width:auto}}
 .gaspin{background:#dcb96f;color:#10263c;font-weight:800;font-size:11px;padding:2px 6px;border-radius:99px;border:2px solid #10263c;white-space:nowrap;cursor:pointer}
 </style></head><body>
 <div id="map"></div>
@@ -80,9 +105,15 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 <div id="storm-status" style="font-size:11px;color:#9dbbd6;margin-top:6px">Storm tracks: loading NWS/NHC…</div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
-<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Flights: live ADS-B via adsb.lol (ODbL), refreshed ~4 min, planes dead-reckoned between fixes; label = flight, speed, altitude; trail = last ~3 min; click a plane for full info. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
+<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Flights: live ADS-B via adsb.lol (ODbL), refreshed ~4 min, planes dead-reckoned between fixes; label = flight, speed, altitude; trail = last ~3 min; click a plane to follow it live with full info — each plane is drawn to its aircraft type in its operator colors. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
 </div></div>
 <button id="sheetshow" type="button">☰ Map info</button>
+<div id="followcard"><div class="fc-head"><div id="fc-art"></div>
+<div><div id="fc-title">—</div><div id="fc-sub">—</div></div>
+<button id="fc-stop" type="button" title="Stop following">✕</button></div>
+<div id="fc-grid"></div>
+<div class="fc-btns"><button id="fc-headup" type="button">🧭 Heading-up</button><button id="fc-stop2" type="button">⏹ Stop following</button></div>
+<div class="fc-note">● Following live — drag the map or press Esc to stop. Aircraft drawing matched to its type and operator colors. Live ADS-B via adsb.lol.</div></div>
 <div id="campanel"><button id="camclose">✕</button><h3 id="camtitle"></h3>
 <video id="camvideo" muted autoplay playsinline controls></video><img id="camimg" style="display:none" alt="MDOT camera snapshot">
 <div class="row" id="camviews"></div>
@@ -250,6 +281,305 @@ map.on("load",async()=>{
     0,"rgba(255,233,176,0)",.55,"rgba(255,233,176,.45)",
     1,"rgba(255,233,176,.95)"]}},
   "airports");
+
+ /* Detailed aircraft art + follow mode (Luke Dec 14: "click on a plane
+    it can follow the plane, make the plane look exactly like it's
+    supposed to, details and all"). The feed gives type code (B738,
+    E55P, A139...) + callsign, so each plane is drawn top-down to its
+    real shape class — widebody/narrowbody/regional/bizjet/turboprop/
+    GA/helicopter (rotor spins) — in its operator's livery colors:
+    fuselage, tail, cheatline, cockpit + cabin windows, engines in
+    the right place (underwing vs rear-mounted), winglets, T-tails.
+    Drawing matched to type/operator; it is not a photo of the tail. */
+ const LIVERY={ // prefix: [operator, fuselage, tail, accent]
+  SWA:["Southwest Airlines","#2e4a9e","#d5152e","#f9b612"],
+  UAL:["United Airlines","#f2f5f8","#002244","#00b2d6"],
+  AAL:["American Airlines","#d9dfe6","#c30019","#0078d2"],
+  DAL:["Delta Air Lines","#f6f8fa","#c8102e","#003366"],
+  FFT:["Frontier Airlines","#f6f8f4","#1b7a43","#7ac74f"],
+  MXY:["Breeze Airways","#123a7d","#00a9ce","#7fd4e8"],
+  NKS:["Spirit Airlines","#ffec00","#111111","#111111"],
+  AAY:["Allegiant Air","#f4f7fa","#f26522","#0b4ea2"],
+  JBU:["JetBlue","#f4f7fa","#0033a0","#00b2d6"],
+  ASA:["Alaska Airlines","#f4f7fa","#01426a","#2bb3a3"],
+  HAL:["Hawaiian Airlines","#f7f3fa","#5b2d8e","#c2187a"],
+  FDX:["FedEx Express","#f4f4f6","#4d148c","#ff6600"],
+  UPS:["UPS Airlines","#f2ede6","#351c15","#ffb500"],
+  SCX:["Sun Country Airlines","#f4f7fa","#f26522","#0b4ea2"],
+  VXP:["Avelo Airlines","#f5f2fa","#5b2d8e","#8e6cc8"],
+  SKW:["SkyWest Airlines","#f2f5f8","#002244","#00b2d6"],
+  RPA:["Republic Airways","#f2f5f8","#002244","#00b2d6"],
+  EDV:["Endeavor Air · Delta Connection","#f6f8fa","#c8102e","#003366"],
+  ASH:["Mesa Airlines","#f2f5f8","#002244","#00b2d6"],
+  UCA:["CommuteAir · United Express","#f2f5f8","#002244","#00b2d6"],
+  GJS:["GoJet Airlines · United Express","#f2f5f8","#002244","#00b2d6"],
+  JIA:["PSA Airlines · American Eagle","#d9dfe6","#c30019","#0078d2"],
+  ENY:["Envoy Air · American Eagle","#d9dfe6","#c30019","#0078d2"],
+  PDT:["Piedmont Airlines · American Eagle","#d9dfe6","#c30019","#0078d2"],
+  EJA:["NetJets","#f6f7f9","#0a2240","#8a94a6"],
+  LXJ:["Flexjet","#f6f7f9","#1a1a1a","#c9a227"],
+  XOJ:["XOJet","#f6f7f9","#333333","#c9a227"],
+  TWY:["Sunset Aviation","#f6f7f9","#7a1f2b","#c9a227"]};
+ const TYPE_NAMES={B737:"Boeing 737-700",B738:"Boeing 737-800",
+  B739:"Boeing 737-900",B38M:"Boeing 737 MAX 8",B39M:"Boeing 737 MAX 9",
+  B712:"Boeing 717-200",B752:"Boeing 757-200",B753:"Boeing 757-300",
+  B763:"Boeing 767-300",B764:"Boeing 767-400",B772:"Boeing 777-200",
+  B77W:"Boeing 777-300ER",B788:"Boeing 787-8 Dreamliner",
+  B789:"Boeing 787-9 Dreamliner",B78X:"Boeing 787-10 Dreamliner",
+  B744:"Boeing 747-400",B748:"Boeing 747-8",
+  A319:"Airbus A319",A320:"Airbus A320",A321:"Airbus A321",
+  A20N:"Airbus A320neo",A21N:"Airbus A321neo",A332:"Airbus A330-200",
+  A333:"Airbus A330-300",A339:"Airbus A330-900neo",A359:"Airbus A350-900",
+  A35K:"Airbus A350-1000",A388:"Airbus A380-800",
+  BCS1:"Airbus A220-100",BCS3:"Airbus A220-300",
+  E75L:"Embraer E175",E75S:"Embraer E175",E170:"Embraer E170",
+  E190:"Embraer E190",E195:"Embraer E195",E290:"Embraer E190-E2",
+  E45X:"Embraer ERJ-145",E135:"Embraer ERJ-135",E145:"Embraer ERJ-145",
+  CRJ2:"Bombardier CRJ200",CRJ7:"Bombardier CRJ700",
+  CRJ9:"Bombardier CRJ900",CRJX:"Bombardier CRJ1000",
+  MD11:"McDonnell Douglas MD-11",DC10:"McDonnell Douglas DC-10",
+  E55P:"Embraer Phenom 300",E50P:"Embraer Phenom 100",
+  G280:"Gulfstream G280",GLF4:"Gulfstream IV",GLF5:"Gulfstream V",
+  GLF6:"Gulfstream G650",GA5C:"Gulfstream G500",GA6C:"Gulfstream G600",
+  CL30:"Bombardier Challenger 300",CL35:"Bombardier Challenger 350",
+  CL60:"Bombardier Challenger 600",C25A:"Cessna Citation CJ2",
+  C25B:"Cessna Citation CJ3",C25C:"Cessna Citation CJ4",
+  C525:"Cessna CitationJet",C56X:"Cessna Citation Excel",
+  C560:"Cessna Citation V",C680:"Cessna Citation Sovereign",
+  C700:"Cessna Citation Longitude",C750:"Cessna Citation X",
+  LJ45:"Learjet 45",LJ60:"Learjet 60",LJ75:"Learjet 75",
+  FA7X:"Dassault Falcon 7X",FA8X:"Dassault Falcon 8X",
+  F900:"Dassault Falcon 900",F2TH:"Dassault Falcon 2000",
+  HDJT:"HondaJet",PC24:"Pilatus PC-24",SF50:"Cirrus Vision Jet",
+  B350:"Beechcraft King Air 350",BE20:"Beechcraft King Air 200",
+  BE9L:"Beechcraft King Air 90",PC12:"Pilatus PC-12",
+  C208:"Cessna 208 Caravan",AT76:"ATR 72-600",AT75:"ATR 72",
+  DH8D:"De Havilland Dash 8 Q400",DHC6:"De Havilland Twin Otter",
+  C172:"Cessna 172 Skyhawk",C182:"Cessna 182 Skylane",
+  C210:"Cessna 210 Centurion",PA28:"Piper Cherokee",
+  PA32:"Piper Saratoga",PA46:"Piper Malibu / M-Class",
+  SR20:"Cirrus SR20",SR22:"Cirrus SR22",DA40:"Diamond DA40",
+  DA42:"Diamond DA42 Twin Star",BE36:"Beechcraft Bonanza",
+  BE58:"Beechcraft Baron",M20P:"Mooney M20",
+  A139:"Leonardo AW139 helicopter",EC45:"Airbus H145 helicopter",
+  EC35:"Airbus H135 helicopter",H60:"Sikorsky UH-60 Black Hawk",
+  S76:"Sikorsky S-76 helicopter",S92:"Sikorsky S-92 helicopter",B06:"Bell 206 JetRanger",
+  B407:"Bell 407 helicopter",B429:"Bell 429 helicopter",
+  R44:"Robinson R44 helicopter",R66:"Robinson R66 helicopter",
+  AS50:"Airbus H125 helicopter",UH1:"Bell UH-1 Huey"};
+ function planeKind(t,cat){
+  t=(t||"").toUpperCase();
+  if(cat==="A7"||/^(A139|EC|H60|S76|B06|B407|B429|R44|R66|AS50|UH1|MD52|H500)/.test(t))return"heli";
+  if(/^(B74|B76|B77|B78|A33|A34|A35|A38|MD11|DC10)/.test(t))return"wide";
+  if(/^(CRJ|E45X|E135|E145)/.test(t))return"regional-rear";
+  if(/^(E17|E19|E75|E290|BCS)/.test(t))return"regional";
+  if(/^(E55P|E50P|G280|GLF|GA5C|GA6C|CL|C25|C52|C56|C68|C70|C75|LJ|FA|F900|F2TH|HDJT|PC24|SF50|BE40|H25)/.test(t))return"biz";
+  if(/^(B350|BE20|BE9L|PC12|C208|AT7|DH8|DHC|JS|SW4|C441|PAY|MU2)/.test(t))return"prop";
+  if(/^(C1[578]|C2[01]|PA|SR2|DA4|BE3|BE5|M20|AA5|DR|P28|TBM|P46)/.test(t))return"ga";
+  if(/^(B7|A2|A3|MD|DC)/.test(t))return"jet";
+  return cat==="A1"?"ga":cat==="A2"?"biz":"jet";}
+ function planeArt(q){
+  const flight=(q.flight||"").trim().toUpperCase(),
+   prefix=(flight.match(/^[A-Z]{3}/)||[""])[0],
+   liv=LIVERY[prefix]||["","#f2f5f8","#123a5c","#dcb96f"],
+   kind=planeKind(q.type,q.category),cargo=prefix==="FDX"||prefix==="UPS",
+   body=liv[1],tail=liv[2],acc=liv[3],ink="#10263c",
+   size={wide:54,jet:47,regional:42,"regional-rear":42,biz:40,
+    prop:42,ga:34,heli:42}[kind],
+   key=kind+"|"+prefix+"|"+(q.type||"");
+  const wins=(y0,y1,step,x,r)=>{let o="";for(let y=y0;y<=y1;y+=step)
+    o+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#274b6b"/>';
+   return o;};
+  let g="";
+  if(kind==="heli"){
+   g='<path d="M30 38 L31 57 L33 57 L34 38 Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.2"/>'
+    +'<path d="M33 52 L40 57 L40 59 L33 58 Z" fill="'+tail+'" stroke="'+ink+'"/>'
+    +'<ellipse cx="32" cy="30" rx="8.5" ry="15" fill="'+body+'" stroke="'+ink+'" stroke-width="1.4"/>'
+    +'<path d="M25.5 24 Q32 14 38.5 24 Q32 28 25.5 24 Z" fill="#1d3d5c"/>'
+    +'<path d="M24 34 L40 34 L40 37 L24 37 Z" fill="'+acc+'"/>'
+    +'<path d="M22 20 L22 44 M42 20 L42 44" stroke="'+ink+'" stroke-width="1.6" stroke-linecap="round"/>'
+    +'<g class="rotor"><rect x="3" y="30.6" width="58" height="2.8" rx="1.4" fill="#20303f" opacity=".88"/>'
+    +'<rect x="30.6" y="3" width="2.8" height="58" rx="1.4" fill="#20303f" opacity=".35"/></g>'
+    +'<circle cx="32" cy="32" r="3" fill="'+tail+'" stroke="'+ink+'"/>'
+    +'<circle cx="39" cy="57" r="2.6" fill="none" stroke="'+ink+'" stroke-width="1.2"/>';
+  }else if(kind==="ga"){
+   g='<rect x="7" y="27" width="50" height="5.4" rx="2.4" fill="'+body+'" stroke="'+ink+'" stroke-width="1.2"/>'
+    +'<path d="M22 52 L42 52 L44 57 L20 57 Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.1"/>'
+    +'<path d="M32 5 C35.5 5 36.5 10 36.5 16 L36.5 48 C36.5 55 34.5 58 32 58 C29.5 58 27.5 55 27.5 48 L27.5 16 C27.5 10 28.5 5 32 5 Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.4"/>'
+    +'<path d="M28 17 Q32 13 36 17 L36 23 Q32 25 28 23 Z" fill="#1d3d5c"/>'
+    +'<path d="M27.8 38 L36.2 38 L36.2 41.5 L27.8 41.5 Z" fill="'+tail+'"/>'
+    +'<path d="M31 46 L33 46 L33.6 57 L30.4 57 Z" fill="'+tail+'" stroke="'+ink+'"/>'
+    +'<ellipse cx="32" cy="6" rx="11" ry="1.7" fill="#20303f" opacity=".8"/>'
+    +'<circle cx="32" cy="6" r="2" fill="'+acc+'" stroke="'+ink+'"/>'
+    +'<circle cx="24" cy="36" r="2" fill="'+ink+'"/><circle cx="40" cy="36" r="2" fill="'+ink+'"/>';
+  }else{
+   const wide=kind==="wide",biz=kind==="biz"||kind==="regional-rear",
+    prop=kind==="prop",fw=biz?4.2:wide?6.4:5.4, // fuselage half-width
+    nose=wide?3:5,tailY=wide?61:59,
+    wingTip=prop?5:wide?2:6,wingY=prop?31:wide?36:33,
+    sweep=prop?2:wide?13:10;
+   // wings
+   g+='<path d="M'+(32-fw+1)+' '+(wingY-4)+' L'+wingTip+' '+(wingY+sweep)
+     +' L'+wingTip+' '+(wingY+sweep+4.4)+' L'+(32-fw+1)+' '+(wingY+6)
+     +' Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.2"/>'
+     +'<path d="M'+(32+fw-1)+' '+(wingY-4)+' L'+(64-wingTip)+' '+(wingY+sweep)
+     +' L'+(64-wingTip)+' '+(wingY+sweep+4.4)+' L'+(32+fw-1)+' '+(wingY+6)
+     +' Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.2"/>';
+   if(!prop){ // winglets in tail color
+    g+='<path d="M'+wingTip+' '+(wingY+sweep)+' l3.4 -3.4 l1.4 4.6 l-4.8 2.6 Z" fill="'+tail+'"/>'
+      +'<path d="M'+(64-wingTip)+' '+(wingY+sweep)+' l-3.4 -3.4 l-1.4 4.6 l4.8 2.6 Z" fill="'+tail+'"/>';}
+   // horizontal stabilizer (T-tail sits at the very rear on biz/rear-regional)
+   const hsY=biz?55:52,hsTip=biz?17:15;
+   g+='<path d="M30 '+hsY+' L'+hsTip+' '+(hsY+5)+' L'+hsTip+' '+(hsY+8)
+     +' L30 '+(hsY+5)+' Z M34 '+hsY+' L'+(64-hsTip)+' '+(hsY+5)
+     +' L'+(64-hsTip)+' '+(hsY+8)+' L34 '+(hsY+5)
+     +' Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.1"/>';
+   // engines
+   const eng=(cx,cy,rx,ry)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx
+     +'" ry="'+ry+'" fill="'+tail+'" stroke="'+ink+'" stroke-width="1.1"/>'
+     +'<ellipse cx="'+cx+'" cy="'+(cy-ry+1.6)+'" rx="'+(rx*.62)
+     +'" ry="1.7" fill="#0c1c2c"/>';
+   if(prop){
+    g+='<rect x="14.5" y="24" width="7" height="17" rx="3.4" fill="'+body+'" stroke="'+ink+'" stroke-width="1.1"/>'
+      +'<rect x="42.5" y="24" width="7" height="17" rx="3.4" fill="'+body+'" stroke="'+ink+'" stroke-width="1.1"/>'
+      +'<ellipse cx="18" cy="23" rx="8.5" ry="1.8" fill="#20303f" opacity=".75"/>'
+      +'<ellipse cx="46" cy="23" rx="8.5" ry="1.8" fill="#20303f" opacity=".75"/>'
+      +'<circle cx="18" cy="23" r="1.9" fill="'+acc+'" stroke="'+ink+'"/>'
+      +'<circle cx="46" cy="23" r="1.9" fill="'+acc+'" stroke="'+ink+'"/>';}
+   else if(biz){g+=eng(32-fw-2.6,48,2.9,6)+eng(32+fw+2.6,48,2.9,6);}
+   else if(wide&&(q.type==="B744"||q.type==="B748"||q.type==="A388"))
+    g+=eng(13,42,3.4,6.4)+eng(23,38,3.4,6.4)+eng(41,38,3.4,6.4)+eng(51,42,3.4,6.4);
+   else if(wide)g+=eng(16,41,4.2,7.4)+eng(48,41,4.2,7.4);
+   else g+=eng(18.5,wingY+6,3.3,6)+eng(45.5,wingY+6,3.3,6);
+   // fuselage
+   g+='<path d="M32 '+nose+' C'+(32+fw*.72)+' '+nose+' '+(32+fw)+' '
+     +(nose+6)+' '+(32+fw)+' '+(nose+13)+' L'+(32+fw)+' 47 C'+(32+fw)
+     +' 55 '+(32+fw*.55)+' '+tailY+' 32 '+tailY+' C'+(32-fw*.55)+' '
+     +tailY+' '+(32-fw)+' 55 '+(32-fw)+' 47 L'+(32-fw)+' '+(nose+13)
+     +' C'+(32-fw)+' '+(nose+6)+' '+(32-fw*.72)+' '+nose+' 32 '+nose
+     +' Z" fill="'+body+'" stroke="'+ink+'" stroke-width="1.4"/>';
+   // tail cone / rear livery sweep + cheatline
+   g+='<path d="M'+(32-fw)+' 44 Q32 50 '+(32+fw)+' 44 L'+(32+fw)
+     +' 47 C'+(32+fw)+' 55 '+(32+fw*.55)+' '+tailY+' 32 '+tailY
+     +' C'+(32-fw*.55)+' '+tailY+' '+(32-fw)+' 55 '+(32-fw)
+     +' 47 Z" fill="'+tail+'" opacity=".92"/>'
+     +'<path d="M'+(32-fw+.7)+' 18 L'+(32-fw+.7)+' 43 M'+(32+fw-.7)
+     +' 18 L'+(32+fw-.7)+' 43" stroke="'+acc+'" stroke-width="1.5"/>';
+   // vertical fin (centerline from above) in tail color
+   g+='<path d="M32 43 L34.1 56 L32 '+(tailY-1)+' L29.9 56 Z" fill="'+tail
+     +'" stroke="'+ink+'" stroke-width=".9"/>';
+   // cockpit + cabin windows
+   g+='<path d="M'+(32-fw*.62)+' '+(nose+6.4)+' Q32 '+(nose+3.4)+' '
+     +(32+fw*.62)+' '+(nose+6.4)+' L'+(32+fw*.5)+' '+(nose+9.4)
+     +' Q32 '+(nose+7.4)+' '+(32-fw*.5)+' '+(nose+9.4)
+     +' Z" fill="#12283e"/>';
+   if(!cargo)g+=wins(nose+13,42,biz?4.6:3.1,32-fw+1.7,biz?1.05:.82)
+              +wins(nose+13,42,biz?4.6:3.1,32+fw-1.7,biz?1.05:.82);
+   else g+='<path d="M'+(32-fw+1.4)+' 24 L'+(32+fw-1.4)
+     +' 24" stroke="'+acc+'" stroke-width="2.4"/>';
+   // wing-root fairing
+   g+='<ellipse cx="32" cy="'+(wingY+3)+'" rx="'+(fw*.8)+'" ry="6.5" fill="'+body+'" opacity=".55"/>';
+  }
+  return{svg:'<svg viewBox="0 0 64 64" aria-hidden="true">'+g+'</svg>',
+   size,key,airline:liv[0],
+   typeName:TYPE_NAMES[(q.type||"").toUpperCase()]||q.type||"Aircraft"};
+ }
+ /* Follow mode: click a plane -> map locks onto it (dead-reckoned
+    position every frame, so it glides), live detail card, gold ring.
+    Dragging the map, Esc, Stop, or turning Flights off releases it.
+    Zoom/pitch/rotate stay in Luke's hands while following. */
+ let followHex=null,followEngageAt=0,followCardAt=0,followStepAt=0,headingUp=false;
+ function followCard(st){
+  const q=st.props,art=planeArt(q),
+   dirs=["N","NE","E","SE","S","SW","W","NW"],
+   dir=dirs[Math.round(((q.track%360)+360)%360/45)%8],
+   altTxt=q.alt==="ground"?"Ground":
+    Number(q.alt).toLocaleString()+" ft",
+   rateTxt=q.rate==null||Math.abs(q.rate)<100?"Level":
+    (q.rate>0?"▲ ":"▼ ")+Math.abs(Math.round(q.rate)).toLocaleString();
+  document.getElementById("fc-title").textContent=
+   "✈ "+(q.flight||q.reg||"Aircraft");
+  document.getElementById("fc-sub").innerHTML=
+   (art.airline?esc(art.airline)+"<br>":"")+esc(art.typeName)
+   +(q.type&&art.typeName!==q.type?" ("+esc(q.type)+")":"")
+   +(q.reg?" · "+esc(q.reg):"");
+  const artEl=document.getElementById("fc-art");
+  if(artEl.dataset.k!==art.key){artEl.dataset.k=art.key;
+   artEl.innerHTML=art.svg;}
+  document.getElementById("fc-grid").innerHTML=
+   "<div><b>"+Math.round(q.gs||0)+" kt</b><span>Speed · "
+   +Math.round((q.gs||0)*1.15078)+" mph</span></div>"
+   +"<div><b>"+altTxt+"</b><span>Altitude"
+   +(typeof q.alt==="number"&&q.alt>=18000?" · FL"+Math.round(q.alt/100):"")
+   +"</span></div>"
+   +"<div><b>"+Math.round(q.track)+"° "+dir+"</b><span>Heading</span></div>"
+   +"<div><b>"+rateTxt+"</b><span>Climb ft/min</span></div>"
+   +"<div><b>"+(q.dst!=null?Math.round(q.dst)+" nm":"—")
+   +"</b><span>From "+esc(q.airport||"—")+"</span></div>"
+   +"<div><b>"+esc(q.squawk||"—")+"</b><span>Squawk</span></div>";
+ }
+ function stopFollow(){
+  if(followHex){const st=planeState.get(followHex);
+   if(st&&st.mk){const el=st.mk.getElement();
+    el.classList.remove("sel");
+    el.style.setProperty("--ps",(st.size||44)+"px");}}
+  followHex=null;
+  document.getElementById("followcard").classList.remove("open");}
+ function startFollow(hex){
+  const st=planeState.get(hex);if(!st)return;
+  if(followHex&&followHex!==hex)stopFollow();
+  followHex=hex;
+  const el=st.mk.getElement();el.classList.add("sel");
+  el.style.setProperty("--ps",Math.round((st.size||44)*1.32)+"px");
+  document.getElementById("followcard").classList.add("open");
+  followCard(st);
+  if(tourTimer){clearInterval(tourTimer);tourTimer=null;
+   const tb=document.getElementById("tour");
+   tb.textContent="▶ Auto-tour";tb.classList.remove("on");}
+  if(rotating){rotating=false;
+   document.getElementById("t-rot").classList.remove("on");}
+  if(window.innerWidth<=700){ /* clear the bottom sheet off the plane */
+   document.getElementById("panel").classList.add("sheet-hidden");
+   document.body.classList.add("sheetoff");}
+  followEngageAt=performance.now()+1300;
+  map.flyTo({center:[st.lon,st.lat],
+   zoom:Math.max(map.getZoom(),9.5),
+   pitch:Math.min(map.getPitch(),50),duration:1100});}
+ function followStep(now,dt){
+  if(!followHex)return;
+  const st=planeState.get(followHex);
+  if(!st){stopFollow();return;}
+  if(now>=followEngageAt){
+   let bearing=map.getBearing();
+   if(headingUp){const diff=((st.track-bearing+540)%360)-180,
+     realDt=Math.min((now-(followStepAt||now))/1000,.5);
+    bearing+=diff*(1-Math.exp(-realDt*2.4));}
+   followStepAt=now;
+   map.jumpTo({center:[st.lon,st.lat],bearing});}
+  if(now-followCardAt>500){followCardAt=now;followCard(st);}}
+ document.getElementById("fc-stop").onclick=stopFollow;
+ document.getElementById("fc-stop2").onclick=stopFollow;
+ document.getElementById("fc-headup").onclick=e=>{
+  headingUp=!headingUp;e.target.classList.toggle("on",headingUp);};
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")stopFollow();});
+ map.on("dragstart",()=>{if(followHex)stopFollow();});
+ /* a pan that starts on the plane marker never reaches the map's
+    drag handler, so release on a real single-pointer drag anywhere
+    on the map surface (pinch-zoom keeps following) */
+ {let downAt=null;const pointers=new Set();
+  document.addEventListener("pointerdown",e=>{
+   pointers.add(e.pointerId);
+   downAt=(followHex&&pointers.size===1&&
+    !e.target.closest("#panel,#followcard,#campanel,button"))
+    ?[e.clientX,e.clientY]:null;},true);
+  document.addEventListener("pointermove",e=>{
+   if(downAt&&pointers.size===1&&
+    Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>9){
+    downAt=null;stopFollow();}},true);
+  const up=e=>{pointers.delete(e.pointerId);downAt=null;};
+  document.addEventListener("pointerup",up,true);
+  document.addEventListener("pointercancel",up,true);}
  let flightMetar={};
  /* Smooth plane motion (Luke Dec 14: "not smooth, glitches").
     The feed lands every ~4 min; planes used to sit frozen then
@@ -308,9 +638,10 @@ map.on("load",async()=>{
      if(st.trail.length>60)st.trail.splice(0,st.trail.length-60);}}
   }
   refreshTrails(now);
+  followStep(now,dt);
  }
  requestAnimationFrame(planeTick);
- window.__traffic={map,planeState};
+ window.__traffic={map,planeState,startFollow,stopFollow,get followHex(){return followHex;}};
  async function loadFlights(){try{const r=await fetch("flightdeck.json?x="+Date.now());const d=await r.json();
   const seen=new Set();flightMetar={};
   for(const code in d.airports){flightMetar[code]=d.airports[code].metar;
@@ -332,12 +663,13 @@ map.on("load",async()=>{
      tlon+=nm*Math.sin(tr)/(60*Math.cos(tlat*Math.PI/180));}
     const props={flight:(pl.flight||pl.r||"").trim(),type:pl.t||"",
      alt:pl.alt_baro,gs:pl.gs,track:pl.track||0,reg:pl.r||"",
-     rate:pl.baro_rate,squawk:pl.squawk||"",airport:code,dst:pl.dst};
+     rate:pl.baro_rate,squawk:pl.squawk||"",airport:code,dst:pl.dst,
+     category:pl.category||""};
     let st=planeState.get(pl.hex);
     if(st){st.tlat=tlat;st.tlon=tlon;st.gs=gs;st.track=pl.track||0;
      st.ground=pl.alt_baro==="ground";st.props=props;
      if(st.ground){st.lat=tlat;st.lon=tlon;}}
-    else{st={lat:tlat,lon:tlon,tlat,tlon,gs,track:pl.track||0,
+    else{st={hex:pl.hex,lat:tlat,lon:tlon,tlat,tlon,gs,track:pl.track||0,
      ground:pl.alt_baro==="ground",props,trail:[]};
      if(gs>20&&!st.ground)for(let s=180;s>=15;s-=15){
       const nm=gs*s/3600;
@@ -345,28 +677,18 @@ map.on("load",async()=>{
                      tlat-nm*Math.cos(tr)/60]);}
      planeState.set(pl.hex,st);
      const el=document.createElement("div");el.className="planemk";
-     el.innerHTML='<svg viewBox="0 0 48 48"><path d="M24 3 L28 18 L43 30 L43 35 L28 30 L28 40 L34 45 L34 47 L24 44 L14 47 L14 45 L20 40 L20 30 L5 35 L5 30 L20 18 Z" fill="#ffe9b0" stroke="#10263c" stroke-width="2"/></svg><span class="pl"></span>';
-     el.onclick=e=>{e.stopPropagation();const q=st.props,
-       dirs=["N","NE","E","SE","S","SW","W","NW"],
-       dir=dirs[Math.round(((q.track%360)+360)%360/45)%8],
-       altTxt=q.alt==="ground"?"On ground":
-        Number(q.alt).toLocaleString()+" ft"+
-        (q.alt>=18000?" (FL"+Math.round(q.alt/100)+")":""),
-       rateTxt=q.rate==null||Math.abs(q.rate)<100?"level":
-        (q.rate>0?"▲ climbing ":"▼ descending ")+
-        Math.abs(Math.round(q.rate)).toLocaleString()+" ft/min";
-      popup([st.lon,st.lat],
-       "<b>✈ "+esc(q.flight||q.reg||"Aircraft")+"</b><br>"+
-       esc(q.type||"Type unknown")+(q.reg?" · "+esc(q.reg):"")+"<br>"+
-       "<b>Speed "+Math.round(q.gs||0)+" kt</b> ("+
-       Math.round((q.gs||0)*1.15078)+" mph)<br>"+
-       "Altitude "+altTxt+" · "+rateTxt+"<br>"+
-       "Heading "+Math.round(q.track)+"° "+dir+
-       (q.dst!=null?"<br>"+Math.round(q.dst)+" nm from "+esc(q.airport):"")+
-       (q.squawk?"<br>Squawk "+esc(q.squawk):"")+
-       "<br><span style='font-size:11px'>Live ADS-B via adsb.lol · trail = last ~3 min</span>");};
+     el.title="Click to follow this plane";
+     el.innerHTML='<div class="planeart"></div><span class="ring"></span><span class="pl"></span>';
+     el.onclick=e=>{e.stopPropagation();startFollow(pl.hex);};
      st.mk=new maplibregl.Marker({element:el,anchor:"center",subpixelPositioning:true}).setLngLat([tlon,tlat]).addTo(map);
      if(!document.getElementById("t-flights").classList.contains("on"))el.style.display="none";}
+    {const art=planeArt(props);
+     if(st.iconKey!==art.key){st.iconKey=art.key;st.size=art.size;
+      const el=st.mk.getElement();
+      el.querySelector(".planeart").innerHTML=art.svg;
+      el.style.setProperty("--ps",
+       Math.round(art.size*(followHex===pl.hex?1.32:1))+"px");
+      st.rot=undefined; /* force rotation onto the fresh art */}}
     const lab=st.mk.getElement().querySelector(".pl"),
      labTxt=props.flight+(props.gs>20?"\n"+Math.round(props.gs)+" kt"+
       (typeof props.alt==="number"?" · "+
@@ -377,6 +699,7 @@ map.on("load",async()=>{
    }}
   for(const hex of [...planeState.keys()])
    if(!seen.has(hex)){const st=planeState.get(hex);
+    if(hex===followHex)stopFollow();
     if(st.mk)st.mk.remove();planeState.delete(hex);}
   const b=document.getElementById("t-flights");
   if(b)b.title=seen.size+" live planes · adsb.lol · updated "+new Date(d.updated_at).toLocaleTimeString("en-US",{timeZone:"America/Chicago"})+" CT";
@@ -597,7 +920,7 @@ renderPlaces();
 function toggle(id,layers){const b=document.getElementById(id);b.onclick=()=>{b.classList.toggle("on");
  const v=b.classList.contains("on")?"visible":"none";layers.forEach(l=>map.setLayoutProperty(l,"visibility",v));}}
 toggle("t-inc",["incidents","incident-labels"]);toggle("t-cam",["cams"]);
-toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals"]);toggle("t-sat",["satellite"]);document.getElementById("t-sat").addEventListener("click",()=>{const on=document.getElementById("t-sat").classList.contains("on");try{map.setPaintProperty("buildings","fill-extrusion-opacity",on?.12:.85);map.setPaintProperty("flow","line-opacity",on?.45:.95);map.setPaintProperty("landuse","fill-opacity",on?0:.5);map.setPaintProperty("landcover","fill-opacity",on?0:.5);map.setLayoutProperty("osm-streets","visibility",on?"none":"visible");}catch(e){}});toggle("t-radar",["radar"]);toggle("t-flights",["airports","airport-labels","plane-trails","plane-trails-glow"]);document.getElementById("t-flights").addEventListener("click",()=>{const on=document.getElementById("t-flights").classList.contains("on");for(const st of planeState.values())if(st.mk)st.mk.getElement().style.display=on?"":"none";});toggle("t-storm",["storm-poly-fill","storm-poly-line","storm-track","storm-cell","storm-eta","nhc-cone","nhc-track","nhc-points"]);
+toggle("t-proj",["projects","project-labels"]);toggle("t-3d",["buildings"]);toggle("t-flow",["flow","flow-halo"]);toggle("t-sig",["signals"]);toggle("t-sat",["satellite"]);document.getElementById("t-sat").addEventListener("click",()=>{const on=document.getElementById("t-sat").classList.contains("on");try{map.setPaintProperty("buildings","fill-extrusion-opacity",on?.12:.85);map.setPaintProperty("flow","line-opacity",on?.45:.95);map.setPaintProperty("landuse","fill-opacity",on?0:.5);map.setPaintProperty("landcover","fill-opacity",on?0:.5);map.setLayoutProperty("osm-streets","visibility",on?"none":"visible");}catch(e){}});toggle("t-radar",["radar"]);toggle("t-flights",["airports","airport-labels","plane-trails","plane-trails-glow"]);document.getElementById("t-flights").addEventListener("click",()=>{const on=document.getElementById("t-flights").classList.contains("on");if(!on)stopFollow();for(const st of planeState.values())if(st.mk)st.mk.getElement().style.display=on?"":"none";});toggle("t-storm",["storm-poly-fill","storm-poly-line","storm-track","storm-cell","storm-eta","nhc-cone","nhc-track","nhc-points"]);
 document.getElementById("reset").onclick=()=>map.flyTo({...HOME,duration:1600});
 let tourTimer=null;
 function startTour(){const stops=[...alerts.slice(0,6).map(a=>[a.lon,a.lat,a.title]),
