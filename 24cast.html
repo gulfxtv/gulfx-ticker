@@ -5079,6 +5079,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-traffic':()=>trafficOk,
   'scene-mdotprojects':()=>mdpOk,
   'scene-flapboard':()=>fbOk,
+  'scene-gpt':()=>gptOk && !!($('gptpages')&&$('gptpages').children.length),
   'scene-cams':()=>camWallOk,
   'scene-morningcams':()=>camWallOk && mcamsMorning(),
   'scene-map':()=>!!window.maplibregl,
@@ -8363,7 +8364,9 @@ async function fbLoad(){
         const ap=aj.airports[code]; if(!ap) return;
         const grp=[];
         [['ARR','ARRIVALS','green'],['DEP','DEPARTURES','red']].forEach(([dir,label,theme])=>{
-          const up=(ap.flights||[]).filter(f=>f.dir===dir && (()=>{ const t=Date.parse(f.est_raw||f.sched_raw||''); return isFinite(t)&&t>now-3600000; })()).slice(0,5);
+          const seenCS=new Set();
+          const up=(ap.flights||[]).filter(f=>f.dir===dir && (()=>{ const t=Date.parse(f.est_raw||f.sched_raw||''); return isFinite(t)&&t>now-1200000; })())
+            .filter(f=>{ const k=(f.sched_raw||'')+'|'+(f.code||''); if(seenCS.has(k)) return false; seenCS.add(k); return true; }).slice(0,5); /* codeshares (AS6429/AA5414 same 5:19 DFW) show once */
           const rows=[fbCenter(ap.iata+' '+label)];
           if(up.length) up.forEach(f=>{
             let tag='';
@@ -8374,14 +8377,15 @@ async function fbLoad(){
           while(rows.length<FB_ROWS) rows.push(fbCenter(ap.name));
           grp.push({sub:label+' - '+ap.name+' '+ap.iata, rows, gold:[0], theme});
         });
-        const st=faa[ap.iata]||{}; const deck=(dj&&dj.airports&&dj.airports[code])||{};
+        const faaFresh=fj&&fj.updated&&(Date.now()-Date.parse(fj.updated))<3*3600000;
+        const st=faaFresh?(faa[ap.iata]||null):null; const deck=(dj&&dj.airports&&dj.airports[code])||{};
         const m=deck.metar||{};
-        const nextDir=dir=>{ const f=(ap.flights||[]).find(x=>x.dir===dir&&Date.parse(x.est_raw||x.sched_raw||'')>now-3600000);
+        const nextDir=dir=>{ const f=(ap.flights||[]).find(x=>x.dir===dir&&Date.parse(x.est_raw||x.sched_raw||'')>now-300000);
           return f?('NEXT '+dir+' '+String(f.est||f.sched||'').replace(' AM','A').replace(' PM','P')+' '+(f.code||'')):'NEXT '+dir+' NONE'; };
         const srows=[fbCenter(ap.iata+' STATUS'),
-          fbLine('FAA '+(st.delayed?('DELAYED '+(st.avgDelay||'')):'ON TIME')),
+          fbLine(st?('FAA '+(st.delayed?('DELAYED '+(st.avgDelay||'')):'ON TIME')):'FAA NO DATA'),
           fbLine('WX '+(m.fltCat||'-')+(m.temp!=null?' '+Math.round(m.temp*9/5+32)+'F':'')+(m.wspd!=null?' WIND '+(m.wdir||0)+'/'+m.wspd:'')),
-          fbLine('LIVE PLANES NEAR '+(deck.planes?deck.planes.length:0)),
+          fbLine('PLANES WITHIN 25NM '+((deck.planes||[]).filter(p=>p.alt_baro!=='ground'&&(p.dst==null||p.dst<=25)).length)),
           fbLine(nextDir('ARR')), fbLine(nextDir('DEP'))];
         grp.push({sub:'STATUS - '+ap.name+' '+ap.iata, rows:srows, gold:[0], theme:'blue'});
         flightGroups.push({group:grp,code:ap.iata,name:ap.name});
@@ -11999,6 +12003,7 @@ function gptRenderPages(flap){
 }
 function gptEnter(){
   const sc=$('scene-gpt'); if(!sc) return;
+  if(!$('gptpages').children.length) loadGpt();
   sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play');
   gptPageIdx=0; gptRenderPages(true);
   /* hold = one full pass at 9s/page (flap settles ~2.7s, then ~6s of
@@ -12026,7 +12031,7 @@ async function loadGpt(){
       /* Luke, Dec 10 (flights lesson): a data refresh landing mid-scene
          must not rebuild the board and restart the flap in front of
          the viewer — the new data paints on the next visit's opening flip. */
-      if($('scene-gpt') && $('scene-gpt').classList.contains('on')) return;
+      if($('scene-gpt') && $('scene-gpt').classList.contains('on') && $('gptpages').children.length) return; /* Dec 14 audit: enter-before-fetch aired a blank board 36s */
       const col=(list,title,word,p)=>{
         const base=Math.floor(list.length/gptPageCount), extra=list.length%gptPageCount;
         let at=0; for(let k=0;k<p;k++) at+=base+(k<extra?1:0);

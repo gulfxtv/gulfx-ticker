@@ -71,7 +71,7 @@
   .nearest b{color:#fff;font-size:1.12em;letter-spacing:.04em}
   .nearest .lab{color:#f5b921;font-weight:800;letter-spacing:.12em;font-size:.85em;margin-right:.5em}
   .nearest .dim{color:#8fa6bd}
-  .wx{display:flex;align-items:center;gap:.7vw;font-size:min(1.08vw,1.95vh);
+  .wx{display:flex;align-items:center;gap:.7vw;font-size:min(1vw,1.8vh);
     font-weight:700;color:#cfe4fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     border-top:1px solid rgba(125,180,240,.22);padding-top:.8vh}
   .cat{border-radius:6px;padding:.12em .5em;font-weight:800;letter-spacing:.08em;flex:0 0 auto}
@@ -80,6 +80,7 @@
   .cat.IFR,.cat.LIFR{background:rgba(127,29,29,.6);color:#fca5a5}
   .cat.none{background:rgba(51,65,85,.5);color:#94a9c0}
   .wx .dim{color:#8fa6bd;font-weight:600}
+  .wx .wval{min-width:0;overflow:hidden;text-overflow:ellipsis}
   /* ---------- footer ---------- */
   footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:2vw;
     font-size:min(.95vw,1.7vh);color:#8fa6bd;white-space:nowrap;overflow:hidden}
@@ -305,7 +306,7 @@ function traffic(code){
     const rate=p.baro_rate||0;
     /* identical rules to flightdeck.html trafficRows() — counts
        must agree between wall and deck for the same airport */
-    if(alt<18000&&nm<60&&((toward&&(rate<-200||alt<10000))||
+    if(alt>100&&alt<18000&&nm<40&&((toward&&(rate<-200||alt<10000))|| /* Dec 14: projected-ground (0 ft) + 55nm low planes are not inbound here */
         (rate<-500&&alt<10000&&nm<25))) inbound.push({p,nm,alt});
     else if((rate>500||(away&&alt<10000&&rate>-300))&&nm<40&&alt<18000)
       outbound.push({p,nm,alt});

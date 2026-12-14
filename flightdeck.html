@@ -1337,7 +1337,7 @@ function trafficRows(){
     const toward=p.track!=null&&angDiff(p.track,brg)<60;
     const away=p.track!=null&&angDiff(p.track,brg)>120;
     const rate=p.baro_rate||0;
-    if(alt<18000&&nm<60&&((toward&&(rate<-200||alt<10000))||
+    if(alt>100&&alt<18000&&nm<40&&((toward&&(rate<-200||alt<10000))|| /* matches flightwall Dec 14 */
         (rate<-500&&alt<10000&&nm<25)))
       inbound.push({p,nm});
     else if((rate>500||(away&&alt<10000&&rate>-300))&&nm<40&&alt<18000)
@@ -1417,9 +1417,9 @@ function refreshBoard(){
   let rwyRow="RWY", rwyIdx=0;
   a.rwys.forEach(rw=>{ const seg=rw[0]+"/"+rw[3];
     if((rwyRow+" "+seg).length>BCOLS){
-      rows.push([rwyRow,"dim","rwy"+(rwyIdx++)]);
+      if(!regional) rows.push([rwyRow,"dim","rwy"+(rwyIdx++)]);
       rwyRow="RWY "+seg; } else rwyRow+=" "+seg; });
-  rows.push([rwyRow,"dim","rwy"+rwyIdx]);
+  if(!regional) rows.push([rwyRow,"dim","rwy"+rwyIdx]); /* regional length rows below carry it — no duplicate RWY */
   /* board-only viewers get the stale label too, not just the pill */
   if(!airportFeed())
     rows.splice(2,0,["NO TRAFFIC DATA","red","stale"]);
