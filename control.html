@@ -75,6 +75,26 @@ width:100%;padding:18px;border-radius:12px;border:2px solid #ff7a7a}
 #actions .row{margin-top:8px}
 #actions .row button{font-weight:900;min-height:52px}
 #cb-mute-btn{width:100%;margin-top:8px;font-size:17px;font-weight:900;padding:14px;border-radius:12px}
+/* digital audio board (Luke, Dec 14 2026) */
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.strip{background:linear-gradient(#16233a,#0c1422);border:1px solid var(--edge);
+border-radius:12px;padding:12px 8px;text-align:center}
+.strip.master{border-color:var(--gold)}
+.strip .chname{font-weight:900;letter-spacing:1px;font-size:13px;text-transform:uppercase}
+.strip.master .chname{color:var(--gold)}
+.strip .db{font-variant-numeric:tabular-nums;font-weight:800;color:var(--dim);font-size:13px;margin:4px 0 8px}
+.faderwrap{display:flex;gap:8px;justify-content:center;align-items:stretch;height:230px}
+.meter{width:16px;background:#070b12;border:1px solid var(--edge);border-radius:4px;
+position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;right:0;bottom:0;height:0%;
+background:linear-gradient(to top,#2fae57 55%,#f5b921 78%,#e03a3a 95%);transition:height .12s}
+input.fader{writing-mode:vertical-lr;direction:rtl;width:44px;height:230px;padding:0;accent-color:var(--gold)}
+.strip .ms{display:flex;gap:6px;margin-top:10px}
+.strip .ms button{flex:1;font-weight:900;padding:8px 0;min-height:44px}
+.strip .ms button.on-m{background:var(--red);color:#fff;border-color:#ff7a7a}
+.strip .ms button.on-s{background:var(--gold);color:#111;border-color:#ffe08a}
+@media(max-width:640px){#board{grid-template-columns:repeat(2,1fr)}}
+
 </style></head><body>
 <header>
  <div class="logo">COAST <span>BEACON</span> CONTROL</div>
@@ -134,7 +154,7 @@ width:100%;padding:18px;border-radius:12px;border:2px solid #ff7a7a}
    <div class="cuegrid" id="cuegrid"></div>
    <div class="row" style="margin-top:10px;align-items:center">
     <button onclick="stopCue()">■ Stop cue</button>
-    <div><label>Cue volume</label><input type="range" id="cuevol" min="0" max="100" value="90"></div></div></div>
+    <div><label>Cue volume</label><input type="range" id="cuevol" min="0" max="100" value="90" oninput="board.cues.vol=this.value/100;boardRender();boardSend()"></div></div></div>
   <div class="tabpage" id="tab-ticker"><h2>Ticker / breaking</h2>
    <label>Ticker message</label><input id="tickertext" maxlength="240" placeholder="Type ticker message">
    <label>Breaking banner</label><input id="breaktext" maxlength="160" placeholder="Breaking text">
@@ -143,6 +163,58 @@ width:100%;padding:18px;border-radius:12px;border:2px solid #ff7a7a}
   <div class="tabpage" id="tab-sponsors"><h2>Sponsors</h2>
    <div class="spon" id="sponlist"></div>
    <p class="note">Tap = sponsor card on air. Scarlet Pearl / Raising Cane's are blocked from the channel.</p></div>
+  <div class="tabpage" id="tab-scorebug"><h2>HS scorebug</h2>
+   <div class="row"><div><label>Away team</label><input id="sb-away" maxlength="24" value="AWAY"></div>
+   <div><label>Home team</label><input id="sb-home" maxlength="24" value="HOME"></div></div>
+   <div class="row" style="margin-top:10px;align-items:end">
+    <div><label>Away score</label><div class="row">
+     <button onclick="sbScore('away',-1)">−1</button><button onclick="sbScore('away',1)">+1</button>
+     <button onclick="sbScore('away',2)">+2</button><button onclick="sbScore('away',3)">+3</button>
+     <button onclick="sbScore('away',6)">+6</button></div>
+     <div id="sb-awayscore" style="font-size:34px;font-weight:900;text-align:center">0</div></div>
+    <div><label>Home score</label><div class="row">
+     <button onclick="sbScore('home',-1)">−1</button><button onclick="sbScore('home',1)">+1</button>
+     <button onclick="sbScore('home',2)">+2</button><button onclick="sbScore('home',3)">+3</button>
+     <button onclick="sbScore('home',6)">+6</button></div>
+     <div id="sb-homescore" style="font-size:34px;font-weight:900;text-align:center">0</div></div></div>
+   <div class="row"><div><label>Period</label><select id="sb-period">
+     <option>1ST</option><option>2ND</option><option>HALF</option><option>3RD</option>
+     <option>4TH</option><option>OT</option><option>FINAL</option></select></div>
+   <div><label>Clock (mm:ss)</label><input id="sb-clock" value="12:00"></div></div>
+   <div class="row" style="margin-top:12px">
+    <button style="background:var(--red);color:#fff;font-weight:900" onclick="sbShow()">SHOW / UPDATE</button>
+    <button id="sb-clockbtn" onclick="sbClockToggle()">▶ Start clock</button>
+    <button onclick="sbHide()">Hide</button></div>
+   <p class="note">Score taps update on air live while shown. Clock runs on the channel.</p></div>
+  <div class="tabpage" id="tab-shoutouts"><h2>Viewer shout-outs — auto-queue</h2>
+   <div class="row"><div><label>Name</label><input id="so-name" maxlength="80" placeholder="Viewer name"></div>
+   <div><label>Photo URL (optional)</label><input id="so-photo" placeholder="https://…"></div></div>
+   <label>Message</label><input id="so-msg" maxlength="240" placeholder="Shout-out message">
+   <div class="row" style="margin-top:10px;align-items:end">
+    <button onclick="soAdd()">+ Add to queue</button>
+    <div><label>Seconds each</label><input id="so-secs" type="number" min="5" max="60" value="12"></div>
+    <button id="so-autobtn" onclick="soAutoToggle()">▶ Start auto-queue</button></div>
+   <ol id="so-queue" style="list-style:none;margin:12px 0;padding:0"></ol>
+   <div class="row"><button onclick="soAirNext()">Air next now</button>
+   <button onclick="soClear()">Clear queue</button></div>
+   <p class="note" id="so-state">Queue airs one card at a time, bottom-left on the channel.</p></div>
+  <div class="tabpage" id="tab-proof"><h2>Sponsor proof of air</h2>
+   <div id="proof-summary" class="note">Collecting airings from the channel…</div>
+   <div class="row" style="margin-top:10px">
+    <button onclick="proofExport()">Export CSV</button>
+    <button onclick="proofCopy()">Copy report</button>
+    <button onclick="proofClear()">Clear log</button></div>
+   <div id="proof-list" style="margin-top:12px;font-size:14px"></div>
+   <p class="note">Airings are logged by the channel (OBS) and sent here live.
+   This report keeps what this control room has received — keep it open during shows.</p></div>
+  <div class="tabpage" id="tab-audio"><h2>Digital audio board</h2>
+   <div id="board"></div>
+   <div class="row" style="margin-top:12px;align-items:center">
+    <button onclick="boardReset()">Reset board</button>
+    <button id="board-meterbtn" onclick="boardMeterToggle()">▶ Meters on</button></div>
+   <p class="note" id="board-note">Program = channel video audio · Cues = audio cues ·
+   Music = intro + sponsor spots · Master = everything. M mute · S solo.
+   Faders ride the channel live over the relay.</p></div>
   <div class="tabpage" id="tab-settings"><h2>Settings</h2>
    <p class="note">Live control works over the built-in relay — no token needed.
    Optional GitHub token saves a copy to control.json (fallback path).</p>
@@ -191,7 +263,7 @@ const SCENES=[
  ['Radar','scene-radar'],['Radar Loop','scene-radarloop'],['Forecast','scene-forecast'],
  ['Marine','scene-marine'],['Tides','scene-tides'],
  ['Channel','group'],
- ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Flights Board','scene-flights'],
+ ['Traffic','scene-traffic'],['Cameras','scene-cams'],['Morning Cams','scene-morningcams'],['Flights Board','scene-flights'],
  ['GPT Board','scene-gpt'],['Coast Board','scene-flapboard'],['Intro','scene-intro'],['Congress','scene-congress'],
  ['NASA','scene-nasa'],['NOAA Deep Gulf','scene-noaa'],['Coast Moments','scene-coast'],
  ['Happenings','scene-happenings'],['Mardi Gras','scene-mardigras'],['Stocks','scene-stocks'],
@@ -380,15 +452,16 @@ function rdNext(){const i=rundown.findIndex(r=>!r.done);
  rundown[i].done=true;setPreview(rundown[i].sel);take();rdSave();rdRender();}
 function rdClear(){rundown=[];rdSave();rdRender();}
 rdRender();
-const TABS=[['videos','Videos'],['slate','Slate'],['cues','Cues'],
- ['ticker','Ticker'],['sponsors','Sponsors'],['settings','Settings']];
+const TABS=[['videos','Videos'],['scorebug','Scorebug'],['shoutouts','Shout-Outs'],
+ ['slate','Slate'],['cues','Cues'],['ticker','Ticker'],['sponsors','Sponsors'],
+ ['audio','Audio Board'],['proof','Proof'],['settings','Settings']];
 $('tabbar').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
 function tab(t){document.querySelectorAll('#tabbar button').forEach(b=>
   b.classList.toggle('on',b.dataset.tab===t));
  document.querySelectorAll('.tabpage').forEach(p=>
   p.classList.toggle('on',p.id==='tab-'+t));}
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-tab('videos');
+tab((location.hash||'').slice(1)||'videos');
 function tokState(){$('tokstate').textContent=token()?'Token saved in this browser.':'No token — relay only (fine).';}
 function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a token first.');return;}
  localStorage.setItem('cb_control_token',t);$('token').value='';tokState();status('Token saved.');}
@@ -396,6 +469,146 @@ function forgetToken(){localStorage.removeItem('cb_control_token');tokState();}
 tokState();
 function resetAll(){sendPatch({overlays:{},lowerThird:{visible:false},
  audio:{volume:1,muted:false}},'reset');resumeRotation();}
+/* ---- HS scorebug (Luke, Dec 14 2026) ---- */
+let sb={away:0,home:0,shown:false,clockRunning:false,clockBase:720,clockStartedAt:0};
+function sbClockSec(){const p=String($('sb-clock').value||'').split(':');
+ const m=parseInt(p[0],10)||0,sec=parseInt(p[1],10)||0;return Math.max(0,m*60+sec);}
+function sbSend(){sendPatch({scoreboard:{visible:sb.shown,
+ homeName:$('sb-home').value.trim()||'HOME',awayName:$('sb-away').value.trim()||'AWAY',
+ homeScore:sb.home,awayScore:sb.away,period:$('sb-period').value,
+ clockBaseSec:sb.clockBase,clockRunning:sb.clockRunning,
+ clockStartedAt:sb.clockStartedAt,clockDirection:'down',shownAt:Date.now()}},
+ sb.shown?'scorebug update':'scorebug off');}
+function sbShow(){sb.shown=true;sb.clockBase=sbClockSec();
+ sb.clockStartedAt=sb.clockRunning?Date.now():0;sbSend();}
+function sbHide(){sb.shown=false;sb.clockRunning=false;$('sb-clockbtn').textContent='▶ Start clock';sbSend();}
+function sbScore(side,d){sb[side]=Math.max(0,sb[side]+d);
+ $('sb-'+side+'score').textContent=sb[side];if(sb.shown)sbSend();}
+function sbClockToggle(){sb.clockRunning=!sb.clockRunning;
+ if(sb.clockRunning){sb.clockBase=sbClockSec();sb.clockStartedAt=Date.now();}
+ else{const left=Math.max(0,sb.clockBase-(Date.now()-sb.clockStartedAt)/1000);
+  sb.clockBase=Math.round(left);
+  $('sb-clock').value=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');}
+ $('sb-clockbtn').textContent=sb.clockRunning?'❚❚ Stop clock':'▶ Start clock';
+ if(sb.shown)sbSend();}
+/* ---- shout-out auto-queue (Luke, Dec 14 2026) ---- */
+let soQueue=[];try{soQueue=JSON.parse(localStorage.getItem('cb_so_queue')||'[]');}catch(e){}
+let soAuto=null;
+function soSave(){try{localStorage.setItem('cb_so_queue',JSON.stringify(soQueue));}catch(e){}}
+function soRender(){$('so-queue').innerHTML=soQueue.map((q,i)=>
+ '<li style="display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--edge);border-radius:8px;margin-bottom:6px;background:var(--panel2)">'+
+ '<span style="font-weight:900;color:var(--dim)">'+(i+1)+'</span><b style="flex:1">'+
+ q.name.replace(/</g,'&lt;')+' — '+q.message.replace(/</g,'&lt;')+'</b>'+
+ '<button data-so="'+i+'" style="min-height:36px;padding:4px 10px">✕</button></li>').join('')||
+ '<li class="note">Queue empty.</li>';
+ document.querySelectorAll('#so-queue button').forEach(b=>b.onclick=()=>{
+  soQueue.splice(+b.dataset.so,1);soSave();soRender();});}
+function soAdd(){const name=$('so-name').value.trim(),message=$('so-msg').value.trim();
+ if(!name&&!message){status('Type a name or message first.');return;}
+ soQueue.push({name,message,photo:$('so-photo').value.trim()});
+ $('so-name').value='';$('so-msg').value='';$('so-photo').value='';
+ soSave();soRender();status('Shout-out queued ('+soQueue.length+').');}
+function soAirNext(){const q=soQueue.shift();soSave();soRender();
+ if(!q){$('so-state').textContent='Queue empty — auto-queue stopped.';
+  if(soAuto){clearInterval(soAuto);soAuto=null;$('so-autobtn').textContent='▶ Start auto-queue';}return;}
+ const secs=Math.min(60,Math.max(5,parseInt($('so-secs').value,10)||12));
+ sendPatch({shoutout:{id:'so'+Date.now(),name:q.name,message:q.message,
+  photo:q.photo||'',until:Date.now()+secs*1000}},'shout-out '+q.name);
+ $('so-state').textContent='On air: '+q.name+' ('+secs+'s) · '+soQueue.length+' waiting.';}
+function soAutoToggle(){if(soAuto){clearInterval(soAuto);soAuto=null;
+  $('so-autobtn').textContent='▶ Start auto-queue';$('so-state').textContent='Auto-queue stopped.';return;}
+ if(!soQueue.length){status('Add a shout-out first.');return;}
+ const secs=Math.min(60,Math.max(5,parseInt($('so-secs').value,10)||12));
+ soAirNext();soAuto=setInterval(soAirNext,(secs+2)*1000);
+ $('so-autobtn').textContent='■ Stop auto-queue';}
+function soClear(){soQueue=[];soSave();soRender();}
+soRender();
+/* ---- sponsor proof report (Luke, Dec 14 2026) ---- */
+let proofLog=[];try{proofLog=JSON.parse(localStorage.getItem('cb_proof_report')||'[]');}catch(e){}
+function proofSave(){try{localStorage.setItem('cb_proof_report',
+ JSON.stringify(proofLog.slice(-2000)));}catch(e){}}
+function proofRender(){const now=Date.now(),day=864e5;
+ const agg={};let total=0;
+ proofLog.forEach(e=>{const a=agg[e.sponsor]=agg[e.sponsor]||{n:0,sec:0,today:0,week:0};
+  a.n++;a.sec+=Number(e.durationSec)||0;total++;
+  const t=Date.parse(e.ts)||0;
+  if(now-t<day)a.today++;if(now-t<7*day)a.week++;});
+ const rows=Object.keys(agg).sort().map(k=>{const a=agg[k];
+  return '<div style="display:flex;gap:10px;padding:8px;border:1px solid var(--edge);border-radius:8px;margin-bottom:6px;background:var(--panel2)">'+
+  '<b style="flex:1">'+k.replace(/</g,'&lt;')+'</b><span>'+a.today+' today</span>'+
+  '<span>'+a.week+' / 7 days</span><span>'+a.n+' total</span>'+
+  '<span>'+Math.round(a.sec/60*10)/10+' min</span></div>';}).join('');
+ $('proof-summary').innerHTML=total?rows:'No airings received yet — they arrive live while the channel runs.';
+ $('proof-list').innerHTML=proofLog.slice(-15).reverse().map(e=>
+  '<div class="note">'+new Date(e.ts).toLocaleString('en-US',{timeZone:'America/Chicago'})+
+  ' · '+String(e.sponsor).replace(/</g,'&lt;')+' · '+e.type+' · '+
+  (Number(e.durationSec)||0)+'s</div>').join('');}
+function proofExport(){if(!proofLog.length){status('No proof entries yet.');return;}
+ const csv='time_ct,sponsor,type,duration_sec\n'+proofLog.map(e=>
+  '"'+new Date(e.ts).toLocaleString('en-US',{timeZone:'America/Chicago'})+'","'+
+  String(e.sponsor).replace(/"/g,'""')+'",'+e.type+','+(Number(e.durationSec)||0)).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='coast-beacon-proof-of-air.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);status('Proof CSV exported.');}
+function proofCopy(){const agg={};proofLog.forEach(e=>{
+  const a=agg[e.sponsor]=agg[e.sponsor]||{n:0,sec:0};a.n++;a.sec+=Number(e.durationSec)||0;});
+ const txt='Coast Beacon — Sponsor Proof of Air\n'+Object.keys(agg).sort().map(k=>
+  k+': '+agg[k].n+' airings, '+Math.round(agg[k].sec/60*10)/10+' minutes').join('\n');
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>status('Report copied.'));
+ else status(txt);}
+function proofClear(){proofLog=[];proofSave();proofRender();status('Proof log cleared.');}
+
+/* ---- digital audio board (Luke, Dec 14 2026) ---- */
+const BOARD_CH=[['program','Program'],['cues','Cues'],['music','Music / Spots'],['master','Master']];
+let board={program:{vol:1,mute:false,solo:false},cues:{vol:.9,mute:false,solo:false},
+ music:{vol:1,mute:false,solo:false},master:{vol:1,mute:false}};
+try{const _b=JSON.parse(localStorage.getItem('cb_audio_board')||'null');
+ if(_b&&_b.program)board=_b;}catch(e){}
+let boardTimer=null,boardMeterOn=false,boardLevelAt=0;
+function boardDb(v){return v<=0?'-inf':(20*Math.log10(v)).toFixed(1)+' dB';}
+function boardRender(){
+ $('board').innerHTML=BOARD_CH.map(([ch,name])=>{const c=board[ch];
+  return '<div class="strip'+(ch==='master'?' master':'')+'">'+
+  '<div class="chname">'+name+'</div><div class="db" id="db-'+ch+'">'+boardDb(c.vol)+'</div>'+
+  '<div class="faderwrap"><div class="meter"><i id="meter-'+ch+'"></i></div>'+
+  '<input class="fader" type="range" min="0" max="100" value="'+Math.round(c.vol*100)+
+  '" data-ch="'+ch+'" aria-label="'+name+' fader"></div>'+
+  '<div class="ms"><button data-m="'+ch+'" class="'+(c.mute?'on-m':'')+'">M</button>'+
+  (ch==='master'?'<button data-m="mastermuteall">ALL</button>'
+   :'<button data-s="'+ch+'" class="'+(c.solo?'on-s':'')+'">S</button>')+'</div></div>';}).join('');
+ document.querySelectorAll('#board input.fader').forEach(f=>{
+  f.oninput=()=>{board[f.dataset.ch].vol=f.value/100;
+   $('db-'+f.dataset.ch).textContent=boardDb(board[f.dataset.ch].vol);
+   if(f.dataset.ch==='cues')$('cuevol').value=f.value;
+   boardSend();};});
+ document.querySelectorAll('#board [data-m]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.m==='mastermuteall'){
+   if(window.__relayControl)window.__relayControl.toggleMute();return;}
+  board[b.dataset.m].mute=!board[b.dataset.m].mute;boardRender();boardSend(true);});
+ document.querySelectorAll('#board [data-s]').forEach(b=>b.onclick=()=>{
+  board[b.dataset.s].solo=!board[b.dataset.s].solo;boardRender();boardSend(true);});
+}
+function boardSend(nowSend){
+ try{localStorage.setItem('cb_audio_board',JSON.stringify(board));}catch(e){}
+ clearTimeout(boardTimer);
+ const go=()=>sendPatch({audioBoard:Object.assign({},board,{at:Date.now()})},'audio board');
+ if(nowSend)go();else boardTimer=setTimeout(go,250);}
+function boardReset(){board={program:{vol:1,mute:false,solo:false},
+ cues:{vol:.9,mute:false,solo:false},music:{vol:1,mute:false,solo:false},
+ master:{vol:1,mute:false}};$('cuevol').value=90;boardRender();boardSend(true);}
+function boardMeterToggle(){boardMeterOn=!boardMeterOn;
+ $('board-meterbtn').textContent=boardMeterOn?'■ Meters off':'▶ Meters on';
+ const cb=$('cb-meter-on');
+ if(cb&&cb.checked!==boardMeterOn){cb.checked=boardMeterOn;
+  cb.dispatchEvent(new Event('change'));}
+ $('board-note').textContent=boardMeterOn
+  ?'Meters leasing channel levels (~2/s). Program/music/cue bars are real channel levels.'
+  :'Meters off. Faders still ride the channel live.';}
+function boardMeter(ch,db){const el=$('meter-'+ch);if(!el)return;
+ el.style.height=(db==null?0:Math.max(0,Math.min(100,(db+60)/60*100)))+'%';}
+boardRender();
+proofRender();
 document.addEventListener('keydown',e=>{
  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if(e.key==='Enter'||e.key.toLowerCase()==='t')take();
@@ -403,6 +616,15 @@ document.addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='h')toggleHold();
  if(e.key.toLowerCase()==='r')resumeRotation();});
 </script>
-<script src="relay-control.js?v=20261214rebuild1"></script>
-<script>try{window.__relayControl=CoastBeaconRelayControl.start();}catch(e){}</script>
+<script src="relay-control.js?v=20261214audio1"></script>
+<script>try{window.__relayControl=CoastBeaconRelayControl.start();}catch(e){}
+try{if(window.__relayOn){window.__relayOn('level',function(env){
+ boardLevelAt=Date.now();
+ boardMeter('program',env.db);boardMeter('cues',env.cueDb);
+ boardMeter('music',env.musicDb);
+ boardMeter('master',env.masterMute?null:env.db);});
+ window.__relayOn('proof',function(entry){
+ if(!entry||!entry.sponsor)return;
+ if(proofLog.some(e=>e.id===entry.id))return;
+ proofLog.push(entry);proofSave();proofRender();});}}catch(e){}</script>
 </body></html>

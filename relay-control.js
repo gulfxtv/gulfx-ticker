@@ -521,6 +521,8 @@ function signEnv(env) {
       }
       if (env.kind === 'level') {
         lastLevel = env; lastLevelAt = now(); stats.levels++;
+        (relayOnCbs.level || []).forEach(function (cb) {
+          try { cb(env); } catch (e) {} });
         if (typeof env.masterMute === 'boolean' && env.masterMute !== masterMuted) {
           masterMuted = env.masterMute; setMuteUI();
         }
@@ -543,6 +545,8 @@ function signEnv(env) {
         if (typeof env.masterMute === 'boolean' && env.masterMute !== masterMuted) {
           masterMuted = env.masterMute; setMuteUI();
         }
+        (relayOnCbs.state || []).forEach(function (cb) {
+          try { cb(env); } catch (e) {} });
         updateRelayDot();
       } else if (env.kind === 'ack') {
         stats.acks++;

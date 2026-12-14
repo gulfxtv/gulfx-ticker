@@ -262,9 +262,9 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
      arrive via the control.json poll (GitHub-token path). */
   var PATCH_KEYS = { updated:1, overlays:1, lowerThird:1, ticker:1, tickerText:1,
     breakingText:1, clock:1, slate:1, cue:1, camera:1, replay:1, schedule:1,
-    scoreboard:1, countdown:1, wxAlert:1, featuredComment:1, graphic:1,
+    scoreboard:1, shoutout:1, countdown:1, wxAlert:1, featuredComment:1, graphic:1,
     sponsorCard:1, sponsorNext:1, sponsor:1, rundown:1, adSchedule:1,
-    alerts:1, audienceLease:1, masterMute:1 };
+    alerts:1, audienceLease:1, masterMute:1, audioBoard:1 };
 
   function start(opts) {
     opts = opts || {};
@@ -318,6 +318,55 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
     var sseFailures = 0, stopped = false;
     var seenEnv = {}, seenOrder = [];
     var masterMuted = false, masterMuteAt = 0;
+    /* digital audio board (Luke, Dec 14 2026): program/cues/music/master */
+    var board = { program:{vol:1,mute:false,solo:false},
+      cues:{vol:0.9,mute:false,solo:false}, music:{vol:1,mute:false,solo:false},
+      master:{vol:1,mute:false}, at:0 };
+    try { var _bs = JSON.parse(global.localStorage.getItem('cc24_audio_board') || 'null');
+      if (_bs) board = _bs; } catch (e) {}
+    function boardChan(el) {
+      if (el === relayCueAudio || el === g('ctlCueAudio')) return 'cues';
+      if (el.id === 'spvid' || el.id === 'introvid') return 'music';
+      return 'program';
+    }
+    function boardGain(ch) {
+      var anySolo = board.program.solo || board.cues.solo || board.music.solo;
+      if (masterMuted || board.master.mute || board[ch].mute) return 0;
+      if (anySolo && !board[ch].solo) return 0;
+      return Math.max(0, Math.min(1, board[ch].vol)) *
+             Math.max(0, Math.min(1, board.master.vol));
+    }
+    function applyBoard() {
+      allMedia().forEach(function (el) {
+        try {
+          if (el.id && DESIGN_MUTED[el.id]) return;
+          var gain = boardGain(boardChan(el));
+          el.volume = gain;
+          if (gain === 0) el.muted = true;
+          else if (!el.paused && !el.ended) {
+            var sc = el.closest ? el.closest('.scene') : null;
+            if (!sc || sc.classList.contains('on')) el.muted = false;
+          }
+        } catch (e) {}
+      });
+    }
+    function setBoard(b) {
+      if (!b || typeof b !== 'object') return false;
+      var at = Number(b.at) || now();
+      if (at < board.at) return false;
+      ['program','cues','music'].forEach(function (ch) {
+        var c = b[ch] || {};
+        board[ch] = { vol: clamp01(c.vol, board[ch].vol),
+          mute: !!c.mute, solo: !!c.solo };
+      });
+      var m = b.master || {};
+      board.master = { vol: clamp01(m.vol, board.master.vol), mute: !!m.mute };
+      board.at = at;
+      try { global.localStorage.setItem('cc24_audio_board', JSON.stringify(board)); } catch (e) {}
+      applyBoard();
+      publishState({ reason: 'audio-board' });
+      return true;
+    }
     var leaseUntil = 0, leaseLevelSent = 0, upBlockedUntil = 0;
     var relayCueAudio = null;
     var stats = { rx: 0, applied: 0, rejected: 0, deduped: 0, upSent: 0, up429: 0, reconnects: 0 };
@@ -443,7 +492,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
     function publishState(extra) {
       var st = currentSource();
       var env = { kind: 'state', scene: st.scene, src: st.src, playing: st.playing,
-                  muted: st.muted, masterMute: masterMuted, transport: transport,
+                  muted: st.muted, masterMute: masterMuted, board: board, transport: transport,
                   mqttUp: mqttUp, rx: stats.rx, rejected: stats.rejected,
                   lastReject: lastReject };
       if (extra) Object.keys(extra).forEach(function (k) { env[k] = extra[k]; });
@@ -463,6 +512,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       return list;
     }
     function sweepMute() {
+      applyBoard();
       if (!masterMuted) return;
       allMedia().forEach(function (el) { try { el.muted = true; } catch (e) {} });
     }
@@ -598,6 +648,19 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
           meterMode = 'analyser';
         }
       }
+      st.cueDb = null; st.musicDb = null;
+      try {
+        var cueEl = relayCueAudio || g('ctlCueAudio');
+        if (cueEl && !cueEl.paused && !cueEl.muted && eligible(cueEl)) {
+          var ca = analyserFor(cueEl);
+          if (ca) { var cb = new Float32Array(ca.fftSize);
+            ca.getFloatTimeDomainData(cb); var cs = 0;
+            for (var ci = 0; ci < cb.length; ci++) cs += cb[ci] * cb[ci];
+            var cr = Math.sqrt(cs / cb.length);
+            st.cueDb = cr > 0 ? Math.max(-60, 20 * Math.log10(cr)) : -60; }
+        }
+        if (st.el && boardChan(st.el) === 'music') st.musicDb = lastRmsDb;
+      } catch (e) {}
       return st;
     }
     setInterval(function () { /* local sampling 10/s, publish 2/s in lease */
@@ -610,7 +673,10 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         kind: 'level', db: lastRmsDb == null ? null : Math.round(lastRmsDb * 10) / 10,
         peakDb: lastPeakDb == null ? null : Math.round(lastPeakDb * 10) / 10,
         meter: meterMode, scene: st.scene, src: st.src,
-        playing: st.playing, muted: st.muted, masterMute: masterMuted
+        playing: st.playing, muted: st.muted, masterMute: masterMuted,
+        cueDb: st.cueDb == null ? null : Math.round(st.cueDb * 10) / 10,
+        musicDb: st.musicDb == null ? null : Math.round(st.musicDb * 10) / 10,
+        board: board
       }, true);
       intervalPeak = 0;
     }, levelMs);
@@ -725,8 +791,8 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       if (relayCueAudio) try { relayCueAudio.pause(); } catch (e) {}
       if (cue.stop) { relayCueAudio = null; setG('ctlCueAudio', null); return true; }
       var a = new global.Audio(cue.file);
-      a.volume = clamp01(cue.volume, 0.9);
-      a.muted = masterMuted;
+      a.volume = boardGain('cues');
+      a.muted = boardGain('cues') === 0;
       relayCueAudio = a;
       setG('ctlCueAudio', a); /* polled stop-cue can stop a relay cue */
       var p = a.play(); if (p && p.catch) p.catch(function () {});
@@ -763,6 +829,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
          hijack); they only arrive via control.json poll below. */
       if (clean.masterMute && typeof clean.masterMute === 'object')
         setMasterMute(!!clean.masterMute.muted, Number(clean.masterMute.at) || now());
+      if (clean.audioBoard) setBoard(clean.audioBoard);
       if (hooks.onStatePatch) { hooks.onStatePatch(clean); return true; }
       var cur = global.__controlState || {};
       var merged = Object.assign({}, cur, clean);
@@ -998,6 +1065,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
       stop: function () { stopped = true; disconnect(true); clearInterval(watchdogTimer); },
       setTopic: setTopic,
       setMasterMute: setMasterMute,
+      setBoard: setBoard, getBoard: function () { return board; },
       isMasterMuted: function () { return masterMuted; },
       handleEnvelope: handleEnvelope, /* test hook */
       stats: function () {
