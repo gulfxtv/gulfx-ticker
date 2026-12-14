@@ -3251,7 +3251,7 @@
       </div>
       <div class="scene" id="scene-isslive"><!-- Earth From Space (Luke, Dec 13, 2026: ISS live embed was black — replaced with NASA public-domain Earth/launch film, no embed) -->
         <div class="tag" id="isstag">EARTH FROM SPACE <b>• NASA</b></div>
-        <video class="lfvid" id="issvid" playsinline muted preload="none" style="object-fit:cover"></video>
+        <video class="lfvid" id="issvid" playsinline muted preload="none" poster="earth-from-space-poster.jpg" style="object-fit:cover"></video>
         <div class="lfbar" id="issbar" style="display:none"><div class="lfdetail" id="issdetail"></div><div class="lfcredit" id="isscredit"></div></div>
         <div class="lfcard" id="isscard"></div>
       </div>
@@ -6172,6 +6172,13 @@ function issliveEnter(){
 function issliveLeave(){
   const v=$('issvid'); if(v) try{ v.pause(); }catch(e){}
 }
+setTimeout(()=>{ /* warm the next Earth clip after the intro (Dec 13) */
+  try{ const v=$('issvid'); if(!v || $('scene-isslive').classList.contains('on')) return;
+    let idx=0; try{ idx=parseInt(localStorage.getItem('cc24_earth_cursor')||'0',10)||0; }catch(e){}
+    const clip=EARTH_CLIPS[((idx%EARTH_CLIPS.length)+EARTH_CLIPS.length)%EARTH_CLIPS.length];
+    if(v.dataset.src!==clip.f){ v.dataset.src=clip.f; v.preload='auto'; v.src=clip.f; v.load(); }
+  }catch(e){}
+}, 45000);
 /* ---- Gov live feeds (White House / MS Legislature / councils) ---- */
 function govCardRows(){
   const d=livefeedsData||{}, rows=[];
