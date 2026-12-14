@@ -3623,7 +3623,11 @@ function renderRailCard(first){
   /* cached logo whose onload already fired: reveal the panel now */
   card.querySelectorAll('.logopanel img').forEach(img=>{
     if(img.complete&&img.naturalWidth>0) img.parentElement.classList.add('ld');
-    else if(img.complete) railLogoErr(img); });
+    else if(img.complete) railLogoErr(img);
+    /* Dec 13 launch eve: a logo still loading 2.5s in (boot
+       contention) left an empty card — reveal the name panel instead */
+    else setTimeout(()=>{ if(img.isConnected && !img.parentElement.classList.contains('ld'))
+      (img.complete&&img.naturalWidth>0) ? img.parentElement.classList.add('ld') : railLogoErr(img); },2500); });
 }
 setInterval(()=>{
   if($('scene-sponsor').classList.contains('on')) return; /* rail follows the spot during the pass */
@@ -6709,9 +6713,20 @@ setInterval(()=>{ /* fixB-rotation: a render throw or a missing city
     }
   }, 240);
 }, 15000);
-let wireGen=0;
+let wireGen=0, wireLastStart=0, wireTrailTimer=null;
 async function loadWire(){
-  const _gen=++wireGen; /* ~10 loaders call this; only the newest run may paint */
+  /* COALESCE (Dec 13 launch eve): ~20 boot loaders each call loadWire,
+     and every call refetched ticker/traffic/events/mardigras/NWS —
+     measured 21-24 requests per feed in the first 37s, starving the
+     intro video into stalls. Bursts now collapse: one run, then a
+     single trailing run 12s later picks up every loader's items. */
+  const _now=Date.now();
+  if(wireLastStart && _now-wireLastStart<12000){
+    if(!wireTrailTimer) wireTrailTimer=setTimeout(()=>{ wireTrailTimer=null; loadWire(); }, 12000-(_now-wireLastStart));
+    return;
+  }
+  wireLastStart=_now;
+  const _gen=++wireGen; /* only the newest run may paint */
   /* CACHE-FIRST PAINT (Dec 12): last good Pulse + alert panel go up at
      boot (alerts labeled updating) instead of ~90s of "Loading" while
      five sequential fetches crawl. Fresh data replaces it below. */
@@ -9840,6 +9855,16 @@ function introEnter(){
   v.muted=!!PREVIEW; v.volume=1; v.loop=!!PREVIEW; /* preview monitor loops muted */
   const pr=v.play(); if(pr) pr.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
   setTimeout(()=>{ if($('scene-intro').classList.contains('on') && v.currentTime<0.15 && !v.ended) holdUntil=Date.now(); }, 12000);
+  /* STALL-PROOF HOLD (Dec 13 launch eve): hold was duration+1.5s of
+     WALL time, so a buffering intro got cut mid-video (measured cut
+     at 19.2s of 32s). Extend by the video's own remaining time until
+     it ends; 75s cap so a wedged file can never park the channel. */
+  if(!PREVIEW){ const _cap=Date.now()+75000;
+    const _wd=setInterval(()=>{
+      if(!$('scene-intro').classList.contains('on') || v.ended || Date.now()>_cap){ clearInterval(_wd); return; }
+      if(v.duration && v.currentTime>0.15)
+        holdUntil=Math.max(holdUntil, Math.min(_cap, Date.now()+(v.duration-v.currentTime)*1000+900));
+    },1000); }
 }
 function ccEnter(ed){
   const v=$(ed==='morning'?'ccvidm':'ccvide'); if(!v){ ccHoldMs=4000; return; }
@@ -9884,6 +9909,15 @@ function ccEnter(ed){
   /* stall guard, same as NASA/NOAA: still at frame zero 12s in means
      the file never came — leave this visit, retry next rotation */
   setTimeout(()=>{ if($(sceneId).classList.contains('on') && v.currentTime<0.15 && !v.ended) holdUntil=Date.now(); }, 12000);
+  /* STALL-PROOF HOLD (Dec 13 launch eve, same fix as intro): a
+     buffering Coast Check extends by its own remaining time instead
+     of being cut at duration+4s wall time; 240s cap. */
+  { const _cap=Date.now()+240000;
+    const _wd=setInterval(()=>{
+      if(!$(sceneId).classList.contains('on') || v.ended || Date.now()>_cap){ clearInterval(_wd); return; }
+      if(v.duration && v.currentTime>0.15)
+        holdUntil=Math.max(holdUntil, Math.min(_cap, Date.now()+(v.duration-v.currentTime)*1000+1200));
+    },1000); }
 }
 /* =====================================================================
    PUBLIC-DOMAIN VIDEO SCENES (Luke, Dec 10) — federal sources only.

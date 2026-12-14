@@ -606,8 +606,11 @@ function saveToken(){const t=$('token').value.trim();if(!t){status('Paste a toke
 function forgetToken(){localStorage.removeItem('cb_control_token');tokState();status('Token forgotten on this browser.');}
 function tokState(){const has=!!token();
  $('tokstate').textContent=has?'Token saved (optional persistence/uploads).':'No token — fine. Live control works via built-in relay; token is only for uploads/saving.';
- $('conndot').className='ok';
- $('conntext').textContent=has?'Relay + token':'Relay live';}
+ /* Dec 13 launch eve: never claim "Relay live" unconditionally —
+    the relay dot (relay-control.js) is the live truth; this label
+    only states token state. */
+ $('conndot').className=has?'ok':'';
+ $('conntext').textContent=has?'Token saved':'No token (relay only)';}
 tokState();
 window.cbTokenFixText='TOKEN FIX: your token can read but cannot write. On github.com: Settings \u2192 Developer settings \u2192 Fine-grained tokens \u2192 edit your token \u2192 Repository access: Only select repositories \u2192 gulfxtv/gulfx-ticker \u2192 Permissions \u2192 Contents: Read and write \u2192 Update. If Contents is already Read and write, regenerate the token with those settings. Then paste the new token in Setup (or Settings \u2192 Connect), Test + save, and TAKE again.';
 function ghErrText(e){const m=String(e&&e.message||e);
