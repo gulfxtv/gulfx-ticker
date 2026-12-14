@@ -75,25 +75,63 @@ width:100%;padding:18px;border-radius:12px;border:2px solid #ff7a7a}
 #actions .row{margin-top:8px}
 #actions .row button{font-weight:900;min-height:52px}
 #cb-mute-btn{width:100%;margin-top:8px;font-size:17px;font-weight:900;padding:14px;border-radius:12px}
-/* digital audio board (Luke, Dec 14 2026) */
-#board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.strip{background:linear-gradient(#16233a,#0c1422);border:1px solid var(--edge);
-border-radius:12px;padding:12px 8px;text-align:center}
-.strip.master{border-color:var(--gold)}
-.strip .chname{font-weight:900;letter-spacing:1px;font-size:13px;text-transform:uppercase}
-.strip.master .chname{color:var(--gold)}
-.strip .db{font-variant-numeric:tabular-nums;font-weight:800;color:var(--dim);font-size:13px;margin:4px 0 8px}
-.faderwrap{display:flex;gap:8px;justify-content:center;align-items:stretch;height:230px}
-.meter{width:16px;background:#070b12;border:1px solid var(--edge);border-radius:4px;
-position:relative;overflow:hidden}
-.meter i{position:absolute;left:0;right:0;bottom:0;height:0%;
-background:linear-gradient(to top,#2fae57 55%,#f5b921 78%,#e03a3a 95%);transition:height .12s}
-input.fader{writing-mode:vertical-lr;direction:rtl;width:44px;height:230px;padding:0;accent-color:var(--gold)}
-.strip .ms{display:flex;gap:6px;margin-top:10px}
-.strip .ms button{flex:1;font-weight:900;padding:8px 0;min-height:44px}
-.strip .ms button.on-m{background:var(--red);color:#fff;border-color:#ff7a7a}
-.strip .ms button.on-s{background:var(--gold);color:#111;border-color:#ffe08a}
-@media(max-width:640px){#board{grid-template-columns:repeat(2,1fr)}}
+/* digital audio board — real console faders (Luke, Dec 14 2026) */
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #33465f;
+border-radius:14px;overflow:hidden;background:
+repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),
+linear-gradient(180deg,#232f42,#141d2c 55%,#101827);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.45)}
+.strip{position:relative;padding:14px 10px 16px;text-align:center;
+border-right:1px solid rgba(0,0,0,.65);box-shadow:inset 1px 0 0 rgba(255,255,255,.05)}
+.strip:last-child{border-right:0}
+.strip.master{background:linear-gradient(180deg,rgba(245,185,33,.14),rgba(245,185,33,.03) 45%,transparent)}
+.strip .chnum{font-size:11px;font-weight:900;letter-spacing:2px;color:#71859e}
+.scribble{margin:6px auto 8px;max-width:150px;background:linear-gradient(#f4ecd8,#ddd2b8);
+color:#182233;border-radius:3px;padding:5px 4px;font-weight:900;letter-spacing:.5px;
+font-size:13px;text-transform:uppercase;box-shadow:0 2px 5px rgba(0,0,0,.5);
+transform:rotate(-.6deg)}
+.strip.master .scribble{background:linear-gradient(#ffe08a,#f5b921)}
+.strip .db{font-variant-numeric:tabular-nums;font-weight:900;color:#9fe8b4;background:#05090f;
+border:1px inset #33465f;border-radius:5px;font-size:14px;margin:0 auto 12px;padding:4px 0;max-width:92px;
+text-shadow:0 0 7px rgba(80,255,140,.55)}
+.faderwrap{display:flex;gap:10px;justify-content:center;align-items:stretch;height:320px}
+.meter{width:18px;background:#04070c;border:1px solid #000;border-radius:4px;
+position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.meter i{position:absolute;left:2px;right:2px;bottom:2px;height:0%;border-radius:2px;
+background:linear-gradient(to top,#1fd35f 58%,#f5b921 80%,#ff3b30 96%);transition:height .1s linear}
+.meter::after{content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(to top,transparent 0 7px,rgba(0,0,0,.88) 7px 10px)}
+.fadercol{position:relative;width:86px}
+.faderscale{position:absolute;inset:0;pointer-events:none;color:#93a7bf;
+font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.faderscale span{position:absolute;right:0;transform:translateY(50%);width:30px;text-align:left}
+.faderscale span::before{content:"";position:absolute;left:-14px;top:50%;width:9px;height:1px;background:#7e93ad}
+.faderscale span.zero{color:#fff}
+.fader{position:absolute;left:4px;top:0;bottom:0;width:44px;cursor:grab;touch-action:none;
+outline:none;border-radius:8px}
+.fader:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.fader:active{cursor:grabbing}
+.fader .slot{position:absolute;left:50%;top:8px;bottom:8px;width:7px;transform:translateX(-50%);
+background:linear-gradient(90deg,#000,#1b2739 45%,#000);border-radius:99px;
+box-shadow:inset 0 2px 6px #000,0 1px 0 rgba(255,255,255,.12)}
+.fader .fill{position:absolute;left:50%;bottom:8px;width:3px;transform:translateX(-50%);
+background:var(--gold);border-radius:99px;box-shadow:0 0 8px rgba(245,185,33,.7)}
+.fader .cap{position:absolute;left:50%;width:48px;height:30px;transform:translate(-50%,50%);
+border-radius:5px;background:linear-gradient(180deg,#f2f5f9 0,#aeb9c7 18%,#59687c 48%,#202b3d 52%,#76869c 82%,#d7dee8);
+border:1px solid #05080e;box-shadow:0 5px 12px rgba(0,0,0,.75),inset 0 1px 0 #fff}
+.fader .cap::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:4px;
+transform:translateY(-50%);background:var(--red);box-shadow:0 0 5px rgba(224,58,58,.8)}
+.strip.master .fader .cap::before{background:var(--gold)}
+.strip .ms{display:flex;gap:7px;margin-top:14px}
+.strip .ms button{flex:1;font-weight:900;padding:9px 0;min-height:46px;border-radius:6px;
+background:linear-gradient(#33465f,#1a2637);border-bottom:4px solid #060a11;letter-spacing:1px}
+.strip .ms button.on-m{background:var(--red);color:#fff;border-color:#ff7a7a;
+box-shadow:0 0 14px rgba(224,58,58,.65)}
+.strip .ms button.on-s{background:var(--gold);color:#111;border-color:#ffe08a;
+box-shadow:0 0 14px rgba(245,185,33,.6)}
+@media(max-width:760px){#board{grid-template-columns:repeat(2,1fr)}
+ .strip:nth-child(2){border-right:0}.strip:nth-child(-n+2){border-bottom:1px solid rgba(0,0,0,.65)}
+ .faderwrap{height:280px}}
 
 </style></head><body>
 <header>
@@ -212,9 +250,9 @@ input.fader{writing-mode:vertical-lr;direction:rtl;width:44px;height:230px;paddi
    <div class="row" style="margin-top:12px;align-items:center">
     <button onclick="boardReset()">Reset board</button>
     <button id="board-meterbtn" onclick="boardMeterToggle()">▶ Meters on</button></div>
-   <p class="note" id="board-note">Program = channel video audio · Cues = audio cues ·
-   Music = intro + sponsor spots · Master = everything. M mute · S solo.
-   Faders ride the channel live over the relay.</p></div>
+   <p class="note" id="board-note">Drag faders up/down · double-click = full · scroll or arrow keys fine-tune.
+   Program = channel video audio · Cues = audio cues · Music = intro + sponsor spots ·
+   Master = everything. Faders ride the channel live over the relay.</p></div>
   <div class="tabpage" id="tab-settings"><h2>Settings</h2>
    <p class="note">Live control works over the built-in relay — no token needed.
    Optional GitHub token saves a copy to control.json (fallback path).</p>
@@ -567,21 +605,61 @@ try{const _b=JSON.parse(localStorage.getItem('cb_audio_board')||'null');
  if(_b&&_b.program)board=_b;}catch(e){}
 let boardTimer=null,boardMeterOn=false,boardLevelAt=0;
 function boardDb(v){return v<=0?'-inf':(20*Math.log10(v)).toFixed(1)+' dB';}
+const FADER_SCALE=[[0,'0'],[-3,'-3'],[-6,'-6'],[-10,'-10'],[-20,'-20'],[-40,'-40']];
+function faderPaint(f){const v=board[f.dataset.ch].vol,pct=Math.max(0,Math.min(1,v))*100;
+ const cap=f.querySelector('.cap'),fill=f.querySelector('.fill');
+ /* cap centre rides 23px..(height-23px) so it never leaves the slot */
+ cap.style.bottom='calc(23px + (100% - 46px) * '+(pct/100)+')';
+ fill.style.height='calc((100% - 46px) * '+(pct/100)+' + 15px)';
+ f.setAttribute('aria-valuenow',Math.round(pct));
+ f.setAttribute('aria-valuetext',boardDb(v));}
+function faderSet(f,v,send){v=Math.max(0,Math.min(1,v));
+ board[f.dataset.ch].vol=v;faderPaint(f);
+ $('db-'+f.dataset.ch).textContent=boardDb(v);
+ if(f.dataset.ch==='cues')$('cuevol').value=Math.round(v*100);
+ if(send!==false)boardSend();}
 function boardRender(){
- $('board').innerHTML=BOARD_CH.map(([ch,name])=>{const c=board[ch];
+ $('board').innerHTML=BOARD_CH.map(([ch,name],i)=>{const c=board[ch];
+  const scale=FADER_SCALE.map(([db,label])=>{
+   const pct=Math.pow(10,db/20)*100;
+   return '<span class="'+(db===0?'zero':'')+'" style="bottom:calc(23px + (100% - 46px) * '+
+    (pct/100)+')">'+label+'</span>';}).join('')+
+   '<span style="bottom:0">-∞</span>';
   return '<div class="strip'+(ch==='master'?' master':'')+'">'+
-  '<div class="chname">'+name+'</div><div class="db" id="db-'+ch+'">'+boardDb(c.vol)+'</div>'+
+  '<div class="chnum">CH '+(i+1)+'</div><div class="scribble">'+name+'</div>'+
+  '<div class="db" id="db-'+ch+'">'+boardDb(c.vol)+'</div>'+
   '<div class="faderwrap"><div class="meter"><i id="meter-'+ch+'"></i></div>'+
-  '<input class="fader" type="range" min="0" max="100" value="'+Math.round(c.vol*100)+
-  '" data-ch="'+ch+'" aria-label="'+name+' fader"></div>'+
-  '<div class="ms"><button data-m="'+ch+'" class="'+(c.mute?'on-m':'')+'">M</button>'+
+  '<div class="fadercol"><div class="faderscale">'+scale+'</div>'+
+  '<div class="fader" role="slider" tabindex="0" data-ch="'+ch+'" aria-label="'+name+
+  ' fader" aria-valuemin="0" aria-valuemax="100"><div class="slot"></div>'+
+  '<div class="fill"></div><div class="cap"></div></div></div></div>'+
+  '<div class="ms"><button data-m="'+ch+'" class="'+(c.mute?'on-m':'')+'">MUTE</button>'+
   (ch==='master'?'<button data-m="mastermuteall">ALL</button>'
-   :'<button data-s="'+ch+'" class="'+(c.solo?'on-s':'')+'">S</button>')+'</div></div>';}).join('');
- document.querySelectorAll('#board input.fader').forEach(f=>{
-  f.oninput=()=>{board[f.dataset.ch].vol=f.value/100;
-   $('db-'+f.dataset.ch).textContent=boardDb(board[f.dataset.ch].vol);
-   if(f.dataset.ch==='cues')$('cuevol').value=f.value;
-   boardSend();};});
+   :'<button data-s="'+ch+'" class="'+(c.solo?'on-s':'')+'">SOLO</button>')+'</div></div>';}).join('');
+ document.querySelectorAll('#board .fader').forEach(f=>{
+  faderPaint(f);
+  const fromY=y=>{const r=f.getBoundingClientRect();
+   return 1-((y-r.top-23)/(r.height-46));};
+  f.addEventListener('pointerdown',e=>{e.preventDefault();f.focus();
+   f.setPointerCapture(e.pointerId);
+   const cap=e.target.closest('.cap');
+   const grab=cap?(fromY(e.clientY)-board[f.dataset.ch].vol):0;
+   if(!cap)faderSet(f,fromY(e.clientY));
+   const move=ev=>faderSet(f,fromY(ev.clientY)-grab);
+   const up=()=>{f.removeEventListener('pointermove',move);
+    f.removeEventListener('pointerup',up);f.removeEventListener('pointercancel',up);
+    boardSend(true);};
+   f.addEventListener('pointermove',move);
+   f.addEventListener('pointerup',up);
+   f.addEventListener('pointercancel',up);});
+  f.addEventListener('wheel',e=>{e.preventDefault();
+   faderSet(f,board[f.dataset.ch].vol+(e.deltaY<0?.03:-.03));},{passive:false});
+  f.addEventListener('dblclick',()=>faderSet(f,1));
+  f.addEventListener('keydown',e=>{const v=board[f.dataset.ch].vol;
+   if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();faderSet(f,v+.02);}
+   if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();faderSet(f,v-.02);}
+   if(e.key==='Home'){e.preventDefault();faderSet(f,1);}
+   if(e.key==='End'){e.preventDefault();faderSet(f,0);}});});
  document.querySelectorAll('#board [data-m]').forEach(b=>b.onclick=()=>{
   if(b.dataset.m==='mastermuteall'){
    if(window.__relayControl)window.__relayControl.toggleMute();return;}
