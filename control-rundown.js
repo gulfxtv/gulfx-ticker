@@ -52,7 +52,7 @@
   var DEFAULT_VIDEOS = [
     { label: 'Coast Check AM (video)', file: 'coastcheck-morning.mp4' },
     { label: 'Coast Check PM (video)', file: 'coastcheck-evening.mp4' },
-    { label: 'Coast Beacon Intro v13', file: 'coast-beacon-intro-v13.mp4' },
+    { label: 'Coast Beacon Intro v13', file: 'coast-beacon-intro-v13-web.mp4' },
     { label: 'Green Owl Ad 1', file: 'green-owl-ad-1.mp4' },
     { label: 'Green Owl Ad 2', file: 'green-owl-ad-2.mp4' }
   ];
