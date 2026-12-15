@@ -1,6 +1,6 @@
 {
  "source": "FlightAware airport-flights, gate times America/Chicago",
- "generated": "2026-12-15T01:18:00-06:00",
+ "generated": "2026-12-15T01:47:49-06:00",
  "date": "2026-12-15",
  "airports": {
   "KGPT": {
@@ -430,7 +430,7 @@
      "est": "1:46 AM",
      "est_raw": "2026-12-15T01:46-06:00",
      "act": null,
-     "status": "En Route",
+     "status": "Landed",
      "cancelled": false
     },
     {
@@ -469,10 +469,10 @@
      "code": "LAS",
      "sched": "5:00 AM",
      "sched_raw": "2026-12-15T05:00-06:00",
-     "est": "4:34 AM",
-     "est_raw": "2026-12-15T04:34-06:00",
+     "est": null,
+     "est_raw": null,
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -483,10 +483,10 @@
      "code": "LAX",
      "sched": "5:05 AM",
      "sched_raw": "2026-12-15T05:05-06:00",
-     "est": "4:43 AM",
-     "est_raw": "2026-12-15T04:43-06:00",
+     "est": null,
+     "est_raw": null,
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -833,8 +833,8 @@
      "code": "YYZ",
      "sched": "10:23 AM",
      "sched_raw": "2026-12-15T10:23-06:00",
-     "est": null,
-     "est_raw": null,
+     "est": "10:28 AM",
+     "est_raw": "2026-12-15T10:28-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -1120,6 +1120,20 @@
      "cancelled": false
     },
     {
+     "dir": "ARR",
+     "flight": "DL 2100",
+     "airline": "Delta",
+     "city": "Salt Lake City",
+     "code": "SLC",
+     "sched": "1:57 PM",
+     "sched_raw": "2026-12-15T13:57-06:00",
+     "est": "1:50 PM",
+     "est_raw": "2026-12-15T13:50-06:00",
+     "act": null,
+     "status": "Scheduled",
+     "cancelled": false
+    },
+    {
      "dir": "DEP",
      "flight": "DL 8840",
      "airline": "Delta",
@@ -1205,10 +1219,10 @@
     },
     {
      "dir": "DEP",
-     "flight": "AA 1278",
-     "airline": "American",
-     "city": "Charlotte",
-     "code": "CLT",
+     "flight": "WN 3154",
+     "airline": "Southwest",
+     "city": "Denver",
+     "code": "DEN",
      "sched": "6:00 AM",
      "sched_raw": "2026-12-15T06:00-06:00",
      "est": null,
@@ -1219,10 +1233,10 @@
     },
     {
      "dir": "DEP",
-     "flight": "WN 3154",
-     "airline": "Southwest",
-     "city": "Denver",
-     "code": "DEN",
+     "flight": "AA 1278",
+     "airline": "American",
+     "city": "Charlotte",
+     "code": "CLT",
      "sched": "6:00 AM",
      "sched_raw": "2026-12-15T06:00-06:00",
      "est": null,
@@ -1331,20 +1345,6 @@
     },
     {
      "dir": "DEP",
-     "flight": "DL 872",
-     "airline": "Delta",
-     "city": "Los Angeles",
-     "code": "LAX",
-     "sched": "7:00 AM",
-     "sched_raw": "2026-12-15T07:00-06:00",
-     "est": null,
-     "est_raw": null,
-     "act": null,
-     "status": "Scheduled",
-     "cancelled": false
-    },
-    {
-     "dir": "DEP",
      "flight": "WN 3135",
      "airline": "Southwest",
      "city": "Austin",
@@ -1363,6 +1363,20 @@
      "airline": "United",
      "city": "Houston",
      "code": "IAH",
+     "sched": "7:00 AM",
+     "sched_raw": "2026-12-15T07:00-06:00",
+     "est": null,
+     "est_raw": null,
+     "act": null,
+     "status": "Scheduled",
+     "cancelled": false
+    },
+    {
+     "dir": "DEP",
+     "flight": "DL 872",
+     "airline": "Delta",
+     "city": "Los Angeles",
+     "code": "LAX",
      "sched": "7:00 AM",
      "sched_raw": "2026-12-15T07:00-06:00",
      "est": null,
@@ -1513,10 +1527,10 @@
     },
     {
      "dir": "DEP",
-     "flight": "AA 486",
-     "airline": "American",
-     "city": "Miami",
-     "code": "MIA",
+     "flight": "UA 1298",
+     "airline": "United",
+     "city": "Denver",
+     "code": "DEN",
      "sched": "8:00 AM",
      "sched_raw": "2026-12-15T08:00-06:00",
      "est": null,
@@ -1541,10 +1555,10 @@
     },
     {
      "dir": "DEP",
-     "flight": "UA 1298",
-     "airline": "United",
-     "city": "Denver",
-     "code": "DEN",
+     "flight": "AA 486",
+     "airline": "American",
+     "city": "Miami",
+     "code": "MIA",
      "sched": "8:00 AM",
      "sched_raw": "2026-12-15T08:00-06:00",
      "est": null,
