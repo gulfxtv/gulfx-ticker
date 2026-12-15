@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T14:46:23.053797+00:00",
+ "updated": "2026-12-15T15:16:47.553754+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,20 +25,40 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 9 in 6h window"
+   "note": "10 items in feed, 8 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 23 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "MS mosque finds severed pigs' heads on property",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-15T15:12:56+00:00",
+   "summary": "HORN LAKE, Miss. \u2014 The Council on American-Islamic Relations is offering a $5,000 reward for justice after a mosque under construction in Horn Lake found severed boar heads left on its property. The Abraham House of God and Cemetery is still under construction on the 4600 block o",
+   "url": "https://www.wjtv.com/news/state/ms-mosque-finds-severed-pigs-heads-on-property/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Cold weather shelters open across South Mississippi as temperatures drop",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T14:45:40+00:00",
+   "summary": "Temperatures will fall quickly on Tuesday night.",
+   "url": "https://www.wlox.com/2026/12/15/cold-weather-shelters-open-across-south-mississippi-temperatures-drop/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Ocean Springs couple turns crafting hobby into retail store",
    "source": "WLOX",
@@ -106,6 +126,56 @@
    "published": "2026-12-15T10:30:00+00:00",
    "summary": "While homicides number in the hundreds in large metropolitan areas, Holmes County leads the nation in gun homicides per capita.",
    "url": "https://mississippitoday.org/2026/12/15/holmes-county-murder/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sherrod Brown sworn in as Ohio senator in early return to Congress",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:05:31+00:00",
+   "summary": "Sherrod Brown, who represented Ohio in the Senate for almost two decades until he lost reelection in 2024, was sworn in early to return to the Senate.",
+   "url": "https://www.cbsnews.com/news/sherrod-brown-sworn-in-ohio-senator/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Coyote grief study's federal funding pulled over alleged \"inhumane\" tactics",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:01:49+00:00",
+   "summary": "Federal funding for a study examining grief in coyotes has been terminated after the U.S. Department of Agriculture pulled its support from the project.",
+   "url": "https://www.cbsnews.com/news/funding-coyote-grief-study-pulled-usda-national-science-foundation-inhumane-tactics/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Easy holiday meals you can make that the whole family will love",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:55:59+00:00",
+   "summary": "Chef and bestselling author Caroline Chambers joins \"CBS Mornings\" to share some of her favorite stress-free holiday recipes.",
+   "url": "https://www.cbsnews.com/video/easy-holiday-meals-you-can-make-that-the-whole-family-will-love/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Tips for handling the holiday mental load from a board-certified psychiatrist",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:52:25+00:00",
+   "summary": "Dr. Sue Varma, a board-certified psychiatrist, joins \"CBS Mornings\" to discuss ways people can navigate holiday stress.",
+   "url": "https://www.cbsnews.com/video/tips-for-handling-the-holiday-mental-load-from-a-board-certified-psychiatrist/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:51:00+00:00",
+   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
+   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
    "breaking": false,
    "marked": false
   },
@@ -366,66 +436,6 @@
    "published": "2026-12-15T11:11:00+00:00",
    "summary": "As Washington scrutinized the flow of advanced Nvidia AI chips this year, server maker Super Micro dramatically ramped up its D.C. lobbying, hiring top firms to weigh in on export controls.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "North Korea vows to bolster nuclear forces",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T10:56:03+00:00",
-   "summary": "North Korea says it is facing growing hostilities from the United States and its allies.",
-   "url": "https://www.cbsnews.com/news/north-korea-nuclear-us-south-korea-bolstering-forces/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Putin tells the G20 in a video address that Russia is open to peace with Ukraine",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:16:20+00:00",
-   "summary": "Putin's rare video address at the Group of 20 summit and the outcry from European leaders highlighted the Russian leader's defiance of international pressure to halt the fighting in Ukraine.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6079629/putin-g20-ukraine",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:00:00+00:00",
-   "summary": "Pushed by business leaders struggling with healthcare costs, Indiana enacted a law that threatens the tax-exempt status of large hospital systems that don't meet price limits set by the state.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6068285/health-care-cost-control-indiana",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:00:00+00:00",
-   "summary": "Trump Media, which runs Truth Social, is merging with a nuclear fusion company called TAE Technologies. It's a deal that not many \u2013 in Wall Street or in nuclear fusion \u2013 seem to understand.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Cyberattack leaves shelves empty and halts online shopping at Australia's Woolworths grocery stores",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T09:30:15+00:00",
-   "summary": "Australian shoppers are dealing with empty shelves at some Woolworths stores after cyberattacks exposed customer data and disrupted logistics. The company's effort to contain the data breach has forced it to halt online shopping, disrupted the distribution of food to supermarkets",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6079614/cyberattack-leaves-shelves-empty-australian-store",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Morning news brief",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T09:08:35+00:00",
-   "summary": "Trump is set to meet China's Xi in the second day of G20 summit, Judge dismisses case against ex-FBI director Comey, Supreme Court leaves in place laws requiring Ten Commandments in public schools.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6075964/morning-news-brief",
    "breaking": false,
    "marked": false
   }
