@@ -86,7 +86,7 @@
     if (el.closest && el.closest('.camcell')) return true;
     return false;
   }
-  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueCamera: 1, queueRemove: 1, queueClear: 1, queueMove: 1, cueSet: 1, deleteVideo: 1 };
+  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueCamera: 1, queueRemove: 1, queueClear: 1, queueMove: 1, cueSet: 1, deleteVideo: 1, broadcast: 1 };
   var CAM_ACTIONS = { show: 1, hide: 1, mute: 1, unmute: 1, name: 1, reset: 1 };
   var LT_STYLES = { beacon: 1, viper: 1, gulfx: 1, minimal: 1 };
 
@@ -930,6 +930,64 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
           out.items.push(it);
         });
         if (!out.items.length) return null;
+      } else if (cmd.type === 'broadcast') {
+        var bs = (cmd.broadcast && typeof cmd.broadcast === 'object') ? cmd.broadcast : {};
+        var bo = { on: !!bs.on };
+        if (bo.on) {
+          var bc = Array.isArray(bs.center) ? bs.center : [];
+          var blon = Number(bc[0]), blat = Number(bc[1]);
+          if (!isFinite(blon) || !isFinite(blat) || blon < -180 || blon > 180 || blat < -85 || blat > 85) return null;
+          bo.center = [blon, blat];
+          bo.zoom = Math.max(2, Math.min(16, Number(bs.zoom) || 7.6));
+          bo.bearing = Math.max(-360, Math.min(360, Number(bs.bearing) || 0));
+          bo.pitch = Math.max(0, Math.min(70, Number(bs.pitch) || 0));
+          bo.mode = ['single','national','satellite'].indexOf(bs.mode) >= 0 ? bs.mode : 'single';
+          bo.site = /^[A-Z]{4}$/.test(String(bs.site || '')) ? String(bs.site) : 'KMOB';
+          bo.layout = ['radar','compare','camera','graphics'].indexOf(bs.layout) >= 0 ? bs.layout : 'radar';
+          bo.gfx = ['clear','detailed','top','pinned'].indexOf(bs.gfx) >= 0 ? bs.gfx : 'detailed';
+          bo.radarTime = Math.max(0, Number(bs.radarTime) || 0);
+          if (bs.alert && typeof bs.alert === 'object') {
+            var ba = { event: cleanText(bs.alert.event || '', 80),
+                       area: cleanText(bs.alert.area || '', 200),
+                       headline: cleanText(bs.alert.headline || '', 300),
+                       expires: cleanText(bs.alert.expires || '', 40) };
+            var bg = bs.alert.geometry;
+            var ringOk = function (r) { return Array.isArray(r) && r.length >= 3 && r.length <= 90 &&
+              r.every(function (pt) { return Array.isArray(pt) && isFinite(Number(pt[0])) && isFinite(Number(pt[1])) &&
+                Math.abs(Number(pt[0])) <= 180 && Math.abs(Number(pt[1])) <= 85; }); };
+            var ringClean = function (r) { return r.map(function (pt) {
+              return [Math.round(Number(pt[0]) * 1000) / 1000, Math.round(Number(pt[1]) * 1000) / 1000]; }); };
+            if (bg && bg.type === 'Polygon' && Array.isArray(bg.coordinates) &&
+                bg.coordinates.length <= 3 && bg.coordinates.every(ringOk))
+              ba.geometry = { type: 'Polygon', coordinates: bg.coordinates.map(ringClean) };
+            else if (bg && bg.type === 'MultiPolygon' && Array.isArray(bg.coordinates) &&
+                bg.coordinates.length <= 4 &&
+                bg.coordinates.every(function (poly) { return Array.isArray(poly) && poly.length <= 3 && poly.every(ringOk); }))
+              ba.geometry = { type: 'MultiPolygon', coordinates: bg.coordinates.map(function (poly) { return poly.map(ringClean); }) };
+            bo.alert = ba;
+          }
+          if (bs.cam && typeof bs.cam === 'object' &&
+              /^https:\/\/streaminglym\d+\.mdottraffic\.com\/thumbnail\?/.test(String(bs.cam.image || '')))
+            bo.cam = { label: cleanText(bs.cam.label || '', 80),
+                       city: cleanText(bs.cam.city || '', 40),
+                       image: String(bs.cam.image).slice(0, 300) };
+          bo.ink = [];
+          (Array.isArray(bs.ink) ? bs.ink.slice(0, 40) : []).forEach(function (sk) {
+            if (!sk || ['pen','circle','arrow'].indexOf(sk.tool) < 0 || !Array.isArray(sk.pts)) return;
+            var pts = sk.pts.slice(0, 120).filter(function (pt) {
+              return Array.isArray(pt) && isFinite(Number(pt[0])) && isFinite(Number(pt[1]));
+            }).map(function (pt) { return [Math.max(0, Math.min(1, Number(pt[0]))),
+                                           Math.max(0, Math.min(1, Number(pt[1])))]; });
+            if (pts.length < 2) return;
+            bo.ink.push({ tool: sk.tool,
+              color: /^#[0-9a-f]{6}$/i.test(String(sk.color || '')) ? String(sk.color) : '#facc15',
+              width: Math.max(1, Math.min(15, Number(sk.width) || 5)), pts: pts });
+          });
+          if (Array.isArray(bs.laser) && isFinite(Number(bs.laser[0])) && isFinite(Number(bs.laser[1])))
+            bo.laser = [Math.max(0, Math.min(1, Number(bs.laser[0]))),
+                        Math.max(0, Math.min(1, Number(bs.laser[1])))];
+        }
+        out.broadcast = bo;
       } else if (cmd.type === 'camera') {
         if (!Object.prototype.hasOwnProperty.call(CAM_ACTIONS, cmd.action)) return null;
         out.action = cmd.action;
@@ -972,6 +1030,8 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         var cs = g('__cbCueSet'); if (cs) cs(cmd.items);
       } else if (cmd.type === 'deleteVideo') {
         var dvf = g('__cbDeleteVideo'); if (dvf) dvf(cmd);
+      } else if (cmd.type === 'broadcast') {
+        var bf = g('__cbBroadcast'); if (bf) bf(cmd);
       } else if (cmd.type === 'cut' || cmd.type === 'video') {
         setG('ctlPending', cmd);
         var t = g('ctlTry'); if (t) t(); /* locks queue inside ctlTry */

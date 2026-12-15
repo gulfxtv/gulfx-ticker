@@ -935,6 +935,7 @@ const TABS=[['videos','Videos'],['cameras','📷 Cameras'],['scorebug','Scorebug
  ['slate','Slate'],['cues','Cues'],['ticker','Ticker'],['sponsors','Sponsors'],
  ['music','Music'],['audio','Audio Board'],['proof','Proof'],['settings','Settings']];
 $('tabbar').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+$('tabbar').innerHTML+='<a href="broadcast.html" target="_blank" rel="noopener" style="display:inline-block;padding:6px 12px;border:1px solid #dc2626;border-radius:6px;color:#fff;background:#7f1d1d;font-weight:800;text-decoration:none">● BROADCAST STUDIO</a>';
 function tab(t){document.querySelectorAll('#tabbar button').forEach(b=>
   b.classList.toggle('on',b.dataset.tab===t));
  document.querySelectorAll('.tabpage').forEach(p=>

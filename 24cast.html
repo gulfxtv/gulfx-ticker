@@ -2831,6 +2831,21 @@
   #scene-roadclosures .rcmeta{font-size:21px}
   #scene-jobs .jobrow{padding:7px 24px}
   #jobhead{margin-bottom:12px}
+
+#scene-broadcast{background:#050b14}
+#bcastmap{position:absolute;inset:0}
+#bcastink{position:absolute;inset:0;z-index:5;pointer-events:none}
+#bcastcard{position:absolute;z-index:7;left:26px;bottom:96px;max-width:58%;background:rgba(10,22,38,.94);border:1px solid #f5b921;border-left:10px solid #ef4444;border-radius:10px;padding:16px 20px;display:none}
+#bcastcard.top{bottom:auto;top:26px}#bcastcard b{color:#fff;font-size:34px;display:block;line-height:1.05}
+#bcastcard .area{color:#fca5a5;font-weight:800;font-size:22px}#bcastcard p{margin:6px 0 0;font-size:20px;color:#dbe9f7}
+#bcastcard.full{inset:26px 26px 96px;max-width:none}#bcastcard.full b{font-size:58px}#bcastcard.full p{font-size:27px}
+#bcastcam{position:absolute;z-index:7;right:22px;top:22px;width:460px;display:none;background:rgba(10,22,38,.94);border:1px solid #2a4a6b;border-radius:10px;padding:8px}
+#bcastcam img{width:100%;display:block;border-radius:6px}#bcastcam div{color:#fff;font-weight:800;font-size:20px;padding:6px 2px 0}
+#bcastlower{position:absolute;z-index:8;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;background:rgba(10,22,38,.93);padding:10px 18px;border-top:3px solid #dc2626}
+#bcastlower .sev{background:#dc2626;color:#fff;font-weight:900;padding:5px 14px;border-radius:5px;font-size:20px;letter-spacing:.08em;white-space:nowrap}
+#bcastlower .txt{flex:1;color:#fff;font-weight:700;font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bcastlower .clk{color:#fca5a5;font-weight:800;font-size:20px;white-space:nowrap}
+#bcasttag{position:absolute;z-index:8;top:18px;left:22px;background:rgba(127,29,29,.92);color:#fff;font-weight:900;letter-spacing:.1em;padding:6px 14px;border-radius:6px;font-size:19px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <link href="maplibre-gl.css?v=20261213a" rel="stylesheet">
@@ -2845,6 +2860,13 @@
   </div>
   <div id="main">
     <div id="stagebox">
+      <div class="scene" id="scene-broadcast">
+        <div id="bcastmap"></div><canvas id="bcastink"></canvas>
+        <div id="bcasttag">● LIVE &bull; COAST BEACON BROADCAST</div>
+        <div id="bcastcard"></div>
+        <div id="bcastcam"><img id="bcastcamimg" alt=""><div id="bcastcamlab"></div></div>
+        <div id="bcastlower"><span class="sev">SEVERE WX</span><span class="txt" id="bcastlowertxt">Live radar</span><span class="clk" id="bcastclock"></span></div>
+      </div>
       <div class="scene" id="scene-radar">
         <div class="tag">LIVE RADAR <b>&bull; GULFPORT / MISSISSIPPI COAST</b></div>
         <img class="rbase" src="https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/export?bbox=-91.7632,28.8928,-86.4224,31.842&bboxSR=4326&imageSR=4326&size=1400,896&format=png32&transparent=false&f=image" alt="">
@@ -5327,6 +5349,140 @@ function schedTry(){
 setTimeout(schedCheck,4000);
 setInterval(schedCheck,20000); /* check local time each 20s */
 setInterval(schedTry,2000); /* queued entry lands as locks clear */
+
+/* ===== BROADCAST MODE (Luke, Dec 15 2026 — Spotter Tools-style) =====
+   Operator console broadcast.html: alert queue + program radar map +
+   on-air preview + graphics card + telestration ink. TAKE / Live
+   control sends {type:'broadcast',broadcast:{...}} over the relay;
+   this scene airs it in the main stage (rail + Pulse stay visible),
+   held until OFF AIR / resume / another manual TAKE. Severe warning
+   break-in still outranks via rotator order (alertAlt re-armed). */
+let bcastOn=false,bcastMap=null,bcastState=null,bcastCamTimer=null;
+const BCAST_SITES={KMOB:[30.679,-88.239],KLIX:[30.337,-89.825],KEVX:[30.565,-85.921],KDGX:[32.28,-89.984],KJAN:[32.311,-90.076],KHGX:[29.472,-95.079],KTLH:[30.397,-84.329],KMXX:[32.537,-85.79]};
+function bcastEnsureMap(){
+ if(bcastMap||!window.maplibregl) return bcastMap;
+ try{
+  bcastMap=new maplibregl.Map({container:'bcastmap',interactive:false,attributionControl:false,fadeDuration:0,
+   center:[-89.09,30.37],zoom:7.6,
+   style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources:{ofm:{type:'vector',url:'https://tiles.openfreemap.org/planet',maxzoom:14},base:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16},ref:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16}},
+    layers:[{id:'bg',type:'background',paint:{'background-color':'#0d2138'}},{id:'base',type:'raster',source:'base',paint:{'raster-opacity':.9}},
+     {id:'water',type:'fill',source:'ofm','source-layer':'water',paint:{'fill-color':'#123a5c'}},
+     {id:'land',type:'fill',source:'ofm','source-layer':'landcover',paint:{'fill-color':'#16324f','fill-opacity':.7}},
+     {id:'roads',type:'line',source:'ofm','source-layer':'transportation',paint:{'line-color':'#3d5a78','line-width':['interpolate',['linear'],['zoom'],6,.4,12,2]}},
+     {id:'bound',type:'line',source:'ofm','source-layer':'boundary',filter:['==',['get','admin_level'],4],paint:{'line-color':'#7fa3c4','line-width':1.2}},
+     {id:'labels',type:'symbol',source:'ofm','source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],
+      layout:{'text-field':['get','name'],'text-size':['interpolate',['linear'],['zoom'],6,13,10,19]},
+      paint:{'text-color':'#e8f2fc','text-halo-color':'#081426','text-halo-width':1.8}}]}});
+  bcastMap.on('load',()=>{
+   bcastMap.addSource('sat',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19});
+   bcastMap.addLayer({id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-opacity':.95}},'labels');
+   bcastMap.addSource('radar',{type:'raster',tiles:['https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png'],tileSize:512,maxzoom:7});
+   bcastMap.addLayer({id:'radar',type:'raster',source:'radar',paint:{'raster-opacity':.78,'raster-resampling':'linear'}},'labels');
+   bcastMap.addSource('alerts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+   bcastMap.addLayer({id:'alertfill',type:'fill',source:'alerts',paint:{'fill-color':['get','color'],'fill-opacity':.16}},'labels');
+   bcastMap.addLayer({id:'alertline',type:'line',source:'alerts',paint:{'line-color':['get','color'],'line-width':3}},'labels');
+   bcastMap.addSource('rings',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+   bcastMap.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':'#94a3b8','line-opacity':.45,'line-dasharray':[3,3]}},'labels');
+   bcastMap.addLayer({id:'ref',type:'raster',source:'ref',paint:{'raster-opacity':.85}},'labels');
+   bcastRadarTiles(); if(bcastState) bcastApply(bcastState,true);
+  });
+ }catch(e){ bcastMap=null; }
+ return bcastMap;
+}
+async function bcastRadarTiles(){
+ if(!bcastMap||!bcastMap.getSource('radar')) return;
+ try{ const j=await (await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+  const p=j.radar.past[j.radar.past.length-1];
+  bcastMap.getSource('radar').setTiles([j.host+p.path+'/512/{z}/{x}/{y}/2/1_1.png']);
+ }catch(e){/* IEM fallback tiles stay */}
+}
+setInterval(()=>{ if(bcastOn) bcastRadarTiles(); },300000);
+function bcastRings(st){
+ const c=BCAST_SITES[st.site]; if(!c||st.mode!=='single') return {type:'FeatureCollection',features:[]};
+ return {type:'FeatureCollection',features:[50,100,150].map(km=>{
+  const pts=[]; for(let a=0;a<=360;a+=6){ const r=a*Math.PI/180;
+   pts.push([c[1]+(km/111.32)*Math.sin(r)/Math.cos(c[0]*Math.PI/180),c[0]+(km/110.57)*Math.cos(r)]); }
+  return {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:pts}}; })};
+}
+function bcastDrawInk(st){
+ const cv=$('bcastink'),sc=$('scene-broadcast'); if(!cv||!sc) return;
+ const w=sc.clientWidth||1400,h=sc.clientHeight||896; cv.width=w; cv.height=h;
+ const x=cv.getContext('2d'); x.clearRect(0,0,w,h);
+ (st.ink||[]).forEach(s=>{ if(!s.pts||s.pts.length<2) return;
+  x.strokeStyle=s.color||'#facc15'; x.lineWidth=Math.max(3,(s.width||5)*w/1200);
+  x.lineCap='round'; x.lineJoin='round'; x.beginPath(); const p=s.pts;
+  if(s.tool==='circle'){ const x1=p[0][0]*w,y1=p[0][1]*h,x2=p[p.length-1][0]*w,y2=p[p.length-1][1]*h;
+   x.ellipse((x1+x2)/2,(y1+y2)/2,Math.abs(x2-x1)/2,Math.abs(y2-y1)/2,0,0,7); }
+  else { p.forEach((pt,i)=>i?x.lineTo(pt[0]*w,pt[1]*h):x.moveTo(pt[0]*w,pt[1]*h));
+   if(s.tool==='arrow'){ const a=p[p.length-2]||p[0],b=p[p.length-1];
+    const ang=Math.atan2((b[1]-a[1])*h,(b[0]-a[0])*w),L=38;
+    x.moveTo(b[0]*w,b[1]*h); x.lineTo(b[0]*w-L*Math.cos(ang-.45),b[1]*h-L*Math.sin(ang-.45));
+    x.moveTo(b[0]*w,b[1]*h); x.lineTo(b[0]*w-L*Math.cos(ang+.45),b[1]*h-L*Math.sin(ang+.45)); } }
+  x.stroke(); });
+ if(st.laser){ x.fillStyle='#ef4444'; x.beginPath();
+  x.arc(st.laser[0]*w,st.laser[1]*h,13,0,7); x.fill();
+  x.strokeStyle='#fff'; x.lineWidth=3; x.stroke(); }
+}
+function bcastApply(st,fromLoad){
+ bcastState=st;
+ const m=bcastEnsureMap();
+ if(m&&Array.isArray(st.center)) m.jumpTo({center:st.center,zoom:st.zoom||7.6,
+  bearing:st.bearing||0,pitch:st.pitch||0});
+ if(m&&m.getLayer('radar')){
+  const sat=(st.mode==='satellite'||st.layout==='compare');
+  m.setLayoutProperty('sat','visibility',sat?'visible':'none');
+  m.setLayoutProperty('radar','visibility',st.mode==='satellite'?'none':'visible');
+  m.setPaintProperty('radar','raster-opacity',st.layout==='compare'?.55:.78);
+  if(m.getSource('rings')) m.getSource('rings').setData(bcastRings(st));
+  if(m.getSource('alerts')) m.getSource('alerts').setData({type:'FeatureCollection',
+   features:(st.alert&&st.alert.geometry)?[{type:'Feature',
+    properties:{color:/Tornado Warning/.test(st.alert.event||'')?'#ef4444':/Warning/.test(st.alert.event||'')?'#f97316':/Watch/.test(st.alert.event||'')?'#f5b921':'#38bdf8'},
+    geometry:st.alert.geometry}]:[]});
+ }
+ const card=$('bcastcard'),a=st.alert;
+ if(a&&st.gfx!=='clear'&&st.layout!=='camera'){
+  card.style.display='block';
+  card.className=st.gfx==='top'?'top':(st.layout==='graphics'?'full':'');
+  card.innerHTML='';
+  const b=document.createElement('b'); b.textContent=String(a.event||'').toUpperCase(); card.appendChild(b);
+  const ar=document.createElement('span'); ar.className='area'; ar.textContent=a.area||''; card.appendChild(ar);
+  if(a.headline){ const p=document.createElement('p'); p.textContent=a.headline; card.appendChild(p); }
+  const n=document.createElement('p');
+  n.textContent='Until '+new Date(a.expires).toLocaleString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT · National Weather Service';
+  card.appendChild(n);
+ } else card.style.display='none';
+ const cam=$('bcastcam');
+ clearInterval(bcastCamTimer);
+ if(st.layout==='camera'&&st.cam&&/^https:\/\/streaminglym\d+\.mdottraffic\.com\//.test(st.cam.image||'')){
+  cam.style.display='block';
+  const img=$('bcastcamimg'),base=st.cam.image.split('&t=')[0];
+  img.src=base+'&t='+Date.now();
+  $('bcastcamlab').textContent=(st.cam.label||'')+(st.cam.city?' · '+st.cam.city:'')+' · MDOT';
+  bcastCamTimer=setInterval(()=>{ img.src=base+'&t='+Date.now(); },8000);
+ } else cam.style.display='none';
+ $('bcastlowertxt').textContent=a?(a.event+' — '+a.area)
+  :('Live radar · '+(st.site||'KMOB')+(st.mode==='national'?' · National':st.mode==='satellite'?' · Satellite':' · Precip Type'));
+ $('bcastclock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'
+  +(st.radarTime?' · radar '+new Date(st.radarTime).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}):'');
+ requestAnimationFrame(()=>bcastDrawInk(st));
+}
+window.__cbBroadcast=function(cmd){
+ const st=(cmd&&cmd.broadcast)||{};
+ if(!st.on){ bcastOn=false; clearInterval(bcastCamTimer);
+  if($('scene-broadcast').classList.contains('on')) holdUntil=0;
+  return true; }
+ bcastOn=true; cbManualUntil=Date.now()+15*60000;
+ bcastApply(st);
+ if(!$('scene-broadcast').classList.contains('on')) showScene('scene-broadcast');
+ holdUntil=Date.now()+3600000; /* held until OFF AIR / manual TAKE / warning break-in */
+ alertAlt=false;
+ return true;
+};
+setInterval(()=>{ if(bcastOn&&$('scene-broadcast').classList.contains('on')){
+ $('bcastclock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',second:'2-digit'})+' CT';
+ if(Date.now()>holdUntil-60000) holdUntil=Date.now()+3600000; cbManualUntil=Date.now()+15*60000; } },1000);
+
 async function ctlPoll(){
   if(PREVIEW) return;
   try{
@@ -5352,7 +5508,7 @@ async function ctlPoll(){
        malformed command must not poison dedupe for every later TAKE */
     if(!Number.isInteger(id)||id>Date.now()+60000) return;
     if(!at||at*1000>Date.now()+60000) return;
-    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueCamera','queueRemove','queueClear','queueMove','cueSet','deleteVideo'].indexOf(cmd.type)<0) return;
+    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueCamera','queueRemove','queueClear','queueMove','cueSet','deleteVideo','broadcast'].indexOf(cmd.type)<0) return;
     if(cmd.type==='cut'&&scenes.indexOf(cmd.scene)<0&&CC_SCENES.indexOf(cmd.scene)<0) return;
     if(cmd.type==='video'&&!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(String(cmd.video||''))) return;
     ctlCmdSeen=id;
@@ -5371,6 +5527,7 @@ async function ctlPoll(){
     if(cmd.type==='queueMove'){ try{ window.__cbQueueMove&&window.__cbQueueMove(cmd.qid,cmd.index); }catch(e){} return; }
     if(cmd.type==='cueSet'){ try{ window.__cbCueSet&&window.__cbCueSet(cmd.items); }catch(e){} return; }
     if(cmd.type==='deleteVideo'){ try{ window.__cbDeleteVideo&&window.__cbDeleteVideo(cmd); }catch(e){} return; }
+    if(cmd.type==='broadcast'){ try{ window.__cbBroadcast&&window.__cbBroadcast(cmd); }catch(e){} return; }
     if(cmd.type==='cut'||cmd.type==='video'){ ctlPending=cmd; ctlTry(); }
   }catch(e){}
 }
@@ -5453,7 +5610,7 @@ function showScene(id, idx){
     return;
   }
   window.__cbSceneId=id; window.__cbSceneStartedAt=Date.now(); /* program rundown (Luke, Dec 14) */
-  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate']) /* Dec 14 batchC: jobs in rotation, gated on jobsOk */.forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
+  scenes.concat(CC_SCENES).concat(['scene-alert','scene-breaking','scene-ctlvideo','scene-slate','scene-broadcast']) /* Dec 14 batchC: jobs in rotation, gated on jobsOk */.forEach(s=>{const el=$(s); if(el) el.classList.toggle('on', s===id);});
   document.body.classList.toggle('fcfull', id==='scene-forecast');
   document.body.classList.remove('vidfull'); /* chrome always on (Dec 14 6:07 PM) */
   /* no hidden video may keep playing/talking under another scene */
@@ -5806,6 +5963,12 @@ setInterval(()=>{
   if(govLockTick()) return; /* GOV LIVE-LOCK (Luke, Dec 11, 2026): a live White House / MS Legislature / council feed holds the channel until it ends; only a Coast warning breaks in, then straight back */
   if(govPreemptTick()) return; /* GOV GAVEL-IN: a gov feed detected live pre-empts rotation at once — Congress outranks it (checked first, above) */
   if(slateTick()) return; /* EMERGENCY SLATE: below Congress/gov lock + warning, above rundown/hold/rotation */
+  if(typeof bcastOn!=='undefined' && bcastOn){ /* BROADCAST MODE held (Luke Dec 15): only a NEW warning breaks in, then straight back */
+    if(alertBreakIn&&severeMode&&severeAlerts.length&&!$('scene-alert').classList.contains('on')){
+      alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; }
+    if($('scene-alert').classList.contains('on') && Date.now()<holdUntil) return;
+    if(!$('scene-broadcast').classList.contains('on')){ showScene('scene-broadcast'); holdUntil=Date.now()+3600000; }
+    return; }
   if(alertBreakIn&&severeMode&&severeAlerts.length&&!$('scene-alert').classList.contains('on')){
     alertAlt=true; renderAlertScene(); showScene('scene-alert'); return; } /* r5: NEW warning > rundown/hold/scene hold */
   if(window.__rdActive) return; /* rundown playing: executor cuts items; severe/Congress above still break in */
@@ -5847,7 +6010,7 @@ const CB_LABELS={'scene-intro':'Intro','scene-ccmorning':'Morning Coast Check',
  'scene-adventures':'Coast Adventures','scene-ida':'Hurricane Ida',
  'scene-nasatv':'NASA TV','scene-isslive':'Earth From Space',
  'scene-congress':'Congress','scene-livegov':'Live Government',
- 'scene-ctlvideo':'Queued Video','scene-slate':'Slate','scene-alert':'Weather Alert',
+ 'scene-ctlvideo':'Queued Video','scene-slate':'Slate','scene-broadcast':'Broadcast Mode','scene-alert':'Weather Alert',
  'scene-breaking':'Breaking News','scene-sponsor':'Sponsors','scene-sponsorcta':'Advertise',
  'scene-flightdeck':'Flight Deck','scene-flights':'Flights Board','scene-gpt':'GPT Board',
  'scene-traffic':'Traffic Camera','scene-cams':'Coast Cams Wall',
@@ -15237,7 +15400,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261215cue1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261215bcast1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

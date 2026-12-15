@@ -1,0 +1,363 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coast Beacon — Broadcast Mode</title>
+<link href="maplibre-gl.css?v=20261213a" rel="stylesheet">
+<script src="maplibre-gl.js?v=20261213a"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050b14;color:#dbe9f7;font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:#dbe9f7;background:#12263d;border:1px solid #2a4a6b;border-radius:6px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:#4a7bab}button.on{background:#0e7c86;border-color:#2dd4bf;color:#fff;font-weight:700}
+button:disabled{opacity:.38;cursor:not-allowed}input{cursor:text;width:100%}
+#app{display:grid;grid-template-rows:42px 1fr;height:100vh}
+#top{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#0a1626;border-bottom:1px solid #1d3a58}
+#top .brand{font-weight:900;letter-spacing:.06em;color:#fff;white-space:nowrap}#top .brand span{color:#f5b921}
+#top .sp{flex:1}.livebtn{background:#b91c1c;border-color:#ef4444;color:#fff;font-weight:800}
+.livebtn.on{background:#dc2626;box-shadow:0 0 0 2px #fca5a5 inset}
+#take{background:#dc2626;border-color:#f87171;color:#fff;font-weight:900;padding:7px 18px;font-size:15px}
+#offair{background:#334155;font-weight:800}
+#status{color:#9fc2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#grid{display:grid;grid-template-columns:230px 1fr 300px;min-height:0}
+.panel{background:#081426;border-right:1px solid #1d3a58;padding:8px;overflow-y:auto;min-height:0}
+.panel.right{border-right:0;border-left:1px solid #1d3a58}
+h3{margin:10px 0 6px;font-size:11px;letter-spacing:.12em;color:#f87171;text-transform:uppercase}
+h3:first-child{margin-top:0}.row{display:flex;gap:5px;flex-wrap:wrap}.row button{flex:1}
+.alert{padding:7px 8px;border:1px solid #1d3a58;border-left:4px solid #64748b;border-radius:6px;margin:6px 0;cursor:pointer;background:#0a1c31}
+.alert:hover{border-color:#4a7bab}.alert.sel{border-color:#f5b921;background:#16283f}
+.alert b{display:block;color:#fff;font-size:12.5px}.alert small{color:#9fc2e8;display:block}
+.alert .new{color:#2dd4bf;font-weight:800}.warn{border-left-color:#ef4444}.watch{border-left-color:#f5b921}.adv{border-left-color:#38bdf8}
+#center{display:grid;grid-template-rows:1fr auto;min-width:0;min-height:0;background:#050b14}
+#progwrap{position:relative;margin:8px;border:2px solid #dc2626;border-radius:8px;overflow:hidden;min-height:0;background:#0b1d33}
+#proglabel{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;padding:3px 10px;background:linear-gradient(#7f1d1d,#991b1bcc);color:#fff;font-weight:900;letter-spacing:.1em;font-size:11px;pointer-events:none}
+#map{position:absolute;inset:0}#ink{position:absolute;inset:0;z-index:5;touch-action:none}
+#ink.pan{pointer-events:none}
+#gfxcard{position:absolute;z-index:7;left:14px;bottom:44px;max-width:62%;background:#0a1626ee;border:1px solid #f5b921;border-left:8px solid #ef4444;border-radius:8px;padding:10px 14px;display:none}
+#gfxcard.top{bottom:auto;top:34px}#gfxcard b{color:#fff;font-size:19px;display:block}
+#gfxcard .area{color:#fca5a5;font-weight:700}#gfxcard p{margin:4px 0 0;color:#dbe9f7}
+#gfxcard.full{inset:34px 14px 44px;max-width:none;font-size:17px}#gfxcard.full b{font-size:34px}
+#camrail{position:absolute;z-index:7;right:10px;top:34px;width:300px;display:none;background:#0a1626ee;border:1px solid #2a4a6b;border-radius:8px;padding:6px}
+#camrail img{width:100%;border-radius:5px;display:block}#camrail div{font-weight:700;color:#fff;padding:4px 2px 0}
+#lower{position:absolute;z-index:7;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;background:#0a1626e8;padding:6px 12px;border-top:2px solid #dc2626}
+#lower .sev{background:#dc2626;color:#fff;font-weight:900;padding:3px 10px;border-radius:4px;letter-spacing:.08em;white-space:nowrap}
+#lower .txt{flex:1;color:#fff;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lower .clk{color:#fca5a5;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#toolbar{padding:0 8px 8px;display:grid;gap:5px}
+.trow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.trow button{padding:4px 10px}
+.dot{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid #475569}.dot.on{border-color:#fff;box-shadow:0 0 0 2px #f5b921}
+#airwrap{position:relative;border:2px solid #dc2626;border-radius:8px;overflow:hidden;height:190px;background:#0b1d33}
+#airmap{position:absolute;inset:0}#airlabel{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;padding:2px 8px;background:#991b1bcc;color:#fff;font-weight:900;font-size:10px;letter-spacing:.1em;pointer-events:none}
+#airink{position:absolute;inset:0;z-index:5;pointer-events:none}
+.note{color:#7fa3c4;font-size:11.5px}.selinfo{color:#dbe9f7}.selinfo b{color:#fff}
+select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button:first-child{flex:1;text-align:left}
+#camlist{max-height:180px;overflow-y:auto}.camitem{padding:5px 7px;border:1px solid #1d3a58;border-radius:6px;margin:4px 0;cursor:pointer;background:#0a1c31}
+.camitem:hover,.camitem.sel{border-color:#f5b921}.camitem small{color:#9fc2e8}
+@media(max-width:900px){#grid{grid-template-columns:170px 1fr 220px}#status{display:none}}
+</style></head><body>
+<div id="app">
+ <div id="top"><div class="brand">◉ COAST <span>BEACON</span> / BROADCAST</div>
+  <button id="livebtn" class="livebtn" title="Live control: every map move / draw goes straight to air">● Live control</button>
+  <button id="prevbtn" title="Return program map to the previous view">Return to previous</button>
+  <span id="fps" class="note"></span><div class="sp"></div><span id="status">Loading…</span>
+  <button id="offair">■ OFF AIR</button><button id="take">TAKE TO AIR ▶</button></div>
+ <div id="grid">
+  <div class="panel">
+   <h3 id="aqhead">Alert queue</h3>
+   <input id="aqsearch" placeholder="County, state, event…">
+   <div class="row" style="margin-top:6px"><button id="aqcoast" class="on">Coast</button><button id="aqnat">National</button><button id="aqrefresh">↻</button></div>
+   <div id="aqlist"><p class="note">Loading NWS alerts…</p></div>
+  </div>
+  <div id="center">
+   <div id="progwrap"><div id="proglabel"><span>PROGRAM — PREVIEW / EDIT</span><span id="progstate">READY</span></div>
+    <div id="map"></div><canvas id="ink" class="pan"></canvas>
+    <div id="gfxcard"></div>
+    <div id="camrail"><img id="camimg" alt=""><div id="camlab"></div></div>
+    <div id="lower"><span class="sev">SEVERE WX</span><span class="txt" id="lowertxt">No active alerts in view</span><span class="clk" id="clock"></span></div>
+   </div>
+   <div id="toolbar">
+    <div class="trow" id="modes">
+     <button data-mode="single" class="on">Single Site</button><button data-mode="national">National</button>
+     <button data-mode="models">Models</button><button data-mode="satellite">Satellite</button>
+     <button data-mode="outlooks">Outlooks</button><button data-mode="layers">Layers</button>
+     <button id="sitebtn">KMOB · Precip Type</button><button data-mode="precip" class="on">Precip Type</button></div>
+    <div class="trow" id="products">
+     <button data-prod="REF" class="on">REF</button><button data-prod="VEL" disabled title="Velocity needs a Level II feed — not wired yet">VEL</button>
+     <button data-prod="SRV" disabled title="Needs Level II">SRV</button><button data-prod="CC" disabled title="Needs Level II">CC</button>
+     <button data-prod="ZDR" disabled title="Needs Level II">ZDR</button><button data-prod="KDP" disabled title="Needs Level II">KDP</button>
+     <button data-prod="HC" disabled title="Needs Level II">HC</button>
+     <button id="tiltbtn" disabled title="Single tilt on the composite feed">Tilt +</button>
+     <button id="prismbtn" disabled title="3D prism needs Level II volume data">Prism</button>
+     <button id="threedbtn">3D</button></div>
+    <div class="trow" id="tools">
+     <button data-tool="pan" class="on">✋ PAN</button><button data-tool="pen">✏️ PEN</button>
+     <button data-tool="circle">⭕ CIRCLE</button><button data-tool="arrow">↗ ARROW</button>
+     <button data-tool="laser">🔴 LASER</button>
+     <button class="dot on" data-color="#facc15" style="background:#facc15" title="Yellow"></button>
+     <button class="dot" data-color="#ef4444" style="background:#ef4444" title="Red"></button>
+     <button class="dot" data-color="#22c55e" style="background:#22c55e" title="Green"></button>
+     <button class="dot" data-color="#ffffff" style="background:#fff" title="White"></button>
+     <button id="widthbtn">5 px</button><button id="keepink" class="on">Keep ink</button>
+     <button id="undoink">Undo</button><button id="clearink">Clear ink</button>
+     <button id="bookmark">+ Bookmark</button></div>
+   </div>
+  </div>
+  <div class="panel right">
+   <div id="airwrap"><div id="airlabel"><span>ON AIR</span><span id="airstate">NOT TAKEN</span></div><div id="airmap"></div><canvas id="airink"></canvas></div>
+   <h3>Selected alert</h3><div id="selinfo" class="selinfo note">Click a polygon or choose an alert from the queue.</div>
+   <h3>On-air graphics</h3>
+   <div class="row"><button data-gfx="clear">Clear card</button><button data-gfx="detailed" class="on">Detailed</button><button data-gfx="top">Top</button><button data-gfx="pinned">Pinned</button></div>
+   <div class="row" style="margin-top:5px"><button id="showtap" class="on">Show on map tap</button></div>
+   <h3>Output layout</h3>
+   <div class="row"><button data-layout="radar" class="on">Radar</button><button data-layout="compare">Compare</button></div>
+   <div class="row" style="margin-top:5px"><button data-layout="camera">Camera rail</button><button data-layout="graphics">Graphics only</button></div>
+   <div id="campick" style="display:none"><h3>Camera</h3><input id="camsearch" placeholder="Search MDOT cameras…"><div id="camlist"></div></div>
+   <h3>Radar site</h3>
+   <select id="siteselect"></select>
+   <h3>Saved scenes</h3><div id="scenelist"></div>
+   <p class="note">TAKE sends this exact program view to Coast Beacon (rail + Pulse stay on). Live control sends every move/draw instantly. OFF AIR returns the channel to rotation. Radar: RainViewer composite, IEM NEXRAD fallback. Alerts: NWS.</p>
+  </div>
+ </div>
+</div>
+<script>
+window.writeControl=function(){return Promise.resolve(true);};
+window.setStatus=function(m){document.getElementById('status').textContent=m;};
+var lastKnownState={};
+</script>
+<script src="relay-control.js?v=20261215bcast1"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{window.__relayControl=CoastBeaconRelayControl.start();}catch(e){}
+const SITES={KMOB:[30.679,-88.239,'Mobile'],KLIX:[30.337,-89.825,'New Orleans'],KEVX:[30.565,-85.921,'Eglin AFB'],KDGX:[32.28,-89.984,'Jackson/Brandon'],KJAN:[32.311,-90.076,'Jackson'],KHGX:[29.472,-95.079,'Houston'],KTLH:[30.397,-84.329,'Tallahassee'],KMXX:[32.537,-85.79,'Maxwell AFB']};
+const STYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+ sources:{ofm:{type:'vector',url:'https://tiles.openfreemap.org/planet',maxzoom:14},base:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16},ref:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16}},
+ layers:[{id:'bg',type:'background',paint:{'background-color':'#0d2138'}},{id:'base',type:'raster',source:'base',paint:{'raster-opacity':.9}},
+ {id:'water',type:'fill',source:'ofm','source-layer':'water',paint:{'fill-color':'#123a5c'}},
+ {id:'land',type:'fill',source:'ofm','source-layer':'landcover',paint:{'fill-color':'#16324f','fill-opacity':.7}},
+ {id:'roads',type:'line',source:'ofm','source-layer':'transportation',paint:{'line-color':'#3d5a78','line-width':['interpolate',['linear'],['zoom'],6,.4,12,2]}},
+ {id:'bound',type:'line',source:'ofm','source-layer':'boundary',filter:['==',['get','admin_level'],4],paint:{'line-color':'#7fa3c4','line-width':1.2}},
+ {id:'labels',type:'symbol',source:'ofm','source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],
+  layout:{'text-field':['get','name'],'text-size':['interpolate',['linear'],['zoom'],6,11,10,15],'text-allow-overlap':false},
+  paint:{'text-color':'#e8f2fc','text-halo-color':'#081426','text-halo-width':1.6}}]};
+function mkMap(el,interactive){const m=new maplibregl.Map({container:el,style:JSON.parse(JSON.stringify(STYLE)),
+ center:[-89.09,30.37],zoom:7.6,interactive:interactive,attributionControl:false,fadeDuration:0});
+ m.on('load',()=>{addLayers(m);});return m;}
+function addLayers(m){
+ if(m.getSource('radar'))return;
+ m.addSource('sat',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19});
+ m.addLayer({id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-opacity':.95}},'labels');
+ m.addSource('radar',{type:'raster',tiles:['https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png'],tileSize:512,maxzoom:7});
+ m.addLayer({id:'radar',type:'raster',source:'radar',paint:{'raster-opacity':.78,'raster-resampling':'linear'}},'labels');
+ m.addSource('alerts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ m.addLayer({id:'alertfill',type:'fill',source:'alerts',paint:{'fill-color':['get','color'],'fill-opacity':.16}},'labels');
+ m.addLayer({id:'alertline',type:'line',source:'alerts',paint:{'line-color':['get','color'],'line-width':2.4}},'labels');
+ m.addSource('rings',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ m.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':'#94a3b8','line-opacity':.45,'line-dasharray':[3,3]}},'labels');
+ m.addLayer({id:'ref',type:'raster',source:'ref',paint:{'raster-opacity':.85}},'labels');
+ loadRadar(m);applyMode(m);
+}
+async function loadRadar(m){try{const j=await(await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+ const p=j.radar.past[j.radar.past.length-1];
+ m.getSource('radar').setTiles([j.host+p.path+'/512/{z}/{x}/{y}/2/1_1.png']);
+ radarTime=new Date(p.time*1000);}catch(e){}}
+let radarTime=null;
+const map=mkMap('map',true), airmap=mkMap('airmap',false);
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+let mode='single',layout='radar',gfx='detailed',showTap=true,tool='pan',inkColor='#facc15',inkWidth=5,keepInk=true;
+let site='KMOB',alerts=[],selAlert=null,scope='coast',live=false,onAir=false,prevView=null,camSel=null,cams=[];
+let strokes=[],laser=null;
+function applyMode(m){if(!m.getLayer('radar'))return;
+ const sat=(mode==='satellite'||layout==='compare');
+ m.setLayoutProperty('sat','visibility',sat?'visible':'none');
+ m.setLayoutProperty('radar','visibility',mode==='satellite'?'none':'visible');
+ m.setPaintProperty('radar','raster-opacity',layout==='compare'?.55:.78);}
+function ringsFC(){const c=SITES[site];if(!c||mode!=='single')return{type:'FeatureCollection',features:[]};
+ const feats=[50,100,150].map(km=>{const pts=[];for(let a=0;a<=360;a+=6){const r=a*Math.PI/180;
+  pts.push([c[1]+(km/111.32)*Math.sin(r)/Math.cos(c[0]*Math.PI/180),c[0]+(km/110.57)*Math.cos(r)]);}
+  return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:pts}};});
+ return{type:'FeatureCollection',features:feats};}
+function paintRings(){[map,airmap].forEach(m=>{if(m.getSource('rings'))m.getSource('rings').setData(ringsFC());});}
+const COAST_ZONES='MSC039,MSC045,MSC047,MSC059,MSC109,MSC131';
+function sevClass(e){return/Warning/.test(e)?'warn':/Watch/.test(e)?'watch':'adv';}
+function sevColor(e){return/Tornado Warning/.test(e)?'#ef4444':/Warning/.test(e)?'#f97316':/Watch/.test(e)?'#f5b921':'#38bdf8';}
+async function loadAlerts(){$('aqlist').innerHTML='<p class="note">Loading NWS alerts…</p>';
+ const url=scope==='coast'?'https://api.weather.gov/alerts/active?zone='+COAST_ZONES
+  :'https://api.weather.gov/alerts/active?status=actual';
+ try{const j=await(await fetch(url,{headers:{Accept:'application/geo+json'}})).json();
+  alerts=(j.features||[]).map(f=>({id:f.id||f.properties.id,event:f.properties.event,area:f.properties.areaDesc,
+   headline:(f.properties.parameters&&f.properties.parameters.NWSheadline||[])[0]||f.properties.headline||'',
+   expires:f.properties.expires,sent:f.properties.sent,geometry:f.geometry}))
+   .sort((a,b)=>sevRank(a)-sevRank(b)||new Date(b.sent)-new Date(a.sent));
+  renderAlerts();paintAlertPolys();
+ }catch(e){$('aqlist').innerHTML='<p class="note">NWS alert fetch failed — ↻ to retry. Nothing invented.</p>';}}
+function sevRank(a){return/Warning/.test(a.event)?0:/Watch/.test(a.event)?1:2;}
+function minsLeft(a){const m=Math.round((new Date(a.expires)-Date.now())/60000);return m>0?m+' min':'expired';}
+function renderAlerts(){const q=$('aqsearch').value.trim().toLowerCase();
+ const rows=alerts.filter(a=>!q||(a.event+' '+a.area).toLowerCase().includes(q)).slice(0,150);
+ $('aqhead').textContent='Alert queue / '+alerts.length;
+ $('aqlist').innerHTML=rows.length?rows.map(a=>'<div class="alert '+sevClass(a.event)+(selAlert&&selAlert.id===a.id?' sel':'')+'" data-i="'+alerts.indexOf(a)+'"><b>'+esc(a.event)+'</b><small>'+esc(a.area)+'</small><small><span class="new">until</span> '+esc(minsLeft(a))+'</small></div>').join('')
+  :'<p class="note">No active '+(scope==='coast'?'Coast ':'')+'alerts'+(q?' matching search':'')+'.</p>';
+ document.querySelectorAll('.alert').forEach(el=>el.onclick=()=>selectAlert(alerts[+el.dataset.i],true));
+ $('lowertxt').textContent=selAlert?selAlert.event+' — '+selAlert.area
+  :(alerts.length?alerts[0].event+' — '+alerts[0].area:'No active alerts in view');}
+function paintAlertPolys(){const fc={type:'FeatureCollection',features:alerts.filter(a=>a.geometry).map(a=>
+ ({type:'Feature',properties:{id:a.id,event:a.event,color:sevColor(a.event)},geometry:a.geometry}))};
+ [map,airmap].forEach(m=>{if(m.getSource('alerts'))m.getSource('alerts').setData(fc);});}
+function geomBounds(g){let mn=[180,90],mx=[-180,-90];const walk=c=>{if(typeof c[0]==='number'){
+ mn=[Math.min(mn[0],c[0]),Math.min(mn[1],c[1])];mx=[Math.max(mx[0],c[0]),Math.max(mx[1],c[1])];}else c.forEach(walk);};
+ if(g)walk(g.coordinates);return[mn,mx];}
+function selectAlert(a,fly){selAlert=a;renderAlerts();paintGfx();
+ $('selinfo').innerHTML=a?'<b>'+esc(a.event)+'</b><br>'+esc(a.area)+'<br><span class="note">Expires '+esc(new Date(a.expires).toLocaleString('en-US',{timeZone:'America/Chicago'}))+' CT · '+esc(minsLeft(a))+'</span>'+(a.headline?'<br>'+esc(a.headline):'')
+  :'Click a polygon or choose an alert from the queue.';
+ if(a&&fly&&a.geometry){const b=geomBounds(a.geometry);savePrev();
+  map.fitBounds(b,{padding:60,maxZoom:10,duration:1100});}
+ if(live)sendAir();}
+map.on('load',()=>{map.on('click','alertfill',e=>{const id=e.features[0].properties.id;
+ const a=alerts.find(x=>x.id===id);if(a){if(showTap&&gfx==='clear')setGfx('detailed');selectAlert(a,false);}});});
+function paintGfx(){const c=$('gfxcard');
+ if(!selAlert||gfx==='clear'||layout==='camera'){c.style.display='none';return;}
+ c.style.display='block';c.className=gfx==='top'?'top':(layout==='graphics'?'full':'');
+ c.innerHTML='<b>'+esc(selAlert.event.toUpperCase())+'</b><span class="area">'+esc(selAlert.area)+'</span>'
+  +(selAlert.headline?'<p>'+esc(selAlert.headline)+'</p>':'')
+  +'<p class="note">Until '+esc(new Date(selAlert.expires).toLocaleString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}))+' CT · National Weather Service</p>';}
+function setGfx(g){gfx=g;document.querySelectorAll('[data-gfx]').forEach(b=>b.classList.toggle('on',b.dataset.gfx===g));paintGfx();}
+document.querySelectorAll('[data-gfx]').forEach(b=>b.onclick=()=>{setGfx(b.dataset.gfx);if(live)sendAir();});
+$('showtap').onclick=()=>{showTap=!showTap;$('showtap').classList.toggle('on',showTap);};
+function setLayout(l){layout=l;document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('on',b.dataset.layout===l));
+ $('campick').style.display=l==='camera'?'block':'none';
+ $('camrail').style.display=(l==='camera'&&camSel)?'block':'none';
+ [map,airmap].forEach(applyMode);paintGfx();}
+document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{setLayout(b.dataset.layout);if(live)sendAir();});
+fetch('cams-inventory.json?t='+Date.now()).then(r=>r.json()).then(j=>{cams=(j.cams||[]).filter(c=>c.image_url);renderCams();}).catch(()=>{});
+function renderCams(){const q=$('camsearch').value.trim().toLowerCase();
+ const rows=cams.filter(c=>!q||(c.label+' '+c.city).toLowerCase().includes(q)).slice(0,40);
+ $('camlist').innerHTML=rows.map(c=>'<div class="camitem'+(camSel&&camSel.label===c.label?' sel':'')+'" data-l="'+esc(c.label)+'">'+esc(c.label)+'<br><small>'+esc(c.city)+' · MDOT</small></div>').join('')||'<p class="note">No cameras match.</p>';
+ document.querySelectorAll('.camitem').forEach(el=>el.onclick=()=>{camSel=cams.find(c=>c.label===el.dataset.l);
+  $('camimg').src=camSel.image_url;$('camlab').textContent=camSel.label+' · '+camSel.city;setLayout('camera');renderCams();if(live)sendAir();});}
+$('camsearch').addEventListener('input',renderCams);
+setInterval(()=>{if(camSel&&layout==='camera')$('camimg').src=camSel.image_url.split('&t=')[0]+'&t='+Date.now();},8000);
+const siteselect=$('siteselect');
+siteselect.innerHTML=Object.keys(SITES).map(s=>'<option value="'+s+'">'+s+' — '+SITES[s][2]+'</option>').join('');
+function savePrev(){prevView={center:map.getCenter().toArray(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()};}
+function goSite(){const c=SITES[site];savePrev();map.flyTo({center:[c[1],c[0]],zoom:7.8,duration:1200});
+ $('sitebtn').textContent=site+' · Precip Type';paintRings();}
+siteselect.onchange=()=>{site=siteselect.value;mode='single';syncModes();goSite();if(live)sendAir();};
+function syncModes(){document.querySelectorAll('#modes [data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
+document.querySelectorAll('#modes [data-mode]').forEach(b=>b.onclick=()=>{const m=b.dataset.mode;
+ if(m==='models'||m==='outlooks'){sendCmd({type:'cut',scene:m==='models'?'scene-futurecast':'scene-spcoutlook'});setStatus((m==='models'?'FutureCast':'SPC Outlook')+' taken to air — TAKE here returns to broadcast radar.');return;}
+ if(m==='layers'){const on=map.getLayoutProperty('alertfill','visibility')!=='none';
+  [map,airmap].forEach(mm=>['alertfill','alertline','rings'].forEach(l=>{if(mm.getLayer(l))mm.setLayoutProperty(l,'visibility',on?'none':'visible');}));
+  b.classList.toggle('on',!on);return;}
+ mode=m==='precip'?'single':m;syncModes();savePrev();
+ if(mode==='national')map.flyTo({center:[-96,38.5],zoom:3.6,duration:1300});
+ else if(mode==='single')goSite();
+ [map,airmap].forEach(applyMode);paintRings();if(live)sendAir();});
+$('sitebtn').onclick=()=>{mode='single';syncModes();goSite();};
+$('threedbtn').onclick=()=>{const on=map.getPitch()>10;map.easeTo({pitch:on?0:55,bearing:on?0:-18,duration:900});
+ $('threedbtn').classList.toggle('on',!on);};
+$('prevbtn').onclick=()=>{if(prevView){const cur={center:map.getCenter().toArray(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()};
+ map.flyTo(Object.assign({},prevView,{duration:1000}));prevView=cur;}};
+const ink=$('ink'),ictx=ink.getContext('2d');let drawing=null;
+function sizeInk(){const r=$('progwrap').getBoundingClientRect();ink.width=r.width;ink.height=r.height;drawInk();
+ const a=$('airwrap').getBoundingClientRect();$('airink').width=a.width;$('airink').height=a.height;drawAirInk();}
+function strokePath(ctx,s,w,h){ctx.strokeStyle=s.color;ctx.lineWidth=Math.max(2,s.width*w/1200);ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();const p=s.pts;
+ if(s.tool==='circle'&&p.length>1){const x=p[0][0]*w,y=p[0][1]*h,x2=p[p.length-1][0]*w,y2=p[p.length-1][1]*h;
+  ctx.ellipse((x+x2)/2,(y+y2)/2,Math.abs(x2-x)/2,Math.abs(y2-y)/2,0,0,7);}
+ else{p.forEach((pt,i)=>i?ctx.lineTo(pt[0]*w,pt[1]*h):ctx.moveTo(pt[0]*w,pt[1]*h));
+  if(s.tool==='arrow'&&p.length>1){const a=p[p.length-2]||p[0],b=p[p.length-1];
+   const ang=Math.atan2((b[1]-a[1])*h,(b[0]-a[0])*w),L=26;
+   ctx.moveTo(b[0]*w,b[1]*h);ctx.lineTo(b[0]*w-L*Math.cos(ang-.45),b[1]*h-L*Math.sin(ang-.45));
+   ctx.moveTo(b[0]*w,b[1]*h);ctx.lineTo(b[0]*w-L*Math.cos(ang+.45),b[1]*h-L*Math.sin(ang+.45));}}
+ ctx.stroke();}
+function drawInk(){ictx.clearRect(0,0,ink.width,ink.height);
+ strokes.forEach(s=>strokePath(ictx,s,ink.width,ink.height));
+ if(drawing)strokePath(ictx,drawing,ink.width,ink.height);
+ if(laser){ictx.fillStyle='#ef4444';ictx.beginPath();ictx.arc(laser[0]*ink.width,laser[1]*ink.height,9,0,7);ictx.fill();
+  ictx.strokeStyle='#fff';ictx.lineWidth=2;ictx.stroke();}}
+function drawAirInk(){const c=$('airink'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+ (onAir?strokes:[]).forEach(s=>strokePath(x,s,c.width,c.height));}
+function inkPos(e){const r=ink.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];}
+ink.addEventListener('pointerdown',e=>{if(tool==='pan')return;ink.setPointerCapture(e.pointerId);
+ const p=inkPos(e);
+ if(tool==='laser'){laser=p;drawInk();if(live)sendAir();return;}
+ drawing={tool:tool,color:inkColor,width:inkWidth,pts:[p]};drawInk();});
+ink.addEventListener('pointermove',e=>{const p=inkPos(e);
+ if(tool==='laser'&&laser){laser=p;drawInk();if(live)sendAirThrottled();return;}
+ if(!drawing)return;
+ if(drawing.tool==='pen')drawing.pts.push(p);else drawing.pts=[drawing.pts[0],p];
+ drawInk();});
+ink.addEventListener('pointerup',()=>{if(tool==='laser'){laser=null;drawInk();if(live)sendAir();return;}
+ if(drawing&&drawing.pts.length>1){strokes.push(drawing);if(strokes.length>40)strokes.shift();}
+ drawing=null;drawInk();if(live)sendAir();});
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;
+ document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b));
+ ink.classList.toggle('pan',tool==='pan');
+ if(tool==='pan')map.dragPan.enable();else map.dragPan.disable();});
+document.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{inkColor=b.dataset.color;
+ document.querySelectorAll('.dot').forEach(x=>x.classList.toggle('on',x===b));});
+$('widthbtn').onclick=()=>{inkWidth=inkWidth>=9?3:inkWidth+2;$('widthbtn').textContent=inkWidth+' px';};
+$('keepink').onclick=()=>{keepInk=!keepInk;$('keepink').classList.toggle('on',keepInk);};
+$('undoink').onclick=()=>{strokes.pop();drawInk();if(live)sendAir();};
+$('clearink').onclick=()=>{strokes=[];drawInk();if(live)sendAir();};
+map.on('movestart',()=>{if(!keepInk&&strokes.length){strokes=[];drawInk();}});
+let sendTimer=0;function sendAirThrottled(){const n=Date.now();if(n-sendTimer<350)return;sendTimer=n;sendAir();}
+map.on('moveend',()=>{if(live)sendAir();});
+function savedScenes(){try{return JSON.parse(localStorage.getItem('cb_bcast_scenes')||'[]');}catch(e){return[];}}
+function renderScenes(){const list=savedScenes();
+ $('scenelist').innerHTML=list.length?list.map((s,i)=>'<div class="sceneitem"><button data-i="'+i+'">▶ '+esc(s.name)+'</button><button data-del="'+i+'" title="Delete">✕</button></div>').join('')
+  :'<p class="note">None yet — frame a view, hit + Bookmark.</p>';
+ document.querySelectorAll('#scenelist [data-i]').forEach(b=>b.onclick=()=>{const s=list[+b.dataset.i];
+  mode=s.mode||'single';site=s.site||'KMOB';siteselect.value=site;syncModes();savePrev();
+  map.flyTo({center:s.center,zoom:s.zoom,bearing:s.bearing||0,pitch:s.pitch||0,duration:1100});
+  setLayout(s.layout||'radar');setGfx(s.gfx||'detailed');[map,airmap].forEach(applyMode);paintRings();});
+ document.querySelectorAll('#scenelist [data-del]').forEach(b=>b.onclick=()=>{const l=savedScenes();l.splice(+b.dataset.del,1);
+  localStorage.setItem('cb_bcast_scenes',JSON.stringify(l));renderScenes();});}
+$('bookmark').onclick=()=>{const name=prompt('Scene name:','Coast radar '+(savedScenes().length+1));if(!name)return;
+ const l=savedScenes();l.push({name:name.slice(0,60),center:map.getCenter().toArray(),zoom:map.getZoom(),
+  bearing:map.getBearing(),pitch:map.getPitch(),mode:mode,site:site,layout:layout,gfx:gfx});
+ localStorage.setItem('cb_bcast_scenes',JSON.stringify(l.slice(-20)));renderScenes();setStatus('Scene saved: '+name);};
+function simplifyGeom(g){if(!g)return null;
+ const simp=ring=>{const step=Math.max(1,Math.ceil(ring.length/70));
+  return ring.filter((_,i)=>i%step===0).map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]);};
+ if(g.type==='Polygon')return{type:'Polygon',coordinates:g.coordinates.map(simp)};
+ if(g.type==='MultiPolygon')return{type:'MultiPolygon',coordinates:g.coordinates.slice(0,4).map(poly=>poly.map(simp))};
+ return null;}
+function bcastState(on){return{on:!!on,center:map.getCenter().toArray().map(v=>+v.toFixed(4)),
+ zoom:+map.getZoom().toFixed(2),bearing:Math.round(map.getBearing()),pitch:Math.round(map.getPitch()),
+ mode:mode,site:site,layout:layout,gfx:gfx,radarTime:radarTime?radarTime.getTime():0,
+ alert:selAlert?{event:selAlert.event,area:selAlert.area,headline:selAlert.headline,
+  expires:selAlert.expires,geometry:simplifyGeom(selAlert.geometry)}:null,
+ cam:(layout==='camera'&&camSel)?{label:camSel.label,city:camSel.city,image:camSel.image_url}:null,
+ ink:strokes.map(s=>({tool:s.tool,color:s.color,width:s.width,
+  pts:s.pts.filter((_,i)=>i%2===0||i===s.pts.length-1).slice(0,120).map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)])})),
+ laser:laser};}
+function sendCmd(cmd){cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
+ if(window.__relayControl&&window.__relayControl.publish)
+  return window.__relayControl.publish({kind:'cmd',cmd:cmd});
+ setStatus('Relay not ready — reload the page.');return Promise.resolve(false);}
+function syncAirPreview(){airmap.jumpTo({center:map.getCenter(),zoom:Math.max(3,map.getZoom()-.4),
+ bearing:map.getBearing(),pitch:map.getPitch()});applyMode(airmap);paintAlertPolys();paintRings();drawAirInk();
+ $('airstate').textContent=onAir?'LIVE':'NOT TAKEN';$('progstate').textContent=onAir?(live?'LIVE CONTROL':'ON AIR'):'READY';}
+function sendAir(){onAir=true;syncAirPreview();
+ sendCmd({type:'broadcast',broadcast:bcastState(true)}).then(()=>setStatus('Broadcast on air — '+(selAlert?selAlert.event:'radar')+' · '+site));}
+$('take').onclick=sendAir;
+$('offair').onclick=()=>{onAir=false;live=false;$('livebtn').classList.remove('on');syncAirPreview();
+ sendCmd({type:'broadcast',broadcast:{on:false}});setStatus('Broadcast off air — channel back to rotation.');};
+$('livebtn').onclick=()=>{live=!live;$('livebtn').classList.toggle('on',live);
+ if(live)sendAir();else setStatus('Live control off — program edits stay off air until TAKE.');};
+$('aqcoast').onclick=()=>{scope='coast';$('aqcoast').classList.add('on');$('aqnat').classList.remove('on');loadAlerts();};
+$('aqnat').onclick=()=>{scope='national';$('aqnat').classList.add('on');$('aqcoast').classList.remove('on');loadAlerts();};
+$('aqrefresh').onclick=loadAlerts;$('aqsearch').addEventListener('input',renderAlerts);
+setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',second:'2-digit'})+' CT'
+ +(radarTime?' · radar '+radarTime.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}):'');},1000);
+let frames=0,ft=Date.now();(function fps(){frames++;const n=Date.now();
+ if(n-ft>=1000){$('fps').textContent=frames+' fps · 1080p';frames=0;ft=n;}requestAnimationFrame(fps);})();
+window.addEventListener('resize',sizeInk);
+map.on('load',()=>{sizeInk();paintRings();loadAlerts();renderScenes();syncAirPreview();
+ setStatus('Broadcast ready — frame the shot, TAKE TO AIR.');});
+setTimeout(()=>{if($('status').textContent==='Loading…')setStatus('Broadcast ready — frame the shot, TAKE TO AIR.');sizeInk();},4000);
+airmap.on('load',()=>{paintAlertPolys();paintRings();});
+loadAlerts();
+setInterval(loadAlerts,120000);
+setInterval(()=>{[map,airmap].forEach(m=>{if(m.getSource('radar'))loadRadar(m);});},300000);
+</script></body></html>
