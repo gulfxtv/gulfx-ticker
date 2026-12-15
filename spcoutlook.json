@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-15T15:52:19.483703Z",
+ "fetched_at": "2026-12-15T17:52:23.099695Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -37,10 +37,10 @@
    "category": "NONE",
    "category_label": "No risk",
    "dn": 0,
-   "valid": "2026-12-15T13:00:00+00:00",
+   "valid": "2026-12-15T16:30:00+00:00",
    "valid_end": "2026-12-16T12:00:00+00:00",
-   "issue": "2026-12-15T12:37:00+00:00",
-   "forecaster": "Hart/Broyles",
+   "issue": "2026-12-15T16:31:00+00:00",
+   "forecaster": "Mosier/Moore",
    "areas": {}
   },
   {
@@ -52,8 +52,8 @@
    "dn": 0,
    "valid": "2026-12-16T12:00:00+00:00",
    "valid_end": "2026-12-17T12:00:00+00:00",
-   "issue": "2026-12-15T06:32:00+00:00",
-   "forecaster": "Leitman",
+   "issue": "2026-12-15T17:13:00+00:00",
+   "forecaster": "Wendt",
    "areas": {}
   },
   {
@@ -77,16 +77,34 @@
   "label": null,
   "date": null
  },
- "map_day": 3,
+ "map_day": 1,
  "map": {
-  "day": 3,
+  "day": 1,
   "window": [
    -97.5,
    27.5,
    -83.5,
    32.0
   ],
-  "polygons": []
+  "polygons": [
+   {
+    "label": "TSTM",
+    "fill": "#C1E9C1",
+    "stroke": "#55BB55",
+    "rings": [
+     [
+      [
+       -82.535,
+       26.48
+      ],
+      [
+       -83.0403,
+       27.4248
+      ]
+     ]
+    ]
+   }
+  ]
  },
  "stale_after_hours": 6,
  "note": "TSTM (general thunderstorms) is not an organised severe-weather category. MRGL and above are SPC severe-risk categories."
