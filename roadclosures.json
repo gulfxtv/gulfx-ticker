@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T08:24:30-06:00",
+ "generated": "2026-12-15T08:39:11-06:00",
  "source": "MDOT incidents (traffic-data.json) \u00b7 city-published notices (cityalerts.json) \u00b7 parade closures as published (mardigras.json)",
  "note": "Closures exactly as published by each source. No machine-readable parade/road-closure permit list is published by Coast cities that we have found, so permit status is not claimed.",
  "sources": {
   "mdot": {
    "file": "traffic-data.json",
-   "updated": "2026-12-15T14:24:27.322599+00:00",
-   "rows": 4
+   "updated": "2026-12-15T14:39:10.077572+00:00",
+   "rows": 3
   },
   "city": {
    "file": "cityalerts.json",
@@ -20,13 +20,6 @@
   }
  },
  "closures": [
-  {
-   "kind": "mdot",
-   "label": "MDOT \u2014 LANE CLOSED",
-   "title": "I-59 between MS 42 E / Evelyn Gandy Pkwy EX 69 and US 49 N / MS 42 W EX 67B",
-   "detail": "Right lane closed   Southbound \u00b7 Road Work - Other",
-   "until": "12/15/26 04:30 PM"
-  },
   {
    "kind": "mdot",
    "label": "MDOT \u2014 ROAD CLOSED",
