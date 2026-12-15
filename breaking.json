@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T01:16:43.473526+00:00",
+ "updated": "2026-12-15T01:46:27.300657+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 20 in 6h window"
+   "note": "20 items in feed, 18 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 29 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Australia marks 1 year since deadly Bondi Beach shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T01:12:19+00:00",
+   "summary": "On December 14, 2025, two gunmen opened fire as crowds gathered to celebrate the first night of Hanukkah at Bondi Beach in Sydney. Fifteen were killed and dozens more were injured in the attack. Authorities declared it a terrorist incident driven by anti-semitism. Sharri Markson,",
+   "url": "https://www.cbsnews.com/video/australia-marks-1-year-since-deadly-bondi-beach-shooting/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "At least 62 killed in strong earthquake in China",
    "source": "CBS News",
@@ -426,16 +436,6 @@
    "published": "2026-12-14T20:00:09+00:00",
    "summary": "GULFPORT, Miss. (WXXV)- TrainTastic in Gulfport hosted its first-ever Conductor\u2019s Ball Saturday night, bringing the community together for an evening of entertainment while supporting education. Presented by the Mueller family, the Conductor\u2019s Ball featured live dueling pianos, d",
    "url": "https://www.wxxv25.com/traintastic-hosts-first-ever-conductors-ball-in-gulfport/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Millions of lights bring holiday magic to TrainTastic in Gulfport",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T19:29:06+00:00",
-   "summary": "Executive Director Meredith Horn said the goal is to make the event a holiday tradition for Coast families.",
-   "url": "https://www.wlox.com/2026/12/14/millions-lights-bring-holiday-magic-traintastic-gulfport/",
    "breaking": false,
    "marked": false
   }
