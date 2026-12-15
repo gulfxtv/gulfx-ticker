@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T11:46:27.211900+00:00",
+ "updated": "2026-12-15T12:17:20.880233+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -40,13 +40,43 @@
  },
  "items": [
   {
+   "title": "Social media influencer shot and killed during livestream",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T11:17:52+00:00",
+   "summary": "Carlos Aguilar Le\u00f3n was showcasing hats during a Facebook livestream from his shop when he was shot multiple times and collapsed.",
+   "url": "https://www.cbsnews.com/news/social-media-personality-killed-livestream-mexico/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Police arrest 3 in investigation involving vehicle thefts and hundreds of key fobs",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T11:47:00+00:00",
+   "summary": "Police said the fobs and laser key-cutting machines can be used to program replacement keys.",
+   "url": "https://www.wlox.com/2026/12/15/police-arrest-3-investigation-involving-vehicle-thefts-hundreds-key-fobs/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sunshine returns Tuesday, but a Coastal Mississippi freeze follows",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T11:46:13+00:00",
+   "summary": "Drying out today \u2014 then make a plan to protect people, pets and plants before Wednesday morning.",
+   "url": "https://www.wlox.com/2026/12/15/sunshine-returns-tuesday-coastal-mississippi-freeze-follows/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "In Holmes County, most murder suspects walk free",
    "source": "Mississippi Today",
    "scope": "local",
    "published": "2026-12-15T10:30:00+00:00",
    "summary": "Many homicide cases in Holmes County break down amid communication issues, low bonds, lost evidence and prosecutorial errors.",
    "url": "https://mississippitoday.org/2026/12/15/in-holmes-county-most-murder-suspects-walk-free/?utm_medium=rss",
-   "breaking": true,
+   "breaking": false,
    "marked": false
   },
   {
@@ -56,17 +86,7 @@
    "published": "2026-12-15T10:30:00+00:00",
    "summary": "While homicides number in the hundreds in large metropolitan areas, Holmes County leads the nation in gun homicides per capita.",
    "url": "https://mississippitoday.org/2026/12/15/holmes-county-murder/?utm_medium=rss",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Social media influencer shot and killed during livestream",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T11:17:52+00:00",
-   "summary": "Carlos Aguilar Le\u00f3n was showcasing hats during a Facebook livestream from his shop when he was shot multiple times and collapsed.",
-   "url": "https://www.cbsnews.com/news/social-media-personality-killed-livestream-mexico/",
-   "breaking": true,
+   "breaking": false,
    "marked": false
   },
   {
@@ -130,22 +150,22 @@
    "marked": false
   },
   {
-   "title": "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:00:00+00:00",
-   "summary": "Pushed by business leaders struggling with healthcare costs, Indiana enacted a law that threatens the tax-exempt status of large hospital systems that don't meet price limits set by the state.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6068285/health-care-cost-control-indiana",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-15T10:00:00+00:00",
    "summary": "Trump Media, which runs Truth Social, is merging with a nuclear fusion company called TAE Technologies. It's a deal that not many \u2013 in Wall Street or in nuclear fusion \u2013 seem to understand.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T10:00:00+00:00",
+   "summary": "Pushed by business leaders struggling with healthcare costs, Indiana enacted a law that threatens the tax-exempt status of large hospital systems that don't meet price limits set by the state.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6068285/health-care-cost-control-indiana",
    "breaking": false,
    "marked": false
   },
