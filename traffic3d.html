@@ -53,7 +53,12 @@ body.broadcast #panel,body.broadcast header .hint{display:none}
 #trip-go{width:100%;background:#dcb96f;color:#10263c;font-weight:800;padding:10px;font-size:14px;margin-top:8px}
 .route{border:1px solid #3d658c;border-radius:10px;padding:9px;margin:7px 0;cursor:pointer;background:#1a3a57}
 .route.on{border-color:#dcb96f;box-shadow:0 0 0 1px #dcb96f}.route span{display:block;font-size:12px;color:#c9ddef;margin-top:3px;line-height:1.5}
-.planemk{--ps:44px;width:var(--ps);height:var(--ps);cursor:pointer;will-change:transform;pointer-events:auto;transition:width .25s,height .25s}
+.planemk{--ps:44px;--lift:0px;width:var(--ps);height:var(--ps);cursor:pointer;will-change:transform;pointer-events:auto;transition:width .25s,height .25s}
+#airtrails{position:absolute;inset:0;z-index:3;pointer-events:none}
+.planemk .planelift{position:absolute;inset:0;transform:translateY(calc(var(--lift) * -1));will-change:transform}
+.planemk .stem{position:absolute;left:50%;top:50%;width:2px;height:var(--lift);margin-left:-1px;background:linear-gradient(rgba(255,233,176,.95),rgba(255,233,176,.12));pointer-events:none}
+.planemk .gdot{position:absolute;left:50%;top:50%;width:9px;height:5px;border-radius:50%;background:rgba(8,28,48,.55);box-shadow:0 0 0 1.5px rgba(255,233,176,.75);transform:translate(-50%,-50%);pointer-events:none}
+.planemk.grounded .stem,.planemk.grounded .gdot{display:none}
 .planemk .planeart{width:100%;height:100%}
 .planemk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px #000c)}
 .planemk .ring{display:none;position:absolute;inset:-7px;border:2px solid #dcb96f;border-radius:50%;pointer-events:none;animation:planepulse 1.6s ease-out infinite}
@@ -98,7 +103,7 @@ body.view3d #deckhud{display:block}
 @media(max-width:700px){#deckhud{top:52px;font-size:11px;padding:5px 12px}}
 .gaspin{background:#dcb96f;color:#10263c;font-weight:800;font-size:11px;padding:2px 6px;border-radius:99px;border:2px solid #10263c;white-space:nowrap;cursor:pointer}
 </style></head><body>
-<div id="map"></div>
+<div id="map"></div><canvas id="airtrails"></canvas>
 <header><h1>COAST TRAFFIC <b>3D</b></h1><div><div id="stamp">Loading MDOT…</div>
 <div class="hint" style="font-size:12px;color:#c9ddef">Left-drag to pan · right-drag to rotate/tilt · scroll to zoom · click a camera for live video</div></div></header>
 <div id="deckframe"></div><div id="deckhud">🧭 —° · PITCH —° · ZOOM —</div>
@@ -124,7 +129,7 @@ body.view3d #deckhud{display:block}
 <div id="storm-status" style="font-size:11px;color:#9dbbd6;margin-top:6px">Storm tracks: loading NWS/NHC…</div>
 <h2>Incidents &amp; roadwork <span id="count"></span></h2><div id="list">Loading…</div>
 <h2>MDOT major projects</h2><div id="projects"></div>
-<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Flights: live ADS-B via adsb.lol (ODbL), refreshed ~4 min, planes dead-reckoned between fixes; label = flight, speed, altitude; trail = last ~3 min; click a plane to follow it live with full info — each plane is drawn to its aircraft type in its operator colors. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Terrain: Mapzen/AWS Terrarium elevation. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
+<p style="font-size:11px;color:#9dbbd6">Cameras: all 488 MDOT camera sites statewide (448 with live feeds, 40 offline at MDOT) via MDOTtraffic.com, loaded Dec 14, 2026. Incidents: MDOT, refreshed with the channel traffic feed. Satellite: Esri World Imagery. Radar: RainViewer smoothed, IEM NEXRAD fallback. Flights: live ADS-B via adsb.lol (ODbL), refreshed ~4 min, planes dead-reckoned between fixes; label = flight, speed, altitude; trail = last ~3 min drawn at altitude in 3D with a stem to the ground point; click a plane to follow it live with full info — each plane is drawn to its aircraft type in its operator colors. Storm tracks: NWS active warnings + storm-motion (projected 15–60 min) and NHC tropical forecast track/cone, refreshed every 2 min; empty means none active. Full-res radar: <a href="https://app.nuxrad.com/kmob" target="_blank" rel="noopener" style="color:#dcb96f">NUXRAD KMOB</a> (sign-in). Traffic lights/stop signs: OpenStreetMap. Flow overlay: corridor status from MDOT incidents (green = no incident reported; amber/red halos = roadwork/closed) — MDOT publishes no live speed feed. Projects: MDOT Southern District release, Oct 19, 2026. Terrain: Mapzen/AWS Terrarium elevation. Map © OpenStreetMap contributors, OpenFreeMap. Not for navigation.</p>
 </div></div>
 <button id="sheetshow" type="button">☰ Map info</button>
 <div id="followcard"><div class="fc-head"><div id="fc-art"></div>
@@ -664,18 +669,11 @@ map.on("load",async()=>{
     every frame from groundspeed/track and eases onto each new
     fix — continuous motion, no jumps, speed never exaggerated. */
  const planeState=new Map(); let planeTickAt=0, trailAt=0;
- function refreshTrails(now){
+ function refreshTrails(now){ /* trails now drawn at altitude on canvas */
   if(now-trailAt<2500)return; trailAt=now;
-  if(!document.getElementById("t-flights").classList.contains("on"))return;
-  const feats=[];
-  for(const st of planeState.values()){
-   if(st.ground||!st.trail||st.trail.length<2)continue;
-   feats.push({type:"Feature",
-    properties:{alt:typeof st.props.alt==="number"?st.props.alt:0},
-    geometry:{type:"LineString",
-     coordinates:[...st.trail,[st.lon,st.lat]]}});}
   const src=map.getSource("plane-trails");
-  if(src)src.setData({type:"FeatureCollection",features:feats});
+  if(src&&!refreshTrails.cleared){refreshTrails.cleared=true;
+   src.setData({type:"FeatureCollection",features:[]});}
  }
  function planeAdvance(st,dt){
   if(st.ground||!(st.gs>0))return;
@@ -685,12 +683,55 @@ map.on("load",async()=>{
   st.tlat+=nm*Math.cos(tr)/60;
   st.tlon+=nm*Math.sin(tr)/(60*Math.cos(st.tlat*Math.PI/180));
  }
+ /* Air traffic ABOVE the 3D map (Luke Dec 14: "go into 3d view and
+    fix the air traffic above"): planes used to sit pinned to their
+    ground coordinate, so in the pitched view they looked parked on
+    the roads. Airborne planes now float above their true position —
+    lift grows with altitude, pitch and zoom (0 in flat 2D and on the
+    ground) — with a stem down to a ground shadow dot, the art
+    foreshortened to the camera tilt, and trails drawn on a canvas at
+    the same altitude instead of draped on the ground. */
+ function planeLift(st,pitch,zoom){
+  if(st.ground||typeof st.props.alt!=="number"||st.props.alt<=0)return 0;
+  const altFrac=Math.sqrt(Math.min(st.props.alt,40000)/40000),
+   pitchF=Math.sin(pitch*Math.PI/180),
+   zoomF=Math.min(1.25,Math.max(.6,.6+(zoom-7)*.09));
+  return Math.round((16+altFrac*96)*pitchF*zoomF);}
+ const airCanvas=document.getElementById("airtrails"),
+  airCtx=airCanvas.getContext("2d");let airDrawAt=0;
+ function drawAirTrails(now,pitch,zoom){
+  if(now-airDrawAt<33)return;airDrawAt=now;
+  const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);
+  if(airCanvas.width!==Math.round(w*dpr)||airCanvas.height!==Math.round(h*dpr)){
+   airCanvas.width=Math.round(w*dpr);airCanvas.height=Math.round(h*dpr);
+   airCanvas.style.width=w+"px";airCanvas.style.height=h+"px";}
+  airCtx.setTransform(dpr,0,0,dpr,0,0);airCtx.clearRect(0,0,w,h);
+  if(!document.getElementById("t-flights").classList.contains("on"))return;
+  const cols=[[30000,"201,168,232"],[20000,"127,168,224"],
+   [10000,"111,195,223"],[0,"127,212,168"]];
+  for(const st of planeState.values()){
+   if(st.ground||!st.trail||st.trail.length<2)continue;
+   const lift=planeLift(st,pitch,zoom),
+    col=(cols.find(c=>(st.props.alt||0)>=c[0])||cols[3])[1],
+    pts=[...st.trail,[st.lon,st.lat]].map(c=>map.project(c));
+   if(pts.every(q=>q.x<-80||q.x>w+80||q.y<-80||q.y>h+80))continue;
+   for(const pass of[0,1]){ /* 0 = faint ground shadow, 1 = at altitude */
+    airCtx.beginPath();
+    pts.forEach((q,i)=>{const y=q.y-(pass?lift:0);
+     i?airCtx.lineTo(q.x,y):airCtx.moveTo(q.x,y);});
+    const g=airCtx.createLinearGradient(pts[0].x,pts[0].y-(pass?lift:0),
+     pts[pts.length-1].x,pts[pts.length-1].y-(pass?lift:0));
+    g.addColorStop(0,"rgba("+col+",0)");
+    g.addColorStop(1,"rgba("+col+","+(pass?.95:.22)+")");
+    airCtx.strokeStyle=g;airCtx.lineCap="round";airCtx.lineJoin="round";
+    airCtx.lineWidth=pass?2.6:4;airCtx.stroke();}}}
  function planeTick(now){
   requestAnimationFrame(planeTick);
   if(document.hidden)return;
   const dt=Math.min((now-(planeTickAt||now))/1000,.1); planeTickAt=now;
   if(!planeState.size||dt<=0)return;
-  const bearing=map.getBearing();
+  const bearing=map.getBearing(),pitch=map.getPitch(),zoom=map.getZoom(),
+   squash=(1-.42*Math.sin(pitch*Math.PI/180)).toFixed(3);
   for(const st of planeState.values()){
    planeAdvance(st,dt);
    const eLat=(st.tlat-st.lat)*60,
@@ -703,9 +744,16 @@ map.on("load",async()=>{
     st.lat+=eLat/err*step/60;
     st.lon+=eLon/err*step/(60*Math.cos(st.lat*Math.PI/180));}
    if(st.mk){st.mk.setLngLat([st.lon,st.lat]);
+    const el=st.mk.getElement(),lift=planeLift(st,pitch,zoom);
+    if(lift!==st.lift){st.lift=lift;
+     el.style.setProperty("--lift",lift+"px");
+     el.classList.toggle("grounded",!lift);
+     el.style.zIndex=String(10+Math.round(lift));}
     const rot=st.track-bearing;
-    if(Math.abs(rot-(st.rot??999))>.5){st.rot=rot;
-     st.mk.getElement().firstChild.style.transform="rotate("+rot+"deg)";}}
+    if(Math.abs(rot-(st.rot??999))>.5||squash!==st.squash){
+     st.rot=rot;st.squash=squash;
+     el.querySelector(".planeart").style.transform=
+      "scaleY("+squash+") rotate("+rot+"deg)";}}
    if(!st.ground&&st.gs>20&&now-(st.trailPtAt||0)>3000){
     st.trailPtAt=now; st.trail=st.trail||[];
     const last=st.trail[st.trail.length-1];
@@ -714,7 +762,7 @@ map.on("load",async()=>{
      st.trail.push([st.lon,st.lat]);
      if(st.trail.length>60)st.trail.splice(0,st.trail.length-60);}}
   }
-  refreshTrails(now);
+  refreshTrails(now);drawAirTrails(now,pitch,zoom);
   followStep(now,dt);
  }
  requestAnimationFrame(planeTick);
@@ -755,7 +803,9 @@ map.on("load",async()=>{
      planeState.set(pl.hex,st);
      const el=document.createElement("div");el.className="planemk";
      el.title="Click to follow this plane";
-     el.innerHTML='<div class="planeart"></div><span class="ring"></span><span class="pl"></span>';
+     el.innerHTML='<span class="stem"></span><span class="gdot"></span>'
+      +'<div class="planelift"><div class="planeart"></div>'
+      +'<span class="ring"></span><span class="pl"></span></div>';
      el.onclick=e=>{e.stopPropagation();startFollow(pl.hex);};
      st.mk=new maplibregl.Marker({element:el,anchor:"center",subpixelPositioning:true}).setLngLat([tlon,tlat]).addTo(map);
      if(!document.getElementById("t-flights").classList.contains("on"))el.style.display="none";}
