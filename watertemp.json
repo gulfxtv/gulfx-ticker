@@ -1,9 +1,9 @@
 {
  "scene": "watertemp",
- "updated_local": "2026-12-15 11:48 CST",
+ "updated_local": "2026-12-15 12:18 CST",
  "sound_range_f": [
-  57.2,
-  58.6
+  57.4,
+  59.4
  ],
  "verdict": "dangerously_cold",
  "headline": "Dangerously cold — well under the National Weather Service's 70° cold-water line. This is not swimming water.",
@@ -13,8 +13,8 @@
    "name": "Bay Waveland Yacht Club",
    "place": "Bay St. Louis",
    "zone": "sound",
-   "water_temp_f": 57.2,
-   "obs_local": "2026-12-15 11:42 CST",
+   "water_temp_f": 57.4,
+   "obs_local": "2026-12-15 12:12 CST",
    "source": "NOAA CO-OPS"
   },
   {
@@ -22,9 +22,19 @@
    "name": "Pascagoula NOAA Lab",
    "place": "Pascagoula",
    "zone": "sound",
-   "water_temp_f": 58.6,
-   "obs_local": "2026-12-15 11:42 CST",
+   "water_temp_f": 59.4,
+   "obs_local": "2026-12-15 12:12 CST",
    "source": "NOAA CO-OPS"
+  },
+  {
+   "id": "42416",
+   "name": "Biloxi Spotter (MS State Spotter 33439C)",
+   "place": "Mississippi Sound off Biloxi",
+   "zone": "sound",
+   "water_temp_f": 59.4,
+   "air_temp_f": null,
+   "obs_local": "2026-12-15 10:05 CST",
+   "source": "NOAA NDBC"
   },
   {
    "id": "42012",
@@ -32,13 +42,12 @@
    "place": "44 NM SE of Mobile, AL — offshore Gulf",
    "zone": "offshore",
    "water_temp_f": 67.5,
-   "air_temp_f": 45.5,
-   "obs_local": "2026-12-15 11:20 CST",
+   "air_temp_f": 45.1,
+   "obs_local": "2026-12-15 11:50 CST",
    "source": "NOAA NDBC"
   }
  ],
  "missing_this_run": [
-  "42416: no fresh water temp",
   "42417: no fresh water temp"
  ],
  "cold_water_source": "National Weather Service: cold water is 70F or lower (https://www.weather.gov/gyx/HazardOfColdWaterActivities)",
