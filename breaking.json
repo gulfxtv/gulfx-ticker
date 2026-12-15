@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T19:46:47.647342+00:00",
+ "updated": "2026-12-15T20:16:46.460396+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,17 +10,17 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 15 in 6h window"
+   "note": "20 items in feed, 16 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 9 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,23 +30,83 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 30 in 6h window"
+   "note": "30 items in feed, 29 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Dad, 14-year-old son killed after Tesla doors wouldn\u2019t open following fiery crash, lawsuit says",
+   "title": "Border Patrol agent charged in shooting death of Alex Pretti",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T20:16:22+00:00",
+   "summary": "Jesus Ochoa, 44, is charged with second-degree murder in Pretti's killing, which was the second fatal shooting of a U.S. citizen by federal authorities in Minneapolis in less than three weeks.",
+   "url": "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "In Mississippi, democracy needs funders who stay, advocates write",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-15T20:03:39+00:00",
+   "summary": "Advocates: We know that nearly 150 years of exclusion does not end because Scott Colom ran a strong race to win the U.S. Senate election. Funds are needed to build on the momentum.",
+   "url": "https://mississippitoday.org/2026/12/15/mississippi-democracy-funders-scott-colom/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi Gulf Coast Chamber accepting applications for small business grants",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T20:00:25+00:00",
+   "summary": "Small businesses across the Coast have a new opportunity to grow! The Mississippi Gulf Coast Chamber of Commerce is now accepting applications for two small business grant opportunities: city division grants and chamber grants. Joining us with details is Ben Weldon and Kaila Mora",
+   "url": "https://www.wxxv25.com/mississippi-gulf-coast-chamber-accepting-applications-for-small-business-grants/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "The next Congress inherits a looming Social Security crisis. And the clock is ticking",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T20:00:20+00:00",
+   "summary": "By FATIMA HUSSEIN WASHINGTON (AP) \u2014 The next class of congressional lawmakers will inherit one of Washington\u2019s most politically treacherous challenges: finding a way to shore up Social Security before the retirement trust fund is projected to run out of reserves in 2032, potentia",
+   "url": "https://www.wxxv25.com/the-next-congress-inherits-a-looming-social-security-crisis-and-the-clock-is-ticking/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Cold weather shelters open across South Mississippi as temperatures drop",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-15T18:20:08+00:00",
-   "summary": "Tesla is facing a wrongful death lawsuit after a father and son died in a fiery crash in Georgia.",
-   "url": "https://www.wlox.com/2026/12/15/dad-14-year-old-son-killed-after-tesla-doors-wouldnt-open-following-fiery-crash-lawsuit-says/",
-   "breaking": true,
+   "published": "2026-12-15T19:53:13+00:00",
+   "summary": "Temperatures will fall quickly on Tuesday night.",
+   "url": "https://www.wlox.com/2026/12/15/cold-weather-shelters-open-across-south-mississippi-temperatures-drop/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\u2018Our hearts are broken\u2019: Deputy dies after patrol car hits disabled truck involved in crash on interstate",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T19:52:38+00:00",
+   "summary": "A Florida deputy was killed in the line of duty after his patrol vehicle struck a disabled pickup truck on an interstate, authorities said.",
+   "url": "https://www.wlox.com/2026/12/15/our-hearts-are-broken-deputy-dies-after-patrol-car-hits-disabled-truck-involved-crash-interstate/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ole Miss football announces defensive coordinator hire",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T19:49:53+00:00",
+   "summary": "Ole Miss head football coach Pete Golding has announced the hiring of its program's defensive coordinator.",
+   "url": "https://www.wlox.com/2026/12/15/ole-miss-football-announces-defensive-coordinator-hire/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -130,6 +190,16 @@
    "marked": false
   },
   {
+   "title": "Dad, 14-year-old son killed after Tesla doors wouldn\u2019t open following fiery crash, lawsuit says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T18:20:08+00:00",
+   "summary": "Tesla is facing a wrongful death lawsuit after a father and son died in a fiery crash in Georgia.",
+   "url": "https://www.wlox.com/2026/12/15/dad-14-year-old-son-killed-after-tesla-doors-wouldnt-open-following-fiery-crash-lawsuit-says/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Staying safe as freezing temperatures hit South Mississippi",
    "source": "WXXV",
    "scope": "local",
@@ -176,16 +246,6 @@
    "published": "2026-12-15T17:30:26+00:00",
    "summary": "WLOX partnered with the U.S. Marine Corps Reserve and community sponsors for the annual effort.",
    "url": "https://www.wlox.com/2026/12/15/toys-tots-drive-delivers-big-community-turnout/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Cold weather shelters open across South Mississippi as temperatures drop",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T17:14:22+00:00",
-   "summary": "Temperatures will fall quickly on Tuesday night.",
-   "url": "https://www.wlox.com/2026/12/15/cold-weather-shelters-open-across-south-mississippi-temperatures-drop/",
    "breaking": false,
    "marked": false
   },
@@ -330,12 +390,32 @@
    "marked": false
   },
   {
-   "title": "Ocean Springs couple turns crafting hobby into retail store",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T14:12:31+00:00",
-   "summary": "The Mosaic Turtle is located at 3709 Beachview Drive in Ocean Springs.",
-   "url": "https://www.wlox.com/2026/12/15/ocean-springs-couple-turns-crafting-hobby-into-retail-store/",
+   "title": "Trump set to hold press conference following G20",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T20:11:36+00:00",
+   "summary": "President Trump is set to hold a press conference at the conclusion of the G20 summit of world leaders in Miami.",
+   "url": "https://www.cbsnews.com/live-updates/trump-g20-press-conference-miami/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Kushner, Witkoff decline to say if Russia illegally invaded Ukraine",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T19:54:44+00:00",
+   "summary": "\"I think that we'll let the politicians make the political statements,\" Jared Kushner said Tuesday.",
+   "url": "https://www.cbsnews.com/news/kushner-witkoff-russia-ukraine-illegal-invasion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Pet raccoon kills baby at Florida daycare; 2 charged, including deputy",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T19:44:38+00:00",
+   "summary": "Cynthia and Robert Roe are both facing multiple charges, including aggravated manslaughter of a child and child neglect.",
+   "url": "https://www.cbsnews.com/news/raccoon-kills-baby-girl-home-daycare-florida-deputy-wife-charged/",
    "breaking": false,
    "marked": false
   },
@@ -356,86 +436,6 @@
    "published": "2026-12-15T19:26:01+00:00",
    "summary": "Rep. Mike Johnson delivered his final address as House speaker on Tuesday, capping his time leading the chamber through what he called \"more than three of the most consequential years of our nation's history.\"",
    "url": "https://www.cbsnews.com/news/mike-johnson-no-regrets-final-speech-house-speaker/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T19:10:20+00:00",
-   "summary": "FBI agent George Piro spent six months in Iraq with Saddam. His memoir paints a portrait of a complicated man who wrote poetry and was afraid of flying \u2014 and also committed crimes against humanity.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Banned Nvidia chips now powering some Chinese defense projects",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T19:07:24+00:00",
-   "summary": "A new report shared with CBS News shows Nvidia chips that were supposed to be banned for sale to China are now powering several of its national defense projects.",
-   "url": "https://www.cbsnews.com/news/nvidia-ai-chips-china-military/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "New York's Hochul announces $350 million in subway safety funds amid Jacky Liang's death",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T18:57:18+00:00",
-   "summary": "New York Gov. Kathy Hochul on Tuesday announced $350 million in subway safety funding in the wake of the deadly beating of 42-year-old Brooklyn chef Jacky Liang. CBS News' Anna Schecter has the latest.",
-   "url": "https://www.cbsnews.com/video/new-yorks-hochul-announces-massive-subway-safety-fund-amid-jacky-liangs-death/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Key takeaways from Mike Johnson's final speech as House speaker",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T18:57:02+00:00",
-   "summary": "Mike Johnson delivered his final remarks as House speaker Tuesday. CBS News' Taurean Small has the latest.",
-   "url": "https://www.cbsnews.com/video/key-takeaways-from-mike-johnsons-final-speech-as-house-speaker/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Kushner, Witkoff decline to say if Russia illegally invaded Ukraine",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T18:55:18+00:00",
-   "summary": "\"I think that we'll let the politicians make the political statements,\" Jared Kushner said Tuesday.",
-   "url": "https://www.cbsnews.com/news/kushner-witkoff-russia-ukraine-illegal-invasion/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump's U.S.-Cuba talks collapsed over \"extortion\" demands, USA Today reports",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T18:53:15+00:00",
-   "summary": "President Trump's negotiations with Cuba collapsed in May over \"extortion\" demands, according to a new investigation from USA Today. USA Today senior international correspondent Kim Hjelmgaard joins CBS News to discuss.",
-   "url": "https://www.cbsnews.com/video/trumps-us-cuba-talks-collapsed-over-extortion-demands-usa-today-reports/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Banned Nvidia chips now powering several Chinese defense projects",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T18:44:05+00:00",
-   "summary": "Nvidia chips that were banned for sale to China are powering several of its defense projects, records show. CBS News investigative reporter Josh Boswell has more.",
-   "url": "https://www.cbsnews.com/video/banned-nvidia-chips-now-powering-some-chinese-defense-projects/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Could Cuba see a Christmas coup? Journalist explains what could come next.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T18:21:43+00:00",
-   "summary": "A new report from The Atlantic explores the possibility that the U.S. military could act in Cuba before 2026 ends. Vivian Salama, a staff writer for The Atlantic, comments on her team\u2019s reporting.",
-   "url": "https://www.cbsnews.com/video/could-cuba-see-a-christmas-coup-journalist-explains-what-could-come-next/",
    "breaking": false,
    "marked": false
   }
