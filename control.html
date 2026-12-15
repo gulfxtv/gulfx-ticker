@@ -19,34 +19,34 @@ border-bottom:2px solid var(--edge);flex-wrap:wrap}
 .logo{font-weight:900;letter-spacing:1px;font-size:19px}.logo span{color:var(--gold)}
 #clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px}
 #conn{margin-left:auto;font-size:13px;color:var(--dim)}
-main{display:grid;grid-template-columns:1fr 360px;gap:14px;padding:14px;max-width:1500px;margin:auto}
+main{display:grid;grid-template-columns:1fr 340px;gap:12px;padding:12px;max-width:1500px;margin:auto}
 @media(max-width:900px){main{grid-template-columns:1fr}}
-.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px;margin-bottom:14px}
-.mons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mon{border-radius:10px;padding:16px;min-height:104px;border:3px solid var(--edge);background:#070b12}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px;margin-bottom:12px}
+.mons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mon{border-radius:10px;padding:10px 14px;min-height:66px;border:3px solid var(--edge);background:#070b12}
 .mon.pgm{border-color:var(--red)}.mon.pvw{border-color:var(--green)}
 .mon .tag{font-weight:900;letter-spacing:2px;font-size:13px}
 .mon.pgm .tag{color:var(--red)}.mon.pvw .tag{color:var(--green)}
-.mon .name{font-size:clamp(22px,3.4vw,36px);font-weight:900;line-height:1.1;margin-top:8px;word-break:break-word}
+.mon .name{font-size:clamp(19px,2.6vw,27px);font-weight:900;line-height:1.1;margin-top:3px;word-break:break-word}
 .mon .sub{color:var(--dim);font-size:13px;margin-top:4px}
-.bus{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:stretch}
-.bus .blabel{width:86px;flex:0 0 86px;font-weight:900;letter-spacing:1px;display:flex;align-items:center}
+.bus{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:stretch}
+.bus .blabel{width:74px;flex:0 0 74px;font-weight:900;letter-spacing:1px;font-size:12px;display:flex;align-items:center}
 .bus.pgm .blabel{color:var(--red)}.bus.pvw .blabel{color:var(--green)}
-.key{flex:1 1 104px;min-height:56px;font-weight:800;text-transform:uppercase;font-size:13px;
+.key{flex:1 1 82px;min-height:44px;font-weight:800;text-transform:uppercase;font-size:12px;padding:6px 4px;
 background:linear-gradient(#22334c,#16233a);border-bottom:4px solid #060a11}
 .key.on-pgm{background:var(--red);color:#fff;border-color:#ff7a7a}
 .key.on-pvw{background:var(--green);color:#fff;border-color:#7be2a0}
 #transbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#takebtn{background:var(--red);color:#fff;font-size:24px;font-weight:900;letter-spacing:2px;
-padding:16px 44px;border-radius:12px;border:2px solid #ff7a7a;flex:1;min-width:180px}
-#cutbtn{font-size:18px;font-weight:900;padding:16px 26px}
+#takebtn{background:var(--red);color:#fff;font-size:22px;font-weight:900;letter-spacing:2px;
+padding:13px 36px;border-radius:12px;border:2px solid #ff7a7a;flex:1;min-width:150px}
+#cutbtn{font-size:16px;font-weight:900;padding:13px 20px}
 #transbar select{width:auto}
-#status{background:#070b12;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;
-font-size:14px;min-height:44px;white-space:pre-wrap}
+#status{background:#070b12;border:1px solid var(--edge);border-radius:8px;padding:7px 12px;
+font-size:13px;min-height:34px;white-space:pre-wrap;color:var(--dim)}
 #landing{display:none;background:#3a2c05;border:1px solid var(--gold);color:#ffe9a8;
 border-radius:8px;padding:10px 12px;margin-top:8px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.grid button{text-align:left;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+.grid button{text-align:left;font-weight:700;padding:8px 10px;min-height:40px;font-size:14px}
 .grid button.sel{outline:3px solid var(--green)}
 .grid button.live{outline:3px solid var(--red)}
 .group{grid-column:1/-1;color:var(--gold);font-weight:900;letter-spacing:2px;
@@ -94,8 +94,8 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 .vidrow>button:first-child{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .vidrow .vthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1424;pointer-events:none}
 .vidrow .vlabel{padding:9px 11px}
-.vidrow .qadd{align-self:stretch;flex:0 0 68px;padding:6px 4px;font-size:13px}
-.vidrow .vdel{align-self:stretch;flex:0 0 46px;padding:6px 2px;font-size:17px;color:var(--red)}
+.vidrow .qadd{align-self:stretch;flex:0 0 56px;padding:6px 2px;font-size:12px}
+.vidrow .vdel{align-self:stretch;flex:0 0 40px;padding:6px 2px;font-size:16px;color:var(--red)}
 #vidrestore{color:var(--gold);font-weight:900}
 /* videos tab: search + collapsible groups (Luke, Dec 14 6:38 PM) */
 #vidtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
@@ -111,9 +111,10 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 .vidgroup[open] summary::before{content:"▾"}
 .vidgroup summary .vcat{color:var(--dim);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
 .vidgroup summary .vcount{margin-left:auto;color:var(--gold);font-size:13px;white-space:nowrap}
-.vidgroup .vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:0 12px 12px}
+.vidgroup .vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:7px;padding:0 10px 10px}
 #vidempty{display:none;color:var(--dim);padding:18px;text-align:center}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px;padding-bottom:4px;scrollbar-width:thin}
+.tabs button{white-space:nowrap;min-height:40px;padding:8px 13px;font-size:14px}
 .tabs button.on{background:var(--gold);color:#111;font-weight:900}
 .tabpage{display:none}.tabpage.on{display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
@@ -124,12 +125,12 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 .spon button{min-height:56px;font-weight:800}
 #slateprev{border-radius:10px;padding:20px;text-align:center;color:#fff;margin-top:12px;
 background:radial-gradient(120% 90% at 50% 0%,#12325e,#071426)}
-#actions{position:sticky;top:14px}
-#side-take{background:var(--red);color:#fff;font-size:26px;font-weight:900;letter-spacing:2px;
-width:100%;padding:18px;border-radius:12px;border:2px solid #ff7a7a}
-#actions .row{margin-top:8px}
-#actions .row button{font-weight:900;min-height:52px}
-#cb-mute-btn{width:100%;margin-top:8px;font-size:17px;font-weight:900;padding:14px;border-radius:12px}
+aside .panel{position:sticky;top:12px}
+details.scenewrap summary{cursor:pointer;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);font-weight:900;list-style:none;display:flex;align-items:center;gap:8px}
+details.scenewrap summary::-webkit-details-marker{display:none}
+details.scenewrap summary::before{content:"▸";color:var(--gold);font-size:17px}
+details.scenewrap[open] summary::before{content:"▾"}
+details.scenewrap .grid{margin-top:10px}
 /* digital audio board — real console faders (Luke, Dec 14 2026) */
 #board{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #33465f;
 border-radius:14px;overflow:hidden;background:
@@ -209,8 +210,7 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
    <div class="name" id="pgmname">Rotation</div><div class="sub" id="pgmsub">On air now</div></div>
   <div class="mon pvw"><div class="tag">● PREVIEW</div>
    <div class="name" id="pvwname">— select —</div><div class="sub">TAKE sends preview to air</div></div>
- </div></div>
- <div class="panel">
+ </div>
   <div class="bus pgm"><div class="blabel">PROGRAM</div><div id="pgmbus" style="display:contents"></div></div>
   <div class="bus pvw"><div class="blabel">PREVIEW</div><div id="pvwbus" style="display:contents"></div></div>
   <div id="transbar">
@@ -225,20 +225,18 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
   <div id="landing"></div>
   <div id="status" style="margin-top:10px">Ready.</div>
  </div>
- <div class="panel"><h2>Scenes — tap to preview, double-tap to air</h2>
-  <div class="grid" id="scenelist"></div></div>
+ <div class="panel"><details class="scenewrap"><summary>Scenes — tap to preview, double-tap to air</summary>
+  <div class="grid" id="scenelist"></div></details></div>
  <div class="panel">
   <div class="tabs" id="tabbar"></div>
-  <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, drag into the rundown cue, or + Queue</h2>
+  <div class="tabpage" id="tab-videos"><h2>Videos</h2>
    <div id="vidtools"><input id="vidsearch" type="search" placeholder="🔎 Search videos… (try: ida, mardi, nasa, snow)">
    <span id="vidcount"></span>
    <button id="vidcollapse" type="button">Collapse all</button><button id="vidrestore" type="button" style="display:none"></button></div>
    <div id="vidchips"></div>
    <div id="videos"></div><div id="vidempty">No videos match — clear the search.</div>
    <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
-  <div class="tabpage" id="tab-cameras"><h2>Traffic Cameras — queue onto the channel</h2>
-   <p class="note">Queued cameras play after the current item, in cue order with videos.
-   Drag a camera into the rundown cue, or tap + Queue. Gold cue items drag to reorder.</p>
+  <div class="tabpage" id="tab-cameras"><h2>Traffic Cameras</h2>
    <div class="camquick">
     <button onclick="prQueueCamScene('Traffic Camera','scene-traffic',20)">📷 + Queue Traffic Camera</button>
     <button onclick="prQueueCamScene('Coast Cams Wall','scene-cams',25)">📷 + Queue Coast Cams Wall</button>
@@ -360,13 +358,7 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
    <button onclick="resetAll()">Reset overlays + resume rotation</button></div>
  </div>
 </div>
-<aside><div class="panel" id="actions"><h2>Actions</h2>
- <button id="side-take" onclick="take()">TAKE</button>
- <div class="row"><button onclick="take('cut')">CUT</button>
- <button id="holdbtn2" onclick="toggleHold()">❚❚ Hold</button></div>
- <div class="row"><button onclick="resumeRotation()">▶ Resume</button></div>
- <button id="cb-mute-btn" onclick="window.__relayControl&&window.__relayControl.toggleMute()">MUTE PROGRAM</button>
- <span id="cb-mute-deck-note" style="color:var(--red);font-weight:800"></span></div>
+<aside>
  <div class="panel"><h2>Program Rundown — Live</h2>
  <div id="pr-now"><div class="tag">● NOW PLAYING</div>
   <div id="pr-nowname">Waiting for channel…</div>
@@ -376,15 +368,7 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
  <ol id="pr-list"></ol>
  <div class="row"><button onclick="prQueuePreview()">+ Queue preview video</button>
  <button onclick="prQueueClear()">Clear queue</button></div>
- <p class="note" id="pr-note">Live from the channel. Times CT, estimated.
- Gold = queued video/camera (plays after current item). Drag videos or cameras here,
- drag gold items to reorder (or use ▲▼).</p></div>
- <div class="panel"><h2>Quick</h2>
-  <div class="grid" style="grid-template-columns:1fr 1fr">
-   <button onclick="quickScene('scene-intro','Intro')">Intro</button>
-   <button onclick="quickScene('scene-radar','Radar')">Radar</button>
-   <button onclick="quickScene('scene-sponsor','Sponsors')">Sponsors</button>
-   <button onclick="resumeRotation()">Rotation</button></div></div>
+ <p class="note" id="pr-note">Gold = queued. Drag rows to reorder.</p></div>
 </aside>
 </main>
 <script>
