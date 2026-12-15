@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T14:18:08.055296+00:00",
+ "updated": "2026-12-15T14:46:23.053797+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 10 in 6h window"
+   "note": "10 items in feed, 9 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 20 in 6h window"
+   "note": "30 items in feed, 23 in 6h window"
   }
  },
  "items": [
@@ -113,9 +113,59 @@
    "title": "Senators press airlines over refunds for canceled flights",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-15T14:11:18+00:00",
-   "summary": "Some senators are pressing airlines for information amid rising flight disruptions and customer complaints that they don't always receive prompt refunds.",
+   "published": "2026-12-15T14:45:31+00:00",
+   "summary": "Lawmakers push airlines for information amid rising flight disruptions and traveler complaints about not receiving prompt refunds.",
    "url": "https://www.cbsnews.com/news/airlines-automatic-flight-refunds-warren/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Banned Nvidia chips now powering some Chinese defense projects",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:43:32+00:00",
+   "summary": "A new report shared with CBS News shows Nvidia chips that were supposed to be banned for sale to China are now powering several of its national defense projects.",
+   "url": "https://www.cbsnews.com/news/nvidia-ai-chips-china-military/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Lawmakers race to finish defense, college sports, surveillance bills",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:39:16+00:00",
+   "summary": "Several key pieces of legislation remain in flux this week as Congress hurtles toward the end of the year, with only days left to approve long-sought bills.",
+   "url": "https://www.cbsnews.com/news/congress-legislation-ndaa-fisa-college-sports/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "3 injured after 2 planes collide at John F. Kennedy airport",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:20:29+00:00",
+   "summary": "Three injuries were reported after two plane tails made contact with each other on a taxiway at John F. Kennedy Airport, police said.",
+   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Russia's hybrid warfare attacks could intensify, British military head warns",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:13:05+00:00",
+   "summary": "Britain's top military official warned that Russia could intensify hybrid warfare attacks against Europe. Former Defense Counterintelligence and Security Agency Director David Cattler reacts.",
+   "url": "https://www.cbsnews.com/video/russias-hybrid-warfare-attacks-could-intensify-british-military-head-warns/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Chipotle faces backlash over use of nonstick equipment",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T14:12:00+00:00",
+   "summary": "Chipotle announced it is removing nonstick equipment from its kitchens after facing online backlash for how it changed the way the food tasted. Kelly O'Grady reports.",
+   "url": "https://www.cbsnews.com/video/chipotle-faces-backlash-over-use-of-nonstick-equipment/",
    "breaking": false,
    "marked": false
   },
@@ -163,7 +213,7 @@
    "title": "Why a judge tossed another attempt to charge James Comey",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-15T13:59:56+00:00",
+   "published": "2026-12-15T13:59:00+00:00",
    "summary": "A federal judge dismissed another attempt by the Department of Justice to indict former FBI Director James Comey. CBS News legal reporter Katrina Kaufman explains.",
    "url": "https://www.cbsnews.com/video/why-a-judge-tossed-charges-against-james-comey/",
    "breaking": false,
@@ -180,20 +230,10 @@
    "marked": false
   },
   {
-   "title": "3 injured after 2 aircraft collide at John F. Kennedy airport",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:57:09+00:00",
-   "summary": "Port Authority Police Department said three injuries were reported after two aircraft tails made contact with each other on a taxiway at John F. Kennedy Airport.",
-   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "European leaders slam Putin at G20 summit over Russia-Ukraine war",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-15T13:56:25+00:00",
+   "published": "2026-12-15T13:56:00+00:00",
    "summary": "European leaders criticized Russian President Vladimir Putin and the war in Ukraine at the G20 summit in Miami, Florida. CBS News' Olivia Gazis and Aidan Stretch report.",
    "url": "https://www.cbsnews.com/video/european-leaders-putin-at-g20-summit/",
    "breaking": false,
@@ -320,16 +360,6 @@
    "marked": false
   },
   {
-   "title": "Banned Nvidia chips now powering some Chinese defense projects",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T11:14:05+00:00",
-   "summary": "A new report shared with CBS News shows Nvidia chips that were supposed to be banned for sale to China are now powering several of its national defense projects.",
-   "url": "https://www.cbsnews.com/news/nvidia-ai-chips-china-military/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
    "source": "NPR News",
    "scope": "national",
@@ -396,16 +426,6 @@
    "published": "2026-12-15T09:08:35+00:00",
    "summary": "Trump is set to meet China's Xi in the second day of G20 summit, Judge dismisses case against ex-FBI director Comey, Supreme Court leaves in place laws requiring Ten Commandments in public schools.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6075964/morning-news-brief",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Judge dismisses classified leak case against ex-FBI director James Comey",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T08:38:01+00:00",
-   "summary": "A federal judge on Monday dismissed a criminal case accusing former FBI Director James Comey of authorizing a leak of classified information to a journalist. The Trump administration has made three separate attempts to prosecute Comey.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6079609/judge-dismisses-case-james-comey",
    "breaking": false,
    "marked": false
   }
