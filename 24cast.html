@@ -4979,6 +4979,46 @@ setInterval(pnTry,2000); /* queued jump lands as soon as a lock/warning clears *
    rotation, no overlays forced. ===== */
 let ctlHold=false, ctlHoldSec=0, ctlVidHoldMs=30000, ctlStateAt=0, ctlCmdSeen=0, ctlPending=null, ctlWxAt=0, ctlCueAt=0, ctlCueAudio=null;
 let cbManualUntil=0; /* Luke Dec 14 6:07 PM: a manual TAKE/skip/slate beats the Congress/gov auto-lock for 15 min — buttons must work */
+/* ===== DELETE VIDEO (Luke, Dec 14 7:01 PM) =====
+   Control-room 🗑 (with confirm) removes a video from rotation AND
+   the cue. Persisted channel-side (localStorage) so it survives OBS
+   refresh; file itself stays on the server. Restore from control
+   sends deleted:false. */
+window.__cbDeletedVideos=(function(){ try{
+  const a=JSON.parse(localStorage.getItem('cc24_deleted_videos')||'[]');
+  return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string'):[]);
+}catch(e){ return new Set(); } })();
+function cbVidDeleted(p){ return window.__cbDeletedVideos.has(String(p||'')); }
+function cbSaveDeleted(){ try{ localStorage.setItem('cc24_deleted_videos',
+  JSON.stringify([...window.__cbDeletedVideos])); }catch(e){} }
+window.__cbDeleteVideo=function(cmd){
+  const v=String((cmd&&cmd.video)||'');
+  if(!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(v)||v.indexOf('..')>=0) return false;
+  if(cmd.deleted===false){ window.__cbDeletedVideos.delete(v); cbSaveDeleted(); return true; }
+  window.__cbDeletedVideos.add(v); cbSaveDeleted();
+  /* purge from the cue */
+  if(Array.isArray(window.__cbVideoQueue))
+    window.__cbVideoQueue=window.__cbVideoQueue.filter(it=>it.path!==v);
+  /* if it's on air right now, cut away */
+  try{
+    const cv=$('ctlvid');
+    if(cv&&$('scene-ctlvideo').classList.contains('on')&&
+       (cv.getAttribute('src')||'').split('?')[0]===v){
+      cv.pause(); window.__cbQueueNow=null; holdUntil=0; }
+    document.querySelectorAll('video.pdvid').forEach(pv=>{
+      const sc=pv.closest('.scene');
+      if(sc&&sc.classList.contains('on')&&(pv.getAttribute('src')||'')===v){
+        if(isFinite(pv.duration)&&pv.duration>0){ try{ pv.currentTime=Math.max(0,pv.duration-0.05); }catch(e){} }
+        else holdUntil=Math.min(holdUntil,Date.now()+900);
+      }});
+    const daily={'coast-beacon-intro-v17-web.mp4':'scene-intro',
+      'coastcheck-morning.mp4':'scene-ccmorning','coastcheck-evening.mp4':'scene-ccevening',
+      'coastnotes.mp4':'scene-coastnotes'};
+    if(daily[v]&&$(daily[v])&&$(daily[v]).classList.contains('on')) holdUntil=0;
+  }catch(e){}
+  return true;
+};
+
 try{ ctlCmdSeen=parseInt(localStorage.getItem('cc24_ctl_cmd')||'0',10)||0;
   /* Dec 13: a future-dated seen id (clock skew / other device) would
      dedupe every later TAKE forever — heal it at boot */
@@ -5072,6 +5112,7 @@ setInterval(()=>{ const c=$('ctl-clock');
 },1000);
 function ctlPlayVideo(cmd){
   const v=$('ctlvid'); if(!v||!cmd.video) return;
+  if(cbVidDeleted(cmd.video)) return; /* deleted videos never air (Luke, Dec 14) */
   v.loop=!!cmd.loop;
   /* Luke Dec 14 4:50 AM mute rule: a control-cued video airs silent
      unless it is a sponsor spot / Coast Check / intro / promo (VO
@@ -5311,7 +5352,7 @@ async function ctlPoll(){
        malformed command must not poison dedupe for every later TAKE */
     if(!Number.isInteger(id)||id>Date.now()+60000) return;
     if(!at||at*1000>Date.now()+60000) return;
-    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueRemove','queueClear','queueMove'].indexOf(cmd.type)<0) return;
+    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueRemove','queueClear','queueMove','deleteVideo'].indexOf(cmd.type)<0) return;
     if(cmd.type==='cut'&&scenes.indexOf(cmd.scene)<0&&CC_SCENES.indexOf(cmd.scene)<0) return;
     if(cmd.type==='video'&&!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(String(cmd.video||''))) return;
     ctlCmdSeen=id;
@@ -5328,6 +5369,7 @@ async function ctlPoll(){
     if(cmd.type==='queueRemove'){ try{ window.__cbQueueRemove&&window.__cbQueueRemove(cmd.qid); }catch(e){} return; }
     if(cmd.type==='queueClear'){ try{ window.__cbQueueClear&&window.__cbQueueClear(); }catch(e){} return; }
     if(cmd.type==='queueMove'){ try{ window.__cbQueueMove&&window.__cbQueueMove(cmd.qid,cmd.index); }catch(e){} return; }
+    if(cmd.type==='deleteVideo'){ try{ window.__cbDeleteVideo&&window.__cbDeleteVideo(cmd); }catch(e){} return; }
     if(cmd.type==='cut'||cmd.type==='video'){ ctlPending=cmd; ctlTry(); }
   }catch(e){}
 }
@@ -5612,7 +5654,7 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-foodtrucks':()=>foodtrucksOk, 'scene-nightlife':()=>nightlifeOk, 'scene-airuv':()=>airuvOk,
   'scene-roadclosures':()=>roadclosuresOk, 'scene-port':()=>portOk, 'scene-economy':()=>econOk, 'scene-thennow':()=>thennowOk,
   'scene-tides':()=>tidesOk, 'scene-sun':()=>sunOk, 'scene-pollen':()=>pollenOk, 'scene-pestwatch':()=>pestOk, 'scene-spcoutlook':()=>spcOk, 'scene-lightning':()=>lightningOk,
-  'scene-nasa':()=>pdOk.nasa, 'scene-noaa':()=>pdOk.noaa, 'scene-coast':()=>pdOk.coast, 'scene-cruisin':()=>pdOk.cruisin, 'scene-newyear':()=>pdOk.newyear, 'scene-tunnels':()=>pdOk.tunnels, 'scene-july4':()=>pdOk.july4, 'scene-mardigras26':()=>pdOk.mardigras26, 'scene-mg25':()=>pdOk.mg25, 'scene-snowjan25':()=>pdOk.snowjan25, 'scene-adventures':()=>pdOk.adventures, 'scene-ida':()=>pdOk.ida, 'scene-congress':()=>congressOk(),
+  'scene-nasa':()=>pdOk.nasa&&PD_CLIPS.nasa.some(c=>!cbVidDeleted(c.f)), 'scene-noaa':()=>pdOk.noaa&&PD_CLIPS.noaa.some(c=>!cbVidDeleted(c.f)), 'scene-coast':()=>pdOk.coast&&PD_CLIPS.coast.some(c=>!cbVidDeleted(c.f)), 'scene-cruisin':()=>pdOk.cruisin&&PD_CLIPS.cruisin.some(c=>!cbVidDeleted(c.f)), 'scene-newyear':()=>pdOk.newyear&&PD_CLIPS.newyear.some(c=>!cbVidDeleted(c.f)), 'scene-tunnels':()=>pdOk.tunnels&&PD_CLIPS.tunnels.some(c=>!cbVidDeleted(c.f)), 'scene-july4':()=>pdOk.july4&&PD_CLIPS.july4.some(c=>!cbVidDeleted(c.f)), 'scene-mardigras26':()=>pdOk.mardigras26&&PD_CLIPS.mardigras26.some(c=>!cbVidDeleted(c.f)), 'scene-mg25':()=>pdOk.mg25&&PD_CLIPS.mg25.some(c=>!cbVidDeleted(c.f)), 'scene-snowjan25':()=>pdOk.snowjan25&&PD_CLIPS.snowjan25.some(c=>!cbVidDeleted(c.f)), 'scene-adventures':()=>pdOk.adventures&&PD_CLIPS.adventures.some(c=>!cbVidDeleted(c.f)), 'scene-ida':()=>pdOk.ida&&PD_CLIPS.ida.some(c=>!cbVidDeleted(c.f)), 'scene-congress':()=>congressOk(),
   'scene-nasatv':()=>lfOk() && Date.now()>ntvDeadUntil && !!(livefeedsData&&livefeedsData.nasa_tv&&livefeedsData.nasa_tv.live&&/^https:\/\//.test(livefeedsData.nasa_tv.stream||'')), /* fixB-nasa-gate */
   'scene-isslive':()=>true, /* Earth From Space film — always airs (Luke Dec 13, ISS embed black) */
   'scene-livegov':()=>lfOk() && !!govLiveFeed(),
@@ -5653,8 +5695,8 @@ const SCENE_GATES={ 'scene-shelter':()=>shelterHasPet, 'scene-almanac':()=>!almS
   'scene-trains':()=>!!(trData&&Array.isArray(trData.trains)&&trData.trains.length),
   'scene-safety':()=>true,
   /* Dec 14 audit: explicit freshness gate for EVERY rotation scene */
-  'scene-intro':()=>true, 'scene-ccmorning':()=>ccFresh('morning'),
-  'scene-ccevening':()=>ccFresh('evening'), 'scene-historybit':()=>dailyFresh('historybit'), 'scene-coastnotes':()=>dailyFresh('coastnotes'), 'scene-breaking':()=>freshBreaking().length>0,
+  'scene-intro':()=>!cbVidDeleted('coast-beacon-intro-v17-web.mp4'), 'scene-ccmorning':()=>ccFresh('morning')&&!cbVidDeleted('coastcheck-morning.mp4'),
+  'scene-ccevening':()=>ccFresh('evening')&&!cbVidDeleted('coastcheck-evening.mp4'), 'scene-historybit':()=>dailyFresh('historybit'), 'scene-coastnotes':()=>dailyFresh('coastnotes')&&!cbVidDeleted('coastnotes.mp4'), 'scene-breaking':()=>freshBreaking().length>0,
   'scene-flightdeck':()=>flightsOk, 'scene-flightwall':()=>flightsOk,
   'scene-evac':()=>{ const t=ccChicagoToday(); return t>='2027-06-01'&&t<='2027-11-30'; },
   'scene-connect':()=>true,
@@ -5819,7 +5861,7 @@ function cbLabel(id){
 }
 function cbPdEstSec(k){
   try{
-    const clips=PD_CLIPS[k]; if(!clips||!clips.length) return 60;
+    const clips=(PD_CLIPS[k]||[]).filter(c=>!cbVidDeleted(c.f)); if(!clips.length) return 60;
     let start=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0;
     start=((start%clips.length)+clips.length)%clips.length;
     let total=0,n=0;
@@ -5885,6 +5927,7 @@ window.__cbProgram=function(){
 window.__cbQueueAdd=function(cmd){
   const v=String((cmd&&cmd.video)||'');
   if(!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(v)||v.indexOf('..')>=0) return false;
+  if(cbVidDeleted(v)) return false; /* deleted: never re-queues */
   if(window.__cbVideoQueue.length>=20) return false;
   const it={qid:String(cmd.qid||cmd.id||Date.now()),
     label:String(cmd.label||v.split('/').pop()).slice(0,80),path:v,
@@ -11449,7 +11492,8 @@ function pdNews(k,c,pass){
 }
 const pdGen={};
 function pdEnter(k){
-  const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v||!clips.length) return;
+  const clips=(PD_CLIPS[k]||[]).filter(c=>!cbVidDeleted(c.f)), v=$(k+'vid');
+  if(!v||!clips.length){ holdUntil=0; return; } /* all deleted: skip scene */
   let start=0; try{ start=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
   start=((start%clips.length)+clips.length)%clips.length;
   /* Luke, Dec 14, 5:04 AM: play 2 or 3 videos back-to-back per pass
@@ -11513,7 +11557,7 @@ function pdEnter(k){
 /* prime both players at page load with the clip their cursor is on, so
    the first visit in the rotation starts on a warm cache, not a cold
    fetch (verified need: cold live loads can take >5s to first frame) */
-(function(){ ['nasa','noaa','coast','cruisin','tunnels','july4','mardigras26','mg25','newyear','adventures','snowjan25','ida'].forEach(k=>{ const clips=PD_CLIPS[k], v=$(k+'vid'); if(!v) return;
+(function(){ ['nasa','noaa','coast','cruisin','tunnels','july4','mardigras26','mg25','newyear','adventures','snowjan25','ida'].forEach(k=>{ const clips=(PD_CLIPS[k]||[]).filter(c=>!cbVidDeleted(c.f)), v=$(k+'vid'); if(!v||!clips.length) return;
   let i=0; try{ i=parseInt(localStorage.getItem('cc24_'+k+'_idx')||'0',10)||0; }catch(e){}
   i=((i%clips.length)+clips.length)%clips.length; v.src=clips[i].f; v.load(); }); })();
 /* =====================================================================
@@ -15071,7 +15115,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261214drag1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261214del1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

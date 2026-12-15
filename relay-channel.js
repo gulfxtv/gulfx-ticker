@@ -86,7 +86,7 @@
     if (el.closest && el.closest('.camcell')) return true;
     return false;
   }
-  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueRemove: 1, queueClear: 1, queueMove: 1 };
+  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueRemove: 1, queueClear: 1, queueMove: 1, deleteVideo: 1 };
   var CAM_ACTIONS = { show: 1, hide: 1, mute: 1, unmute: 1, name: 1, reset: 1 };
   var LT_STYLES = { beacon: 1, viper: 1, gulfx: 1, minimal: 1 };
 
@@ -881,6 +881,11 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         out.dur = Math.max(5, Math.min(600, Number(cmd.dur) || 60));
         if (cmd.index != null && isFinite(Number(cmd.index)))
           out.index = Math.max(0, Math.min(20, Math.floor(Number(cmd.index))));
+      } else if (cmd.type === 'deleteVideo') {
+        var dv = String(cmd.video || '');
+        if (!VIDEO_RE.test(dv) || dv.indexOf('..') >= 0 || dv.length > 200) return null;
+        out.video = dv; out.label = cleanText(cmd.label || '', 80);
+        out.deleted = cmd.deleted !== false;
       } else if (cmd.type === 'queueRemove') {
         out.qid = cleanText(cmd.qid || '', 40);
         if (!out.qid) return null;
@@ -926,6 +931,8 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         var qc = g('__cbQueueClear'); if (qc) qc();
       } else if (cmd.type === 'queueMove') {
         var qm = g('__cbQueueMove'); if (qm) qm(cmd.qid, cmd.index);
+      } else if (cmd.type === 'deleteVideo') {
+        var dvf = g('__cbDeleteVideo'); if (dvf) dvf(cmd);
       } else if (cmd.type === 'cut' || cmd.type === 'video') {
         setG('ctlPending', cmd);
         var t = g('ctlTry'); if (t) t(); /* locks queue inside ctlTry */

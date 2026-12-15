@@ -93,6 +93,8 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 .vidrow .vthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1424;pointer-events:none}
 .vidrow .vlabel{padding:9px 11px}
 .vidrow .qadd{align-self:stretch;flex:0 0 68px;padding:6px 4px;font-size:13px}
+.vidrow .vdel{align-self:stretch;flex:0 0 46px;padding:6px 2px;font-size:17px;color:var(--red)}
+#vidrestore{color:var(--gold);font-weight:900}
 /* videos tab: search + collapsible groups (Luke, Dec 14 6:38 PM) */
 #vidtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 #vidsearch{flex:1;min-width:200px;font-size:16px}
@@ -220,7 +222,7 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
   <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, drag into the rundown cue, or + Queue</h2>
    <div id="vidtools"><input id="vidsearch" type="search" placeholder="🔎 Search videos… (try: ida, mardi, nasa, snow)">
    <span id="vidcount"></span>
-   <button id="vidcollapse" type="button">Collapse all</button></div>
+   <button id="vidcollapse" type="button">Collapse all</button><button id="vidrestore" type="button" style="display:none"></button></div>
    <div id="vidchips"></div>
    <div id="videos"></div><div id="vidempty">No videos match — clear the search.</div>
    <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
@@ -491,10 +493,34 @@ document.querySelectorAll('#vidchips button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#vidchips button').forEach(x=>
   x.classList.toggle('on',x===b));
  renderVideos();});
+/* DELETE VIDEO (Luke, Dec 14 7:01 PM): 🗑 + confirm removes the video
+   from this list, the channel rotation, and the cue. Persisted here
+   and channel-side; Restore brings them all back. */
+let vidDeleted=new Set(); try{ vidDeleted=new Set(JSON.parse(
+  localStorage.getItem('cb_deleted_videos')||'[]')); }catch(e){}
+function vidSaveDeleted(){ try{ localStorage.setItem('cb_deleted_videos',
+  JSON.stringify([...vidDeleted])); }catch(e){}
+  const b=$('vidrestore'); if(b){ b.style.display=vidDeleted.size?'':'none';
+    b.textContent='↩ Restore deleted ('+vidDeleted.size+')'; } }
+function vidDelete(label,path){
+  if(!confirm('Delete "'+label+'"?\n\nIt comes out of the channel rotation and the cue. '+
+    'You can restore deleted videos later from the Videos tab.')) return;
+  vidDeleted.add(path); vidSaveDeleted();
+  if(previewSel&&previewSel.path===path) setPreview(null);
+  sendCmd({type:'deleteVideo',video:path,label:label,deleted:true},'delete video '+label);
+  status('Deleted: '+label+' — out of rotation and cue.');
+  renderVideos(); }
+$('vidrestore').onclick=()=>{
+  if(!vidDeleted.size) return;
+  if(!confirm('Restore all '+vidDeleted.size+' deleted video(s) to the list and rotation?')) return;
+  [...vidDeleted].forEach(p=>sendCmd({type:'deleteVideo',video:p,deleted:false},'restore video'));
+  vidDeleted.clear(); vidSaveDeleted(); status('Deleted videos restored.'); renderVideos(); };
+vidSaveDeleted();
 function renderVideos(){
  const q=($('vidsearch').value||'').trim().toLowerCase();
  const groups=new Map();let shown=0;
  VIDEOS.forEach(v=>{
+  if(vidDeleted.has(v[1]))return;
   if(vidCat!=='All'&&v[3]!==vidCat)return;
   if(q&&!(v[0]+' '+v[2]+' '+v[3]).toLowerCase().includes(q))return;
   if(!groups.has(v[2]))groups.set(v[2],{cat:v[3],items:[]});
@@ -509,10 +535,11 @@ function renderVideos(){
    '"><img class="vthumb" loading="lazy" draggable="false" alt="" src="thumbs/'+
    v[1].split('/').pop().replace('.mp4','.jpg')+'" onerror="this.style.display=\'none\'">'+
    '<span class="vlabel">'+v[0]+'</span></button><button class="qadd" data-l="'+v[0]+'" data-p="'+v[1]+
-   '" title="Queue after current item">+ Queue</button></div>').join('')+
+   '" title="Queue after current item">+ Queue</button><button class="vdel" data-l="'+v[0]+'" data-p="'+v[1]+
+   '" title="Delete video — removes from rotation and cue">🗑</button></div>').join('')+
   '</div></details>').join('');
  $('vidempty').style.display=shown?'none':'block';
- $('vidcount').textContent=shown+' of '+VIDEOS.length+' videos · '+groups.size+' groups';
+ $('vidcount').textContent=shown+' of '+(VIDEOS.length-vidDeleted.size)+' videos · '+groups.size+' groups'+(vidDeleted.size?' · '+vidDeleted.size+' deleted':'');
  document.querySelectorAll('#videos .vidrow>button:first-child').forEach(b=>{
   const sel=()=>({kind:'video',path:b.dataset.p,label:b.dataset.l,key:'video|'+b.dataset.p});
   b.classList.toggle('sel',!!previewSel&&previewSel.key===b.dataset.key);
@@ -520,6 +547,8 @@ function renderVideos(){
   b.ondblclick=()=>{setPreview(sel());take();};});
  document.querySelectorAll('#videos .qadd').forEach(b=>
   b.onclick=()=>prQueueAdd(b.dataset.l,b.dataset.p));
+ document.querySelectorAll('#videos .vdel').forEach(b=>
+  b.onclick=e=>{ e.stopPropagation(); vidDelete(b.dataset.l,b.dataset.p); });
  document.querySelectorAll('#videos .vidrow').forEach(r=>{
   r.addEventListener('dragstart',e=>{prDrag={kind:'add',label:r.dataset.l,path:r.dataset.p};
    r.classList.add('dragging');e.dataTransfer.effectAllowed='copy';
