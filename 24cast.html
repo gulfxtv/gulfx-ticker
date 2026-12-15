@@ -5352,7 +5352,7 @@ async function ctlPoll(){
        malformed command must not poison dedupe for every later TAKE */
     if(!Number.isInteger(id)||id>Date.now()+60000) return;
     if(!at||at*1000>Date.now()+60000) return;
-    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueRemove','queueClear','queueMove','deleteVideo'].indexOf(cmd.type)<0) return;
+    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueCamera','queueRemove','queueClear','queueMove','deleteVideo'].indexOf(cmd.type)<0) return;
     if(cmd.type==='cut'&&scenes.indexOf(cmd.scene)<0&&CC_SCENES.indexOf(cmd.scene)<0) return;
     if(cmd.type==='video'&&!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(String(cmd.video||''))) return;
     ctlCmdSeen=id;
@@ -5365,7 +5365,7 @@ async function ctlPoll(){
     if(cmd.type==='slate'){ slateCommand(cmd); return; }
     if(cmd.type==='camera'){ try{ cbCameraCommand(cmd); }catch(e){} return; }
     if(cmd.type==='skip'){ try{ window.__cbSkip&&window.__cbSkip(); }catch(e){} return; }
-    if(cmd.type==='queueVideo'){ try{ window.__cbQueueAdd&&window.__cbQueueAdd(cmd); }catch(e){} return; }
+    if(cmd.type==='queueVideo'||cmd.type==='queueCamera'){ try{ window.__cbQueueAdd&&window.__cbQueueAdd(cmd); }catch(e){} return; }
     if(cmd.type==='queueRemove'){ try{ window.__cbQueueRemove&&window.__cbQueueRemove(cmd.qid); }catch(e){} return; }
     if(cmd.type==='queueClear'){ try{ window.__cbQueueClear&&window.__cbQueueClear(); }catch(e){} return; }
     if(cmd.type==='queueMove'){ try{ window.__cbQueueMove&&window.__cbQueueMove(cmd.qid,cmd.index); }catch(e){} return; }
@@ -5849,6 +5849,8 @@ const CB_LABELS={'scene-intro':'Intro','scene-ccmorning':'Morning Coast Check',
  'scene-ctlvideo':'Queued Video','scene-slate':'Slate','scene-alert':'Weather Alert',
  'scene-breaking':'Breaking News','scene-sponsor':'Sponsors','scene-sponsorcta':'Advertise',
  'scene-flightdeck':'Flight Deck','scene-flights':'Flights Board','scene-gpt':'GPT Board',
+ 'scene-traffic':'Traffic Camera','scene-cams':'Coast Cams Wall',
+ 'scene-morningcams':'Morning Commute Cams','scene-map':'3D Traffic Map',
  'scene-flapboard':'Coast Board','scene-radar':'Radar','scene-radarloop':'Radar Loop'};
 const CB_PD={'scene-nasa':'nasa','scene-noaa':'noaa','scene-coast':'coast',
  'scene-cruisin':'cruisin','scene-tunnels':'tunnels','scene-july4':'july4',
@@ -5890,6 +5892,8 @@ function cbNowDetail(id){
       if(window.__cbQueueNow) return window.__cbQueueNow.label;
       const v=$('ctlvid'); const src=v?(v.getAttribute('src')||''):''; return src.split('/').pop();
     }
+    if(window.__cbQueueNow&&(id==='scene-traffic'||id==='scene-cams'||
+       id==='scene-morningcams'||id==='scene-map')) return window.__cbQueueNow.label;
     if(id==='scene-flightdeck'&&typeof FD_AIRPORTS!=='undefined')
       return FD_AIRPORTS[((fdIdx%FD_AIRPORTS.length)+FD_AIRPORTS.length)%FD_AIRPORTS.length]||'';
   }catch(e){}
@@ -5905,7 +5909,7 @@ window.__cbProgram=function(){
   const q=[]; let cursor=ends||now;
   window.__cbVideoQueue.slice(0,8).forEach(it=>{
     const sec=it.dur||60;
-    q.push([it.label,cursor,sec,'video',it.qid]); cursor+=sec*1000;
+    q.push([it.label,cursor,sec,it.kind||'video',it.qid]); cursor+=sec*1000;
   });
   let idx=rotIdx, guard=0;
   while(q.length<14&&guard<rotScenes.length*2){
@@ -5924,7 +5928,29 @@ window.__cbProgram=function(){
     q:q.slice(0,14),
     vq:window.__cbVideoQueue.slice(0,20).map(it=>[it.qid,it.label])};
 };
+window.__cbCamPin=null; /* queued individual camera: {host,stream,title,until} */
 window.__cbQueueAdd=function(cmd){
+  if(cmd&&(cmd.type==='queueCamera'||cmd.kind==='camera'||cmd.kind==='camscene')){
+    if(window.__cbVideoQueue.length>=20) return false;
+    const it={qid:String(cmd.qid||cmd.id||Date.now()),
+      label:String(cmd.label||'Traffic Camera').slice(0,80),
+      kind:cmd.kind==='camscene'?'camscene':'camera',
+      dur:Math.max(5,Math.min(600,Number(cmd.dur)||25))};
+    if(it.kind==='camscene'){
+      if(['scene-traffic','scene-cams','scene-morningcams','scene-map'].indexOf(cmd.scene)<0) return false;
+      it.scene=cmd.scene;
+    }else{
+      const host=String(cmd.host||''),stream=String(cmd.stream||'');
+      if(!/^streaminglym\d+\.mdottraffic\.com$/.test(host)) return false;
+      if(!/^[A-Za-z0-9._-]+\.stream$/.test(stream)) return false;
+      it.host=host; it.stream=stream;
+    }
+    if(cmd.index!=null&&isFinite(Number(cmd.index))){
+      const ix=Math.max(0,Math.min(window.__cbVideoQueue.length,Math.floor(Number(cmd.index))));
+      window.__cbVideoQueue.splice(ix,0,it);
+    }else window.__cbVideoQueue.push(it);
+    return true;
+  }
   const v=String((cmd&&cmd.video)||'');
   if(!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(v)||v.indexOf('..')>=0) return false;
   if(cbVidDeleted(v)) return false; /* deleted: never re-queues */
@@ -5957,6 +5983,20 @@ window.__cbPlayQueued=function(){
   if(!window.__cbVideoQueue.length) return false;
   const it=window.__cbVideoQueue.shift();
   window.__cbQueueNow=it;
+  if(it.kind==='camera'){
+    window.__cbCamPin={host:it.host,stream:it.stream,
+      title:String(it.label||'Traffic Camera').split(' · ')[0],
+      until:Date.now()+(it.dur||20)*1000};
+    showScene('scene-traffic');
+    holdUntil=Date.now()+(it.dur||20)*1000;
+    return true;
+  }
+  if(it.kind==='camscene'){
+    window.__cbCamPin=null;
+    showScene(it.scene);
+    holdUntil=Math.max(holdUntil,Date.now()+(it.dur||25)*1000);
+    return true;
+  }
   ctlPlayVideo({video:it.path,loop:false});
   return true;
 };
@@ -5967,7 +6007,7 @@ window.__cbSkip=function(){
   try{ if(govLock) govLeave(); }catch(e){}
   ctlHold=false;
   const v=$('ctlvid'); if(v&&$('scene-ctlvideo').classList.contains('on')) v.pause();
-  window.__cbQueueNow=null;
+  window.__cbQueueNow=null; window.__cbCamPin=null;
   holdUntil=0; /* rotator advances on its next tick (<=1s): queued video first, else rotation */
   return true;
 };
@@ -8517,6 +8557,10 @@ function camTeardown(){ /* fixB-traffic-teardown */
   const v=$('camvideo'); if(v){ v.onplaying=null; try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }
   const sc=$('scene-traffic'); if(sc) sc.dataset.mode='snap';
 }
+function camPinActive(){ const p=window.__cbCamPin;
+  if(p&&Date.now()<p.until) return p;
+  if(p) window.__cbCamPin=null;
+  return null; }
 function camFail(gen){ /* fixB-traffic-fail: HLS failure with a good
   snapshot is NOT a failure on air — stay on the refreshing snapshot
   for the dwell, honestly labeled, instead of offline-slate churn */
@@ -8529,6 +8573,10 @@ function camFail(gen){ /* fixB-traffic-fail: HLS failure with a good
     if(!camDwell) camDwell=setTimeout(()=>{ if(camActive && gen===camGen) showCam(); }, 10000);
     return;
   }
+  if(camPinActive()){ /* queued camera stays put, honestly offline */
+    camStatus('CAMERA OFFLINE — MDOT', false);
+    const sl2=$('camoffslate'); if(sl2) sl2.style.display='flex';
+    return; }
   camFails++;
   { const sl=$('camoffslate'); if(sl) sl.style.display='flex'; }
   if(camFails>=CAMS.length){ camStatus('CAMERAS OFFLINE', false); trafficOk=false; camTeardown(); return; }
@@ -8542,13 +8590,15 @@ function showCam(){ /* fixB-traffic-showcam: snapshot paints first
   camTeardown();
   if(!CAMS.length){ camStatus('NO CAMERAS', false); return; }
   const gen=camGen;
-  const i=camNext % CAMS.length; camNext++;
-  const c=CAMS[i];
-  camCursorSet(camNext);
+  const pin=camPinActive();
+  let i,c;
+  if(pin){ i=CAMS.findIndex(x=>x.host===pin.host&&x.stream===pin.stream);
+    c=i>=0?CAMS[i]:{host:pin.host,stream:pin.stream,title:pin.title}; }
+  else { i=camNext % CAMS.length; camNext++; c=CAMS[i]; camCursorSet(camNext); }
   camSnapOk=false; camLiveStarted=false;
   { const sl=$('camoffslate'); if(sl) sl.style.display='none'; }
   $('camname').textContent=String(c.title||'').replace(/\s+PTZ\b/gi,'').replace(/\bMM\s*(\d+)/gi,'Mile $1');
-  $('camcount').textContent='CAM '+(i+1)+' OF '+CAMS.length;
+  $('camcount').textContent=pin?'QUEUED CAMERA':'CAM '+(i+1)+' OF '+CAMS.length;
   camStatus('SNAPSHOT — MDOT', false);
   const img=$('camsnap'), v=$('camvideo');
   const snapPaint=()=>{
@@ -8565,7 +8615,8 @@ function showCam(){ /* fixB-traffic-showcam: snapshot paints first
   };
   snapPaint();
   camSnapTimer2=setInterval(()=>{ if(camActive && gen===camGen && !camLiveStarted) snapPaint(); }, 2500);
-  camDwell=setTimeout(()=>{ if(camActive && gen===camGen) showCam(); }, 10000);
+  camDwell=setTimeout(()=>{ if(camActive && gen===camGen && !camPinActive()) showCam(); },
+    pin?Math.max(1000,pin.until-Date.now()):10000);
   const url='https://'+c.host+'/rtplive/'+c.stream+'/playlist.m3u8';
   v.onplaying=()=>{ if(camLiveStarted || gen!==camGen) return;
     camLiveStarted=true; camFails=0; trafficOk=true;
@@ -8586,8 +8637,9 @@ function showCam(){ /* fixB-traffic-showcam: snapshot paints first
 }
 function trafficEnter(){ camActive=true; camFails=0;
   /* hop the shared coast cursor so each airing starts on a different
-     stretch of the coast instead of crawling from camera 1 */
-  if(CAMS.length) camNext=(camCursorGet()+17)%CAMS.length;
+     stretch of the coast instead of crawling from camera 1;
+     a queued camera pins the scene to that camera instead */
+  if(CAMS.length&&!camPinActive()) camNext=(camCursorGet()+17)%CAMS.length;
   showCam(); }
 function trafficLeave(){ if(!camActive) return; camActive=false; camTeardown(); }
 /* =====================================================================
@@ -15115,7 +15167,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261214del1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261215camq1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

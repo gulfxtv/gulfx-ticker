@@ -86,7 +86,7 @@
     if (el.closest && el.closest('.camcell')) return true;
     return false;
   }
-  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueRemove: 1, queueClear: 1, queueMove: 1, deleteVideo: 1 };
+  var CMD_TYPES = { cut: 1, video: 1, hold: 1, release: 1, resume: 1, camera: 1, slate: 1, skip: 1, queueVideo: 1, queueCamera: 1, queueRemove: 1, queueClear: 1, queueMove: 1, deleteVideo: 1 };
   var CAM_ACTIONS = { show: 1, hide: 1, mute: 1, unmute: 1, name: 1, reset: 1 };
   var LT_STYLES = { beacon: 1, viper: 1, gulfx: 1, minimal: 1 };
 
@@ -881,6 +881,21 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         out.dur = Math.max(5, Math.min(600, Number(cmd.dur) || 60));
         if (cmd.index != null && isFinite(Number(cmd.index)))
           out.index = Math.max(0, Math.min(20, Math.floor(Number(cmd.index))));
+      } else if (cmd.type === 'queueCamera') {
+        out.label = cleanText(cmd.label || '', 80);
+        out.qid = cleanText(cmd.qid || String(id), 40);
+        out.dur = Math.max(5, Math.min(600, Number(cmd.dur) || 25));
+        if (cmd.index != null && isFinite(Number(cmd.index)))
+          out.index = Math.max(0, Math.min(20, Math.floor(Number(cmd.index))));
+        if (cmd.kind === 'camscene') {
+          if (['scene-traffic','scene-cams','scene-morningcams','scene-map'].indexOf(cmd.scene) < 0) return null;
+          out.kind = 'camscene'; out.scene = cmd.scene;
+        } else {
+          var ch = String(cmd.host || ''), cs = String(cmd.stream || '');
+          if (!/^streaminglym\d+\.mdottraffic\.com$/.test(ch)) return null;
+          if (!/^[A-Za-z0-9._-]+\.stream$/.test(cs)) return null;
+          out.kind = 'camera'; out.host = ch; out.stream = cs;
+        }
       } else if (cmd.type === 'deleteVideo') {
         var dv = String(cmd.video || '');
         if (!VIDEO_RE.test(dv) || dv.indexOf('..') >= 0 || dv.length > 200) return null;
@@ -923,7 +938,7 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
         var f = g('cbCameraCommand'); if (f) f(cmd);
       } else if (cmd.type === 'skip') {
         var sk = g('__cbSkip'); if (sk) sk();
-      } else if (cmd.type === 'queueVideo') {
+      } else if (cmd.type === 'queueVideo' || cmd.type === 'queueCamera') {
         var qa = g('__cbQueueAdd'); if (qa) qa(cmd);
       } else if (cmd.type === 'queueRemove') {
         var qr = g('__cbQueueRemove'); if (qr) qr(cmd.qid);

@@ -182,6 +182,14 @@ background:linear-gradient(#33465f,#1a2637);border-bottom:4px solid #060a11;lett
 box-shadow:0 0 14px rgba(224,58,58,.65)}
 .strip .ms button.on-s{background:var(--gold);color:#111;border-color:#ffe08a;
 box-shadow:0 0 14px rgba(245,185,33,.6)}
+.camqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.camqrow{background:#101c2e;border:1px solid #2b405e;border-radius:10px;overflow:hidden}
+.camqrow img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#060a11}
+.camqrow .cqlab{padding:8px 10px 2px;font-weight:800}
+.camqrow .cqcity{padding:0 10px 8px;color:var(--muted,#9db4cc);font-size:13px}
+.camqrow .qadd{margin:0 10px 10px;width:calc(100% - 20px);background:var(--gold);color:#111;font-weight:900}
+.camquick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.camquick button{background:var(--gold);color:#111;font-weight:900;padding:14px 10px}
 @media(max-width:760px){#board{grid-template-columns:repeat(2,1fr)}
  .strip:nth-child(2){border-right:0}.strip:nth-child(-n+2){border-bottom:1px solid rgba(0,0,0,.65)}
  .faderwrap{height:280px}}
@@ -226,6 +234,19 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
    <div id="vidchips"></div>
    <div id="videos"></div><div id="vidempty">No videos match — clear the search.</div>
    <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
+  <div class="tabpage" id="tab-cameras"><h2>Traffic Cameras — queue onto the channel</h2>
+   <p class="note">Queued cameras play after the current item, in cue order with videos.
+   Drag a camera into the rundown cue, or tap + Queue. Gold cue items drag to reorder.</p>
+   <div class="camquick">
+    <button onclick="prQueueCamScene('Traffic Camera','scene-traffic',20)">📷 + Queue Traffic Camera</button>
+    <button onclick="prQueueCamScene('Coast Cams Wall','scene-cams',25)">📷 + Queue Coast Cams Wall</button>
+    <button onclick="prQueueCamScene('Morning Commute Cams','scene-morningcams',35)">📷 + Queue Morning Cams</button>
+    <button onclick="prQueueCamScene('3D Traffic Map','scene-map',35)">🗺 + Queue 3D Traffic Map</button>
+   </div>
+   <div id="vidtools"><input id="camsearch" type="search" placeholder="🔎 Search cameras… (try: gulfport, I-10, beach)">
+   <span id="camcount2"></span></div>
+   <div id="camlist" class="camqgrid"></div>
+   <div id="camempty" style="display:none">No cameras match — clear the search.</div></div>
   <div class="tabpage" id="tab-slate"><h2>Emergency slate</h2>
    <div class="row"><div><label>Severity</label><select id="slatesev" onchange="slatePreview()">
     <option value="technical">Technical — navy/gold</option><option value="info">Info — navy/blue</option>
@@ -352,9 +373,9 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
  <button id="pr-skip" onclick="prSkip()">⏭ SKIP — NEXT ITEM</button>
  <ol id="pr-list"></ol>
  <div class="row"><button onclick="prQueuePreview()">+ Queue preview video</button>
- <button onclick="prQueueClear()">Clear video queue</button></div>
+ <button onclick="prQueueClear()">Clear queue</button></div>
  <p class="note" id="pr-note">Live from the channel. Times CT, estimated.
- Gold = queued video (plays after current item). Drag videos here from the Videos tab,
+ Gold = queued video/camera (plays after current item). Drag videos or cameras here,
  drag gold items to reorder (or use ▲▼).</p></div>
  <div class="panel"><h2>Quick</h2>
   <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -669,18 +690,18 @@ function prRender(){
  if(!prDrag&&!prPointerDown&&_sig!==prListSig){prListSig=_sig; /* rebuilding every second killed real mouse drags before dragstart */
   let vqN=0;
   $('pr-list').innerHTML=(prData.q||[]).map((it,i)=>{
-   const isV=it[3]==='video',vi=isV?vqN++:-1;
+   const isV=['video','camera','camscene'].includes(it[3]),vi=isV?vqN++:-1;
    return '<li class="'+(i===0?'next ':'')+(isV?'vq':'')+'"'+
    (isV?' draggable="true" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Drag to reorder"':'')+'>'+
    (isV?'<span class="grip">⠿</span>':'')+
    '<span class="t">'+prTime(it[1])+'</span><b>'+(i===0?'NEXT · ':'')+prEsc(it[0])+
-   (isV?' 🎬':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
+   (it[3]==='video'?' 🎬':isV?' 📷':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
    (isV?'<button data-mv="-1" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Move up">▲</button>'+
         '<button data-mv="1" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Move down">▼</button>'+
         '<button data-rm="'+prEsc(it[4])+'" title="Remove">✕</button>':'')+'</li>';}).join('')||
-   '<li><b class="note">Queue empty — drag a video here.</b></li>';
+   '<li><b class="note">Queue empty — drag a video or camera here.</b></li>';
   document.querySelectorAll('#pr-list button[data-rm]').forEach(b=>b.onclick=()=>
-   sendCmd({type:'queueRemove',qid:b.dataset.rm},'remove queued video'));
+   sendCmd({type:'queueRemove',qid:b.dataset.rm},'remove queued item'));
   document.querySelectorAll('#pr-list button[data-mv]').forEach(b=>b.onclick=()=>
    prQueueMove(b.dataset.qid,(+b.dataset.vi)+(+b.dataset.mv)));
   document.querySelectorAll('#pr-list li.vq').forEach(li=>{
@@ -734,14 +755,55 @@ function prQueueAdd(label,path,index){
  if(index!=null)cmd.index=index;
  sendCmd(cmd,'queue video '+label);
  status('Queued '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
+function prQueueCamScene(label,scene,dur,index){
+ const cmd={type:'queueCamera',kind:'camscene',scene:scene,label:label,
+  qid:'q'+Date.now(),dur:dur||25};
+ if(index!=null)cmd.index=index;
+ sendCmd(cmd,'queue '+label);
+ status('Queued '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
+function prQueueCamera(label,host,stream,city,index){
+ const cmd={type:'queueCamera',kind:'camera',host:host,stream:stream,
+  label:label+(city?' · '+city:''),qid:'q'+Date.now(),dur:20};
+ if(index!=null)cmd.index=index;
+ sendCmd(cmd,'queue camera '+label);
+ status('Queued camera '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
+/* individual MDOT cameras (Luke, Dec 15 2:18 AM): same inventory the
+   channel wall airs, thumbnails + search + drag/+Queue per camera */
+let CAMQ=[];
+function camqEsc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function renderCameras(){
+ const q=($('camsearch').value||'').trim().toLowerCase();
+ const rows=CAMQ.filter(c=>!q||(c.label+' '+c.city).toLowerCase().includes(q));
+ $('camlist').innerHTML=rows.map(c=>{
+  const u=new URL(c.image_url),host=u.host,stream=u.searchParams.get('streamname')||'';
+  return '<div class="camqrow" draggable="true" title="Drag into the rundown cue" data-l="'+camqEsc(c.label)+
+   '" data-city="'+camqEsc(c.city)+'" data-host="'+camqEsc(host)+'" data-stream="'+camqEsc(stream)+'">'+
+   '<img loading="lazy" draggable="false" alt="" src="'+camqEsc(c.image_url)+'">'+
+   '<div class="cqlab">'+camqEsc(c.label)+'</div><div class="cqcity">'+camqEsc(c.city)+' · MDOT</div>'+
+   '<button class="qadd" data-l="'+camqEsc(c.label)+'" data-city="'+camqEsc(c.city)+
+   '" data-host="'+camqEsc(host)+'" data-stream="'+camqEsc(stream)+'">📷 + Queue camera</button></div>';}).join('');
+ $('camempty').style.display=rows.length?'none':'block';
+ $('camcount2').textContent=rows.length+' of '+CAMQ.length+' cameras';
+ document.querySelectorAll('#camlist .qadd').forEach(b=>b.onclick=()=>
+  prQueueCamera(b.dataset.l,b.dataset.host,b.dataset.stream,b.dataset.city));
+ document.querySelectorAll('#camlist .camqrow').forEach(r=>{
+  r.addEventListener('dragstart',e=>{prDrag={kind:'addcam',label:r.dataset.l,city:r.dataset.city,
+   host:r.dataset.host,stream:r.dataset.stream};
+   r.classList.add('dragging');e.dataTransfer.effectAllowed='copy';
+   try{e.dataTransfer.setData('text/plain',r.dataset.l);}catch(x){}});
+  r.addEventListener('dragend',prDragEnd);});}
+fetch('cams-inventory.json?t='+Date.now()).then(r=>r.json()).then(j=>{
+ CAMQ=(j.cams||[]).filter(c=>c.image_url);renderCameras();
+}).catch(()=>{$('camcount2').textContent='Camera list failed to load — quick queue buttons above still work.';});
+$('camsearch').addEventListener('input',renderCameras);
 function prQueueMove(qid,index){
  index=Math.max(0,index);
  /* optimistic reorder so the cue moves instantly on screen */
- if(prData&&prData.q){const vqs=prData.q.filter(it=>it[3]==='video');
+ if(prData&&prData.q){const vqs=prData.q.filter(it=>['video','camera','camscene'].includes(it[3]));
   const from=vqs.findIndex(it=>it[4]===qid);
   if(from>=0){const[mv]=vqs.splice(from,1);
    vqs.splice(Math.min(index,vqs.length),0,mv);let k=0;
-   prData.q=prData.q.map(it=>it[3]==='video'?vqs[k++]:it);prListSig='';}}
+   prData.q=prData.q.map(it=>['video','camera','camscene'].includes(it[3])?vqs[k++]:it);prListSig='';}}
  sendCmd({type:'queueMove',qid:qid,index:index},'move queued video');
  status('Moved queued video to cue position '+(index+1)+'.');}
 function prDragEnd(){prDrag=null;prDropPos=null;
@@ -773,6 +835,7 @@ function prDropIndex(e){
   const pos=prDropPos!=null?prDropPos:prDropIndex(e).pos;
   const d=prDrag;prDrag=null;prDropPos=null;prClearDropMarks();
   if(d.kind==='add')prQueueAdd(d.label,d.path,pos);
+  else if(d.kind==='addcam')prQueueCamera(d.label,d.host,d.stream,d.city,pos);
   else prQueueMove(d.qid,pos>d.from?pos-1:pos);
   prRender();});
 })();
@@ -781,8 +844,8 @@ function prQueuePreview(){
   status('Preview a video first (Videos tab), then queue it.');return;}
  prQueueAdd(previewSel.label,previewSel.path);}
 function prQueueClear(){sendCmd({type:'queueClear'},'clear video queue');
- status('Video queue cleared.');}
-const TABS=[['videos','Videos'],['scorebug','Scorebug'],['shoutouts','Shout-Outs'],
+ status('Queue cleared.');}
+const TABS=[['videos','Videos'],['cameras','📷 Cameras'],['scorebug','Scorebug'],['shoutouts','Shout-Outs'],
  ['slate','Slate'],['cues','Cues'],['ticker','Ticker'],['sponsors','Sponsors'],
  ['music','Music'],['audio','Audio Board'],['proof','Proof'],['settings','Settings']];
 $('tabbar').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
