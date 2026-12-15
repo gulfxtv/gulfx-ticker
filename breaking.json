@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T10:47:08.057212+00:00",
+ "updated": "2026-12-15T11:16:49.734129+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 8 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 1 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
@@ -60,12 +60,32 @@
    "marked": false
   },
   {
-   "title": "S&P 500 drops 1.2% after an early gain for US stocks quickly evaporates",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T05:00:03+00:00",
-   "summary": "By STAN CHOE NEW YORK (AP) \u2014 U.S. stocks dropped Monday after an early rally quickly evaporated in a shaky day of trading. The S&P 500 fell 1.2% after erasing a gain of nearly 1% from the morning. The market\u2019s moves were unsettled, but they were still more modest than the index\u2019s",
-   "url": "https://www.wxxv25.com/sp-500-drops-1-2-after-an-early-gain-for-us-stocks-quickly-evaporates/",
+   "title": "Banned Nvidia chips now powering some Chinese defense projects",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T11:14:05+00:00",
+   "summary": "A new report shared with CBS News shows Nvidia chips that were supposed to be banned for sale to China are now powering several of its national defense projects.",
+   "url": "https://www.cbsnews.com/news/nvidia-ai-chips-china-military/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T11:11:00+00:00",
+   "summary": "As Washington scrutinized the flow of advanced Nvidia AI chips this year, server maker Super Micro dramatically ramped up its D.C. lobbying, hiring top firms to weigh in on export controls.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "North Korea vows to bolster nuclear forces",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T10:56:03+00:00",
+   "summary": "North Korea says it is facing growing hostilities from the United States and its allies.",
+   "url": "https://www.cbsnews.com/news/north-korea-nuclear-us-south-korea-bolstering-forces/",
    "breaking": false,
    "marked": false
   },
@@ -80,22 +100,22 @@
    "marked": false
   },
   {
-   "title": "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:00:00+00:00",
-   "summary": "Pushed by business leaders struggling with healthcare costs, Indiana enacted a law that threatens the tax-exempt status of large hospital systems that don't meet price limits set by the state.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6068285/health-care-cost-control-indiana",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-15T10:00:00+00:00",
    "summary": "Trump Media, which runs Truth Social, is merging with a nuclear fusion company called TAE Technologies. It's a deal that not many \u2013 in Wall Street or in nuclear fusion \u2013 seem to understand.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T10:00:00+00:00",
+   "summary": "Pushed by business leaders struggling with healthcare costs, Indiana enacted a law that threatens the tax-exempt status of large hospital systems that don't meet price limits set by the state.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6068285/health-care-cost-control-indiana",
    "breaking": false,
    "marked": false
   },
