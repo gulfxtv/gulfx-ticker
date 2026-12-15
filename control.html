@@ -88,6 +88,11 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 #pr-list li.drop-after{box-shadow:0 3px 0 var(--gold)}
 #pr-list.drop-end{outline:2px dashed var(--gold);outline-offset:2px;border-radius:8px}
 .vidrow .qadd{flex:0 0 auto;font-weight:900;color:var(--gold)}
+/* video thumbnails (Luke, Dec 14 6:51 PM) */
+.vidrow>button:first-child{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.vidrow .vthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1424;pointer-events:none}
+.vidrow .vlabel{padding:9px 11px}
+.vidrow .qadd{align-self:stretch;flex:0 0 68px;padding:6px 4px;font-size:13px}
 /* videos tab: search + collapsible groups (Luke, Dec 14 6:38 PM) */
 #vidtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 #vidsearch{flex:1;min-width:200px;font-size:16px}
@@ -102,7 +107,7 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 .vidgroup[open] summary::before{content:"▾"}
 .vidgroup summary .vcat{color:var(--dim);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
 .vidgroup summary .vcount{margin-left:auto;color:var(--gold);font-size:13px;white-space:nowrap}
-.vidgroup .vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:0 12px 12px}
+.vidgroup .vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:0 12px 12px}
 #vidempty{display:none;color:var(--dim);padding:18px;text-align:center}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button.on{background:var(--gold);color:#111;font-weight:900}
@@ -501,7 +506,9 @@ function renderVideos(){
   '<div class="vidgrid">'+d.items.map(v=>
    '<div class="vidrow" draggable="true" title="Drag into the rundown cue" data-l="'+v[0]+
    '" data-p="'+v[1]+'"><button data-key="video|'+v[1]+'" data-l="'+v[0]+'" data-p="'+v[1]+
-   '">'+v[0]+'</button><button class="qadd" data-l="'+v[0]+'" data-p="'+v[1]+
+   '"><img class="vthumb" loading="lazy" draggable="false" alt="" src="thumbs/'+
+   v[1].split('/').pop().replace('.mp4','.jpg')+'" onerror="this.style.display=\'none\'">'+
+   '<span class="vlabel">'+v[0]+'</span></button><button class="qadd" data-l="'+v[0]+'" data-p="'+v[1]+
    '" title="Queue after current item">+ Queue</button></div>').join('')+
   '</div></details>').join('');
  $('vidempty').style.display=shown?'none':'block';
