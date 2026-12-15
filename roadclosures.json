@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T13:23:59-06:00",
+ "generated": "2026-12-15T13:38:58-06:00",
  "source": "MDOT incidents (traffic-data.json) \u00b7 city-published notices (cityalerts.json) \u00b7 parade closures as published (mardigras.json)",
  "note": "Closures exactly as published by each source. No machine-readable parade/road-closure permit list is published by Coast cities that we have found, so permit status is not claimed.",
  "sources": {
   "mdot": {
    "file": "traffic-data.json",
-   "updated": "2026-12-15T19:23:54.983665+00:00",
-   "rows": 3
+   "updated": "2026-12-15T19:38:55.091446+00:00",
+   "rows": 4
   },
   "city": {
    "file": "cityalerts.json",
@@ -40,6 +40,13 @@
    "title": "I-10 between MS 605 / Lorraine Cowan Rd EX 38 and US 49 N / Hattiesburg EX 34B",
    "detail": "Right lane closed   Westbound \u00b7 Road Work - Other",
    "until": "12/18/26 04:30 PM"
+  },
+  {
+   "kind": "mdot",
+   "label": "MDOT \u2014 LANE CLOSED",
+   "title": "I-59 between MS 43 S / Picayune / Kiln EX 4 and US 11 N / MS 607 S / Nicholson EX 1",
+   "detail": "Left lane closed   Southbound \u00b7 Road Work - Shoulder Work",
+   "until": "12/16/26 04:30 PM"
   },
   {
    "kind": "city",
