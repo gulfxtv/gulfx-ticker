@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-14T04:49:05-06:00",
+ "generated": "2026-12-15T04:19:05-06:00",
  "source": "MDOT incidents (traffic-data.json) \u00b7 city-published notices (cityalerts.json) \u00b7 parade closures as published (mardigras.json)",
  "note": "Closures exactly as published by each source. No machine-readable parade/road-closure permit list is published by Coast cities that we have found, so permit status is not claimed.",
  "sources": {
   "mdot": {
    "file": "traffic-data.json",
-   "updated": "2026-12-14T10:48:29.274334+00:00",
+   "updated": "2026-12-15T10:19:02.531667+00:00",
    "rows": 2
   },
   "city": {
    "file": "cityalerts.json",
-   "updated": "2026-12-14",
-   "rows": 4
+   "updated": "2026-12-15",
+   "rows": 3
   },
   "parade": {
    "file": "mardigras.json",
@@ -37,6 +37,13 @@
   {
    "kind": "city",
    "label": "CITY NOTICE \u2014 GULFPORT",
+   "title": "Road Closure Extended - Texas Avenue 12/14/2026",
+   "detail": "Road Closure Extended - Texas Avenue 12/14/2026",
+   "date": "2026-12-14"
+  },
+  {
+   "kind": "city",
+   "label": "CITY NOTICE \u2014 GULFPORT",
    "title": "Scheduled Road Closure - Texas Avenue 12/10/2026",
    "detail": "Scheduled Road Closure - Texas Avenue 12/10/2026",
    "date": "2026-12-10"
@@ -47,20 +54,6 @@
    "title": "Rescheduled Lane Closure - Pass Road 12/09/2026",
    "detail": "Rescheduled Lane Closure - Pass Road 12/09/2026",
    "date": "2026-12-09"
-  },
-  {
-   "kind": "city",
-   "label": "CITY NOTICE \u2014 GULFPORT",
-   "title": "Scheduled Road Closure - Beach Drive 12/04/2026",
-   "detail": "Scheduled Road Closure - Beach Drive 12/04/2026",
-   "date": "2026-12-04"
-  },
-  {
-   "kind": "city",
-   "label": "CITY NOTICE \u2014 GULFPORT",
-   "title": "Scheduled Lane Closure - Pass Road 12/04/2026",
-   "detail": "Scheduled Lane Closure - Pass Road 12/04/2026",
-   "date": "2026-12-04"
   },
   {
    "kind": "parade",
