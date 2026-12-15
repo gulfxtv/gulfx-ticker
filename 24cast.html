@@ -5311,7 +5311,7 @@ async function ctlPoll(){
        malformed command must not poison dedupe for every later TAKE */
     if(!Number.isInteger(id)||id>Date.now()+60000) return;
     if(!at||at*1000>Date.now()+60000) return;
-    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueRemove','queueClear'].indexOf(cmd.type)<0) return;
+    if(['hold','release','resume','slate','camera','cut','video','skip','queueVideo','queueRemove','queueClear','queueMove'].indexOf(cmd.type)<0) return;
     if(cmd.type==='cut'&&scenes.indexOf(cmd.scene)<0&&CC_SCENES.indexOf(cmd.scene)<0) return;
     if(cmd.type==='video'&&!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(String(cmd.video||''))) return;
     ctlCmdSeen=id;
@@ -5327,6 +5327,7 @@ async function ctlPoll(){
     if(cmd.type==='queueVideo'){ try{ window.__cbQueueAdd&&window.__cbQueueAdd(cmd); }catch(e){} return; }
     if(cmd.type==='queueRemove'){ try{ window.__cbQueueRemove&&window.__cbQueueRemove(cmd.qid); }catch(e){} return; }
     if(cmd.type==='queueClear'){ try{ window.__cbQueueClear&&window.__cbQueueClear(); }catch(e){} return; }
+    if(cmd.type==='queueMove'){ try{ window.__cbQueueMove&&window.__cbQueueMove(cmd.qid,cmd.index); }catch(e){} return; }
     if(cmd.type==='cut'||cmd.type==='video'){ ctlPending=cmd; ctlTry(); }
   }catch(e){}
 }
@@ -5885,9 +5886,13 @@ window.__cbQueueAdd=function(cmd){
   const v=String((cmd&&cmd.video)||'');
   if(!/^[A-Za-z0-9][A-Za-z0-9._\/-]*\.mp4$/i.test(v)||v.indexOf('..')>=0) return false;
   if(window.__cbVideoQueue.length>=20) return false;
-  window.__cbVideoQueue.push({qid:String(cmd.qid||cmd.id||Date.now()),
+  const it={qid:String(cmd.qid||cmd.id||Date.now()),
     label:String(cmd.label||v.split('/').pop()).slice(0,80),path:v,
-    dur:Math.max(5,Math.min(600,Number(cmd.dur)||60))});
+    dur:Math.max(5,Math.min(600,Number(cmd.dur)||60))};
+  if(cmd.index!=null&&isFinite(Number(cmd.index))){
+    const ix=Math.max(0,Math.min(window.__cbVideoQueue.length,Math.floor(Number(cmd.index))));
+    window.__cbVideoQueue.splice(ix,0,it);
+  }else window.__cbVideoQueue.push(it);
   return true;
 };
 window.__cbQueueRemove=function(qid){
@@ -5896,6 +5901,15 @@ window.__cbQueueRemove=function(qid){
   return window.__cbVideoQueue.length!==n;
 };
 window.__cbQueueClear=function(){ window.__cbVideoQueue=[]; return true; };
+window.__cbQueueMove=function(qid,index){
+  const q=window.__cbVideoQueue;
+  const from=q.findIndex(it=>String(it.qid)===String(qid));
+  if(from<0) return false;
+  const it=q.splice(from,1)[0];
+  const ix=Math.max(0,Math.min(q.length,Math.floor(Number(index)||0)));
+  q.splice(ix,0,it);
+  return true;
+};
 window.__cbPlayQueued=function(){
   if(!window.__cbVideoQueue.length) return false;
   const it=window.__cbVideoQueue.shift();
@@ -15057,7 +15071,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261214rundown1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261214drag1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

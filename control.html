@@ -77,7 +77,14 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 #pr-list b{flex:1}
 #pr-list .dur{color:var(--dim);font-size:12px;white-space:nowrap}
 #pr-list button{min-height:32px;padding:2px 9px}
-.vidrow{display:flex;gap:6px}.vidrow>button:first-child{flex:1;text-align:left;font-weight:700}
+.vidrow{display:flex;gap:6px;cursor:grab}.vidrow:active{cursor:grabbing}
+.vidrow>button:first-child{flex:1;text-align:left;font-weight:700}
+#pr-list li.vq{cursor:grab}#pr-list li.vq:active{cursor:grabbing}
+#pr-list .grip{color:var(--gold);font-weight:900;letter-spacing:-2px;user-select:none}
+#pr-list li.dragging,.vidrow.dragging{opacity:.35}
+#pr-list li.drop-before{box-shadow:0 -3px 0 var(--gold)}
+#pr-list li.drop-after{box-shadow:0 3px 0 var(--gold)}
+#pr-list.drop-end{outline:2px dashed var(--gold);outline-offset:2px;border-radius:8px}
 .vidrow .qadd{flex:0 0 auto;font-weight:900;color:var(--gold)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button.on{background:var(--gold);color:#111;font-weight:900}
@@ -187,7 +194,7 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
   <div class="grid" id="scenelist"></div></div>
  <div class="panel">
   <div class="tabs" id="tabbar"></div>
-  <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, + Queue plays after current item</h2><div class="grid" id="videos"></div>
+  <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, drag into the rundown cue, or + Queue</h2><div class="grid" id="videos"></div>
    <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
   <div class="tabpage" id="tab-slate"><h2>Emergency slate</h2>
    <div class="row"><div><label>Severity</label><select id="slatesev" onchange="slatePreview()">
@@ -317,7 +324,8 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
  <div class="row"><button onclick="prQueuePreview()">+ Queue preview video</button>
  <button onclick="prQueueClear()">Clear video queue</button></div>
  <p class="note" id="pr-note">Live from the channel. Times CT, estimated.
- Gold = queued video (plays after current item). Add videos with + Queue in the Videos tab.</p></div>
+ Gold = queued video (plays after current item). Drag videos here from the Videos tab,
+ drag gold items to reorder (or use ▲▼).</p></div>
  <div class="panel"><h2>Quick</h2>
   <div class="grid" style="grid-template-columns:1fr 1fr">
    <button onclick="quickScene('scene-intro','Intro')">Intro</button>
@@ -432,7 +440,7 @@ for(let i=0;i<=10;i++)VIDEOS.push(['July 4th 26 #'+i,'video/july4-26-'+String(i)
 for(let i=1;i<=10;i++)VIDEOS.push(['Mardi Gras 26 #'+i,'video/mardigras26-'+String(i).padStart(2,'0')+'.mp4']);
 for(let i=1;i<=10;i++)VIDEOS.push(["Mardi Gras 25 D'Iberville #"+i,'video/mardigras25-diberville-'+String(i).padStart(2,'0')+'.mp4']);
 for(let i=1;i<=19;i++)VIDEOS.push(['Snow January 2025 #'+i,'video/snowjan25-'+String(i).padStart(2,'0')+'.mp4']);
-$('videos').innerHTML=VIDEOS.map(v=>'<div class="vidrow"><button data-key="video|'+v[1]+'" data-l="'+v[0]+
+$('videos').innerHTML=VIDEOS.map(v=>'<div class="vidrow" draggable="true" title="Drag into the rundown cue" data-l="'+v[0]+'" data-p="'+v[1]+'"><button data-key="video|'+v[1]+'" data-l="'+v[0]+
  '" data-p="'+v[1]+'">'+v[0]+'</button><button class="qadd" data-l="'+v[0]+
  '" data-p="'+v[1]+'" title="Queue after current item">+ Queue</button></div>').join('');
 document.querySelectorAll('#videos .vidrow>button:first-child').forEach(b=>{
@@ -440,6 +448,11 @@ document.querySelectorAll('#videos .vidrow>button:first-child').forEach(b=>{
  b.onclick=()=>setPreview(sel());
  b.ondblclick=()=>{setPreview(sel());take();};});
 document.querySelectorAll('#videos .qadd').forEach(b=>b.onclick=()=>prQueueAdd(b.dataset.l,b.dataset.p));
+document.querySelectorAll('#videos .vidrow').forEach(r=>{
+ r.addEventListener('dragstart',e=>{prDrag={kind:'add',label:r.dataset.l,path:r.dataset.p};
+  r.classList.add('dragging');e.dataTransfer.effectAllowed='copy';
+  try{e.dataTransfer.setData('text/plain',r.dataset.l);}catch(x){}});
+ r.addEventListener('dragend',prDragEnd);});
 const CUES=[['Sting','cues/cue-sting.mp3'],['Alert','cues/cue-alert.mp3'],
  ['Applause','cues/cue-applause.mp3'],['Drumroll','cues/cue-drumroll.mp3'],
  ['Air Horn','cues/cue-horn.mp3'],['Whoosh','cues/cue-whoosh.mp3']];
@@ -526,6 +539,7 @@ function prTime(ms){return new Date(ms).toLocaleTimeString('en-US',
  {timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',second:'2-digit'});}
 function prDur(sec){sec=Math.max(0,Math.round(sec));
  return sec>=60?Math.floor(sec/60)+'m '+String(sec%60).padStart(2,'0')+'s':sec+'s';}
+let prDrag=null,prDropPos=null;
 function prRender(){
  const stale=!prData||Date.now()-prAt>20000;
  if(!prData){$('pr-nowname').textContent='Waiting for channel…';
@@ -544,25 +558,77 @@ function prRender(){
  $('pgmname').textContent=n.l||'Rotation';
  $('pgmsub').textContent='On air now'+(n.d?' · '+n.d:'')+
   (n.en?' · ends '+prTime(n.en)+' CT':'');
- $('pr-list').innerHTML=(prData.q||[]).map((it,i)=>
-  '<li class="'+(i===0?'next ':'')+(it[3]==='video'?'vq':'')+'">'+
-  '<span class="t">'+prTime(it[1])+'</span><b>'+(i===0?'NEXT · ':'')+prEsc(it[0])+
-  (it[3]==='video'?' 🎬':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
-  (it[3]==='video'?'<button data-qid="'+prEsc(it[4])+'">✕</button>':'')+'</li>').join('')||
-  '<li><b class="note">Queue empty.</b></li>';
- document.querySelectorAll('#pr-list button[data-qid]').forEach(b=>b.onclick=()=>
-  sendCmd({type:'queueRemove',qid:b.dataset.qid},'remove queued video'));
+ if(!prDrag){ /* rebuilding mid-drag would kill the drag */
+  let vqN=0;
+  $('pr-list').innerHTML=(prData.q||[]).map((it,i)=>{
+   const isV=it[3]==='video',vi=isV?vqN++:-1;
+   return '<li class="'+(i===0?'next ':'')+(isV?'vq':'')+'"'+
+   (isV?' draggable="true" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Drag to reorder"':'')+'>'+
+   (isV?'<span class="grip">⠿</span>':'')+
+   '<span class="t">'+prTime(it[1])+'</span><b>'+(i===0?'NEXT · ':'')+prEsc(it[0])+
+   (isV?' 🎬':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
+   (isV?'<button data-mv="-1" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Move up">▲</button>'+
+        '<button data-mv="1" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Move down">▼</button>'+
+        '<button data-rm="'+prEsc(it[4])+'" title="Remove">✕</button>':'')+'</li>';}).join('')||
+   '<li><b class="note">Queue empty — drag a video here.</b></li>';
+  document.querySelectorAll('#pr-list button[data-rm]').forEach(b=>b.onclick=()=>
+   sendCmd({type:'queueRemove',qid:b.dataset.rm},'remove queued video'));
+  document.querySelectorAll('#pr-list button[data-mv]').forEach(b=>b.onclick=()=>
+   prQueueMove(b.dataset.qid,(+b.dataset.vi)+(+b.dataset.mv)));
+  document.querySelectorAll('#pr-list li.vq').forEach(li=>{
+   li.addEventListener('dragstart',e=>{prDrag={kind:'move',qid:li.dataset.qid,from:+li.dataset.vi};
+    li.classList.add('dragging');e.dataTransfer.effectAllowed='move';
+    try{e.dataTransfer.setData('text/plain',li.dataset.qid);}catch(x){}});
+   li.addEventListener('dragend',prDragEnd);});
+ }
  $('pr-note').textContent='Live from the channel · updated '+prTime(prAt)+' CT · times estimated. '+
-  'Gold = queued video. Skip advances to the next item.';
+  'Gold = queued video — drag to reorder, drag videos in from the Videos tab. Skip advances.';
 }
 function prOnProgram(p){if(!p||!p.now)return;prData=p;prAt=Date.now();prRender();}
 setInterval(prRender,1000);
 function prSkip(){sendCmd({type:'skip'},'skip to next item');
  status('Skip sent — next item in ~1s (locks/slate still outrank).');}
-function prQueueAdd(label,path){
- sendCmd({type:'queueVideo',video:path,label:label,qid:'q'+Date.now(),dur:60},
-  'queue video '+label);
- status('Queued after current item: '+label);}
+function prQueueAdd(label,path,index){
+ const cmd={type:'queueVideo',video:path,label:label,qid:'q'+Date.now(),dur:60};
+ if(index!=null)cmd.index=index;
+ sendCmd(cmd,'queue video '+label);
+ status('Queued '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
+function prQueueMove(qid,index){
+ index=Math.max(0,index);
+ sendCmd({type:'queueMove',qid:qid,index:index},'move queued video');
+ status('Moved queued video to cue position '+(index+1)+'.');}
+function prDragEnd(){prDrag=null;prDropPos=null;
+ document.querySelectorAll('.dragging').forEach(el=>el.classList.remove('dragging'));
+ prClearDropMarks();prRender();}
+function prClearDropMarks(){
+ document.querySelectorAll('#pr-list li').forEach(li=>li.classList.remove('drop-before','drop-after'));
+ $('pr-list').classList.remove('drop-end');}
+function prDropIndex(e){
+ /* insertion position among queued videos for a drop at this event */
+ const items=[...document.querySelectorAll('#pr-list li')];
+ for(const li of items){
+  const r=li.getBoundingClientRect();
+  if(e.clientY<r.top+r.height/2){
+   if(li.dataset.vi!=null)return{pos:+li.dataset.vi,li:li,after:false};
+   return{pos:document.querySelectorAll('#pr-list li.vq').length,li:li,after:false};}
+ }
+ const last=items[items.length-1];
+ return{pos:document.querySelectorAll('#pr-list li.vq').length,li:last||null,after:true};}
+(function(){
+ const list=$('pr-list');
+ list.addEventListener('dragover',e=>{if(!prDrag)return;e.preventDefault();
+  e.dataTransfer.dropEffect=prDrag.kind==='add'?'copy':'move';
+  const d=prDropIndex(e);prDropPos=d.pos;prClearDropMarks();
+  if(d.li)d.li.classList.add(d.after?'drop-after':'drop-before');
+  else list.classList.add('drop-end');});
+ list.addEventListener('dragleave',e=>{if(!list.contains(e.relatedTarget))prClearDropMarks();});
+ list.addEventListener('drop',e=>{if(!prDrag)return;e.preventDefault();
+  const pos=prDropPos!=null?prDropPos:prDropIndex(e).pos;
+  const d=prDrag;prDrag=null;prDropPos=null;prClearDropMarks();
+  if(d.kind==='add')prQueueAdd(d.label,d.path,pos);
+  else prQueueMove(d.qid,pos>d.from?pos-1:pos);
+  prRender();});
+})();
 function prQueuePreview(){
  if(!previewSel||previewSel.kind!=='video'){
   status('Preview a video first (Videos tab), then queue it.');return;}
