@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T03:46:20.814876+00:00",
+ "updated": "2026-12-15T04:15:55.655971+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 18 in 6h window"
+   "note": "20 items in feed, 16 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
@@ -47,6 +47,16 @@
    "summary": "A North Carolina woman and her 19-year-old \u201csituationship\u201d were charged in the shooting death of the woman\u2019s husband, authorities reported Monday.",
    "url": "https://www.wlox.com/2026/12/15/wife-her-19-year-old-situationship-accused-murdering-husband/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T04:00:34+00:00",
+   "summary": "By JONATHAN J. COOPER Republicans won the last two congressional contests of the midterms Saturday, coming up victorious in House runoffs in Louisiana to cap an otherwise brutal election year for the party. The runoffs result in a net Republican gain of one seat in the state, ena",
+   "url": "https://www.wxxv25.com/republicans-win-2-louisiana-runoffs-the-last-us-house-contests-of-the-midterms/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -90,12 +100,12 @@
    "marked": false
   },
   {
-   "title": "New independent D\u2019Iberville pharmacy opens its doors",
+   "title": "New independent pharmacy opens its doors in D\u2019Iberville",
    "source": "WLOX",
    "scope": "local",
    "published": "2026-12-15T02:26:18+00:00",
    "summary": "While several independent pharmacies along the coast have closed this year a new one has opened its doors in D\u2019Iberville.",
-   "url": "https://www.wlox.com/2026/12/15/new-independent-diberville-pharmacy-opens-its-doors/",
+   "url": "https://www.wlox.com/2026/12/15/new-independent-pharmacy-opens-its-doors-diberville/",
    "breaking": false,
    "marked": false
   },
@@ -350,36 +360,6 @@
    "marked": false
   },
   {
-   "title": "Officials provide latest update after 11 overdoses in Warren County",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T22:04:15+00:00",
-   "summary": "The Vicksburg Police Department and Warren County Sheriff\u2019s Office provided an update on an investigation into 11 overdoses that occurred over the weekend.",
-   "url": "https://www.wlox.com/2026/12/14/officials-provide-latest-update-after-11-overdoses-warren-county/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-14T22:00:22+00:00",
-   "summary": "WASHINGTON (AP) \u2014 President Donald Trump on Saturday signed legislation that averted a potential government shutdown and funds most federal agencies through March 19. Senators had passed the short-term measure Friday night, hours before a midnight deadline. The bill sets up anoth",
-   "url": "https://www.wxxv25.com/trump-signs-bill-that-keeps-the-government-open-and-averts-shutdown-the-next-deadline-is-in-march/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jackson County to open warming station as temperatures drop Tuesday night",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T21:50:00+00:00",
-   "summary": "Jackson County officials said the station will be open from 6 p.m. Tuesday through 9 a.m. Wednesday.",
-   "url": "https://www.wlox.com/2026/12/14/jackson-county-open-warming-station-temperatures-drop-tuesday-night/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "17-year-old accused of killing Jacky Liang pleads not guilty",
    "source": "CBS News",
    "scope": "national",
@@ -436,6 +416,26 @@
    "published": "2026-12-15T00:51:00+00:00",
    "summary": "A 17-year-old pleaded not guilty Monday to charges including second-degree murder and manslaughter in the death of chef Jacky Liang on a New York City subway platform. The youngest suspect, now 13, is facing charges as a juvenile. The 15-year-old female suspect was also in court ",
    "url": "https://www.cbsnews.com/video/latest-on-court-proceedings-in-fatal-nyc-subway-beating-of-1/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Community bands together to rescue dog who went missing and fell off cliff",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T00:44:00+00:00",
+   "summary": "Archie, a 9-year-old dog, went missing last month for two days and nights. Somehow, he had fallen off a cliff, and the community came together to rescue him. Now, he's serving as the grand marshal of the 2026 Christmas Parade. Tony Dokoupil has the story.",
+   "url": "https://www.cbsnews.com/video/community-bands-together-rescue-dog-who-went-missing-fell-off-cliff/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "At least 62 killed in strong earthquake in China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T00:42:32+00:00",
+   "summary": "China's President Xi Jinping is in Miami for the G20 summit meeting as a strong earthquake strikes northwestern China's Gansu province.",
+   "url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
    "breaking": false,
    "marked": false
   }
