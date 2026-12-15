@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T16:17:28.461665+00:00",
+ "updated": "2026-12-15T16:46:42.308121+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,17 +20,17 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 0 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -47,6 +47,16 @@
    "summary": "A 4-month-old girl died after a pet raccoon attack at a Highlands County home day care. Two people face charges, according to the sheriff\u2019s office.",
    "url": "https://www.wlox.com/2026/12/15/4-month-old-baby-killed-raccoon-attack-day-care/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Jackson Hinds Library System receives December 2026 funding",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-15T16:30:15+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The Jackson Hinds Library System (JHLS) Board of Trustees said Hinds County released the system's funding for December 2026. They said the with restoration of normal funding, the system does not anticipate any furloughs or further disruption to library ser",
+   "url": "https://www.wjtv.com/news/local-news/jackson-hinds-library-system-receives-december-2026-funding/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -160,22 +170,62 @@
    "marked": false
   },
   {
-   "title": "In Holmes County, most murder suspects walk free",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-15T10:30:00+00:00",
-   "summary": "Many homicide cases in Holmes County break down amid communication issues, low bonds, lost evidence and prosecutorial errors.",
-   "url": "https://mississippitoday.org/2026/12/15/in-holmes-county-most-murder-suspects-walk-free/?utm_medium=rss",
+   "title": "DOJ channels Trump to warn court of \"harm and death\" without arch",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:45:55+00:00",
+   "summary": "\"[I]f the Courts do not allow this Arch (a Military necessity long planned in different forms), ongoing and developing threats will subject the public to dramatic risks of harm and death,\" the filing said.",
+   "url": "https://www.cbsnews.com/news/trump-justice-department-arch-construction-appeals-court/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Is this the easiest place in America to get away with murder?",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-15T10:30:00+00:00",
-   "summary": "While homicides number in the hundreds in large metropolitan areas, Holmes County leads the nation in gun homicides per capita.",
-   "url": "https://mississippitoday.org/2026/12/15/holmes-county-murder/?utm_medium=rss",
+   "title": "Putin's G20 comments show \"no indication\" he'll compromise on Ukraine, former ambassador says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:41:00+00:00",
+   "summary": "Russian President Vladimir Putin denied invading Ukraine during a virtual appearance at the G20 summit. William Taylor, the former U.S. ambassador to Ukraine, reacts.",
+   "url": "https://www.cbsnews.com/video/putins-g20-comments-show-no-indication-hell-compromise-on-ukraine/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Senators press airlines over refunds for canceled flights",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:38:44+00:00",
+   "summary": "Lawmakers push airlines for information amid rising flight disruptions and traveler complaints about not receiving prompt refunds.",
+   "url": "https://www.cbsnews.com/news/airlines-automatic-flight-refunds-warren/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:35:57+00:00",
+   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
+   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "U.S. agrees to sell Turkey F-35s, Trump says",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:21:36+00:00",
+   "summary": "Turkey has been banned from the F-35 program since 2019.",
+   "url": "https://www.cbsnews.com/news/trump-turkey-f-35-fighter-jets/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sherrod Brown sworn in as Ohio senator in early return to Congress",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:20:27+00:00",
+   "summary": "Sherrod Brown, who represented Ohio in the Senate for almost two decades until he lost reelection in 2024, was sworn in early to return to the Senate.",
+   "url": "https://www.cbsnews.com/news/sherrod-brown-sworn-in-ohio-senator/",
    "breaking": false,
    "marked": false
   },
@@ -210,32 +260,12 @@
    "marked": false
   },
   {
-   "title": "DOJ channels Trump to warn court of \"harm and death\" without arch",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:02:41+00:00",
-   "summary": "\"[I]f the Courts do not allow this Arch (a Military necessity long planned in different forms), ongoing and developing threats will subject the public to dramatic risks of harm and death,\" the filing said.",
-   "url": "https://www.cbsnews.com/news/trump-justice-department-arch-construction-appeals-court/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Heavy storms continue, causing flooding",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-15T15:53:48+00:00",
    "summary": "Heavy rain and snow throughout the East and Midwest are wreaking havoc on communities and are set to continue Tuesday. Skyler Henry reports.",
    "url": "https://www.cbsnews.com/video/heavy-storms-continue-causing-flooding/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T15:52:58+00:00",
-   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
-   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
    "breaking": false,
    "marked": false
   },
@@ -290,16 +320,6 @@
    "marked": false
   },
   {
-   "title": "Sherrod Brown sworn in as Ohio senator in early return to Congress",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T15:05:31+00:00",
-   "summary": "Sherrod Brown, who represented Ohio in the Senate for almost two decades until he lost reelection in 2024, was sworn in early to return to the Senate.",
-   "url": "https://www.cbsnews.com/news/sherrod-brown-sworn-in-ohio-senator/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Easy holiday meals you can make that the whole family will love",
    "source": "CBS News",
    "scope": "national",
@@ -320,16 +340,6 @@
    "marked": false
   },
   {
-   "title": "Senators press airlines over refunds for canceled flights",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:45:31+00:00",
-   "summary": "Lawmakers push airlines for information amid rising flight disruptions and traveler complaints about not receiving prompt refunds.",
-   "url": "https://www.cbsnews.com/news/airlines-automatic-flight-refunds-warren/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Banned Nvidia chips now powering some Chinese defense projects",
    "source": "CBS News",
    "scope": "national",
@@ -346,16 +356,6 @@
    "published": "2026-12-15T14:39:16+00:00",
    "summary": "Several key pieces of legislation remain in flux this week as Congress hurtles toward the end of the year, with only days left to approve long-sought bills.",
    "url": "https://www.cbsnews.com/news/congress-legislation-ndaa-fisa-college-sports/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Russia's hybrid warfare attacks could intensify, British military head warns",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:13:05+00:00",
-   "summary": "Britain's top military official warned that Russia could intensify hybrid warfare attacks against Europe. Former Defense Counterintelligence and Security Agency Director David Cattler reacts.",
-   "url": "https://www.cbsnews.com/video/russias-hybrid-warfare-attacks-could-intensify-british-military-head-warns/",
    "breaking": false,
    "marked": false
   },
@@ -420,22 +420,22 @@
    "marked": false
   },
   {
-   "title": "Are you overpaying for travel insurance? 5 things to check before buying",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:47:00+00:00",
-   "summary": "Travel insurance can be worth the cost, but if you aren't careful, you could end up paying more than necessary.",
-   "url": "https://www.cbsnews.com/news/are-you-overpaying-for-travel-insurance-what-to-check/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Pope Leo warns world leaders against using AI in warfare",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-15T13:44:21+00:00",
    "summary": "Pope Leo warned that artificial intelligence risks in his words \"making civilization itself less human.\"",
    "url": "https://www.cbsnews.com/news/pope-leo-warns-ai-warfare/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "G20 begins with notable absences. And, teen to be charged as adult in Liang killing",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T12:31:01+00:00",
+   "summary": "Trump barred South Africa's President Cyril Ramaphosa from the summit after a dispute over race politics. And, a 17-year-old is facing second-degree murder charges for the fatal attack of Liang Jiecai.",
+   "url": "https://www.npr.org/2026/12/15/g-s1-159259/up-first-newsletter-g20-james-comey-ten-commandments-liang-jiecai",
    "breaking": false,
    "marked": false
   }
