@@ -503,7 +503,14 @@ const VIDEOS=[
  ['NOAA Comb Jelly','video/noaa-cteno.mp4','NOAA Deep Gulf','NASA / NOAA'],
  ['NOAA Isopod','video/noaa-isopod.mp4','NOAA Deep Gulf','NASA / NOAA'],
  ['NOAA Shipwreck','video/noaa-wreck.mp4','NOAA Deep Gulf','NASA / NOAA'],
- ['NOAA Goosefish','video/noaa-goose.mp4','NOAA Deep Gulf','NASA / NOAA']];
+ ['NOAA Goosefish','video/noaa-goose.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NASA Perseverance','video/nasa-perseverance.mp4','NASA','NASA / NOAA'],
+ ['NASA Solar Flare','video/nasa-solarflare.mp4','NASA','NASA / NOAA'],
+ ['NASA Ingenuity','video/nasa-ingenuity.mp4','NASA','NASA / NOAA'],
+ ['NASA Apollo 11','video/nasa-apollo11.mp4','NASA','NASA / NOAA'],
+ ['NOAA Octopus Closeup','video/noaa-octopus-closeup.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Octopod','video/noaa-octopod.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Dogfish','video/noaa-dogfish.mp4','NOAA Deep Gulf','NASA / NOAA']];
 function vidSeries(label,slug,n,group,cat,from){
  for(let i=(from||1);i<=(from||1)+n-1;i++)
   VIDEOS.push([label+' #'+i,'video/'+slug+'-'+String(i).padStart(2,'0')+'.mp4',group,cat]);}
