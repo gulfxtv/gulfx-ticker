@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T12:17:20.880233+00:00",
+ "updated": "2026-12-15T12:46:32.342867+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 9 in 6h window"
+   "note": "10 items in feed, 10 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
@@ -47,6 +47,16 @@
    "summary": "Carlos Aguilar Le\u00f3n was showcasing hats during a Facebook livestream from his shop when he was shot multiple times and collapsed.",
    "url": "https://www.cbsnews.com/news/social-media-personality-killed-livestream-mexico/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Toys for Tots accepting final donations for Coast families",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T12:29:55+00:00",
+   "summary": "WLOX is teaming up with the U.S. Marine Corps Reserve and our community sponsors to make sure every child experiences the wonder, laughter, and joy of opening a new toy on Christmas morning.",
+   "url": "https://www.wlox.com/2026/12/15/toys-tots-accepting-final-donations-coast-families/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -86,6 +96,36 @@
    "published": "2026-12-15T10:30:00+00:00",
    "summary": "While homicides number in the hundreds in large metropolitan areas, Holmes County leads the nation in gun homicides per capita.",
    "url": "https://mississippitoday.org/2026/12/15/holmes-county-murder/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What to know about the G20 summit at Trump's Doral resort",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T12:37:55+00:00",
+   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
+   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "G20 begins with notable absences. And, teen to be charged as adult in Liang killing",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T12:31:01+00:00",
+   "summary": "Trump barred South Africa's President Cyril Ramaphosa from the summit after a dispute over race politics. And, a 17-year-old is facing second-degree murder charges for the fatal attack of Liang Jiecai.",
+   "url": "https://www.npr.org/2026/12/15/g-s1-159259/up-first-newsletter-g20-james-comey-ten-commandments-liang-jiecai",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Raccoon kills baby at Florida daycare; 2 charged, including deputy",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T12:24:04+00:00",
+   "summary": "Cynthia and Robert Roe are both charged with aggravated manslaughter of a child and child neglect with great bodily harm or disfigurement.",
+   "url": "https://www.cbsnews.com/news/raccoon-kills-baby-girl-home-daycare-florida-deputy-wife-charged/",
    "breaking": false,
    "marked": false
   },
@@ -150,22 +190,22 @@
    "marked": false
   },
   {
-   "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:00:00+00:00",
-   "summary": "Trump Media, which runs Truth Social, is merging with a nuclear fusion company called TAE Technologies. It's a deal that not many \u2013 in Wall Street or in nuclear fusion \u2013 seem to understand.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "How Indiana businesses got Republicans and Democrats to tackle hospital prices",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-15T10:00:00+00:00",
    "summary": "Pushed by business leaders struggling with healthcare costs, Indiana enacted a law that threatens the tax-exempt status of large hospital systems that don't meet price limits set by the state.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6068285/health-care-cost-control-indiana",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T10:00:00+00:00",
+   "summary": "Trump Media, which runs Truth Social, is merging with a nuclear fusion company called TAE Technologies. It's a deal that not many \u2013 in Wall Street or in nuclear fusion \u2013 seem to understand.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6078608/truth-social-trump-media-tmtg-merger-tae-technologies-nuclear-fusion",
    "breaking": false,
    "marked": false
   },
