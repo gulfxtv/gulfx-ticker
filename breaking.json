@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T15:46:47.789756+00:00",
+ "updated": "2026-12-15T16:17:28.461665+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 9 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,7 +40,47 @@
  },
  "items": [
   {
-   "title": "MS mosque finds severed pigs' heads on property",
+   "title": "4-month-old baby killed in raccoon attack at day care",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T16:03:37+00:00",
+   "summary": "A 4-month-old girl died after a pet raccoon attack at a Highlands County home day care. Two people face charges, according to the sheriff\u2019s office.",
+   "url": "https://www.wlox.com/2026/12/15/4-month-old-baby-killed-raccoon-attack-day-care/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "FEMA disaster aid bill passes Congress, awaits president\u2019s signature",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T16:03:54+00:00",
+   "summary": "The Federal Disaster Assistance Coordination Act directs FEMA to simplify disaster assistance applications.",
+   "url": "https://www.wlox.com/2026/12/15/fema-disaster-aid-bill-passes-congress-awaits-presidents-signature/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Russia and Ukraine say a major prisoner swap is underway, exchanging 500 from each side",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T16:00:50+00:00",
+   "summary": "By DMYTRO ZHYHINAS AT THE UKRAINE-BELARUS BORDER (AP) \u2014 Russia and Ukraine exchanged at least 500 prisoners of war from each side Tuesday, officials in Moscow and Kyiv said, in the first stage of a large-scale swap that was negotiated at U.S.-mediated talks last month. The swap i",
+   "url": "https://www.wxxv25.com/russia-and-ukraine-say-a-major-prisoner-swap-is-underway-exchanging-500-from-each-side/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Cold weather shelters opening across South Mississippi",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T16:00:07+00:00",
+   "summary": "With freezing temperatures on the way to South Mississippi, cold weather shelters are getting ready to open their doors to those in need. In Jackson County, the shelter located at the Jackson County Fair Hall will be available to anyone who needs a warm place during the overnight",
+   "url": "https://www.wxxv25.com/cold-weather-shelters-opening-across-south-mississippi-6/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi mosque finds severed pigs' heads on property",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-15T15:12:56+00:00",
@@ -140,6 +180,76 @@
    "marked": false
   },
   {
+   "title": "3 injured after 2 planes collide at John F. Kennedy airport",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:17:20+00:00",
+   "summary": "Three injuries were reported after two plane tails made contact with each other on a taxiway at John F. Kennedy International Airport, authorities said.",
+   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Exclusive discounts from CBS Mornings Deals",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:07:18+00:00",
+   "summary": "On this edition of CBS Deals, we show you items that could help improve your everyday lifestyle. Visit cbsdeals.com to take advantage of these exclusive deals today. CBS earns commissions on purchases made through cbsdeals.com.",
+   "url": "https://www.cbsnews.com/video/exclusive-discounts-from-cbs-mornings-deals-191/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Russia sentences 2 Americans to prison on drug smuggling charges",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:02:59+00:00",
+   "summary": "The jailing and timing of the announcement have raised speculation about a possible U.S.-Russia prisoner swap.",
+   "url": "https://www.cbsnews.com/news/russia-sentences-americans-prison-drug-smuggling-charges/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "DOJ channels Trump to warn court of \"harm and death\" without arch",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T16:02:41+00:00",
+   "summary": "\"[I]f the Courts do not allow this Arch (a Military necessity long planned in different forms), ongoing and developing threats will subject the public to dramatic risks of harm and death,\" the filing said.",
+   "url": "https://www.cbsnews.com/news/trump-justice-department-arch-construction-appeals-court/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Heavy storms continue, causing flooding",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:53:48+00:00",
+   "summary": "Heavy rain and snow throughout the East and Midwest are wreaking havoc on communities and are set to continue Tuesday. Skyler Henry reports.",
+   "url": "https://www.cbsnews.com/video/heavy-storms-continue-causing-flooding/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:52:58+00:00",
+   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
+   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Oversight Democrats reveal plan to investigate Epstein finances, release full files",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:38:53+00:00",
+   "summary": "California Rep. Robert Garcia, the top Democrat on the House Committee on Oversight and Government Reform, released an \"Epstein investigation roadmap\" detailing plans to delve further into the crimes of Jeffrey Epstein and his co-conspirators. CBS News legal reporter Katrina Kauf",
+   "url": "https://www.cbsnews.com/video/oversight-democrats-reveal-plan-to-investigate-epstein-finances-release-full-files/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Russia and Ukraine begin U.S.-mediated prisoner swap",
    "source": "CBS News",
    "scope": "national",
@@ -156,16 +266,6 @@
    "published": "2026-12-15T15:28:38+00:00",
    "summary": "Federal funding for a study examining grief in coyotes has been terminated after the U.S. Department of Agriculture pulled its support from the project.",
    "url": "https://www.cbsnews.com/news/funding-coyote-grief-study-pulled-usda-national-science-foundation-inhumane-tactics/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T15:24:51+00:00",
-   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
-   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
    "breaking": false,
    "marked": false
   },
@@ -250,16 +350,6 @@
    "marked": false
   },
   {
-   "title": "3 injured after 2 planes collide at John F. Kennedy airport",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:20:29+00:00",
-   "summary": "Three injuries were reported after two plane tails made contact with each other on a taxiway at John F. Kennedy Airport, police said.",
-   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Russia's hybrid warfare attacks could intensify, British military head warns",
    "source": "CBS News",
    "scope": "national",
@@ -286,36 +376,6 @@
    "published": "2026-12-15T14:08:45+00:00",
    "summary": "A federal judge on Monday dismissed the Justice Department's latest attempt to charge former FBI Director James Comey, after his defense lawyers had argued that the statute of limitations had long since passed.",
    "url": "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pet raccoon kills baby at Florida daycare; 2 charged, including deputy",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:08:20+00:00",
-   "summary": "Cynthia and Robert Roe are both charged with aggravated manslaughter of a child and child neglect with great bodily harm or disfigurement.",
-   "url": "https://www.cbsnews.com/news/raccoon-kills-baby-girl-home-daycare-florida-deputy-wife-charged/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "New video in Jacky Liang case of moments before deadly NYC subway attack",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:04:53+00:00",
-   "summary": "Surveillance video played in court shows a confrontation moments before the fatal attack on Jacky Liang at a New York City subway station. CBS News' Shanelle Kaul has more information.",
-   "url": "https://www.cbsnews.com/video/video-jacky-liang-moments-before-deadly-subway-attack/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Here's what fans are calling the \"Dune: Part Three\" and \"Avengers: Doomsday\" release date",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:03:48+00:00",
-   "summary": "Fans are hyped for the Friday releases of \"Dune: Part Three\" and \"Avengers: Doomsday,\" branding it \"Dunesday.\" Vladimir Duthiers has more.",
-   "url": "https://www.cbsnews.com/video/heres-what-fans-are-calling-the-dune-part-three-and-avengers-doomsday-release-date/",
    "breaking": false,
    "marked": false
   },
@@ -350,26 +410,6 @@
    "marked": false
   },
   {
-   "title": "2 planes collide on JFK airport tarmac in New York City",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:52:31+00:00",
-   "summary": "At least three people were hurt after two planes collided on the tarmac at John F. Kennedy International Airport in New York City. CBS News' Michael George reports.",
-   "url": "https://www.cbsnews.com/video/two-planes-collide-at-new-york-citys-jfk-airport/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Should you invest in gold in 2027? 3 things to consider now",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:48:00+00:00",
-   "summary": "Investing in gold for the new year could make a lot of sense. Here are three things to consider right now.",
-   "url": "https://www.cbsnews.com/news/should-you-invest-in-gold-in-2027/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Warren Buffett leaves Berkshire HQ workers at least $100K each",
    "source": "CBS News",
    "scope": "national",
@@ -396,46 +436,6 @@
    "published": "2026-12-15T13:44:21+00:00",
    "summary": "Pope Leo warned that artificial intelligence risks in his words \"making civilization itself less human.\"",
    "url": "https://www.cbsnews.com/news/pope-leo-warns-ai-warfare/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "G20 begins with notable absences. And, teen to be charged as adult in Liang killing",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T12:31:01+00:00",
-   "summary": "Trump barred South Africa's President Cyril Ramaphosa from the summit after a dispute over race politics. And, a 17-year-old is facing second-degree murder charges for the fatal attack of Liang Jiecai.",
-   "url": "https://www.npr.org/2026/12/15/g-s1-159259/up-first-newsletter-g20-james-comey-ten-commandments-liang-jiecai",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What creates a successful entrepreneur? Early work experience may matter more than startup money",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T11:30:00+00:00",
-   "summary": "A sweeping study of nearly 10 million American founders suggests early-career experience may matter more than financing in determining who starts a successful business.",
-   "url": "https://www.npr.org/sections/planet-money/2026/12/15/g-s1-158956/what-creates-a-successful-entrepreneur-early-work-experience-may-matter-more-than-startup-money",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T11:11:00+00:00",
-   "summary": "As Washington scrutinized the flow of advanced Nvidia AI chips this year, server maker Super Micro dramatically ramped up its D.C. lobbying, hiring top firms to weigh in on export controls.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Putin tells the G20 in a video address that Russia is open to peace with Ukraine",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-15T10:16:20+00:00",
-   "summary": "Putin's rare video address at the Group of 20 summit and the outcry from European leaders highlighted the Russian leader's defiance of international pressure to halt the fighting in Ukraine.",
-   "url": "https://www.npr.org/2026/12/15/nx-s1-6079629/putin-g20-ukraine",
    "breaking": false,
    "marked": false
   }
