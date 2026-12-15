@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T18:17:28.481901+00:00",
+ "updated": "2026-12-15T18:46:28.505604+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,17 +10,17 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,15 +30,55 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Dad, 14-year-old son killed after Tesla doors wouldn\u2019t open following fiery crash, lawsuit says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T18:20:08+00:00",
+   "summary": "Tesla is facing a wrongful death lawsuit after a father and son died in a fiery crash in Georgia.",
+   "url": "https://www.wlox.com/2026/12/15/dad-14-year-old-son-killed-after-tesla-doors-wouldnt-open-following-fiery-crash-lawsuit-says/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "\u2018How could someone steal from a baby?\u2019 Donations stolen from 8-month-old needing liver transplant",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T18:40:22+00:00",
+   "summary": "A Kentucky family says donations given to help their infant son with a liver transplant have been stolen.",
+   "url": "https://www.wlox.com/2026/12/15/how-could-someone-steal-baby-donations-stolen-8-month-old-needing-liver-transplant/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Johnson, House minority leader, says he\u2019ll make announcement on statewide run by year\u2019s end",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-15T18:38:34+00:00",
+   "summary": "Democrat Johnson has worked across the aisle with Republicans on some issues, but has also been a fierce opponent of the GOP on school choice and redistricting.",
+   "url": "https://mississippitoday.org/2026/12/15/johnson-house-minority-leader-says-hell-make-announcement-on-statewide-run-by-years-end/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "WXXV 25 Welcomes Bounce TV to Channel 25.4 Beginning January 1",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T18:36:19+00:00",
+   "summary": "WXXV 25 is bringing viewers a new lineup of entertainment with the arrival of Bounce TV on channel 25.4, beginning at midnight on January 1. Replacing the current ION Network lineup, Bounce TV offers a variety of programming for viewers to enjoy, including daytime favorites like ",
+   "url": "https://www.wxxv25.com/wxxv-25-welcomes-bounce-tv-to-channel-25-4-beginning-january-1/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Staying safe as freezing temperatures hit South Mississippi",
    "source": "WXXV",
@@ -250,6 +290,36 @@
    "marked": false
   },
   {
+   "title": "Kushner, Witkoff decline to say if Russia illegally invaded Ukraine",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T18:30:00+00:00",
+   "summary": "\"I think that we'll let the politicians make the political statements,\" Jared Kushner said Tuesday.",
+   "url": "https://www.cbsnews.com/news/kushner-witkoff-russia-ukraine-illegal-invasion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Investigators reveal how a dog helped lead to a cold case arrest",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T18:27:28+00:00",
+   "summary": "Adrean Capers was reported missing on March 28, 2020, and her remains were found in June.",
+   "url": "https://www.cbsnews.com/news/dog-cold-case-police-adrean-capers-murder-arrest/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Could Cuba see a Christmas coup? Journalist explains what could come next.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T18:21:43+00:00",
+   "summary": "A new report from The Atlantic explores the possibility that the U.S. military could act in Cuba before 2026 ends. Vivian Salama, a staff writer for The Atlantic, comments on her team\u2019s reporting.",
+   "url": "https://www.cbsnews.com/video/could-cuba-see-a-christmas-coup-journalist-explains-what-could-come-next/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Johnson says he leaves with \"no regrets\" in final speech as speaker",
    "source": "CBS News",
    "scope": "national",
@@ -366,76 +436,6 @@
    "published": "2026-12-15T16:41:00+00:00",
    "summary": "Russian President Vladimir Putin denied invading Ukraine during a virtual appearance at the G20 summit. William Taylor, the former U.S. ambassador to Ukraine, reacts.",
    "url": "https://www.cbsnews.com/video/putins-g20-comments-show-no-indication-hell-compromise-on-ukraine/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senators press airlines over refunds for canceled flights",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:38:44+00:00",
-   "summary": "Lawmakers push airlines for information amid rising flight disruptions and traveler complaints about not receiving prompt refunds.",
-   "url": "https://www.cbsnews.com/news/airlines-automatic-flight-refunds-warren/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:35:57+00:00",
-   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
-   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Sherrod Brown sworn in as Ohio senator in early return to Congress",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:20:27+00:00",
-   "summary": "Sherrod Brown, who represented Ohio in the Senate for almost two decades until he lost reelection in 2024, was sworn in early to return to the Senate.",
-   "url": "https://www.cbsnews.com/news/sherrod-brown-sworn-in-ohio-senator/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "3 injured after 2 planes collide at John F. Kennedy airport",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:17:20+00:00",
-   "summary": "Three injuries were reported after two plane tails made contact with each other on a taxiway at John F. Kennedy International Airport, authorities said.",
-   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Exclusive discounts from CBS Mornings Deals",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:07:18+00:00",
-   "summary": "On this edition of CBS Deals, we show you items that could help improve your everyday lifestyle. Visit cbsdeals.com to take advantage of these exclusive deals today. CBS earns commissions on purchases made through cbsdeals.com.",
-   "url": "https://www.cbsnews.com/video/exclusive-discounts-from-cbs-mornings-deals-191/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Russia sentences 2 Americans to prison on drug smuggling charges",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T16:02:59+00:00",
-   "summary": "The jailing and timing of the announcement have raised speculation about a possible U.S.-Russia prisoner swap.",
-   "url": "https://www.cbsnews.com/news/russia-sentences-americans-prison-drug-smuggling-charges/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Heavy storms continue, causing flooding",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T15:53:48+00:00",
-   "summary": "Heavy rain and snow throughout the East and Midwest are wreaking havoc on communities and are set to continue Tuesday. Skyler Henry reports.",
-   "url": "https://www.cbsnews.com/video/heavy-storms-continue-causing-flooding/",
    "breaking": false,
    "marked": false
   }
