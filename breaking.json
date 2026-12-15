@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T15:16:47.553754+00:00",
+ "updated": "2026-12-15T15:46:47.789756+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
@@ -46,6 +46,16 @@
    "published": "2026-12-15T15:12:56+00:00",
    "summary": "HORN LAKE, Miss. \u2014 The Council on American-Islamic Relations is offering a $5,000 reward for justice after a mosque under construction in Horn Lake found severed boar heads left on its property. The Abraham House of God and Cemetery is still under construction on the 4600 block o",
    "url": "https://www.wjtv.com/news/state/ms-mosque-finds-severed-pigs-heads-on-property/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi Organ Recovery Agency says it will fight possible shutdown recommended by Trump administration",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T15:08:13+00:00",
+   "summary": "The Mississippi Organ Recovery Agency says it is prepared to fight a possible shutdown recommended by the Trump administration.",
+   "url": "https://www.wlox.com/2026/12/15/mississippi-organ-recovery-agency-says-it-will-fight-possible-shutdown-recommended-by-trump-administration/",
    "breaking": false,
    "marked": false
   },
@@ -130,12 +140,12 @@
    "marked": false
   },
   {
-   "title": "Sherrod Brown sworn in as Ohio senator in early return to Congress",
+   "title": "Russia and Ukraine begin U.S.-mediated prisoner swap",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-15T15:05:31+00:00",
-   "summary": "Sherrod Brown, who represented Ohio in the Senate for almost two decades until he lost reelection in 2024, was sworn in early to return to the Senate.",
-   "url": "https://www.cbsnews.com/news/sherrod-brown-sworn-in-ohio-senator/",
+   "published": "2026-12-15T15:35:29+00:00",
+   "summary": "Russia and Ukraine exchanged prisoners at the Belarus border Tuesday, with 500 captive troops from each side being handed over.",
+   "url": "https://www.cbsnews.com/news/russia-ukraine-prisoner-exchange-belarus-border-us-mediated/",
    "breaking": false,
    "marked": false
   },
@@ -143,9 +153,49 @@
    "title": "Coyote grief study's federal funding pulled over alleged \"inhumane\" tactics",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-15T15:01:49+00:00",
+   "published": "2026-12-15T15:28:38+00:00",
    "summary": "Federal funding for a study examining grief in coyotes has been terminated after the U.S. Department of Agriculture pulled its support from the project.",
    "url": "https://www.cbsnews.com/news/funding-coyote-grief-study-pulled-usda-national-science-foundation-inhumane-tactics/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:24:51+00:00",
+   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
+   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Here's how big a pay hike most U.S. workers can expect in 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:19:41+00:00",
+   "summary": "Pay raises in 2027 are likely to be similar to this year's merit increases, according to a recent survey of employers' compensation plans.",
+   "url": "https://www.cbsnews.com/news/2027-pay-raises-mercer-survey-compensation-budgets/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Regina King on starring in \"Children of Blood and Bone\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:16:17+00:00",
+   "summary": "Regina King joins \"CBS Mornings\" to discuss her latest role in \"Children of Blood and Bone.\"",
+   "url": "https://www.cbsnews.com/video/regina-king-on-starring-in-children-of-blood-and-bone/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sherrod Brown sworn in as Ohio senator in early return to Congress",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T15:05:31+00:00",
+   "summary": "Sherrod Brown, who represented Ohio in the Senate for almost two decades until he lost reelection in 2024, was sworn in early to return to the Senate.",
+   "url": "https://www.cbsnews.com/news/sherrod-brown-sworn-in-ohio-senator/",
    "breaking": false,
    "marked": false
   },
@@ -166,16 +216,6 @@
    "published": "2026-12-15T14:52:25+00:00",
    "summary": "Dr. Sue Varma, a board-certified psychiatrist, joins \"CBS Mornings\" to discuss ways people can navigate holiday stress.",
    "url": "https://www.cbsnews.com/video/tips-for-handling-the-holiday-mental-load-from-a-board-certified-psychiatrist/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "2 hurt after hammer attack in Rockefeller Center subway station, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T14:51:00+00:00",
-   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
-   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
    "breaking": false,
    "marked": false
   },
@@ -320,16 +360,6 @@
    "marked": false
   },
   {
-   "title": "European leaders criticize Putin at G20 over Ukraine war",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:49:40+00:00",
-   "summary": "European leaders gathering at President Trump's Doral, Florida, golf resort for the G20 summit lashed out at Russian President Vladimir Putin over the Ukraine war. President Trump refused to criticize the leader, saying it \"takes two to tango.\" Ed O'Keefe reports.",
-   "url": "https://www.cbsnews.com/video/european-leaders-criticize-putin-at-g20-over-ukraine-war/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Should you invest in gold in 2027? 3 things to consider now",
    "source": "CBS News",
    "scope": "national",
@@ -370,36 +400,6 @@
    "marked": false
   },
   {
-   "title": "Strong reactions follow newly released surveillance video of Jacky Liang's subway attack",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:30:52+00:00",
-   "summary": "Newly released New York City subway surveillance video was played in court Monday, and shows the interactions leading up to the deadly beating of Brooklyn chef Jacky Liang. Shanelle Kaul and Caroline Polisi have more.",
-   "url": "https://www.cbsnews.com/video/strong-reactions-follow-newly-released-surveillance-video-of-jacky-liangs-subway-attack/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Eye Opener: Planes collide on JFK taxiway",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T13:18:06+00:00",
-   "summary": "Two planes collided on a JFK taxiway overnight, injuring a few people, officials said. All that and all that matters in today's Eye Opener.",
-   "url": "https://www.cbsnews.com/video/eye-opener-planes-collide-on-jfk-taxiway/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What to know about the G20 summit at Trump's Doral resort",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T12:37:55+00:00",
-   "summary": "President Trump is scheduled to host Chinese President Xi Jinping for a private dinner on Tuesday evening, which a senior U.S. official described as a \"fairly unscripted meeting.\"",
-   "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "G20 begins with notable absences. And, teen to be charged as adult in Liang killing",
    "source": "NPR News",
    "scope": "national",
@@ -420,22 +420,22 @@
    "marked": false
   },
   {
-   "title": "Social media influencer shot and killed during livestream",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T11:17:52+00:00",
-   "summary": "Carlos Aguilar Le\u00f3n was showcasing hats during a Facebook livestream from his shop when he was shot multiple times and collapsed.",
-   "url": "https://www.cbsnews.com/news/social-media-personality-killed-livestream-mexico/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-15T11:11:00+00:00",
    "summary": "As Washington scrutinized the flow of advanced Nvidia AI chips this year, server maker Super Micro dramatically ramped up its D.C. lobbying, hiring top firms to weigh in on export controls.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Putin tells the G20 in a video address that Russia is open to peace with Ukraine",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T10:16:20+00:00",
+   "summary": "Putin's rare video address at the Group of 20 summit and the outcry from European leaders highlighted the Russian leader's defiance of international pressure to halt the fighting in Ukraine.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6079629/putin-g20-ukraine",
    "breaking": false,
    "marked": false
   }
