@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T08:16:26.159585+00:00",
+ "updated": "2026-12-15T08:46:14.630090+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
@@ -110,22 +110,32 @@
    "marked": false
   },
   {
-   "title": "Kansas City mayor alleges Benson using K.C. as \u2018tool\u2019 in reported Pelicans negotiations",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T02:30:07+00:00",
-   "summary": "Kansas City Mayor Quinton Lucas called out Gayle Benson in a series of posts on X this past weekend.",
-   "url": "https://www.wlox.com/2026/12/14/kansas-city-mayor-alleges-benson-using-kc-tool-reported-pelicans-negotiations/",
+   "title": "Judge dismisses classified leak case against ex-FBI director James Comey",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T08:38:01+00:00",
+   "summary": "A federal judge on Monday dismissed a criminal case accusing former FBI Director James Comey of authorizing a leak of classified information to a journalist. The Trump administration has made three separate attempts to prosecute Comey.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6079609/judge-dismisses-case-james-comey",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "New independent pharmacy opens its doors in D\u2019Iberville",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T02:26:18+00:00",
-   "summary": "While several independent pharmacies along the coast have closed this year a new one has opened its doors in D\u2019Iberville.",
-   "url": "https://www.wlox.com/2026/12/15/new-independent-pharmacy-opens-its-doors-diberville/",
+   "title": "3 injured after 2 aircraft collide at John F. Kennedy airport",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T08:36:51+00:00",
+   "summary": "Port Authority Police Department said three injuries were reported after two aircraft tails made contact with each other on a taxiway at John F. Kennedy Airport.",
+   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "A fake job offer led a couple into the world of Southeast Asia's scam compounds",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T08:21:29+00:00",
+   "summary": "Thousands of people are lured into Southeast Asia's scam compounds through fake job offers. A Thai couple tells NPR how they were trafficked to Cambodia and forced to help launder money from online fraud.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6079597/a-fake-job-offer-asia-scam-compounds",
    "breaking": false,
    "marked": false
   },
