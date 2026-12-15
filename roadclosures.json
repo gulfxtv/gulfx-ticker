@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T09:24:10-06:00",
+ "generated": "2026-12-15T09:39:24-06:00",
  "source": "MDOT incidents (traffic-data.json) \u00b7 city-published notices (cityalerts.json) \u00b7 parade closures as published (mardigras.json)",
  "note": "Closures exactly as published by each source. No machine-readable parade/road-closure permit list is published by Coast cities that we have found, so permit status is not claimed.",
  "sources": {
   "mdot": {
    "file": "traffic-data.json",
-   "updated": "2026-12-15T15:24:09.113391+00:00",
-   "rows": 4
+   "updated": "2026-12-15T15:39:22.622469+00:00",
+   "rows": 3
   },
   "city": {
    "file": "cityalerts.json",
@@ -40,13 +40,6 @@
    "title": "I-110 between Rodriguez St EX 2 and I-10 E EX 4A",
    "detail": "Right lane closed   Northbound \u00b7 Road Work - Other",
    "until": "12/15/26 01:00 PM"
-  },
-  {
-   "kind": "mdot",
-   "label": "MDOT \u2014 LANE CLOSED",
-   "title": "I-10 between MS 605 / Lorraine Cowan Rd EX 38 and US 49 N / Hattiesburg EX 34B",
-   "detail": "Right lane closed   Westbound \u00b7 Road Work - Other",
-   "until": "12/18/26 04:30 PM"
   },
   {
    "kind": "city",
