@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T05:17:57.171823+00:00",
+ "updated": "2026-12-15T05:47:26.299034+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 24 in 6h window"
+   "note": "30 items in feed, 18 in 6h window"
   }
  },
  "items": [
@@ -290,26 +290,6 @@
    "marked": false
   },
   {
-   "title": "Historic church vandalized, pastor says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T23:40:42+00:00",
-   "summary": "For 160 years, the church has been a resource to North Omaha, Pastor Benjamin Finnell said.",
-   "url": "https://www.wlox.com/2026/12/14/historic-church-vandalized-pastor-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Highway Patrol urges drivers to avoid distractions during holiday travel",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-14T23:34:54+00:00",
-   "summary": "Trooper says troopers worked 195 crashes statewide during last year\u2019s Christmas holiday",
-   "url": "https://www.wlox.com/2026/12/14/highway-patrol-urges-drivers-avoid-distractions-during-holiday-travel/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Europeans challenge Putin on Ukraine invasion at G20 summit",
    "source": "CBS News",
    "scope": "national",
@@ -436,6 +416,26 @@
    "published": "2026-12-15T00:36:25+00:00",
    "summary": "In Oklahoma, an entire small-town police force has resigned after one of its officers pepper-sprayed and repeatedly tased a 70-year-old woman. Jason Allen reports.",
    "url": "https://www.cbsnews.com/video/oklahoma-officer-repeatedly-tases-pepper-sprays-70-year-old-woman/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "New NYC subway video shows moments before Jacky Liang's beating death",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T00:34:31+00:00",
+   "summary": "Warning: Disturbing video. A 17-year-old, one of the three suspects charged in the murder of Jacky Liang, will be tried as an adult. Shanelle Kaul has more details on Monday's court proceedings.",
+   "url": "https://www.cbsnews.com/video/new-nyc-subway-video-shows-moments-before-jacky-liangs-beating-death/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ukraine dominates G20 discussions as Putin virtually joined in, Zelenskyy not invited",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T00:31:39+00:00",
+   "summary": "President Trump hosted world leaders at his own golf resort outside of Miami for the G20 Summit. In addition to trade, war was a big topic of discussion on Monday. Ed O'Keefe has the details.",
+   "url": "https://www.cbsnews.com/video/ukraine-dominates-g20-discussions-putin-virtually-joined-zelenskyy-not-invited/",
    "breaking": false,
    "marked": false
   }
