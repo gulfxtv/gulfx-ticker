@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T10:16:51.444074+00:00",
+ "updated": "2026-12-15T10:47:08.057212+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,15 +30,35 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 1 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "In Holmes County, most murder suspects walk free",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-15T10:30:00+00:00",
+   "summary": "Many homicide cases in Holmes County break down amid communication issues, low bonds, lost evidence and prosecutorial errors.",
+   "url": "https://mississippitoday.org/2026/12/15/in-holmes-county-most-murder-suspects-walk-free/?utm_medium=rss",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Is this the easiest place in America to get away with murder?",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-15T10:30:00+00:00",
+   "summary": "While homicides number in the hundreds in large metropolitan areas, Holmes County leads the nation in gun homicides per capita.",
+   "url": "https://mississippitoday.org/2026/12/15/holmes-county-murder/?utm_medium=rss",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "S&P 500 drops 1.2% after an early gain for US stocks quickly evaporates",
    "source": "WXXV",
@@ -46,6 +66,16 @@
    "published": "2026-12-15T05:00:03+00:00",
    "summary": "By STAN CHOE NEW YORK (AP) \u2014 U.S. stocks dropped Monday after an early rally quickly evaporated in a shaky day of trading. The S&P 500 fell 1.2% after erasing a gain of nearly 1% from the morning. The market\u2019s moves were unsettled, but they were still more modest than the index\u2019s",
    "url": "https://www.wxxv25.com/sp-500-drops-1-2-after-an-early-gain-for-us-stocks-quickly-evaporates/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Putin tells the G20 in a video address that Russia is open to peace with Ukraine",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-15T10:16:20+00:00",
+   "summary": "Putin's rare video address at the Group of 20 summit and the outcry from European leaders highlighted the Russian leader's defiance of international pressure to halt the fighting in Ukraine.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6079629/putin-g20-ukraine",
    "breaking": false,
    "marked": false
   },
@@ -116,26 +146,6 @@
    "published": "2026-12-15T08:21:29+00:00",
    "summary": "Thousands of people are lured into Southeast Asia's scam compounds through fake job offers. A Thai couple tells NPR how they were trafficked to Cambodia and forced to help launder money from online fraud.",
    "url": "https://www.npr.org/2026/12/15/nx-s1-6079597/a-fake-job-offer-asia-scam-compounds",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Europeans challenge Putin on Ukraine invasion at G20 summit",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T04:27:50+00:00",
-   "summary": "President Trump didn't challenge Russian President Vladimir Putin's claims about his Ukraine invasion, but European leaders did.",
-   "url": "https://www.cbsnews.com/news/trump-g20-european-leaders-russia-putin-ukraine-invasion-g20/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "17-year-old accused of killing Jacky Liang pleads not guilty",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T04:24:46+00:00",
-   "summary": "The 17-year-old suspect accused of murdering Brooklyn chef Jacky Liang pleaded not guilty as a judge ruled that he will be tried as an adult.",
-   "url": "https://www.cbsnews.com/news/jacky-liang-nyc-subway-attack-teen-suspects-court/",
    "breaking": false,
    "marked": false
   }
