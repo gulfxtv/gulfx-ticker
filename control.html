@@ -750,22 +750,34 @@ function prOnProgram(p){if(!p||!p.now)return;prData=p;prAt=Date.now();prRender()
 setInterval(prRender,1000);
 function prSkip(){sendCmd({type:'skip'},'skip to next item');
  status('Skip sent — next item in ~1s (locks/slate still outrank).');}
+function prOptimisticQueue(label,dur,kind,qid,index){
+ /* Dec 15: show the queued item in the cue INSTANTLY on click —
+    waiting for the channel snapshot made cameras look un-queued. */
+ try{ if(!prData||!Array.isArray(prData.q))return;
+  if(prData.q.some(it=>it[4]===qid))return;
+  const item=[label,Date.now(),dur||25,kind,qid];
+  const vq=prData.q.filter(it=>['video','camera','camscene'].includes(it[3]));
+  if(index!=null){const at=prData.q.indexOf(vq[Math.min(index,vq.length)]);
+   if(at>=0)prData.q.splice(at,0,item); else prData.q.splice(vq.length,0,item);}
+  else prData.q.splice(vq.length,0,item);
+  prListSig=''; prRender();
+ }catch(e){}}
 function prQueueAdd(label,path,index){
  const cmd={type:'queueVideo',video:path,label:label,qid:'q'+Date.now(),dur:60};
  if(index!=null)cmd.index=index;
- sendCmd(cmd,'queue video '+label);
+ prOptimisticQueue(label,60,'video',cmd.qid,index); sendCmd(cmd,'queue video '+label);
  status('Queued '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
 function prQueueCamScene(label,scene,dur,index){
  const cmd={type:'queueCamera',kind:'camscene',scene:scene,label:label,
   qid:'q'+Date.now(),dur:dur||25};
  if(index!=null)cmd.index=index;
- sendCmd(cmd,'queue '+label);
+ prOptimisticQueue(label,cmd.dur,'camscene',cmd.qid,index); sendCmd(cmd,'queue '+label);
  status('Queued '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
 function prQueueCamera(label,host,stream,city,index){
  const cmd={type:'queueCamera',kind:'camera',host:host,stream:stream,
   label:label+(city?' · '+city:''),qid:'q'+Date.now(),dur:20};
  if(index!=null)cmd.index=index;
- sendCmd(cmd,'queue camera '+label);
+ prOptimisticQueue(cmd.label,20,'camera',cmd.qid,index); sendCmd(cmd,'queue camera '+label);
  status('Queued camera '+(index!=null?'at cue position '+(index+1):'after current item')+': '+label);}
 /* individual MDOT cameras (Luke, Dec 15 2:18 AM): same inventory the
    channel wall airs, thumbnails + search + drag/+Queue per camera */
@@ -1099,7 +1111,7 @@ document.addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='h')toggleHold();
  if(e.key.toLowerCase()==='r')resumeRotation();});
 </script>
-<script src="relay-control.js?v=20261214rundown1"></script>
+<script src="relay-control.js?v=20261215camq2"></script>
 <script>try{window.__relayControl=CoastBeaconRelayControl.start();}catch(e){}
 try{if(window.__relayOn){window.__relayOn('level',function(env){
  boardLevelAt=Date.now();

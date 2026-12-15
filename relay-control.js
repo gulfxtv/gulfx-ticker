@@ -284,6 +284,8 @@ function signEnv(env) {
         headers: { 'Content-Type': 'text/plain' }
       }).then(function (r) {
         if (r && r.status === 429) {
+          if (mqttUp) { stats.sent++; global.__relayLastSent = now();
+            status('Sent via MQTT relay (ntfy rate-limited — backup carried it).'); return true; }
           stats.sendFail++;
           status('Relay rate-limited (ntfy free quota) — command still going via control.json (30-90s).');
           return false;
@@ -296,9 +298,13 @@ function signEnv(env) {
         stats.sent++; global.__relayLastSent = now();
         return true;
       }).catch(function () {
-        /* Dec 14: ntfy sends CORS headers, so a rejected fetch means
-           the POST never landed (network/proxy down). Do NOT claim
-           sent — Luke hit TAKE, saw "sent", nothing aired. */
+        /* Dec 15: MQTT is a full second transport — if it's up, the
+           command DID go out even when ntfy fetch dies. Saying FAILED
+           made Luke think control/cameras were down while the cue
+           landed. Only claim failure when BOTH transports are down. */
+        if (mqttUp) { stats.sent++; global.__relayLastSent = now();
+          status('Sent via MQTT relay (ntfy unreachable — backup carried it).');
+          return true; }
         stats.sendFail++;
         status('Relay send FAILED (network) — command did NOT go out. Check connection, then TAKE again.');
         return false;
