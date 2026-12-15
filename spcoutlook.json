@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-15T05:52:19.969389Z",
+ "fetched_at": "2026-12-15T07:52:25.377187Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -33,45 +33,40 @@
   {
    "day": 1,
    "label": "Today",
-   "date": "2026-12-14",
-   "category": "NONE",
-   "category_label": "No risk",
-   "dn": 0,
-   "valid": "2026-12-15T01:00:00+00:00",
-   "valid_end": "2026-12-15T12:00:00+00:00",
-   "issue": "2026-12-15T01:12:00+00:00",
-   "forecaster": "Kerr",
-   "areas": {
-    "TSTM": [
-     "Mobile",
-     "Pensacola"
-    ]
-   }
-  },
-  {
-   "day": 2,
-   "label": "Tomorrow",
    "date": "2026-12-15",
    "category": "NONE",
    "category_label": "No risk",
    "dn": 0,
    "valid": "2026-12-15T12:00:00+00:00",
    "valid_end": "2026-12-16T12:00:00+00:00",
-   "issue": "2026-12-14T17:30:00+00:00",
-   "forecaster": "Wendt",
+   "issue": "2026-12-15T05:53:00+00:00",
+   "forecaster": "Kerr/Squitieri",
    "areas": {}
   },
   {
-   "day": 3,
-   "label": "Wed",
+   "day": 2,
+   "label": "Tomorrow",
    "date": "2026-12-16",
    "category": "NONE",
    "category_label": "No risk",
    "dn": 0,
    "valid": "2026-12-16T12:00:00+00:00",
    "valid_end": "2026-12-17T12:00:00+00:00",
-   "issue": "2026-12-14T19:17:00+00:00",
-   "forecaster": "Wendt",
+   "issue": "2026-12-15T06:32:00+00:00",
+   "forecaster": "Leitman",
+   "areas": {}
+  },
+  {
+   "day": 3,
+   "label": "Thu",
+   "date": "2026-12-17",
+   "category": "NONE",
+   "category_label": "No risk",
+   "dn": 0,
+   "valid": "2026-12-17T12:00:00+00:00",
+   "valid_end": "2026-12-18T12:00:00+00:00",
+   "issue": "2026-12-15T07:37:00+00:00",
+   "forecaster": "Leitman",
    "areas": {}
   }
  ],
@@ -82,172 +77,16 @@
   "label": null,
   "date": null
  },
- "map_day": 1,
+ "map_day": 3,
  "map": {
-  "day": 1,
+  "day": 3,
   "window": [
    -97.5,
    27.5,
    -83.5,
    32.0
   ],
-  "polygons": [
-   {
-    "label": "TSTM",
-    "fill": "#C1E9C1",
-    "stroke": "#55BB55",
-    "rings": [
-     [
-      [
-       -84.1162,
-       29.6841
-      ],
-      [
-       -84.467,
-       29.438
-      ],
-      [
-       -85.018,
-       29.246
-      ],
-      [
-       -85.675,
-       29.436
-      ],
-      [
-       -85.767,
-       29.696
-      ],
-      [
-       -85.985,
-       29.876
-      ],
-      [
-       -86.462,
-       30.068
-      ],
-      [
-       -87.771,
-       29.878
-      ],
-      [
-       -88.406,
-       29.863
-      ],
-      [
-       -88.5119,
-       29.6168
-      ],
-      [
-       -88.24,
-       31.16
-      ],
-      [
-       -87.16,
-       33.15
-      ],
-      [
-       -83.37,
-       31.28
-      ],
-      [
-       -84.1162,
-       29.6841
-      ]
-     ],
-     [
-      [
-       -82.535,
-       26.48
-      ],
-      [
-       -83.183,
-       27.781
-      ],
-      [
-       -83.156,
-       28.373
-      ],
-      [
-       -83.014,
-       28.465
-      ],
-      [
-       -83.0218,
-       28.7297
-      ]
-     ]
-    ]
-   },
-   {
-    "label": "MRGL",
-    "fill": "#66A366",
-    "stroke": "#005500",
-    "rings": [
-     [
-      [
-       -84.59,
-       32.8
-      ],
-      [
-       -85.85,
-       32.53
-      ]
-     ],
-     [
-      [
-       -82.535,
-       26.48
-      ],
-      [
-       -83.183,
-       27.781
-      ],
-      [
-       -83.156,
-       28.373
-      ],
-      [
-       -83.014,
-       28.465
-      ],
-      [
-       -82.9982,
-       28.597
-      ]
-     ]
-    ]
-   },
-   {
-    "label": "SLGT",
-    "fill": "#FFE066",
-    "stroke": "#DDAA00",
-    "rings": [
-     [
-      [
-       -82.535,
-       26.48
-      ],
-      [
-       -83.105,
-       27.532
-      ],
-      [
-       -83.07,
-       27.615
-      ],
-      [
-       -83.183,
-       27.781
-      ],
-      [
-       -83.1651,
-       28.2892
-      ]
-     ]
-    ]
-   }
-  ]
+  "polygons": []
  },
  "stale_after_hours": 6,
  "note": "TSTM (general thunderstorms) is not an organised severe-weather category. MRGL and above are SPC severe-risk categories."
