@@ -19,7 +19,7 @@ border-bottom:2px solid var(--edge);flex-wrap:wrap}
 .logo{font-weight:900;letter-spacing:1px;font-size:19px}.logo span{color:var(--gold)}
 #clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px}
 #conn{margin-left:auto;font-size:13px;color:var(--dim)}
-main{display:grid;grid-template-columns:1fr 300px;gap:14px;padding:14px;max-width:1500px;margin:auto}
+main{display:grid;grid-template-columns:1fr 360px;gap:14px;padding:14px;max-width:1500px;margin:auto}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 .panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px;margin-bottom:14px}
 .mons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -76,12 +76,14 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 #pr-list .t{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800;white-space:nowrap}
 #pr-list b{flex:1}
 #pr-list .dur{color:var(--dim);font-size:12px;white-space:nowrap}
-#pr-list button{min-height:32px;padding:2px 9px}
+#pr-list button{min-height:42px;min-width:38px;padding:2px 8px;font-size:16px}
 .vidrow{display:flex;gap:6px;cursor:grab}.vidrow:active{cursor:grabbing}
 .vidrow>button:first-child{flex:1;text-align:left;font-weight:700}
-#pr-list li.vq{cursor:grab}#pr-list li.vq:active{cursor:grabbing}
+#pr-list li{cursor:grab;min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
+#pr-list li:active{cursor:grabbing}
+#pr-list li.sel{outline:3px solid var(--green);background:#14301f}
+#pr-list li:focus-visible{outline:3px solid var(--gold)}
 #pr-list .grip{color:var(--gold);font-weight:900;letter-spacing:-2px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;padding:10px 8px;margin:-7px 0;font-size:20px;line-height:1}
-#pr-list li.vq{touch-action:none;user-select:none;-webkit-user-select:none}
 #pr-dragclone{position:fixed;z-index:9999;pointer-events:none;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.6);border:2px solid var(--gold);border-radius:8px;background:var(--panel2);color:var(--ink);padding:10px 12px;font-weight:800;font-size:14px}
 #pr-list li.dragging,.vidrow.dragging{opacity:.35}
 #pr-list li.drop-before{box-shadow:0 -3px 0 var(--gold)}
@@ -667,7 +669,8 @@ function prTime(ms){return new Date(ms).toLocaleTimeString('en-US',
  {timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',second:'2-digit'});}
 function prDur(sec){sec=Math.max(0,Math.round(sec));
  return sec>=60?Math.floor(sec/60)+'m '+String(sec%60).padStart(2,'0')+'s':sec+'s';}
-let prDrag=null,prDropPos=null,prPointerDown=false,prListSig='';
+let prDrag=null,prDropPos=null,prPointerDown=false,prListSig='',prSelKey='';
+const PR_QKINDS=['video','camera','camscene','sceneq'];
 function prRender(){
  const stale=!prData||Date.now()-prAt>20000;
  if(!prData){$('pr-nowname').textContent='Waiting for channel…';
@@ -686,26 +689,33 @@ function prRender(){
  $('pgmname').textContent=n.l||'Rotation';
  $('pgmsub').textContent='On air now'+(n.d?' · '+n.d:'')+
   (n.en?' · ends '+prTime(n.en)+' CT':'');
- const _sig=(prData.q||[]).map(it=>it[0]+'|'+(it[4]||'')+'|'+Math.round(it[1]/60000)).join('~');
+ const _sig=(prData.q||[]).map(it=>it[0]+'|'+it[3]+'|'+(it[4]||'')+'|'+Math.round(it[1]/60000)).join('~')+'#'+prSelKey;
  if(!prDrag&&!prPointerDown&&_sig!==prListSig){prListSig=_sig; /* rebuilding every second killed real mouse drags before dragstart */
-  let vqN=0;
+  /* Luke Dec 15 2:40 AM: EVERY cue row selectable + movable — rotation
+     videos included, not just gold queued ones. */
   $('pr-list').innerHTML=(prData.q||[]).map((it,i)=>{
-   const isV=['video','camera','camscene'].includes(it[3]),vi=isV?vqN++:-1;
-   return '<li class="'+(i===0?'next ':'')+(isV?'vq':'')+'"'+
-   (isV?' draggable="true" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Drag to reorder"':'')+'>'+
-   (isV?'<span class="grip">⠿</span>':'')+
+   const isQ=PR_QKINDS.includes(it[3]);
+   const key=String(it[4]||it[0]);
+   return '<li class="'+(i===0?'next ':'')+(isQ?'vq ':'')+(key===prSelKey?'sel':'')+
+   '" tabindex="0" role="button" data-qid="'+prEsc(key)+'" data-vi="'+i+
+   '" title="Tap to select · drag to move">'+
+   '<span class="grip">⠿</span>'+
    '<span class="t">'+prTime(it[1])+'</span><b>'+(i===0?'NEXT · ':'')+prEsc(it[0])+
-   (it[3]==='video'?' 🎬':isV?' 📷':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
-   (isV?'<button data-mv="-1" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Move up">▲</button>'+
-        '<button data-mv="1" data-qid="'+prEsc(it[4])+'" data-vi="'+vi+'" title="Move down">▼</button>'+
-        '<button data-rm="'+prEsc(it[4])+'" title="Remove">✕</button>':'')+'</li>';}).join('')||
+   (it[3]==='video'?' 🎬':(it[3]==='camera'||it[3]==='camscene')?' 📷':'')+'</b><span class="dur">'+prDur(it[2])+'</span>'+
+   '<button data-mv="-1" data-vi="'+i+'" title="Move up">▲</button>'+
+   '<button data-mv="1" data-vi="'+i+'" title="Move down">▼</button>'+
+   '<button data-rm="'+i+'" title="Remove from cue">✕</button></li>';}).join('')||
    '<li><b class="note">Queue empty — drag a video or camera here.</b></li>';
-  document.querySelectorAll('#pr-list button[data-rm]').forEach(b=>b.onclick=()=>
-   sendCmd({type:'queueRemove',qid:b.dataset.rm},'remove queued item'));
-  document.querySelectorAll('#pr-list button[data-mv]').forEach(b=>b.onclick=()=>
-   prQueueMove(b.dataset.qid,(+b.dataset.vi)+(+b.dataset.mv)));
-  document.querySelectorAll('#pr-list li.vq').forEach(li=>{
-   li.removeAttribute('draggable');
+  document.querySelectorAll('#pr-list button[data-rm]').forEach(b=>b.onclick=e=>{
+   e.stopPropagation();prCueRemove(+b.dataset.rm);});
+  document.querySelectorAll('#pr-list button[data-mv]').forEach(b=>b.onclick=e=>{
+   e.stopPropagation();const i=+b.dataset.vi;prCueReorder(i,i+(+b.dataset.mv));});
+  document.querySelectorAll('#pr-list li[data-vi]').forEach(li=>{
+   li.addEventListener('keydown',e=>{
+    const i=+li.dataset.vi;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();prSelect(i);}
+    else if(e.key==='ArrowUp'){e.preventDefault();prCueReorder(i,i-1);}
+    else if(e.key==='ArrowDown'){e.preventDefault();prCueReorder(i,i+1);}});
    li.addEventListener('pointerdown',e=>{
     if(e.target.closest('button'))return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
@@ -713,7 +723,7 @@ function prRender(){
     const sx=e.clientX,sy=e.clientY;let started=false,clone=null;
     const move=ev=>{
      if(!started&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
-     if(!started){started=true;prDrag={kind:'move',qid:li.dataset.qid,from:+li.dataset.vi};
+     if(!started){started=true;prDrag={kind:'move',from:+li.dataset.vi};
       li.classList.add('dragging');
       clone=document.createElement('div');clone.id='pr-dragclone';
       clone.textContent='⠿ '+li.querySelector('b').textContent;
@@ -731,8 +741,8 @@ function prRender(){
      if(clone)clone.remove();
      if(started&&prDrag){const pos=prDropPos!=null?prDropPos:prDropIndex(ev).pos;
       const d=prDrag;prDrag=null;prDropPos=null;prClearDropMarks();
-      prListSig=''; /* force rebuild with new order */
-      prQueueMove(d.qid,pos>d.from?pos-1:pos);}
+      prCueReorder(d.from,pos>d.from?pos-1:pos);}
+     else prSelect(+li.dataset.vi); /* tap = select */
      prRender();};
     const cancel=()=>{document.removeEventListener('pointermove',move);
      document.removeEventListener('pointerup',up);
@@ -744,9 +754,46 @@ function prRender(){
     document.addEventListener('pointercancel',cancel);});});
  }
  $('pr-note').textContent='Live from the channel · updated '+prTime(prAt)+' CT · times estimated. '+
-  'Gold = queued video — grab ⠿ (or the row) and drag up/down to reorder. ▲▼ also work. Skip advances.';
+  'Tap any cue item to select it. Drag any row (or ▲▼) to move it — the order you set is the order that airs. Gold = queued. Skip advances.';
 }
 function prOnProgram(p){if(!p||!p.now)return;prData=p;prAt=Date.now();prRender();}
+function prSelect(i){
+ const it=prData&&prData.q&&prData.q[i];if(!it)return;
+ prSelKey=String(it[4]||it[0]);prListSig='';
+ if((it[3]==='scene'||it[3]==='sceneq')&&it[5])setPreview(selScene(it[0],it[5]));
+ else if(it[3]==='video'&&it[5])setPreview({kind:'video',path:it[5],label:it[0],key:'video|'+it[5]});
+ status('Selected: '+it[0]+' — drag or ▲▼ to move it in the cue, TAKE airs the preview.');
+ prRender();}
+function prCueApply(list,msg){
+ /* Send the whole displayed cue in Luke's order. Rotation scenes
+    materialize channel-side (sceneq) so his order airs as set. */
+ if(!prData)return;
+ const items=list.map((it,i)=>{
+  if(it[3]==='scene'){
+   const qid='s'+String(it[5]||it[4]).replace(/^scene-/,'')+'-'+Date.now()+'-'+i;
+   it[3]='sceneq';it[4]=qid;
+   return{qid:qid,scene:it[5],label:it[0],dur:it[2]};}
+  const d={qid:String(it[4]),label:it[0],dur:it[2]};
+  if(it[6])Object.assign(d,it[6]); /* newly dropped video/camera */
+  return d;});
+ prData.q=list;prListSig='';prRender();
+ sendCmd({type:'cueSet',items:items},'set cue order');
+ status(msg);}
+function prCueReorder(from,to){
+ if(!prData||!prData.q)return;
+ const list=prData.q.slice();
+ if(from<0||from>=list.length)return;
+ to=Math.max(0,Math.min(list.length-1,to));
+ if(to===from){prSelect(from);return;}
+ const[mv]=list.splice(from,1);list.splice(to,0,mv);
+ prSelKey=String(mv[4]||mv[0]);
+ prCueApply(list,'Moved '+mv[0]+' to cue position '+(to+1)+' — airs in this order.');}
+function prCueRemove(i){
+ if(!prData||!prData.q||!prData.q[i])return;
+ const list=prData.q.slice();const[rm]=list.splice(i,1);
+ if(!list.length){prData.q=[];prListSig='';prRender();
+  sendCmd({type:'queueClear'},'clear cue');status('Cue cleared.');return;}
+ prCueApply(list,'Removed '+rm[0]+' from the cue.');}
 setInterval(prRender,1000);
 function prSkip(){sendCmd({type:'skip'},'skip to next item');
  status('Skip sent — next item in ~1s (locks/slate still outrank).');}
@@ -756,7 +803,7 @@ function prOptimisticQueue(label,dur,kind,qid,index){
  try{ if(!prData||!Array.isArray(prData.q))return;
   if(prData.q.some(it=>it[4]===qid))return;
   const item=[label,Date.now(),dur||25,kind,qid];
-  const vq=prData.q.filter(it=>['video','camera','camscene'].includes(it[3]));
+  const vq=prData.q.filter(it=>PR_QKINDS.includes(it[3]));
   if(index!=null){const at=prData.q.indexOf(vq[Math.min(index,vq.length)]);
    if(at>=0)prData.q.splice(at,0,item); else prData.q.splice(vq.length,0,item);}
   else prData.q.splice(vq.length,0,item);
@@ -811,11 +858,11 @@ $('camsearch').addEventListener('input',renderCameras);
 function prQueueMove(qid,index){
  index=Math.max(0,index);
  /* optimistic reorder so the cue moves instantly on screen */
- if(prData&&prData.q){const vqs=prData.q.filter(it=>['video','camera','camscene'].includes(it[3]));
+ if(prData&&prData.q){const vqs=prData.q.filter(it=>PR_QKINDS.includes(it[3]));
   const from=vqs.findIndex(it=>it[4]===qid);
   if(from>=0){const[mv]=vqs.splice(from,1);
    vqs.splice(Math.min(index,vqs.length),0,mv);let k=0;
-   prData.q=prData.q.map(it=>['video','camera','camscene'].includes(it[3])?vqs[k++]:it);prListSig='';}}
+   prData.q=prData.q.map(it=>PR_QKINDS.includes(it[3])?vqs[k++]:it);prListSig='';}}
  sendCmd({type:'queueMove',qid:qid,index:index},'move queued video');
  status('Moved queued video to cue position '+(index+1)+'.');}
 function prDragEnd(){prDrag=null;prDropPos=null;
@@ -825,20 +872,17 @@ function prClearDropMarks(){
  document.querySelectorAll('#pr-list li').forEach(li=>li.classList.remove('drop-before','drop-after'));
  $('pr-list').classList.remove('drop-end');}
 function prDropIndex(e){
- /* insertion position among queued videos for a drop at this event */
- const items=[...document.querySelectorAll('#pr-list li')];
+ /* insertion position among ALL cue rows for a drop at this event */
+ const items=[...document.querySelectorAll('#pr-list li[data-vi]')];
  for(const li of items){
   const r=li.getBoundingClientRect();
-  if(e.clientY<r.top+r.height/2){
-   if(li.dataset.vi!=null)return{pos:+li.dataset.vi,li:li,after:false};
-   return{pos:document.querySelectorAll('#pr-list li.vq').length,li:li,after:false};}
- }
+  if(e.clientY<r.top+r.height/2)return{pos:+li.dataset.vi,li:li,after:false};}
  const last=items[items.length-1];
- return{pos:document.querySelectorAll('#pr-list li.vq').length,li:last||null,after:true};}
+ return{pos:items.length,li:last||null,after:true};}
 (function(){
  const list=$('pr-list');
  list.addEventListener('dragover',e=>{if(!prDrag)return;e.preventDefault();
-  e.dataTransfer.dropEffect=prDrag.kind==='add'?'copy':'move';
+  e.dataTransfer.dropEffect=(prDrag.kind==='add'||prDrag.kind==='addcam')?'copy':'move';
   const d=prDropIndex(e);prDropPos=d.pos;prClearDropMarks();
   if(d.li)d.li.classList.add(d.after?'drop-after':'drop-before');
   else list.classList.add('drop-end');});
@@ -846,9 +890,17 @@ function prDropIndex(e){
  list.addEventListener('drop',e=>{if(!prDrag)return;e.preventDefault();
   const pos=prDropPos!=null?prDropPos:prDropIndex(e).pos;
   const d=prDrag;prDrag=null;prDropPos=null;prClearDropMarks();
-  if(d.kind==='add')prQueueAdd(d.label,d.path,pos);
-  else if(d.kind==='addcam')prQueueCamera(d.label,d.host,d.stream,d.city,pos);
-  else prQueueMove(d.qid,pos>d.from?pos-1:pos);
+  if(d.kind==='add'||d.kind==='addcam'){
+   const list=(prData&&prData.q?prData.q.slice():[]);
+   const qid='q'+Date.now();
+   const item=d.kind==='add'
+    ?[d.label,Date.now(),60,'video',qid,d.path,{video:d.path}]
+    :[d.label+(d.city?' · '+d.city:''),Date.now(),20,'camera',qid,'',
+      {kind:'camera',host:d.host,stream:d.stream}];
+   list.splice(Math.max(0,Math.min(list.length,pos)),0,item);
+   prSelKey=qid;
+   prCueApply(list,'Queued at cue position '+(pos+1)+': '+d.label);}
+  else if(d.kind==='move')prCueReorder(d.from,pos>d.from?pos-1:pos);
   prRender();});
 })();
 function prQueuePreview(){
