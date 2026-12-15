@@ -2845,6 +2845,24 @@
 #bcastlower .sev{background:#dc2626;color:#fff;font-weight:900;padding:5px 14px;border-radius:5px;font-size:20px;letter-spacing:.08em;white-space:nowrap}
 #bcastlower .txt{flex:1;color:#fff;font-weight:700;font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bcastlower .clk{color:#fca5a5;font-weight:800;font-size:20px;white-space:nowrap}
+
+/* Our elements on broadcast scene (Luke Dec 15) */
+#bcastbug{position:absolute;z-index:8;top:20px;right:22px;display:flex;align-items:center;gap:12px;background:rgba(8,20,38,.88);border:1px solid #f5b921;border-radius:12px;padding:7px 14px 7px 7px}
+#bcastbug img.beacon{width:72px;height:72px;border-radius:50%;object-fit:cover}
+#bcastbug .bt{line-height:1.05}#bcastbug .bt b{color:#fff;font-size:24px;letter-spacing:.05em;display:block}
+#bcastbug .bt b span{color:#f5b921}#bcastbug .bt small{color:#9fc2e8;font-size:14px;letter-spacing:.08em}
+#bcastbug img.gulfx{height:58px;background:#fff;border-radius:6px;padding:3px}
+#bcastsponsor{position:absolute;z-index:8;right:22px;bottom:92px;width:300px;background:rgba(8,20,38,.92);border:1px solid #22c55e;border-radius:11px;padding:9px}
+#bcastsponsor small{color:#86efac;font-weight:800;letter-spacing:.06em;font-size:14px;display:block;text-align:center}
+#bcastsponsor img{width:100%;border-radius:6px;display:block;margin-top:5px}
+#bcastsponsor .sp{color:#fff;font-weight:700;font-size:17px;text-align:center;margin-top:5px;line-height:1.25}
+#bcastcta{position:absolute;z-index:8;left:22px;top:74px;background:rgba(8,20,38,.88);border:1px solid #2a4a6b;border-left:7px solid #f5b921;border-radius:9px;padding:9px 15px;color:#fff;font-weight:800;font-size:21px}
+#bcastcta small{display:block;color:#9fc2e8;font-weight:650;font-size:16px}
+#bcastcard .viperhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+#bcastcard .viperhead img{width:118px;height:72px;object-fit:cover;object-position:center 38%;border-radius:7px;border:1px solid #f5b921}
+#bcastcard .viperhead .vt{color:#f5b921;font-weight:900;letter-spacing:.09em;font-size:21px;line-height:1.15}
+#bcastcard .viperhead .vt small{display:block;color:#9fc2e8;letter-spacing:.04em;font-weight:650;font-size:16px}
+#bcastlower .viperchip{background:#7f1d1d;border:1px solid #f5b921;color:#fff;font-weight:900;padding:5px 13px;border-radius:5px;font-size:19px;letter-spacing:.06em;white-space:nowrap}
 #bcasttag{position:absolute;z-index:8;top:18px;left:22px;background:rgba(127,29,29,.92);color:#fff;font-weight:900;letter-spacing:.1em;padding:6px 14px;border-radius:6px;font-size:19px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
@@ -2863,9 +2881,12 @@
       <div class="scene" id="scene-broadcast">
         <div id="bcastmap"></div><canvas id="bcastink"></canvas>
         <div id="bcasttag">● LIVE &bull; COAST BEACON BROADCAST</div>
+        <div id="bcastbug"><img class="beacon" src="gfx-logo-beacon.png" alt="Coast Beacon"><div class="bt"><b>COAST <span>BEACON</span></b><small>MISSISSIPPI GULF COAST &bull; ALWAYS ON</small></div><img class="gulfx" src="gfx-logo-gulfx.png" alt="GulfX TV"></div>
+        <div id="bcastcta">&#9654; Follow GulfX TV<small>Storm Viper Weather &middot; Coast Beacon &mdash; Always On</small></div>
+        <div id="bcastsponsor"><small>COAST BEACON IS BROUGHT TO YOU BY</small><img src="sponsor-greenowl.jpg" alt="Green Owl Services Pest Control"><div class="sp">Green Owl Services Pest Control<br>OwlGreenServices.com &middot; (228) 641-2256</div></div>
         <div id="bcastcard"></div>
         <div id="bcastcam"><img id="bcastcamimg" alt=""><div id="bcastcamlab"></div></div>
-        <div id="bcastlower"><span class="sev">SEVERE WX</span><span class="txt" id="bcastlowertxt">Live radar</span><span class="clk" id="bcastclock"></span></div>
+        <div id="bcastlower"><span class="viperchip" id="bcastviperchip">&#128013; STORM VIPER WEATHER TEAM</span><span class="sev">SEVERE WX</span><span class="txt" id="bcastlowertxt">Live radar</span><span class="clk" id="bcastclock"></span></div>
       </div>
       <div class="scene" id="scene-radar">
         <div class="tag">LIVE RADAR <b>&bull; GULFPORT / MISSISSIPPI COAST</b></div>
@@ -5440,11 +5461,21 @@ function bcastApply(st,fromLoad){
     properties:{color:/Tornado Warning/.test(st.alert.event||'')?'#ef4444':/Warning/.test(st.alert.event||'')?'#f97316':/Watch/.test(st.alert.event||'')?'#f5b921':'#38bdf8'},
     geometry:st.alert.geometry}]:[]});
  }
+ const els=Object.assign({bug:true,viper:true,sponsor:true,cta:true},st.elements||{});
+ $('bcastbug').style.display=els.bug?'flex':'none';
+ $('bcastsponsor').style.display=els.sponsor?'block':'none';
+ $('bcastcta').style.display=els.cta?'block':'none';
+ $('bcastviperchip').style.display=els.viper?'':'none';
  const card=$('bcastcard'),a=st.alert;
  if(a&&st.gfx!=='clear'&&st.layout!=='camera'){
   card.style.display='block';
   card.className=st.gfx==='top'?'top':(st.layout==='graphics'?'full':'');
   card.innerHTML='';
+  if(els.viper){ const vh=document.createElement('div'); vh.className='viperhead';
+   const vi=document.createElement('img'); vi.src='gfx-logo-viper.jpg'; vi.alt='Storm Viper Weather'; vh.appendChild(vi);
+   const vt=document.createElement('div'); vt.className='vt'; vt.textContent='STORM VIPER WEATHER';
+   const vs=document.createElement('small'); vs.textContent='Mississippi Gulf Coast \u00b7 GulfX TV'; vt.appendChild(vs);
+   vh.appendChild(vt); card.appendChild(vh); }
   const b=document.createElement('b'); b.textContent=String(a.event||'').toUpperCase(); card.appendChild(b);
   const ar=document.createElement('span'); ar.className='area'; ar.textContent=a.area||''; card.appendChild(ar);
   if(a.headline){ const p=document.createElement('p'); p.textContent=a.headline; card.appendChild(p); }

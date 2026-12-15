@@ -946,6 +946,9 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
           bo.layout = ['radar','compare','camera','graphics'].indexOf(bs.layout) >= 0 ? bs.layout : 'radar';
           bo.gfx = ['clear','detailed','top','pinned'].indexOf(bs.gfx) >= 0 ? bs.gfx : 'detailed';
           bo.radarTime = Math.max(0, Number(bs.radarTime) || 0);
+          var be = (bs.elements && typeof bs.elements === 'object') ? bs.elements : {};
+          bo.elements = { bug: be.bug !== false, viper: be.viper !== false,
+                          sponsor: be.sponsor !== false, cta: be.cta !== false };
           if (bs.alert && typeof bs.alert === 'object') {
             var ba = { event: cleanText(bs.alert.event || '', 80),
                        area: cleanText(bs.alert.area || '', 200),

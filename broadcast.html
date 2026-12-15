@@ -48,6 +48,25 @@ h3:first-child{margin-top:0}.row{display:flex;gap:5px;flex-wrap:wrap}.row button
 #airink{position:absolute;inset:0;z-index:5;pointer-events:none}
 .note{color:#7fa3c4;font-size:11.5px}.selinfo{color:#dbe9f7}.selinfo b{color:#fff}
 select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button:first-child{flex:1;text-align:left}
+
+/* Our elements (Luke Dec 15): Coast Beacon / GulfX TV / Storm Viper / Green Owl */
+#brandbug{position:absolute;z-index:8;top:32px;right:12px;display:flex;align-items:center;gap:8px;background:rgba(8,20,38,.88);border:1px solid #f5b921;border-radius:10px;padding:5px 10px 5px 5px;pointer-events:none}
+#brandbug img.beacon{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#brandbug .bt{line-height:1.05}#brandbug .bt b{color:#fff;font-size:15px;letter-spacing:.05em;display:block}
+#brandbug .bt b span{color:#f5b921}#brandbug .bt small{color:#9fc2e8;font-size:10px;letter-spacing:.08em}
+#brandbug img.gulfx{height:38px;background:#fff;border-radius:5px;padding:2px}
+#sponsorbug{position:absolute;z-index:8;right:12px;bottom:48px;width:190px;background:rgba(8,20,38,.92);border:1px solid #22c55e;border-radius:9px;padding:6px;pointer-events:none}
+#sponsorbug small{color:#86efac;font-weight:800;letter-spacing:.06em;font-size:9.5px;display:block;text-align:center}
+#sponsorbug img{width:100%;border-radius:5px;display:block;margin-top:3px}
+#sponsorbug .sp{color:#fff;font-weight:700;font-size:11px;text-align:center;margin-top:3px}
+#followcta{position:absolute;z-index:8;left:12px;top:32px;background:rgba(8,20,38,.88);border:1px solid #2a4a6b;border-left:5px solid #f5b921;border-radius:8px;padding:6px 11px;color:#fff;font-weight:800;font-size:13px;pointer-events:none}
+#followcta small{display:block;color:#9fc2e8;font-weight:650;font-size:11px}
+#gfxcard .viperhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+#gfxcard .viperhead img{width:74px;height:46px;object-fit:cover;object-position:center 38%;border-radius:6px;border:1px solid #f5b921}
+#gfxcard .viperhead .vt{color:#f5b921;font-weight:900;letter-spacing:.09em;font-size:13px;line-height:1.15}
+#gfxcard .viperhead .vt small{display:block;color:#9fc2e8;letter-spacing:.04em;font-weight:650}
+#lower .viperchip{background:#7f1d1d;border:1px solid #f5b921;color:#fff;font-weight:900;padding:3px 9px;border-radius:4px;letter-spacing:.06em;white-space:nowrap}
+.elrow{display:flex;gap:5px;flex-wrap:wrap}.elrow button{flex:1 1 46%}
 #camlist{max-height:180px;overflow-y:auto}.camitem{padding:5px 7px;border:1px solid #1d3a58;border-radius:6px;margin:4px 0;cursor:pointer;background:#0a1c31}
 .camitem:hover,.camitem.sel{border-color:#f5b921}.camitem small{color:#9fc2e8}
 @media(max-width:900px){#grid{grid-template-columns:170px 1fr 220px}#status{display:none}}
@@ -68,9 +87,12 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
   <div id="center">
    <div id="progwrap"><div id="proglabel"><span>PROGRAM — PREVIEW / EDIT</span><span id="progstate">READY</span></div>
     <div id="map"></div><canvas id="ink" class="pan"></canvas>
+    <div id="brandbug"><img class="beacon" src="gfx-logo-beacon.png" alt="Coast Beacon"><div class="bt"><b>COAST <span>BEACON</span></b><small>MISSISSIPPI GULF COAST · ALWAYS ON</small></div><img class="gulfx" src="gfx-logo-gulfx.png" alt="GulfX TV"></div>
+    <div id="followcta">▶ Follow GulfX TV<small>Storm Viper Weather · Coast Beacon — Always On</small></div>
+    <div id="sponsorbug"><small>COAST BEACON IS BROUGHT TO YOU BY</small><img src="sponsor-greenowl.jpg" alt="Green Owl Services Pest Control"><div class="sp">Green Owl Services Pest Control<br>OwlGreenServices.com · (228) 641-2256</div></div>
     <div id="gfxcard"></div>
     <div id="camrail"><img id="camimg" alt=""><div id="camlab"></div></div>
-    <div id="lower"><span class="sev">SEVERE WX</span><span class="txt" id="lowertxt">No active alerts in view</span><span class="clk" id="clock"></span></div>
+    <div id="lower"><span class="viperchip" id="viperchip">🐍 STORM VIPER WEATHER TEAM</span><span class="sev">SEVERE WX</span><span class="txt" id="lowertxt">No active alerts in view</span><span class="clk" id="clock"></span></div>
    </div>
    <div id="toolbar">
     <div class="trow" id="modes">
@@ -105,6 +127,10 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
    <h3>On-air graphics</h3>
    <div class="row"><button data-gfx="clear">Clear card</button><button data-gfx="detailed" class="on">Detailed</button><button data-gfx="top">Top</button><button data-gfx="pinned">Pinned</button></div>
    <div class="row" style="margin-top:5px"><button id="showtap" class="on">Show on map tap</button></div>
+   <h3>Our elements</h3>
+   <div class="elrow" id="elements">
+    <button data-el="bug" class="on">⚓ Brand bug</button><button data-el="viper" class="on">🐍 Storm Viper</button>
+    <button data-el="sponsor" class="on">🦉 Green Owl</button><button data-el="cta" class="on">▶ Follow CTA</button></div>
    <h3>Output layout</h3>
    <div class="row"><button data-layout="radar" class="on">Radar</button><button data-layout="compare">Compare</button></div>
    <div class="row" style="margin-top:5px"><button data-layout="camera">Camera rail</button><button data-layout="graphics">Graphics only</button></div>
@@ -165,6 +191,8 @@ map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-righ
 let mode='single',layout='radar',gfx='detailed',showTap=true,tool='pan',inkColor='#facc15',inkWidth=5,keepInk=true;
 let site='KMOB',alerts=[],selAlert=null,scope='coast',live=false,onAir=false,prevView=null,camSel=null,cams=[];
 let strokes=[],laser=null;
+let elements={bug:true,viper:true,sponsor:true,cta:true};
+try{Object.assign(elements,JSON.parse(localStorage.getItem('cb_bcast_elements')||'{}'));}catch(e){}
 function applyMode(m){if(!m.getLayer('radar'))return;
  const sat=(mode==='satellite'||layout==='compare');
  m.setLayoutProperty('sat','visibility',sat?'visible':'none');
@@ -216,7 +244,7 @@ map.on('load',()=>{map.on('click','alertfill',e=>{const id=e.features[0].propert
 function paintGfx(){const c=$('gfxcard');
  if(!selAlert||gfx==='clear'||layout==='camera'){c.style.display='none';return;}
  c.style.display='block';c.className=gfx==='top'?'top':(layout==='graphics'?'full':'');
- c.innerHTML='<b>'+esc(selAlert.event.toUpperCase())+'</b><span class="area">'+esc(selAlert.area)+'</span>'
+ c.innerHTML=(elements.viper?'<div class="viperhead"><img src="gfx-logo-viper.jpg" alt="Storm Viper Weather"><div class="vt">STORM VIPER WEATHER<small>Mississippi Gulf Coast · GulfX TV</small></div></div>':'')+'<b>'+esc(selAlert.event.toUpperCase())+'</b><span class="area">'+esc(selAlert.area)+'</span>'
   +(selAlert.headline?'<p>'+esc(selAlert.headline)+'</p>':'')
   +'<p class="note">Until '+esc(new Date(selAlert.expires).toLocaleString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}))+' CT · National Weather Service</p>';}
 function setGfx(g){gfx=g;document.querySelectorAll('[data-gfx]').forEach(b=>b.classList.toggle('on',b.dataset.gfx===g));paintGfx();}
@@ -330,7 +358,7 @@ function bcastState(on){return{on:!!on,center:map.getCenter().toArray().map(v=>+
  cam:(layout==='camera'&&camSel)?{label:camSel.label,city:camSel.city,image:camSel.image_url}:null,
  ink:strokes.map(s=>({tool:s.tool,color:s.color,width:s.width,
   pts:s.pts.filter((_,i)=>i%2===0||i===s.pts.length-1).slice(0,120).map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)])})),
- laser:laser};}
+  laser:laser,elements:Object.assign({},elements)};}
 function sendCmd(cmd){cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
  if(window.__relayControl&&window.__relayControl.publish)
   return window.__relayControl.publish({kind:'cmd',cmd:cmd});
@@ -340,6 +368,16 @@ function syncAirPreview(){airmap.jumpTo({center:map.getCenter(),zoom:Math.max(3,
  $('airstate').textContent=onAir?'LIVE':'NOT TAKEN';$('progstate').textContent=onAir?(live?'LIVE CONTROL':'ON AIR'):'READY';}
 function sendAir(){onAir=true;syncAirPreview();
  sendCmd({type:'broadcast',broadcast:bcastState(true)}).then(()=>setStatus('Broadcast on air — '+(selAlert?selAlert.event:'radar')+' · '+site));}
+function paintElements(){$('brandbug').style.display=elements.bug?'flex':'none';
+ $('sponsorbug').style.display=elements.sponsor?'block':'none';
+ $('followcta').style.display=elements.cta?'block':'none';
+ $('viperchip').style.display=elements.viper?'':'none';
+ document.querySelectorAll('[data-el]').forEach(b=>b.classList.toggle('on',!!elements[b.dataset.el]));
+ paintGfx();}
+document.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{elements[b.dataset.el]=!elements[b.dataset.el];
+ try{localStorage.setItem('cb_bcast_elements',JSON.stringify(elements));}catch(e){}
+ paintElements();if(live)sendAir();});
+paintElements();
 $('take').onclick=sendAir;
 $('offair').onclick=()=>{onAir=false;live=false;$('livebtn').classList.remove('on');syncAirPreview();
  sendCmd({type:'broadcast',broadcast:{on:false}});setStatus('Broadcast off air — channel back to rotation.');};
