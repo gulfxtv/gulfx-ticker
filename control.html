@@ -88,6 +88,22 @@ border-radius:8px;margin-bottom:6px;background:var(--panel2);font-size:14px}
 #pr-list li.drop-after{box-shadow:0 3px 0 var(--gold)}
 #pr-list.drop-end{outline:2px dashed var(--gold);outline-offset:2px;border-radius:8px}
 .vidrow .qadd{flex:0 0 auto;font-weight:900;color:var(--gold)}
+/* videos tab: search + collapsible groups (Luke, Dec 14 6:38 PM) */
+#vidtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#vidsearch{flex:1;min-width:200px;font-size:16px}
+#vidcount{color:var(--dim);font-size:13px;white-space:nowrap}
+#vidchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#vidchips button{min-height:38px;padding:6px 14px;border-radius:99px;font-weight:800;font-size:13px}
+#vidchips button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.vidgroup{border:1px solid var(--edge);border-radius:10px;margin-bottom:8px;background:var(--panel2);overflow:hidden}
+.vidgroup summary{cursor:pointer;padding:13px 14px;font-weight:900;letter-spacing:.5px;list-style:none;display:flex;align-items:center;gap:10px}
+.vidgroup summary::-webkit-details-marker{display:none}
+.vidgroup summary::before{content:"▸";color:var(--gold);font-size:18px}
+.vidgroup[open] summary::before{content:"▾"}
+.vidgroup summary .vcat{color:var(--dim);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+.vidgroup summary .vcount{margin-left:auto;color:var(--gold);font-size:13px;white-space:nowrap}
+.vidgroup .vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:0 12px 12px}
+#vidempty{display:none;color:var(--dim);padding:18px;text-align:center}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button.on{background:var(--gold);color:#111;font-weight:900}
 .tabpage{display:none}.tabpage.on{display:block}
@@ -196,7 +212,12 @@ box-shadow:0 0 14px rgba(245,185,33,.6)}
   <div class="grid" id="scenelist"></div></div>
  <div class="panel">
   <div class="tabs" id="tabbar"></div>
-  <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, drag into the rundown cue, or + Queue</h2><div class="grid" id="videos"></div>
+  <div class="tabpage" id="tab-videos"><h2>Videos — tap to preview, drag into the rundown cue, or + Queue</h2>
+   <div id="vidtools"><input id="vidsearch" type="search" placeholder="🔎 Search videos… (try: ida, mardi, nasa, snow)">
+   <span id="vidcount"></span>
+   <button id="vidcollapse" type="button">Collapse all</button></div>
+   <div id="vidchips"></div>
+   <div id="videos"></div><div id="vidempty">No videos match — clear the search.</div>
    <label><input type="checkbox" id="loop" style="width:auto"> Loop video</label></div>
   <div class="tabpage" id="tab-slate"><h2>Emergency slate</h2>
    <div class="row"><div><label>Severity</label><select id="slatesev" onchange="slatePreview()">
@@ -428,33 +449,81 @@ function toggleHold(){hold=!hold;holdUI();
 function resumeRotation(){hold=false;holdUI();
  sendCmd({type:'resume'},'resume rotation');
  $('pgmname').textContent='Rotation';$('pgmsub').textContent='On air now';}
-const VIDEOS=[['Intro v16','coast-beacon-intro-v16-web.mp4'],
- ['Morning Coast Check','coastcheck-morning.mp4'],['Evening Coast Check','coastcheck-evening.mp4'],
- ['NASA Artemis','video/nasa-artemis.mp4'],['NASA Stennis','video/nasa-stennis.mp4'],
- ['NASA Earth','video/nasa-earth.mp4'],['NASA Helene','video/nasa-helene.mp4'],
- ['NOAA Jellyfish','video/noaa-jelly.mp4'],['NOAA Comb Jelly','video/noaa-cteno.mp4'],
- ['NOAA Isopod','video/noaa-isopod.mp4'],['NOAA Shipwreck','video/noaa-wreck.mp4'],
- ['NOAA Goosefish','video/noaa-goose.mp4']];
-for(let i=1;i<=10;i++)VIDEOS.push(['Coast Moments '+i,'video/luke-coast-'+String(i).padStart(2,'0')+'.mp4']);
-for(let i=1;i<=19;i++)VIDEOS.push(['Hurricane Ida #'+i,'video/ida-'+String(i).padStart(2,'0')+'.mp4']);
-for(let i=1;i<=16;i++)VIDEOS.push(["Cruisin' The Coast 26 #"+i,'video/cruisin26-'+String(i).padStart(2,'0')+'.mp4']);
-for(let i=0;i<=10;i++)VIDEOS.push(['July 4th 26 #'+i,'video/july4-26-'+String(i).padStart(2,'0')+'.mp4']);
-for(let i=1;i<=10;i++)VIDEOS.push(['Mardi Gras 26 #'+i,'video/mardigras26-'+String(i).padStart(2,'0')+'.mp4']);
-for(let i=1;i<=10;i++)VIDEOS.push(["Mardi Gras 25 D'Iberville #"+i,'video/mardigras25-diberville-'+String(i).padStart(2,'0')+'.mp4']);
-for(let i=1;i<=19;i++)VIDEOS.push(['Snow January 2025 #'+i,'video/snowjan25-'+String(i).padStart(2,'0')+'.mp4']);
-$('videos').innerHTML=VIDEOS.map(v=>'<div class="vidrow" draggable="true" title="Drag into the rundown cue" data-l="'+v[0]+'" data-p="'+v[1]+'"><button data-key="video|'+v[1]+'" data-l="'+v[0]+
- '" data-p="'+v[1]+'">'+v[0]+'</button><button class="qadd" data-l="'+v[0]+
- '" data-p="'+v[1]+'" title="Queue after current item">+ Queue</button></div>').join('');
-document.querySelectorAll('#videos .vidrow>button:first-child').forEach(b=>{
- const sel=()=>({kind:'video',path:b.dataset.p,label:b.dataset.l,key:'video|'+b.dataset.p});
- b.onclick=()=>setPreview(sel());
- b.ondblclick=()=>{setPreview(sel());take();};});
-document.querySelectorAll('#videos .qadd').forEach(b=>b.onclick=()=>prQueueAdd(b.dataset.l,b.dataset.p));
-document.querySelectorAll('#videos .vidrow').forEach(r=>{
- r.addEventListener('dragstart',e=>{prDrag={kind:'add',label:r.dataset.l,path:r.dataset.p};
-  r.classList.add('dragging');e.dataTransfer.effectAllowed='copy';
-  try{e.dataTransfer.setData('text/plain',r.dataset.l);}catch(x){}});
- r.addEventListener('dragend',prDragEnd);});
+/* grouped + searchable (Luke, Dec 14 6:38 PM) — [label,path,group,category] */
+const VIDEOS=[
+ ['Intro v17','coast-beacon-intro-v17-web.mp4','Daily Shows','Daily'],
+ ['Morning Coast Check','coastcheck-morning.mp4','Daily Shows','Daily'],
+ ['Evening Coast Check','coastcheck-evening.mp4','Daily Shows','Daily'],
+ ['Coast Notes','coastnotes.mp4','Daily Shows','Daily'],
+ ['NASA Artemis','video/nasa-artemis.mp4','NASA','NASA / NOAA'],
+ ['NASA Stennis','video/nasa-stennis.mp4','NASA','NASA / NOAA'],
+ ['NASA Earth','video/nasa-earth.mp4','NASA','NASA / NOAA'],
+ ['NASA Helene','video/nasa-helene.mp4','NASA','NASA / NOAA'],
+ ['NOAA Jellyfish','video/noaa-jelly.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Comb Jelly','video/noaa-cteno.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Isopod','video/noaa-isopod.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Shipwreck','video/noaa-wreck.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Goosefish','video/noaa-goose.mp4','NOAA Deep Gulf','NASA / NOAA']];
+function vidSeries(label,slug,n,group,cat,from){
+ for(let i=(from||1);i<=(from||1)+n-1;i++)
+  VIDEOS.push([label+' #'+i,'video/'+slug+'-'+String(i).padStart(2,'0')+'.mp4',group,cat]);}
+vidSeries('Coast Moments','luke-coast',10,'Coast Moments','Coast Life');
+vidSeries('Coast Adventures','coastadv',10,'Coast Adventures','Coast Life');
+vidSeries("Cruisin' The Coast 26",'cruisin26',16,"Cruisin' The Coast 26",'Events');
+vidSeries('Tunnels to Towers 26','tunnels26',28,'Tunnels to Towers 26','Events');
+vidSeries('July 4th 26','july4-26',11,'July 4th 26','Events',0);
+vidSeries('Mardi Gras 26','mardigras26',10,'Mardi Gras 26','Events');
+vidSeries("Mardi Gras 25 D'Iberville",'mardigras25-diberville',10,"Mardi Gras 25 D'Iberville",'Events');
+vidSeries('New Years 26','newyear26',3,'New Years 26','Events');
+vidSeries('Hurricane Ida','ida',19,'Hurricane Ida','Storms & History');
+vidSeries('Snow January 2025','snowjan25',19,'Snow January 2025','Storms & History');
+const VIDCATS=['All','Daily','NASA / NOAA','Coast Life','Events','Storms & History'];
+let vidCat='All';
+$('vidchips').innerHTML=VIDCATS.map(c=>'<button type="button" data-cat="'+c+'"'+
+ (c==='All'?' class="on"':'')+'>'+c+'</button>').join('');
+document.querySelectorAll('#vidchips button').forEach(b=>b.onclick=()=>{
+ vidCat=b.dataset.cat;
+ document.querySelectorAll('#vidchips button').forEach(x=>
+  x.classList.toggle('on',x===b));
+ renderVideos();});
+function renderVideos(){
+ const q=($('vidsearch').value||'').trim().toLowerCase();
+ const groups=new Map();let shown=0;
+ VIDEOS.forEach(v=>{
+  if(vidCat!=='All'&&v[3]!==vidCat)return;
+  if(q&&!(v[0]+' '+v[2]+' '+v[3]).toLowerCase().includes(q))return;
+  if(!groups.has(v[2]))groups.set(v[2],{cat:v[3],items:[]});
+  groups.get(v[2]).items.push(v);shown++;});
+ $('videos').innerHTML=[...groups.entries()].map(([g,d])=>
+  '<details class="vidgroup"'+((q||g==='Daily Shows')?' open':'')+'>'+
+  '<summary>'+g+' <span class="vcat">'+d.cat+'</span>'+
+  '<span class="vcount">'+d.items.length+' video'+(d.items.length===1?'':'s')+'</span></summary>'+
+  '<div class="vidgrid">'+d.items.map(v=>
+   '<div class="vidrow" draggable="true" title="Drag into the rundown cue" data-l="'+v[0]+
+   '" data-p="'+v[1]+'"><button data-key="video|'+v[1]+'" data-l="'+v[0]+'" data-p="'+v[1]+
+   '">'+v[0]+'</button><button class="qadd" data-l="'+v[0]+'" data-p="'+v[1]+
+   '" title="Queue after current item">+ Queue</button></div>').join('')+
+  '</div></details>').join('');
+ $('vidempty').style.display=shown?'none':'block';
+ $('vidcount').textContent=shown+' of '+VIDEOS.length+' videos · '+groups.size+' groups';
+ document.querySelectorAll('#videos .vidrow>button:first-child').forEach(b=>{
+  const sel=()=>({kind:'video',path:b.dataset.p,label:b.dataset.l,key:'video|'+b.dataset.p});
+  b.classList.toggle('sel',!!previewSel&&previewSel.key===b.dataset.key);
+  b.onclick=()=>setPreview(sel());
+  b.ondblclick=()=>{setPreview(sel());take();};});
+ document.querySelectorAll('#videos .qadd').forEach(b=>
+  b.onclick=()=>prQueueAdd(b.dataset.l,b.dataset.p));
+ document.querySelectorAll('#videos .vidrow').forEach(r=>{
+  r.addEventListener('dragstart',e=>{prDrag={kind:'add',label:r.dataset.l,path:r.dataset.p};
+   r.classList.add('dragging');e.dataTransfer.effectAllowed='copy';
+   try{e.dataTransfer.setData('text/plain',r.dataset.l);}catch(x){}});
+  r.addEventListener('dragend',prDragEnd);});}
+$('vidsearch').addEventListener('input',renderVideos);
+$('vidcollapse').onclick=()=>{
+ const anyOpen=[...document.querySelectorAll('#videos .vidgroup')].some(d=>d.open);
+ document.querySelectorAll('#videos .vidgroup').forEach(d=>d.open=!anyOpen);
+ $('vidcollapse').textContent=anyOpen?'Expand all':'Collapse all';};
+renderVideos();
 const CUES=[['Sting','cues/cue-sting.mp3'],['Alert','cues/cue-alert.mp3'],
  ['Applause','cues/cue-applause.mp3'],['Drumroll','cues/cue-drumroll.mp3'],
  ['Air Horn','cues/cue-horn.mp3'],['Whoosh','cues/cue-whoosh.mp3']];
