@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T22:17:53.830035+00:00",
+ "updated": "2026-12-15T22:46:52.527529+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,15 +30,25 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 24 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "One dead, two injured in Canton barbershop shooting",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-15T22:23:45+00:00",
+   "summary": "CANTON, Miss. (WJTV) - Canton police are investigating after one person was killed and two others were injured during a shooting at a barbershop. The shooting occurred at A Cut Above Barbershop on West Peace Street around 4:45 p.m. on December 11, 2026. According to Canton Police",
+   "url": "https://www.wjtv.com/news/local-news/one-dead-two-injured-in-canton-barbershop-shooting/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "4-month-old baby killed in raccoon attack at day care",
    "source": "WLOX",
@@ -46,16 +56,6 @@
    "published": "2026-12-15T21:36:48+00:00",
    "summary": "A 4-month-old girl died after a pet raccoon attack at a Highlands County home day care. Two people face charges, according to the sheriff\u2019s office.",
    "url": "https://www.wlox.com/2026/12/15/4-month-old-baby-killed-raccoon-attack-day-care/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Immigration officer charged in the shooting death of Alex Pretti in Minneapolis",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T21:00:40+00:00",
-   "summary": "By TIM SULLIVAN MINNEAPOLIS (AP) \u2014 A Minnesota prosecutor charged a federal officer on Tuesday in the January shooting of Alex Pretti, the intensive care nurse killed during a chaotic White House-ordered immigration crackdown that shook Minneapolis and sparked daily protests. Jes",
-   "url": "https://www.wxxv25.com/immigration-officer-charged-in-the-shooting-death-of-alex-pretti-in-minneapolis/",
    "breaking": true,
    "marked": false
   },
@@ -76,16 +76,6 @@
    "published": "2026-12-15T21:54:23+00:00",
    "summary": "Jesus Ochoa, 44, is charged with second-degree murder in Pretti's killing, which was the second fatal shooting of a U.S. citizen by federal authorities in Minneapolis in less than three weeks.",
    "url": "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Early details on murder charges for Border Patrol agent in Alex Pretti death",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T21:06:32+00:00",
-   "summary": "A Border Patrol agent was charged Tuesday with murder for the January shooting death of protester Alex Pretti. Lindsey Reiser anchors special coverage for CBS News.",
-   "url": "https://www.cbsnews.com/video/details-on-murder-charges-for-border-patrol-agent-in-alex-pretti-death/",
    "breaking": true,
    "marked": false
   },
@@ -116,6 +106,16 @@
    "published": "2026-12-15T22:00:34+00:00",
    "summary": "GULFPORT, Miss. (WXXV)- The City of Gulfport is sharing that the road closure on Texas Avenue between 21st and 23rd Street has been extended. This is part of the Coffee Creek Sewer Rehabilitation Project. The roadway is now scheduled to reopen on December 21 at 8 a.m. 31st Street",
    "url": "https://www.wxxv25.com/road-closure-extended-for-parts-of-texas-avenue-in-gulfport/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Immigration officer charged in the shooting death of Alex Pretti in Minneapolis",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T21:00:40+00:00",
+   "summary": "By TIM SULLIVAN MINNEAPOLIS (AP) \u2014 A Minnesota prosecutor charged a federal officer on Tuesday in the January shooting of Alex Pretti, the intensive care nurse killed during a chaotic White House-ordered immigration crackdown that shook Minneapolis and sparked daily protests. Jes",
+   "url": "https://www.wxxv25.com/immigration-officer-charged-in-the-shooting-death-of-alex-pretti-in-minneapolis/",
    "breaking": false,
    "marked": false
   },
