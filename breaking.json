@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T20:46:34.366030+00:00",
+ "updated": "2026-12-15T21:16:32.459347+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -40,7 +40,17 @@
  },
  "items": [
   {
-   "title": "At least 1 dead, 3 injured in South Carolina shopping center shooting: Police",
+   "title": "Immigration officer charged in the shooting death of Alex Pretti in Minneapolis",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T21:00:40+00:00",
+   "summary": "By TIM SULLIVAN MINNEAPOLIS (AP) \u2014 A Minnesota prosecutor charged a federal officer on Tuesday in the January shooting of Alex Pretti, the intensive care nurse killed during a chaotic White House-ordered immigration crackdown that shook Minneapolis and sparked daily protests. Jes",
+   "url": "https://www.wxxv25.com/immigration-officer-charged-in-the-shooting-death-of-alex-pretti-in-minneapolis/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "1 dead, 3 injured in South Carolina shopping center shooting: Police",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-15T20:42:07+00:00",
@@ -70,6 +80,16 @@
    "marked": false
   },
   {
+   "title": "Early details on murder charges for Border Patrol agent in Alex Pretti death",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T21:06:32+00:00",
+   "summary": "A Border Patrol agent was charged Tuesday with murder for the January shooting death of protester Alex Pretti. Lindsey Reiser anchors special coverage for CBS News.",
+   "url": "https://www.cbsnews.com/video/details-on-murder-charges-for-border-patrol-agent-in-alex-pretti-death/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Border Patrol agent charged in shooting death of Alex Pretti",
    "source": "CBS News",
    "scope": "national",
@@ -77,6 +97,36 @@
    "summary": "Jesus Ochoa, 44, is charged with second-degree murder in Pretti's killing, which was the second fatal shooting of a U.S. citizen by federal authorities in Minneapolis in less than three weeks.",
    "url": "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Border Patrol agent charged with murder in Alex Pretti shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T20:37:54+00:00",
+   "summary": "A Border Patrol agent has been charged with murder in the shooting of Alex Pretti, according to a criminal complaint. CBS News' Lindsey Reiser anchors special coverage on the breaking news.",
+   "url": "https://www.cbsnews.com/video/border-patrol-agent-charged-with-murder-in-alex-pretti-shooting/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Mississippi Aquarium celebrating \u2018A Magical Mississippi Christmas\u2019",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T21:00:28+00:00",
+   "summary": "GULFPORT, Miss. (WXXV)- The magic of Christmas is making a splash at the Mississippi Aquarium. \u201cA Magical Mississippi Christmas\u201d is back with all-new experiences, twinkling lights, festive treats, and plenty of holiday fun for the whole family. The aquarium\u2019s smallest and largest",
+   "url": "https://www.wxxv25.com/mississippi-aquarium-celebrating-a-magical-mississippi-christmas/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Funeral home owner sentenced to 80 years in prison after 18 decomposing bodies found",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-15T20:45:42+00:00",
+   "summary": "The owner of a funeral home in Georgia has pleaded guilty and was sentenced to 80 years in prison.",
+   "url": "https://www.wlox.com/2026/12/15/funeral-home-owner-sentenced-80-years-prison-after-18-decomposing-bodies-found/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -386,56 +436,6 @@
    "published": "2026-12-15T16:00:50+00:00",
    "summary": "By DMYTRO ZHYHINAS AT THE UKRAINE-BELARUS BORDER (AP) \u2014 Russia and Ukraine exchanged at least 500 prisoners of war from each side Tuesday, officials in Moscow and Kyiv said, in the first stage of a large-scale swap that was negotiated at U.S.-mediated talks last month. The swap i",
    "url": "https://www.wxxv25.com/russia-and-ukraine-say-a-major-prisoner-swap-is-underway-exchanging-500-from-each-side/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Cold weather shelters opening across South Mississippi",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T16:00:07+00:00",
-   "summary": "With freezing temperatures on the way to South Mississippi, cold weather shelters are getting ready to open their doors to those in need. In Jackson County, the shelter located at the Jackson County Fair Hall will be available to anyone who needs a warm place during the overnight",
-   "url": "https://www.wxxv25.com/cold-weather-shelters-opening-across-south-mississippi-6/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi mosque finds severed pigs' heads on property",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-15T15:12:56+00:00",
-   "summary": "HORN LAKE, Miss. \u2014 The Council on American-Islamic Relations is offering a $5,000 reward for justice after a mosque under construction in Horn Lake found severed boar heads left on its property. The Abraham House of God and Cemetery is still under construction on the 4600 block o",
-   "url": "https://www.wjtv.com/news/state/ms-mosque-finds-severed-pigs-heads-on-property/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi Organ Recovery Agency says it will fight possible shutdown recommended by Trump administration",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T15:08:13+00:00",
-   "summary": "The Mississippi Organ Recovery Agency says it is prepared to fight a possible shutdown recommended by the Trump administration.",
-   "url": "https://www.wlox.com/2026/12/15/mississippi-organ-recovery-agency-says-it-will-fight-possible-shutdown-recommended-by-trump-administration/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pet raccoon kills baby at Florida daycare; 2 charged, including deputy",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T20:35:53+00:00",
-   "summary": "Cynthia and Robert Roe are both facing multiple charges, including aggravated manslaughter of a child and child neglect.",
-   "url": "https://www.cbsnews.com/news/raccoon-kills-baby-girl-home-daycare-florida-deputy-wife-charged/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mazda recalls 142,000 vehicles over airbag issue",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T20:28:36+00:00",
-   "summary": "Safety regulators said the airbag inflators in the vehicles may rupture, resulting in \"sharp metal fragments striking the driver or other occupants.\"",
-   "url": "https://www.cbsnews.com/news/mazda-recall-takata-airbag-rupture-nhtsa/",
    "breaking": false,
    "marked": false
   }
