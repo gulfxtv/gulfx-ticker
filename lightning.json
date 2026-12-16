@@ -1,16 +1,23 @@
 {
  "source": "National Weather Service (api.weather.gov) + NOAA Storm Prediction Center (spc.noaa.gov)",
- "fetched_at": "2026-12-16T06:17:51.413598Z",
- "as_of_ct": "Wed, Dec 16, 2026 12:17 AM CT",
+ "fetched_at": "2026-12-16T06:48:47.410629Z",
+ "as_of_ct": "Wed, Dec 16, 2026 12:48 AM CT",
  "coast": "Mississippi Gulf Coast \u2014 Bay St. Louis to Pascagoula",
  "stale_after_hours": 3,
  "strikes_available": false,
  "strikes_note": "No live strike positions: no public strike feed can be republished here. Blitzortung's live websocket is unreachable from this network, and LightningMaps.org states its strike data is for LightningMaps.org only and may not be published elsewhere. The NWS alerts and SPC outlook below are the live lightning picture.",
  "verdict": "NO LIGHTNING RISK",
  "verdict_level": "clear",
- "verdict_sub": "No thunderstorms expected on the Coast today, and none in the 7-day National Weather Service forecast for Gulfport.",
+ "verdict_sub": "No thunderstorms expected on the Coast today. Next thunder: Tuesday (2026-12-22) \u2014 Slight Chance Showers And Thunderstorms then Chance Showers And Thunderstorms, 40% chance of rain.",
  "today_thunder": false,
- "next_thunder": null,
+ "next_thunder": {
+  "label": "Tuesday",
+  "date": "2026-12-22",
+  "forecast": "Slight Chance Showers And Thunderstorms then Chance Showers And Thunderstorms",
+  "precip_probability": 40,
+  "days_away": 6,
+  "start": "2026-12-22T06:00:00-06:00"
+ },
  "spc": {
   "days": [
    {
@@ -26,14 +33,14 @@
    },
    {
     "day": 2,
-    "label": "Today",
-    "date": "2026-12-16",
+    "label": "Tomorrow",
+    "date": "2026-12-17",
     "category": "NONE",
     "category_label": "No risk",
     "dn": 0,
-    "valid": "2026-12-16T12:00:00+00:00",
-    "valid_end": "2026-12-17T12:00:00+00:00",
-    "issue": "2026-12-15T17:13:00+00:00"
+    "valid": "2026-12-17T12:00:00+00:00",
+    "valid_end": "2026-12-18T12:00:00+00:00",
+    "issue": "2026-12-16T06:27:00+00:00"
    },
    {
     "day": 3,
