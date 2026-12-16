@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T13:47:58.565649+00:00",
+ "updated": "2026-12-16T14:16:42.063506+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,17 +10,17 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,23 +30,63 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 9 in 6h window"
+   "note": "30 items in feed, 22 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Officer charged with murder in death of Alex Pretti. And, takeaways from G20",
-   "source": "NPR News",
+   "title": "Murder charges filed against Border Patrol agent who fatally shot Alex Pretti",
+   "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T12:21:39+00:00",
-   "summary": "This is the first time a federal agent has faced criminal charges for the killing of Alex Pretti. And, after the G20 summit ended, one leader stayed behind: China's president.",
-   "url": "https://www.npr.org/2026/12/16/g-s1-159548/up-first-newsletter-jesus-ochoa-alex-pretti-g20-russia-ukraine-howard-lutnick",
+   "published": "2026-12-16T14:05:29+00:00",
+   "summary": "Minnesota state officials filed second-degree murder charges against the Border Patrol agent who fatally shot Alex Pretti in Minneapolis in January. Jonah Kaplan reports.",
+   "url": "https://www.cbsnews.com/video/murder-charges-filed-against-border-patrol-agent-who-fatally-shot-alex-pretti/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Charges in Alex Pretti murder case ignite tensions between federal and state governments",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T13:58:00+00:00",
+   "summary": "Alex Pretti was shot and killed amid weeks of protests against ICE detentions in Minnesota. Now, a Border Patrol agent faces state murder charges in his killing. CBS News legal analyst Rebecca Roiphe explains more about this case.",
+   "url": "https://www.cbsnews.com/video/murder-charges-alex-pretti-murder-case/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Melania Trump shares a fashion moment with a toddler during a holiday visit at a children\u2019s hospital",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T14:00:34+00:00",
+   "summary": "By DARLENE SUPERVILLE WASHINGTON (AP) \u2014 First lady Melania Trump went to a children\u2019s hospital on Tuesday to spread some holiday cheer and ended up sharing a fashion moment with a toddler. Trump was reading \u201cSanta Mouse,\u201d a children\u2019s book written by Michael Brown and published i",
+   "url": "https://www.wxxv25.com/melania-trump-shares-a-fashion-moment-with-a-toddler-during-a-holiday-visit-at-a-childrens-hospital/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "AI is here. Are Mississippi teachers and students ready?",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-16T14:00:00+00:00",
+   "summary": "The use of artificial intelligence in Mississippi K-12 classrooms has raised difficult questions about privacy, academic honesty and the line between innovation and irresponsibility.",
+   "url": "https://mississippitoday.org/2026/12/16/ai-mississippi-k12-teachers/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Bikin\u2019 the Beach approved for 2027 with shorter schedule",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T13:48:19+00:00",
+   "summary": "The event features motorcycles, poker runs, live music, and a variety of vendors.",
+   "url": "https://www.wlox.com/2026/12/16/bikin-beach-approved-2027-with-shorter-schedule/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -100,12 +140,132 @@
    "marked": false
   },
   {
+   "title": "Why seeing da Vinci's \"The Last Supper\" will soon cost tourists more",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:15:54+00:00",
+   "summary": "The price of a standard ticket to see the Leonardo da Vinci's masterpiece in Milan\u200b will soon jump by nearly 67%.",
+   "url": "https://www.cbsnews.com/news/milan-the-last-supper-leonardo-da-vinci-art-cost-tourism/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "U.S. envoys meet Russian, Ukrainian officials during prisoner swap",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T13:43:15+00:00",
+   "published": "2026-12-16T14:11:51+00:00",
    "summary": "President Trump's envoys Jared Kushner and Steve Witkoff met with Russian and Ukrainian officials during a massive prisoner exchange between the warring nations.",
    "url": "https://www.cbsnews.com/news/russia-ukraine-war-kushner-witkoff-prisoner-swap-second-day/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Emotional return home for Ukrainian soldiers after prisoner swap with Russia",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:10:57+00:00",
+   "summary": "Ukrainian soldiers made an emotional return home after the first phase of a prison swap with Russia, which is part of the holiday ceasefire between the two countries. Aidan Stretch reports.",
+   "url": "https://www.cbsnews.com/video/emotional-return-home-for-ukrainian-soldiers-after-prisoner-swap-with-russia/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jensen Huang admits to more affairs, NYT reports; OpenAI leaders meet with lawmakers",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:07:54+00:00",
+   "summary": "Nvidia CEO Jensen Huang admitted to having more extramarital affairs with foreign nationals, a report from The New York Times alleges. Plus, OpenAI's Sam Altman and Greg Brockman met with lawmakers over AI safety regulations. CBS News' Taurean Small reports.",
+   "url": "https://www.cbsnews.com/video/jensen-huang-admits-to-more-affairs-nyt-reports-openai-leaders-meet-with-lawmakers/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "FDA approves blood test that can look for cancer in healthy people",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:05:46+00:00",
+   "summary": "Grail Inc.'s Galleri becomes the first test cleared by the Food and Drug Administration to screen for dozens of types of cancer with a single blood draw.",
+   "url": "https://www.cbsnews.com/news/fda-approves-grail-galleri-cancer-blood-test/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Doctor explains how new blood test screens for multiple types of cancer",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:04:56+00:00",
+   "summary": "U.S. Food and Drug Administration officials have approved a blood test that helps doctors screen individuals for dozens of cancer types. Dr. C\u00e9line Gounder explains.",
+   "url": "https://www.cbsnews.com/video/doctor-explains-how-new-blood-test-screens-for-multiple-types-of-cancer/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eisenkot condemns \"severe and racist incidents\" during Israeli anti-government protests",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:00:43+00:00",
+   "summary": "Israeli Prime Minister Gadi Eisenkot has promised to crack down on what he calls \"severe and racist incidents,\" including attacks on Arab citizens, during violent anti-government protests. CBS News' Courtney Kealy has the latest.",
+   "url": "https://www.cbsnews.com/video/new-israeli-leader-eisenkot-condemns-severe-and-racist-incidents-during-anti-government-protests/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump ends G20 by hosting family style dinner with Xi Jinping",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:00:27+00:00",
+   "summary": "President Trump and Chinese President Xi Jinping shared a family-style dinner to close out the G20 summit at Mr. Trump's Florida golf resort.",
+   "url": "https://www.cbsnews.com/video/trump-ends-g20-by-hosting-family-style-dinner-with-xi-jinping/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Greetings from India's Himalayan village dotted with 'ghost houses'",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T13:58:16+00:00",
+   "summary": "In the Himalayas near India's border with China, clusters of concrete structures have sprung up that nobody lives in. The locals call them \"ghost houses.\"",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6079928/india-ghost-houses",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Key takeaways from Trump's dinner with Xi Jinping at G20 as global fears about AI fester",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T13:57:01+00:00",
+   "summary": "Nvidia CEO Jensen Huang's affairs are back in the spotlight amid a new report from The New York Times. Meanwhile, President Trump dined with Chinese President Xi Jinping, but their dinner did not yield visible progress on AI guardrails yet. Brendan Bordelon, a senior technology r",
+   "url": "https://www.cbsnews.com/video/trump-dinner-with-chinas-xi-jinping-ai/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jensen Huang admits to more affairs with foreign nationals, report shows",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T13:56:53+00:00",
+   "summary": "Nvidia CEO Jensen Huang admitted to having other affairs with foreign nationals in last week's closed-door congressional hearing, according to a report from The New York Times. Jo Ling Kent has more.",
+   "url": "https://www.cbsnews.com/video/jensen-huang-admits-to-more-affairs-with-foreign-nationals-report-shows/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Eye Opener: Jensen Huang admits to more affairs",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T13:48:18+00:00",
+   "summary": "Jensen Huang admitted to more affairs with foreign nationals in his closed-door hearing last week. All that and all that matters in today's Eye Opener.",
+   "url": "https://www.cbsnews.com/video/eye-opener-jensen-huang-admits-to-more-affairs/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Senators expected to press Lutnick on Cantor ties to AI firm in Asia",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T13:48:00+00:00",
+   "summary": "Commerce Secretary Howard Lutnick is testifying about AI chip and technology diversion to China before a Senate panel Thursday.",
+   "url": "https://www.cbsnews.com/news/congress-lutnick-cantor-fitzgerald-bitdeer-singapore/",
    "breaking": false,
    "marked": false
   },
@@ -156,6 +316,16 @@
    "published": "2026-12-16T12:35:15+00:00",
    "summary": "Gannon Ken Van Dyke placed bets on the downfall of former Venezuelan leader Nicol\u00e1s Maduro before joining the raid that resulted in Maduro's capture.",
    "url": "https://www.cbsnews.com/news/us-army-specialist-bet-maduro-downfall-testifies/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Officer charged with murder in death of Alex Pretti. And, takeaways from G20",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T12:21:39+00:00",
+   "summary": "This is the first time a federal agent has faced criminal charges for the killing of Alex Pretti. And, after the G20 summit ended, one leader stayed behind: China's president.",
+   "url": "https://www.npr.org/2026/12/16/g-s1-159548/up-first-newsletter-jesus-ochoa-alex-pretti-g20-russia-ukraine-howard-lutnick",
    "breaking": false,
    "marked": false
   },
