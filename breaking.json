@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T12:16:47.396030+00:00",
+ "updated": "2026-12-16T12:46:50.700289+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,15 +30,35 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 5 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Officer charged with murder in death of Alex Pretti. And, takeaways from G20",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T12:21:39+00:00",
+   "summary": "This is the first time a federal agent has faced criminal charges for the killing of Alex Pretti. And, after the G20 summit ended, one leader stayed behind: China's president.",
+   "url": "https://www.npr.org/2026/12/16/g-s1-159548/up-first-newsletter-jesus-ochoa-alex-pretti-g20-russia-ukraine-howard-lutnick",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T12:17:28+00:00",
+   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
+   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Frosty start, sunny finish: Coastal Mississippi\u2019s next warmup comes with a twist",
    "source": "WLOX",
@@ -76,6 +96,16 @@
    "published": "2026-12-16T08:20:53+00:00",
    "summary": "A student who was feet away said the girl slipped on acorns before the bus hit her.",
    "url": "https://www.wlox.com/2026/12/16/14-year-old-slipped-acorns-before-she-was-fatally-struck-by-school-bus-student-says/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Soldier who made $400,000 on Maduro bet takes the stand",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T12:35:15+00:00",
+   "summary": "Gannon Ken Van Dyke placed bets on the downfall of former Venezuelan leader Nicol\u00e1s Maduro before joining the raid that resulted in Maduro's capture.",
+   "url": "https://www.cbsnews.com/news/us-army-specialist-bet-maduro-downfall-testifies/",
    "breaking": false,
    "marked": false
   },
@@ -146,6 +176,16 @@
    "published": "2026-12-16T09:09:36+00:00",
    "summary": "A Border Patrol agent has been charged in the killing of Alex Pretti during the Trump administration's aggressive immigration crackdown in Minnesota in January.",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6080240/border-patrol-agent-charged-with-murder-in-killing-of-alex-pretti",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Speaker Mike Johnson delivers farewell speech",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T09:04:12+00:00",
+   "summary": "Mike Johnson delivered his final floor speech as speaker of the House, using the occasion to reflect on an extraordinary three years in which he held the role.",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6079912/speaker-mike-johnson-delivers-farewell-speech",
    "breaking": false,
    "marked": false
   },
