@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T10:16:06.524001+00:00",
+ "updated": "2026-12-16T10:46:30.258541+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,12 +20,12 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 2 in 6h window"
   }
  },
  "items": [
@@ -47,6 +47,16 @@
    "summary": "A woman is being charged and accused of shooting her son in the leg to \u201cteach him to respect her.\u201d",
    "url": "https://www.wlox.com/2026/12/16/mother-accused-shooting-son-teach-him-respect-her-court-documents-say/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Untrained officers fill law enforcement agencies in deadliest place for gun violence",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-16T10:30:00+00:00",
+   "summary": "Law enforcement agencies in Holmes County, the nation\u2019s deadliest place for gun violence, fill their ranks with uncertified officers.",
+   "url": "https://mississippitoday.org/2026/12/16/untrained-officers-holmes-county-deadliest/?utm_medium=rss",
+   "breaking": false,
    "marked": false
   },
   {
@@ -80,30 +90,10 @@
    "marked": false
   },
   {
-   "title": "Jackson man charged with assaulting officer at QuikTrip",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-16T04:19:05+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - A 47-year-old man is being held on a $2 million bond after authorities say he repeatedly stabbed a Jackson police officer outside a convenience store early Wednesday. Kelsey McCree appeared on December 10, 2026, in Jackson Municipal Court, where he was cha",
-   "url": "https://www.wjtv.com/news/local-news/jackson-man-charged-with-assaulting-officer-at-quiktrip/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jackson City Council considers sergeant-at-arms ordinance",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-16T04:16:15+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - A city council meeting was held at City Hall on Tuesday, Dec. 15, 2026, where a key topic was a proposed ordinance to establish a sergeant-at-arms for council meetings. This motion was brought forward following a heated exchange between Councilman Kenneth ",
-   "url": "https://www.wjtv.com/news/local-news/jackson-city-council-considers-sergeant-at-arms-ordinance/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Will inflation ever drop, and other key economic questions for 2027",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T10:00:15+00:00",
+   "published": "2026-12-16T10:16:29+00:00",
    "summary": "The economy kept growing in 2026, but many Americans weren't feeling it. Here's what consumers, businesses and investors can expect in 2027.",
    "url": "https://www.cbsnews.com/news/us-economy-2027-outlook-inflation-jobs-housing/",
    "breaking": false,
@@ -146,16 +136,6 @@
    "published": "2026-12-16T05:02:25+00:00",
    "summary": "Prosecutors in New Mexico have refiled child sexual abuse charges against actor Timothy Busfield about two months after similar charges were dismissed by a judge.",
    "url": "https://www.cbsnews.com/news/timothy-busfield-child-sexual-abuse-charges-refiled-new-mexico/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "2 hurt after hammer attack in NYC subway station, police say",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T04:18:00+00:00",
-   "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
-   "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
    "breaking": false,
    "marked": false
   }
