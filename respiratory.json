@@ -1,38 +1,32 @@
 {
- "generated": "2026-12-16T07:26:04-06:00",
+ "generated": "2026-12-16T13:26:06-06:00",
  "source": "CDC National Syndromic Surveillance Program (NSSP)",
  "source_url": "https://www.cdc.gov/respiratory-viruses/data/",
  "datasets": {
   "nssp_ed_trajectories": "data.cdc.gov/rdmq-nq56",
   "ari_activity_by_state": "data.cdc.gov/f3zz-zga5"
  },
- "week_end": "2026-12-05",
- "days_since_week_end": 11,
+ "week_end": "2026-12-12",
+ "days_since_week_end": 4,
  "stale": false,
  "note": "Percent of emergency-department visits for each illness that week \u2014 not case counts and not the share of people sick. Levels and trends are CDC's published labels. Coast figures are CDC Health Service Areas, so counties in one area share one number.",
  "mississippi": {
   "influenza": {
-   "percent_of_ed_visits": 4.99,
+   "percent_of_ed_visits": 4.24,
    "cdc_level": "Moderate",
-   "cdc_trend": "Increasing"
+   "cdc_trend": "Decreasing"
   },
   "covid_19": {
-   "percent_of_ed_visits": 1.45,
-   "cdc_level": "Moderate",
-   "cdc_trend": "Increasing"
-  },
-  "rsv": {
-   "percent_of_ed_visits": 0.33,
+   "percent_of_ed_visits": 1.31,
    "cdc_level": "Low",
    "cdc_trend": "Increasing"
   },
+  "rsv": {
+   "percent_of_ed_visits": 0.32,
+   "cdc_level": "Low",
+   "cdc_trend": "No Change"
+  },
   "history_percent_of_ed_visits": [
-   {
-    "week_end": "2026-10-31",
-    "influenza": 2.33,
-    "covid_19": 0.6,
-    "rsv": 0.19
-   },
    {
     "week_end": "2026-11-07",
     "influenza": 3.25,
@@ -47,21 +41,27 @@
    },
    {
     "week_end": "2026-11-21",
-    "influenza": 5.69,
+    "influenza": 5.7,
     "covid_19": 1.04,
     "rsv": 0.31
    },
    {
     "week_end": "2026-11-28",
-    "influenza": 7.25,
+    "influenza": 7.29,
     "covid_19": 1.45,
-    "rsv": 0.37
+    "rsv": 0.38
    },
    {
     "week_end": "2026-12-05",
-    "influenza": 4.99,
-    "covid_19": 1.45,
-    "rsv": 0.33
+    "influenza": 5.11,
+    "covid_19": 1.49,
+    "rsv": 0.35
+   },
+   {
+    "week_end": "2026-12-12",
+    "influenza": 4.24,
+    "covid_19": 1.31,
+    "rsv": 0.32
    }
   ]
  },
@@ -73,27 +73,21 @@
    ],
    "cdc_health_service_area": "Pearl River, MS",
    "influenza": {
-    "percent_of_ed_visits": 9.14,
-    "cdc_level": "Very High",
-    "cdc_trend": "No Change"
+    "percent_of_ed_visits": 6.13,
+    "cdc_level": "High",
+    "cdc_trend": "Decreasing"
    },
    "covid_19": {
-    "percent_of_ed_visits": 1.17,
+    "percent_of_ed_visits": 1.09,
     "cdc_level": "Low",
     "cdc_trend": "No Change"
    },
    "rsv": {
-    "percent_of_ed_visits": 0.34,
+    "percent_of_ed_visits": 0.3,
     "cdc_level": "Low",
     "cdc_trend": "No Change"
    },
    "history_percent_of_ed_visits": [
-    {
-     "week_end": "2026-10-31",
-     "influenza": 1.33,
-     "covid_19": 0.31,
-     "rsv": 0.2
-    },
     {
      "week_end": "2026-11-07",
      "influenza": 2.89,
@@ -123,6 +117,12 @@
      "influenza": 9.14,
      "covid_19": 1.17,
      "rsv": 0.34
+    },
+    {
+     "week_end": "2026-12-12",
+     "influenza": 6.13,
+     "covid_19": 1.09,
+     "rsv": 0.3
     }
    ]
   },
@@ -135,27 +135,21 @@
    ],
    "cdc_health_service_area": "Harrison (Biloxi), MS - Hancock, MS",
    "influenza": {
-    "percent_of_ed_visits": 3.49,
+    "percent_of_ed_visits": 3.26,
     "cdc_level": "Moderate",
-    "cdc_trend": "No Change"
+    "cdc_trend": "Decreasing"
    },
    "covid_19": {
-    "percent_of_ed_visits": 0.82,
+    "percent_of_ed_visits": 0.68,
     "cdc_level": "Low",
-    "cdc_trend": "Increasing"
+    "cdc_trend": "No Change"
    },
    "rsv": {
-    "percent_of_ed_visits": 0.37,
+    "percent_of_ed_visits": 0.16,
     "cdc_level": "Low",
     "cdc_trend": "No Change"
    },
    "history_percent_of_ed_visits": [
-    {
-     "week_end": "2026-10-31",
-     "influenza": 2.53,
-     "covid_19": 0.55,
-     "rsv": 0.2
-    },
     {
      "week_end": "2026-11-07",
      "influenza": 3.58,
@@ -176,15 +170,21 @@
     },
     {
      "week_end": "2026-11-28",
-     "influenza": 5.03,
+     "influenza": 5.07,
      "covid_19": 1.22,
-     "rsv": 0.61
+     "rsv": 0.65
     },
     {
      "week_end": "2026-12-05",
-     "influenza": 3.49,
+     "influenza": 3.6,
      "covid_19": 0.82,
-     "rsv": 0.37
+     "rsv": 0.52
+    },
+    {
+     "week_end": "2026-12-12",
+     "influenza": 3.26,
+     "covid_19": 0.68,
+     "rsv": 0.16
     }
    ]
   },
@@ -196,27 +196,21 @@
    ],
    "cdc_health_service_area": "Jackson (Pascagoula), MS - George, MS",
    "influenza": {
-    "percent_of_ed_visits": 4.99,
+    "percent_of_ed_visits": 5.15,
     "cdc_level": "Moderate",
-    "cdc_trend": "No Change"
+    "cdc_trend": "Decreasing"
    },
    "covid_19": {
-    "percent_of_ed_visits": 1.28,
+    "percent_of_ed_visits": 0.63,
     "cdc_level": "Low",
-    "cdc_trend": "Increasing"
+    "cdc_trend": "No Change"
    },
    "rsv": {
-    "percent_of_ed_visits": 0.19,
+    "percent_of_ed_visits": 0.29,
     "cdc_level": "Low",
     "cdc_trend": "No Change"
    },
    "history_percent_of_ed_visits": [
-    {
-     "week_end": "2026-10-31",
-     "influenza": 2.21,
-     "covid_19": 0.61,
-     "rsv": 0.19
-    },
     {
      "week_end": "2026-11-07",
      "influenza": 2.68,
@@ -243,9 +237,15 @@
     },
     {
      "week_end": "2026-12-05",
-     "influenza": 4.99,
+     "influenza": 5.04,
      "covid_19": 1.28,
      "rsv": 0.19
+    },
+    {
+     "week_end": "2026-12-12",
+     "influenza": 5.15,
+     "covid_19": 0.63,
+     "rsv": 0.29
     }
    ]
   }
