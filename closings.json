@@ -1,6 +1,6 @@
 {
  "source": "WLOX/WXXV closings pages + Coast school district websites (see sources map)",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "sources": {
   "WLOX closings page": {
    "status": "ok",
@@ -28,8 +28,8 @@
    "closings": 0
   },
   "Jackson County School District": {
-   "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "status": "ok",
+   "note": "homepage fetched (58 chars), 0 current closing announcements",
    "closings": 0
   },
   "Hancock County School District": {
@@ -49,7 +49,7 @@
   },
   "Pass Christian School District": {
    "status": "ok",
-   "note": "homepage fetched (6627 chars), 0 current closing announcements",
+   "note": "homepage fetched (6695 chars), 0 current closing announcements",
    "closings": 0
   },
   "Ocean Springs School District": {
@@ -59,8 +59,8 @@
   },
   "Pascagoula-Gautier School District": {
    "status": "ok",
-   "note": "homepage fetched (12519 chars), 1 current closing announcements",
-   "closings": 1
+   "note": "homepage fetched (12519 chars), 0 current closing announcements",
+   "closings": 0
   },
   "Pearl River County School District": {
    "status": "ok",
@@ -83,13 +83,5 @@
    "closings": 0
   }
  },
- "closings": [
-  {
-   "district": "Pascagoula-Gautier School District",
-   "type": "Early dismissal",
-   "date": "2026-12-15",
-   "detail": "December 15, 2026 Early Dismissal this Friday, December 18, 2026 The Pascagoula-Gautier School District will have early dismissal (60% day) this Friday, December 18, 2026.",
-   "url": "https://www.pgsd.ms/"
-  }
- ]
+ "closings": []
 }
