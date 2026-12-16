@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T20:16:33.566065+00:00",
+ "updated": "2026-12-16T20:46:50.796888+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -40,13 +40,33 @@
  },
  "items": [
   {
-   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
+   "title": "LIST: Where to celebrate New Year\u2019s Eve in South Mississippi",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-16T19:04:08+00:00",
-   "summary": "A preliminary hearing on her case was held on Dec. 15.",
-   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
-   "breaking": true,
+   "published": "2026-12-16T20:39:13+00:00",
+   "summary": "New Year\u2019s Eve in 2026 falls on Thursday, December 31.",
+   "url": "https://www.wlox.com/2026/12/16/list-where-celebrate-new-years-eve-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "E15 and SNAP cuts: Sec. Brooke Rollins talks Farm Bill",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T20:35:32+00:00",
+   "summary": "The farm bill cleared the House and passed a Senate procedural vote. Sec. Brooke Rollins backs it. See what she says about E15 and SNAP.",
+   "url": "https://www.wlox.com/2026/12/16/e15-snap-cuts-sec-brooke-rollins-talks-farm-bill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi fire deaths reach 93 in 2026",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-16T20:18:46+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The Mississippi State Fire Marshal's Office (SFMO) said fire deaths in the state are up to 93 so far for 2026. According to the SFMO, this is the highest number in over 15 years, beating out the 84 deaths recorded in 2021. From 2010 through 2025, Mississip",
+   "url": "https://www.wjtv.com/news/state/mississippi-fire-deaths-reach-93-in-2026/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -86,6 +106,16 @@
    "published": "2026-12-16T19:49:57+00:00",
    "summary": "Mississippi Power is providing customers with energy-saving tips this season as cold weather leads many people to use more energy to heat their homes.",
    "url": "https://www.wlox.com/2026/12/16/mississippi-power-shares-energy-saving-tips-12-days-savings/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T19:04:08+00:00",
+   "summary": "A preliminary hearing on her case was held on Dec. 15.",
+   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
    "breaking": false,
    "marked": false
   },
@@ -320,22 +350,32 @@
    "marked": false
   },
   {
-   "title": "Retired Marine dog shot in backyard, family says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T14:46:35+00:00",
-   "summary": "Police in northern Arizona are searching for whoever shot and wounded a retired military dog in his backyard.",
-   "url": "https://www.wlox.com/2026/12/16/retired-marine-dog-shot-backyard-family-says/",
+   "title": "4 states sue AI companies to halt \"high-risk AI models\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T20:44:29+00:00",
+   "summary": "The state attorneys general allege that the artificial intelligence labs are \"playing Russian roulette\" with the lives of their residents.",
+   "url": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Live nativity brings Christmas story to life in Pascagoula",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T14:33:26+00:00",
-   "summary": "Church members took on the roles of Mother Mary, Joseph, the Three Wise Men, and others.",
-   "url": "https://www.wlox.com/2026/12/16/live-nativity-brings-christmas-story-life-pascagoula/",
+   "title": "National Park Service will allow visitors to carry guns into public facilities",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T20:20:57+00:00",
+   "summary": "Gun owners can now legally carry their firearms into public facilities at national parks, as long as the parks are located in areas where state and local laws would allow it.",
+   "url": "https://www.cbsnews.com/news/national-park-service-will-allow-visitors-carry-guns-public-facilities/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Momentum builds in Congress for new farm bill",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T20:11:52+00:00",
+   "summary": "Farmers may finally be getting a new farm bill this week as the Senate looks to take up legislation approved by the House last week. CBS News' Lana Zak reports.",
+   "url": "https://www.cbsnews.com/video/momentum-builds-in-congress-for-new-farm-bill/",
    "breaking": false,
    "marked": false
   },
@@ -356,16 +396,6 @@
    "published": "2026-12-16T19:39:32+00:00",
    "summary": "Pam Owens, 79, was among many people who lost their jobs or faced other backlash due to comments or posts they made in the wake of Kirk's death.",
    "url": "https://www.cbsnews.com/news/tennessee-woman-fired-charlie-kirk-posts-settlement/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "4 states sue AI companies to halt \"high-risk AI models\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T19:23:04+00:00",
-   "summary": "The state attorneys general allege that the artificial intelligence labs are \"playing Russian roulette\" with the lives of their residents.",
-   "url": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/",
    "breaking": false,
    "marked": false
   },
@@ -406,36 +436,6 @@
    "published": "2026-12-16T18:32:56+00:00",
    "summary": "The search giant will let students use Google Search without AI, after previously saying schools opting out of AI would lose the search function.",
    "url": "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A timeline of the Karen Read case",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T18:28:14+00:00",
-   "summary": "Here's a look at how events have unfolded in the Karen Read case.",
-   "url": "https://www.cbsnews.com/news/karen-read-trial-timeline-john-okeefe/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "NY attorney general probing Nvidia over Jensen Huang, Megaspeed",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T18:16:49+00:00",
-   "summary": "The AG's office subpoenaed Nvidia in November for documents that could help determine what the company knew about Huang's actions.",
-   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-megaspeed-new-york-investigation/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Supreme Court won't intervene in fight over transgender athlete policy",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T17:53:05+00:00",
-   "summary": "Justices Samuel Alito and Clarence Thomas dissented from the Supreme Court's decision.",
-   "url": "https://www.cbsnews.com/news/supreme-court-declines-intervene-washington-transgender-athlete-policy/",
    "breaking": false,
    "marked": false
   }
