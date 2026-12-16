@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T14:46:22.101050+00:00",
+ "updated": "2026-12-16T15:16:12.478174+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,15 +30,35 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Retired Marine dog shot in backyard, family says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T14:46:35+00:00",
+   "summary": "Police in northern Arizona are searching for whoever shot and wounded a retired military dog in his backyard.",
+   "url": "https://www.wlox.com/2026/12/16/retired-marine-dog-shot-backyard-family-says/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "No charges filed in shooting of teen killed while camping",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:11:36+00:00",
+   "summary": "Santa Rosa County Sheriff Bob Johnson said that no criminal charges will be filed in the death of Carey Vinson, 19, after interviewing four men identified as persons of interest last month.",
+   "url": "https://www.cbsnews.com/news/carey-vinson-florida-camping-shooting-no-charges/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Murder charges filed against Border Patrol agent who fatally shot Alex Pretti",
    "source": "CBS News",
@@ -66,16 +86,6 @@
    "published": "2026-12-16T14:33:26+00:00",
    "summary": "Church members took on the roles of Mother Mary, Joseph, the Three Wise Men, and others.",
    "url": "https://www.wlox.com/2026/12/16/live-nativity-brings-christmas-story-life-pascagoula/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Melania Trump shares a fashion moment with a toddler during a holiday visit at a children\u2019s hospital",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T14:00:34+00:00",
-   "summary": "By DARLENE SUPERVILLE WASHINGTON (AP) \u2014 First lady Melania Trump went to a children\u2019s hospital on Tuesday to spread some holiday cheer and ended up sharing a fashion moment with a toddler. Trump was reading \u201cSanta Mouse,\u201d a children\u2019s book written by Michael Brown and published i",
-   "url": "https://www.wxxv25.com/melania-trump-shares-a-fashion-moment-with-a-toddler-during-a-holiday-visit-at-a-childrens-hospital/",
    "breaking": false,
    "marked": false
   },
@@ -140,12 +150,42 @@
    "marked": false
   },
   {
+   "title": "Outlet shopping 101: How to tell if you're really getting a deal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:14:25+00:00",
+   "summary": "Many holiday shoppers are heading to the outlets hunting for a bargain. CBS News hit the discount stores and found that \"deals\" aren't always what they're cracked up to be.",
+   "url": "https://www.cbsnews.com/news/holiday-shopping-2026-outlet-deals/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Supreme Court to review DOJ appeal of Trump's E. Jean Carroll case",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:07:47+00:00",
+   "summary": "The Supreme Court will consider the Justice Department's appeal of an $83.3 million defamation judgment against President Trump won by the writer E. Jean Carroll.",
+   "url": "https://www.cbsnews.com/news/supreme-court-trump-e-jean-carroll/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "U.S. envoys meet Russian, Ukrainian officials during prisoner swap",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:39:31+00:00",
+   "published": "2026-12-16T14:51:27+00:00",
    "summary": "President Trump's envoys Jared Kushner and Steve Witkoff met with Russian and Ukrainian officials during a massive prisoner exchange between the warring nations.",
    "url": "https://www.cbsnews.com/news/russia-ukraine-war-kushner-witkoff-prisoner-swap-second-day/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "FDA approves blood test that can look for cancer in healthy people",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:48:14+00:00",
+   "summary": "Grail Inc.'s Galleri becomes the first test cleared by the Food and Drug Administration to screen for dozens of types of cancer with a single blood draw.",
+   "url": "https://www.cbsnews.com/news/fda-approves-grail-galleri-cancer-blood-test/",
    "breaking": false,
    "marked": false
   },
@@ -173,7 +213,7 @@
    "title": "Growing concerns that Trump could be planning operations in Cuba",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:28:36+00:00",
+   "published": "2026-12-16T14:28:00+00:00",
    "summary": "The Pentagon plans to send hundreds of troops to Guantanamo Bay, officials say. This comes as the Trump administration is piling pressure on the Cuban government. CBS News' Charlie D'Agata has more on this.",
    "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
    "breaking": false,
@@ -203,19 +243,9 @@
    "title": "Jensen Huang admits to more affairs, NYT reports; OpenAI leaders meet with lawmakers",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:07:54+00:00",
+   "published": "2026-12-16T14:07:00+00:00",
    "summary": "Nvidia CEO Jensen Huang admitted to having more extramarital affairs with foreign nationals, a report from The New York Times alleges. Plus, OpenAI's Sam Altman and Greg Brockman met with lawmakers over AI safety regulations. CBS News' Taurean Small reports.",
    "url": "https://www.cbsnews.com/video/jensen-huang-admits-to-more-affairs-nyt-reports-openai-leaders-meet-with-lawmakers/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "FDA approves blood test that can look for cancer in healthy people",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T14:05:46+00:00",
-   "summary": "Grail Inc.'s Galleri becomes the first test cleared by the Food and Drug Administration to screen for dozens of types of cancer with a single blood draw.",
-   "url": "https://www.cbsnews.com/news/fda-approves-grail-galleri-cancer-blood-test/",
    "breaking": false,
    "marked": false
   },
@@ -263,7 +293,7 @@
    "title": "Key takeaways from Trump's dinner with Xi Jinping at G20 as global fears about AI fester",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T13:57:01+00:00",
+   "published": "2026-12-16T13:57:00+00:00",
    "summary": "Nvidia CEO Jensen Huang's affairs are back in the spotlight amid a new report from The New York Times. Meanwhile, President Trump dined with Chinese President Xi Jinping, but their dinner did not yield visible progress on AI guardrails yet. Brendan Bordelon, a senior technology r",
    "url": "https://www.cbsnews.com/video/trump-dinner-with-chinas-xi-jinping-ai/",
    "breaking": false,
@@ -360,16 +390,6 @@
    "marked": false
   },
   {
-   "title": "Outlet shopping 101: How to tell if you're really getting a deal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T12:00:02+00:00",
-   "summary": "Many holiday shoppers are heading to the outlets hunting for a bargain. CBS News hit the discount stores and found that \"deals\" aren't always what they're cracked up to be.",
-   "url": "https://www.cbsnews.com/news/holiday-shopping-2026-outlet-deals/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Could Your Phone Spot Disease Before You Do?",
    "source": "CBS News",
    "scope": "national",
@@ -406,36 +426,6 @@
    "published": "2026-12-16T10:00:00+00:00",
    "summary": "With funding from Lutnick's Department of Commerce, and money raised by his former firm on Wall Street, USA Rare Earth vaulted to the top.",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6050906/rare-earth-lutnick-commerce-mine",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Border Patrol agent charged with murder in killing of Alex Pretti",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T09:09:36+00:00",
-   "summary": "A Border Patrol agent has been charged in the killing of Alex Pretti during the Trump administration's aggressive immigration crackdown in Minnesota in January.",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6080240/border-patrol-agent-charged-with-murder-in-killing-of-alex-pretti",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Speaker Mike Johnson delivers farewell speech",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T09:04:12+00:00",
-   "summary": "Mike Johnson delivered his final floor speech as speaker of the House, using the occasion to reflect on an extraordinary three years in which he held the role.",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6079912/speaker-mike-johnson-delivers-farewell-speech",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Morning news brief",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T09:03:06+00:00",
-   "summary": "Border Patrol agent charged with murder in killing of Alex Pretti, Trump-hosted G20 summit wraps up, Ukraine and Russia to swap over a thousand prisoners.",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6075970/morning-news-brief",
    "breaking": false,
    "marked": false
   }
