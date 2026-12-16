@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T18:47:25.105445+00:00",
+ "updated": "2026-12-16T19:18:16.808735+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,23 +30,43 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 23 in 6h window"
+   "note": "30 items in feed, 19 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Daphne mother indicted on murder charge in death of 17-month-old son",
+   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-16T17:22:49+00:00",
-   "summary": "A Daphne mother has been indicted on a murder charge in the death of her 17-month-old son, according to the Baldwin County Sheriff\u2019s Office.",
-   "url": "https://www.wlox.com/2026/12/16/daphne-mother-indicted-murder-charge-death-17-month-old-son/",
+   "published": "2026-12-16T19:04:08+00:00",
+   "summary": "A preliminary hearing on her case was held on Dec. 15.",
+   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Pet Of the Week: Jingles is looking for a forever home!",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T19:00:39+00:00",
+   "summary": "Every other Wednesday we feature a pet up for adoption at the Humane Society of South Mississippi. Joining us in studio is Katie King to tell us about this week\u2019s Pet of the Week: Jingles! Categories: Local News, Pet of the Week Tags: Humane Society of South Mississippi, pet of t",
+   "url": "https://www.wxxv25.com/pet-of-the-week-jingles-is-looking-for-a-forever-home/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Police recover an estimated $200M in stolen Nvidia chips after pursuing a fleeing tractor-trailer",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T19:00:14+00:00",
+   "summary": "By JOHN SEEWER Authorities near Los Angeles recovered an estimated $200 million in stolen Nvidia computing chips after chasing down a stolen tractor-trailer, investigators said Tuesday. Officers in Ontario, California, pulled over the truck on a freeway a week ago, according to p",
+   "url": "https://www.wxxv25.com/police-recover-an-estimated-200m-in-stolen-nvidia-chips-after-pursuing-a-fleeing-tractor-trailer/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -116,6 +136,16 @@
    "published": "2026-12-16T17:37:41+00:00",
    "summary": "The Public Health Department assessed the exposure and told the Court that the risk of transmission is considered low",
    "url": "https://www.wlox.com/2026/12/16/tuberculosis-exposure-reported-orleans-parish-criminal-court-after-confirmed-case-jail-officials-say/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Daphne mother indicted on murder charge in death of 17-month-old son",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T17:22:49+00:00",
+   "summary": "A Daphne mother has been indicted on a murder charge in the death of her 17-month-old son, according to the Baldwin County Sheriff\u2019s Office.",
+   "url": "https://www.wlox.com/2026/12/16/daphne-mother-indicted-murder-charge-death-17-month-old-son/",
    "breaking": false,
    "marked": false
   },
@@ -290,6 +320,26 @@
    "marked": false
   },
   {
+   "title": "4 states sue AI companies to stop \"high-risk\" models",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T19:10:03+00:00",
+   "summary": "A bipartisan group of four state attorneys general sued Anthropic, OpenAI and others on Wednesday seeking to block development of \"high-risk\" AI models until they're verifiably safe. CBS News' Nicole Sganga reports.",
+   "url": "https://www.cbsnews.com/video/4-states-sue-ai-companies-to-block-out-of-control-models/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump says he believes Putin wants to make a deal to end Ukraine war, Zelenskyy does not",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T18:58:58+00:00",
+   "summary": "President Trump on Tuesday said he believed Russian President Vladimir Putin wants to make a deal to end the war in Ukraine, but that he doesn't believe Ukrainian President Volodymyr Zelenskyy wants to make a deal. CBS News' Weijia Jiang reports.",
+   "url": "https://www.cbsnews.com/video/trump-says-putin-wants-to-make-a-deal-to-end-ukraine-war-zelenskyy-does-not/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "A blue 5-gallon bucket went viral over the weekend. Yep, a bucket",
    "source": "NPR News",
    "scope": "national",
@@ -386,56 +436,6 @@
    "published": "2026-12-16T16:45:02+00:00",
    "summary": "The New York Times Chief Congressional Correspondent Carl Hulse takes stock of the dramatic changes coming to Washington in January, as Democrats control the House and Senate with healthy majorities.",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6080365/what-can-a-democrat-controlled-congress-do-with-trump-in-the-white-house",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "4 states sue AI companies to halt \"high-risk AI models\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T16:43:59+00:00",
-   "summary": "The state attorneys general allege that the artificial intelligence labs are \"playing Russian roulette\" with the lives of their residents.",
-   "url": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman fired over Charlie Kirk posts reaches $400,000 settlement",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T16:32:53+00:00",
-   "summary": "Pam Owens, 79, was among many people who lost their jobs or faced other backlash due to comments or posts they made in the wake of Kirk's death.",
-   "url": "https://www.cbsnews.com/news/tennessee-woman-fired-charlie-kirk-posts-settlement/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A new maternity billing system starts Jan. 1 and it's no bundle of joy",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T16:32:04+00:00",
-   "summary": "For patients who are expecting a baby, the scheduled Jan. 1 switch to \u00e0 la carte maternity care billing may result in more copayments and higher out-of-pocket costs.",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6072178/health-insurance-pregnancy-birth-costs-affordability",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Storms wreak havoc on travel, cause ground stops across the U.S.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T16:20:17+00:00",
-   "summary": "Storms led to ground stops at East Coast airports, while snow and ice caused accidents and traffic delays in the Midwest. Rob Marciano reports.",
-   "url": "https://www.cbsnews.com/video/storms-wreak-havoc-on-travel-cause-ground-stops-across-the-u-s/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Supreme Court agrees to review appeal of E. Jean Carroll defamation case against Trump",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T16:14:40+00:00",
-   "summary": "The Supreme Court has agreed to review the Department of Justice's appeal of the verdict in the defamation case E. Jean Carroll won against President Trump. CBS News' Katrina Kaufman explains.",
-   "url": "https://www.cbsnews.com/video/supreme-court-agrees-to-hear-revire-of-e-jean-carroll-defamation-case-against-trump/",
    "breaking": false,
    "marked": false
   }
