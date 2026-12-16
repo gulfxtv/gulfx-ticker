@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T04:46:50.823258+00:00",
+ "updated": "2026-12-16T05:17:12.435723+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,17 +10,17 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 0 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
@@ -48,6 +48,16 @@
    "url": "https://www.cbsnews.com/video/breaking-down-the-new-medicaid-work-requirements/",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "Children\u2019s hospital leaders\u2019 bet: Iowans sing \u2018Rocky Top\u2019 with loss, Tennesseans would do \u2018Wave\u2019",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T05:00:19+00:00",
+   "summary": "By THE ASSOCIATED PRESS Administrators of the children\u2019s hospitals in Iowa City and Knoxville have made a friendly bet on the College Football Playoff game between Iowa and Tennessee on Saturday. If Iowa loses, UI Stead Family Children\u2019s Hospital leaders will wear the Volunteers\u2019",
+   "url": "https://www.wxxv25.com/childrens-hospital-leaders-bet-iowans-sing-rocky-top-with-loss-tennesseans-would-do-wave/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Jackson man charged with assaulting officer at QuikTrip",
@@ -290,42 +300,12 @@
    "marked": false
   },
   {
-   "title": "Mississippi Gulf Seafood marketing strategy aims to put state seafood first",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T23:15:16+00:00",
-   "summary": "The strategy is a way for retailers and restaurants to be incentivized to make sure their products are domestic.",
-   "url": "https://www.wlox.com/2026/12/15/mississippi-gulf-seafood-marketing-strategy-aims-put-state-seafood-first/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Lane closure for parts of Popp\u2019s Ferry Road schedule to start Wednesday",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T23:00:09+00:00",
-   "summary": "BILOXI, Miss. (WXXV)- The City of Biloxi is sharing details on a lane closure starting Wednesday. That\u2019s happening on Popp\u2019s Ferry Road between Trafalgar Drive to Pass Road. The southbound right turn lane will be closed. This closure will be in effect for 24 hours a day as crews ",
-   "url": "https://www.wxxv25.com/lane-closure-for-parts-of-popps-ferry-road-schedule-to-start-wednesday/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Florida couple arrested after a raccoon fatally mauls a 4-month-old girl at their daycare",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T23:00:05+00:00",
-   "summary": "By ANNA WILDER A couple that runs a Florida home daycare is facing manslaughter and child neglect charges after a raccoon they kept as a pet fatally mauled a 4-month-old girl who had been left alone, authorities said. The raccoon weighed about 20 pounds (9 kilograms) and had been",
-   "url": "https://www.wxxv25.com/florida-couple-arrested-after-a-raccoon-fatally-mauls-a-4-month-old-girl-at-their-daycare/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Veteran civil rights activist Jan Hillegas remembered for lifelong fight for equality",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-15T22:53:22+00:00",
-   "summary": "Originally from New York, Jan Hillegas came to Mississippi in 1963 to advocate for civil rights and would come to stay, never ceasing her fight for social justice and equality.",
-   "url": "https://mississippitoday.org/2026/12/15/jan-hillegas-civil-rights-dies-mississippi/?utm_medium=rss",
+   "title": "Child sexual abuse charges refiled against actor Timothy Busfield",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T05:02:25+00:00",
+   "summary": "Prosecutors in New Mexico have refiled child sexual abuse charges against actor Timothy Busfield about two months after similar charges were dismissed by a judge.",
+   "url": "https://www.cbsnews.com/news/timothy-busfield-child-sexual-abuse-charges-refiled-new-mexico/",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +416,26 @@
    "published": "2026-12-16T01:10:21+00:00",
    "summary": "The New York City subway system saw an 88% increase in felony assaults from December 2019 to this December, data shows. Governor Kathy Hochul on Tuesday announced a $350 million plan to boost subway safety. CBS News' Anna Schecter has more.",
    "url": "https://www.cbsnews.com/video/new-york-subway-saw-88-increase-in-felony-assault-over-past-7-years-data-shows/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "3 injured after 2 planes collide at John F. Kennedy airport",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T00:49:30+00:00",
+   "summary": "Three injuries were reported after two plane tails made contact with each other on a taxiway at John F. Kennedy International Airport, authorities said.",
+   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Attorney explains how Alex Pretti murder case could move to federal court",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T00:48:47+00:00",
+   "summary": "Joe Tamburino, a Minneapolis-based criminal defense attorney, joins \"The Daily Report\" to explain the implications of Minnesota charging a Border Patrol agent in Alex Pretti's death.",
+   "url": "https://www.cbsnews.com/video/attorney-explains-how-alex-prettis-murder-case-could-move-to-federal-court/",
    "breaking": false,
    "marked": false
   }
