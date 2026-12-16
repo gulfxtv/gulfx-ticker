@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T01:46:24.419403+00:00",
+ "updated": "2026-12-16T02:16:06.080248+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 15 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 3 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Border Patrol agent charged with murder in Alex Pretti's death",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T02:01:01+00:00",
+   "summary": "Jesus Ochoa, 44, is charged with second-degree murder in Pretti's killing, which was the second fatal shooting of a U.S. citizen by federal authorities in Minneapolis in less than three weeks.",
+   "url": "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Attorney explains how Alex Pretti murder case could move to federal court",
    "source": "CBS News",
@@ -60,23 +70,33 @@
    "marked": true
   },
   {
-   "title": "Border Patrol agent charged with murder in Alex Pretti's death",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T00:32:06+00:00",
-   "summary": "Jesus Ochoa, 44, is charged with second-degree murder in Pretti's killing, which was the second fatal shooting of a U.S. citizen by federal authorities in Minneapolis in less than three weeks.",
-   "url": "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
-   "breaking": true,
+   "title": "Producer prices dropped 0.1% last month on plunging energy prices, but inflation remains high",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T02:00:54+00:00",
+   "summary": "By PAUL WISEMAN WASHINGTON (AP) \u2014 U.S. wholesale prices fell last month as energy prices dropped sharply. But inflation still remains elevated. The Labor Department reported Tuesday that its producer price index \u2013 which measures inflation before it reaches consumers \u2013 dropped 0.1",
+   "url": "https://www.wxxv25.com/producer-prices-dropped-0-1-last-month-on-plunging-energy-prices-but-inflation-remains-high/",
+   "breaking": false,
    "marked": false
   },
   {
-   "title": "Nationwide arrest warrant out for agent charged with Alex Pretti's murder",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T00:20:46+00:00",
-   "summary": "A federal Border Patrol agent was charged with murder on Tuesday for the shooting of Alex Pretti earlier this year in Minneapolis. It was the first time an agent has been charged with shooting someone on duty during the Trump administration's massive immigration crackdown. Jonah ",
-   "url": "https://www.cbsnews.com/video/nationwide-arrest-warrant-out-agent-charged-alex-prettis-murder/",
-   "breaking": true,
+   "title": "New federal rules and regulations impacting Mississippi\u2019s medical marijuana industry",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T02:00:43+00:00",
+   "summary": "Mississippi\u2019s medical marijuana industry is in a bit of turmoil right now. New federal rules and regulations have created an environment of uncertainty. There has been a lack of clarity and guidance. As a result, several dispensaries have shut their doors and some suppliers and c",
+   "url": "https://www.wxxv25.com/new-federal-rules-and-regulations-impacting-mississippis-medical-marijuana-industry/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump says he believes Putin wants to end war in Ukraine",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T01:44:58+00:00",
+   "summary": "President Donald Trump said he is optimistic the war in Ukraine could soon come to an end and that Putin and Zelenskyy should make a deal.",
+   "url": "https://www.wlox.com/2026/12/16/trump-says-he-believes-putin-wants-end-war-ukraine/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -370,72 +390,52 @@
    "marked": false
   },
   {
-   "title": "In Mississippi, democracy needs funders who stay, advocates write",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-15T20:03:39+00:00",
-   "summary": "Advocates: We know that nearly 150 years of exclusion does not end because Scott Colom ran a strong race to win the U.S. Senate election. Funds are needed to build on the momentum.",
-   "url": "https://mississippitoday.org/2026/12/15/mississippi-democracy-funders-scott-colom/?utm_medium=rss",
+   "title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T02:03:40+00:00",
+   "summary": "For almost 20 years, Washington state law has allowed transgender athletes to compete in public school sports based on their gender identity.",
+   "url": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Mississippi Gulf Coast Chamber accepting applications for small business grants",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T20:00:25+00:00",
-   "summary": "Small businesses across the Coast have a new opportunity to grow! The Mississippi Gulf Coast Chamber of Commerce is now accepting applications for two small business grant opportunities: city division grants and chamber grants. Joining us with details is Ben Weldon and Kaila Mora",
-   "url": "https://www.wxxv25.com/mississippi-gulf-coast-chamber-accepting-applications-for-small-business-grants/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "The next Congress inherits a looming Social Security crisis. And the clock is ticking",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T20:00:20+00:00",
-   "summary": "By FATIMA HUSSEIN WASHINGTON (AP) \u2014 The next class of congressional lawmakers will inherit one of Washington\u2019s most politically treacherous challenges: finding a way to shore up Social Security before the retirement trust fund is projected to run out of reserves in 2032, potentia",
-   "url": "https://www.wxxv25.com/the-next-congress-inherits-a-looming-social-security-crisis-and-the-clock-is-ticking/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Cold weather shelters open across South Mississippi as temperatures drop",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T19:53:13+00:00",
-   "summary": "Temperatures will fall quickly on Tuesday night.",
-   "url": "https://www.wlox.com/2026/12/15/cold-weather-shelters-open-across-south-mississippi-temperatures-drop/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\u2018Our hearts are broken\u2019: Deputy dies after patrol car hits disabled truck involved in crash on interstate",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T19:52:38+00:00",
-   "summary": "A Florida deputy was killed in the line of duty after his patrol vehicle struck a disabled pickup truck on an interstate, authorities said.",
-   "url": "https://www.wlox.com/2026/12/15/our-hearts-are-broken-deputy-dies-after-patrol-car-hits-disabled-truck-involved-crash-interstate/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Ole Miss football announces defensive coordinator hire",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T19:49:53+00:00",
-   "summary": "Ole Miss head football coach Pete Golding has announced the hiring of its program's defensive coordinator.",
-   "url": "https://www.wlox.com/2026/12/15/ole-miss-football-announces-defensive-coordinator-hire/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Does China still control Tiktok's algorithm in the U.S.?",
+   "title": "China's military sought Nvidia AI chips for over 300 projects, records show",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T01:29:26+00:00",
-   "summary": "A new report from the Free Press highlights concerns about whether the U.S. version of TikTok is truly shielded from Chinese influence. Free Press investigative reporter Frannie Block joins CBS News to discuss.",
-   "url": "https://www.cbsnews.com/video/does-china-still-control-tiktoks-algorithm/",
+   "published": "2026-12-16T01:57:00+00:00",
+   "summary": "Records reviewed by CBS News reveal that the Chinese military has sought to obtain some of Nvidia's most powerful AI chips since 2023. Planned projects included analyzing surveillance camera footage and mapping ocean areas around U.S. allies. CBS News' Josh Boswell reports.",
+   "url": "https://www.cbsnews.com/video/chinas-military-sought-nvidia-ai-chips-for-over-300-projects-records-show/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Deadline approaches for Congress to pass final legislation before holiday recess",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T01:55:00+00:00",
+   "summary": "Members of Congress are aiming to pass final pieces of legislation, including the National Defense Authorization Act and the Protect College Sports Act, before the holiday recess starts later this week. CBS News' Taurean Small reports.",
+   "url": "https://www.cbsnews.com/video/deadline-approaches-for-house-to-pass-final-legislation-before-holiday-recess/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "House passes sweeping college sports overhaul on 2nd try",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T01:47:23+00:00",
+   "summary": "The House passed a revised bill that would overhaul college sports by regulating the flood of cash that has entered the field, after lawmakers rejected an earlier version.",
+   "url": "https://www.cbsnews.com/news/house-passes-protect-college-sports-act/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Here's how big a pay hike most U.S. workers can expect in 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T01:46:51+00:00",
+   "summary": "Pay raises in 2027 are likely to be similar to this year's merit increases, according to a recent survey of employers' compensation plans.",
+   "url": "https://www.cbsnews.com/news/2027-pay-raises-mercer-survey-compensation-budgets/",
    "breaking": false,
    "marked": false
   }
