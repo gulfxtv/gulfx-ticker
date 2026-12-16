@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T15:16:12.478174+00:00",
+ "updated": "2026-12-16T15:48:22.440074+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 29 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "1-year-old Mississippi foster child dies in Calhoun County",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-16T15:45:04+00:00",
+   "summary": "A 1-year-old fatally drowned Dec. 3 at her foster parents\u2019 Calhoun City house. The foster mother said they were bathing 13-month-old Karis Adams and a 2-year-old in a tub when she stepped away to make a bed in another room, according to the Calhoun County Sheriff\u2019s Department\u2019s r",
+   "url": "https://www.wjtv.com/news/state/1-year-old-mississippi-foster-child-dies-in-calhoun-county/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Retired Marine dog shot in backyard, family says",
    "source": "WLOX",
@@ -60,23 +70,23 @@
    "marked": false
   },
   {
-   "title": "Murder charges filed against Border Patrol agent who fatally shot Alex Pretti",
+   "title": "No charges filed in fatal Florida campsite shooting of 19-year-old",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:05:29+00:00",
-   "summary": "Minnesota state officials filed second-degree murder charges against the Border Patrol agent who fatally shot Alex Pretti in Minneapolis in January. Jonah Kaplan reports.",
-   "url": "https://www.cbsnews.com/video/murder-charges-filed-against-border-patrol-agent-who-fatally-shot-alex-pretti/",
+   "published": "2026-12-16T15:10:40+00:00",
+   "summary": "Authorities announced no charges will be filed in the fatal shooting of 19-year-old Carey Washington Vinson at a Florida campsite. Tom Hanson reports.",
+   "url": "https://www.cbsnews.com/video/no-charges-filed-in-fatal-florida-campsite-shooting-of-19-year-old/",
    "breaking": true,
    "marked": false
   },
   {
-   "title": "Charges in Alex Pretti murder case ignite tensions between federal and state governments",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T13:58:00+00:00",
-   "summary": "Alex Pretti was shot and killed amid weeks of protests against ICE detentions in Minnesota. Now, a Border Patrol agent faces state murder charges in his killing. CBS News legal analyst Rebecca Roiphe explains more about this case.",
-   "url": "https://www.cbsnews.com/video/murder-charges-alex-pretti-murder-case/",
-   "breaking": true,
+   "title": "D\u2019Iberville basketball team spreads holiday cheer with bike donation",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T15:35:14+00:00",
+   "summary": "The D'Iberville High School Boys Basketball Booster Club donated 25 bicycles to families in need this Christmas.",
+   "url": "https://www.wlox.com/2026/12/16/diberville-basketball-team-spreads-holiday-cheer-with-bike-donation/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -150,12 +160,72 @@
    "marked": false
   },
   {
+   "title": "Soldier who made $400,000 on Maduro bet takes the stand",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:41:34+00:00",
+   "summary": "Gannon Ken Van Dyke placed bets on the downfall of former Venezuelan leader Nicol\u00e1s Maduro before joining the raid that resulted in Maduro's capture.",
+   "url": "https://www.cbsnews.com/news/us-army-specialist-bet-maduro-downfall-testifies/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Prisoner swap begins between Russia and Ukraine",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:41:27+00:00",
+   "summary": "Russia and Ukraine exchanged prisoners at the Belarus border Tuesday, with 500 captive troops from each side being handed over.",
+   "url": "https://www.cbsnews.com/news/russia-ukraine-prisoner-exchange-belarus-border-us-mediated/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Latest in case of U.S. soldier accused of betting on classified Maduro capture operation",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:37:48+00:00",
+   "summary": "The U.S. soldier accused of using classified information to win bets on the ousting of Venezuela's Nicol\u00e1s Maduro spoke in his own defense. CBS News legal reporter Katrina Kaufman has more on this case.",
+   "url": "https://www.cbsnews.com/video/latest-in-case-of-us-soldier-accused-of-betting-on-classified-maduro-capture-operation/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Russia and Ukraine swap hundreds of prisoners",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:36:55+00:00",
+   "summary": "U.S. envoys Steve Witkoff and Jared Kushner oversaw a major prisoner swap between Russia and Ukraine. CBS News' Ramy Inocencio has more on this.",
+   "url": "https://www.cbsnews.com/video/russia-and-ukraine-swap-hundreds-of-prisoners/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "ChatGPT maker OpenAI rolls out Skydive interface",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:23:57+00:00",
+   "summary": "OpenAI is rolling out Skydive, an AI-powered assistant that listens to users' voice commands. Lance Ulanoff, editor-at-large for TechRadar, shares his reaction.",
+   "url": "https://www.cbsnews.com/video/chatgpt-maker-openai-rolls-out-skydive-interface/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Outlet shopping 101: How to tell if you're really getting a deal",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-16T15:14:25+00:00",
    "summary": "Many holiday shoppers are heading to the outlets hunting for a bargain. CBS News hit the discount stores and found that \"deals\" aren't always what they're cracked up to be.",
    "url": "https://www.cbsnews.com/news/holiday-shopping-2026-outlet-deals/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Here's how to tell if you're getting a good deal at an outlet",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T15:13:00+00:00",
+   "summary": "Ash-har Quraishi does a deep dive into whether or not you're getting a good deal at the outlets.",
+   "url": "https://www.cbsnews.com/video/heres-how-to-tell-if-youre-getting-a-good-deal-at-an-outlet/",
    "breaking": false,
    "marked": false
   },
@@ -223,7 +293,7 @@
    "title": "Why seeing da Vinci's \"The Last Supper\" will soon cost tourists more",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:15:54+00:00",
+   "published": "2026-12-16T14:15:00+00:00",
    "summary": "The price of a standard ticket to see the Leonardo da Vinci's masterpiece in Milan\u200b will soon jump by nearly 67%.",
    "url": "https://www.cbsnews.com/news/milan-the-last-supper-leonardo-da-vinci-art-cost-tourism/",
    "breaking": false,
@@ -233,8 +303,8 @@
    "title": "Emotional return home for Ukrainian soldiers after prisoner swap with Russia",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:10:57+00:00",
-   "summary": "Ukrainian soldiers made an emotional return home after the first phase of a prison swap with Russia, which is part of the holiday ceasefire between the two countries. Aidan Stretch reports.",
+   "published": "2026-12-16T14:10:00+00:00",
+   "summary": "Ukrainian soldiers made an emotional return home after the first phase of a prisoner swap with Russia, which is part of the holiday ceasefire between the two countries. Aidan Stretch reports.",
    "url": "https://www.cbsnews.com/video/emotional-return-home-for-ukrainian-soldiers-after-prisoner-swap-with-russia/",
    "breaking": false,
    "marked": false
@@ -246,6 +316,16 @@
    "published": "2026-12-16T14:07:00+00:00",
    "summary": "Nvidia CEO Jensen Huang admitted to having more extramarital affairs with foreign nationals, a report from The New York Times alleges. Plus, OpenAI's Sam Altman and Greg Brockman met with lawmakers over AI safety regulations. CBS News' Taurean Small reports.",
    "url": "https://www.cbsnews.com/video/jensen-huang-admits-to-more-affairs-nyt-reports-openai-leaders-meet-with-lawmakers/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Murder charges filed against Border Patrol agent who fatally shot Alex Pretti",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T14:05:29+00:00",
+   "summary": "Minnesota state officials filed second-degree murder charges against the Border Patrol agent who fatally shot Alex Pretti in Minneapolis in January. Jonah Kaplan reports.",
+   "url": "https://www.cbsnews.com/video/murder-charges-filed-against-border-patrol-agent-who-fatally-shot-alex-pretti/",
    "breaking": false,
    "marked": false
   },
@@ -273,8 +353,8 @@
    "title": "Trump ends G20 by hosting family style dinner with Xi Jinping",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T14:00:27+00:00",
-   "summary": "President Trump and Chinese President Xi Jinping shared a family-style dinner to close out the G20 summit at Mr. Trump's Florida golf resort.",
+   "published": "2026-12-16T14:00:00+00:00",
+   "summary": "President Trump and Chinese President Xi Jinping shared a family style dinner to close out the G20 summit at Mr. Trump's Florida golf resort.",
    "url": "https://www.cbsnews.com/video/trump-ends-g20-by-hosting-family-style-dinner-with-xi-jinping/",
    "breaking": false,
    "marked": false
@@ -286,6 +366,16 @@
    "published": "2026-12-16T13:58:16+00:00",
    "summary": "In the Himalayas near India's border with China, clusters of concrete structures have sprung up that nobody lives in. The locals call them \"ghost houses.\"",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6079928/india-ghost-houses",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Charges in Alex Pretti murder case ignite tensions between federal and state governments",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T13:58:00+00:00",
+   "summary": "Alex Pretti was shot and killed amid weeks of protests against ICE detentions in Minnesota. Now, a Border Patrol agent faces state murder charges in his killing. CBS News legal analyst Rebecca Roiphe explains more about this case.",
+   "url": "https://www.cbsnews.com/video/murder-charges-alex-pretti-murder-case/",
    "breaking": false,
    "marked": false
   },
@@ -330,26 +420,6 @@
    "marked": false
   },
   {
-   "title": "6 pet insurance mistakes that could cost you thousands",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T13:29:21+00:00",
-   "summary": "Pet insurance can help offset expensive vet bills, but certain mistakes could leave you paying more than expected.",
-   "url": "https://www.cbsnews.com/moneywatch/insurance/pet-insurance-mistakes-that-could-cost-you-thousands/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Chase CD account rates for December 2026",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T13:29:00+00:00",
-   "summary": "How do Chase CD account rates compare to what savers can find elsewhere? Here's what to know right now.",
-   "url": "https://www.cbsnews.com/moneywatch/banking/chase-cd-rates-how-they-compare/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "What does 2027 hold for the economy? Experts predict 6 key issues.",
    "source": "CBS News",
    "scope": "national",
@@ -366,66 +436,6 @@
    "published": "2026-12-16T13:00:03+00:00",
    "summary": "A bipartisan group of attorneys general are asking a federal court to force AI developers to adopt new safety practices in face of threats to security and critical infrastructure.",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Soldier who made $400,000 on Maduro bet takes the stand",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T12:35:15+00:00",
-   "summary": "Gannon Ken Van Dyke placed bets on the downfall of former Venezuelan leader Nicol\u00e1s Maduro before joining the raid that resulted in Maduro's capture.",
-   "url": "https://www.cbsnews.com/news/us-army-specialist-bet-maduro-downfall-testifies/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Officer charged with murder in death of Alex Pretti. And, takeaways from G20",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T12:21:39+00:00",
-   "summary": "This is the first time a federal agent has faced criminal charges for the killing of Alex Pretti. And, after the G20 summit ended, one leader stayed behind: China's president.",
-   "url": "https://www.npr.org/2026/12/16/g-s1-159548/up-first-newsletter-jesus-ochoa-alex-pretti-g20-russia-ukraine-howard-lutnick",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Could Your Phone Spot Disease Before You Do?",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T12:00:00+00:00",
-   "summary": "Apple says its watches can spot high blood pressure, hypertension and even sleep apnea. It sees AirPods as the new hearing aids, which could slow down cognitive decline. But where else could technology take your health? Norah is joined by Apple Vice President of Health Dr. Sumbul",
-   "url": "https://www.cbsnews.com/video/121626-could-your-phone-spot-disease-before-you-do-healthful/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "5 dead after eating hippo meat contaminated with anthrax in Kenya",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T11:56:16+00:00",
-   "summary": "Officials say as many as 1,000 people could be at risk after eating hippo meat from carcasses tainted by naturally occurring anthrax.",
-   "url": "https://www.cbsnews.com/news/hippo-meat-anthrax-kenya-human-deaths/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate panel seeks years' worth of intel on tech diversion to China",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T11:00:02+00:00",
-   "summary": "The leaders of the Senate Intelligence Committee are asking the director of national intelligence for documents related to the diversion of U.S. AI chips and tech to China.",
-   "url": "https://www.cbsnews.com/news/senate-intelligence-tech-chip-diversion-china/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "'Screwed-up situation': Firm tied to Lutnick has secretive, Pentagon-funded customer",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T10:00:00+00:00",
-   "summary": "With funding from Lutnick's Department of Commerce, and money raised by his former firm on Wall Street, USA Rare Earth vaulted to the top.",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6050906/rare-earth-lutnick-commerce-mine",
    "breaking": false,
    "marked": false
   }
