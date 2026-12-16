@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T11:17:05.131792+00:00",
+ "updated": "2026-12-16T11:46:05.454775+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,22 +40,22 @@
  },
  "items": [
   {
-   "title": "Mother accused of shooting son to \u2018teach him to respect her,\u2019 court documents say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T10:05:53+00:00",
-   "summary": "A woman is being charged and accused of shooting her son in the leg to \u201cteach him to respect her.\u201d",
-   "url": "https://www.wlox.com/2026/12/16/mother-accused-shooting-son-teach-him-respect-her-court-documents-say/",
-   "breaking": true,
-   "marked": false
-  },
-  {
    "title": "Untrained officers fill law enforcement agencies in deadliest place for gun violence",
    "source": "Mississippi Today",
    "scope": "local",
    "published": "2026-12-16T10:30:00+00:00",
    "summary": "Law enforcement agencies in Holmes County, the nation\u2019s deadliest place for gun violence, fill their ranks with uncertified officers.",
    "url": "https://mississippitoday.org/2026/12/16/untrained-officers-holmes-county-deadliest/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mother accused of shooting son to \u2018teach him to respect her,\u2019 court documents say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T10:05:53+00:00",
+   "summary": "A woman is being charged and accused of shooting her son in the leg to \u201cteach him to respect her.\u201d",
+   "url": "https://www.wlox.com/2026/12/16/mother-accused-shooting-son-teach-him-respect-her-court-documents-say/",
    "breaking": false,
    "marked": false
   },
@@ -104,8 +104,18 @@
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-16T10:00:00+00:00",
-   "summary": "With funding from Lutnick's Department of Commerce, and money raised by his former firm on Wall Street, USA Rare Earth vaulted to the top",
+   "summary": "With funding from Lutnick's Department of Commerce, and money raised by his former firm on Wall Street, USA Rare Earth vaulted to the top.",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6050906/rare-earth-lutnick-commerce-mine",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Border Patrol agent charged with murder in killing of Alex Pretti",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T09:09:36+00:00",
+   "summary": "A Border Patrol agent has been charged in the killing of Alex Pretti during the Trump administration's aggressive immigration crackdown in Minnesota in January.",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6080240/border-patrol-agent-charged-with-murder-in-killing-of-alex-pretti",
    "breaking": false,
    "marked": false
   },
