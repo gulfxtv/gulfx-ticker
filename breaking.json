@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T07:17:20.993005+00:00",
+ "updated": "2026-12-16T07:46:28.235192+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 8 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 10 in 6h window"
+   "note": "30 items in feed, 8 in 6h window"
   }
  },
  "items": [
@@ -160,26 +160,6 @@
    "marked": false
   },
   {
-   "title": "Trump says he believes Putin wants to end war in Ukraine",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T01:44:58+00:00",
-   "summary": "President Donald Trump said he is optimistic the war in Ukraine could soon come to an end and that Putin and Zelenskyy should make a deal.",
-   "url": "https://www.wlox.com/2026/12/16/trump-says-he-believes-putin-wants-end-war-ukraine/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Cold night ahead with only minor changes through the weekend",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T01:40:41+00:00",
-   "summary": "Skies will remain clear tonight, allowing temperatures to drop quickly across south Mississippi. Overnight lows will settle around 33 degrees, with some colder locations potentially dipping below freezing, especially north of I-10. Widespread frost is expected toward daybreak on ",
-   "url": "https://www.wxxv25.com/cold-night-ahead-with-only-minor-changes-through-the-weekend/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
    "source": "NPR News",
    "scope": "national",
@@ -276,26 +256,6 @@
    "published": "2026-12-16T01:46:51+00:00",
    "summary": "Pay raises in 2027 are likely to be similar to this year's merit increases, according to a recent survey of employers' compensation plans.",
    "url": "https://www.cbsnews.com/news/2027-pay-raises-mercer-survey-compensation-budgets/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Does China still control Tiktok's algorithm in the U.S.?",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T01:29:26+00:00",
-   "summary": "A new report from the Free Press highlights concerns about whether the U.S. version of TikTok is truly shielded from Chinese influence. Free Press investigative reporter Frannie Block joins CBS News to discuss.",
-   "url": "https://www.cbsnews.com/video/does-china-still-control-tiktoks-algorithm/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "U.S. planning to send troops to Guantanamo Bay for training",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T01:28:00+00:00",
-   "summary": "The Pentagon is planning to move potentially hundreds of troops to the U.S. naval base at Guantanamo Bay over the next few weeks to conduct training exercises, two U.S. officials said.",
-   "url": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
    "breaking": false,
    "marked": false
   }
