@@ -946,6 +946,22 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
           bo.layout = ['radar','compare','camera','graphics'].indexOf(bs.layout) >= 0 ? bs.layout : 'radar';
           bo.gfx = ['clear','detailed','top','pinned'].indexOf(bs.gfx) >= 0 ? bs.gfx : 'detailed';
           bo.radarTime = Math.max(0, Number(bs.radarTime) || 0);
+          var bl = (bs.loop && typeof bs.loop === 'object') ? bs.loop : {};
+          bo.loop = { playing: !!bl.playing,
+                      frameTime: Math.max(0, Math.min(4102444800, Number(bl.frameTime) || 0)),
+                      speed: Math.max(0.25, Math.min(4, Number(bl.speed) || 1)) };
+          bo.tracks = bs.tracks !== false;
+          bo.lightning = bs.lightning !== false;
+          bo.lightningVerdict = cleanText(bs.lightningVerdict || '', 60);
+          var bcmp = (bs.compare && typeof bs.compare === 'object') ? bs.compare : {};
+          bo.compare = { on: !!bcmp.on,
+                         layer: ['satellite','radar','alerts'].indexOf(bcmp.layer) >= 0 ? bcmp.layer : 'satellite',
+                         split: Math.max(20, Math.min(80, Number(bcmp.split) || 50)) };
+          var bpr = (bs.presenter && typeof bs.presenter === 'object') ? bs.presenter : {};
+          bo.presenter = { on: !!bpr.on, name: cleanText(bpr.name || '', 60),
+                           title: cleanText(bpr.title || '', 80),
+                           mic: bpr.mic !== false, duck: bpr.duck !== false,
+                           guest: !!bpr.guest };
           var be = (bs.elements && typeof bs.elements === 'object') ? bs.elements : {};
           bo.elements = { bug: be.bug !== false, viper: be.viper !== false,
                           sponsor: be.sponsor !== false, cta: be.cta !== false };
@@ -954,6 +970,13 @@ return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+cb
                        area: cleanText(bs.alert.area || '', 200),
                        headline: cleanText(bs.alert.headline || '', 300),
                        expires: cleanText(bs.alert.expires || '', 40) };
+            var bmo = bs.alert.motion;
+            if (bmo && isFinite(Number(bmo.from)) && isFinite(Number(bmo.kt)) &&
+                isFinite(Number(bmo.lat)) && isFinite(Number(bmo.lon)) &&
+                Math.abs(Number(bmo.lat)) <= 85 && Math.abs(Number(bmo.lon)) <= 180)
+              ba.motion = { from: Math.max(0, Math.min(360, Number(bmo.from))),
+                            kt: Math.max(0, Math.min(200, Number(bmo.kt))),
+                            lat: Number(bmo.lat), lon: Number(bmo.lon) };
             var bg = bs.alert.geometry;
             var ringOk = function (r) { return Array.isArray(r) && r.length >= 3 && r.length <= 90 &&
               r.every(function (pt) { return Array.isArray(pt) && isFinite(Number(pt[0])) && isFinite(Number(pt[1])) &&

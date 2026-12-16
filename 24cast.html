@@ -2862,6 +2862,13 @@
 #bcastcard .viperhead img{width:118px;height:72px;object-fit:cover;object-position:center 38%;border-radius:7px;border:1px solid #f5b921}
 #bcastcard .viperhead .vt{color:#f5b921;font-weight:900;letter-spacing:.09em;font-size:21px;line-height:1.15}
 #bcastcard .viperhead .vt small{display:block;color:#9fc2e8;letter-spacing:.04em;font-weight:650;font-size:16px}
+#bcastcompare{position:absolute;top:0;right:0;bottom:0;width:50%;z-index:3;display:none;border-left:4px solid #f5b921}
+#bcastcomparelab{position:absolute;z-index:4;top:74px;right:22px;background:rgba(10,22,38,.9);border:1px solid #f5b921;border-radius:7px;padding:5px 12px;color:#fff;font-weight:900;font-size:19px;display:none}
+#bcastpresenter{position:absolute;z-index:8;left:22px;bottom:92px;width:460px;aspect-ratio:16/9;background:#000;border:3px solid #f5b921;border-radius:12px;overflow:hidden;display:none}
+#bcastpresenter video{width:100%;height:100%;object-fit:cover}
+#bcastpreslower{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(10,22,38,.95),rgba(10,22,38,0));padding:8px 16px;color:#fff;font-weight:900;font-size:27px}
+#bcastpreslower small{display:block;color:#f5b921;font-size:18px;font-weight:800}
+#bcastwxchip{background:#713f12;border:1px solid #facc15;color:#fff;font-weight:900;padding:5px 12px;border-radius:5px;font-size:19px;white-space:nowrap;display:none}
 #bcastlower .viperchip{background:#7f1d1d;border:1px solid #f5b921;color:#fff;font-weight:900;padding:5px 13px;border-radius:5px;font-size:19px;letter-spacing:.06em;white-space:nowrap}
 #bcasttag{position:absolute;z-index:8;top:18px;left:22px;background:rgba(127,29,29,.92);color:#fff;font-weight:900;letter-spacing:.1em;padding:6px 14px;border-radius:6px;font-size:19px}
 </style>
@@ -2884,9 +2891,11 @@
         <div id="bcastbug"><img class="beacon" src="gfx-logo-beacon.png" alt="Coast Beacon"><div class="bt"><b>COAST <span>BEACON</span></b><small>MISSISSIPPI GULF COAST &bull; ALWAYS ON</small></div><img class="gulfx" src="gfx-logo-gulfx.png" alt="GulfX TV"></div>
         <div id="bcastcta">&#9654; Follow GulfX TV<small>Storm Viper Weather &middot; Coast Beacon &mdash; Always On</small></div>
         <div id="bcastsponsor"><small>COAST BEACON IS BROUGHT TO YOU BY</small><img src="sponsor-greenowl.jpg" alt="Green Owl Services Pest Control"><div class="sp">Green Owl Services Pest Control<br>OwlGreenServices.com &middot; (228) 641-2256</div></div>
+        <div id="bcastcompare"></div><div id="bcastcomparelab">COMPARE</div>
+        <div id="bcastpresenter"><video id="bcastpresvid" autoplay playsinline></video><div id="bcastpreslower"><span id="bcastpresname">Presenter</span><small id="bcastprestitle">Coast Beacon</small></div></div>
         <div id="bcastcard"></div>
         <div id="bcastcam"><img id="bcastcamimg" alt=""><div id="bcastcamlab"></div></div>
-        <div id="bcastlower"><span class="viperchip" id="bcastviperchip">&#128013; STORM VIPER WEATHER TEAM</span><span class="sev">SEVERE WX</span><span class="txt" id="bcastlowertxt">Live radar</span><span class="clk" id="bcastclock"></span></div>
+        <div id="bcastlower"><span class="viperchip" id="bcastviperchip">&#128013; STORM VIPER WEATHER TEAM</span><span class="sev">SEVERE WX</span><span id="bcastwxchip"></span><span class="txt" id="bcastlowertxt">Live radar</span><span class="clk" id="bcastclock"></span></div>
       </div>
       <div class="scene" id="scene-radar">
         <div class="tag">LIVE RADAR <b>&bull; GULFPORT / MISSISSIPPI COAST</b></div>
@@ -5379,6 +5388,7 @@ setInterval(schedTry,2000); /* queued entry lands as locks clear */
    held until OFF AIR / resume / another manual TAKE. Severe warning
    break-in still outranks via rotator order (alertAlt re-armed). */
 let bcastOn=false,bcastMap=null,bcastState=null,bcastCamTimer=null;
+let bcastCmpMap=null,bcastFrames=[],bcastHost='',bcastFrameIdx=0,bcastLoopTimer=null,bcastPresPC=null,bcastPresMqtt=null,bcastDucked=false;
 const BCAST_SITES={KMOB:[30.679,-88.239],KLIX:[30.337,-89.825],KEVX:[30.565,-85.921],KDGX:[32.28,-89.984],KJAN:[32.311,-90.076],KHGX:[29.472,-95.079],KTLH:[30.397,-84.329],KMXX:[32.537,-85.79]};
 function bcastEnsureMap(){
  if(bcastMap||!window.maplibregl) return bcastMap;
@@ -5403,6 +5413,12 @@ function bcastEnsureMap(){
    bcastMap.addSource('alerts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
    bcastMap.addLayer({id:'alertfill',type:'fill',source:'alerts',paint:{'fill-color':['get','color'],'fill-opacity':.16}},'labels');
    bcastMap.addLayer({id:'alertline',type:'line',source:'alerts',paint:{'line-color':['get','color'],'line-width':3}},'labels');
+   bcastMap.addSource('tracks',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+   bcastMap.addLayer({id:'trackline',type:'line',source:'tracks',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#fff','line-width':4,'line-dasharray':[1.6,1.1]}},'labels');
+   bcastMap.addLayer({id:'trackpts',type:'circle',source:'tracks',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':10,'circle-color':'#f59e0b','circle-stroke-color':'#fff','circle-stroke-width':3}},'labels');
+   bcastMap.addLayer({id:'tracketa',type:'symbol',source:'tracks',filter:['has','eta'],layout:{'text-field':['get','eta'],'text-size':17,'text-offset':[0,-1.2],'text-allow-overlap':true},paint:{'text-color':'#fff','text-halo-color':'#081426','text-halo-width':2}},'labels');
+   bcastMap.addSource('lightning',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+   bcastMap.addLayer({id:'lightpts',type:'symbol',source:'lightning',layout:{'text-field':'\u26a1','text-size':38,'text-allow-overlap':true},paint:{'text-color':'#facc15','text-halo-color':'#000','text-halo-width':2}},'labels');
    bcastMap.addSource('rings',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
    bcastMap.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':'#94a3b8','line-opacity':.45,'line-dasharray':[3,3]}},'labels');
    bcastMap.addLayer({id:'ref',type:'raster',source:'ref',paint:{'raster-opacity':.85}},'labels');
@@ -5412,11 +5428,109 @@ function bcastEnsureMap(){
  return bcastMap;
 }
 async function bcastRadarTiles(){
- if(!bcastMap||!bcastMap.getSource('radar')) return;
  try{ const j=await (await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
-  const p=j.radar.past[j.radar.past.length-1];
-  bcastMap.getSource('radar').setTiles([j.host+p.path+'/512/{z}/{x}/{y}/2/1_1.png']);
+  bcastHost=j.host; bcastFrames=(j.radar.past||[]).concat(j.radar.nowcast||[]);
+  if(bcastState) bcastApplyFrame(bcastState);
  }catch(e){/* IEM fallback tiles stay */}
+}
+function bcastApplyFrame(st){
+ if(!bcastFrames.length) return;
+ const loop=(st&&st.loop)||{};
+ let idx=bcastFrames.length-1;
+ if(loop.frameTime){ let best=1e18;
+  bcastFrames.forEach((f,i)=>{ const d=Math.abs(f.time-loop.frameTime); if(d<best){best=d;idx=i;} }); }
+ bcastFrameIdx=idx;
+ const url=bcastHost+bcastFrames[idx].path+'/512/{z}/{x}/{y}/2/1_1.png';
+ [bcastMap,bcastCmpMap].forEach(m=>{ if(m&&m.getSource&&m.getSource('radar')) m.getSource('radar').setTiles([url]); });
+ clearInterval(bcastLoopTimer);
+ if(loop.playing){ bcastLoopTimer=setInterval(()=>{
+   bcastFrameIdx=(bcastFrameIdx+1)%bcastFrames.length;
+   const u=bcastHost+bcastFrames[bcastFrameIdx].path+'/512/{z}/{x}/{y}/2/1_1.png';
+   [bcastMap,bcastCmpMap].forEach(m=>{ if(m&&m.getSource&&m.getSource('radar')) m.getSource('radar').setTiles([u]); });
+  },700/Math.max(.25,Math.min(4,Number(loop.speed)||1))); }
+}
+function bcastDest(lat,lon,brg,km){ const R=6371,dr=km/R,b=brg*Math.PI/180,p1=lat*Math.PI/180,l1=lon*Math.PI/180;
+ const p2=Math.asin(Math.sin(p1)*Math.cos(dr)+Math.cos(p1)*Math.sin(dr)*Math.cos(b));
+ const l2=l1+Math.atan2(Math.sin(b)*Math.sin(dr)*Math.cos(p1),Math.cos(dr)-Math.sin(p1)*Math.sin(p2));
+ return [l2*180/Math.PI,p2*180/Math.PI]; }
+function bcastTrackFC(st){ const feats=[]; const a=st&&st.alert;
+ if(st&&st.tracks!==false&&a&&a.motion){ const toward=(a.motion.from+180)%360;
+  const coords=[[a.motion.lon,a.motion.lat]];
+  feats.push({type:'Feature',properties:{eta:'\u26c8'},geometry:{type:'Point',coordinates:coords[0]}});
+  [15,30,45,60].forEach(mins=>{ const c=bcastDest(a.motion.lat,a.motion.lon,toward,a.motion.kt*1.852*mins/60);
+   coords.push(c); feats.push({type:'Feature',properties:{eta:'+'+mins+'m'},geometry:{type:'Point',coordinates:c}}); });
+  feats.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:coords}}); }
+ return {type:'FeatureCollection',features:feats}; }
+function bcastLightFC(st){ const feats=[]; const a=st&&st.alert;
+ if(st&&st.lightning!==false&&a&&a.geometry&&/Thunderstorm|Tornado|Special Marine/.test(a.event||'')){
+  let mn=[180,90],mx=[-180,-90];
+  const walk=c=>{ if(typeof c[0]==='number'){ mn=[Math.min(mn[0],c[0]),Math.min(mn[1],c[1])]; mx=[Math.max(mx[0],c[0]),Math.max(mx[1],c[1])]; } else c.forEach(walk); };
+  walk(a.geometry.coordinates);
+  feats.push({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2]}}); }
+ return {type:'FeatureCollection',features:feats}; }
+function bcastEnsureCompare(){
+ if(bcastCmpMap||!window.maplibregl) return bcastCmpMap;
+ try{ bcastCmpMap=new maplibregl.Map({container:'bcastcompare',interactive:false,attributionControl:false,fadeDuration:0,
+  center:[-89.09,30.37],zoom:7.6,
+  style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+   sources:{base:{type:'raster',tiles:['https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16}},
+   layers:[{id:'bg',type:'background',paint:{'background-color':'#0d2138'}},{id:'base',type:'raster',source:'base',paint:{'raster-opacity':.9}}]}});
+  bcastCmpMap.on('load',()=>{
+   bcastCmpMap.addSource('sat',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19});
+   bcastCmpMap.addLayer({id:'sat',type:'raster',source:'sat',paint:{'raster-opacity':.95}});
+   bcastCmpMap.addSource('radar',{type:'raster',tiles:['https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png'],tileSize:512,maxzoom:7});
+   bcastCmpMap.addLayer({id:'radar',type:'raster',source:'radar',paint:{'raster-opacity':.78}});
+   if(bcastState) bcastApply(bcastState,true);
+  }); }catch(e){ bcastCmpMap=null; }
+ return bcastCmpMap; }
+function bcastMqtt(topic,onMsg){ let ws=null,connected=false; const q=[];
+ const encLen=n=>{const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b);}while(n>0);return o;};
+ const encStr=s=>{const b=new TextEncoder().encode(s);return[Math.floor(b.length/256),b.length%256].concat([...b]);};
+ const packet=(t,body)=>new Uint8Array([t].concat(encLen(body.length),body));
+ function connect(){ try{ ws=new WebSocket('wss://broker.emqx.io:8084/mqtt',['mqtt']); }catch(e){ setTimeout(connect,3000); return; }
+  ws.binaryType='arraybuffer';
+  ws.onopen=()=>ws.send(packet(0x10,encStr('MQTT').concat([4,2,0,60],encStr('cbc-'+Math.random().toString(16).slice(2,12)))));
+  ws.onmessage=ev=>{ const buf=new Uint8Array(ev.data); let pos=0;
+   while(pos<buf.length){ const type=buf[pos]>>4; let mul=1,len=0,p=pos+1,b;
+    do{ b=buf[p++]; len+=(b&127)*mul; mul*=128; }while(b&128);
+    const end=p+len;
+    if(type===2){ connected=true; ws.send(packet(0x82,[0,1].concat(encStr(topic),[0]))); q.forEach(x=>ws.send(x)); q.length=0;
+     setInterval(()=>{ if(ws&&ws.readyState===1) ws.send(new Uint8Array([0xc0,0])); },30000); }
+    else if(type===3){ const tl=buf[p]*256+buf[p+1];
+     try{ onMsg(JSON.parse(new TextDecoder().decode(buf.slice(p+2+tl,end)))); }catch(e){} }
+    pos=end; } };
+  ws.onclose=()=>{ connected=false; setTimeout(connect,3000); }; }
+ connect();
+ return {publish(obj){ const body=encStr(topic).concat([...new TextEncoder().encode(JSON.stringify(obj))]);
+  const pkt=packet(0x30,body); if(connected&&ws.readyState===1) ws.send(pkt); else q.push(pkt); }}; }
+function bcastPresenter(st){
+ const box=$('bcastpresenter'),pr=(st&&st.presenter)||{};
+ $('bcastpresname').textContent=pr.name||'Presenter';
+ $('bcastprestitle').textContent=pr.title||'Coast Beacon';
+ box.style.display=pr.on?'block':'none';
+ /* duck other audio while presenter mic is live */
+ const duck=!!(pr.on&&pr.mic!==false&&pr.duck!==false);
+ if(duck!==bcastDucked){ bcastDucked=duck;
+  document.querySelectorAll('audio,video').forEach(el=>{ if(el.id!=='bcastpresvid'){ el.dataset.cbVol=el.dataset.cbVol||el.volume; el.volume=duck?Math.min(el.volume,.18):Number(el.dataset.cbVol||1); } }); }
+ if(!pr.on){ if(bcastPresPC){ try{bcastPresPC.close();}catch(e){} bcastPresPC=null; } return; }
+ if(bcastPresMqtt) { bcastPresMqtt.publish({kind:'ready',from:'channel'}); return; }
+ let topic=''; try{ topic=localStorage.getItem('cb_relay_topic')||''; }catch(e){}
+ bcastPresMqtt=bcastMqtt('coastbeacon/'+(topic||'cb-e37d4688a03b6ddeb8d6459a2c22a132')+'-presenter',async m=>{
+  try{
+   if(m.kind==='offer'&&m.from==='studio'){
+    if(bcastPresPC) bcastPresPC.close();
+    bcastPresPC=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+    bcastPresPC.ontrack=e=>{ const v=$('bcastpresvid'); v.srcObject=e.streams[0]; v.play().catch(()=>{}); };
+    bcastPresPC.onicecandidate=e=>{ if(e.candidate) bcastPresMqtt.publish({kind:'ice',from:'channel',cand:e.candidate}); };
+    await bcastPresPC.setRemoteDescription(m.sdp);
+    const ans=await bcastPresPC.createAnswer(); await bcastPresPC.setLocalDescription(ans);
+    bcastPresMqtt.publish({kind:'answer',from:'channel',sdp:bcastPresPC.localDescription});
+   } else if(m.kind==='ice'&&m.from==='studio'&&bcastPresPC&&m.cand){
+    try{ await bcastPresPC.addIceCandidate(m.cand); }catch(e){}
+   }
+  }catch(e){}
+ });
+ setTimeout(()=>{ if(bcastPresMqtt) bcastPresMqtt.publish({kind:'ready',from:'channel'}); },900);
 }
 setInterval(()=>{ if(bcastOn) bcastRadarTiles(); },300000);
 function bcastRings(st){
@@ -5451,11 +5565,13 @@ function bcastApply(st,fromLoad){
  if(m&&Array.isArray(st.center)) m.jumpTo({center:st.center,zoom:st.zoom||7.6,
   bearing:st.bearing||0,pitch:st.pitch||0});
  if(m&&m.getLayer('radar')){
-  const sat=(st.mode==='satellite'||st.layout==='compare');
+  const sat=(st.mode==='satellite');
   m.setLayoutProperty('sat','visibility',sat?'visible':'none');
   m.setLayoutProperty('radar','visibility',st.mode==='satellite'?'none':'visible');
-  m.setPaintProperty('radar','raster-opacity',st.layout==='compare'?.55:.78);
+  m.setPaintProperty('radar','raster-opacity',.78);
   if(m.getSource('rings')) m.getSource('rings').setData(bcastRings(st));
+  if(m.getSource('tracks')) m.getSource('tracks').setData(bcastTrackFC(st));
+  if(m.getSource('lightning')) m.getSource('lightning').setData(bcastLightFC(st));
   if(m.getSource('alerts')) m.getSource('alerts').setData({type:'FeatureCollection',
    features:(st.alert&&st.alert.geometry)?[{type:'Feature',
     properties:{color:/Tornado Warning/.test(st.alert.event||'')?'#ef4444':/Warning/.test(st.alert.event||'')?'#f97316':/Watch/.test(st.alert.event||'')?'#f5b921':'#38bdf8'},
@@ -5466,6 +5582,22 @@ function bcastApply(st,fromLoad){
  $('bcastsponsor').style.display=els.sponsor?'block':'none';
  $('bcastcta').style.display=els.cta?'block':'none';
  $('bcastviperchip').style.display=els.viper?'':'none';
+ const cmp=st.compare||{on:st.layout==='compare',layer:'satellite',split:50};
+ const cmpEl=$('bcastcompare'),cmpLab=$('bcastcomparelab');
+ cmpEl.style.display=cmp.on?'block':'none'; cmpLab.style.display=cmp.on?'block':'none';
+ cmpEl.style.width=(100-Math.max(20,Math.min(80,Number(cmp.split)||50)))+'%';
+ cmpLab.textContent='COMPARE \u00b7 '+String(cmp.layer||'satellite').toUpperCase();
+ if(cmp.on){ const cm=bcastEnsureCompare();
+  if(cm){ setTimeout(()=>{ try{ cm.resize(); }catch(e){}
+   if(Array.isArray(st.center)) cm.jumpTo({center:st.center,zoom:st.zoom||7.6,bearing:st.bearing||0,pitch:st.pitch||0});
+   if(cm.getLayer('sat')) cm.setLayoutProperty('sat','visibility',cmp.layer==='satellite'?'visible':'none');
+   if(cm.getLayer('radar')) cm.setPaintProperty('radar','raster-opacity',cmp.layer==='radar'?.78:0);
+   bcastApplyFrame(st); },60); } }
+ const wx=$('bcastwxchip');
+ if(st.lightning!==false&&st.lightningVerdict){ wx.style.display=''; wx.textContent='\u26a1 '+st.lightningVerdict; }
+ else wx.style.display='none';
+ bcastPresenter(st);
+ if(bcastFrames.length) bcastApplyFrame(st); else bcastRadarTiles();
  const card=$('bcastcard'),a=st.alert;
  if(a&&st.gfx!=='clear'&&st.layout!=='camera'){
   card.style.display='block';
@@ -15431,7 +15563,7 @@ setInterval(()=>{ try{ openingTick(); }catch(e){} },5000);
 <script>try{ if(!/[?&]preview=/.test(location.search)&&window.CoastBeaconRundownChannel) CoastBeaconRundownChannel.start({pollMs:5000}); }catch(e){}</script>
 <!-- Dec 12 2026 control additions (integrator): relay, proof/shout-out,
      ticker/LT, graphics, audience heartbeat + ad scheduling -->
-<script src="relay-channel.js?v=20261215bcast1"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
+<script src="relay-channel.js?v=20261215bcast2"></script><!-- fixE: stamp matches control signed relay; old stamp could cache pre-signing relay in OBS -->
 <script>try{ window.__relayChannel = CoastBeaconRelayChannel.start(); }catch(e){}</script>
 <script src="channel-proof.js?v=20261213a"></script>
 <script src="channel-shoutout.js?v=20261213a"></script>

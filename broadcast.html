@@ -69,6 +69,17 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
 .elrow{display:flex;gap:5px;flex-wrap:wrap}.elrow button{flex:1 1 46%}
 #camlist{max-height:180px;overflow-y:auto}.camitem{padding:5px 7px;border:1px solid #1d3a58;border-radius:6px;margin:4px 0;cursor:pointer;background:#0a1c31}
 .camitem:hover,.camitem.sel{border-color:#f5b921}.camitem small{color:#9fc2e8}
+#comparemap{position:absolute;top:0;right:0;bottom:0;width:50%;z-index:3;display:none;border-left:3px solid #f5b921}
+#comparelab{position:absolute;z-index:4;top:34px;right:12px;background:#0a1626dd;border:1px solid #f5b921;border-radius:6px;padding:3px 9px;color:#fff;font-weight:800;display:none}
+#presenterbox{position:absolute;z-index:8;left:12px;bottom:48px;width:300px;aspect-ratio:16/9;background:#000;border:2px solid #f5b921;border-radius:10px;overflow:hidden;display:none}
+#presenterbox video{width:100%;height:100%;object-fit:cover}
+#presenterlower{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#0a1626ee,#0a162600);padding:5px 10px;color:#fff;font-weight:800}
+#presenterlower small{display:block;color:#f5b921;font-weight:700}
+#loopbar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#loopbar input[type=range]{flex:1;min-width:140px;max-width:420px;padding:0}
+#looptime{color:#fca5a5;font-weight:800;font-variant-numeric:tabular-nums;min-width:150px;text-align:center}
+#micmeter{height:8px;background:#12263d;border-radius:4px;overflow:hidden}#micfill{height:100%;width:0;background:#22c55e}
+.recdot{color:#ef4444;font-weight:900}
 @media(max-width:900px){#grid{grid-template-columns:170px 1fr 220px}#status{display:none}}
 </style></head><body>
 <div id="app">
@@ -90,6 +101,8 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
     <div id="brandbug"><img class="beacon" src="gfx-logo-beacon.png" alt="Coast Beacon"><div class="bt"><b>COAST <span>BEACON</span></b><small>MISSISSIPPI GULF COAST · ALWAYS ON</small></div><img class="gulfx" src="gfx-logo-gulfx.png" alt="GulfX TV"></div>
     <div id="followcta">▶ Follow GulfX TV<small>Storm Viper Weather · Coast Beacon — Always On</small></div>
     <div id="sponsorbug"><small>COAST BEACON IS BROUGHT TO YOU BY</small><img src="sponsor-greenowl.jpg" alt="Green Owl Services Pest Control"><div class="sp">Green Owl Services Pest Control<br>OwlGreenServices.com · (228) 641-2256</div></div>
+    <div id="comparemap"></div><div id="comparelab">COMPARE</div>
+    <div id="presenterbox"><video id="presentervid" autoplay playsinline muted></video><div id="presenterlower"><span id="presname">Presenter</span><small id="prestitle">Coast Beacon</small></div></div>
     <div id="gfxcard"></div>
     <div id="camrail"><img id="camimg" alt=""><div id="camlab"></div></div>
     <div id="lower"><span class="viperchip" id="viperchip">🐍 STORM VIPER WEATHER TEAM</span><span class="sev">SEVERE WX</span><span class="txt" id="lowertxt">No active alerts in view</span><span class="clk" id="clock"></span></div>
@@ -108,6 +121,8 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
      <button id="tiltbtn" disabled title="Single tilt on the composite feed">Tilt +</button>
      <button id="prismbtn" disabled title="3D prism needs Level II volume data">Prism</button>
      <button id="threedbtn">3D</button></div>
+    <div id="loopbar"><button id="loopplay">▶ Loop</button><input type="range" id="loopscrub" min="0" max="0" value="0" step="1"><span id="looptime">radar —</span>
+     <button id="loopspeed">1×</button><button id="trackbtn" class="on">⛈ Storm tracks</button><button id="lightbtn" class="on">⚡ Lightning</button></div>
     <div class="trow" id="tools">
      <button data-tool="pan" class="on">✋ PAN</button><button data-tool="pen">✏️ PEN</button>
      <button data-tool="circle">⭕ CIRCLE</button><button data-tool="arrow">↗ ARROW</button>
@@ -137,6 +152,25 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
    <div id="campick" style="display:none"><h3>Camera</h3><input id="camsearch" placeholder="Search MDOT cameras…"><div id="camlist"></div></div>
    <h3>Radar site</h3>
    <select id="siteselect"></select>
+   <h3>Presenter / guest</h3>
+   <input id="presnamein" placeholder="On-air name" maxlength="60">
+   <input id="prestitlein" placeholder="Title (e.g. Storm Viper Weather)" maxlength="80" style="margin-top:5px">
+   <div class="row" style="margin-top:5px"><button id="presstart">🎥 Start cam + mic</button><button id="presstop">Stop</button></div>
+   <div class="row" style="margin-top:5px"><button id="presmic" class="on">🎙 Mic on</button><button id="presduck" class="on">Duck music</button><button id="guestlink">Guest link</button></div>
+   <div id="micmeter" style="margin-top:6px"><div id="micfill"></div></div>
+   <p class="note" id="presstatus">Camera/mic airs in the presenter box on TAKE (WebRTC to the channel). Guest link opens the existing guest camera page.</p>
+   <h3>Record / replay / clip</h3>
+   <div class="row"><button id="recbtn">● Record</button><button id="clipbtn">Clip last 30s</button></div>
+   <div class="row" style="margin-top:5px"><button id="replaybtn">▶ Replay clip</button><button id="snapbtn">📸 Snapshot</button></div>
+   <p class="note" id="recstatus">Records presenter cam+mic (mic-only if camera off). Clip/replay download as WebM.</p>
+   <h3>Compare split-screen</h3>
+   <div class="row"><button id="comparebtn">Split compare</button>
+   <select id="comparelayer" style="flex:1"><option value="satellite">Satellite</option><option value="radar">Radar</option><option value="alerts">Alerts only</option></select></div>
+   <div class="row" style="margin-top:5px"><button id="comparesync" class="on">Sync views</button><button id="compare50">50 / 50</button></div>
+   <h3>Sync scenes &amp; settings</h3>
+   <div class="row"><button id="synclink">Copy sync link</button><button id="syncexport">Export</button><button id="syncimportbtn">Import</button></div>
+   <input type="file" id="syncfile" accept="application/json" style="display:none">
+   <p class="note">Sync link carries saved scenes, elements, presenter name/title to another device — open it there to import.</p>
    <h3>Saved scenes</h3><div id="scenelist"></div>
    <p class="note">TAKE sends this exact program view to Coast Beacon (rail + Pulse stay on). Live control sends every move/draw instantly. OFF AIR returns the channel to rotation. Radar: RainViewer composite, IEM NEXRAD fallback. Alerts: NWS.</p>
   </div>
@@ -147,7 +181,7 @@ window.writeControl=function(){return Promise.resolve(true);};
 window.setStatus=function(m){document.getElementById('status').textContent=m;};
 var lastKnownState={};
 </script>
-<script src="relay-control.js?v=20261215bcast1"></script>
+<script src="relay-control.js?v=20261215bcast2"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -176,28 +210,53 @@ function addLayers(m){
  m.addSource('alerts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  m.addLayer({id:'alertfill',type:'fill',source:'alerts',paint:{'fill-color':['get','color'],'fill-opacity':.16}},'labels');
  m.addLayer({id:'alertline',type:'line',source:'alerts',paint:{'line-color':['get','color'],'line-width':2.4}},'labels');
+ m.addSource('tracks',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ m.addLayer({id:'trackline',type:'line',source:'tracks',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#fff','line-width':3,'line-dasharray':[1.6,1.1]}},'labels');
+ m.addLayer({id:'trackpts',type:'circle',source:'tracks',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':'#f59e0b','circle-stroke-color':'#fff','circle-stroke-width':2}},'labels');
+ m.addLayer({id:'tracketa',type:'symbol',source:'tracks',filter:['has','eta'],layout:{'text-field':['get','eta'],'text-size':12,'text-offset':[0,-1.2],'text-allow-overlap':true},paint:{'text-color':'#fff','text-halo-color':'#081426','text-halo-width':2}},'labels');
+ m.addSource('lightning',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ m.addLayer({id:'lightpts',type:'symbol',source:'lightning',layout:{'text-field':'⚡','text-size':26,'text-allow-overlap':true},paint:{'text-color':'#facc15','text-halo-color':'#000','text-halo-width':2}},'labels');
  m.addSource('rings',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  m.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':'#94a3b8','line-opacity':.45,'line-dasharray':[3,3]}},'labels');
  m.addLayer({id:'ref',type:'raster',source:'ref',paint:{'raster-opacity':.85}},'labels');
  loadRadar(m);applyMode(m);
 }
 async function loadRadar(m){try{const j=await(await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
- const p=j.radar.past[j.radar.past.length-1];
- m.getSource('radar').setTiles([j.host+p.path+'/512/{z}/{x}/{y}/2/1_1.png']);
- radarTime=new Date(p.time*1000);}catch(e){}}
+ radarHost=j.host;radarFrames=(j.radar.past||[]).concat(j.radar.nowcast||[]);
+ if(!radarFrames.length)throw 0;
+ frameIdx=Math.min(frameIdx||radarFrames.length-1,radarFrames.length-1);
+ if(!loopPlaying)frameIdx=(j.radar.past||[]).length-1;
+ const sc=$('loopscrub');if(sc){sc.max=radarFrames.length-1;sc.value=frameIdx;}
+ applyFrame();}catch(e){}}
+function applyFrame(){const f=radarFrames[frameIdx];if(!f)return;
+ radarTime=new Date(f.time*1000);
+ const url=radarHost+f.path+'/512/{z}/{x}/{y}/2/1_1.png';
+ [map,airmap,comparemap].forEach(m=>{if(m&&m.getSource&&m.getSource('radar'))m.getSource('radar').setTiles([url]);});
+ const lt=$('looptime');if(lt)lt.textContent='radar '+radarTime.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' CT'+(frameIdx>=(radarFrames.length-(radarFrames._nc||0))&&f.time>Date.now()/1000?' (nowcast)':'');
+ const sc=$('loopscrub');if(sc)sc.value=frameIdx;}
+function setLoop(on){loopPlaying=on;$('loopplay').textContent=on?'⏸ Loop':'▶ Loop';$('loopplay').classList.toggle('on',on);
+ clearInterval(loopTimer);
+ if(on)loopTimer=setInterval(()=>{if(!radarFrames.length)return;frameIdx=(frameIdx+1)%radarFrames.length;applyFrame();},700/loopSpeed);
+ if(live)sendAir();}
 let radarTime=null;
 const map=mkMap('map',true), airmap=mkMap('airmap',false);
+const comparemap=mkMap('comparemap',false);
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
 let mode='single',layout='radar',gfx='detailed',showTap=true,tool='pan',inkColor='#facc15',inkWidth=5,keepInk=true;
 let site='KMOB',alerts=[],selAlert=null,scope='coast',live=false,onAir=false,prevView=null,camSel=null,cams=[];
 let strokes=[],laser=null;
 let elements={bug:true,viper:true,sponsor:true,cta:true};
+let radarFrames=[],radarHost='',frameIdx=0,loopPlaying=false,loopSpeed=1,loopTimer=null;
+let showTracks=true,showLightning=true,lightningInfo=null;
+let compareOn=false,compareLayer='satellite',compareSplit=50,compareSync=true;
+let presenter={on:false,name:'',title:'',mic:true,duck:true,guest:false};
+try{Object.assign(presenter,JSON.parse(localStorage.getItem('cb_bcast_presenter')||'{}'));presenter.on=false;}catch(e){}
 try{Object.assign(elements,JSON.parse(localStorage.getItem('cb_bcast_elements')||'{}'));}catch(e){}
 function applyMode(m){if(!m.getLayer('radar'))return;
- const sat=(mode==='satellite'||layout==='compare');
+ const sat=(mode==='satellite'||(m===comparemap&&compareLayer==='satellite'));
  m.setLayoutProperty('sat','visibility',sat?'visible':'none');
  m.setLayoutProperty('radar','visibility',mode==='satellite'?'none':'visible');
- m.setPaintProperty('radar','raster-opacity',layout==='compare'?.55:.78);}
+ m.setPaintProperty('radar','raster-opacity',(m===comparemap&&compareLayer!=='radar')?0:.78);}
 function ringsFC(){const c=SITES[site];if(!c||mode!=='single')return{type:'FeatureCollection',features:[]};
  const feats=[50,100,150].map(km=>{const pts=[];for(let a=0;a<=360;a+=6){const r=a*Math.PI/180;
   pts.push([c[1]+(km/111.32)*Math.sin(r)/Math.cos(c[0]*Math.PI/180),c[0]+(km/110.57)*Math.cos(r)]);}
@@ -213,9 +272,11 @@ async function loadAlerts(){$('aqlist').innerHTML='<p class="note">Loading NWS a
  try{const j=await(await fetch(url,{headers:{Accept:'application/geo+json'}})).json();
   alerts=(j.features||[]).map(f=>({id:f.id||f.properties.id,event:f.properties.event,area:f.properties.areaDesc,
    headline:(f.properties.parameters&&f.properties.parameters.NWSheadline||[])[0]||f.properties.headline||'',
-   expires:f.properties.expires,sent:f.properties.sent,geometry:f.geometry}))
+   expires:f.properties.expires,sent:f.properties.sent,geometry:f.geometry,
+   motion:(()=>{const mm=(((f.properties.parameters||{}).eventMotionDescription||[])[0]||'').match(/(\d+)DEG\.\.(\d+)KT\.\.(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+    return mm?{from:+mm[1],kt:+mm[2],lat:+mm[3],lon:+mm[4]}:null;})()}))
    .sort((a,b)=>sevRank(a)-sevRank(b)||new Date(b.sent)-new Date(a.sent));
-  renderAlerts();paintAlertPolys();
+  renderAlerts();paintAlertPolys();paintTracks();paintLightning();
  }catch(e){$('aqlist').innerHTML='<p class="note">NWS alert fetch failed — ↻ to retry. Nothing invented.</p>';}}
 function sevRank(a){return/Warning/.test(a.event)?0:/Watch/.test(a.event)?1:2;}
 function minsLeft(a){const m=Math.round((new Date(a.expires)-Date.now())/60000);return m>0?m+' min':'expired';}
@@ -230,6 +291,27 @@ function renderAlerts(){const q=$('aqsearch').value.trim().toLowerCase();
 function paintAlertPolys(){const fc={type:'FeatureCollection',features:alerts.filter(a=>a.geometry).map(a=>
  ({type:'Feature',properties:{id:a.id,event:a.event,color:sevColor(a.event)},geometry:a.geometry}))};
  [map,airmap].forEach(m=>{if(m.getSource('alerts'))m.getSource('alerts').setData(fc);});}
+function destPt(lat,lon,brg,km){const R=6371,dr=km/R,b=brg*Math.PI/180,p1=lat*Math.PI/180,l1=lon*Math.PI/180;
+ const p2=Math.asin(Math.sin(p1)*Math.cos(dr)+Math.cos(p1)*Math.sin(dr)*Math.cos(b));
+ const l2=l1+Math.atan2(Math.sin(b)*Math.sin(dr)*Math.cos(p1),Math.cos(dr)-Math.sin(p1)*Math.sin(p2));
+ return[l2*180/Math.PI,p2*180/Math.PI];}
+function trackFeatures(list){const feats=[];
+ (list||[]).forEach(a=>{if(!a.motion)return;const toward=(a.motion.from+180)%360,coords=[[a.motion.lon,a.motion.lat]];
+  feats.push({type:'Feature',properties:{eta:'⛈'},geometry:{type:'Point',coordinates:coords[0]}});
+  [15,30,45,60].forEach(mins=>{const c=destPt(a.motion.lat,a.motion.lon,toward,a.motion.kt*1.852*mins/60);coords.push(c);
+   feats.push({type:'Feature',properties:{eta:'+'+mins+'m'},geometry:{type:'Point',coordinates:c}});});
+  feats.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:coords}});});
+ return feats;}
+function paintTracks(){const fc={type:'FeatureCollection',features:showTracks?trackFeatures(alerts):[]};
+ [map,airmap,comparemap].forEach(m=>{if(m&&m.getSource&&m.getSource('tracks'))m.getSource('tracks').setData(fc);});}
+function centroid(g){const b=geomBounds(g);return[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2];}
+function paintLightning(){const feats=[];
+ if(showLightning)alerts.filter(a=>a.geometry&&/Thunderstorm|Tornado|Special Marine/.test(a.event))
+  .forEach(a=>feats.push({type:'Feature',properties:{},geometry:{type:'Point',coordinates:centroid(a.geometry)}}));
+ const fc={type:'FeatureCollection',features:feats};
+ [map,airmap,comparemap].forEach(m=>{if(m&&m.getSource&&m.getSource('lightning'))m.getSource('lightning').setData(fc);});
+ if(lightningInfo&&showLightning)$('lightbtn').title='Lightning: '+lightningInfo.verdict+' — '+(lightningInfo.verdict_sub||'')+' (NWS/SPC; no licensed strike dots)';}
+fetch('lightning.json?t='+Date.now()).then(r=>r.json()).then(j=>{lightningInfo=j;paintLightning();}).catch(()=>{});
 function geomBounds(g){let mn=[180,90],mx=[-180,-90];const walk=c=>{if(typeof c[0]==='number'){
  mn=[Math.min(mn[0],c[0]),Math.min(mn[1],c[1])];mx=[Math.max(mx[0],c[0]),Math.max(mx[1],c[1])];}else c.forEach(walk);};
  if(g)walk(g.coordinates);return[mn,mx];}
@@ -252,6 +334,7 @@ document.querySelectorAll('[data-gfx]').forEach(b=>b.onclick=()=>{setGfx(b.datas
 $('showtap').onclick=()=>{showTap=!showTap;$('showtap').classList.toggle('on',showTap);};
 function setLayout(l){layout=l;document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('on',b.dataset.layout===l));
  $('campick').style.display=l==='camera'?'block':'none';
+ compareOn=(l==='compare');paintCompare();
  $('camrail').style.display=(l==='camera'&&camSel)?'block':'none';
  [map,airmap].forEach(applyMode);paintGfx();}
 document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{setLayout(b.dataset.layout);if(live)sendAir();});
@@ -354,11 +437,16 @@ function bcastState(on){return{on:!!on,center:map.getCenter().toArray().map(v=>+
  zoom:+map.getZoom().toFixed(2),bearing:Math.round(map.getBearing()),pitch:Math.round(map.getPitch()),
  mode:mode,site:site,layout:layout,gfx:gfx,radarTime:radarTime?radarTime.getTime():0,
  alert:selAlert?{event:selAlert.event,area:selAlert.area,headline:selAlert.headline,
-  expires:selAlert.expires,geometry:simplifyGeom(selAlert.geometry)}:null,
+  expires:selAlert.expires,motion:selAlert.motion||null,geometry:simplifyGeom(selAlert.geometry)}:null,
  cam:(layout==='camera'&&camSel)?{label:camSel.label,city:camSel.city,image:camSel.image_url}:null,
  ink:strokes.map(s=>({tool:s.tool,color:s.color,width:s.width,
   pts:s.pts.filter((_,i)=>i%2===0||i===s.pts.length-1).slice(0,120).map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)])})),
-  laser:laser,elements:Object.assign({},elements)};}
+  laser:laser,elements:Object.assign({},elements),
+ loop:{playing:loopPlaying,frameTime:radarFrames[frameIdx]?radarFrames[frameIdx].time:0,speed:loopSpeed},
+ tracks:showTracks,lightning:showLightning,
+ lightningVerdict:lightningInfo?String(lightningInfo.verdict||'').slice(0,60):'',
+ compare:{on:compareOn,layer:compareLayer,split:compareSplit},
+ presenter:Object.assign({},presenter)};}
 function sendCmd(cmd){cmd.id=Date.now();cmd.at=Math.floor(Date.now()/1000);
  if(window.__relayControl&&window.__relayControl.publish)
   return window.__relayControl.publish({kind:'cmd',cmd:cmd});
@@ -395,6 +483,159 @@ map.on('load',()=>{sizeInk();paintRings();loadAlerts();renderScenes();syncAirPre
  setStatus('Broadcast ready — frame the shot, TAKE TO AIR.');});
 setTimeout(()=>{if($('status').textContent==='Loading…')setStatus('Broadcast ready — frame the shot, TAKE TO AIR.');sizeInk();},4000);
 airmap.on('load',()=>{paintAlertPolys();paintRings();});
+/* ===== Dec 15 add-em: loop / tracks / lightning / presenter / record / compare / sync ===== */
+$('loopplay').onclick=()=>setLoop(!loopPlaying);
+$('loopscrub').addEventListener('input',e=>{frameIdx=+e.target.value;applyFrame();});
+$('loopscrub').addEventListener('change',()=>{if(live)sendAir();});
+$('loopspeed').onclick=()=>{loopSpeed=loopSpeed>=2?.5:loopSpeed*2;$('loopspeed').textContent=loopSpeed+'×';if(loopPlaying)setLoop(true);};
+$('trackbtn').onclick=()=>{showTracks=!showTracks;$('trackbtn').classList.toggle('on',showTracks);paintTracks();if(live)sendAir();};
+$('lightbtn').onclick=()=>{showLightning=!showLightning;$('lightbtn').classList.toggle('on',showLightning);paintLightning();if(live)sendAir();};
+function paintCompare(){const cm=$('comparemap'),lab=$('comparelab');
+ cm.style.display=compareOn?'block':'none';lab.style.display=compareOn?'block':'none';
+ cm.style.width=(100-compareSplit)+'%';
+ lab.textContent='COMPARE · '+compareLayer.toUpperCase();
+ $('comparebtn').classList.toggle('on',compareOn);
+ if(compareOn){setTimeout(()=>{comparemap.resize();syncCompare();applyMode(comparemap);paintTracks();paintLightning();paintAlertPolys();},60);}}
+function syncCompare(){if(!compareSync)return;
+ comparemap.jumpTo({center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()});}
+map.on('move',()=>{if(compareOn)syncCompare();});
+$('comparebtn').onclick=()=>{setLayout(compareOn?'radar':'compare');if(live)sendAir();};
+$('comparelayer').onchange=e=>{compareLayer=e.target.value;applyMode(comparemap);paintCompare();if(live)sendAir();};
+$('comparesync').onclick=()=>{compareSync=!compareSync;$('comparesync').classList.toggle('on',compareSync);syncCompare();};
+$('compare50').onclick=()=>{compareSplit=50;paintCompare();if(live)sendAir();};
+/* drag divider on compare left edge */
+let cmpDrag=false;
+$('comparemap').addEventListener('pointerdown',e=>{const r=$('progwrap').getBoundingClientRect();
+ if(Math.abs(e.clientX-(r.left+r.width*compareSplit/100))<14)cmpDrag=true;});
+window.addEventListener('pointermove',e=>{if(!cmpDrag)return;const r=$('progwrap').getBoundingClientRect();
+ compareSplit=Math.max(20,Math.min(80,Math.round((e.clientX-r.left)/r.width*100)));paintCompare();});
+window.addEventListener('pointerup',()=>{if(cmpDrag&&live)sendAir();cmpDrag=false;});
+/* --- presenter --- */
+let presStream=null,presPC=null,presMqtt=null,micCtx=null;
+function presSave(){presenter.name=$('presnamein').value.trim();presenter.title=$('prestitlein').value.trim();
+ $('presname').textContent=presenter.name||'Presenter';$('prestitle').textContent=presenter.title||'Coast Beacon';
+ try{localStorage.setItem('cb_bcast_presenter',JSON.stringify(presenter));}catch(e){}}
+$('presnamein').value=presenter.name||'';$('prestitlein').value=presenter.title||'';presSave();
+['presnamein','prestitlein'].forEach(id=>$(id).addEventListener('input',()=>{presSave();if(live)sendAir();}));
+function cbMqtt(topic,onMsg){let ws=null,connected=false,q=[];
+ const encLen=n=>{const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b);}while(n>0);return o;};
+ const encStr=s=>{const b=new TextEncoder().encode(s);return[Math.floor(b.length/256),b.length%256].concat([...b]);};
+ const packet=(t,body)=>new Uint8Array([t].concat(encLen(body.length),body));
+ function connect(){try{ws=new WebSocket('wss://broker.emqx.io:8084/mqtt',['mqtt']);}catch(e){setTimeout(connect,3000);return;}
+  ws.binaryType='arraybuffer';
+  ws.onopen=()=>ws.send(packet(0x10,encStr('MQTT').concat([4,2,0,60],encStr('cbp-'+Math.random().toString(16).slice(2,12)))));
+  ws.onmessage=ev=>{const buf=new Uint8Array(ev.data);let pos=0;
+   while(pos<buf.length){const type=buf[pos]>>4;let mul=1,len=0,p=pos+1,b;
+    do{b=buf[p++];len+=(b&127)*mul;mul*=128;}while(b&128);
+    const end=p+len;
+    if(type===2){connected=true;ws.send(packet(0x82,[0,1].concat(encStr(topic),[0])));q.forEach(x=>ws.send(x));q=[];
+     setInterval(()=>{if(ws&&ws.readyState===1)ws.send(new Uint8Array([0xc0,0]));},30000);}
+    else if(type===3){const tl=buf[p]*256+buf[p+1];
+     try{onMsg(JSON.parse(new TextDecoder().decode(buf.slice(p+2+tl,end))));}catch(e){}}
+    pos=end;}};
+  ws.onclose=()=>{connected=false;setTimeout(connect,3000);};}
+ connect();
+ return{publish(obj){const body=encStr(topic).concat([...new TextEncoder().encode(JSON.stringify(obj))]);
+  const pkt=packet(0x30,body);if(connected&&ws.readyState===1)ws.send(pkt);else q.push(pkt);}};}
+function presTopic(){let t='';try{t=localStorage.getItem('cb_relay_topic')||'';}catch(e){}
+ return 'coastbeacon/'+(t||window.CB_DEFAULT_RELAY_TOPIC||'cb-e37d4688a03b6ddeb8d6459a2c22a132')+'-presenter';}
+async function presStart(){try{
+  presStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:{echoCancellation:true,noiseSuppression:true}});
+ }catch(e){try{presStream=await navigator.mediaDevices.getUserMedia({audio:true});
+   $('presstatus').textContent='Mic only (camera unavailable/denied).';}
+  catch(e2){$('presstatus').textContent='Camera/mic denied — check browser permission (HTTPS required).';return;}}
+ const v=$('presentervid');v.srcObject=presStream;v.muted=true;$('presenterbox').style.display='block';
+ presenter.on=true;presSave();micMeter();
+ /* WebRTC offer to channel receiver via MQTT signaling */
+ try{presPC=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  presStream.getTracks().forEach(t=>presPC.addTrack(t,presStream));
+  presMqtt=cbMqtt(presTopic(),async m=>{
+   if(m.kind==='answer'&&presPC&&!presPC.currentRemoteDescription)
+    try{await presPC.setRemoteDescription(m.sdp);$('presstatus').textContent='Presenter connected to channel — TAKE to air.';}catch(e){}
+   else if(m.kind==='ice'&&presPC&&m.cand)try{await presPC.addIceCandidate(m.cand);}catch(e){}
+   else if(m.kind==='ready'&&presPC)sendOffer();});
+  presPC.onicecandidate=e=>{if(e.candidate)presMqtt.publish({kind:'ice',from:'studio',cand:e.candidate});};
+  presPC.onconnectionstatechange=()=>{$('presstatus').textContent='Presenter link: '+presPC.connectionState;};
+  setTimeout(sendOffer,800);
+ }catch(e){$('presstatus').textContent='Presenter preview on; WebRTC failed: '+e.message;}
+ if(live)sendAir();}
+async function sendOffer(){if(!presPC||!presMqtt)return;
+ try{const offer=await presPC.createOffer();await presPC.setLocalDescription(offer);
+  presMqtt.publish({kind:'offer',from:'studio',sdp:presPC.localDescription});}catch(e){}}
+function micMeter(){try{micCtx=new(window.AudioContext||window.webkitAudioContext)();
+ const src=micCtx.createMediaStreamSource(presStream),an=micCtx.createAnalyser();an.fftSize=256;src.connect(an);
+ const data=new Uint8Array(an.frequencyBinCount);
+ (function tick(){if(!presStream)return;an.getByteTimeDomainData(data);
+  let peak=0;data.forEach(v=>peak=Math.max(peak,Math.abs(v-128)/128));
+  $('micfill').style.width=Math.min(100,peak*160)+'%';requestAnimationFrame(tick);})();}catch(e){}}
+$('presstart').onclick=presStart;
+$('presstop').onclick=()=>{presenter.on=false;
+ if(presStream)presStream.getTracks().forEach(t=>t.stop());presStream=null;
+ if(presPC)presPC.close();presPC=null;$('presenterbox').style.display='none';
+ $('presstatus').textContent='Presenter stopped.';if(live)sendAir();};
+$('presmic').onclick=()=>{presenter.mic=!presenter.mic;
+ $('presmic').textContent=presenter.mic?'🎙 Mic on':'🔇 Mic muted';$('presmic').classList.toggle('on',presenter.mic);
+ if(presStream)presStream.getAudioTracks().forEach(t=>t.enabled=presenter.mic);
+ if(live)sendAir();};
+$('presduck').onclick=()=>{presenter.duck=!presenter.duck;$('presduck').classList.toggle('on',presenter.duck);if(live)sendAir();};
+$('guestlink').onclick=async()=>{presenter.guest=true;const url=location.origin+location.pathname.replace(/broadcast\.html$/,'guest.html');
+ try{await navigator.clipboard.writeText(url);$('presstatus').textContent='Guest link copied: '+url;}
+ catch(e){prompt('Guest link:',url);}};
+/* --- record / clip / replay / snapshot --- */
+let recorder=null,recChunks=[],recStart=0,lastClipUrl=null;
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+$('recbtn').onclick=async()=>{
+ if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+ if(!presStream){try{presStream=await navigator.mediaDevices.getUserMedia({audio:true});}
+  catch(e){$('recstatus').textContent='Record needs mic permission first.';return;}}
+ recChunks=[];recStart=Date.now();
+ try{recorder=new MediaRecorder(presStream);}catch(e){$('recstatus').textContent='MediaRecorder not supported here.';return;}
+ recorder.ondataavailable=e=>{if(e.data.size)recChunks.push({t:Date.now(),d:e.data});
+  while(recChunks.length&&Date.now()-recChunks[0].t>180000)recChunks.shift();};
+ recorder.onstop=()=>{const blob=new Blob(recChunks.map(c=>c.d),{type:recorder.mimeType||'video/webm'});
+  lastClipUrl=URL.createObjectURL(blob);
+  $('recbtn').textContent='● Record';$('recstatus').innerHTML='Recorded '+Math.round((Date.now()-recStart)/1000)+'s — replay ready, downloading.';
+  downloadBlob(blob,'coast-beacon-clip-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.webm');};
+ recorder.start(1000);$('recbtn').innerHTML='<span class="recdot">■ Stop</span>';
+ $('recstatus').textContent='Recording presenter/mic… Clip last 30s works while recording.';};
+$('clipbtn').onclick=()=>{const cut=Date.now()-30000;
+ const parts=recChunks.filter(c=>c.t>=cut);
+ if(!parts.length){$('recstatus').textContent='No buffered recording yet — hit Record first, wait a few seconds.';return;}
+ const blob=new Blob(parts.map(c=>c.d),{type:(recorder&&recorder.mimeType)||'video/webm'});
+ lastClipUrl=URL.createObjectURL(blob);downloadBlob(blob,'coast-beacon-clip30.webm');
+ $('recstatus').textContent='Last-30s clip downloaded — Replay plays it in the presenter box.';};
+$('replaybtn').onclick=()=>{if(!lastClipUrl){$('recstatus').textContent='No clip yet — record or clip first.';return;}
+ const v=$('presentervid');v.srcObject=null;v.src=lastClipUrl;v.muted=false;v.controls=true;
+ $('presenterbox').style.display='block';v.play();};
+$('snapbtn').onclick=()=>{map.triggerRepaint();requestAnimationFrame(()=>{
+ try{const c=document.createElement('canvas'),mc=map.getCanvas();
+  c.width=mc.width;c.height=mc.height;const x=c.getContext('2d');x.drawImage(mc,0,0);
+  x.drawImage(ink,0,0,c.width,c.height);
+  c.toBlob(b=>{if(b)downloadBlob(b,'coast-beacon-snapshot.png');});}
+ catch(e){$('recstatus').textContent='Snapshot blocked by map canvas — use OS screenshot.';}});};
+/* --- sync --- */
+function syncPayload(){return{v:1,scenes:savedScenes(),elements:elements,
+ presenter:{name:presenter.name,title:presenter.title,duck:presenter.duck}};}
+function applySync(d){if(!d||d.v!==1)return false;
+ if(Array.isArray(d.scenes))localStorage.setItem('cb_bcast_scenes',JSON.stringify(d.scenes.slice(-20)));
+ if(d.elements){Object.assign(elements,d.elements);localStorage.setItem('cb_bcast_elements',JSON.stringify(elements));paintElements();}
+ if(d.presenter){presenter.name=d.presenter.name||'';presenter.title=d.presenter.title||'';
+  $('presnamein').value=presenter.name;$('prestitlein').value=presenter.title;presSave();}
+ renderScenes();return true;}
+$('synclink').onclick=async()=>{const enc=btoa(unescape(encodeURIComponent(JSON.stringify(syncPayload()))))
+  .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const url=location.origin+location.pathname+'#sync='+enc;
+ try{await navigator.clipboard.writeText(url);setStatus('Sync link copied — open it on the other device to import scenes/settings.');}
+ catch(e){prompt('Sync link:',url);}};
+$('syncexport').onclick=()=>downloadBlob(new Blob([JSON.stringify(syncPayload(),null,1)],{type:'application/json'}),'coast-beacon-broadcast-sync.json');
+$('syncimportbtn').onclick=()=>$('syncfile').click();
+$('syncfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{setStatus(applySync(JSON.parse(await f.text()))?'Sync imported.':'Sync file not recognized.');}
+ catch(err){setStatus('Sync import failed: '+err.message);}};
+if(location.hash.startsWith('#sync=')){try{const enc=location.hash.slice(6).replace(/-/g,'+').replace(/_/g,'/');
+ if(applySync(JSON.parse(decodeURIComponent(escape(atob(enc))))))
+  setTimeout(()=>setStatus('Synced scenes/settings imported from link.'),500);}catch(e){}}
 loadAlerts();
 setInterval(loadAlerts,120000);
 setInterval(()=>{[map,airmap].forEach(m=>{if(m.getSource('radar'))loadRadar(m);});},300000);
