@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T17:17:07.502799+00:00",
+ "updated": "2026-12-16T17:47:05.225183+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 8 in 6h window"
+   "note": "20 items in feed, 9 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -40,13 +40,23 @@
  },
  "items": [
   {
-   "title": "Mississippi court upholds man's sentence for 2022 Jackson homicide",
+   "title": "Two 18-wheelers crash on US 49 in Yazoo County",
    "source": "WJTV",
    "scope": "local",
-   "published": "2026-12-16T16:12:20+00:00",
-   "summary": "HINDS COUNTY, Miss. (WJTV) - The Mississippi Court of Appeals affirmed the conviction and sentenced of the man in connection to a 2022 homicide in Jackson. In 2025, Isaac Griffin was found guilty of manslaughter in connection to the shooting death of Kenneth Beal. The shooting ha",
-   "url": "https://www.wjtv.com/news/local-news/mississippi-court-upholds-mans-sentence-for-2022-jackson-homicide/",
-   "breaking": true,
+   "published": "2026-12-16T17:46:14+00:00",
+   "summary": "YAZOO COUNTY, Miss. (WJTV) - The Mississippi Highway Patrol (MHP) responded to a crash that involved two 18-wheelers in Yazoo County. According to MHP, the crash occurred on U.S. 49 North near Wilson Holmes Road on December 16, 2026. Troopers said the drivers were not injured. On",
+   "url": "https://www.wjtv.com/news/local-news/two-18-wheelers-crash-on-us-49-in-yazoo-county/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Massive rockslide shuts down Virginia interstate",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T17:12:04+00:00",
+   "summary": "A semitruck and multiple passenger vehicles were overturned during a massive rockslide that has indefinitely closed an interstate in Virginia.",
+   "url": "https://www.wlox.com/2026/12/16/massive-rockslide-shuts-down-virginia-interstate/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -96,6 +106,16 @@
    "published": "2026-12-16T16:32:15+00:00",
    "summary": "JACKSON, Miss. (WJTV) - The Mississippi Department of Transportation (MDOT) announced there will be a temporary ramp closure associated with \"The Big Fix\" project in Jackson. According to MDOT, the Terry Road ramp onto Interstate 20 westbound in Jackson will be closed from 10:00 ",
    "url": "https://www.wjtv.com/news/local-news/mdot-announces-temporary-ramp-closure-in-jackson/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi court upholds man's sentence for 2022 Jackson homicide",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-16T16:12:20+00:00",
+   "summary": "HINDS COUNTY, Miss. (WJTV) - The Mississippi Court of Appeals affirmed the conviction and sentenced of the man in connection to a 2022 homicide in Jackson. In 2025, Isaac Griffin was found guilty of manslaughter in connection to the shooting death of Kenneth Beal. The shooting ha",
+   "url": "https://www.wjtv.com/news/local-news/mississippi-court-upholds-mans-sentence-for-2022-jackson-homicide/",
    "breaking": false,
    "marked": false
   },
@@ -216,6 +236,26 @@
    "published": "2026-12-16T12:17:28+00:00",
    "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
    "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Top prosecutor accuses big banks of \"debanking\" Trump supporters",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T17:24:03+00:00",
+   "summary": "The top federal prosecutor in Washington, D.C., accused some of the nation's largest banks of discriminating against right-leaning businesses, nonprofits and individuals.",
+   "url": "https://www.cbsnews.com/news/debanking-report-jeanine-pirro-big-banks-trump/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Police find over 200 pounds of cocaine hidden in fake onions",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T17:14:50+00:00",
+   "summary": "The cocaine was transported \u200balongside real onions from Barcelona's port to \u200bthe province of \u200bValencia by a logistics company.",
+   "url": "https://www.cbsnews.com/news/fake-onions-cocaine-spain-barcelona-valencia/",
    "breaking": false,
    "marked": false
   },
@@ -396,46 +436,6 @@
    "published": "2026-12-16T15:37:48+00:00",
    "summary": "The U.S. soldier accused of using classified information to win bets on the ousting of Venezuela's Nicol\u00e1s Maduro spoke in his own defense. CBS News legal reporter Katrina Kaufman has more on this case.",
    "url": "https://www.cbsnews.com/video/latest-in-case-of-us-soldier-accused-of-betting-on-classified-maduro-capture-operation/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Russia and Ukraine swap hundreds of prisoners",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T15:36:55+00:00",
-   "summary": "U.S. envoys Steve Witkoff and Jared Kushner oversaw a major prisoner swap between Russia and Ukraine. CBS News' Ramy Inocencio has more on this.",
-   "url": "https://www.cbsnews.com/video/russia-and-ukraine-swap-hundreds-of-prisoners/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "ChatGPT maker OpenAI rolls out Skydive interface",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T15:23:57+00:00",
-   "summary": "OpenAI is rolling out Skydive, an AI-powered assistant that listens to users' voice commands. Lance Ulanoff, editor-at-large for TechRadar, shares his reaction.",
-   "url": "https://www.cbsnews.com/video/chatgpt-maker-openai-rolls-out-skydive-interface/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Outlet shopping 101: How to tell if you're really getting a deal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T15:14:25+00:00",
-   "summary": "Many holiday shoppers are heading to the outlets hunting for a bargain. CBS News hit the discount stores and found that \"deals\" aren't always what they're cracked up to be.",
-   "url": "https://www.cbsnews.com/news/holiday-shopping-2026-outlet-deals/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Here's how to tell if you're getting a good deal at an outlet",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T15:13:00+00:00",
-   "summary": "Ash-har Quraishi does a deep dive into whether or not you're getting a good deal at the outlets.",
-   "url": "https://www.cbsnews.com/video/heres-how-to-tell-if-youre-getting-a-good-deal-at-an-outlet/",
    "breaking": false,
    "marked": false
   }
