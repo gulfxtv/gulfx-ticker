@@ -1,6 +1,6 @@
 {
  "source": "FlightAware airport-flights, gate times America/Chicago",
- "generated": "2026-12-15T23:18:19-06:00",
+ "generated": "2026-12-15T23:47:15-06:00",
  "date": "2026-12-15",
  "airports": {
   "KGPT": {
@@ -158,7 +158,7 @@
      "est": null,
      "est_raw": null,
      "act": null,
-     "status": "En Route",
+     "status": "Arrived",
      "cancelled": false
     },
     {
@@ -197,8 +197,8 @@
      "code": "DFW",
      "sched": "11:30 PM",
      "sched_raw": "2026-12-15T23:30-06:00",
-     "est": "3:43 AM",
-     "est_raw": "2026-12-16T03:43-06:00",
+     "est": "4:23 AM",
+     "est_raw": "2026-12-16T04:23-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -875,8 +875,8 @@
      "code": "LGA",
      "sched": "8:15 PM",
      "sched_raw": "2026-12-15T20:15-06:00",
-     "est": "1:54 AM",
-     "est_raw": "2026-12-16T01:54-06:00",
+     "est": "1:55 AM",
+     "est_raw": "2026-12-16T01:55-06:00",
      "act": null,
      "status": "En Route",
      "cancelled": false
@@ -1827,8 +1827,8 @@
      "code": "MCO",
      "sched": "8:45 PM",
      "sched_raw": "2026-12-15T20:45-06:00",
-     "est": "10:06 PM",
-     "est_raw": "2026-12-15T22:06-06:00",
+     "est": "10:09 PM",
+     "est_raw": "2026-12-15T22:09-06:00",
      "act": "9:55 PM",
      "status": "Departed",
      "cancelled": false
@@ -2001,8 +2001,8 @@
      "code": "MIA",
      "sched": "10:57 PM",
      "sched_raw": "2026-12-15T22:57-06:00",
-     "est": "11:55 PM",
-     "est_raw": "2026-12-15T23:55-06:00",
+     "est": "11:57 PM",
+     "est_raw": "2026-12-15T23:57-06:00",
      "act": null,
      "status": "En Route",
      "cancelled": false
@@ -2031,8 +2031,8 @@
      "sched_raw": "2026-12-15T23:39-06:00",
      "est": null,
      "est_raw": null,
-     "act": null,
-     "status": "En Route",
+     "act": "11:44 PM",
+     "status": "Arrived",
      "cancelled": false
     },
     {
@@ -2713,10 +2713,10 @@
      "code": "MIA",
      "sched": "10:46 PM",
      "sched_raw": "2026-12-15T22:46-06:00",
-     "est": "11:43 PM",
-     "est_raw": "2026-12-15T23:43-06:00",
-     "act": null,
-     "status": "En Route",
+     "est": "11:38 PM",
+     "est_raw": "2026-12-15T23:38-06:00",
+     "act": "11:33 PM",
+     "status": "Arrived",
      "cancelled": false
     },
     {
@@ -4159,10 +4159,10 @@
      "code": "DCA",
      "sched": "10:26 PM",
      "sched_raw": "2026-12-15T22:26-06:00",
-     "est": "2:31 AM",
-     "est_raw": "2026-12-16T02:31-06:00",
+     "est": "2:24 AM",
+     "est_raw": "2026-12-16T02:24-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "Taxiing",
      "cancelled": false
     },
     {
@@ -4204,7 +4204,7 @@
      "est": "11:41 PM",
      "est_raw": "2026-12-15T23:41-06:00",
      "act": null,
-     "status": "En Route",
+     "status": "Landed",
      "cancelled": false
     },
     {
@@ -4232,20 +4232,6 @@
      "est": null,
      "est_raw": null,
      "act": "6:52 AM",
-     "status": "Departed",
-     "cancelled": false
-    },
-    {
-     "dir": "DEP",
-     "flight": "UA 4318",
-     "airline": "United",
-     "city": "Houston",
-     "code": "IAH",
-     "sched": "7:00 AM",
-     "sched_raw": "2026-12-15T07:00-06:00",
-     "est": "7:10 AM",
-     "est_raw": "2026-12-15T07:10-06:00",
-     "act": "7:04 AM",
      "status": "Departed",
      "cancelled": false
     },
