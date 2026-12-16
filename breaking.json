@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T22:16:40.141747+00:00",
+ "updated": "2026-12-16T22:46:51.700648+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 14 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,17 +20,17 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,13 +40,33 @@
  },
  "items": [
   {
-   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
+   "title": "Senate Democratic leader encourages his twin brother to run for governor",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-16T22:36:54+00:00",
+   "summary": "Derrick Simmons, the Democratic leader of the Mississippi Senate, is encouraging his twin brother, Greenville Mayor Errick Simmons, to consider running for governor next year by forming an exploratory committee for a potential statewide run.",
+   "url": "https://mississippitoday.org/2026/12/16/senate-democratic-leader-encourages-his-twin-brother-to-run-for-governor/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Canned fruit sold at Walmart recalled over potential lead contamination",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-16T21:12:57+00:00",
-   "summary": "A preliminary hearing on her case was held on Dec. 15.",
-   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
-   "breaking": true,
+   "published": "2026-12-16T22:36:01+00:00",
+   "summary": "Select canned fruit sold at Walmart and Food Lion is being recalled over potential contamination with heavy metals, including lead.",
+   "url": "https://www.wlox.com/2026/12/16/canned-fruit-sold-walmart-recalled-over-potential-lead-contamination/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Picayune mother-son duo arrested after traffic stop unveils meth, fentanyl",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T22:28:21+00:00",
+   "summary": "On Wednesday, the Pearl River County Sheriff\u2019s Department (PRCSD) announced the arrests of 38-year-old Michael Hathorne and 74-year-old Dorothy Hathorne following a months-long investigation involving the Mississippi Bureau of Narcotics.",
+   "url": "https://www.wlox.com/2026/12/16/picayune-mother-son-duo-arrested-after-traffic-stop-unveils-meth-fentanyl/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -106,6 +126,16 @@
    "published": "2026-12-16T21:32:24+00:00",
    "summary": "On Tuesday, Poplarville Mayor Louise Smith issued a proclamation declaring December 15 as \u201cTy Keys Day,\u201d in honor of the outgoing Poplarville High student-athlete.",
    "url": "https://www.wlox.com/2026/12/16/city-poplarville-declares-december-15-ty-keys-day/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T21:12:57+00:00",
+   "summary": "A preliminary hearing on her case was held on Dec. 15.",
+   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
    "breaking": false,
    "marked": false
   },
@@ -320,32 +350,42 @@
    "marked": false
   },
   {
-   "title": "Suspect arrested for Yazoo City High School threat",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-16T16:36:45+00:00",
-   "summary": "YAZOO CITY, Miss. (WJTV) - The Yazoo City Police Department announced a suspect was arrested for making a threat against Yazoo City High School. According to Yazoo City Police Chief Joseph Daughtry, the department was notified about a social media post regarding the threat. \"We w",
-   "url": "https://www.wjtv.com/news/local-news/suspect-arrested-for-yazoo-city-high-school-threat/",
+   "title": "Alaska closes probe into 2 Dan Sullivans, finding no evidence of crime",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T22:44:28+00:00",
+   "summary": "Alaska law enforcement officials found no evidence of criminal wrongdoing after a weekslong investigation into how two people with the same name ended up on the ballot in the state's Senate election.",
+   "url": "https://www.cbsnews.com/news/alaska-closes-alaska-dan-sullivan-mary-peltola-senate-investigation/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Verify online marketplace sellers this holiday season, expert recommends",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T16:32:28+00:00",
-   "summary": "James Lee of the Identity Theft Resource Center says fake shopping websites and bogus deals can be used to get a person's money and personal information.",
-   "url": "https://www.wlox.com/2026/12/16/verify-online-marketplace-sellers-this-holiday-season-expert-recommends/",
+   "title": "Pilot of missing NH plane believed to have left country",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T22:42:37+00:00",
+   "summary": "Andrew Mahn, the pilot of the plane that went missing in New Hampshire, is no longer believed to be in the country.",
+   "url": "https://www.cbsnews.com/news/missing-plane-new-hampshire-pilot-andrew-mahn/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "MDOT announces temporary ramp closure in Jackson",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-16T16:32:15+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Mississippi Department of Transportation (MDOT) announced there will be a temporary ramp closure associated with \"The Big Fix\" project in Jackson. According to MDOT, the Terry Road ramp onto Interstate 20 westbound in Jackson will be closed from 10:00 ",
-   "url": "https://www.wjtv.com/news/local-news/mdot-announces-temporary-ramp-closure-in-jackson/",
+   "title": "Q was deported before she could apply for asylum. Months later, she was fatally beaten",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T22:38:59+00:00",
+   "summary": "A trans woman was killed just months after she was deported from the U.S. to her native Venezuela.",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6072462/q-was-deported-before-she-could-apply-for-asylum-months-later-she-was-fatally-beaten",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ethics panel finds Rep. Cuellar accepted \"impermissible gifts\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T22:21:13+00:00",
+   "summary": "A subcommittee recommended that the Texas Democrat be censured and fined more than $600,000.",
+   "url": "https://www.cbsnews.com/news/house-ethics-committee-henry-cuellar-report/",
    "breaking": false,
    "marked": false
   },
@@ -380,16 +420,6 @@
    "marked": false
   },
   {
-   "title": "Pilot of missing NH plane believed to have left country",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T21:49:58+00:00",
-   "summary": "Andrew Mahn, the pilot of the plane that went missing in New Hampshire, is no longer believed to be in the country.",
-   "url": "https://www.cbsnews.com/news/missing-plane-new-hampshire-pilot-andrew-mahn/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Huang's reported affairs with more foreign nationals raise national security concerns",
    "source": "CBS News",
    "scope": "national",
@@ -406,36 +436,6 @@
    "published": "2026-12-16T21:25:49+00:00",
    "summary": "Adults now make up about four in 10 confirmed measles cases in the U.S. this year, the CDC says. That's up from three in ten cases last year. CBS News' Dr. C\u00e9line Gounder has more.",
    "url": "https://www.cbsnews.com/video/adults-make-up-4-in-10-measles-cases-in-us-this-year-cdc-reports/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "High-yield savings accounts: Best rates and top picks of December 2026",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T21:09:17+00:00",
-   "summary": "Today's high-yield savings accounts offer hefty returns on your deposits. Here's where your money belongs now.",
-   "url": "https://www.cbsnews.com/moneywatch/banking/best-high-yield-savings-account/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Ethics panel finds Rep. Cuellar accepted \"impermissible gifts\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T20:59:26+00:00",
-   "summary": "A subcommittee recommended that the Texas Democrat be censured and fined more than $600,000.",
-   "url": "https://www.cbsnews.com/news/house-ethics-committee-henry-cuellar-report/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "'Morning Edition' hosts revisit their favorite interviews of 2026",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-16T20:51:51+00:00",
-   "summary": "Curious what we talked about this year beyond the headlines? Here are eight Morning Edition interviews worth a second listen.",
-   "url": "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026",
    "breaking": false,
    "marked": false
   }
