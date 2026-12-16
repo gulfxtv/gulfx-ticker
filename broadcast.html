@@ -70,7 +70,7 @@ select{width:100%}.sceneitem{display:flex;gap:5px;margin:5px 0}.sceneitem button
 #camlist{max-height:180px;overflow-y:auto}.camitem{padding:5px 7px;border:1px solid #1d3a58;border-radius:6px;margin:4px 0;cursor:pointer;background:#0a1c31}
 .camitem:hover,.camitem.sel{border-color:#f5b921}.camitem small{color:#9fc2e8}
 #comparemap{position:absolute;top:0;right:0;bottom:0;width:50%;z-index:3;display:none;border-left:3px solid #f5b921}
-#comparelab{position:absolute;z-index:4;top:34px;right:12px;background:#0a1626dd;border:1px solid #f5b921;border-radius:6px;padding:3px 9px;color:#fff;font-weight:800;display:none}
+#comparelab{position:absolute;z-index:9;top:96px;right:12px;background:#0a1626dd;border:1px solid #f5b921;border-radius:6px;padding:3px 9px;color:#fff;font-weight:800;display:none}
 #presenterbox{position:absolute;z-index:8;left:12px;bottom:48px;width:300px;aspect-ratio:16/9;background:#000;border:2px solid #f5b921;border-radius:10px;overflow:hidden;display:none}
 #presenterbox video{width:100%;height:100%;object-fit:cover}
 #presenterlower{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#0a1626ee,#0a162600);padding:5px 10px;color:#fff;font-weight:800}
@@ -544,7 +544,7 @@ async function presStart(){try{
  }catch(e){try{presStream=await navigator.mediaDevices.getUserMedia({audio:true});
    $('presstatus').textContent='Mic only (camera unavailable/denied).';}
   catch(e2){$('presstatus').textContent='Camera/mic denied — check browser permission (HTTPS required).';return;}}
- const v=$('presentervid');v.srcObject=presStream;v.muted=true;$('presenterbox').style.display='block';
+ const v=$('presentervid');v.srcObject=presStream;v.muted=true;$('presenterbox').style.display='block';$('gfxcard').style.left='324px';
  presenter.on=true;presSave();micMeter();
  /* WebRTC offer to channel receiver via MQTT signaling */
  try{presPC=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
@@ -571,7 +571,7 @@ function micMeter(){try{micCtx=new(window.AudioContext||window.webkitAudioContex
 $('presstart').onclick=presStart;
 $('presstop').onclick=()=>{presenter.on=false;
  if(presStream)presStream.getTracks().forEach(t=>t.stop());presStream=null;
- if(presPC)presPC.close();presPC=null;$('presenterbox').style.display='none';
+ if(presPC)presPC.close();presPC=null;$('presenterbox').style.display='none';$('gfxcard').style.left='';
  $('presstatus').textContent='Presenter stopped.';if(live)sendAir();};
 $('presmic').onclick=()=>{presenter.mic=!presenter.mic;
  $('presmic').textContent=presenter.mic?'🎙 Mic on':'🔇 Mic muted';$('presmic').classList.toggle('on',presenter.mic);
