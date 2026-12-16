@@ -1,16 +1,16 @@
 {
  "source": "American Red Cross drive search (redcrossblood.org JSON drive service) + LifeSouth Community Blood Centers donor portal (donors.lifesouth.org)",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "window_days": 14,
  "sources": {
   "American Red Cross": {
    "status": "ok",
-   "note": "drive API parsed (130 drive listings returned across 10 ZIP searches, before dedup), 128 passed the Coast-county / 14-day filter",
-   "drives": 128
+   "note": "drive API parsed (149 drive listings returned across 10 ZIP searches, before dedup), 147 passed the Coast-county / 14-day filter",
+   "drives": 147
   },
   "LifeSouth": {
    "status": "ok",
-   "note": "zip search parsed (4/10 ZIPs with results, 11 mobile drives), 4 in Coast counties after detail-page address check",
+   "note": "zip search parsed (4/10 ZIPs with results, 12 mobile drives), 4 in Coast counties after detail-page address check",
    "drives": 4
   }
  },
@@ -180,6 +180,24 @@
   {
    "org": "American Red Cross",
    "date": "2026-12-29",
+   "start": "12:00 PM",
+   "end": "6:00 PM",
+   "location": "Edgewater Mall",
+   "city": "Biloxi",
+   "address": "2600 Beach Blvd, Biloxi, MS 39531"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-30",
+   "start": "12:00 PM",
+   "end": "6:00 PM",
+   "location": "Biloxi Shuckers - Stadium",
+   "city": "Biloxi",
+   "address": "105 Cailavet Street, Biloxi, MS 39530"
+  },
+  {
+   "org": "American Red Cross",
+   "date": "2026-12-30",
    "start": "12:00 PM",
    "end": "6:00 PM",
    "location": "Edgewater Mall",
