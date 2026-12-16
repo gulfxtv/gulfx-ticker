@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-15T23:47:29.448694+00:00",
+ "updated": "2026-12-16T00:16:47.027514+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -35,18 +35,48 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 24 in 6h window"
+   "note": "30 items in feed, 23 in 6h window"
   }
  },
  "items": [
   {
-   "title": "One dead, two injured in Canton barbershop shooting",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-15T22:23:45+00:00",
-   "summary": "CANTON, Miss. (WJTV) - Canton police are investigating after one person was killed and two others were injured during a shooting at a barbershop. The shooting occurred at A Cut Above Barbershop on West Peace Street around 4:45 p.m. on December 11, 2026. According to Canton Police",
-   "url": "https://www.wjtv.com/news/local-news/one-dead-two-injured-in-canton-barbershop-shooting/",
+   "title": "No charges filed in shooting of teen killed while camping",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T23:54:00+00:00",
+   "summary": "Santa Rosa County Sheriff Bob Johnson said that no criminal charges will be filed in the death of Carey Vinson, 19, after interviewing four men identified as persons of interest last month.",
+   "url": "https://www.cbsnews.com/news/carey-vinson-florida-camping-shooting-no-charges/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Border Patrol agent charged with murder in Alex Pretti's death",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T23:49:13+00:00",
+   "summary": "Jesus Ochoa, 44, is charged with second-degree murder in Pretti's killing, which was the second fatal shooting of a U.S. citizen by federal authorities in Minneapolis in less than three weeks.",
+   "url": "https://www.cbsnews.com/news/border-patrol-agent-charged-alex-pretti-shooting-death-minneapolis/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Governors of Missouri and Virginia announce actions over cyberattacks on unemployment systems",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-16T00:00:56+00:00",
+   "summary": "By SARAH RANKIN, GEOFF MULVIHILL and DAVID A. LIEB RICHMOND, Va. (AP) \u2014 The governors of Missouri and Virginia announced actions Tuesday to address cybersecurity in their state governments following attacks that hit their states and others this month. Both Missouri Gov. Mike Keho",
+   "url": "https://www.wxxv25.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Huntington Learning Center Teacher of the Month: Sacred Heart Catholic Elementary\u2019s Cheltsey Hernandez",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-15T23:49:02+00:00",
+   "summary": "Every month, WXXV and Huntington Learning Center honor an outstanding educator making a difference in the classroom. WXXV News 25\u2019s Asia Ellis introduces us to Sacred Heart Catholic Elementary\u2019s Cheltsey Hernandez. The gift of recognition came just in time for Christmas for pre-k",
+   "url": "https://www.wxxv25.com/huntington-learning-center-teacher-of-the-month-sacred-heart-catholic-elementarys-cheltsey-hernandez/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -116,6 +146,16 @@
    "published": "2026-12-15T22:42:55+00:00",
    "summary": "Sen. Bernie Sanders says Democrats plan to push Medicare for All early in the new Congress. A critic at the Cato Institute disagrees. See both sides.",
    "url": "https://www.wlox.com/2026/12/15/see-what-sanders-wyden-want-do-medicare-all/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "One dead, two injured in Canton barbershop shooting",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-15T22:23:45+00:00",
+   "summary": "CANTON, Miss. (WJTV) - Canton police are investigating after one person was killed and two others were injured during a shooting at a barbershop. The shooting occurred at A Cut Above Barbershop on West Peace Street around 4:45 p.m. on December 11, 2026. According to Canton Police",
+   "url": "https://www.wjtv.com/news/local-news/one-dead-two-injured-in-canton-barbershop-shooting/",
    "breaking": false,
    "marked": false
   },
@@ -380,22 +420,12 @@
    "marked": false
   },
   {
-   "title": "Staying safe as freezing temperatures hit South Mississippi",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T18:00:31+00:00",
-   "summary": "With freezing temperatures on the way to South Mississippi, warming centers are getting ready to open their doors to those in need. WXXV News 25\u2019s Megan Fayard has more on how to protect yourself and loved ones from the dangerous effects of the cold. Freezing temperatures are exp",
-   "url": "https://www.wxxv25.com/staying-safe-as-freezing-temperatures-hit-south-mississippi/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Christa Pike\u2019s attorneys want an independent test of the execution drugs used on her",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-15T18:00:22+00:00",
-   "summary": "By KRISTIN M. HALL NASHVILLE, Tenn. (AP) \u2014 Attorneys for Christa Pike want assurances from the state of Tennessee to preserve and allow for independent testing of the execution drugs used in her failed execution. A Davidson County judge will hear arguments Tuesday on the matter, ",
-   "url": "https://www.wxxv25.com/christa-pikes-attorneys-want-an-independent-test-of-the-execution-drugs-used-on-her/",
+   "title": "Mike Johnson looks back on \u201c3 incredible years\u201d as House speaker in farewell speech",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-15T23:38:27+00:00",
+   "summary": "Outgoing House Speaker Mike Johnson delivered his farewell address to fellow lawmakers amid questions about his career's future.",
+   "url": "https://www.cbsnews.com/video/mike-johnson-looks-back-on-3-incredible-years-as-house-speaker-in-farewell-speech/",
    "breaking": false,
    "marked": false
   },
@@ -406,36 +436,6 @@
    "published": "2026-12-15T23:36:33+00:00",
    "summary": "President Trump told reporters he believes Putin wants to make a deal to end the war in Ukraine, while Zelenskyy does not, citing his \"gut,\" rather than any evidence.",
    "url": "https://www.cbsnews.com/live-updates/trump-g20-press-conference-miami/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Watch: Trump talks Russia, Ukraine, Jensen Huang, AI and more in post-G20 news conference",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T23:17:02+00:00",
-   "summary": "President Trump delivered remarks Tuesday after the G20 summit wrapped up in Florida. He addressed tariffs, the war in Ukraine, working with China on AI regulation and more. Following the president's comments, Matt Kroenig, a senior fellow at the Atlantic Council who served in th",
-   "url": "https://www.cbsnews.com/video/watch-trump-holds-press-conference-after-most-consequential-g20-summit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pet raccoon kills baby at Florida daycare; 2 charged, including deputy",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T23:09:15+00:00",
-   "summary": "Cynthia and Robert Roe are both facing multiple charges, including aggravated manslaughter of a child and child neglect.",
-   "url": "https://www.cbsnews.com/news/raccoon-kills-baby-girl-home-daycare-florida-deputy-wife-charged/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Rep. James Comer on his campaign for Kentucky governor, new Epstein files bill",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-15T22:59:58+00:00",
-   "summary": "Rep. James Comer speaks joins \"The Takeout\" to discuss his campaign for governor of Kentucky and the latest Epstein files bill which now awaits President Trump's signature.",
-   "url": "https://www.cbsnews.com/video/rep-james-comer-on-his-campaign-for-kentucky-governor-the-epstein-transparency-act/",
    "breaking": false,
    "marked": false
   }
