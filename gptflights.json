@@ -1,6 +1,6 @@
 {
  "source": "FlightAware (managed connector CLI: airport-flights KGPT all) \u2014 gate times, America/Chicago",
- "generated": "2026-12-16T16:47:33-06:00",
+ "generated": "2026-12-16T17:17:08-06:00",
  "date": "2026-12-16",
  "airport": "Gulfport-Biloxi International (GPT)",
  "flights": [
@@ -117,11 +117,11 @@
    "code": "CLT",
    "sched": "5:17 PM",
    "sched_raw": "2026-12-16T17:17-06:00",
-   "est": "5:08 PM",
-   "est_raw": "2026-12-16T17:08-06:00",
+   "est": "5:11 PM",
+   "est_raw": "2026-12-16T17:11-06:00",
    "act": null,
    "act_raw": null,
-   "status": "En Route",
+   "status": "Landed",
    "cancelled": false
   },
   {
@@ -132,11 +132,11 @@
    "code": "ATL",
    "sched": "5:24 PM",
    "sched_raw": "2026-12-16T17:24-06:00",
-   "est": "5:16 PM",
-   "est_raw": "2026-12-16T17:16-06:00",
-   "act": null,
-   "act_raw": null,
-   "status": "En Route",
+   "est": "5:12 PM",
+   "est_raw": "2026-12-16T17:12-06:00",
+   "act": "5:11 PM",
+   "act_raw": "2026-12-16T17:11-06:00",
+   "status": "Arrived",
    "cancelled": false
   },
   {
@@ -147,11 +147,11 @@
    "code": "DFW",
    "sched": "5:53 PM",
    "sched_raw": "2026-12-16T17:53-06:00",
-   "est": "6:06 PM",
-   "est_raw": "2026-12-16T18:06-06:00",
+   "est": "5:56 PM",
+   "est_raw": "2026-12-16T17:56-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Taxiing",
+   "status": "En Route",
    "cancelled": false
   },
   {
@@ -162,8 +162,8 @@
    "code": "IAH",
    "sched": "7:34 PM",
    "sched_raw": "2026-12-16T19:34-06:00",
-   "est": null,
-   "est_raw": null,
+   "est": "7:27 PM",
+   "est_raw": "2026-12-16T19:27-06:00",
    "act": null,
    "act_raw": null,
    "status": "Scheduled",
@@ -404,9 +404,9 @@
    "sched_raw": "2026-12-16T17:05-06:00",
    "est": null,
    "est_raw": null,
-   "act": null,
-   "act_raw": null,
-   "status": "Scheduled",
+   "act": "4:55 PM",
+   "act_raw": "2026-12-16T16:55-06:00",
+   "status": "Departed",
    "cancelled": false
   },
   {
