@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T04:16:39.214124+00:00",
+ "updated": "2026-12-16T04:46:50.823258+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
@@ -48,6 +48,16 @@
    "url": "https://www.cbsnews.com/video/breaking-down-the-new-medicaid-work-requirements/",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "Jackson man charged with assaulting officer at QuikTrip",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-16T04:19:05+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - A 47-year-old man is being held on a $2 million bond after authorities say he repeatedly stabbed a Jackson police officer outside a convenience store early Wednesday. Kelsey McCree appeared on December 10, 2026, in Jackson Municipal Court, where he was cha",
+   "url": "https://www.wjtv.com/news/local-news/jackson-man-charged-with-assaulting-officer-at-quiktrip/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Jackson City Council considers sergeant-at-arms ordinance",
@@ -320,30 +330,10 @@
    "marked": false
   },
   {
-   "title": "See what Sanders and Wyden want to do on Medicare for All",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-15T22:42:55+00:00",
-   "summary": "Sen. Bernie Sanders says Democrats plan to push Medicare for All early in the new Congress. A critic at the Cato Institute disagrees. See both sides.",
-   "url": "https://www.wlox.com/2026/12/15/see-what-sanders-wyden-want-do-medicare-all/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "One dead, two injured in Canton barbershop shooting",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-15T22:23:45+00:00",
-   "summary": "CANTON, Miss. (WJTV) - Canton police are investigating after one person was killed and two others were injured during a shooting at a barbershop. The shooting occurred at A Cut Above Barbershop on West Peace Street around 4:45 p.m. on December 11, 2026. According to Canton Police",
-   "url": "https://www.wjtv.com/news/local-news/one-dead-two-injured-in-canton-barbershop-shooting/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "2 hurt after hammer attack in NYC subway station, police say",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-16T02:52:43+00:00",
+   "published": "2026-12-16T04:18:00+00:00",
    "summary": "A Brooklyn man has been charged after allegedly attacking two people with a hammer inside a New York City subway station, police said.",
    "url": "https://www.cbsnews.com/news/hammer-attack-nyc-rockefeller-center-subway/",
    "breaking": false,
@@ -436,6 +426,16 @@
    "published": "2026-12-16T01:28:00+00:00",
    "summary": "The Pentagon is planning to move potentially hundreds of troops to the U.S. naval base at Guantanamo Bay over the next few weeks to conduct training exercises, two U.S. officials said.",
    "url": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "NYC subway system saw 88% increase in felony assaults over past 7 years, data shows",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T01:10:21+00:00",
+   "summary": "The New York City subway system saw an 88% increase in felony assaults from December 2019 to this December, data shows. Governor Kathy Hochul on Tuesday announced a $350 million plan to boost subway safety. CBS News' Anna Schecter has more.",
+   "url": "https://www.cbsnews.com/video/new-york-subway-saw-88-increase-in-felony-assault-over-past-7-years-data-shows/",
    "breaking": false,
    "marked": false
   }
