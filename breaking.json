@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T09:46:33.229757+00:00",
+ "updated": "2026-12-16T10:16:06.524001+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,15 +30,25 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Mother accused of shooting son to \u2018teach him to respect her,\u2019 court documents say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-16T10:05:53+00:00",
+   "summary": "A woman is being charged and accused of shooting her son in the leg to \u201cteach him to respect her.\u201d",
+   "url": "https://www.wlox.com/2026/12/16/mother-accused-shooting-son-teach-him-respect-her-court-documents-say/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "14-year-old slipped on acorns before she was fatally struck by school bus, witness says",
    "source": "WLOX",
@@ -90,32 +100,22 @@
    "marked": false
   },
   {
-   "title": "Thieves steal empty registers, tray of blue cheese dressing from pizzeria",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T04:05:22+00:00",
-   "summary": "Thieves stole empty cash registers and a tray of homemade blue cheese dressing from a DeKalb County pizzeria, its co-owner said.",
-   "url": "https://www.wlox.com/2026/12/16/thieves-steal-empty-registers-tray-blue-cheese-dressing-pizzeria/",
+   "title": "Will inflation ever drop, and other key economic questions for 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-16T10:00:15+00:00",
+   "summary": "The economy kept growing in 2026, but many Americans weren't feeling it. Here's what consumers, businesses and investors can expect in 2027.",
+   "url": "https://www.cbsnews.com/news/us-economy-2027-outlook-inflation-jobs-housing/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Stocks fall again on Wall Street as Big Tech remains unsteady",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T04:00:39+00:00",
-   "summary": "By DAMIAN J. TROISE and ALEX VEIGA Stocks added to their recent losses on Wall Street Tuesday as trading for big technology companies remained unsteady amid worries about AI profits, inflation and interest rates. The S&P 500 fell 1.3%, its second decline in a row. The benchmark i",
-   "url": "https://www.wxxv25.com/stocks-fall-again-on-wall-street-as-big-tech-remains-unsteady/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Singing River Health System names Tony Alves as Chief Human Resource Officer",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T04:00:28+00:00",
-   "summary": "MISS. GULF COAST \u2013 Singing River Health System announces Tony Alves as its new Chief Human Resources Officer. Alves brings more than 20 years of leadership experience across healthcare, municipal government, and military operations, along with extensive experience in workforce st",
-   "url": "https://www.wxxv25.com/singing-river-health-system-names-tony-alves-as-chief-human-resource-officer/",
+   "title": "'Screwed-up situation': Firm tied to Lutnick has secretive, Pentagon-funded customer",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T10:00:00+00:00",
+   "summary": "With funding from Lutnick's Department of Commerce, and money raised by his former firm on Wall Street, USA Rare Earth vaulted to the top",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6050906/rare-earth-lutnick-commerce-mine",
    "breaking": false,
    "marked": false
   },
