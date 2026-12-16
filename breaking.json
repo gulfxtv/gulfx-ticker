@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-16T06:47:15.904281+00:00",
+ "updated": "2026-12-16T07:17:20.993005+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 13 in 6h window"
+   "note": "30 items in feed, 10 in 6h window"
   }
  },
  "items": [
@@ -180,32 +180,12 @@
    "marked": false
   },
   {
-   "title": "Over 100 Texas lawmakers urge Trump to speed up screwworm response",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T01:14:36+00:00",
-   "summary": "More than 100 Texas state lawmakers are calling on President Donald Trump to take a more urgent approach to eradicating the New World screwworm after a recent uptick in cases of the parasite.",
-   "url": "https://www.wlox.com/2026/12/16/over-100-texas-lawmakers-urge-trump-speed-up-screwworm-response/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Grand jury refused to indict ex-FBI chief Comey in classified leak case, prosecutor says",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T01:00:49+00:00",
-   "summary": "By ERIC TUCKER and ALANNA DURKIN RICHER WASHINGTON (AP) \u2014 A federal grand jury declined to return an indictment last week against former FBI Director James Comey, a prosecutor told a judge Tuesday, in the latest setback for President Donald Trump\u2019s relentless pursuit of his longt",
-   "url": "https://www.wxxv25.com/grand-jury-refused-to-indict-ex-fbi-chief-comey-in-classified-leak-case-prosecutor-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Ingalls Shipbuilding holds Keel authentication ceremony for future USS John F. Lehman",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T01:00:06+00:00",
-   "summary": "PASCAGOULA, Miss. (WXXV)- A keel authentication ceremony was held Tuesday at Ingalls Shipbuilding for future USS John F. Lehmen. The destroyer is named after a former Secretary of the Navy who was there to take part in the milestone. A major milestone was marked for the future US",
-   "url": "https://www.wxxv25.com/ingalls-shipbuilding-holds-keel-authentication-ceremony-for-future-uss-john-f-lehman/",
+   "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-16T06:48:18+00:00",
+   "summary": "Ukraine and Russia exchanged 500 prisoners of war from each side on Tuesday, in the first stage of what is expected to be the largest such swap of captives in the nearly 5-year-old war.",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
    "breaking": false,
    "marked": false
   },
@@ -316,36 +296,6 @@
    "published": "2026-12-16T01:28:00+00:00",
    "summary": "The Pentagon is planning to move potentially hundreds of troops to the U.S. naval base at Guantanamo Bay over the next few weeks to conduct training exercises, two U.S. officials said.",
    "url": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "NYC subway system saw 88% increase in felony assaults over past 7 years, data shows",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T01:10:21+00:00",
-   "summary": "The New York City subway system saw an 88% increase in felony assaults from December 2019 to this December, data shows. Governor Kathy Hochul on Tuesday announced a $350 million plan to boost subway safety. CBS News' Anna Schecter has more.",
-   "url": "https://www.cbsnews.com/video/new-york-subway-saw-88-increase-in-felony-assault-over-past-7-years-data-shows/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "3 injured after 2 planes collide at John F. Kennedy airport",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T00:49:30+00:00",
-   "summary": "Three injuries were reported after two plane tails made contact with each other on a taxiway at John F. Kennedy International Airport, authorities said.",
-   "url": "https://www.cbsnews.com/news/plane-collision-jfk-airport-el-al-endeavor-tail-strike/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Attorney explains how Alex Pretti murder case could move to federal court",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-16T00:48:47+00:00",
-   "summary": "Joe Tamburino, a Minneapolis-based criminal defense attorney, joins \"The Daily Report\" to explain the implications of Minnesota charging a Border Patrol agent in Alex Pretti's death.",
-   "url": "https://www.cbsnews.com/video/attorney-explains-how-alex-prettis-murder-case-could-move-to-federal-court/",
    "breaking": false,
    "marked": false
   }
