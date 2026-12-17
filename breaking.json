@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T15:46:49.626414+00:00",
+ "updated": "2026-12-17T16:16:55.020933+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,32 +10,32 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 6 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 3 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 24 in 6h window"
   }
  },
  "items": [
@@ -50,14 +50,54 @@
    "marked": false
   },
   {
-   "title": "Federal prisons are at a breaking point. The head of the system says he has a plan",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T10:00:00+00:00",
-   "summary": "Staff shortages at federal prisons are at what the employee union calls \"a catastrophic point.\" NPR toured a prison with the head of the Bureau of Prisons, who laid out plans for improving conditions.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6062490/federal-prison-staff-shortage-crisis-bop-director",
-   "breaking": true,
-   "marked": true
+   "title": "LIST: \u2018Tis the season for lights, festivals, and holiday fun in South Mississippi",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T16:06:31+00:00",
+   "summary": "From light shows to festivals to visits from Santa, the Coast is getting into the festive spirit this season.",
+   "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "To reduce growing gun violence, Tchula declares state of emergency",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T16:02:40+00:00",
+   "summary": "TCHULA \u2014 This south Delta town of 1,600 residents declared a state of emergency Wednesday and joined the nearby city of Durant in imposing an 8 p.m. curfew, following a recent rash of at least 10 shootings throughout Holmes County that killed one man and critically injured a seco",
+   "url": "https://www.wjtv.com/news/local-news/to-reduce-growing-gun-violence-tchula-declares-state-of-emergency/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "House votes overwhelmingly to override Trump\u2019s veto of Epstein transparency bill. Senate comes next",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T15:53:28+00:00",
+   "summary": "By KEVIN FREKING, JONATHAN J. COOPER and JOEY CAPPELLETTI WASHINGTON (AP) \u2014 The House voted Thursday in a sharp rebuke of President Donald Trump to override his veto of a bill that seeks to force the release of more records on Jeffrey Epstein. The veto override is the first of Tr",
+   "url": "https://www.wxxv25.com/house-votes-overwhelmingly-to-override-trumps-veto-of-epstein-transparency-bill-senate-comes-next/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "DeSoto County schools face new lawsuit over alleged teacher abuse",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T15:51:15+00:00",
+   "summary": "MEMPHIS, Tenn. -- Months after a former teacher's arrest, the DeSoto County school district is facing a new lawsuit. The case is tied to the arrest of 51-year-old Renee Harris, who was charged with abuse and assault back in March. A parent of a student at Southaven Elementary is ",
+   "url": "https://www.wjtv.com/news/state/desoto-county-schools-face-new-lawsuit-over-alleged-teacher-abuse/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "18-wheeler crashes on I-20 in Hinds County",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T15:49:36+00:00",
+   "summary": "HINDS COUNTY, Miss. (WJTV) - The Mississippi Highway Patrol (MHP) responded to an 18-wheeler crash in Hinds County. The crash occurred in the median of Interstate 20 eastbound near Norrell Road on December 17, 2026. No injuries have been reported. According to MHP, one lane was c",
+   "url": "https://www.wjtv.com/news/local-news/18-wheeler-crashes-on-i-20-in-hinds-county/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Noah Kahan, Olivia Rodrigo among musicians in support of act looking to limit ticket resale prices",
@@ -140,12 +180,52 @@
    "marked": false
   },
   {
-   "title": "Mississippi makes it hard to vote. Changing that is hard, too.",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-17T10:00:00+00:00",
-   "summary": "From restrictive absentee voting laws to limited election safeguards, a competitive Senate race exposed how far Mississippi is out of step with much of the country.",
-   "url": "https://mississippitoday.org/2026/12/17/mississippi-election-laws-change-hard/?utm_medium=rss",
+   "title": "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T16:14:36+00:00",
+   "summary": "Commerce Secretary Howard Lutnick is defending himself under skeptical questioning from both Democrats and Republicans. Follow live updates.",
+   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Pilot of missing NH plane believed to have left country",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T16:09:49+00:00",
+   "summary": "Andrew Mahn, the pilot of the plane that went missing in New Hampshire, is no longer believed to be in the country.",
+   "url": "https://www.cbsnews.com/news/missing-plane-new-hampshire-pilot-andrew-mahn/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "After taking abortion pills, most who go to the doctor want to be sure it worked",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T16:00:00+00:00",
+   "summary": "A new study challenges a key claim from anti-abortion rights advocates about follow-up care after telemedicine abortion access.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6070804/abortion-mifepristone-misoprostol-guttmacher",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Watch: Lutnick and Reed accuse each other of being \"not nice\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T15:54:13+00:00",
+   "summary": "Howard Lutnick and Democratic Sen. Jack Reed get into a testy exchange during the commerce secretary's appearance before the Senate Banking Committee. Both accused each other of being \"not nice.\"",
+   "url": "https://www.cbsnews.com/video/watch-lutnick-and-reed-accuse-each-other-of-being-not-nice/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "House overrides Trump's veto of bill to release more Epstein files",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T15:53:19+00:00",
+   "summary": "House Republicans rebuked President Trump, voting to override his veto of legislation that would compel the release of more files on Jeffrey Epstein.",
+   "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/",
    "breaking": false,
    "marked": false
   },
@@ -186,16 +266,6 @@
    "published": "2026-12-17T15:31:57+00:00",
    "summary": "Some of Ukraine's most elite drone pilots use advanced technology to strike Russian targets from hundreds of miles away. CBS News' Aidan Stretch takes us inside the command center of Lasar's Group of the National Guard of Ukraine to explain how a points-based system rewards succe",
    "url": "https://www.cbsnews.com/video/ukraine-drone-strikes-against-russia-points-how-it-works/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T15:30:46+00:00",
-   "summary": "Both Democrats and Republicans on the Senate Banking Committee are expected to grill Commerce Secretary Howard Lutnick.",
-   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
    "breaking": false,
    "marked": false
   },
@@ -320,42 +390,12 @@
    "marked": false
   },
   {
-   "title": "Letitia James probing Nvidia over Jensen Huang, Megaspeed",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T14:34:29+00:00",
-   "summary": "The AG's office subpoenaed Nvidia in November for documents that could help determine what the company knew about Huang's actions.",
-   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-megaspeed-new-york-investigation/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "High-yield savings accounts: Best rates and top picks of December 2026",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T14:31:23+00:00",
-   "summary": "Today's high-yield savings accounts offer hefty returns on your deposits. Here's where your money belongs now.",
-   "url": "https://www.cbsnews.com/moneywatch/banking/best-high-yield-savings-account/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Google to pay $1 billion over kids' privacy, offer AI-free search",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-17T14:21:51+00:00",
    "summary": "The search giant will let students use Google Search without AI, after previously saying schools opting out of AI would lose the search function.",
    "url": "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pilot of missing NH plane believed to have left country",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T14:17:32+00:00",
-   "summary": "Andrew Mahn, the pilot of the plane that went missing in New Hampshire, is no longer believed to be in the country.",
-   "url": "https://www.cbsnews.com/news/missing-plane-new-hampshire-pilot-andrew-mahn/",
    "breaking": false,
    "marked": false
   },
@@ -380,16 +420,6 @@
    "marked": false
   },
   {
-   "title": "How to open a high-yield savings account in 5 simple steps",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T13:28:00+00:00",
-   "summary": "Want to know how you can open a high-yield savings account now? Here's how to get started with just 5 simple steps.",
-   "url": "https://www.cbsnews.com/news/how-to-open-a-high-yield-savings-account/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
    "source": "NPR News",
    "scope": "national",
@@ -400,42 +430,12 @@
    "marked": false
   },
   {
-   "title": "How to stop trying to fix yourself and unlock contentment",
+   "title": "Forget the resolutions. 5 shifts to unlock joy",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-17T12:00:00+00:00",
    "summary": "This New Year's instead of trying to optimize your life, learn what it means to \"rest in what you already have.\" Here's advice for shifting your mindset from a psychiatrist and Zen priest.",
    "url": "https://www.npr.org/2026/12/17/nx-s1-5996691/2027-resolutions-happiness-mindset-robert-waldinger",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "7 bodies found in suspected drug cartel graves near U.S. border",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T11:46:31+00:00",
-   "summary": "The vast U.S.-Mexico border stretches more than 1,200 miles and parts of it are contested by cartels and other criminal groups seeking to control drug trafficking.",
-   "url": "https://www.cbsnews.com/news/bodies-found-suspected-cartel-graves-near-us-border-mexico/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Philippine senators find Sara Duterte guilty of having unexplained wealth",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T10:22:33+00:00",
-   "summary": "Philippine senators, acting as impeachment judges, on Thursday found Vice President Sara Duterte guilty of amassing unexplained wealth in a verdict punishable by her expulsion from her post and permanent ban from public office.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "'Walking soccer' keeps athletes on the field into old age",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T10:06:00+00:00",
-   "summary": "The sport, which has now caught on worldwide, is designed to reap all the benefits of soccer (the exercise, social connections, and fun) while minimizing the risk of injury.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6078883/walking-soccer-senior-athletes-old-age-movement-aging",
    "breaking": false,
    "marked": false
   }
