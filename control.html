@@ -514,7 +514,10 @@ const VIDEOS=[
  ['NASA Europa Clipper','video/nasa-europa-clipper.mp4','NASA','NASA / NOAA'],
  ['NASA Orion Splashdown','video/nasa-orion-splashdown.mp4','NASA','NASA / NOAA'],
  ['NOAA Spiral Coral','video/noaa-spiral-coral.mp4','NOAA Deep Gulf','NASA / NOAA'],
- ['NOAA Brisingid Sea Star','video/noaa-brisingid-seastar.mp4','NOAA Deep Gulf','NASA / NOAA']];
+ ['NOAA Brisingid Sea Star','video/noaa-brisingid-seastar.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NASA Artemis II Liftoff','video/nasa-artemis2-liftoff.mp4','NASA','NASA / NOAA'],
+ ['NOAA Chimaera','video/noaa-chimaera.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NOAA Stalked Sponge','video/noaa-stalked-sponge.mp4','NOAA Deep Gulf','NASA / NOAA']];
 function vidSeries(label,slug,n,group,cat,from){
  for(let i=(from||1);i<=(from||1)+n-1;i++)
   VIDEOS.push([label+' #'+i,'video/'+slug+'-'+String(i).padStart(2,'0')+'.mp4',group,cat]);}
