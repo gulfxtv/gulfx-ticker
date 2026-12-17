@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T22:16:26.206653+00:00",
+ "updated": "2026-12-17T22:47:08.807821+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 24 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Moss Point Police Department investigating fatal shooting of 38-year-old man",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T22:36:34+00:00",
+   "summary": "The Moss Point Police Department is actively investigating a shooting that resulted in the death of a 38-year-old Moss Point resident. On Wednesday, December 16, 2026, at approximately 8:15 p.m., officers with the Moss Point Police Department responded to a reported shooting in t",
+   "url": "https://www.wxxv25.com/moss-point-police-department-investigating-fatal-shooting-of-38-year-old-man/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Two wanted for fatal shooting in Florence area",
    "source": "WJTV",
@@ -70,13 +80,43 @@
    "marked": true
   },
   {
-   "title": "AI solved an Epstein files mystery \u2014 and maybe killed a privacy tool",
+   "title": "AI solved an Epstein files mystery, and maybe killed a privacy tool",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T22:11:13+00:00",
+   "published": "2026-12-17T22:11:00+00:00",
    "summary": "The latest ChatGPT model was able to transform some 109 pages of shredded Epstein files into 182 reconstructed panels.",
    "url": "https://www.cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Frosty start Friday, monitoring severe weather risk next week",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T22:39:05+00:00",
+   "summary": "WLOX First Alert Forecast",
+   "url": "https://www.wlox.com/2024/02/05/clouds-clear-tonight-gorgeous-weather-tuesday/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "See what Lutnick knew about Megaspeed chips, and when he knew it",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T22:24:51+00:00",
+   "summary": "Commerce Secretary Howard Lutnick faced a grilling from senators about what he knew about Nvidia and Jensen Huang and possible chip smuggling to China and when he knew it.",
+   "url": "https://www.wlox.com/2026/12/17/see-what-lutnick-knew-about-megaspeed-chips-when-he-knew-it/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "State trooper arrested, accused of trying to purchase child sex abuse material from dark web",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T22:16:15+00:00",
+   "summary": "A Kentucky state trooper was arrested Tuesday on federal charges.",
+   "url": "https://www.wlox.com/2026/12/17/state-trooper-arrested-accused-trying-purchase-child-sex-abuse-material-dark-web/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -396,46 +436,6 @@
    "published": "2026-12-17T17:00:13+00:00",
    "summary": "By MARY CLARE JALONICK WASHINGTON (AP) \u2014 For an unveiling of his official portrait on Wednesday, former Majority Leader Mitch McConnell was surrounded by members of the Republican Party \u2014 his Republican Party. At the event in the small Old Senate Chamber \u2014 not far from the Senate",
    "url": "https://www.wxxv25.com/mcconnells-official-portrait-unveiled-in-a-final-senate-farewell/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gunfire and gangbanging in youth led Holmes County man to prison. Now he leads youth to better lives.",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-17T17:00:00+00:00",
-   "summary": "Marcus Landfair, a former gang member in Holmes County, is on a mission to save youth through prayer, barbering and operating a food pantry and learning center.",
-   "url": "https://mississippitoday.org/2026/12/17/gunfire-and-gangbanging-in-youth-led-holmes-county-man-to-prison-now-he-leads-youth-to-better-lives/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Teen couple says they were denied entry to high school dance because of attire",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T16:42:08+00:00",
-   "summary": "An Ohio student says he was denied entry to Portsmouth West High School\u2019s Mistletoe Dance because his jeans and flannel shirt were not formal enough.",
-   "url": "https://www.wlox.com/2026/12/17/teen-couple-says-they-were-denied-entry-high-school-dance-because-attire/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T16:32:23+00:00",
-   "summary": "A preliminary hearing on her case was held on Dec. 15.",
-   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Case of Mississippi mother charged in death of infant bound over to grand jury",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T16:27:54+00:00",
-   "summary": "GAUTIER, Miss. (WJTV) - A preliminary hearing for the woman, who was arrested and charged in connection to the death of her seven-month-old infant, revealed new information about the case. The Sun Herald reported the infant was located in a car seat inside a bedroom of Ladasia Ki",
-   "url": "https://www.wjtv.com/news/state/case-of-mississippi-mother-charged-in-death-of-infant-bound-over-to-grand-jury/",
    "breaking": false,
    "marked": false
   }
