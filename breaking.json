@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T10:46:18.026544+00:00",
+ "updated": "2026-12-17T11:16:16.738024+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Thursday\u2019s Forecast",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T10:58:22+00:00",
+   "summary": "Thursday\u2019s Forecast",
+   "url": "https://www.wlox.com/2026/12/17/thursdays-forecast/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Mississippi makes it hard to vote. Changing that is hard, too.",
    "source": "Mississippi Today",
@@ -60,12 +70,12 @@
    "marked": false
   },
   {
-   "title": "Wall Street rallies to its best day in weeks as AI chip stocks lead the way",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T05:00:12+00:00",
-   "summary": "By STAN CHOE NEW YORK (AP) \u2014 The U.S. stock market rallied Wednesday to its biggest gain since the day after Thanksgiving, led by chip companies and others tied to the artificial intelligence industry. The S&P 500 climbed 1.2% after flipping between modest losses and gains early ",
-   "url": "https://www.wxxv25.com/wall-street-rallies-to-its-best-day-in-weeks-as-ai-chip-stocks-lead-the-way/",
+   "title": "Howard Lutnick to testify at Senate hearing on Nvidia chip scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T11:00:03+00:00",
+   "summary": "As lawmakers probe Nvidia, both Democrats and Republicans on the Senate Banking Committee are expected to grill Commerce Secretary Howard Lutnick.",
+   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
    "breaking": false,
    "marked": false
   },
