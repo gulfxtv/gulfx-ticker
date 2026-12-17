@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T03:47:35.602935+00:00",
+ "updated": "2026-12-17T04:16:51.608730+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,25 +20,35 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 3 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Retail sales flatten in November from October but lower gas prices masked strong spending elsewhere",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T04:00:54+00:00",
+   "summary": "By ANNE D\u2019INNOCENZIO NEW YORK (AP) \u2014 Americans eased back on spending in November from October as the holiday shopping season kicked off, but the slowdown was mostly due to shoppers spending less at the pump as gas prices eased. Outside of the gas station, shoppers stepped up the",
+   "url": "https://www.wxxv25.com/retail-sales-flatten-in-november-from-october-but-lower-gas-prices-masked-strong-spending-elsewhere/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Crews rescue driver after car falls 45 feet off bridge",
    "source": "WLOX",
@@ -300,32 +310,12 @@
    "marked": false
   },
   {
-   "title": "Hinds County, library boards meet to discuss future of system",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-16T22:10:08+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - After years of financial struggles and uncertainty, the Hinds County Board of Supervisors met with the Jackson Hinds Library System (JHLS) Board of Trustees on December 16, 2026, to discuss a path forward. Both boards have received public backlash about fa",
-   "url": "https://www.wjtv.com/news/local-news/hinds-county-library-boards-meet-to-discuss-future-of-system/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Locals Only: Little Haiti Caribbean",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-16T22:01:00+00:00",
-   "summary": "Welcome to Locals Only, a series that highlights food off-the-beaten path in the capital city \u2013 diners, eateries, food trucks and counter service alike.",
-   "url": "https://mississippitoday.org/2026/12/16/locals-only-little-haiti-caribbean/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Gulfport woman wins free HVAC system in 12th Annual Heat for the Holidays Giveaway",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T22:00:01+00:00",
-   "summary": "GULFPORT, Miss. (WXXV)- The 12th annual Heat for the Holidays has revealed its winner. Gulfport resident Sharon Loving is getting a brand-new HVAC system just in time for Christmas. Geiger Heating and Air teamed up with Day and Night Heating and Cooling Products to make the givea",
-   "url": "https://www.wxxv25.com/gulfport-woman-wins-free-hvac-system-in-12th-annual-heat-for-the-holidays-giveaway/",
+   "title": "House passes aviation safety bill nearly 2 years after midair crash",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T03:47:00+00:00",
+   "summary": "The ROTOR Act aims to address systemic aviation safety issues that were spotlighted as a result of the 2025 midair collision between an Army helicopter and American Airlines jet.",
+   "url": "https://www.cbsnews.com/news/house-aviation-safety-bill-rotor-act-dca-crash/",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +426,16 @@
    "published": "2026-12-17T00:34:38+00:00",
    "summary": "The driver of an SUV in North Carolina has been accused of assault with a deadly weapon after he was caught on camera repeatedly ramming another vehicle on the highway. Skyler Henry reports.",
    "url": "https://www.cbsnews.com/video/north-carolina-road-rage-incident-caught-on-camera/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "State Department officials sounded alarm about chip smuggling to China, cable reveals",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:32:38+00:00",
+   "summary": "Officials from the State Department in Taiwan sounded the alarm six months ago over \"industrial-scale\" smuggling of AI chips to China, a cable reviewed by CBS News reveals. Josh Boswell has more.",
+   "url": "https://www.cbsnews.com/video/state-department-officials-sounded-alarm-about-chip-smuggling-to-china-cable-reveals/",
    "breaking": false,
    "marked": false
   }
