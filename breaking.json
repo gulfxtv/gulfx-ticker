@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T05:17:29.774667+00:00",
+ "updated": "2026-12-17T05:46:56.724930+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -25,17 +25,17 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 23 in 6h window"
   }
  },
  "items": [
@@ -230,62 +230,22 @@
    "marked": false
   },
   {
-   "title": "Man charged in Correspondents\u2019 Dinner case pleads not guilty",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T23:42:48+00:00",
-   "summary": "Cole Thomas Allen pleaded not guilty Wednesday in federal court to all charges against him, including attempting to assassinate the president. Allen could face life in prison if convicted.",
-   "url": "https://www.wlox.com/2026/12/16/man-charged-correspondents-dinner-case-pleads-not-guilty/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Shorts, sweater, and rainboots may be needed Christmas week",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T23:40:00+00:00",
-   "summary": "The week of Christmas may bring a little something for everyone wishing for warmer, colder and wet weather.",
-   "url": "https://www.wlox.com/2026/12/16/shorts-sweater-rainboots-may-be-needed-christmas-week/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Two heart attack survivors reunite with McComb medical team",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-16T23:37:28+00:00",
-   "summary": "MCCOMB, Miss. (WJTV) - Two heart attack survivors shared their experiences to highlight the importance of advanced cardiac care at Southwest Mississippi Regional Medical Center in McComb. Charles Downs and John Henriquez recently reunited with the medical team that helped save th",
-   "url": "https://www.wjtv.com/living-local/focused-on-health/two-heart-attack-survivors-reunite-with-mccomb-medical-team/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman, 71, severely burned by older son who is believed to have died in \u2018chaotic\u2019 scene",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T23:26:19+00:00",
-   "summary": "Louisiana authorities say a woman has been hospitalized after being seriously burned by her older son in a domestic situation.",
-   "url": "https://www.wlox.com/2026/12/16/woman-71-severely-burned-by-older-son-who-is-believed-have-died-chaotic-scene/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Second Liners Mardi Gras Club hosts Christmas party for Boys and Girls Club East Biloxi Unit",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T23:21:18+00:00",
-   "summary": "About 50 kids are receiving toys and eating pizza at the party.",
-   "url": "https://www.wlox.com/2026/12/16/second-liners-mardi-gras-club-hosts-christmas-party-boys-girls-club-east-biloxi-unit/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Trump vetoes Epstein files bill minutes before midnight deadline",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T04:49:41+00:00",
+   "published": "2026-12-17T05:41:25+00:00",
    "summary": "Minutes before a midnight deadline, President Trump vetoed legislation that would compel the release of the remaining Justice Department files related to the late sex offender Jeffrey Epstein.",
    "url": "https://www.cbsnews.com/news/trump-vetoes-epstein-bill-ahead-of-midnight-deadline/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Trump vetoes second Epstein transparency bill",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T05:26:09+00:00",
+   "summary": "The veto is only the president's third in his second term. It signals his disapproval on a bipartisan issue where his party has once again gone against his wishes.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6070704/donald-trump-veto-jeffrey-epstein",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +396,46 @@
    "published": "2026-12-17T00:32:09+00:00",
    "summary": "The cable, which says there is evidence that at least $1.2 billion of chips and hardware had been diverted to China, comes as Commerce Secretary Howard Lutnick prepares to testify before the Senate Thursday.",
    "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "U.S. planning to send troops to Guantanamo Bay for training",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:29:20+00:00",
+   "summary": "The Pentagon is planning to move potentially hundreds of troops to the U.S. naval base at Guantanamo Bay over the next few weeks to conduct training exercises, two U.S. officials said.",
+   "url": "https://www.cbsnews.com/news/u-s-troops-guantanamo-bay-training-cuba/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Details on the Pentagon's plans to send troops to Guantanamo Bay",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:27:23+00:00",
+   "summary": "President Trump has repeatedly suggested possible U.S. military action against Cuba, saying something could happen there soon. Now, sources say the Pentagon is planning to move hundreds of American troops to Guantanamo Bay. Charlie D'Agata has more.",
+   "url": "https://www.cbsnews.com/video/details-pentagons-plans-send-troops-guantanamo-bay/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Google agrees to pay $1 billion, allow schools to turn off AI search features in FTC settlement",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:27:00+00:00",
+   "summary": "Google has agreed to pay $1 billion and let K-12 schools turn off AI in its search tool as part of a settlement with the Federal Trade Commission. CBS News' Megan Cerullo has more.",
+   "url": "https://www.cbsnews.com/video/google-agrees-to-pay-1-billion-allow-schools-to-turn-off-ai-search-features-in-ftc-settlement/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "5 flights declare emergencies due to severe turbulence",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:23:54+00:00",
+   "summary": "High winds and dangerous turbulence delayed hundreds of takeoffs on Tuesday, with at least five aircraft declaring mid-flight emergencies due to the rough air. Kris Van Cleave has more.",
+   "url": "https://www.cbsnews.com/video/5-flights-declare-emergencies-due-severe-turbulence/",
    "breaking": false,
    "marked": false
   }
