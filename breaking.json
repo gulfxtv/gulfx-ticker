@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T04:16:51.608730+00:00",
+ "updated": "2026-12-17T04:47:16.975367+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,26 @@
   }
  },
  "items": [
+  {
+   "title": "Miskelly\u2019s breaks ground on D\u2019Iberville furniture showroom",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T04:17:30+00:00",
+   "summary": "As the city of D\u2019Iberville seeks to foster new development, a new commercial project is beginning. Developers held a groundbreaking ceremony for a family-owned business expanding into South Mississippi.",
+   "url": "https://www.wlox.com/2026/12/17/miskellys-breaks-ground-diberville-furniture-showroom/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Budweiser Clydesdales parade through downtown Ocean Springs",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T04:14:53+00:00",
+   "summary": "The Budweiser Clydesdales paraded through downtown Ocean Springs, drawing people hoping to see the horses in person.",
+   "url": "https://www.wlox.com/2026/12/17/budweiser-clydesdales-parade-through-downtown-ocean-springs/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Retail sales flatten in November from October but lower gas prices masked strong spending elsewhere",
    "source": "WXXV",
@@ -280,36 +300,6 @@
    "marked": false
   },
   {
-   "title": "Senate Democratic leader encourages his twin brother to run for governor",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-16T22:36:54+00:00",
-   "summary": "Derrick Simmons, the Democratic leader of the Mississippi Senate, is encouraging his twin brother, Greenville Mayor Errick Simmons, to consider running for governor next year by forming an exploratory committee for a potential statewide run.",
-   "url": "https://mississippitoday.org/2026/12/16/senate-democratic-leader-encourages-his-twin-brother-to-run-for-governor/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Canned fruit sold at Walmart recalled over potential lead contamination",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T22:36:01+00:00",
-   "summary": "Select canned fruit sold at Walmart and Food Lion is being recalled over potential contamination with heavy metals, including lead.",
-   "url": "https://www.wlox.com/2026/12/16/canned-fruit-sold-walmart-recalled-over-potential-lead-contamination/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Picayune mother-son duo arrested after traffic stop unveils meth, fentanyl",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T22:28:21+00:00",
-   "summary": "On Wednesday, the Pearl River County Sheriff\u2019s Department (PRCSD) announced the arrests of 38-year-old Michael Hathorne and 74-year-old Dorothy Hathorne following a months-long investigation involving the Mississippi Bureau of Narcotics.",
-   "url": "https://www.wlox.com/2026/12/16/picayune-mother-son-duo-arrested-after-traffic-stop-unveils-meth-fentanyl/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "House passes aviation safety bill nearly 2 years after midair crash",
    "source": "CBS News",
    "scope": "national",
@@ -436,6 +426,16 @@
    "published": "2026-12-17T00:32:38+00:00",
    "summary": "Officials from the State Department in Taiwan sounded the alarm six months ago over \"industrial-scale\" smuggling of AI chips to China, a cable reviewed by CBS News reveals. Josh Boswell has more.",
    "url": "https://www.cbsnews.com/video/state-department-officials-sounded-alarm-about-chip-smuggling-to-china-cable-reveals/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Inside largest Ukraine-Russia prisoner swap since war began",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:32:31+00:00",
+   "summary": "Inside Ukraine, fathers, sons and brothers returned to their families in what is the largest prisoner-of-war exchange in the nearly five-year Russian invasion. Aidan Stretch is there.",
+   "url": "https://www.cbsnews.com/video/inside-largest-ukraine-russia-prisoner-swap-since-war-began/",
    "breaking": false,
    "marked": false
   }
