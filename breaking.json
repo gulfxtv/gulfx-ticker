@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T23:17:02.719728+00:00",
+ "updated": "2026-12-17T23:47:53.158730+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,12 +20,12 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "\u2018My heart breaks for them\u2019: Missing 5-year-old found dead in backyard pool",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:40:05+00:00",
+   "summary": "A 5-year-old child was found dead in a backyard pool Thursday after being reported missing, authorities said.",
+   "url": "https://www.wlox.com/2026/12/17/my-heart-breaks-them-missing-5-year-old-found-dead-backyard-pool/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Police investigating Moss Point shooting that killed one, chief says",
    "source": "WLOX",
@@ -60,16 +70,6 @@
    "marked": false
   },
   {
-   "title": "Two wanted for fatal shooting in Florence area",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T22:11:54+00:00",
-   "summary": "RANKIN COUNTY, Miss. (WJTV) - The Rankin County Sheriff's Office said they're working with law enforcement agencies in Central Mississippi in an active search for a murder suspect and a suspected accomplice following a fatal shooting in the Florence area. Rankin County Sheriff Br",
-   "url": "https://www.wjtv.com/news/local-news/two-wanted-for-fatal-shooting-in-florence-area/",
-   "breaking": true,
-   "marked": false
-  },
-  {
    "title": "Man accused of punching surgeon in the face during consultation, breaking his orbital bone",
    "source": "WLOX",
    "scope": "local",
@@ -80,13 +80,73 @@
    "marked": true
   },
   {
-   "title": "AI solved an Epstein files mystery, and maybe killed a privacy tool",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T22:11:00+00:00",
-   "summary": "The latest ChatGPT model was able to transform some 109 pages of shredded Epstein files into 182 reconstructed panels.",
-   "url": "https://www.cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files/",
-   "breaking": true,
+   "title": "Severe weather possible ahead of Christmas cold snap",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:40:00+00:00",
+   "summary": "The week of Christmas may bring a little something for everyone wishing for warmer, colder and wet weather.",
+   "url": "https://www.wlox.com/2026/12/16/shorts-sweater-rainboots-may-be-needed-christmas-week/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Police officer dubbed a \u2018Hot Cop\u2019 resigns amid internal affairs investigation",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:33:19+00:00",
+   "summary": "A Gainesville Police Department officer dubbed a \u201cHot Cop\u201d has resigned amid an internal affairs investigation.",
+   "url": "https://www.wlox.com/2026/12/17/police-officer-dubbed-hot-cop-resigns-amid-internal-affairs-investigation/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Beau Rivage, MGM Resorts Foundation give $100,000 to 4 South Mississippi nonprofits",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:28:40+00:00",
+   "summary": "Grants come from employee payroll deductions and customer donations, resort official says.",
+   "url": "https://www.wlox.com/2026/12/17/beau-rivage-mgm-resorts-foundation-give-100000-4-south-mississippi-nonprofits/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Grand Chateau owner is jailed for blighted property in Jackson",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-17T23:25:19+00:00",
+   "summary": "Ramesh Ramchandran arrived at the Hinds County Detention Center on Wednesday to serve a 630-day sentence after failing to comply with a judge\u2019s order to demolish or renovate the west Jackson property after incurring several building code violations.",
+   "url": "https://mississippitoday.org/2026/12/17/grand-chateau-owner-jailed/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Waveland Pharmacy sells out of Dong Phuong king cakes on day one in 35 minutes",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:21:02+00:00",
+   "summary": "Waveland Pharmacy began selling Dong Phuong king cakes for the Christmas season Thursday, and all of the cakes were sold out within 35 minutes.",
+   "url": "https://www.wlox.com/2026/12/17/waveland-pharmacy-sells-out-dong-phuong-king-cakes-day-one-35-minutes/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jackson County Adult Detention Center collects Hope Bags from 23 churches and organizations",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:20:57+00:00",
+   "summary": "The Jackson County Adult Detention Center collected gift bags donated by 23 churches and organizations Thursday for its annual Hope Bag event.",
+   "url": "https://www.wlox.com/2026/12/17/jackson-county-adult-detention-center-collects-hope-bags-23-churches-organizations/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "WLOX, Red Cross kick off coast-wide holiday blood drive",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:20:30+00:00",
+   "summary": "The WLOX Holiday Blood drive kicked off Friday in Bay St. Louis.",
+   "url": "https://www.wlox.com/2026/12/17/wlox-red-cross-kick-off-coast-wide-holiday-blood-drive/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -136,6 +196,16 @@
    "published": "2026-12-17T22:16:15+00:00",
    "summary": "A Kentucky state trooper was arrested Tuesday on federal charges.",
    "url": "https://www.wlox.com/2026/12/17/state-trooper-arrested-accused-trying-purchase-child-sex-abuse-material-dark-web/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Two wanted for fatal shooting in Florence area",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T22:11:54+00:00",
+   "summary": "RANKIN COUNTY, Miss. (WJTV) - The Rankin County Sheriff's Office said they're working with law enforcement agencies in Central Mississippi in an active search for a murder suspect and a suspected accomplice following a fatal shooting in the Florence area. Rankin County Sheriff Br",
+   "url": "https://www.wjtv.com/news/local-news/two-wanted-for-fatal-shooting-in-florence-area/",
    "breaking": false,
    "marked": false
   },
@@ -320,42 +390,12 @@
    "marked": false
   },
   {
-   "title": "Before Yelp, there was Duncan Hines. See how he judged diners.",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T19:25:55+00:00",
-   "summary": "Duncan Hines was a real man from Bowling Green, Kentucky. Before cake mix, he rated restaurants across America. See how it started.",
-   "url": "https://www.wlox.com/2026/12/17/before-yelp-there-was-duncan-hines-see-how-he-judged-diners/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Integrity in Action: Mississippi Heroes",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T19:22:12+00:00",
-   "summary": "Integrity Roofing is dedicated to serving the MS Gulf Coast. \u201cIntegrity in Action\u201d highlights local causes each month to show the community good news. This month\u2019s cause is Mississippi Heroes.",
-   "url": "https://www.wlox.com/sponsored/integrity-roofing/integrity-action-mississippi-heroes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Tearful farewells echo through Senate as Republicans brace for life in the minority",
    "source": "WXXV",
    "scope": "local",
    "published": "2026-12-17T19:00:21+00:00",
    "summary": "By STEVEN SLOAN and MARY CLARE JALONICK WASHINGTON (AP) \u2014 Sen. Darline Graham\u2019s composure began to break as she glanced at the nearby photo of her brother, the late Sen. Lindsey Graham, and thanked the people of South Carolina for allowing them to serve in office for 23 years. \u201cI",
    "url": "https://www.wxxv25.com/tearful-farewells-echo-through-senate-as-republicans-brace-for-life-in-the-minority/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\u2018Beverly Hills, 90210\u2019 actor dies of pneumonia, reports say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T18:49:43+00:00",
-   "summary": "Michael Durrell, an actor known for his roles on \u201cBeverly Hills, 90210\u201d and \u201cMatlock,\u201d has died. He was 87.",
-   "url": "https://www.wlox.com/2026/12/17/beverly-hills-90210-actor-dies-pneumonia-reports-say/",
    "breaking": false,
    "marked": false
   },
@@ -390,52 +430,12 @@
    "marked": false
   },
   {
-   "title": "Former high school band director sentenced for multiple sex crimes",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T17:56:30+00:00",
-   "summary": "A former Ohio high school band director pleaded guilty to multiple sex charges, according to authorities.",
-   "url": "https://www.wlox.com/2026/12/17/former-high-school-band-director-sentenced-multiple-sex-crimes/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Hikers report possible Bigfoot sighting in Pachaug State Forest",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T17:55:23+00:00",
-   "summary": "Three women hiking in the Pachaug State Forest said they spotted a dark, upright figure through the trees, prompting speculation that Bigfoot may be roaming the forest.",
-   "url": "https://www.wlox.com/2026/12/17/hikers-report-possible-bigfoot-sighting-pachaug-state-forest/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi reports 57-percent drop in teacher vacancies",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T17:43:10+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The Mississippi Department of Education (MDE) announced a 57% one-year decline of teacher vacancies in the state while presenting results of the 2026-27 Educator Shortage Survey and the 2025-26 Teacher Recruitment and Retention Survey to the State Board of",
-   "url": "https://www.wjtv.com/news/education/mississippi-reports-57-percent-drop-in-teacher-vacancies/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Former DeSoto County teacher convicted of fondling",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T17:27:36+00:00",
-   "summary": "MEMPHIS, Tenn. \u2014 A former DeSoto County special education teacher accused of improper relations with a student was found guilty of fondling Wednesday, the DeSoto County District Attorney's Office confirmed. Natalia Wright, who previously taught at Lewisburg High School in DeSoto ",
-   "url": "https://www.wjtv.com/news/state/former-desoto-county-teacher-convicted-of-fondling/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Milder today, then a Christmas cooldown? What Coastal Mississippi should know",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T17:26:36+00:00",
-   "summary": "Thursday\u2019s Forecast",
-   "url": "https://www.wlox.com/2026/12/17/milder-today-then-christmas-cooldown-what-coastal-mississippi-should-know/",
+   "title": "National Defense Authorization Act fails in the House",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T23:39:10+00:00",
+   "summary": "The House has rejected the $1.15 trillion National Defense Authorization Act. Lt. Gen. Keith Kellogg (Ret.) joins \"The Takeout\" to discuss.",
+   "url": "https://www.cbsnews.com/video/national-defense-authorization-act-fails-in-the-house/",
    "breaking": false,
    "marked": false
   }
