@@ -4,8 +4,8 @@
  "sources": {
   "Gulfport": {
    "status": "ok",
-   "note": "411 documents listed, 4 active in window",
-   "alerts": 4
+   "note": "412 documents listed, 5 active in window",
+   "alerts": 5
   },
   "Biloxi": {
    "status": "ok",
@@ -13,8 +13,8 @@
    "alerts": 0
   },
   "Pascagoula": {
-   "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "status": "ok",
+   "note": "Alert Center fetched, 0 on-topic alerts in 45-day window",
    "alerts": 0
   },
   "Ocean Springs": {
@@ -24,7 +24,7 @@
   },
   "Bay St. Louis": {
    "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "note": "Alert Center page did not render (bot wall / challenge page)",
    "alerts": 0
   },
   "Long Beach": {
@@ -38,8 +38,8 @@
    "alerts": 0
   },
   "Gautier": {
-   "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "status": "ok",
+   "note": "Alert Center fetched: no active alerts",
    "alerts": 0
   },
   "Wiggins": {
@@ -64,6 +64,13 @@
   }
  },
  "alerts": [
+  {
+   "title": "Emergency Road Closure - Bayou Circle 12/17/2026",
+   "city": "Gulfport",
+   "date": "2026-12-17",
+   "summary": "Emergency Road Closure - Bayou Circle 12/17/2026",
+   "url": "https://www.gulfport-ms.gov/Emergency%20Road%20Closure%20-%20Bayou%20Circle%2012.17.2026.pdf?t=202612171600210"
+  },
   {
    "title": "Scheduled Road Closure - East Railroad Street 12/16/2026",
    "city": "Gulfport",
