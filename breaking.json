@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T09:17:40.018524+00:00",
+ "updated": "2026-12-17T09:46:28.563437+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 3 in 6h window"
   }
  },
  "items": [
@@ -90,12 +90,12 @@
    "marked": false
   },
   {
-   "title": "Crews rescue driver after car falls 45 feet off bridge",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T03:28:36+00:00",
-   "summary": "A driver was hospitalized after a car went off a bridge and landed in a railroad yard below, officials said.",
-   "url": "https://www.wlox.com/2026/12/17/crews-rescue-driver-after-car-falls-45-feet-off-bridge/",
+   "title": "Morning news brief",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T09:19:04+00:00",
+   "summary": "U.S. Commerce Secretary Howard Lutnick to testify before Senate, Trump vetoes bill designed to release more Epstein files, SCOTUS to hear appeal on E. Jean Carroll's case.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6075971/morning-news-brief",
    "breaking": false,
    "marked": false
   },
@@ -120,7 +120,7 @@
    "marked": false
   },
   {
-   "title": "Trump vetoes second Epstein transparency bill",
+   "title": "Trump vetoes Epstein transparency bill, as lawmakers look to override",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-17T05:26:09+00:00",
@@ -136,16 +136,6 @@
    "published": "2026-12-17T03:47:00+00:00",
    "summary": "The ROTOR Act aims to address systemic aviation safety issues that were spotlighted as a result of the 2025 midair collision between an Army helicopter and American Airlines jet.",
    "url": "https://www.cbsnews.com/news/house-aviation-safety-bill-rotor-act-dca-crash/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "House renews controversial spy authority for 6 months",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T03:38:54+00:00",
-   "summary": "The authority, known as FISA Section 702, lapsed this summer. National security officials are urging its immediate renewal to allow time for a judicial review before a March deadline.",
-   "url": "https://www.cbsnews.com/news/house-fisa-section-702-reauthorization-vote-surveillance-warrant-senate/",
    "breaking": false,
    "marked": false
   }
