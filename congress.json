@@ -1,6 +1,6 @@
 {
  "source": "Official floor proceedings only (public domain): Office of the Clerk, U.S. House (live.house.gov) + U.S. Senate (senate.gov)",
- "fetched_at": "2026-12-16T22:54:21.060180-06:00",
+ "fetched_at": "2026-12-16T23:04:14.693270-06:00",
  "house": {
   "live": false,
   "in_session": false,
@@ -15,16 +15,14 @@
   "source": "https://live.house.gov/data/floor.json"
  },
  "senate": {
-  "live": true,
-  "in_session": true,
-  "stream": "https://www-senate-gov-media-srs.akamaized.net/hls/live/2096634/stv/stv121626/master.m3u8",
-  "streams": [
-   "https://www-senate-gov-media-srs.akamaized.net/hls/live/2096634/stv/stv121626/master.m3u8"
-  ],
+  "live": false,
+  "in_session": false,
+  "stream": null,
+  "streams": [],
   "label": "U.S. Senate",
   "name": "Senate floor proceedings",
   "next_session": null,
-  "detail": "In session \u2014 convened Wed, Dec 16 at 10:00 AM ET",
+  "detail": null,
   "latest_action": null,
   "credit": "Official feed: senate.gov \u2014 public domain",
   "source": "https://www.senate.gov/legislative/schedule/floor_schedule.json"
