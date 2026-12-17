@@ -1,6 +1,6 @@
 {
  "source": "FlightAware (managed connector CLI: airport-flights KGPT all) \u2014 gate times, America/Chicago",
- "generated": "2026-12-17T14:18:43-06:00",
+ "generated": "2026-12-17T14:47:25-06:00",
  "date": "2026-12-17",
  "airport": "Gulfport-Biloxi International (GPT)",
  "flights": [
@@ -91,7 +91,7 @@
    "est_raw": null,
    "act": null,
    "act_raw": null,
-   "status": "Landed",
+   "status": "Arrived",
    "cancelled": false
   },
   {
@@ -102,11 +102,11 @@
    "code": "IAH",
    "sched": "4:05 PM",
    "sched_raw": "2026-12-17T16:05-06:00",
-   "est": "3:56 PM",
-   "est_raw": "2026-12-17T15:56-06:00",
+   "est": "3:58 PM",
+   "est_raw": "2026-12-17T15:58-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Scheduled",
+   "status": "Taxiing",
    "cancelled": false
   },
   {
@@ -117,11 +117,11 @@
    "code": "CLT",
    "sched": "4:41 PM",
    "sched_raw": "2026-12-17T16:41-06:00",
-   "est": "4:39 PM",
-   "est_raw": "2026-12-17T16:39-06:00",
+   "est": "4:26 PM",
+   "est_raw": "2026-12-17T16:26-06:00",
    "act": null,
    "act_raw": null,
-   "status": "Scheduled",
+   "status": "Taxiing",
    "cancelled": false
   },
   {
@@ -331,6 +331,21 @@
    "est_raw": "2026-12-17T09:59-06:00",
    "act": "9:56 AM",
    "act_raw": "2026-12-17T09:56-06:00",
+   "status": "Departed",
+   "cancelled": false
+  },
+  {
+   "dir": "DEP",
+   "flight": "AA 5328",
+   "airline": "American",
+   "city": "Dallas-Fort Worth",
+   "code": "DFW",
+   "sched": "11:52 AM",
+   "sched_raw": "2026-12-17T11:52-06:00",
+   "est": "2:11 PM",
+   "est_raw": "2026-12-17T14:11-06:00",
+   "act": "2:13 PM",
+   "act_raw": "2026-12-17T14:13-06:00",
    "status": "Departed",
    "cancelled": false
   },
