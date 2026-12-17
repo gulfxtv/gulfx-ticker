@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T04:47:16.975367+00:00",
+ "updated": "2026-12-17T05:17:29.774667+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 10 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 0 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "Wall Street rallies to its best day in weeks as AI chip stocks lead the way",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T05:00:12+00:00",
+   "summary": "By STAN CHOE NEW YORK (AP) \u2014 The U.S. stock market rallied Wednesday to its biggest gain since the day after Thanksgiving, led by chip companies and others tied to the artificial intelligence industry. The S&P 500 climbed 1.2% after flipping between modest losses and gains early ",
+   "url": "https://www.wxxv25.com/wall-street-rallies-to-its-best-day-in-weeks-as-ai-chip-stocks-lead-the-way/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Miskelly\u2019s breaks ground on D\u2019Iberville furniture showroom",
    "source": "WLOX",
@@ -270,32 +280,12 @@
    "marked": false
   },
   {
-   "title": "Bay-Waveland School District celebrates top state spot with candy buffets",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-16T23:12:49+00:00",
-   "summary": "The Bay-Waveland School District celebrated its first-ever top spot in the state for accountability scores Wednesday with a 120-foot candy buffet for students.",
-   "url": "https://www.wlox.com/2026/12/16/bay-waveland-school-district-celebrates-top-state-spot-with-candy-buffets/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "FBI says it\u2019s investigating officer who shocked a 70-year-old woman with a Taser",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T23:00:41+00:00",
-   "summary": "By JOHN HANNA The FBI says it is investigating the actions of a small-town police officer who pepper-sprayed a 70-year-old woman and shocked her with a Taser three times during a recent traffic stop in Oklahoma, a disclosure that came days after the town\u2019s entire four-person poli",
-   "url": "https://www.wxxv25.com/fbi-says-its-investigating-officer-who-shocked-a-70-year-old-woman-with-a-taser/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Officials cut the ribbon on Mississippi Coast Seafood Distributors in Picayune",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-16T23:00:11+00:00",
-   "summary": "PICAYUNE, Miss. (WXXV)- The Picayune Chamber of Commerce hosted a ribbon cutting for the Mississippi Coast Seafood Distributors on Tuesday. The business is expected to bring more than 100 jobs and almost $1.5 million a year for their economy. Multiple officials came out to the ce",
-   "url": "https://www.wxxv25.com/officials-cut-the-ribbon-on-mississippi-coast-seafood-distributors-in-picayune/",
+   "title": "Trump vetoes Epstein files bill minutes before midnight deadline",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T04:49:41+00:00",
+   "summary": "Minutes before a midnight deadline, President Trump vetoed legislation that would compel the release of the remaining Justice Department files related to the late sex offender Jeffrey Epstein.",
+   "url": "https://www.cbsnews.com/news/trump-vetoes-epstein-bill-ahead-of-midnight-deadline/",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +426,16 @@
    "published": "2026-12-17T00:32:31+00:00",
    "summary": "Inside Ukraine, fathers, sons and brothers returned to their families in what is the largest prisoner-of-war exchange in the nearly five-year Russian invasion. Aidan Stretch is there.",
    "url": "https://www.cbsnews.com/video/inside-largest-ukraine-russia-prisoner-swap-since-war-began/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "State Dept. cable warned of \"systemic\" diversion of Nvidia chips",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T00:32:09+00:00",
+   "summary": "The cable, which says there is evidence that at least $1.2 billion of chips and hardware had been diverted to China, comes as Commerce Secretary Howard Lutnick prepares to testify before the Senate Thursday.",
+   "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
    "breaking": false,
    "marked": false
   }
