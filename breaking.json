@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T14:48:27.573061+00:00",
+ "updated": "2026-12-17T15:17:08.213369+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 3 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 18 in 6h window"
+   "note": "30 items in feed, 23 in 6h window"
   }
  },
  "items": [
@@ -48,6 +48,16 @@
    "url": "https://www.npr.org/2026/12/17/nx-s1-6062490/federal-prison-staff-shortage-crisis-bop-director",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "One in two Mississippians are cutting back on food to afford healthcare, survey shows",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-17T15:00:00+00:00",
+   "summary": "Nearly half of Mississippi respondents said they skipped needed treatment in the past three months because of costs, according to the survey produced by the West Health-Gallup Center on Healthcare in America.",
+   "url": "https://mississippitoday.org/2026/12/17/one-in-two-mississippians-are-cutting-back-on-food-to-afford-healthcare-survey-shows/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Milder today, then a Christmas cooldown? What Coastal Mississippi should know",
@@ -90,22 +100,62 @@
    "marked": false
   },
   {
-   "title": "Tearful rescue: Man says he was lost in Arizona wilderness since Thanksgiving",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T09:04:27+00:00",
-   "summary": "Yavapai County deputies said a 911 text from off-roaders led a helicopter crew to the man west of Black Canyon City.",
-   "url": "https://www.wlox.com/2026/12/17/tearful-rescue-man-says-he-was-lost-arizona-wilderness-since-thanksgiving/",
+   "title": "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T15:12:36+00:00",
+   "summary": "Both Democrats and Republicans on the Senate Banking Committee are expected to grill Commerce Secretary Howard Lutnick.",
+   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
+   "title": "How to prevent a Christmas tree fire in your home",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T14:47:18+00:00",
-   "summary": "Both Democrats and Republicans on the Senate Banking Committee are expected to grill Commerce Secretary Howard Lutnick.",
-   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
+   "published": "2026-12-17T15:07:29+00:00",
+   "summary": "A Christmas tree can add some holiday joy to a home, but in rare instances, it can also catch fire. Kris Van Cleave shares fire safety tips.",
+   "url": "https://www.cbsnews.com/video/how-to-prevent-a-christmas-tree-fire-in-your-home/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Inside Olivia Rodrigo's songwriting process",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T15:01:28+00:00",
+   "summary": "Olivia Rodrigo shared her songwriting process with Jon Wertheim, revealing she has so much unreleased music. Watch more of the interview Sunday on 60 Minutes.",
+   "url": "https://www.cbsnews.com/video/inside-olivia-rodrigos-songwriting-process/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Google allows parents, schools to opt out of AI for kids",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T14:58:23+00:00",
+   "summary": "Google is allowing educators and parents to turn off its AI features for children. Meg Oliver has more on this.",
+   "url": "https://www.cbsnews.com/video/google-allows-parents-schools-to-opt-out-of-ai-for-kids/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Report lays out final minutes before plane's fatal nosedive",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T14:53:57+00:00",
+   "summary": "The National Transportation Safety Board released a preliminary report on the deadly Learjet plane crash in Florida.",
+   "url": "https://www.cbsnews.com/video/report-lays-out-final-minutes-before-planes-fatal-nosedive/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Watch: Lutnick rejects notion he's \"soft on national security\" in opening statement at hearing",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T14:44:39+00:00",
+   "summary": "Commerce Secretary Howard Lutnick rejected the notion that he's \"soft on national security\" in his opening statement to lawmakers at a Senate hearing. Watch his full remarks.",
+   "url": "https://www.cbsnews.com/video/watch-lutnick-rejects-notion-hes-soft-on-national-security-in-opening-statement-at-hearing/",
    "breaking": false,
    "marked": false
   },
