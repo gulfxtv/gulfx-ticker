@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T12:47:12.511302+00:00",
+ "updated": "2026-12-17T13:16:31.041727+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,17 +35,27 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 5 in 6h window"
+   "note": "30 items in feed, 7 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Warmer Thursday ahead for Coastal Mississippi, but a Christmas cooldown is on the horizon",
+   "title": "Mississippi man sentenced for $2 million tax evasion",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T13:05:31+00:00",
+   "summary": "OCEAN SPRINGS, Miss. (WJTV) - A Mississippi man was sentenced to 24 months in federal prison for evading the payment of more than $2 million in federal income taxes. According to court documents, Eric Brian Rosenberg, of Ocean Springs, learned in 2016 that an IRS revenue office w",
+   "url": "https://www.wjtv.com/news/state/mississippi-man-sentenced-for-2-million-tax-evasion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Milder today, then a Christmas cooldown? What Coastal Mississippi should know",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-17T12:13:58+00:00",
+   "published": "2026-12-17T12:47:31+00:00",
    "summary": "Thursday\u2019s Forecast",
-   "url": "https://www.wlox.com/2026/12/17/warmer-thursday-ahead-coastal-mississippi-christmas-cooldown-is-horizon/",
+   "url": "https://www.wlox.com/2026/12/17/milder-today-then-christmas-cooldown-what-coastal-mississippi-should-know/",
    "breaking": false,
    "marked": false
   },
@@ -66,6 +76,26 @@
    "published": "2026-12-17T09:04:27+00:00",
    "summary": "Yavapai County deputies said a 911 text from off-roaders led a helicopter crew to the man west of Black Canyon City.",
    "url": "https://www.wlox.com/2026/12/17/tearful-rescue-man-says-he-was-lost-arizona-wilderness-since-thanksgiving/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Key hearing set for man who was on brink of execution 3 times",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T13:10:36+00:00",
+   "summary": "Richard Glossip received nine separate execution dates and three \"last meals\" in Oklahoma before his murder conviction was thrown out in 2025.",
+   "url": "https://www.cbsnews.com/news/oklahoma-richard-glossip-brink-execution-3-times-hearing/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "U.K. leader Andy Burnham announces plan to abolish House of Lords",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T13:06:01+00:00",
+   "summary": "Prime Minister Andy Burnham says that from the next national election, his plan is to abolish the centuries-old House of Lords in the U.K. Parliament.",
+   "url": "https://www.cbsnews.com/news/uk-house-of-lords-andy-burnham-plan-to-abolish-parliamentary-chamber/",
    "breaking": false,
    "marked": false
   },
@@ -150,12 +180,12 @@
    "marked": false
   },
   {
-   "title": "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
+   "title": "Commerce Secretary Howard Lutnick will testify to Senate amid Nvidia scandal",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-17T10:00:00+00:00",
-   "summary": "Offshoring jobs to China led to mass layoffs in the 2000s and helped trigger a decade of political upheaval. How can the U.S. better prepare today's workforce for potential AI job shocks?",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6003539/china-shock-layoffs-lessons-for-ai",
+   "summary": "Lutnick will be questioned about how the Trump administration enforced export controls and what senior officials knew about chip smuggling to China, amid the ongoing scandal surrounding semiconductor giant Nvidia.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6071882/commerce-howard-lutnick-senate-hearing-nvidia",
    "breaking": false,
    "marked": false
   },
@@ -170,22 +200,22 @@
    "marked": false
   },
   {
+   "title": "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "Offshoring jobs to China led to mass layoffs in the 2000s and helped trigger a decade of political upheaval. How can the U.S. better prepare today's workforce for potential AI job shocks?",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6003539/china-shock-layoffs-lessons-for-ai",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Kids who migrate alone are entitled to protection. The U.S. deported 30,000 in 2026",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-17T10:00:00+00:00",
    "summary": "The system to protect children who enter the U.S. alone crumbled this summer. Since then, children have been deported at unprecedented rates, lawyers say.",
    "url": "https://www.npr.org/2026/12/17/nx-s1-6012813/kids-who-migrate-alone-are-entitled-to-protection-the-u-s-deported-30-000-in-2026",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Commerce Secretary Howard Lutnick will testify to Senate amid Nvidia scandal",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T10:00:00+00:00",
-   "summary": "Lutnick will be questioned about how the Trump administration enforced export controls and what senior officials knew about chip smuggling to China, amid the ongoing scandal surrounding semiconductor giant Nvidia.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6071882/commerce-howard-lutnick-senate-hearing-nvidia",
    "breaking": false,
    "marked": false
   },
