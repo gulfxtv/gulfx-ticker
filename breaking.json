@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T18:46:32.992441+00:00",
+ "updated": "2026-12-17T19:17:47.848893+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 8 in 6h window"
+   "note": "20 items in feed, 9 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,20 +25,40 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 4 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Tearful farewells echo through Senate as Republicans brace for life in the minority",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T19:00:21+00:00",
+   "summary": "By STEVEN SLOAN and MARY CLARE JALONICK WASHINGTON (AP) \u2014 Sen. Darline Graham\u2019s composure began to break as she glanced at the nearby photo of her brother, the late Sen. Lindsey Graham, and thanked the people of South Carolina for allowing them to serve in office for 23 years. \u201cI",
+   "url": "https://www.wxxv25.com/tearful-farewells-echo-through-senate-as-republicans-brace-for-life-in-the-minority/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\u2018Beverly Hills, 90210\u2019 actor dies of pneumonia, reports say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T18:49:43+00:00",
+   "summary": "Michael Durrell, an actor known for his roles on \u201cBeverly Hills, 90210\u201d and \u201cMatlock,\u201d has died. He was 87.",
+   "url": "https://www.wlox.com/2026/12/17/beverly-hills-90210-actor-dies-pneumonia-reports-say/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Nolan Wells petition calling for Congressional investigation surpasses 1 million signatures",
    "source": "WXXV",
@@ -330,12 +350,52 @@
    "marked": false
   },
   {
-   "title": "Mississippi man sentenced for $2 million tax evasion",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T13:05:31+00:00",
-   "summary": "OCEAN SPRINGS, Miss. (WJTV) - A Mississippi man was sentenced to 24 months in federal prison for evading the payment of more than $2 million in federal income taxes. According to court documents, Eric Brian Rosenberg, of Ocean Springs, learned in 2016 that an IRS revenue office w",
-   "url": "https://www.wjtv.com/news/state/mississippi-man-sentenced-for-2-million-tax-evasion/",
+   "title": "The AI boom is showing cracks. Here's what it means for your money.",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T19:08:11+00:00",
+   "summary": "AI spending will remain strong, but will grow more slowly next year, economists predict. Here is what that means for the rest of the economy.",
+   "url": "https://www.cbsnews.com/news/ai-spending-growth-2027-economy-401k/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T19:04:18+00:00",
+   "summary": "After the president's late night veto on Wednesday, lawmakers vowed to override his decision. They easily reached a two-thirds majority in both chambers.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "House and Senate override Trump's veto of bill to release more Epstein files",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T19:03:43+00:00",
+   "summary": "The Republican-led House and Senate rebuked President Trump, voting to override his veto of legislation that would compel the release of more files on Jeffrey Epstein.",
+   "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Blanche says DOJ will challenge new Epstein files law in court",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T19:02:30+00:00",
+   "summary": "The Justice Department plans to mount legal challenges against a new law aimed at forcing the release of more Epstein files, Attorney General Todd Blanche said.",
+   "url": "https://www.cbsnews.com/news/blanche-says-justice-department-will-challenge-new-epstein-files-bill-in-court/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Senate votes to override Trump's veto of bipartisan Epstein bill | Special Report",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T18:58:23+00:00",
+   "summary": "The Senate on Thursday voted to override President Trump's veto of a bill that would release more Epstein files. Major Garrett anchors CBS News' special report.",
+   "url": "https://www.cbsnews.com/video/senate-votes-to-override-trumps-veto-of-bipartisan-epstein-bill/",
    "breaking": false,
    "marked": false
   },
@@ -346,16 +406,6 @@
    "published": "2026-12-17T18:46:30+00:00",
    "summary": "The Connected Vehicle Security Act of 2026 would ban connected Chinese cars from the U.S. until at least 2042.",
    "url": "https://www.cbsnews.com/news/congress-chinese-car-ban-connected-vehicle-security-act/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Blanche says DOJ will challenge new Epstein files bill in court",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:35:14+00:00",
-   "summary": "The Justice Department plans to mount legal challenges against legislation that would force the release of more Epstein files, Attorney General Todd Blanche said.",
-   "url": "https://www.cbsnews.com/news/blanche-says-justice-department-will-challenge-new-epstein-files-bill-in-court/",
    "breaking": false,
    "marked": false
   },
@@ -386,56 +436,6 @@
    "published": "2026-12-17T18:27:51+00:00",
    "summary": "New Israeli Prime Minister Gadi Eisenkot is slated to meet with President Trump in Florida. CBS News' Ramy Inocencio reports.",
    "url": "https://www.cbsnews.com/video/iran-in-focus-ahead-of-trumps-meeting-with-israels-eisenkot/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T18:25:13+00:00",
-   "summary": "Commerce Secretary Howard Lutnick faced difficult questions from the Senate Banking Committee in a hearing that questioned his ties to Nvidia and the tech giant's chips subverting export controls.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "SpaceX gears up for first Florida launch of Starship-Super Heavy rocket",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:22:20+00:00",
-   "summary": "The first Starship booster to reach Florida was hauled to the launch pad for a fueling test in a major milestone for Elon Musk's rocket company.",
-   "url": "https://www.cbsnews.com/news/spacex-gears-up-for-first-florida-launch-of-giant-starship-super-heavy-rocket/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Key hearing for man who was on brink of execution 3 times",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:17:42+00:00",
-   "summary": "Richard Glossip received nine separate execution dates and three \"last meals\" in Oklahoma before his murder conviction was thrown out in 2025.",
-   "url": "https://www.cbsnews.com/news/oklahoma-richard-glossip-brink-execution-3-times-hearing/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Lutnick defends his handling of Nvidia chip exports during Senate hearing",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:15:00+00:00",
-   "summary": "Commerce Secretary Howard Lutnick defended his handling of Nvidia chip exports in an hourslong hearing before the Senate Banking Committee. CBS News' Jo Ling Kent joins to discuss.",
-   "url": "https://www.cbsnews.com/video/lutnick-defends-his-handling-of-nvidia-chip-exports-during-senate-hearing/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senator accuses Lutnick of \"dereliction of duty\" and calls for his resignation",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:02:21+00:00",
-   "summary": "Sen. Andy Kim slammed Commerce Secretary Howard Lutnick, accusing him of \"dereliction of duty\" and called for his resignation.",
-   "url": "https://www.cbsnews.com/video/senator-accuses-lutnick-of-dereliction-of-duty-and-calls-for-his-resignation/",
    "breaking": false,
    "marked": false
   }
