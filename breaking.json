@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T09:46:28.563437+00:00",
+ "updated": "2026-12-17T10:16:20.201755+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,17 +10,17 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -30,15 +30,25 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 2 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Mississippi makes it hard to vote. Changing that is hard, too.",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "From restrictive absentee voting laws to limited election safeguards, a competitive Senate race exposed how far Mississippi is out of step with much of the country.",
+   "url": "https://mississippitoday.org/2026/12/17/mississippi-election-laws-change-hard/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Tearful rescue: Man says he was lost in Arizona wilderness since Thanksgiving",
    "source": "WLOX",
@@ -70,22 +80,52 @@
    "marked": false
   },
   {
-   "title": "Budweiser Clydesdales parade through downtown Ocean Springs",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T04:14:53+00:00",
-   "summary": "The Budweiser Clydesdales paraded through downtown Ocean Springs, drawing people hoping to see the horses in person.",
-   "url": "https://www.wlox.com/2026/12/17/budweiser-clydesdales-parade-through-downtown-ocean-springs/",
+   "title": "'Walking soccer' keeps athletes on the field into old age",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:06:00+00:00",
+   "summary": "The sport, which has now caught on worldwide, is designed to reap all the benefits of soccer (the exercise, social connections, and fun) while minimizing the risk of injury.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6078883/walking-soccer-senior-athletes-old-age-movement-aging",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Retail sales flatten in November from October but lower gas prices masked strong spending elsewhere",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T04:00:54+00:00",
-   "summary": "By ANNE D\u2019INNOCENZIO NEW YORK (AP) \u2014 Americans eased back on spending in November from October as the holiday shopping season kicked off, but the slowdown was mostly due to shoppers spending less at the pump as gas prices eased. Outside of the gas station, shoppers stepped up the",
-   "url": "https://www.wxxv25.com/retail-sales-flatten-in-november-from-october-but-lower-gas-prices-masked-strong-spending-elsewhere/",
+   "title": "How the head of the federal prison system is trying to fix a staffing crisis",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "Staff shortages at federal prisons are at what the employee union calls \"a catastrophic point.\" NPR toured a prison with the head of the Bureau of Prisons, who laid out plans for improving conditions.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6062490/federal-prison-staff-shortage-crisis-bop-director",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "Offshoring jobs to China led to mass layoffs in the 2000s and helped trigger a decade of political upheaval. How can the U.S. better prepare today's workforce for potential AI job shocks?",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6003539/china-shock-layoffs-lessons-for-ai",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Kids who migrate alone are entitled to protection. The U.S. deported 30,000 in 2026",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "The system to protect children who enter the U.S. alone crumbled this summer. Since then, children have been deported at unprecedented rates, lawyers say.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6012813/kids-who-migrate-alone-are-entitled-to-protection-the-u-s-deported-30-000-in-2026",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Commerce Secretary Howard Lutnick will testify to Senate amid Nvidia scandal",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "Lutnick will be questioned about how the Trump administration enforced export controls and what senior officials knew about chip smuggling to China, amid the ongoing scandal surrounding semiconductor giant Nvidia.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6071882/commerce-howard-lutnick-senate-hearing-nvidia",
    "breaking": false,
    "marked": false
   },
@@ -126,16 +166,6 @@
    "published": "2026-12-17T05:26:09+00:00",
    "summary": "The veto is only the president's third in his second term. It signals his disapproval on a bipartisan issue where his party has once again gone against his wishes.",
    "url": "https://www.npr.org/2026/12/17/nx-s1-6070704/donald-trump-veto-jeffrey-epstein",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "House passes aviation safety bill nearly 2 years after midair crash",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T03:47:00+00:00",
-   "summary": "The ROTOR Act aims to address systemic aviation safety issues that were spotlighted as a result of the 2025 midair collision between an Army helicopter and American Airlines jet.",
-   "url": "https://www.cbsnews.com/news/house-aviation-safety-bill-rotor-act-dca-crash/",
    "breaking": false,
    "marked": false
   }
