@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-17T15:09:31-06:00",
+ "generated": "2026-12-17T15:24:22-06:00",
  "source": "MDOT incidents (traffic-data.json) \u00b7 city-published notices (cityalerts.json) \u00b7 parade closures as published (mardigras.json)",
  "note": "Closures exactly as published by each source. No machine-readable parade/road-closure permit list is published by Coast cities that we have found, so permit status is not claimed.",
  "sources": {
   "mdot": {
    "file": "traffic-data.json",
-   "updated": "2026-12-17T21:09:26.086245+00:00",
+   "updated": "2026-12-17T21:24:17.320744+00:00",
    "rows": 3
   },
   "city": {
    "file": "cityalerts.json",
    "updated": "2026-12-17",
-   "rows": 4
+   "rows": 5
   },
   "parade": {
    "file": "mardigras.json",
@@ -40,6 +40,13 @@
    "title": "I-10 between MS 605 / Lorraine Cowan Rd EX 38 and US 49 N / Hattiesburg EX 34B",
    "detail": "Right lane closed   Westbound \u00b7 Road Work - Other",
    "until": "12/18/26 04:30 PM"
+  },
+  {
+   "kind": "city",
+   "label": "CITY NOTICE \u2014 GULFPORT",
+   "title": "Emergency Road Closure - Bayou Circle 12/17/2026",
+   "detail": "Emergency Road Closure - Bayou Circle 12/17/2026",
+   "date": "2026-12-17"
   },
   {
    "kind": "city",
