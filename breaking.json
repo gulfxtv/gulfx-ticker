@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T16:16:55.020933+00:00",
+ "updated": "2026-12-17T16:45:58.787901+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 8 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -40,6 +40,16 @@
  },
  "items": [
   {
+   "title": "Preliminary hearing reveals new details in infant\u2019s death; Gautier mother charged with murder",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T16:32:23+00:00",
+   "summary": "A preliminary hearing on her case was held on Dec. 15.",
+   "url": "https://www.wlox.com/2026/12/16/preliminary-hearing-reveals-new-details-infants-death-gautier-mother-charged-with-murder/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Jackson County officials investigating house fire that killed 73-year-old man",
    "source": "WLOX",
    "scope": "local",
@@ -47,6 +57,36 @@
    "summary": "Officials say the call came in Wednesday morning after neighbors on Rayford Shumock Road heard smoke detectors going off.",
    "url": "https://www.wlox.com/2026/12/17/jackson-county-officials-investigating-house-fire-that-killed-73-year-old-man/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Case of Mississippi mother charged in death of infant bound over to grand jury",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T16:27:54+00:00",
+   "summary": "GAUTIER, Miss. (WJTV) - A preliminary hearing for the woman, who was arrested and charged in connection to the death of her seven-month-old infant, revealed new information about the case. The Sun Herald reported the infant was located in a car seat inside a bedroom of Ladasia Ki",
+   "url": "https://www.wjtv.com/news/state/case-of-mississippi-mother-charged-in-death-of-infant-bound-over-to-grand-jury/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What the social media trend \u2018deinfluencing\u2019 means",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T16:22:32+00:00",
+   "summary": "NerdWallet found more than 8 in 10 Americans say influencers have talked them into buying something at least once a year. Kim Palmer explains deinfluencing.",
+   "url": "https://www.wlox.com/2026/12/17/what-social-media-trend-deinfluencing-means/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Miskelly Furniture breaks ground in D\u2019Iberville",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T16:13:46+00:00",
+   "summary": "D\u2019IBERVILLE, Miss. (WXXV)- A new furniture destination is coming to the Mississippi Gulf Coast. Miskelly Furniture and Acro National Construction broke ground on a new 90,000 square foot showroom and warehouse in D\u2019Iberville. Located along Mandalay Parkway, the project marks Misk",
+   "url": "https://www.wxxv25.com/miskelly-furniture-breaks-ground-in-diberville/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -140,7 +180,7 @@
    "marked": false
   },
   {
-   "title": "One in two Mississippians are cutting back on food to afford healthcare, survey shows",
+   "title": "Half of Mississippians are cutting back on food to afford healthcare, survey shows",
    "source": "Mississippi Today",
    "scope": "local",
    "published": "2026-12-17T15:00:00+00:00",
@@ -180,12 +220,32 @@
    "marked": false
   },
   {
+   "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T16:34:58+00:00",
+   "summary": "A new Census report found the U.S. population grew slightly through the middle of 2026, but the nation also saw the largest number of states losing ground in a single year since World War II.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T16:14:36+00:00",
+   "published": "2026-12-17T16:33:09+00:00",
    "summary": "Commerce Secretary Howard Lutnick is defending himself under skeptical questioning from both Democrats and Republicans. Follow live updates.",
    "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Watch: Tillis presses Lutnick about export licenses for advance AI chips to China",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T16:33:01+00:00",
+   "summary": "GOP Sen. Thom Tillis pressed Commerce Secretary Howard Lutnick about export licenses for advanced AI chips to China. Lutnick testified before the Senate Banking Committee on Thursday.",
+   "url": "https://www.cbsnews.com/video/watch-tillis-presses-lutnick-about-export-licenses-for-advance-ai-chips-to-china/",
    "breaking": false,
    "marked": false
   },
@@ -370,72 +430,12 @@
    "marked": false
   },
   {
-   "title": "Best life insurance companies of December 2026: Top picks for term, whole and no-exam coverage",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T14:43:04+00:00",
-   "summary": "The best life insurance companies pair strong coverage options with financial stability and useful policy features.",
-   "url": "https://www.cbsnews.com/moneywatch/insurance/life/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Best debt relief companies of December 2026",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T14:36:31+00:00",
-   "summary": "These debt relief companies could help you cut your debt, but there are some things to know before signing up.",
-   "url": "https://www.cbsnews.com/news/best-debt-relief-companies-plus-advice-borrowers-need-to-know-now/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Google to pay $1 billion over kids' privacy, offer AI-free search",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-17T14:21:51+00:00",
    "summary": "The search giant will let students use Google Search without AI, after previously saying schools opting out of AI would lose the search function.",
    "url": "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump vetoes Epstein files bill minutes before midnight deadline",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T13:35:41+00:00",
-   "summary": "Minutes before a midnight deadline, President Trump vetoed legislation that would compel the release of the remaining Justice Department files related to the late sex offender Jeffrey Epstein.",
-   "url": "https://www.cbsnews.com/news/trump-vetoes-epstein-bill-ahead-of-midnight-deadline/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump vetoes Epstein files bill",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T13:31:00+00:00",
-   "summary": "At the last minute, President Trump vetoed a bipartisan bill that would force the release of more information around sex offender Jeffrey Epstein's case.",
-   "url": "https://www.cbsnews.com/video/trump-vetoes-epstein-files-bill/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T12:13:24+00:00",
-   "summary": "President Trump's veto came just before the transparency bill would have become law. And, Trump says the U.S. should replace him as the lawsuit's defendant because he made the statements as president.",
-   "url": "https://www.npr.org/2026/12/17/g-s1-159899/up-first-newsletter-jeffrey-epstein-transparency-bill-trump-e-jean-carroll-howard-lutnick",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Forget the resolutions. 5 shifts to unlock joy",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T12:00:00+00:00",
-   "summary": "This New Year's instead of trying to optimize your life, learn what it means to \"rest in what you already have.\" Here's advice for shifting your mindset from a psychiatrist and Zen priest.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-5996691/2027-resolutions-happiness-mindset-robert-waldinger",
    "breaking": false,
    "marked": false
   }
