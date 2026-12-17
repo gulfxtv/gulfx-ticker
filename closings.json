@@ -24,17 +24,17 @@
   },
   "Biloxi Public School District": {
    "status": "ok",
-   "note": "homepage fetched (18003 chars), 0 current closing announcements",
+   "note": "homepage fetched (18014 chars), 0 current closing announcements",
    "closings": 0
   },
   "Jackson County School District": {
    "status": "blocked",
-   "note": "Remote end closed connection without response",
+   "note": "HTTP Error 403: Forbidden",
    "closings": 0
   },
   "Hancock County School District": {
    "status": "ok",
-   "note": "homepage fetched (5625 chars), 0 current closing announcements",
+   "note": "homepage fetched (14516 chars), 0 current closing announcements",
    "closings": 0
   },
   "Bay St. Louis-Waveland School District": {
@@ -59,8 +59,8 @@
   },
   "Pascagoula-Gautier School District": {
    "status": "ok",
-   "note": "homepage fetched (18175 chars), 0 current closing announcements",
-   "closings": 0
+   "note": "homepage fetched (12519 chars), 1 current closing announcements",
+   "closings": 1
   },
   "Pearl River County School District": {
    "status": "ok",
@@ -79,9 +79,17 @@
   },
   "Hattiesburg Public School District": {
    "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "note": "Remote end closed connection without response",
    "closings": 0
   }
  },
- "closings": []
+ "closings": [
+  {
+   "district": "Pascagoula-Gautier School District",
+   "type": "Early dismissal",
+   "date": "2026-12-17",
+   "detail": "December 15, 2026 Early Dismissal this Friday, December 18, 2026 The Pascagoula-Gautier School District will have early dismissal (60% day) this Friday, December 18, 2026.",
+   "url": "https://www.pgsd.ms/"
+  }
+ ]
 }
