@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T13:47:30.873777+00:00",
+ "updated": "2026-12-17T14:16:27.296504+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 2 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -40,12 +40,22 @@
  },
  "items": [
   {
-   "title": "Mississippi man sentenced for $2 million tax evasion",
-   "source": "WJTV",
+   "title": "Federal prisons are at a breaking point. The head of the system says he has a plan",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-17T10:00:00+00:00",
+   "summary": "Staff shortages at federal prisons are at what the employee union calls \"a catastrophic point.\" NPR toured a prison with the head of the Bureau of Prisons, who laid out plans for improving conditions.",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6062490/federal-prison-staff-shortage-crisis-bop-director",
+   "breaking": true,
+   "marked": true
+  },
+  {
+   "title": "Ray \u2018Buck\u2019 Howell made the catch of a lifetime, and it took almost that long to set the record straight",
+   "source": "Mississippi Today",
    "scope": "local",
-   "published": "2026-12-17T13:05:31+00:00",
-   "summary": "OCEAN SPRINGS, Miss. (WJTV) - A Mississippi man was sentenced to 24 months in federal prison for evading the payment of more than $2 million in federal income taxes. According to court documents, Eric Brian Rosenberg, of Ocean Springs, learned in 2016 that an IRS revenue office w",
-   "url": "https://www.wjtv.com/news/state/mississippi-man-sentenced-for-2-million-tax-evasion/",
+   "published": "2026-12-17T14:00:00+00:00",
+   "summary": "Ray \"Buck\" Howell made a big catch and scored a touchdown for Ole Miss in its 1952 game against Maryland. But over the years, his feat was mistakenly attributed to another Ole Miss player.",
+   "url": "https://mississippitoday.org/2026/12/17/ray-buck-howell-ole-miss-catch-of-a-lifetime/?utm_medium=rss",
    "breaking": false,
    "marked": false
   },
@@ -53,9 +63,19 @@
    "title": "Milder today, then a Christmas cooldown? What Coastal Mississippi should know",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-17T12:47:31+00:00",
+   "published": "2026-12-17T13:45:42+00:00",
    "summary": "Thursday\u2019s Forecast",
    "url": "https://www.wlox.com/2026/12/17/milder-today-then-christmas-cooldown-what-coastal-mississippi-should-know/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi man sentenced for $2 million tax evasion",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-17T13:05:31+00:00",
+   "summary": "OCEAN SPRINGS, Miss. (WJTV) - A Mississippi man was sentenced to 24 months in federal prison for evading the payment of more than $2 million in federal income taxes. According to court documents, Eric Brian Rosenberg, of Ocean Springs, learned in 2016 that an IRS revenue office w",
+   "url": "https://www.wjtv.com/news/state/mississippi-man-sentenced-for-2-million-tax-evasion/",
    "breaking": false,
    "marked": false
   },
@@ -80,22 +100,22 @@
    "marked": false
   },
   {
+   "title": "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T14:11:53+00:00",
+   "summary": "Both Democrats and Republicans on the Senate Banking Committee are expected to grill Commerce Secretary Howard Lutnick.",
+   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Trump expected to meet with new Israeli prime minister, sources say",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-17T13:45:39+00:00",
    "summary": "President Trump is expected to meet with Israeli Prime Minister Gadi Eisenkot next week at his Mar-a-Lago resort, multiple sources say.",
    "url": "https://www.cbsnews.com/news/trump-israeli-prime-minister-gadi-eisenkot-expected-meeting-florida/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Lutnick testifying today at Senate hearing on Nvidia chip scandal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T13:37:02+00:00",
-   "summary": "As lawmakers probe Nvidia, both Democrats and Republicans on the Senate Banking Committee are expected to grill Commerce Secretary Howard Lutnick.",
-   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
    "breaking": false,
    "marked": false
   },
@@ -133,7 +153,7 @@
    "title": "Why you should increase your life insurance coverage for 2027",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T13:29:10+00:00",
+   "published": "2026-12-17T13:29:00+00:00",
    "summary": "Increasing your life insurance coverage for 2027 may make sense. Here's why.",
    "url": "https://www.cbsnews.com/moneywatch/insurance/why-increase-life-insurance-coverage-2027/",
    "breaking": false,
@@ -143,7 +163,7 @@
    "title": "How to open a high-yield savings account in 5 simple steps",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T13:28:50+00:00",
+   "published": "2026-12-17T13:28:00+00:00",
    "summary": "Want to know how you can open a high-yield savings account now? Here's how to get started with just 5 simple steps.",
    "url": "https://www.cbsnews.com/news/how-to-open-a-high-yield-savings-account/",
    "breaking": false,
@@ -260,16 +280,6 @@
    "marked": false
   },
   {
-   "title": "How the head of the federal prison system is trying to fix a staffing crisis",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-17T10:00:00+00:00",
-   "summary": "Staff shortages at federal prisons are at what the employee union calls \"a catastrophic point.\" NPR toured a prison with the head of the Bureau of Prisons, who laid out plans for improving conditions.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6062490/federal-prison-staff-shortage-crisis-bop-director",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Kids who migrate alone are entitled to protection. The U.S. deported 30,000 in 2026",
    "source": "NPR News",
    "scope": "national",
@@ -280,7 +290,7 @@
    "marked": false
   },
   {
-   "title": "Commerce Secretary Howard Lutnick will testify to Senate amid Nvidia scandal",
+   "title": "WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-17T10:00:00+00:00",
