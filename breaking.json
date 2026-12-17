@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-17T19:17:47.848893+00:00",
+ "updated": "2026-12-17T19:46:45.855345+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 15 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,30 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Before Yelp, there was Duncan Hines. See how he judged diners.",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T19:25:55+00:00",
+   "summary": "Duncan Hines was a real man from Bowling Green, Kentucky. Before cake mix, he rated restaurants across America. See how it started.",
+   "url": "https://www.wlox.com/2026/12/17/before-yelp-there-was-duncan-hines-see-how-he-judged-diners/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Integrity in Action: Mississippi Heroes",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T19:22:12+00:00",
+   "summary": "Integrity Roofing is dedicated to serving the MS Gulf Coast. \u201cIntegrity in Action\u201d highlights local causes each month to show the community good news. This month\u2019s cause is Mississippi Heroes.",
+   "url": "https://www.wlox.com/sponsored/integrity-roofing/integrity-action-mississippi-heroes/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Tearful farewells echo through Senate as Republicans brace for life in the minority",
    "source": "WXXV",
@@ -350,22 +370,52 @@
    "marked": false
   },
   {
-   "title": "The AI boom is showing cracks. Here's what it means for your money.",
+   "title": "Lutnick says he expects Alice Huang indictment \"very soon\"",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T19:08:11+00:00",
-   "summary": "AI spending will remain strong, but will grow more slowly next year, economists predict. Here is what that means for the rest of the economy.",
-   "url": "https://www.cbsnews.com/news/ai-spending-growth-2027-economy-401k/",
+   "published": "2026-12-17T19:42:53+00:00",
+   "summary": "Commerce Secretary Howard Lutnick said he expects former Megaspeed executive Alice Huang to be indicted \"very, very soon,\" but Attorney General Todd Blanche said he is unaware of imminent charges",
+   "url": "https://www.cbsnews.com/news/howard-lutnick-alice-huang-indictment-todd-blanche/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
-   "source": "NPR News",
+   "title": "Details on House and Senate override of Trump veto on Epstein files bill",
+   "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T19:04:18+00:00",
-   "summary": "After the president's late night veto on Wednesday, lawmakers vowed to override his decision. They easily reached a two-thirds majority in both chambers.",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
+   "published": "2026-12-17T19:36:12+00:00",
+   "summary": "Both chambers of Congress voted Thursday to override President Trump's veto of a bill that would compel the Justice Department to release its remaining files on Jeffrey Epstein. CBS News' Olivia Rinaldi has more.",
+   "url": "https://www.cbsnews.com/video/details-on-house-and-senate-override-of-trump-veto-on-epstein-files-bill/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "FBI offers $10 million for alleged cartel boss on most wanted list",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T19:33:21+00:00",
+   "summary": "Julio Cesar Montero Pinzon is accused of running a scam targeting American timeshare owners to support Jalisco New Generation Cartel.",
+   "url": "https://www.cbsnews.com/news/fbi-10-million-reward-cartel-boss-timeshare-scam-americans/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Best pet insurance companies of December 2026",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T19:33:18+00:00",
+   "summary": "Pet insurance premiums jumped by double digits last year. We priced the best pet insurance to see who's worth it.",
+   "url": "https://www.cbsnews.com/moneywatch/insurance/pets/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Warren says Lutnick spent Senate hearing deflecting blame for Nvidia chip scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-17T19:31:35+00:00",
+   "summary": "Sen. Elizabeth Warren spoke after Commerce Secretary Howard Lutnick testified before the Senate Banking Committee's hearing.",
+   "url": "https://www.cbsnews.com/video/warren-says-lutnick-spent-senate-hearing-deflecting-blame-for-nvidia-chip-scandal/",
    "breaking": false,
    "marked": false
   },
@@ -373,69 +423,19 @@
    "title": "House and Senate override Trump's veto of bill to release more Epstein files",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T19:03:43+00:00",
+   "published": "2026-12-17T19:27:36+00:00",
    "summary": "The Republican-led House and Senate rebuked President Trump, voting to override his veto of legislation that would compel the release of more files on Jeffrey Epstein.",
    "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Blanche says DOJ will challenge new Epstein files law in court",
+   "title": "DOJ charges 5 for allegedly selling access to security clearances",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-17T19:02:30+00:00",
-   "summary": "The Justice Department plans to mount legal challenges against a new law aimed at forcing the release of more Epstein files, Attorney General Todd Blanche said.",
-   "url": "https://www.cbsnews.com/news/blanche-says-justice-department-will-challenge-new-epstein-files-bill-in-court/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate votes to override Trump's veto of bipartisan Epstein bill | Special Report",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:58:23+00:00",
-   "summary": "The Senate on Thursday voted to override President Trump's veto of a bill that would release more Epstein files. Major Garrett anchors CBS News' special report.",
-   "url": "https://www.cbsnews.com/video/senate-votes-to-override-trumps-veto-of-bipartisan-epstein-bill/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Congress passes bill to ban Chinese vehicles in U.S.",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:46:30+00:00",
-   "summary": "The Connected Vehicle Security Act of 2026 would ban connected Chinese cars from the U.S. until at least 2042.",
-   "url": "https://www.cbsnews.com/news/congress-chinese-car-ban-connected-vehicle-security-act/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Lutnick deflects blame for Nvidia chip scandal at Senate hearing",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:30:09+00:00",
-   "summary": "Commerce Secretary Howard Lutnick mounted a spirited defense of his handling of chip exports under questioning from senators.",
-   "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Blanche says he didn't authorize Lutnick to say an Alice Huang indictment was coming",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:29:40+00:00",
-   "summary": "Commerce Secretary Howard Lutnick said Thursday during Congressional testimony he expected Alice Huang, the alleged Chinese spy at the center of the Nvidia scandal, to be indicted \"very soon.\" But when Attorney General Todd Blanche was asked about those comments, Blanche said, \"T",
-   "url": "https://www.cbsnews.com/video/blanche-says-he-didnt-authorize-lutnick-to-say-an-alice-huang-indictment-was-coming/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Iran in focus ahead of Trump's meeting with Israel's Eisenkot",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-17T18:27:51+00:00",
-   "summary": "New Israeli Prime Minister Gadi Eisenkot is slated to meet with President Trump in Florida. CBS News' Ramy Inocencio reports.",
-   "url": "https://www.cbsnews.com/video/iran-in-focus-ahead-of-trumps-meeting-with-israels-eisenkot/",
+   "published": "2026-12-17T19:27:25+00:00",
+   "summary": "Federal prosecutors unveiled criminal charges against five people, including two U.S. Navy employees, over their alleged role in selling access to security clearances.",
+   "url": "https://www.cbsnews.com/news/justice-department-security-clearance-charges/",
    "breaking": false,
    "marked": false
   }
