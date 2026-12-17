@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-17T07:18:49-06:00",
+ "generated": "2026-12-17T13:17:34-06:00",
  "source": "U.S. Drought Monitor (NOAA \u00b7 USDA \u00b7 Univ. of Nebraska-Lincoln)",
  "source_url": "https://droughtmonitor.unl.edu/",
- "map_date": "2026-12-08",
- "valid_start": "2026-12-08",
- "valid_end": "2026-12-14",
+ "map_date": "2026-12-15",
+ "valid_start": "2026-12-15",
+ "valid_end": "2026-12-21",
  "note": "Percent of each county's area. D0 Abnormally Dry is not drought; D1 Moderate, D2 Severe, D3 Extreme, D4 Exceptional. Cumulative figures are 'that level or worse', exactly as the Drought Monitor publishes them.",
  "categories": [
   {
@@ -29,19 +29,13 @@
   }
  ],
  "summary": {
-  "coast_worst_category": "D2",
+  "coast_worst_category": "D1",
   "counties_with_any_drought_d1plus": [
-   "Hancock",
    "Pearl River",
-   "Harrison",
-   "Stone",
-   "Jackson",
-   "George"
-  ],
-  "counties_with_severe_or_worse_d2plus": [
    "Harrison",
    "Jackson"
   ],
+  "counties_with_severe_or_worse_d2plus": [],
   "counties_entirely_clear": []
  },
  "counties": [
@@ -51,46 +45,46 @@
    "none_pct": 0.0,
    "cumulative_pct": {
     "d0_or_worse": 100.0,
-    "d1_or_worse": 100.0,
+    "d1_or_worse": 0.0,
     "d2_or_worse": 0.0,
     "d3_or_worse": 0.0,
     "d4_or_worse": 0.0
    },
    "categorical_pct": {
-    "d0_only": 0.0,
-    "d1_only": 100.0,
+    "d0_only": 100.0,
+    "d1_only": 0.0,
     "d2_only": 0.0,
     "d3_only": 0.0,
     "d4_only": 0.0
    },
    "worst_category": {
-    "code": "D1",
-    "label": "Moderate Drought",
+    "code": "D0",
+    "label": "Abnormally Dry",
     "pct_of_county_at_or_worse": 100.0
    },
-   "in_drought": true,
+   "in_drought": false,
    "previous_map": {
-    "map_date": "2026-12-01",
+    "map_date": "2026-12-08",
     "d1_or_worse_pct": 100.0,
-    "d2_or_worse_pct": 25.08,
-    "change_d1_or_worse_pp": 0.0,
-    "change_d2_or_worse_pp": -25.08
+    "d2_or_worse_pct": 0.0,
+    "change_d1_or_worse_pp": -100.0,
+    "change_d2_or_worse_pp": 0.0
    }
   },
   {
    "county": "Pearl River",
    "fips": "28109",
-   "none_pct": 0.0,
+   "none_pct": 17.64,
    "cumulative_pct": {
-    "d0_or_worse": 100.0,
-    "d1_or_worse": 28.49,
+    "d0_or_worse": 82.36,
+    "d1_or_worse": 0.65,
     "d2_or_worse": 0.0,
     "d3_or_worse": 0.0,
     "d4_or_worse": 0.0
    },
    "categorical_pct": {
-    "d0_only": 71.51,
-    "d1_only": 28.49,
+    "d0_only": 81.71,
+    "d1_only": 0.65,
     "d2_only": 0.0,
     "d3_only": 0.0,
     "d4_only": 0.0
@@ -98,15 +92,15 @@
    "worst_category": {
     "code": "D1",
     "label": "Moderate Drought",
-    "pct_of_county_at_or_worse": 28.49
+    "pct_of_county_at_or_worse": 0.65
    },
    "in_drought": true,
    "previous_map": {
-    "map_date": "2026-12-01",
-    "d1_or_worse_pct": 34.12,
-    "d2_or_worse_pct": 0.46,
-    "change_d1_or_worse_pp": -5.63,
-    "change_d2_or_worse_pp": -0.46
+    "map_date": "2026-12-08",
+    "d1_or_worse_pct": 28.49,
+    "d2_or_worse_pct": 0.0,
+    "change_d1_or_worse_pp": -27.84,
+    "change_d2_or_worse_pp": 0.0
    }
   },
   {
@@ -115,46 +109,14 @@
    "none_pct": 0.0,
    "cumulative_pct": {
     "d0_or_worse": 100.0,
-    "d1_or_worse": 98.98,
-    "d2_or_worse": 34.61,
-    "d3_or_worse": 0.0,
-    "d4_or_worse": 0.0
-   },
-   "categorical_pct": {
-    "d0_only": 1.02,
-    "d1_only": 64.37,
-    "d2_only": 34.61,
-    "d3_only": 0.0,
-    "d4_only": 0.0
-   },
-   "worst_category": {
-    "code": "D2",
-    "label": "Severe Drought",
-    "pct_of_county_at_or_worse": 34.61
-   },
-   "in_drought": true,
-   "previous_map": {
-    "map_date": "2026-12-01",
-    "d1_or_worse_pct": 98.98,
-    "d2_or_worse_pct": 58.15,
-    "change_d1_or_worse_pp": 0.0,
-    "change_d2_or_worse_pp": -23.54
-   }
-  },
-  {
-   "county": "Stone",
-   "fips": "28131",
-   "none_pct": 0.0,
-   "cumulative_pct": {
-    "d0_or_worse": 100.0,
-    "d1_or_worse": 34.74,
+    "d1_or_worse": 35.25,
     "d2_or_worse": 0.0,
     "d3_or_worse": 0.0,
     "d4_or_worse": 0.0
    },
    "categorical_pct": {
-    "d0_only": 65.26,
-    "d1_only": 34.74,
+    "d0_only": 64.75,
+    "d1_only": 35.25,
     "d2_only": 0.0,
     "d3_only": 0.0,
     "d4_only": 0.0
@@ -162,14 +124,46 @@
    "worst_category": {
     "code": "D1",
     "label": "Moderate Drought",
-    "pct_of_county_at_or_worse": 34.74
+    "pct_of_county_at_or_worse": 35.25
    },
    "in_drought": true,
    "previous_map": {
-    "map_date": "2026-12-01",
-    "d1_or_worse_pct": 85.78,
+    "map_date": "2026-12-08",
+    "d1_or_worse_pct": 98.98,
+    "d2_or_worse_pct": 34.61,
+    "change_d1_or_worse_pp": -63.73,
+    "change_d2_or_worse_pp": -34.61
+   }
+  },
+  {
+   "county": "Stone",
+   "fips": "28131",
+   "none_pct": 64.2,
+   "cumulative_pct": {
+    "d0_or_worse": 35.8,
+    "d1_or_worse": 0.0,
+    "d2_or_worse": 0.0,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 35.8,
+    "d1_only": 0.0,
+    "d2_only": 0.0,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D0",
+    "label": "Abnormally Dry",
+    "pct_of_county_at_or_worse": 35.8
+   },
+   "in_drought": false,
+   "previous_map": {
+    "map_date": "2026-12-08",
+    "d1_or_worse_pct": 34.74,
     "d2_or_worse_pct": 0.0,
-    "change_d1_or_worse_pp": -51.04,
+    "change_d1_or_worse_pp": -34.74,
     "change_d2_or_worse_pp": 0.0
    }
   },
@@ -179,46 +173,14 @@
    "none_pct": 0.0,
    "cumulative_pct": {
     "d0_or_worse": 100.0,
-    "d1_or_worse": 98.79,
-    "d2_or_worse": 44.55,
-    "d3_or_worse": 0.0,
-    "d4_or_worse": 0.0
-   },
-   "categorical_pct": {
-    "d0_only": 1.21,
-    "d1_only": 54.24,
-    "d2_only": 44.55,
-    "d3_only": 0.0,
-    "d4_only": 0.0
-   },
-   "worst_category": {
-    "code": "D2",
-    "label": "Severe Drought",
-    "pct_of_county_at_or_worse": 44.55
-   },
-   "in_drought": true,
-   "previous_map": {
-    "map_date": "2026-12-01",
-    "d1_or_worse_pct": 98.79,
-    "d2_or_worse_pct": 44.55,
-    "change_d1_or_worse_pp": 0.0,
-    "change_d2_or_worse_pp": 0.0
-   }
-  },
-  {
-   "county": "George",
-   "fips": "28039",
-   "none_pct": 0.0,
-   "cumulative_pct": {
-    "d0_or_worse": 100.0,
-    "d1_or_worse": 86.4,
+    "d1_or_worse": 45.21,
     "d2_or_worse": 0.0,
     "d3_or_worse": 0.0,
     "d4_or_worse": 0.0
    },
    "categorical_pct": {
-    "d0_only": 13.6,
-    "d1_only": 86.4,
+    "d0_only": 54.79,
+    "d1_only": 45.21,
     "d2_only": 0.0,
     "d3_only": 0.0,
     "d4_only": 0.0
@@ -226,14 +188,46 @@
    "worst_category": {
     "code": "D1",
     "label": "Moderate Drought",
-    "pct_of_county_at_or_worse": 86.4
+    "pct_of_county_at_or_worse": 45.21
    },
    "in_drought": true,
    "previous_map": {
-    "map_date": "2026-12-01",
-    "d1_or_worse_pct": 100.0,
+    "map_date": "2026-12-08",
+    "d1_or_worse_pct": 98.79,
+    "d2_or_worse_pct": 44.55,
+    "change_d1_or_worse_pp": -53.58,
+    "change_d2_or_worse_pp": -44.55
+   }
+  },
+  {
+   "county": "George",
+   "fips": "28039",
+   "none_pct": 13.6,
+   "cumulative_pct": {
+    "d0_or_worse": 86.4,
+    "d1_or_worse": 0.0,
+    "d2_or_worse": 0.0,
+    "d3_or_worse": 0.0,
+    "d4_or_worse": 0.0
+   },
+   "categorical_pct": {
+    "d0_only": 86.4,
+    "d1_only": 0.0,
+    "d2_only": 0.0,
+    "d3_only": 0.0,
+    "d4_only": 0.0
+   },
+   "worst_category": {
+    "code": "D0",
+    "label": "Abnormally Dry",
+    "pct_of_county_at_or_worse": 86.4
+   },
+   "in_drought": false,
+   "previous_map": {
+    "map_date": "2026-12-08",
+    "d1_or_worse_pct": 86.4,
     "d2_or_worse_pct": 0.0,
-    "change_d1_or_worse_pp": -13.6,
+    "change_d1_or_worse_pp": -86.4,
     "change_d2_or_worse_pp": 0.0
    }
   }
