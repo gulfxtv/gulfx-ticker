@@ -1,6 +1,6 @@
 {
  "source": "Schedule: Amtrak Mardi Gras Service timetable \u2022 Live status: Amtrak data via Amtraker (amtraker.com)",
- "updated": "2026-12-18T15:14:32.160711+00:00",
+ "updated": "2026-12-18T15:44:52.739011+00:00",
  "trains": [
   {
    "num": "23",
@@ -33,27 +33,26 @@
    "live": {
     "state": "Active",
     "msg": " ",
-    "lat": 30.32448,
-    "lon": -89.23061,
-    "speed": 53,
-    "next": "Next Coast stop: Bay St. Louis",
+    "lat": 30.18043,
+    "lon": -89.5579,
+    "speed": 48,
     "lastDep": {
-     "name": "Gulfport",
-     "time": "8:57 AM",
-     "lateMin": 59
-    },
-    "lateMin": 58,
-    "nextStop": {
      "name": "Bay St. Louis",
-     "eta": "9:19 AM",
-     "sched": "8:21 AM",
-     "lateMin": 58
+     "time": "9:23 AM",
+     "lateMin": 60
+    },
+    "lateMin": 5,
+    "nextStop": {
+     "name": "New Orleans",
+     "eta": "10:18 AM",
+     "sched": "10:13 AM",
+     "lateMin": 5
     },
     "dest": {
      "name": "New Orleans",
-     "eta": "10:33 AM",
+     "eta": "10:18 AM",
      "sched": "10:13 AM",
-     "lateMin": 20
+     "lateMin": 5
     }
    }
   },
@@ -88,27 +87,27 @@
    "live": {
     "state": "Active",
     "msg": " ",
-    "lat": 30.30629,
-    "lon": -89.33989,
-    "speed": 0,
-    "next": "Next Coast stop: Bay St. Louis",
+    "lat": 30.30901,
+    "lon": -89.3002,
+    "speed": 30,
+    "next": "Next Coast stop: Gulfport",
     "lastDep": {
-     "name": "New Orleans",
-     "time": "7:35 AM",
-     "lateMin": 0
-    },
-    "lateMin": 10,
-    "nextStop": {
      "name": "Bay St. Louis",
-     "eta": "9:07 AM",
-     "sched": "8:57 AM",
-     "lateMin": 10
+     "time": "9:35 AM",
+     "lateMin": 36
+    },
+    "lateMin": 34,
+    "nextStop": {
+     "name": "Gulfport",
+     "eta": "9:56 AM",
+     "sched": "9:22 AM",
+     "lateMin": 34
     },
     "dest": {
      "name": "Mobile",
-     "eta": "11:02 AM",
+     "eta": "11:27 AM",
      "sched": "11:18 AM",
-     "lateMin": -16
+     "lateMin": 9
     }
    }
   },
