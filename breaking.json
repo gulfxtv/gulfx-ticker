@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T02:16:20.005767+00:00",
+ "updated": "2026-12-18T02:46:16.198050+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 7 in 6h window"
+   "note": "10 items in feed, 5 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,30 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 29 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "17-year-old arrested months after stray bullet killed worker inside Sam\u2019s Club",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T02:29:01+00:00",
+   "summary": "A teen has been arrested in connection with the fatal shooting of a Frito-Lay employee at a Nashville-area Sam\u2019s Club in September.",
+   "url": "https://www.wlox.com/2026/12/18/17-year-old-arrested-months-after-stray-bullet-killed-worker-inside-sams-club/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Officials to reboot investigation into deadly campsite shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T02:26:56+00:00",
+   "summary": "State authorities indicated they would reboot their investigation into a shooting last month at a campsite in the Florida Panhandle that killed a 19-year-old college student.",
+   "url": "https://www.cbsnews.com/news/florida-campsite-shooting-investigation-rebooted-carey-vinson/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Breaking down Lutnick's claims from testimony on chip scandal",
    "source": "CBS News",
@@ -48,6 +68,16 @@
    "url": "https://www.cbsnews.com/news/breaking-down-lutnicks-claims-during-his-congressional-testimony-on-nvidia-chip-scandal/",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "Former soldier sentenced to 15 years in AI child exploitation case",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T02:36:00+00:00",
+   "summary": "He previously pleaded guilty to attempted sexual exploitation of a minor and receipt of child sexual abuse material.",
+   "url": "https://www.wlox.com/2026/12/18/former-soldier-sentenced-15-years-ai-child-exploitation-case/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "FedEx pilots said the brakes didn\u2019t seem to slow plane before it overran a Miami runway last month",
@@ -400,42 +430,12 @@
    "marked": false
   },
   {
-   "title": "George County HC Kelly Causey announces resignation",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T21:54:29+00:00",
-   "summary": "On Thursday, the George County School District announced the resignation of head football coach Kelly Causey.",
-   "url": "https://www.wlox.com/2026/12/17/george-county-hc-kelly-causey-announces-resignation/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman, dog killed after car hits moose and tree on Alaska Highway",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T21:41:22+00:00",
-   "summary": "A 39-year-old woman and a dog were killed after her car struck a moose on the Alaska Highway and then hit a tree, authorities said.",
-   "url": "https://www.wlox.com/2026/12/17/woman-dog-killed-after-car-hits-moose-tree-alaska-highway/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Mississippi teacher vacancies plummet: Statewide retention and recruitment efforts pay off",
    "source": "Mississippi Today",
    "scope": "local",
    "published": "2026-12-17T21:01:10+00:00",
    "summary": "Mississippi is seeing fewer K-12 teacher vacancies thanks to educator retention and recruitment efforts, but some equity gaps remain.",
    "url": "https://mississippitoday.org/2026/12/17/mississippi-teacher-vacancies-2/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T21:00:06+00:00",
-   "summary": "By LISA MASCARO and STEVEN SLOAN WASHINGTON (AP) \u2014 Commerce Secretary Howard Lutnick insisted in combative testimony on Thursday that it was not his job to block Singapore-based Megaspeed from buying Nvidia\u2019s advanced artificial intelligence chips, defending himself before the Se",
-   "url": "https://www.wxxv25.com/commerce-secretary-lutnick-shifts-blame-over-nvidia-ai-chip-sales-in-combative-senate-hearing/",
    "breaking": false,
    "marked": false
   }
