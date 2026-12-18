@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T21:17:39.632762+00:00",
+ "updated": "2026-12-18T21:46:59.377173+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,63 +10,93 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 15 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 14 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 4 in 6h window"
+   "note": "12 items in feed, 5 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 10 in 6h window"
+   "note": "10 items in feed, 9 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 29 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Plane entered rain showers before deadly crash near Horn Island, preliminary report says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T20:16:27+00:00",
-   "summary": "The report does not identify a probable cause for the Nov. 24 crash. Its findings are preliminary and could change as the investigation continues.",
-   "url": "https://www.wlox.com/2026/12/18/plane-entered-rain-showers-before-deadly-crash-near-horn-island-preliminary-report-says/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "NTSB preliminary report reveals new details in deadly Horn Island plane crash",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T20:00:26+00:00",
-   "summary": "New details are emerging about the deadly plane crash that killed six people off Horn Island last month. According to a preliminary report released by the National Transportation Safety Board, the plane flying from New Orleans to Florida entered an area of rain showers. A Gulfpor",
-   "url": "https://www.wxxv25.com/ntsb-preliminary-report-reveals-new-details-in-deadly-horn-island-plane-crash/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "CEO's widow reveals last text he sent before he was killed",
+   "title": "Appeals court overturns Richard Allen's convictions in Delphi murders",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-18T20:05:00+00:00",
-   "summary": "Paulette Thompson cried in court as she read her victim impact statement and remarks on behalf of her sons Friday.",
-   "url": "https://www.cbsnews.com/news/mangione-sentencing-united-healthcare-ceo-widow-family-shattered-killing/",
+   "published": "2026-12-18T21:45:55+00:00",
+   "summary": "An Indiana appeals court has overturned Richard Allen's convictions for the 2017 murders of Libby German and Abby Williams in Delphi.",
+   "url": "https://www.cbsnews.com/news/richard-allen-convictions-overturned-delphi-murders-indiana/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Mother of 2 dies after horse falls on her during equestrian competition, reports say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T21:39:36+00:00",
+   "summary": "A 42-year-old woman died after her horse landed on her during a fall at an equestrian event in England this summer, according to reports.",
+   "url": "https://www.wlox.com/2026/12/18/mother-2-dies-after-horse-falls-her-during-equestrian-competition-reports-say/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare\u2019s Brian Thompson",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T21:31:29+00:00",
+   "summary": "By MICHAEL R. SISAK and LARRY NEUMEISTER NEW YORK (AP) \u2014 Luigi Mangione was sentenced to more than 35 years in prison on Friday for fatally stalking UnitedHealthcare CEO Brian Thompson, whose family tearfully told the court he wasn\u2019t a symbol of corporate greed and didn\u2019t deserve",
+   "url": "https://www.wxxv25.com/luigi-mangione-gets-more-than-35-years-in-prison-in-the-killing-of-unitedhealthcares-brian-thompson/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi burn survivor faces challenges in recovery",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-18T21:24:33+00:00",
+   "summary": "Tyler Fisher, 22, survived one of the most severe burn injuries in Mississippi history. But he now faces a double bind as he tries to afford the cost of living outside the hospital and gaining independence.",
+   "url": "https://mississippitoday.org/2026/12/18/mississippi-burn-survivor-faces-challenges-in-recovery/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Woman who has lived in US for 21 years faces deportation to country she\u2019s never been to",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T21:19:02+00:00",
+   "summary": "An Alabama woman who has lived in the country for more than two decades faces deportation to Ghana.",
+   "url": "https://www.wlox.com/2026/12/18/woman-who-has-lived-us-21-years-faces-deportation-country-shes-never-been/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Two moose caught on camera brawling with a Christmas twist",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T21:12:43+00:00",
+   "summary": "A brawl between two bull moose had a festive flair after one of them became entangled in some Christmas lights.",
+   "url": "https://www.wlox.com/2026/12/18/two-moose-caught-camera-brawling-with-christmas-twist/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -130,6 +160,16 @@
    "marked": false
   },
   {
+   "title": "Plane entered rain showers before deadly crash near Horn Island, preliminary report says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T20:16:27+00:00",
+   "summary": "The report does not identify a probable cause for the Nov. 24 crash. Its findings are preliminary and could change as the investigation continues.",
+   "url": "https://www.wlox.com/2026/12/18/plane-entered-rain-showers-before-deadly-crash-near-horn-island-preliminary-report-says/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "At a rescue center in Miami, injured pelicans, ibises and other seabirds can recover",
    "source": "WXXV",
    "scope": "local",
@@ -146,6 +186,16 @@
    "published": "2026-12-18T20:00:32+00:00",
    "summary": "By HANNAH SCHOENBAUM Prosecutors said Thursday that they\u2019ve uncovered a \u201cmassive breach\u201d of national security that allowed people to pay for access to classified information and land jobs throughout the federal government. A pair of U.S. Navy employees led a yearslong scheme sell",
    "url": "https://www.wxxv25.com/justice-department-charges-5-in-alleged-scheme-to-sell-us-security-clearances/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "NTSB preliminary report reveals new details in deadly Horn Island plane crash",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T20:00:26+00:00",
+   "summary": "New details are emerging about the deadly plane crash that killed six people off Horn Island last month. According to a preliminary report released by the National Transportation Safety Board, the plane flying from New Orleans to Florida entered an area of rain showers. A Gulfpor",
+   "url": "https://www.wxxv25.com/ntsb-preliminary-report-reveals-new-details-in-deadly-horn-island-plane-crash/",
    "breaking": false,
    "marked": false
   },
@@ -386,56 +436,6 @@
    "published": "2026-12-18T16:44:35+00:00",
    "summary": "COPIAH COUNTY, Miss. (WJTV) - Two fatal crashes that occurred in Copiah County are under investigation. Copiah County Sheriff Byron Swilley said one crash occurred in the 3100 block of Gatesville Road around 11:00 p.m. on December 17, 2026. According to the sheriff, Chad McGee, 3",
    "url": "https://www.wjtv.com/news/local-news/38-year-old-man-killed-in-copiah-county-crash/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "U.S. Marshals offer up to $7,500 for info on Mississippi fugitive",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-18T16:26:11+00:00",
-   "summary": "MEMPHIS, Tenn. -- A reward of up to $7,500 is being offered for information about a fugitive charged in Coahoma and Panola Counties in Mississippi, the United States Marshals Service Gulf Coast Regional Fugitive Task Force said. Kesean Maddox, 22, is charged with kidnapping and a",
-   "url": "https://www.wjtv.com/news/state/u-s-marshals-offer-up-to-7500-for-info-on-mississippi-fugitive/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jackson police identify woman wanted in hit-and-run outside sports bar",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-18T16:23:41+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - Jackson police identified the woman, who is wanted for a hit-and-run that occurred outside Last Call Sports Bar. According to police, Bisa Williams ran over another woman and left the scene outside Last Call Sports Bar on November 14, 2026. Police said the",
-   "url": "https://www.wjtv.com/news/local-news/jackson-police-identify-woman-wanted-in-hit-and-run-outside-sports-bar/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "WXXV News 25\u2019s Asia Ellis previews YMCA ribbon cutting for new indoor pool",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T16:00:54+00:00",
-   "summary": "The Ocean Springs YMCA is hosting a ribbon cutting for their indoor pool this morning. That ceremony takes place at 11, ahead of that is a community open house until noon. Asia Ellis brings us a live report. Categories: Local News",
-   "url": "https://www.wxxv25.com/wxxv-news-25s-asia-ellis-previews-ymca-ribbon-cutting-for-new-indoor-pool/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate passes 5-year farm bill to shore up food and agriculture support, sending it to Trump",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T16:00:20+00:00",
-   "summary": "By KEVIN FREKING WASHINGTON (AP) \u2014 The Senate on Friday overwhelmingly passed a five-year farm bill that aims to shore up the federal safety net for farmers while delaying for two years looming changes to the nation\u2019s nutrition assistance program that were part of the big Republi",
-   "url": "https://www.wxxv25.com/senate-passes-5-year-farm-bill-to-shore-up-food-and-agriculture-support-sending-it-to-trump/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "'We are all Jacky': New York City gathers to mourn and remember chef Jacky Liang",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-18T15:37:51+00:00",
-   "summary": "\"Jacky deserves so much better.\"",
-   "url": "https://www.wjtv.com/news/national/mourners-gather-to-honor-slain-chef-jacky-liang-at-brooklyn-funeral-speakers-to-address-public/",
    "breaking": false,
    "marked": false
   }
