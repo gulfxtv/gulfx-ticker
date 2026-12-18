@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T10:46:43.429864+00:00",
+ "updated": "2026-12-18T11:16:24.380001+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 9 in 6h window"
+   "note": "10 items in feed, 10 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 1 in 6h window"
+   "note": "30 items in feed, 2 in 6h window"
   }
  },
  "items": [
@@ -60,22 +60,22 @@
    "marked": false
   },
   {
-   "title": "The average US 30-year mortgage rate eased to 7.15%, the lowest level since mid-November",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T05:00:18+00:00",
-   "summary": "By ALEX VEIGA The average long-term U.S. mortgage rate eased this week to a five-week low, a welcome shift for homebuyers at a time when a mostly upward march in home loan borrowing costs this year remains a drag on the housing market. The average 30-year fixed-rate mortgage rate",
-   "url": "https://www.wxxv25.com/the-average-us-30-year-mortgage-rate-eased-to-7-15-the-lowest-level-since-mid-november/",
+   "title": "Secretary-General Ant\u00f3nio Guterres bids farewell to the U.N. 'deeply troubled'",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T11:00:00+00:00",
+   "summary": "Ant\u00f3nio Guterres says he's \"deeply troubled by the state of our world,\" but keeps an \"abiding faith in the power of multilateralism,\" as he prepares to leave the job of U.N. chief at the end of the month.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6081624/un-secretary-general-antonio-guterres",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "S&P 500 soars 3.2%, and the Dow jumps more than 1,000 points after AI stocks keep rallying",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T05:00:02+00:00",
-   "summary": "By STAN CHOE NEW YORK (AP) \u2014 Wall Street rocketed higher Thursday as Nvidia and other stocks tied to the artificial intelligence boom kept rallying. The S&P 500 jumped 3.2% for its second-best day of the year and its first back-to-back gain of at least 1% since August. The index ",
-   "url": "https://www.wxxv25.com/sp-500-soars-3-2-and-the-dow-jumps-more-than-1000-points-after-ai-stocks-keep-rallying/",
+   "title": "Celebrity Comebacks and a Round with Girls Gotta Eat | Straight Up with Vlad and Kelly",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T11:00:00+00:00",
+   "summary": "This week, Girls Gotta Eat's Rayna Greenberg and Ashley Hesseltine join Vlad and Kelly to debate AI flirting, why a bar-to-DM move is an orange flag, and whether the JT doc is image rehab gone wrong\u2026plus why that \"apologize to nobody\" energy only really works for men.",
+   "url": "https://www.cbsnews.com/video/celebrity-comebacks-round-girls-gotta-eat-straight-up-with-vlad-and-kelly/",
    "breaking": false,
    "marked": false
   },
@@ -90,6 +90,16 @@
    "marked": false
   },
   {
+   "title": "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "Our readers are curious about all kinds of topics \u2014 take a look at the list of most viewed stories.",
+   "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Washington ditched a plan to teach kids to read. New research suggests it was working",
    "source": "NPR News",
    "scope": "national",
@@ -100,12 +110,12 @@
    "marked": false
   },
   {
-   "title": "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
+   "title": "Jacky Liang's family and community gather to mourn his death in Brooklyn",
    "source": "NPR News",
    "scope": "national",
    "published": "2026-12-18T10:00:00+00:00",
-   "summary": "Our readers are curious about all kinds of topics \u2014 take a look at the list of most viewed stories.",
-   "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
+   "summary": "Chinese immigrant Liang Jie Cai, known as Jacky, is remembered as being polite and hardworking. His death, after a brutal beating on a New York subway platform, has sparked outrage and sadness.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6081656/jacky-liang-funeral",
    "breaking": false,
    "marked": false
   },
@@ -136,16 +146,6 @@
    "published": "2026-12-18T10:00:00+00:00",
    "summary": "The killing of UnitedHealthcare CEO Brian Thompson has been described by prosecutors as a political execution. Letters from Thompson's family and Mangione's relatives detail personal devastation.",
    "url": "https://www.npr.org/2026/12/18/nx-s1-6078622/mangione-sentencing-shooting-death-health-care-ceo",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Jacky Liang's family and community gather to mourn his death in Brooklyn",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-18T10:00:00+00:00",
-   "summary": "Chinese immigrant Liang Jie Cai, known as Jacky, is remembered as being polite and hardworking. His death, after a brutal beating on a New York subway platform, has sparked outrage and sadness.",
-   "url": "https://www.npr.org/2026/12/18/nx-s1-6081656/jacky-liang-funeral",
    "breaking": false,
    "marked": false
   },
