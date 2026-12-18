@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T16:17:25.346003+00:00",
+ "updated": "2026-12-18T16:46:33.192689+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 6 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -40,10 +40,20 @@
  },
  "items": [
   {
+   "title": "38-year-old man killed in Copiah County crash",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T16:44:35+00:00",
+   "summary": "COPIAH COUNTY, Miss. (WJTV) - A 38-year-old man was killed during a crash in Copiah County. Copiah County Sheriff Byron Swilley said the incident occurred in the 3100 block of Gatesville Road around 11:00 p.m. on December 17, 2026. According to the sheriff, Chad McGee, of Simpson",
+   "url": "https://www.wjtv.com/news/local-news/38-year-old-man-killed-in-copiah-county-crash/",
+   "breaking": true,
+   "marked": false
+  },
+  {
    "title": "Appeals court overturns Richard Allen's convictions in Delphi murders",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-18T15:55:53+00:00",
+   "published": "2026-12-18T16:43:43+00:00",
    "summary": "An Indiana appeals court has overturned Richard Allen's convictions for the 2017 murders of Libby German and Abby Williams in Delphi.",
    "url": "https://www.cbsnews.com/news/richard-allen-convictions-overturned-delphi-murders-indiana/",
    "breaking": true,
@@ -60,13 +70,23 @@
    "marked": false
   },
   {
-   "title": "New investigation into deadly Florida campsite shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T15:08:10+00:00",
-   "summary": "Florida officials indicated plans to renew their investigation into the deadly shooting of a 19-year-old college student at a campsite, based on new developments in the case.",
-   "url": "https://www.cbsnews.com/video/new-investigation-into-deadly-florida-campsite-shooting/",
-   "breaking": true,
+   "title": "U.S. Marshals offer up to $7,500 for info on Mississippi fugitive",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T16:26:11+00:00",
+   "summary": "MEMPHIS, Tenn. -- A reward of up to $7,500 is being offered for information about a fugitive charged in Coahoma and Panola Counties in Mississippi, the United States Marshals Service Gulf Coast Regional Fugitive Task Force said. Kesean Maddox, 22, is charged with kidnapping and a",
+   "url": "https://www.wjtv.com/news/state/u-s-marshals-offer-up-to-7500-for-info-on-mississippi-fugitive/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jackson police identify woman wanted in hit-and-run outside sports bar",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T16:23:41+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - Jackson police identified the woman, who is wanted for a hit-and-run that occurred outside Last Call Sports Bar. According to police, Bisa Williams ran over another woman and left the scene outside Last Call Sports Bar on November 14, 2026. Police said the",
+   "url": "https://www.wjtv.com/news/local-news/jackson-police-identify-woman-wanted-in-hit-and-run-outside-sports-bar/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -74,7 +94,7 @@
    "source": "WXXV",
    "scope": "local",
    "published": "2026-12-18T16:00:54+00:00",
-   "summary": "The Ocean Springs YMCA is hosting a ribbon cutting for their indoor pool this morning. That ceremony takes place at 11, ahead of that is a community open house until noon. Asia Ellis brings us a live report.",
+   "summary": "The Ocean Springs YMCA is hosting a ribbon cutting for their indoor pool this morning. That ceremony takes place at 11, ahead of that is a community open house until noon. Asia Ellis brings us a live report. Categories: Local News",
    "url": "https://www.wxxv25.com/wxxv-news-25s-asia-ellis-previews-ymca-ribbon-cutting-for-new-indoor-pool/",
    "breaking": false,
    "marked": false
@@ -160,6 +180,66 @@
    "marked": false
   },
   {
+   "title": "16 migrants, including 8 children, dead in shipwreck off Italian island",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T16:35:53+00:00",
+   "summary": "Lampedusa sits just 90 miles off the coast of Tunisia and is an entry point for migrants hoping to reach Europe.",
+   "url": "https://www.cbsnews.com/news/migrants-dead-shipwreck-italy-lampedusa-island/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What defined the health industry in 2026 \u2014 and what to expect in 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T16:32:00+00:00",
+   "summary": "Here's a look back on the health developments that made headlines in 2026, and what might make the news in 2027.",
+   "url": "https://www.cbsnews.com/news/health-news-2026-2027-glp-1-costs-outbreaks/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Luigi Mangione awaits federal sentencing inside NYC courtroom",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T16:30:00+00:00",
+   "summary": "Luigi Mangione will be sentenced Friday morning after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
+   "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Samuel L. Jackson talks \"Frisco King,\" career, success in long marriage",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T16:22:00+00:00",
+   "summary": "Samuel L. Jackson stars in \"Frisco King,\" a spinoff of the wildly successful show \"Tulsa King.\"",
+   "url": "https://www.cbsnews.com/video/samuel-l-jackson-talks-frisco-king-career-success-in-long-marriage/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jon Batiste calls new music \"a love letter to the piano\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T16:14:48+00:00",
+   "summary": "Jon Batiste released three Grammy-nominated albums in 2026. He joins \"CBS Mornings\" to share his love of music.",
+   "url": "https://www.cbsnews.com/video/jon-batiste-calls-new-music-a-love-letter-to-the-piano/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Olivia Rodrigo says she skipped teen rebellion",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T16:14:42+00:00",
+   "summary": "Olivia Rodrigo jokes that she had no chance of using a fake ID after \"drivers license\" came out. \"I think everyone kinda knew how old I was,\" she said. \"I kinda shot myself in the foot with that one.\"",
+   "url": "https://www.cbsnews.com/video/olivia-rodrigo-says-she-skipped-teen-rebellion/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "After 17 years at $7.25, the federal minimum wage faces a $25 push",
    "source": "CBS News",
    "scope": "national",
@@ -240,16 +320,6 @@
    "marked": false
   },
   {
-   "title": "Luigi Mangione awaits federal sentencing inside NYC courtroom",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T15:44:09+00:00",
-   "summary": "Luigi Mangione will be sentenced Friday morning after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
-   "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "In the fight over the Epstein files, Thomas Massie gets the last word over Trump",
    "source": "NPR News",
    "scope": "national",
@@ -310,46 +380,6 @@
    "marked": false
   },
   {
-   "title": "Teen girl arrested after Jacky Liang's fatal NYC subway beating released",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T15:02:15+00:00",
-   "summary": "A 15-year-old girl who was arrested after the fatal New York City subway beating of chef Jacky Liang has been released on a judge's order.",
-   "url": "https://www.cbsnews.com/video/teen-girl-arrested-after-jacky-liangs-fatal-nyc-subway-beating-released/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "New questions after Lutnick shifts blame for Nvidia chip smuggling scandal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T14:57:15+00:00",
-   "summary": "Commerce Secretary Howard Lutnick testified about his part in the Nvidia chip smuggling scandal.",
-   "url": "https://www.cbsnews.com/video/new-questions-after-lutnick-shifts-blame-for-nvidia-chip-smuggling-scandal/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Andy Burnham's stunning plan to abolish the House of Lords, a 700-year-old institution",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T14:56:46+00:00",
-   "summary": "Prime Minister Andy Burnham announced plans for a major overhaul of the British government. CBS News' Ramy Inocencio explains.",
-   "url": "https://www.cbsnews.com/video/andy-burnhams-stunning-plan-to-abolish-the-house-of-lords-700-year-old-institution/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Congress defies Trump over Epstein files bill",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T14:54:07+00:00",
-   "summary": "The House and Senate voted to override President Trump's veto of a bill to release additional information in the case of Jeffrey Epstein.",
-   "url": "https://www.cbsnews.com/video/congress-defies-trump-over-epstein-files-bill/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Whistleblower warns FAA's 'hasty' rollout of AI tool puts flying public at risk",
    "source": "NPR News",
    "scope": "national",
@@ -406,36 +436,6 @@
    "published": "2026-12-18T13:03:38+00:00",
    "summary": "An uneasy time for Turning Point USA's annual event for young conservatives, as Trump suffers setbacks in Washington.",
    "url": "https://www.npr.org/2026/12/18/nx-s1-6084845/charlie-kirk-americafest-post-trump-future",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Elizabeth Holmes seeks prison release, alleging suppressed data",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T12:48:26+00:00",
-   "summary": "Lawyers for the disgraced founder of Theranos say recently accessed data includes more than 28 million files of patient data, test results and clinical-lab records.",
-   "url": "https://www.cbsnews.com/news/elizabeth-holmes-seeks-prison-release-alleges-suppressed-data/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-18T12:24:39+00:00",
-   "summary": "Congress voted to override a veto and pass a bill to compel the release of more Epstein documents. And, Luigi Mangione could face life in prison for the killing of Brian Thompson.",
-   "url": "https://www.npr.org/2026/12/18/g-s1-160229/up-first-newsletter-epstein-bill-veto-luigi-mangione-jacky-liang-lutnick-testimony",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "How does parental leave affect consumption habits?",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-18T12:00:00+00:00",
-   "summary": "How do babies change their parent's consumption habits? A new paper takes a look at what their baby might mean for their spending.",
-   "url": "https://www.npr.org/sections/planet-money/2026/12/18/nx-s1-6081713/how-does-parental-leave-affect-consumption-habits",
    "breaking": false,
    "marked": false
   }
