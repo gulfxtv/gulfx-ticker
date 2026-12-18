@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T16:46:33.192689+00:00",
+ "updated": "2026-12-18T17:17:07.850110+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 4 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 10 in 6h window"
+   "note": "10 items in feed, 9 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,11 +40,11 @@
  },
  "items": [
   {
-   "title": "38-year-old man killed in Copiah County crash",
+   "title": "Two fatal crashes under investigation in Copiah County",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-18T16:44:35+00:00",
-   "summary": "COPIAH COUNTY, Miss. (WJTV) - A 38-year-old man was killed during a crash in Copiah County. Copiah County Sheriff Byron Swilley said the incident occurred in the 3100 block of Gatesville Road around 11:00 p.m. on December 17, 2026. According to the sheriff, Chad McGee, of Simpson",
+   "summary": "COPIAH COUNTY, Miss. (WJTV) - Two fatal crashes that occurred in Copiah County are under investigation. Copiah County Sheriff Byron Swilley said one crash occurred in the 3100 block of Gatesville Road around 11:00 p.m. on December 17, 2026. According to the sheriff, Chad McGee, 3",
    "url": "https://www.wjtv.com/news/local-news/38-year-old-man-killed-in-copiah-county-crash/",
    "breaking": true,
    "marked": false
@@ -53,20 +53,30 @@
    "title": "Appeals court overturns Richard Allen's convictions in Delphi murders",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-18T16:43:43+00:00",
+   "published": "2026-12-18T17:06:08+00:00",
    "summary": "An Indiana appeals court has overturned Richard Allen's convictions for the 2017 murders of Libby German and Abby Williams in Delphi.",
    "url": "https://www.cbsnews.com/news/richard-allen-convictions-overturned-delphi-murders-indiana/",
    "breaking": true,
    "marked": false
   },
   {
-   "title": "AI solved an Epstein files mystery, and maybe killed a privacy tool",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T15:20:35+00:00",
-   "summary": "The latest ChatGPT model was able to transform some 109 pages of shredded Epstein files into 182 reconstructed panels.",
-   "url": "https://www.cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files/",
-   "breaking": true,
+   "title": "Medicaid recipients can volunteer to meet new work requirements. Millions could still lose coverage",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T17:00:34+00:00",
+   "summary": "By GABRIELA AOUN ANGUEIRA and FATIMA HUSSEIN WASHINGTON (AP) \u2014 When new Medicaid work requirements take effect next month, recipients will have another way to keep their health coverage: volunteering. The option could spark a rise in volunteerism and provide an important backstop",
+   "url": "https://www.wxxv25.com/medicaid-recipients-can-volunteer-to-meet-new-work-requirements-millions-could-still-lose-coverage/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Beau Rivage, MGM Resorts Foundation give back to South Mississippi nonprofits",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T17:00:34+00:00",
+   "summary": "Local nonprofits are getting a financial boost to help make a difference across South Mississippi. MGM Resorts Foundation and Beau Rivage are supporting organizations working to address needs like homelessness, domestic violence, and children\u2019s education. Helping build a stronger",
+   "url": "https://www.wxxv25.com/beau-rivage-mgm-resorts-foundation-give-back-to-south-mississippi-nonprofits/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -180,6 +190,26 @@
    "marked": false
   },
   {
+   "title": "Luigi Mangione awaits federal sentencing inside NYC courtroom",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T17:11:27+00:00",
+   "summary": "Luigi Mangione will be sentenced Friday morning after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
+   "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Retailers pull AI toys after tests find talk of sex and knives",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T17:00:37+00:00",
+   "summary": "Some AI-powered talking toys have landed on the naughty lists of major U.S. retailers this holiday season.",
+   "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "16 migrants, including 8 children, dead in shipwreck off Italian island",
    "source": "CBS News",
    "scope": "national",
@@ -196,16 +226,6 @@
    "published": "2026-12-18T16:32:00+00:00",
    "summary": "Here's a look back on the health developments that made headlines in 2026, and what might make the news in 2027.",
    "url": "https://www.cbsnews.com/news/health-news-2026-2027-glp-1-costs-outbreaks/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Luigi Mangione awaits federal sentencing inside NYC courtroom",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T16:30:00+00:00",
-   "summary": "Luigi Mangione will be sentenced Friday morning after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
-   "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
    "breaking": false,
    "marked": false
   },
@@ -340,6 +360,16 @@
    "marked": false
   },
   {
+   "title": "AI solved an Epstein files mystery, and maybe killed a privacy tool",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T15:20:35+00:00",
+   "summary": "The latest ChatGPT model was able to transform some 109 pages of shredded Epstein files into 182 reconstructed panels.",
+   "url": "https://www.cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "AI reconstructs shredded Epstein files",
    "source": "CBS News",
    "scope": "national",
@@ -366,16 +396,6 @@
    "published": "2026-12-18T15:16:06+00:00",
    "summary": "The president and co-founder of the AI company behind Claude is now worth more than $33 billion, according to Bloomberg's Billionaires Index.",
    "url": "https://www.cbsnews.com/news/daniela-amodei-net-worth-anthropic-richest-self-made-woman/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Luigi Mangione faces possible life sentence",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T15:10:28+00:00",
-   "summary": "Luigi Mangione pleaded guilty to federal charges in the murder of UnitedHealthcare CEO Brian Thompson. Now, a federal court in Manhattan will sentence him.",
-   "url": "https://www.cbsnews.com/video/luigi-mangione-faces-possible-life-sentence/",
    "breaking": false,
    "marked": false
   },
@@ -416,26 +436,6 @@
    "published": "2026-12-18T13:29:00+00:00",
    "summary": "The decisions you make about your debt now could have a lasting impact on your finances in 2027.",
    "url": "https://www.cbsnews.com/news/debt-moves-to-make-before-new-year-2027/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Remembering artist, writer and filmmaker Frank Miller",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-18T13:12:39+00:00",
-   "summary": "Miller, who died Dec. 6, wrote influential series for both the Marvel and DC Comics franchises. His credits include Sin City, The Amazing Spider-Man and Daredevil . Originally broadcast in 2005.",
-   "url": "https://www.npr.org/2026/12/18/nx-s1-6083906/remembering-artist-writer-and-filmmaker-frank-miller",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "The organization Charlie Kirk founded looks to a post-Trump future",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-18T13:03:38+00:00",
-   "summary": "An uneasy time for Turning Point USA's annual event for young conservatives, as Trump suffers setbacks in Washington.",
-   "url": "https://www.npr.org/2026/12/18/nx-s1-6084845/charlie-kirk-americafest-post-trump-future",
    "breaking": false,
    "marked": false
   }

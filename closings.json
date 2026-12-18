@@ -14,7 +14,7 @@
   },
   "Harrison County School District": {
    "status": "ok",
-   "note": "homepage fetched (10252 chars), 0 current closing announcements",
+   "note": "homepage fetched (17085 chars), 0 current closing announcements",
    "closings": 0
   },
   "Gulfport School District": {
@@ -28,8 +28,8 @@
    "closings": 0
   },
   "Jackson County School District": {
-   "status": "blocked",
-   "note": "HTTP Error 403: Forbidden",
+   "status": "ok",
+   "note": "homepage fetched (58 chars), 0 current closing announcements",
    "closings": 0
   },
   "Hancock County School District": {
@@ -59,8 +59,8 @@
   },
   "Pascagoula-Gautier School District": {
    "status": "ok",
-   "note": "homepage fetched (17256 chars), 0 current closing announcements",
-   "closings": 0
+   "note": "homepage fetched (12485 chars), 2 current closing announcements",
+   "closings": 2
   },
   "Pearl River County School District": {
    "status": "ok",
@@ -78,10 +78,25 @@
    "closings": 0
   },
   "Hattiesburg Public School District": {
-   "status": "ok",
-   "note": "homepage fetched (58 chars), 0 current closing announcements",
+   "status": "blocked",
+   "note": "HTTP Error 403: Forbidden",
    "closings": 0
   }
  },
- "closings": []
+ "closings": [
+  {
+   "district": "Pascagoula-Gautier School District",
+   "type": "Early dismissal",
+   "date": "2026-12-18",
+   "detail": "Important Dates to Remember:Early Dismissal: Friday, December 18Holiday Break: Mo...",
+   "url": "https://www.pgsd.ms/"
+  },
+  {
+   "district": "Pascagoula-Gautier School District",
+   "type": "Early dismissal",
+   "date": "2026-12-18",
+   "detail": "December 15, 2026 Early Dismissal this Friday, December 18, 2026 The Pascagoula-Gautier School District will have early dismissal (60% day) this Friday, December 18, 2026.",
+   "url": "https://www.pgsd.ms/"
+  }
+ ]
 }
