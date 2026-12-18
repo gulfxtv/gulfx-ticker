@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T19:46:40.361012+00:00",
+ "updated": "2026-12-18T20:17:20.650957+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 10 in 6h window"
+   "note": "20 items in feed, 9 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 8 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 5 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -40,12 +40,22 @@
  },
  "items": [
   {
-   "title": "Murder suspect and alleged accomplice captured, Rankin County sheriff says",
-   "source": "WLOX",
+   "title": "NTSB preliminary report reveals new details in deadly Horn Island plane crash",
+   "source": "WXXV",
    "scope": "local",
-   "published": "2026-12-18T18:26:45+00:00",
-   "summary": "The suspect and his accomplice wanted in connection with a murder in Rankin County on Thursday have been captured.",
-   "url": "https://www.wlox.com/2026/12/18/murder-suspect-alleged-accomplice-captured-rankin-county-sheriff-says/",
+   "published": "2026-12-18T20:00:26+00:00",
+   "summary": "New details are emerging about the deadly plane crash that killed six people off Horn Island last month. According to a preliminary report released by the National Transportation Safety Board, the plane flying from New Orleans to Florida entered an area of rain showers. A Gulfpor",
+   "url": "https://www.wxxv25.com/ntsb-preliminary-report-reveals-new-details-in-deadly-horn-island-plane-crash/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "CEO's widow reveals last text he sent before he was murdered",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T20:05:00+00:00",
+   "summary": "Paulette Thompson cried in court as she read her victim impact statement and remarks on behalf of her sons in court Friday.",
+   "url": "https://www.cbsnews.com/news/mangione-sentencing-united-healthcare-ceo-widow-family-shattered-killing/",
    "breaking": true,
    "marked": false
   },
@@ -67,6 +77,26 @@
    "summary": "The decentralized group espouses violence against most nonwhite groups, including Jews, African Americans and LGBTQ+ individuals.",
    "url": "https://www.cbsnews.com/news/us-designates-maniac-murder-cult-terrorist-group/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "At a rescue center in Miami, injured pelicans, ibises and other seabirds can recover",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T20:00:34+00:00",
+   "summary": "By ALIE SKOWRONSKI MIAMI (AP) \u2014 Boats hummed in the bay as Neil Krasner wiped sweat from his white beard with the back of his heavily tattooed arm. Krasner\u2019s shift at Pelican Harbor Seabird Rescue had just begun. He has volunteered there a few times a week for the past 14 years, ",
+   "url": "https://www.wxxv25.com/at-a-rescue-center-in-miami-injured-pelicans-ibises-and-other-seabirds-can-recover/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Justice Department charges 5 in alleged scheme to sell US security clearances",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T20:00:32+00:00",
+   "summary": "By HANNAH SCHOENBAUM Prosecutors said Thursday that they\u2019ve uncovered a \u201cmassive breach\u201d of national security that allowed people to pay for access to classified information and land jobs throughout the federal government. A pair of U.S. Navy employees led a yearslong scheme sell",
+   "url": "https://www.wxxv25.com/justice-department-charges-5-in-alleged-scheme-to-sell-us-security-clearances/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -146,6 +176,16 @@
    "published": "2026-12-18T18:31:00+00:00",
    "summary": "NATCHEZ, Miss. (WJTV) - The Adams County Sheriff's Office announced a Natchez man, who was wanted in Louisiana for indecent behavior with a juvenile, was arrested at an apartment complex. Adams County Sheriff Travis Patten said deputies responded to Riverbreeze Apartments in Natc",
    "url": "https://www.wjtv.com/news/local-news/natchez-man-arrested-on-felony-warrant-for-indecent-behavior/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Murder suspect and alleged accomplice captured, Rankin County sheriff says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T18:26:45+00:00",
+   "summary": "The suspect and his accomplice wanted in connection with a murder in Rankin County on Thursday have been captured.",
+   "url": "https://www.wlox.com/2026/12/18/murder-suspect-alleged-accomplice-captured-rankin-county-sheriff-says/",
    "breaking": false,
    "marked": false
   },
@@ -344,7 +384,7 @@
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-18T15:37:51+00:00",
-   "summary": "Family and friends of Jie Cai \u201cJacky\u201d Liang gathered Friday morning to lay him to rest and say their final goodbyes.",
+   "summary": "\"Jacky deserves so much better.\"",
    "url": "https://www.wjtv.com/news/national/mourners-gather-to-honor-slain-chef-jacky-liang-at-brooklyn-funeral-speakers-to-address-public/",
    "breaking": false,
    "marked": false
@@ -380,12 +420,12 @@
    "marked": false
   },
   {
-   "title": "Flu cases climbing earlier than normal in Mississippi, officials say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T14:08:05+00:00",
-   "summary": "Mississippi health officials are urging people to stay updated on their vaccinations this holiday season.",
-   "url": "https://www.wlox.com/2026/12/18/flu-cases-climbing-earlier-than-normal-mississippi-officials-say/",
+   "title": "Mike Johnson says he doubts there's a smoking gun in Epstein files",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T20:12:45+00:00",
+   "summary": "In an interview with CBS News' Bob Costa, House Speaker Mike Johnson also said Trump isn't upset with House Republicans, who voted to override his veto of the bill to release the remaining Epstein files.",
+   "url": "https://www.cbsnews.com/news/house-speaker-mike-johnson-epstein-files-vote-interview/",
    "breaking": false,
    "marked": false
   },
@@ -393,49 +433,9 @@
    "title": "Luigi Mangione federal sentencing underway inside NYC courtroom",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-18T19:34:25+00:00",
+   "published": "2026-12-18T20:10:18+00:00",
    "summary": "Luigi Mangione is being sentenced Friday after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
    "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Brian Thompson's family members read victim impact statements at Luigi Mangione sentencing hearing",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T19:12:33+00:00",
-   "summary": "Luigi Mangione will be sentenced Friday after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson in Midtown Manhattan in 2024. CBS News' Lilia Luciano and Caroline Polisi have more.",
-   "url": "https://www.cbsnews.com/video/brian-thompsons-family-members-read-victim-impact-statements-at-luigi-mangione-sentencing-hearing/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Funeral held for subway attack victim Jacky Liang",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T19:02:00+00:00",
-   "summary": "Family, friends and community leaders paid their respects Friday to 42-year-old Jacky Liang, the Brooklyn chef who was fatally beaten on the New York City subway. CBS News' Shanelle Kaul has more.",
-   "url": "https://www.cbsnews.com/video/funeral-held-for-subway-beating-victim-jacky-liang/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Architect for Trump's D.C. golf course overhaul no longer involved",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T18:56:00+00:00",
-   "summary": "President Trump has for months touted golf course designer Tom Fazio's work on his plan to overhaul East Potomac Golf Links in Washington, D.C.",
-   "url": "https://www.cbsnews.com/news/tom-fazio-east-potomac-golf-links-trump-washington-dc-course/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Why Luigi Mangione could be sentenced to life in prison",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T18:45:14+00:00",
-   "summary": "Luigi Mangione is awaiting federal sentencing in the killing of UnitedHealthcare CEO Brian Thompson. CBS News legal contributor Caroline Polisi has more.",
-   "url": "https://www.cbsnews.com/video/why-luigi-mangione-could-be-sentenced-to-life-in-prison/",
    "breaking": false,
    "marked": false
   }
