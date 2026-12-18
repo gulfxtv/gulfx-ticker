@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T04:18:02.913280+00:00",
+ "updated": "2026-12-18T04:46:14.750597+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "3 killed in latest U.S. strike on alleged drug boat in Caribbean",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T04:38:45+00:00",
+   "summary": "The attack brings the death toll in the U.S. military's drug boat strikes in Latin America to more than 250 people since the Trump administration began targeting those it calls \"narco-terrorists\" in September 2025.",
+   "url": "https://www.cbsnews.com/news/us-strike-alleged-drug-boat-caribbean/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Breaking down Lutnick's claims from testimony on chip scandal",
    "source": "CBS News",
@@ -48,6 +58,26 @@
    "url": "https://www.cbsnews.com/news/breaking-down-lutnicks-claims-during-his-congressional-testimony-on-nvidia-chip-scandal/",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "Budweiser Clydesdales stop in Bay St. Louis on Mississippi Coast route",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T04:15:10+00:00",
+   "summary": "The Budweiser Clydesdales are continuing their canter across the Mississippi Coast with a stop in Bay St. Louis this evening.",
+   "url": "https://www.wlox.com/2026/12/18/budweiser-clydesdales-stop-bay-st-louis-mississippi-coast-route/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Gulfport first-grader wins $500 on day 6 of state treasurer\u2019s Christmas giveaway",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T04:13:36+00:00",
+   "summary": "A Gulfport first grader is getting a head start on saving for college.",
+   "url": "https://www.wlox.com/2026/12/18/gulfport-first-grader-wins-500-day-6-state-treasurers-christmas-giveaway/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Harrison County commission approves permit for 225-lot Saucier subdivision",
@@ -376,36 +406,6 @@
    "published": "2026-12-17T22:52:57+00:00",
    "summary": "The Moss Point Police Department is investigating a shooting that killed a 38-year-old resident, Chief of Police Dennis Stevenson said Thursday afternoon.",
    "url": "https://www.wlox.com/2026/12/17/police-investigating-moss-point-shooting-that-killed-one-chief-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Frosty start Friday, monitoring severe weather risk next week",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T22:39:05+00:00",
-   "summary": "WLOX First Alert Forecast",
-   "url": "https://www.wlox.com/2024/02/05/clouds-clear-tonight-gorgeous-weather-tuesday/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Moss Point Police Department investigating fatal shooting of 38-year-old man",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T22:36:34+00:00",
-   "summary": "The Moss Point Police Department is actively investigating a shooting that resulted in the death of a 38-year-old Moss Point resident. On Wednesday, December 16, 2026, at approximately 8:15 p.m., officers with the Moss Point Police Department responded to a reported shooting in t",
-   "url": "https://www.wxxv25.com/moss-point-police-department-investigating-fatal-shooting-of-38-year-old-man/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "See what Lutnick knew about Megaspeed chips, and when he knew it",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T22:24:51+00:00",
-   "summary": "Commerce Secretary Howard Lutnick faced a grilling from senators about what he knew about Nvidia and Jensen Huang and possible chip smuggling to China and when he knew it.",
-   "url": "https://www.wlox.com/2026/12/17/see-what-lutnick-knew-about-megaspeed-chips-when-he-knew-it/",
    "breaking": false,
    "marked": false
   },
