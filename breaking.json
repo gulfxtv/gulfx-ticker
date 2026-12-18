@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T06:16:09.824497+00:00",
+ "updated": "2026-12-18T06:46:45.920723+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 9 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 22 in 6h window"
+   "note": "30 items in feed, 19 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Officials to reboot investigation into deadly campsite shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T06:38:20+00:00",
+   "summary": "State authorities indicated they would reboot their investigation into a shooting last month at a campsite in the Florida Panhandle that killed a 19-year-old college student.",
+   "url": "https://www.cbsnews.com/news/florida-campsite-shooting-investigation-rebooted-carey-vinson/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Breaking down Lutnick's claims from testimony on chip scandal",
    "source": "CBS News",
@@ -270,26 +280,6 @@
    "marked": false
   },
   {
-   "title": "Retired fire truck donated to Hancock County students for restoration project",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T00:41:27+00:00",
-   "summary": "Retired fire truck donated to Hancock County students for restoration project",
-   "url": "https://www.wlox.com/2026/12/18/retired-fire-truck-donated-hancock-county-students-restoration-project/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Former Shreveport-Bossier Mavericks announce move to Mississippi Coast",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T00:20:07+00:00",
-   "summary": "The former Shreveport-Bossier Mavericks have announced a move to the Mississippi Coast in association with Mississippi Community Christian College.",
-   "url": "https://www.wlox.com/2026/12/18/former-shreveport-bossier-mavericks-announce-move-mississippi-coast/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "3 killed in latest U.S. strike on alleged drug boat in Caribbean",
    "source": "CBS News",
    "scope": "national",
@@ -326,16 +316,6 @@
    "published": "2026-12-18T02:44:00+00:00",
    "summary": "The Pentagon has extended the USS George H.W. Bush aircraft carrier's deployment again, after already spending over eight months at sea, multiple U.S. officials said.",
    "url": "https://www.cbsnews.com/news/uss-george-hw-bushs-aircraft-carrier-deployment-extended-iran-war/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Officials to reboot investigation into deadly campsite shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T02:26:56+00:00",
-   "summary": "State authorities indicated they would reboot their investigation into a shooting last month at a campsite in the Florida Panhandle that killed a 19-year-old college student.",
-   "url": "https://www.cbsnews.com/news/florida-campsite-shooting-investigation-rebooted-carey-vinson/",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +416,26 @@
    "published": "2026-12-18T01:09:35+00:00",
    "summary": "Lauren Leader, an advocate for Epstein survivors and co-founder of the nonprofit All In Together, joins \"The Daily Report\" to share her reaction to President Trump's veto of the new transparency bill and Congress' decision to override it.",
    "url": "https://www.cbsnews.com/video/advocate-for-epstein-survivors-reacts-to-trumps-veto-of-new-bill-congress-override/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Why AI spending growth is expected to slow in 2027",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T01:00:00+00:00",
+   "summary": "AI companies' spending growth is expected to slow down in 2027, according to Moody's Analytics data and CBS News reporting. Megan Cerullo explains why that is.",
+   "url": "https://www.cbsnews.com/video/ai-companies-expected-to-slow-down-spending-in-2027/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Why the 15-year-old girl accused in Jacky Liang's killing was released from custody",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T00:54:10+00:00",
+   "summary": "The 15-year-old girl charged in connection with the fatal subway beating of Jie Cai \"Jacky\" Liang in New York City was granted release by a judge Thursday. CBS News' Shanelle Kaul reports.",
+   "url": "https://www.cbsnews.com/video/why-the-15-year-old-girl-accused-in-jacky-liangs-killing-was-released-from-custody/",
    "breaking": false,
    "marked": false
   }
