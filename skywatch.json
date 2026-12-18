@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T17:47:26-06:00",
+ "generated": "2026-12-17T18:16:59-06:00",
  "iss_passes": [],
  "meteor": {
   "name": "Ursids",
@@ -8,22 +8,22 @@
   "nights_until": 5
  },
  "space_weather": {
-  "kp_now": 0.33,
+  "kp_now": 2.33,
   "forecast": [
-   {
-    "date": "2026-12-18",
-    "max_kp": 2.67
-   },
    {
     "date": "2026-12-19",
     "max_kp": 3.33
    },
    {
     "date": "2026-12-20",
+    "max_kp": 5.0
+   },
+   {
+    "date": "2026-12-21",
     "max_kp": 3.33
    }
   ],
-  "aurora_flag": false,
+  "aurora_flag": true,
   "aurora_note": "No aurora expected on the Mississippi Gulf Coast — visibility here generally needs Kp 7 or higher."
  },
  "sources": "CelesTrak TLE + Skyfield · IMO shower calendar · NOAA SWPC"

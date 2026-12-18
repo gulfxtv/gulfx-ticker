@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T17:50:41-06:00",
+ "generated": "2026-12-17T18:19:28-06:00",
  "sources": "USGS Earthquake Hazards Program \u00b7 NOAA Space Weather Prediction Center",
  "earthquakes": {
   "center": "Gulfport, MS",
@@ -76,28 +76,28 @@
   "note": "USGS-cataloged earthquakes only \u2014 quarry blasts excluded, and very small Gulf quakes may never be cataloged. This is one of the quietest seismic corners of the country."
  },
  "space_weather": {
-  "kp_now": 0.33,
-  "kp_period_start_utc": "2026-12-17T18:00:00",
+  "kp_now": 2.33,
+  "kp_period_start_utc": "2026-12-17T21:00:00",
   "kp_forecast_daily_max": [
-   {
-    "date_local": "2026-12-17",
-    "max_kp": 2.67
-   },
    {
     "date_local": "2026-12-18",
     "max_kp": 2.67
    },
    {
     "date_local": "2026-12-19",
-    "max_kp": 3.33
+    "max_kp": 5.0
+   },
+   {
+    "date_local": "2026-12-20",
+    "max_kp": 4.67
    }
   ],
-  "kp_peak_forecast": 3.33,
+  "kp_peak_forecast": 5.0,
   "geomagnetic_storm": false,
   "aurora_possible_here": false,
-  "aurora_note": "No aurora expected on the Mississippi Gulf Coast \u2014 visibility here generally needs Kp 7 or higher.",
+  "aurora_note": "Geomagnetic storm levels are forecast, but at 30.4N that is still very unlikely to put aurora over the Coast \u2014 visibility here generally needs Kp 7 or higher.",
   "noaa_scales": {
-   "as_of_utc": "2026-12-17T23:48:00Z",
+   "as_of_utc": "2026-12-18T00:18:00Z",
    "current": {
     "R": {
      "scale": 0,
@@ -118,7 +118,7 @@
     "G": "Geomagnetic storms"
    },
    "today_forecast": {
-    "date_utc": "2026-12-17",
+    "date_utc": "2026-12-18",
     "minor_radio_blackout_probability_pct": 1,
     "major_radio_blackout_probability_pct": 1,
     "solar_radiation_storm_probability_pct": 1,
@@ -131,15 +131,15 @@
   "ovation_aurora": {
    "percent_at_gulfport_now": 0,
    "grid_cell": "271E, 30N (nearest NOAA OVATION cell to Gulfport)",
-   "observation_time_utc": "2026-12-17T23:43:00Z",
-   "forecast_time_utc": "2026-12-18T00:59:00Z",
+   "observation_time_utc": "2026-12-18T00:12:00Z",
+   "forecast_time_utc": "2026-12-18T01:28:00Z",
    "note": "NOAA OVATION model probability of visible aurora for the next half hour or so \u2014 not a tonight forecast."
   },
   "solar_flare": {
-   "latest_flare_class": "B1.8",
-   "peak_local": "2026-12-17T17:22:00-06:00",
-   "peak_display": "Dec 17 \u00b7 5:22 PM CST",
-   "current_xray_class": "B1.4",
+   "latest_flare_class": "B1.9",
+   "peak_local": "2026-12-17T18:10:00-06:00",
+   "peak_display": "Dec 17 \u00b7 6:10 PM CST",
+   "current_xray_class": "B1.8",
    "note": "Flare classes run A \u00b7 B \u00b7 C \u00b7 M \u00b7 X, each 10x the last."
   }
  }
