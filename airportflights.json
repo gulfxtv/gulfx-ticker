@@ -1,6 +1,6 @@
 {
  "source": "FlightAware airport-flights, gate times America/Chicago",
- "generated": "2026-12-17T20:47:37-06:00",
+ "generated": "2026-12-17T21:18:12-06:00",
  "date": "2026-12-17",
  "airports": {
   "KGPT": {
@@ -186,7 +186,7 @@
      "est": null,
      "est_raw": null,
      "act": null,
-     "status": "En Route",
+     "status": "Landed",
      "cancelled": false
     },
     {
@@ -197,10 +197,10 @@
      "code": "ATL",
      "sched": "9:57 PM",
      "sched_raw": "2026-12-17T21:57-06:00",
-     "est": "9:43 PM",
-     "est_raw": "2026-12-17T21:43-06:00",
+     "est": "9:53 PM",
+     "est_raw": "2026-12-17T21:53-06:00",
      "act": null,
-     "status": "Taxiing",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -225,8 +225,8 @@
      "code": "CLT",
      "sched": "11:57 PM",
      "sched_raw": "2026-12-17T23:57-06:00",
-     "est": "12:03 AM",
-     "est_raw": "2026-12-18T00:03-06:00",
+     "est": "11:45 PM",
+     "est_raw": "2026-12-17T23:45-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -3071,10 +3071,10 @@
      "code": "IAD",
      "sched": "8:29 PM",
      "sched_raw": "2026-12-17T20:29-06:00",
-     "est": "8:20 PM",
-     "est_raw": "2026-12-17T20:20-06:00",
-     "act": null,
-     "status": "Landed",
+     "est": "8:18 PM",
+     "est_raw": "2026-12-17T20:18-06:00",
+     "act": "8:16 PM",
+     "status": "Arrived",
      "cancelled": false
     },
     {
@@ -3085,8 +3085,8 @@
      "code": "DFW",
      "sched": "10:59 PM",
      "sched_raw": "2026-12-17T22:59-06:00",
-     "est": "12:06 AM",
-     "est_raw": "2026-12-18T00:06-06:00",
+     "est": "12:21 AM",
+     "est_raw": "2026-12-18T00:21-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -3116,20 +3116,6 @@
      "est": "7:45 AM",
      "est_raw": "2026-12-17T07:45-06:00",
      "act": "7:36 AM",
-     "status": "Departed",
-     "cancelled": false
-    },
-    {
-     "dir": "DEP",
-     "flight": "AA 5972",
-     "airline": "American",
-     "city": "Charlotte",
-     "code": "CLT",
-     "sched": "7:08 AM",
-     "sched_raw": "2026-12-17T07:08-06:00",
-     "est": null,
-     "est_raw": null,
-     "act": "6:57 AM",
      "status": "Departed",
      "cancelled": false
     },
@@ -3581,10 +3567,10 @@
      "code": "IND",
      "sched": "7:29 PM",
      "sched_raw": "2026-12-17T19:29-06:00",
-     "est": "10:08 PM",
-     "est_raw": "2026-12-17T22:08-06:00",
+     "est": "10:45 PM",
+     "est_raw": "2026-12-17T22:45-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -3595,10 +3581,10 @@
      "code": "ATL",
      "sched": "8:56 PM",
      "sched_raw": "2026-12-17T20:56-06:00",
-     "est": "8:42 PM",
-     "est_raw": "2026-12-17T20:42-06:00",
-     "act": null,
-     "status": "En Route",
+     "est": "8:39 PM",
+     "est_raw": "2026-12-17T20:39-06:00",
+     "act": "8:41 PM",
+     "status": "Arrived",
      "cancelled": false
     },
     {
@@ -3609,10 +3595,10 @@
      "code": "BNA",
      "sched": "9:00 PM",
      "sched_raw": "2026-12-17T21:00-06:00",
-     "est": "9:43 PM",
-     "est_raw": "2026-12-17T21:43-06:00",
+     "est": "9:51 PM",
+     "est_raw": "2026-12-17T21:51-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -3623,10 +3609,10 @@
      "code": "DFW",
      "sched": "9:58 PM",
      "sched_raw": "2026-12-17T21:58-06:00",
-     "est": "9:41 PM",
-     "est_raw": "2026-12-17T21:41-06:00",
+     "est": "9:45 PM",
+     "est_raw": "2026-12-17T21:45-06:00",
      "act": null,
-     "status": "Taxiing",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -3637,10 +3623,10 @@
      "code": "CLT",
      "sched": "10:29 PM",
      "sched_raw": "2026-12-17T22:29-06:00",
-     "est": "10:02 PM",
-     "est_raw": "2026-12-17T22:02-06:00",
+     "est": "10:11 PM",
+     "est_raw": "2026-12-17T22:11-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -3665,8 +3651,8 @@
      "code": "BLV",
      "sched": "11:26 PM",
      "sched_raw": "2026-12-17T23:26-06:00",
-     "est": "12:23 AM",
-     "est_raw": "2026-12-18T00:23-06:00",
+     "est": "12:13 AM",
+     "est_raw": "2026-12-18T00:13-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -3679,8 +3665,8 @@
      "code": "CVG",
      "sched": "11:35 PM",
      "sched_raw": "2026-12-17T23:35-06:00",
-     "est": "11:34 PM",
-     "est_raw": "2026-12-17T23:34-06:00",
+     "est": "11:30 PM",
+     "est_raw": "2026-12-17T23:30-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -3693,8 +3679,8 @@
      "code": "MIA",
      "sched": "11:56 PM",
      "sched_raw": "2026-12-17T23:56-06:00",
-     "est": "12:26 AM",
-     "est_raw": "2026-12-18T00:26-06:00",
+     "est": "12:31 AM",
+     "est_raw": "2026-12-18T00:31-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -4057,8 +4043,8 @@
      "code": "DFW",
      "sched": "7:25 PM",
      "sched_raw": "2026-12-17T19:25-06:00",
-     "est": null,
-     "est_raw": null,
+     "est": "9:12 PM",
+     "est_raw": "2026-12-17T21:12-06:00",
      "act": "7:30 PM",
      "status": "Departed",
      "cancelled": false
@@ -4073,8 +4059,8 @@
      "sched_raw": "2026-12-17T19:30-06:00",
      "est": "8:38 PM",
      "est_raw": "2026-12-17T20:38-06:00",
-     "act": null,
-     "status": "Scheduled",
+     "act": "8:30 PM",
+     "status": "Departed",
      "cancelled": false
     },
     {
@@ -4085,8 +4071,8 @@
      "code": "IND",
      "sched": "8:19 PM",
      "sched_raw": "2026-12-17T20:19-06:00",
-     "est": "10:47 PM",
-     "est_raw": "2026-12-17T22:47-06:00",
+     "est": "11:19 PM",
+     "est_raw": "2026-12-17T23:19-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -5183,8 +5169,8 @@
      "sched_raw": "2026-12-17T20:50-06:00",
      "est": "8:38 PM",
      "est_raw": "2026-12-17T20:38-06:00",
-     "act": null,
-     "status": "En Route",
+     "act": "8:34 PM",
+     "status": "Arrived",
      "cancelled": false
     },
     {
@@ -5195,10 +5181,10 @@
      "code": "IAH",
      "sched": "9:59 PM",
      "sched_raw": "2026-12-17T21:59-06:00",
-     "est": "9:43 PM",
-     "est_raw": "2026-12-17T21:43-06:00",
+     "est": "9:47 PM",
+     "est_raw": "2026-12-17T21:47-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -5209,10 +5195,10 @@
      "code": "HOU",
      "sched": "10:10 PM",
      "sched_raw": "2026-12-17T22:10-06:00",
-     "est": "10:02 PM",
-     "est_raw": "2026-12-17T22:02-06:00",
+     "est": "10:06 PM",
+     "est_raw": "2026-12-17T22:06-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "En Route",
      "cancelled": false
     },
     {
@@ -5223,8 +5209,8 @@
      "code": "DCA",
      "sched": "10:16 PM",
      "sched_raw": "2026-12-17T22:16-06:00",
-     "est": "10:29 PM",
-     "est_raw": "2026-12-17T22:29-06:00",
+     "est": "10:13 PM",
+     "est_raw": "2026-12-17T22:13-06:00",
      "act": null,
      "status": "En Route",
      "cancelled": false
@@ -5237,8 +5223,8 @@
      "code": "DFW",
      "sched": "10:51 PM",
      "sched_raw": "2026-12-17T22:51-06:00",
-     "est": "12:03 AM",
-     "est_raw": "2026-12-18T00:03-06:00",
+     "est": "12:05 AM",
+     "est_raw": "2026-12-18T00:05-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -5251,8 +5237,8 @@
      "code": "ATL",
      "sched": "11:05 PM",
      "sched_raw": "2026-12-17T23:05-06:00",
-     "est": "10:59 PM",
-     "est_raw": "2026-12-17T22:59-06:00",
+     "est": "10:54 PM",
+     "est_raw": "2026-12-17T22:54-06:00",
      "act": null,
      "status": "Scheduled",
      "cancelled": false
@@ -5265,10 +5251,10 @@
      "code": "CLT",
      "sched": "11:13 PM",
      "sched_raw": "2026-12-17T23:13-06:00",
-     "est": "11:15 PM",
-     "est_raw": "2026-12-17T23:15-06:00",
+     "est": "11:01 PM",
+     "est_raw": "2026-12-17T23:01-06:00",
      "act": null,
-     "status": "Scheduled",
+     "status": "Taxiing",
      "cancelled": false
     },
     {
@@ -5587,10 +5573,10 @@
      "code": "HOU",
      "sched": "8:15 PM",
      "sched_raw": "2026-12-17T20:15-06:00",
-     "est": "8:25 PM",
-     "est_raw": "2026-12-17T20:25-06:00",
-     "act": null,
-     "status": "Scheduled",
+     "est": "8:26 PM",
+     "est_raw": "2026-12-17T20:26-06:00",
+     "act": "8:26 PM",
+     "status": "Departed",
      "cancelled": false
     }
    ]
