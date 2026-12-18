@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T00:17:24.236463+00:00",
+ "updated": "2026-12-18T00:47:24.693697+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 13 in 6h window"
+   "note": "20 items in feed, 12 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
@@ -70,24 +70,34 @@
    "marked": false
   },
   {
-   "title": "Police investigating Moss Point shooting that killed one, chief says",
+   "title": "Breaking down Lutnick's claims from testimony on chip scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T00:29:00+00:00",
+   "summary": "There were fiery exchanges and competing claims over what happened inside Commerce Secretary Howard Lutnick's enforcement agency.",
+   "url": "https://www.cbsnews.com/news/breaking-down-lutnicks-claims-during-his-congressional-testimony-on-nvidia-chip-scandal/",
+   "breaking": true,
+   "marked": true
+  },
+  {
+   "title": "Retired fire truck donated to Hancock County students for restoration project",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-17T22:52:57+00:00",
-   "summary": "The Moss Point Police Department is investigating a shooting that killed a 38-year-old resident, Chief of Police Dennis Stevenson said Thursday afternoon.",
-   "url": "https://www.wlox.com/2026/12/17/police-investigating-moss-point-shooting-that-killed-one-chief-says/",
-   "breaking": true,
+   "published": "2026-12-18T00:41:27+00:00",
+   "summary": "Retired fire truck donated to Hancock County students for restoration project",
+   "url": "https://www.wlox.com/2026/12/18/retired-fire-truck-donated-hancock-county-students-restoration-project/",
+   "breaking": false,
    "marked": false
   },
   {
-   "title": "Man accused of punching surgeon in the face during consultation, breaking his orbital bone",
+   "title": "Former Shreveport-Bossier Mavericks announce move to Mississippi Coast",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-17T21:08:56+00:00",
-   "summary": "A man is facing charges after prosecutors say he assaulted two doctors and an employee at Mercy.",
-   "url": "https://www.wlox.com/2026/12/17/man-accused-punching-surgeon-face-during-consultation-breaking-his-orbital-bone/",
-   "breaking": true,
-   "marked": true
+   "published": "2026-12-18T00:20:07+00:00",
+   "summary": "The former Shreveport-Bossier Mavericks have announced a move to the Mississippi Coast in association with Mississippi Community Christian College.",
+   "url": "https://www.wlox.com/2026/12/18/former-shreveport-bossier-mavericks-announce-move-mississippi-coast/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Congress passes ROTOR Act, sends bill to Trump",
@@ -186,6 +196,16 @@
    "published": "2026-12-17T23:00:16+00:00",
    "summary": "GAUTIER, Miss. (WXXV)- There are new details in the case of a Gautier mother charged in the death of her seven-month-old daughter. According to our media partner, the Sun Herald, a judge ruled Tuesday that the case against 29-year-old Ladasia King will go before a grand jury. Dur",
    "url": "https://www.wxxv25.com/gautier-mother-charged-in-7-month-old-daughters-death-to-face-grand-jury/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Police investigating Moss Point shooting that killed one, chief says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T22:52:57+00:00",
+   "summary": "The Moss Point Police Department is investigating a shooting that killed a 38-year-old resident, Chief of Police Dennis Stevenson said Thursday afternoon.",
+   "url": "https://www.wlox.com/2026/12/17/police-investigating-moss-point-shooting-that-killed-one-chief-says/",
    "breaking": false,
    "marked": false
   },
@@ -320,16 +340,6 @@
    "marked": false
   },
   {
-   "title": "Community seeks answers after a 9-year-old girl died inside her elementary school\u2019s HVAC system",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T21:04:50+00:00",
-   "summary": "Authorities in St. Louis are still working to figure out how a 9-year-old girl died after entering her elementary school\u2019s HVAC system Wednesday.",
-   "url": "https://www.wlox.com/2026/12/17/community-seeks-answers-after-9-year-old-girl-died-inside-her-elementary-schools-hvac-system/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Mississippi teacher vacancies plummet: Statewide retention and recruitment efforts pay off",
    "source": "Mississippi Today",
    "scope": "local",
@@ -420,22 +430,12 @@
    "marked": false
   },
   {
-   "title": "Nolan Wells petition calling for Congressional investigation surpasses 1 million signatures",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T18:42:06+00:00",
-   "summary": "WASHINGTON (Dec. 17, 2026) \u2013 Civil rights and personal injury attorney Ben Crump and the parents of Nolan Wells announced today that their petition calling on Congress to investigate the 18-year-old\u2019s death has surpassed 1 million signatures. The petition crossed the mark Wednesd",
-   "url": "https://www.wxxv25.com/nolan-wells-petition-calling-for-congressional-investigation-surpasses-1-million-signatures/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Highlights from Howard Lutnick's Senate testimony over Nvidia chip scandal",
+   "title": "Family court judge grants 15-year-old Jacky Liang case suspect release to her mother",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-18T00:00:00+00:00",
-   "summary": "Commerce Secretary Howard Lutnick faced tough questions from Senators on Thursday over his role in export controls on advanced Nvidia chips. Watch the highlights of the bipartisan grilling.",
-   "url": "https://www.cbsnews.com/video/highlights-from-commerce-secretary-howard-lutnicks-testimony-over-nvidia-chip-scandal/",
+   "published": "2026-12-18T00:40:18+00:00",
+   "summary": "The 15-year-old charged i n connection with the brutal beating of Jacky Liang is free, pending her trial. A family court judge granted her release to her mother in Connecticut after she spent nearly two weeks in detention. Shanelle Kaul reports.",
+   "url": "https://www.cbsnews.com/video/family-court-judge-grants-15-year-old-jacky-liang-case-suspect-release-to-her-mother/",
    "breaking": false,
    "marked": false
   }
