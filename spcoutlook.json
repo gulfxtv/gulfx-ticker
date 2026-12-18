@@ -1,6 +1,6 @@
 {
  "source": "NOAA Storm Prediction Center \u2014 Day 1/2/3 categorical convective outlooks (spc.noaa.gov)",
- "fetched_at": "2026-12-18T07:52:19.835823Z",
+ "fetched_at": "2026-12-18T09:52:18.834392Z",
  "coast": "Mississippi Gulf Coast (Bay St. Louis to Pascagoula)",
  "points": [
   {
@@ -58,16 +58,20 @@
   },
   {
    "day": 3,
-   "label": "Tomorrow",
-   "date": "2026-12-19",
+   "label": "Sun",
+   "date": "2026-12-20",
    "category": "NONE",
    "category_label": "No risk",
    "dn": 0,
-   "valid": "2026-12-19T12:00:00+00:00",
-   "valid_end": "2026-12-20T12:00:00+00:00",
-   "issue": "2026-12-17T19:01:00+00:00",
-   "forecaster": "Dean",
-   "areas": {}
+   "valid": "2026-12-20T12:00:00+00:00",
+   "valid_end": "2026-12-21T12:00:00+00:00",
+   "issue": "2026-12-18T08:02:00+00:00",
+   "forecaster": "Gleason",
+   "areas": {
+    "TSTM": [
+     "Houston"
+    ]
+   }
   }
  ],
  "highest": {
@@ -86,7 +90,73 @@
    -83.5,
    32.0
   ],
-  "polygons": []
+  "polygons": [
+   {
+    "label": "TSTM",
+    "fill": "#C1E9C1",
+    "stroke": "#55BB55",
+    "rings": [
+     [
+      [
+       -94.2562,
+       29.226
+      ],
+      [
+       -95.134,
+       28.597
+      ],
+      [
+       -96.427,
+       27.94
+      ],
+      [
+       -96.796,
+       27.579
+      ],
+      [
+       -97.017,
+       27.081
+      ],
+      [
+       -96.8638,
+       26.5327
+      ],
+      [
+       -97.59,
+       26.92
+      ],
+      [
+       -98.37,
+       27.51
+      ],
+      [
+       -98.53,
+       29.91
+      ],
+      [
+       -97.46,
+       30.52
+      ],
+      [
+       -96.57,
+       30.68
+      ],
+      [
+       -95.69,
+       30.35
+      ],
+      [
+       -94.89,
+       29.94
+      ],
+      [
+       -94.2562,
+       29.226
+      ]
+     ]
+    ]
+   }
+  ]
  },
  "stale_after_hours": 6,
  "note": "TSTM (general thunderstorms) is not an organised severe-weather category. MRGL and above are SPC severe-risk categories."
