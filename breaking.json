@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T18:17:07.286902+00:00",
+ "updated": "2026-12-18T18:46:54.425839+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 6 in 6h window"
+   "note": "20 items in feed, 10 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,25 +20,35 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 2 in 6h window"
+   "note": "12 items in feed, 3 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 9 in 6h window"
+   "note": "10 items in feed, 10 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 8 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Murder suspect and alleged accomplice captured, Rankin County sheriff says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T18:26:45+00:00",
+   "summary": "The suspect and his accomplice wanted in connection with a murder in Rankin County on Thursday have been captured.",
+   "url": "https://www.wlox.com/2026/12/18/murder-suspect-alleged-accomplice-captured-rankin-county-sheriff-says/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Two wanted for fatal Rankin County shooting captured in Warren County",
    "source": "WJTV",
@@ -60,13 +70,43 @@
    "marked": false
   },
   {
-   "title": "Appeals court overturns Richard Allen's convictions in Delphi murders",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T17:06:08+00:00",
-   "summary": "An Indiana appeals court has overturned Richard Allen's convictions for the 2017 murders of Libby German and Abby Williams in Delphi.",
-   "url": "https://www.cbsnews.com/news/richard-allen-convictions-overturned-delphi-murders-indiana/",
-   "breaking": true,
+   "title": "After meeting with supervisors, Jackson-Hinds System puts on hold plans to close five libraries",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-18T18:44:02+00:00",
+   "summary": "Jackson-Hinds Library System describes meeting with Hinds County supervisors as \"positive and productive\" in effort to fund and keep open all 12 libraries.",
+   "url": "https://mississippitoday.org/2026/12/18/jackson-hinds-library-system-closures-on-hold/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Black bear breaks Mississippi weight record",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T18:37:07+00:00",
+   "summary": "SHARKEY COUNTY, Miss. (WJTV) - There is a new black bear record in Mississippi. According to the Mississippi Department of Wildlife, Fisheries, and Parks (MDWFP), the MDWFP Black Bear Program captured a 551-pound black bear in Sharkey County near Onward on December 14, 2026. The ",
+   "url": "https://www.wjtv.com/news/state/black-bear-breaks-mississippi-weight-record/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Natchez man arrested on felony warrant for indecent behavior",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T18:31:00+00:00",
+   "summary": "NATCHEZ, Miss. (WJTV) - The Adams County Sheriff's Office announced a Natchez man, who was wanted in Louisiana for indecent behavior with a juvenile, was arrested at an apartment complex. Adams County Sheriff Travis Patten said deputies responded to Riverbreeze Apartments in Natc",
+   "url": "https://www.wjtv.com/news/local-news/natchez-man-arrested-on-felony-warrant-for-indecent-behavior/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Pass Christian man arrested for stealing, damaging lawn mowers, sheriff says",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T18:16:49+00:00",
+   "summary": "Sheriff Haley said 40-year-old Kevin Parfait was arrested and charged with one felony count of commercial burglary.",
+   "url": "https://www.wlox.com/2026/12/18/pass-christian-man-arrested-stealing-damaging-lawn-mowers-sheriff-says/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -136,6 +176,16 @@
    "published": "2026-12-18T17:44:57+00:00",
    "summary": "An Arizona woman was sentenced for arranging her secret lover to kill her spouse and in-laws in a 2016 shooting.",
    "url": "https://www.wlox.com/2026/12/18/mastermind-wife-had-secret-lover-kill-spouse-mother-in-law-money-prosecutors-say/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 men arrested after FCSO finds 11 pounds of spice during search warrant",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T17:31:49+00:00",
+   "summary": "Two men were arrested on Tuesday after a search warrant revealed a drug trafficking operation.",
+   "url": "https://www.wlox.com/2026/12/18/2-men-arrested-after-fcso-finds-11-pounds-spice-during-search-warrant/",
    "breaking": false,
    "marked": false
   },
@@ -250,12 +300,12 @@
    "marked": false
   },
   {
-   "title": "Luigi Mangione to receive federal sentence in UnitedHealthcare CEO death",
-   "source": "WJTV",
+   "title": "Flu cases climbing earlier than normal in Mississippi, officials say",
+   "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-18T14:40:36+00:00",
-   "summary": "Mangione, 28, is scheduled to be sentenced on two federal stalking charges after presentations from both the prosecution and defense, each of which is expected to last around 90 minutes.",
-   "url": "https://www.wjtv.com/news/national/luigi-mangione-to-receive-federal-sentence-in-unitedhealthcare-ceo-death/",
+   "published": "2026-12-18T14:08:05+00:00",
+   "summary": "Mississippi health officials are urging people to stay updated on their vaccinations this holiday season.",
+   "url": "https://www.wlox.com/2026/12/18/flu-cases-climbing-earlier-than-normal-mississippi-officials-say/",
    "breaking": false,
    "marked": false
   },
@@ -280,6 +330,46 @@
    "marked": false
   },
   {
+   "title": "AI-fueled cyberattacks are overwhelming the experts who stop them",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T18:37:12+00:00",
+   "summary": "Cybersecurity pros are overwhelmed by the rising volume of cyberattacks as AI enables hackers to work at machine speed.",
+   "url": "https://www.cbsnews.com/news/ai-cyberattacks-cybersecurity-experts-overwhelmed/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Judge rules holding ICE detainees at Guantanamo is illegal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T18:35:36+00:00",
+   "summary": "A federal judge on Friday ruled that the Trump administration's effort to hold ICE detainees at the naval base in Guantanamo Bay, Cuba, is illegal.",
+   "url": "https://www.cbsnews.com/news/trump-ice-guantanamo-bay-judge-ruling/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Johnson defends Trump's Epstein bill veto, believes there's no smoking gun in files",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T18:32:00+00:00",
+   "summary": "House Speaker Mike Johnson says he doesn't believe there's a smoking gun in the Epstein files as he defends President Trump's veto of legislation requiring the release of the remaining Justice Department files. Watch more of Johnson's interview on \"CBS Saturday Morning\" on Jan. 2",
+   "url": "https://www.cbsnews.com/video/johnson-defends-trumps-epstein-bill-veto-says-no-smoking-gun-files/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Luigi Mangione awaits federal sentencing inside NYC courtroom",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T18:30:36+00:00",
+   "summary": "Luigi Mangione will be sentenced Friday morning after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
+   "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Ukraine strikes bridge linking Russia to Crimea, Moscow says",
    "source": "CBS News",
    "scope": "national",
@@ -296,16 +386,6 @@
    "published": "2026-12-18T18:10:40+00:00",
    "summary": "A look at the features for this week's broadcast of the Emmy-winning program, hosted by Jane Pauley.",
    "url": "https://www.cbsnews.com/news/this-week-on-sunday-morning-dec-20-2026/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Luigi Mangione awaits federal sentencing inside NYC courtroom",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T18:10:27+00:00",
-   "summary": "Luigi Mangione will be sentenced Friday morning after pleading guilty to federal stalking charges and admitting to killing UnitedHealthcare CEO Brian Thompson.",
-   "url": "https://www.cbsnews.com/live-updates/luigi-mangione-awaiting-federal-sentencing-inside-nyc-courtroom/",
    "breaking": false,
    "marked": false
   },
@@ -340,16 +420,6 @@
    "marked": false
   },
   {
-   "title": "Bipartisan lawmakers take aim at Lutnick in combative hearing on Nvidia and China chip smuggling",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T17:36:59+00:00",
-   "summary": "Democratic and Republican lawmakers joined forces in pressing Commerce Secretary Howard Lutnick over the Nvidia chip smuggling scandal. CBS News' Olivia Rinaldi reports.",
-   "url": "https://www.cbsnews.com/video/bipartisan-lawmakers-take-aim-at-lutnick-in-combative-hearing/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Jobless benefits came \"like clockwork\" until cyberattacks hit",
    "source": "CBS News",
    "scope": "national",
@@ -360,82 +430,12 @@
    "marked": false
   },
   {
-   "title": "AI reassembles shredded Epstein files, provoking privacy questions",
+   "title": "Bipartisan lawmakers take aim at Lutnick in combative hearing on Nvidia and China chip smuggling",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-18T17:35:52+00:00",
-   "summary": "An AI tool was able to put together shredded Epstein files. CBS News' Graham Kates reports, plus Cristian Benavides has more on the congressional rebuke of President Trump's veto of a bill to release more Epstein files.",
-   "url": "https://www.cbsnews.com/video/ai-reassembles-shredded-epstein-files-provoking-privacy-questions/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Ukraine attacked Crimean bridge before U.S.-brokered holiday ceasefire, Russia says",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T17:35:09+00:00",
-   "summary": "Moscow says that Ukraine has again attacked the bridge linking Russia-annexed Crimea with mainland Russia. CBS News national security analyst Aaron MacLean has more on this.",
-   "url": "https://www.cbsnews.com/video/ukraine-attacked-crimean-bridge-before-us-brokered-holiday-ceasefire-russia-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Heiress tied to pardon controversy appeared at Trump's G20 dinner",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T17:18:33+00:00",
-   "summary": "Isabela Herrera, who donated millions to a pro-Trump super PAC before her father was pardoned, dined at Mar-a-Lago on Monday.",
-   "url": "https://www.cbsnews.com/news/billionaire-heiress-trump-pardon-controversy-g20-dinner/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Retailers pull AI toys after tests find talk of sex and knives",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T17:00:37+00:00",
-   "summary": "Some AI-powered talking toys have landed on the naughty lists of major U.S. retailers this holiday season.",
-   "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "16 migrants, including 8 children, dead in shipwreck off Italian island",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T16:35:53+00:00",
-   "summary": "Lampedusa sits just 90 miles off the coast of Tunisia and is an entry point for migrants hoping to reach Europe.",
-   "url": "https://www.cbsnews.com/news/migrants-dead-shipwreck-italy-lampedusa-island/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "What defined the health industry in 2026 \u2014 and what to expect in 2027",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T16:32:00+00:00",
-   "summary": "Here's a look back on the health developments that made headlines in 2026, and what might make the news in 2027.",
-   "url": "https://www.cbsnews.com/news/health-news-2026-2027-glp-1-costs-outbreaks/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Samuel L. Jackson talks \"Frisco King,\" career, success in long marriage",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T16:22:00+00:00",
-   "summary": "Samuel L. Jackson stars in \"Frisco King,\" a spinoff of the wildly successful show \"Tulsa King.\"",
-   "url": "https://www.cbsnews.com/video/samuel-l-jackson-talks-frisco-king-career-success-in-long-marriage/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Olivia Rodrigo says she skipped teen rebellion",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T16:14:42+00:00",
-   "summary": "Olivia Rodrigo jokes that she had no chance of using a fake ID after \"drivers license\" came out. \"I think everyone kinda knew how old I was,\" she said. \"I kinda shot myself in the foot with that one.\"",
-   "url": "https://www.cbsnews.com/video/olivia-rodrigo-says-she-skipped-teen-rebellion/",
+   "published": "2026-12-18T17:36:00+00:00",
+   "summary": "Democratic and Republican lawmakers joined forces in pressing Commerce Secretary Howard Lutnick over the Nvidia chip smuggling scandal. CBS News' Olivia Rinaldi reports.",
+   "url": "https://www.cbsnews.com/video/bipartisan-lawmakers-take-aim-at-lutnick-in-combative-hearing/",
    "breaking": false,
    "marked": false
   }
