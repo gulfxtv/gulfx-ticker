@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T09:46:40.680280+00:00",
+ "updated": "2026-12-18T10:16:22.349293+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 3 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 1 in 6h window"
+   "note": "10 items in feed, 10 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 2 in 6h window"
   }
  },
  "items": [
@@ -80,42 +80,92 @@
    "marked": false
   },
   {
-   "title": "Budweiser Clydesdales stop in Bay St. Louis on Mississippi Coast route",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T04:15:10+00:00",
-   "summary": "The Budweiser Clydesdales are continuing their canter across the Mississippi Coast with a stop in Bay St. Louis this evening.",
-   "url": "https://www.wlox.com/2026/12/18/budweiser-clydesdales-stop-bay-st-louis-mississippi-coast-route/",
+   "title": "Lobster salads, famous Justins and a bucket \u2014 it's 2026's last news quiz!",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "Plus: How well do you know the Ten Commandments?",
+   "url": "https://www.npr.org/2026/12/18/g-s1-159716/news-quiz-hilton-talarico-timberlake-uncrustables-bucket",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Gulfport first-grader wins $500 on day 6 of state treasurer\u2019s Christmas giveaway",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T04:13:36+00:00",
-   "summary": "A Gulfport first grader is getting a head start on saving for college.",
-   "url": "https://www.wlox.com/2026/12/18/gulfport-first-grader-wins-500-day-6-state-treasurers-christmas-giveaway/",
+   "title": "Washington ditched a plan to teach kids to read. New research suggests it was working",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "The program, Reading First, was abandoned by Congress over concerns about its effectiveness. Years later, some researchers have a different view.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6069541/reading-first-worked-phonics-literacy",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Harrison County commission approves permit for 225-lot Saucier subdivision",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T04:10:53+00:00",
-   "summary": "Planning commission heard from residents and developer before vote on Wortham Woods",
-   "url": "https://www.wlox.com/2026/12/18/harrison-county-commission-approves-permit-225-lot-saucier-subdivision/",
+   "title": "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "Our readers are curious about all kinds of topics \u2014 take a look at the list of most viewed stories.",
+   "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Biloxi Main Street hosting Holiday Open House this weekend",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T04:00:31+00:00",
-   "summary": "BILOXI, Miss. (WXXV)- There\u2019s still time to pick up a piece of Biloxi history before Christmas. Biloxi Main Street is hosting its Holiday Open House this Saturday from 10 a.m. until 3 p.m. at the Bond Grant House on Howard Avenue. Visitors can enjoy refreshments and purchase the ",
-   "url": "https://www.wxxv25.com/biloxi-main-street-hosting-holiday-open-house-this-weekend/",
+   "title": "As data centers boom in Brazil, some Brazilians worry about climate impacts",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "Brazil is a hot spot for U.S. tech companies building data centers. As the government considers tax breaks for data centers powered by fossil fuels, Brazilians worry this could drag the country backwards.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Large states say they won't enforce the federal hemp THC ban. How will that work?",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "The states' actions clear the way for businesses to produce and sell products containing more than 0.4 milligrams of THC, the psychoactive chemical in cannabis. But interstate commerce is a no-no.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6079811/hemp-ban-states-enforce",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ahead of Luigi Mangione's sentencing, Brian Thompson's family voices sorrow and loss",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "The killing of UnitedHealthcare CEO Brian Thompson has been described by prosecutors as a political execution. Letters from Thompson's family and Mangione's relatives detail personal devastation.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6078622/mangione-sentencing-shooting-death-health-care-ceo",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jacky Liang's family and community gather to mourn his death in Brooklyn",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T10:00:00+00:00",
+   "summary": "Chinese immigrant Liang Jie Cai, known as Jacky, is remembered as being polite and hardworking. His death, after a brutal beating on a New York subway platform, has sparked outrage and sadness.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6081656/jacky-liang-funeral",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "An unexpected gift",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T09:14:56+00:00",
+   "summary": "A son speaks with his father about growing up and living apart for StoryCorps' Brightness in Black project.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6079678/an-unexpected-gift",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "British Prime Minister proposes abolishing the unelected House of Lords",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T09:06:24+00:00",
+   "summary": "Prime Minister Andy Burnham wants to replace the 700-year-old upper house of parliament with an elected \"Senate of the Nations and Regions.\"",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6083932/british-prime-minister-proposes-abolishing-house-of-lords",
    "breaking": false,
    "marked": false
   },
@@ -146,16 +196,6 @@
    "published": "2026-12-18T04:38:45+00:00",
    "summary": "The attack brings the death toll in the U.S. military's drug boat strikes in Latin America to more than 250 people since the Trump administration began targeting those it calls \"narco-terrorists\" in September 2025.",
    "url": "https://www.cbsnews.com/news/us-strike-alleged-drug-boat-caribbean/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Plane reported missing in New Hampshire found abandoned in Canada",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T04:15:00+00:00",
-   "summary": "What began as a search for a potentially crashed plane in a remote area of New Hampshire has turned into an international investigation into the whereabouts of a pilot previously convicted of federal fraud charges.",
-   "url": "https://www.cbsnews.com/news/missing-new-hampshire-plane-found-canada-police/",
    "breaking": false,
    "marked": false
   }
