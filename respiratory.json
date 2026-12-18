@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T07:26:57-06:00",
+ "generated": "2026-12-18T13:26:23-06:00",
  "source": "CDC National Syndromic Surveillance Program (NSSP)",
  "source_url": "https://www.cdc.gov/respiratory-viruses/data/",
  "datasets": {
@@ -251,31 +251,26 @@
   }
  ],
  "acute_respiratory_illness": {
-  "week_end": "2026-12-05",
+  "week_end": "2026-12-12",
   "levels": {
-   "Mississippi": {
-    "cdc_level": "Moderate",
-    "percent_of_ed_visits_ari": 18.57
-   },
-   "United States": {
-    "cdc_level": "Moderate",
-    "percent_of_ed_visits_ari": 15.86
-   },
    "Louisiana": {
     "cdc_level": "Moderate",
-    "percent_of_ed_visits_ari": 15.84
+    "percent_of_ed_visits_ari": 14.73
+   },
+   "Mississippi": {
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 16.93
    },
    "Alabama": {
     "cdc_level": "Moderate",
-    "percent_of_ed_visits_ari": 23.43
+    "percent_of_ed_visits_ari": 20.49
+   },
+   "United States": {
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 15.37
    }
   },
   "mississippi_history": [
-   {
-    "week_end": "2026-10-31",
-    "cdc_level": "Low",
-    "percent_of_ed_visits_ari": 13.95
-   },
    {
     "week_end": "2026-11-07",
     "cdc_level": "Moderate",
@@ -284,22 +279,27 @@
    {
     "week_end": "2026-11-14",
     "cdc_level": "Moderate",
-    "percent_of_ed_visits_ari": 18.5
+    "percent_of_ed_visits_ari": 18.53
    },
    {
     "week_end": "2026-11-21",
     "cdc_level": "High",
-    "percent_of_ed_visits_ari": 19.99
+    "percent_of_ed_visits_ari": 20.02
    },
    {
     "week_end": "2026-11-28",
     "cdc_level": "High",
-    "percent_of_ed_visits_ari": 22.32
+    "percent_of_ed_visits_ari": 22.44
    },
    {
     "week_end": "2026-12-05",
     "cdc_level": "Moderate",
-    "percent_of_ed_visits_ari": 18.57
+    "percent_of_ed_visits_ari": 19.28
+   },
+   {
+    "week_end": "2026-12-12",
+    "cdc_level": "Moderate",
+    "percent_of_ed_visits_ari": 16.93
    }
   ],
   "definition": "Acute respiratory illness: emergency-department visits for respiratory illnesses from the common cold to flu, RSV and COVID-19 (CDC)."

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:27:39.845175-06:00",
+ "updated": "2026-12-18T13:27:24.286454-06:00",
  "window_days": 14,
  "window": [
   "2026-12-18",
@@ -8,11 +8,11 @@
  "note": "Official government calendars and dated agenda posts only; no schedule-rule dates inferred. Times exactly as published.",
  "sources": {
   "Gulfport": "ok, 1 in window",
-  "Biloxi": "ok, 1 in window",
+  "Biloxi": "ok, 3 in window",
   "Ocean Springs": "ok, 0 in window",
-  "Gautier": "ok, 0 in window",
+  "Gautier": "FAILED (Remote end closed connection without response); kept 0 previous",
   "Pascagoula": "ok, 0 in window",
-  "Pearl River County": "ok, 0 in window",
+  "Pearl River County": "FAILED (Remote end closed connection without response); kept 0 previous",
   "Picayune": "ok, 0 in window",
   "Pass Christian": "ok, 0 in window",
   "D'Iberville": "ok, 0 in window",
@@ -58,6 +58,32 @@
    "basis": "dated_calendar",
    "source": "Gulfport",
    "url": ""
+  },
+  {
+   "name": "AHRC Meeting",
+   "body": "AHRC",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "date": "2026-12-24",
+   "time": "",
+   "location": "",
+   "canceled": false,
+   "basis": "dated_agenda_post",
+   "source": "Biloxi",
+   "url": "https://biloxi.ms.us/there-will-be-no-drc-meeting-on-december-23-2026/"
+  },
+  {
+   "name": "DRC Meeting",
+   "body": "DRC",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "date": "2026-12-30",
+   "time": "",
+   "location": "",
+   "canceled": false,
+   "basis": "dated_agenda_post",
+   "source": "Biloxi",
+   "url": "https://biloxi.ms.us/there-will-be-no-drc-on-wednesday-december-23-or-wednesday-december-30-2026-due-to-the-holidays/"
   }
  ]
 }
