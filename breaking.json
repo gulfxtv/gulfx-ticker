@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T00:47:24.693697+00:00",
+ "updated": "2026-12-18T01:16:51.184212+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 14 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,17 +25,17 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 7 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
@@ -60,12 +60,12 @@
    "marked": false
   },
   {
-   "title": "\u2018My heart breaks for them\u2019: Missing 5-year-old found dead in backyard pool",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T23:40:05+00:00",
-   "summary": "A 5-year-old child was found dead in a backyard pool Thursday after being reported missing, authorities said.",
-   "url": "https://www.wlox.com/2026/12/17/my-heart-breaks-them-missing-5-year-old-found-dead-backyard-pool/",
+   "title": "New investigation into deadly Florida campsite shooting of 19-year-old",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T00:44:07+00:00",
+   "summary": "Just two days after prosecutors said no one would be charged in the shooting death of 19-year-old Carey Washington Vinson, a Florida state attorney now says new witness accounts raised \"questions requiring further investigation.\" Tom Hanson has more.",
+   "url": "https://www.cbsnews.com/video/new-investigation-into-deadly-florida-campsite-shooting-19-year-old/",
    "breaking": true,
    "marked": false
   },
@@ -78,6 +78,76 @@
    "url": "https://www.cbsnews.com/news/breaking-down-lutnicks-claims-during-his-congressional-testimony-on-nvidia-chip-scandal/",
    "breaking": true,
    "marked": true
+  },
+  {
+   "title": "12/17-Brynne\u2019s \u201cChilly\u201d Thursday Evening Forecast",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T01:09:46+00:00",
+   "summary": "After a beautiful Thursday across South Mississippi, a cooler stretch of weather is in store for the weekend. Overnight temperatures will fall into the mid to upper 30s, making for some chilly mornings ahead. Afternoon highs will be mild in the upper 50s to low 60s Friday through",
+   "url": "https://www.wxxv25.com/12-17-brynnes-chilly-thursday-evening-forecast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "The US population grew at the slowest rate ever recorded amid Trump\u2019s immigration crackdown",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T01:00:58+00:00",
+   "summary": "By GENE JOHNSON and SHANNON TYLER The U.S. population grew at the slowest yearly rate ever recorded amid President Donald Trump\u2019s immigration crackdown, as for the first time in decades, more people moved out of the United States than into it, according to new data from the U.S. ",
+   "url": "https://www.wxxv25.com/the-us-population-grew-at-the-slowest-rate-ever-recorded-amid-trumps-immigration-crackdown/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Salvation Army spreads holiday cheer with annual Angel Tree distribution",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T01:00:18+00:00",
+   "summary": "GULFPORT, Miss. (WXXV)- Christmas is coming early for families across the Coast as the Salvation Army gets ready to put gifts under the tree for children in need. Three-hundred families filled the Mississippi Gulf Coast Community College parking lot to pick up food and gifts thro",
+   "url": "https://www.wxxv25.com/salvation-army-spreads-holiday-cheer-with-annual-angel-tree-distribution/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Sen. Tommy Tuberville: Only senator to vote against overriding Trump\u2019s veto of the Epstein bill \u2014 here\u2019s why",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T00:56:14+00:00",
+   "summary": "Tommy Tuberville was the only senator to vote against overriding President Donald Trump\u2019s veto of a bill related to the release of Jeffrey Epstein files.",
+   "url": "https://www.wlox.com/2026/12/18/sen-tommy-tuberville-only-senator-vote-against-overriding-trumps-veto-epstein-bill-heres-why/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "How to protect your identity during the holiday season",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T00:55:53+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The holiday season is a busy time for shoppers, but cybersecurity experts warned that scammers are also taking advantage of the increased activity. Dr. David Maimon, a cybersecurity expert, said criminals are using stolen identities to open bank accounts, ",
+   "url": "https://www.wjtv.com/home-for-the-holidays/how-to-protect-your-identity-during-the-holiday-season/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "MSDH provides update on Warren County overdose cases",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T00:52:37+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - Eleven people in Warren County were hospitalized following suspected drug overdoses this weekend. Health officials said pills recovered by law enforcement contained a dangerous combination of drugs. According to State Health Officer Dr. Dan Edney, testing ",
+   "url": "https://www.wjtv.com/living-local/focused-on-health/msdh-provides-update-on-warren-county-overdose-cases/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Jackson apartment owner in custody for neglecting property",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-18T00:47:56+00:00",
+   "summary": "JACKSON, Miss. (WJTV) - The City of Jackson is sending a strong message to negligent property owners: The days of allowing residential properties to deteriorate, creating unsafe conditions for neighborhoods and leaving taxpayers to foot the bill, are coming to an end. City leader",
+   "url": "https://www.wjtv.com/news/local-news/jackson-apartment-owner-in-custody-for-neglecting-property/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "Retired fire truck donated to Hancock County students for restoration project",
@@ -100,12 +170,22 @@
    "marked": false
   },
   {
-   "title": "Congress passes ROTOR Act, sends bill to Trump",
+   "title": "Congress passes ROTOR Act aviation safety bill, sends it to Trump",
    "source": "WLOX",
    "scope": "local",
    "published": "2026-12-17T23:51:22+00:00",
    "summary": "The aviation safety legislation comes nearly two years after a deadly midair collision near Reagan National Airport killed 67 people.",
    "url": "https://www.wlox.com/2026/12/17/congress-passes-rotor-act-sends-bill-trump/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\u2018My heart breaks for them\u2019: Missing 5-year-old found dead in backyard pool",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-17T23:40:05+00:00",
+   "summary": "A 5-year-old child was found dead in a backyard pool Thursday after being reported missing, authorities said.",
+   "url": "https://www.wlox.com/2026/12/17/my-heart-breaks-them-missing-5-year-old-found-dead-backyard-pool/",
    "breaking": false,
    "marked": false
   },
@@ -330,16 +410,6 @@
    "marked": false
   },
   {
-   "title": "Bystanders confront father, sons accused of illegally killing dozens of bears",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T21:15:00+00:00",
-   "summary": "Protesters gathered outside a federal courthouse in North Carolina ahead of the hearing for a father and his sons accused of illegally killing dozens of bears.",
-   "url": "https://www.wlox.com/2026/12/17/bystanders-confront-father-sons-accused-illegally-killing-dozens-bears/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "Mississippi teacher vacancies plummet: Statewide retention and recruitment efforts pay off",
    "source": "Mississippi Today",
    "scope": "local",
@@ -366,76 +436,6 @@
    "published": "2026-12-17T20:59:05+00:00",
    "summary": "GEORGE COUNTY, Miss. (WXXV)- The George County School District announces that Coach Kelly Causey has submitted his resignation as the head football coach for the George County Rebels effective May 27, 2027. Coach Causey has been part of the George County Football Program since jo",
    "url": "https://www.wxxv25.com/george-county-head-football-coach-kelly-causey-submits-resignation-at-end-of-school-year1/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "McNair-Davis Planetarium set to reopen in February 2027",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T20:56:48+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The McNair-Davis Planetarium will reopen early next year. According to the Mississippi Museum of Art (MMA), the planetarium will reopen on February 27, 2027, after being closed in 2018. The planetarium will reopen with a fresh remodel, including The Marie ",
-   "url": "https://www.wjtv.com/news/local-news/mcnair-davis-planetarium-set-to-reopen-in-february-2027/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Petition for Nolan Wells death probe hits 1 million signatures",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T20:39:18+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - A petition submitted to the U.S. Congress that calls for an investigation into the death of Nolan Wells in Mississippi has surpassed 1 million signatures. Submitted by civil rights attorney Ben Crump, the petition took two weeks to reach 1 million signatur",
-   "url": "https://www.wjtv.com/news/state/petition-for-nolan-wells-death-probe-hits-1-million-signatures/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Holiday travel surge begins at Jackson airport",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-17T20:36:30+00:00",
-   "summary": "JACKSON, Miss. (WJTV) - The 2026 holiday season is expected to bring another busy travel period to the Jackson-Medgar Wiley Evers International Airport (JAN). According to the Jackson Municipal Airport Authority (JMAA), holiday travel is expected to increase from December 17, 202",
-   "url": "https://www.wjtv.com/home-for-the-holidays/holiday-travel-surge-begins-at-jackson-airport/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Two arrested following narcotics investigation in Pearl River County",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T20:00:31+00:00",
-   "summary": "PEARL RIVER COUNTY, Miss. (WXXV)- Pearl River County Sheriff David Allison says his team remains committed to \u201caggressively pursuing drug dealers,\u201d following two arrests in a narcotics investigation. According to the sheriff\u2019s office, investigators had been looking into 38-year-o",
-   "url": "https://www.wxxv25.com/two-arrested-following-narcotics-investigation-in-pearl-river-county/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Epstein records bill becomes law as a united Congress swiftly overrides Trump\u2019s veto",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T19:58:17+00:00",
-   "summary": "By KEVIN FREKING, JONATHAN J. COOPER and JOEY CAPPELLETTI WASHINGTON (AP) \u2014 A bill designed to force the release of more Jeffrey Epstein records became law Thursday as the Senate swiftly followed House action to easily override President Donald Trump\u2019s last-minute veto the night ",
-   "url": "https://www.wxxv25.com/epstein-records-bill-becomes-law-as-a-united-congress-swiftly-overrides-trumps-veto/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Tearful farewells echo through Senate as Republicans brace for life in the minority",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T19:00:21+00:00",
-   "summary": "By STEVEN SLOAN and MARY CLARE JALONICK WASHINGTON (AP) \u2014 Sen. Darline Graham\u2019s composure began to break as she glanced at the nearby photo of her brother, the late Sen. Lindsey Graham, and thanked the people of South Carolina for allowing them to serve in office for 23 years. \u201cI",
-   "url": "https://www.wxxv25.com/tearful-farewells-echo-through-senate-as-republicans-brace-for-life-in-the-minority/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Family court judge grants 15-year-old Jacky Liang case suspect release to her mother",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T00:40:18+00:00",
-   "summary": "The 15-year-old charged i n connection with the brutal beating of Jacky Liang is free, pending her trial. A family court judge granted her release to her mother in Connecticut after she spent nearly two weeks in detention. Shanelle Kaul reports.",
-   "url": "https://www.cbsnews.com/video/family-court-judge-grants-15-year-old-jacky-liang-case-suspect-release-to-her-mother/",
    "breaking": false,
    "marked": false
   }
