@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T01:16:51.184212+00:00",
+ "updated": "2026-12-18T01:46:59.420729+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -35,29 +35,19 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 28 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Judge releases the 15-year-old girl arrested after the NYC subway beating that killed Liang Jiecai",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T00:00:20+00:00",
-   "summary": "By PHILIP MARCELO NEW YORK (AP) \u2014 A judge ordered the release Thursday of the 15-year-old girl who was arrested after the New York City subway beating that killed Chinese cook Liang Jiecai. Brooklyn Family Court Judge Raymi Ramseur-Usher released the Connecticut girl to her mothe",
-   "url": "https://www.wxxv25.com/judge-releases-the-15-year-old-girl-arrested-after-the-nyc-subway-beating-that-killed-liang-jiecai/",
+   "title": "Breaking down Lutnick's claims from testimony on chip scandal",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T01:40:44+00:00",
+   "summary": "There were fiery exchanges and competing claims over what happened inside Commerce Secretary Howard Lutnick's enforcement agency.",
+   "url": "https://www.cbsnews.com/news/breaking-down-lutnicks-claims-during-his-congressional-testimony-on-nvidia-chip-scandal/",
    "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Mississippi tops nation in homicide rate",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-17T23:55:55+00:00",
-   "summary": "Mississippi has the highest per capita homicide death rate in the country, according to the Centers for Disease Control and Prevention. The CDC\u2019s latest state-by-state comparison shows Mississippi recorded 548 homicide deaths in 2024. That\u2019s a rate of 19.7 deaths per 100,000 peop",
-   "url": "https://www.wxxv25.com/mississippi-tops-nation-in-homicide-rate/",
-   "breaking": true,
-   "marked": false
+   "marked": true
   },
   {
    "title": "New investigation into deadly Florida campsite shooting of 19-year-old",
@@ -70,14 +60,14 @@
    "marked": false
   },
   {
-   "title": "Breaking down Lutnick's claims from testimony on chip scandal",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T00:29:00+00:00",
-   "summary": "There were fiery exchanges and competing claims over what happened inside Commerce Secretary Howard Lutnick's enforcement agency.",
-   "url": "https://www.cbsnews.com/news/breaking-down-lutnicks-claims-during-his-congressional-testimony-on-nvidia-chip-scandal/",
-   "breaking": true,
-   "marked": true
+   "title": "State pays woman $400K after firing her over Charlie Kirk social media posts",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T01:34:25+00:00",
+   "summary": "The state will pay a $400,000 settlement to a 79-year-old woman who was fired over Facebook posts about last year\u2019s killing of Charlie Kirk.",
+   "url": "https://www.wlox.com/2026/12/18/state-pays-woman-400k-after-firing-her-over-charlie-kirk-social-media-posts/",
+   "breaking": false,
+   "marked": false
   },
   {
    "title": "12/17-Brynne\u2019s \u201cChilly\u201d Thursday Evening Forecast",
@@ -166,6 +156,26 @@
    "published": "2026-12-18T00:20:07+00:00",
    "summary": "The former Shreveport-Bossier Mavericks have announced a move to the Mississippi Coast in association with Mississippi Community Christian College.",
    "url": "https://www.wlox.com/2026/12/18/former-shreveport-bossier-mavericks-announce-move-mississippi-coast/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Judge releases the 15-year-old girl arrested after the NYC subway beating that killed Liang Jiecai",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-18T00:00:20+00:00",
+   "summary": "By PHILIP MARCELO NEW YORK (AP) \u2014 A judge ordered the release Thursday of the 15-year-old girl who was arrested after the New York City subway beating that killed Chinese cook Liang Jiecai. Brooklyn Family Court Judge Raymi Ramseur-Usher released the Connecticut girl to her mothe",
+   "url": "https://www.wxxv25.com/judge-releases-the-15-year-old-girl-arrested-after-the-nyc-subway-beating-that-killed-liang-jiecai/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi tops nation in homicide rate",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-17T23:55:55+00:00",
+   "summary": "Mississippi has the highest per capita homicide death rate in the country, according to the Centers for Disease Control and Prevention. The CDC\u2019s latest state-by-state comparison shows Mississippi recorded 548 homicide deaths in 2024. That\u2019s a rate of 19.7 deaths per 100,000 peop",
+   "url": "https://www.wxxv25.com/mississippi-tops-nation-in-homicide-rate/",
    "breaking": false,
    "marked": false
   },
@@ -396,16 +406,6 @@
    "published": "2026-12-17T21:41:22+00:00",
    "summary": "A 39-year-old woman and a dog were killed after her car struck a moose on the Alaska Highway and then hit a tree, authorities said.",
    "url": "https://www.wlox.com/2026/12/17/woman-dog-killed-after-car-hits-moose-tree-alaska-highway/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "American men ages 18 to 25 will soon be automatically registered for potential draft",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-17T21:34:37+00:00",
-   "summary": "The Selective Service System will soon begin automatically registering eligible men ages 18 through 25 for a potential military draft.",
-   "url": "https://www.wlox.com/2026/12/17/american-men-ages-18-25-will-soon-be-automatically-registered-potential-draft/",
    "breaking": false,
    "marked": false
   },
