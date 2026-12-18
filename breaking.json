@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T12:46:03.002914+00:00",
+ "updated": "2026-12-18T13:16:14.367944+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 2 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Chilly start, then a storm threat before Christmas on the Coast",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T12:57:55+00:00",
+   "summary": "South Mississippi could see strong storms early Wednesday before colder air arrives for Christmas Eve and Christmas Day.",
+   "url": "https://www.wlox.com/2026/12/18/chilly-start-then-storm-threat-before-christmas-coast/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Police: 15-year-old boy to be prosecuted as adult in stabbing death of teen girl",
    "source": "WLOX",
@@ -46,6 +56,36 @@
    "published": "2026-12-18T07:43:07+00:00",
    "summary": "Shelby Township police said the suspect was arraigned on a first-degree premeditated murder charge.",
    "url": "https://www.wlox.com/2026/12/18/police-15-year-old-boy-be-prosecuted-adult-stabbing-death-teen-girl/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "The organization Charlie Kirk founded looks to a post-Trump future",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-18T13:03:38+00:00",
+   "summary": "An uneasy time for Turning Point USA's annual event for young conservatives, as Trump suffers setbacks in Washington.",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6084845/charlie-kirk-americafest-post-trump-future",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "2 prisoners saw through cell bars and escape jail with bed sheets",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T12:53:47+00:00",
+   "summary": "Two prisoners escape Belgian jail using bed sheets after sawing through the bars of their cell, in the second high-profile evasion in weeks.",
+   "url": "https://www.cbsnews.com/news/belgium-prisoners-escape-jail-bed-sheets-sawing-cell-bars/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Elizabeth Holmes seeks prison release, alleging suppressed data",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T12:48:26+00:00",
+   "summary": "Lawyers for the disgraced founder of Theranos say recently accessed data includes more than 28 million files of patient data, test results and clinical-lab records.",
+   "url": "https://www.cbsnews.com/news/elizabeth-holmes-seeks-prison-release-alleges-suppressed-data/",
    "breaking": false,
    "marked": false
   },
@@ -116,16 +156,6 @@
    "published": "2026-12-18T11:00:00+00:00",
    "summary": "This week, Girls Gotta Eat's Rayna Greenberg and Ashley Hesseltine join Vlad and Kelly to debate AI flirting, why a bar-to-DM move is an orange flag, and whether the JT doc is image rehab gone wrong\u2026plus why that \"apologize to nobody\" energy only really works for men.",
    "url": "https://www.cbsnews.com/video/celebrity-comebacks-round-girls-gotta-eat-straight-up-with-vlad-and-kelly/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-18T10:00:00+00:00",
-   "summary": "Our readers are curious about all kinds of topics \u2014 take a look at the list of most viewed stories.",
-   "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
    "breaking": false,
    "marked": false
   },
