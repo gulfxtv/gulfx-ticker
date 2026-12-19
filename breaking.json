@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T14:46:35.378034+00:00",
+ "updated": "2026-12-19T15:16:11.516760+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 0 in 6h window"
+   "note": "20 items in feed, 1 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,30 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 5 in 6h window"
+   "note": "30 items in feed, 6 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Mom charged with murder after allegedly injecting chemical mixture into toddler\u2019s feeding tube",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-19T15:02:24+00:00",
+   "summary": "An Alabama mother is accused of killing her 17-month-old son by injecting a chemical mixture into his feeding tube, according to authorities.",
+   "url": "https://www.wlox.com/2026/12/19/mom-charged-with-murder-after-allegedly-injecting-chemical-mixture-into-toddlers-feeding-tube-authorities-say/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Ukraine charges suspect for car bomb that killed military commander",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T15:02:51+00:00",
+   "summary": "The Security Service of Ukraine said in a statement that the suspect planted the car bomb on the orders of Russian intelligence services.",
+   "url": "https://www.cbsnews.com/news/ukraine-car-bomb-suspect-charged-russia/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Mississippi offers state IDs for people without permanent addresses",
    "source": "WXXV",
