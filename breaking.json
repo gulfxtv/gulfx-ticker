@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T02:45:41.700696+00:00",
+ "updated": "2026-12-19T03:15:58.075484+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,12 +10,12 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 19 in 6h window"
+   "note": "20 items in feed, 18 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 12 in 6h window"
+   "note": "20 items in feed, 11 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 27 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Suspect killed after officer, K-9 stabbed while serving warrant to man accused of stabbing a family member",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-19T02:39:39+00:00",
+   "summary": "A Kentucky officer and K-9 were stabbed while serving a warrant at a motel, the Owensboro Police Department said.",
+   "url": "https://www.wlox.com/2026/12/19/suspect-killed-after-officer-k-9-stabbed-while-serving-warrant-man-accused-stabbing-family-member/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Indiana appeals court overturns convictions and 130-year sentence in Delphi teen murders",
    "source": "WXXV",
@@ -50,13 +60,13 @@
    "marked": false
   },
   {
-   "title": "3 arrests made in deadly campsite shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T01:38:04+00:00",
-   "summary": "Three people have been arrested, and a fourth person is wanted, in connection with the fatal shooting\u200b of a 19-year-old college student last month at a campsite in the Florida Panhandle, sheriff's officials said.",
-   "url": "https://www.cbsnews.com/news/carey-vinson-florida-campsite-shooting-arrests/",
-   "breaking": true,
+   "title": "Democratic Leader Jeffries unveils agenda for the first 100 hours of the new Congress",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-19T03:00:02+00:00",
+   "summary": "By LISA MASCARO WASHINGTON (AP) \u2014 House Democratic Leader Hakeem Jeffries on Friday unveiled the first 100 hours agenda for the new Congress \u2014 reversing the Republican cuts to the Medicaid healthcare program, ending the war in Iran and repealing President Donald Trump\u2019s tariffs. ",
+   "url": "https://www.wxxv25.com/democratic-leader-jeffries-unveils-agenda-for-the-first-100-hours-of-the-new-congress/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -340,56 +350,6 @@
    "marked": false
   },
   {
-   "title": "Two moose caught on camera brawling with a Christmas twist",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T21:12:43+00:00",
-   "summary": "A brawl between two bull moose had a festive flair after one of them became entangled in some Christmas lights.",
-   "url": "https://www.wlox.com/2026/12/18/two-moose-caught-camera-brawling-with-christmas-twist/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Trump administration gears up for a legal fight over new Epstein files law",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T21:00:49+00:00",
-   "summary": "By MIKE CATALINI and ALANNA DURKIN RICHER WASHINGTON (AP) \u2014 President Donald Trump\u2019s administration is gearing up for a legal fight over a law designed to force the release of more Jeffrey Epstein files, arguing the bill that became law over the president\u2019s veto is unconstitution",
-   "url": "https://www.wxxv25.com/trump-administration-gears-up-for-a-legal-fight-over-new-epstein-files-law/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "D\u2019Iberville Police host free Hot Cocoa With Santa event",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T21:00:06+00:00",
-   "summary": "The D\u2019Iberville Police Department is inviting the public for hot cocoa with Santa and his elves this evening. The police department on Lamey Bridge Road will transform into a winter wonderland. From 6 to 8, folks can take pictures with Santa and his elves, enjoy sweets, and meet ",
-   "url": "https://www.wxxv25.com/diberville-police-host-free-hot-cocoa-with-santa-event/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "22-year-old arrested for Collins house fire",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-18T20:58:32+00:00",
-   "summary": "COVINGTON COUNTY, Miss. (WHLT) - A 22-year-old man was arrested in connection to a house fire in Covington County. According to the Mississippi State Fire Marshal's Office (SFMO), Cupid Hodges is accused of setting fire to a home on King Street in Collins on December 12, 2026. In",
-   "url": "https://www.wjtv.com/news/pine-belt/22-year-old-arrested-for-collins-house-fire/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Nightclub worker dies when trying to clear clogged sewer line, authorities say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T20:53:47+00:00",
-   "summary": "A man who worked at a club in Washington Park died after he was trapped in a hole at least 10 feet deep.",
-   "url": "https://www.wlox.com/2026/12/18/nightclub-worker-dies-when-trying-clear-clogged-sewer-line-authorities-say/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "3 inmates on work detail rescue family from burning home",
    "source": "CBS News",
    "scope": "national",
@@ -420,6 +380,16 @@
    "marked": false
   },
   {
+   "title": "3 arrests made in deadly campsite shooting",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T01:38:04+00:00",
+   "summary": "Three people have been arrested, and a fourth person is wanted, in connection with the fatal shooting\u200b of a 19-year-old college student last month at a campsite in the Florida Panhandle, sheriff's officials said.",
+   "url": "https://www.cbsnews.com/news/carey-vinson-florida-campsite-shooting-arrests/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Recapping the movies, music and moments that shaped 2026",
    "source": "CBS News",
    "scope": "national",
@@ -436,6 +406,36 @@
    "published": "2026-12-19T01:30:45+00:00",
    "summary": "In a conversation with Democratic commentator Aaron Parnas this week, former Vice President Kamala Harris said she was \"actively thinking about\" throwing her hat in the ring for the 2028 presidential election, but stressed that she hadn't made a decision yet. Democratic strategis",
    "url": "https://www.cbsnews.com/video/former-vp-kamala-harris-pondering-2028-presidential-run-as-democrats-begin-search-for-nominee/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Kindergarten teacher sends gingerbread man on worldwide adventure",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T01:21:24+00:00",
+   "summary": "A kindergarten teacher in Missouri inspired her students to believe that the gingerbread man they had baked escaped the classroom's play oven. She asked hundreds of businesses, sports teams and tourist attractions around the world to send in \"evidence\" of his adventures to back i",
+   "url": "https://www.cbsnews.com/video/kindergarten-teacher-sends-gingerbread-man-on-worldwide-adventure/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Prison inmates help Kentucky family escape house fire",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T01:17:27+00:00",
+   "summary": "Three Kentucky inmates on a work detail spotted smoke coming from a burning house. One inmate carried out two children, while the other two helped the children's grandmother to safety. Mark Strassmann has the story.",
+   "url": "https://www.cbsnews.com/video/prison-inmates-help-kentucky-family-escape-house-fire/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Airports prepare for holiday travel surge as severe weather threatens disruptions",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T01:13:39+00:00",
+   "summary": "Airlines are closely monitoring weather reports with millions expected to travel this holiday season. Kris Van Cleave reports and Rob Marciano has the forecast.",
+   "url": "https://www.cbsnews.com/video/airports-prepare-for-holiday-travel-surge-as-severe-weather-threatens-disruptions/",
    "breaking": false,
    "marked": false
   }
