@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T03:15:58.075484+00:00",
+ "updated": "2026-12-19T03:46:53.710865+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,17 +10,17 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 18 in 6h window"
+   "note": "20 items in feed, 16 in 6h window"
   },
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 10 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 1 in 6h window"
+   "note": "12 items in feed, 0 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 27 in 6h window"
   }
  },
  "items": [
@@ -46,16 +46,6 @@
    "published": "2026-12-19T02:39:39+00:00",
    "summary": "A Kentucky officer and K-9 were stabbed while serving a warrant at a motel, the Owensboro Police Department said.",
    "url": "https://www.wlox.com/2026/12/19/suspect-killed-after-officer-k-9-stabbed-while-serving-warrant-man-accused-stabbing-family-member/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Indiana appeals court overturns convictions and 130-year sentence in Delphi teen murders",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-19T02:00:27+00:00",
-   "summary": "By JEFFREY COLLINS An appeals court has overturned the murder convictions and ordered a new trial for a man who was sentenced to 130 years in prison for killing two teenage girls in the small Indiana community of Delphi. The court ruled in a 2-1 decision issued Friday that the tr",
-   "url": "https://www.wxxv25.com/indiana-appeals-court-overturns-convictions-and-130-year-sentence-in-delphi-teen-murders/",
    "breaking": true,
    "marked": false
   },
@@ -76,6 +66,16 @@
    "published": "2026-12-19T02:00:53+00:00",
    "summary": "GULFPORT, Miss. (WXXV)- The world-famous Budweiser Clydesdales are coming to Downtown Gulfport this weekend! The iconic horses will make their way through the streets Saturday afternoon at 3 as part of the city\u2019s Mistletoe and Main Street Celebration. It\u2019s a chance for families t",
    "url": "https://www.wxxv25.com/budweiser-clydesdales-set-to-parade-through-downtown-gulfport/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Indiana appeals court overturns convictions and 130-year sentence in Delphi teen murders",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-19T02:00:27+00:00",
+   "summary": "By JEFFREY COLLINS An appeals court has overturned the murder convictions and ordered a new trial for a man who was sentenced to 130 years in prison for killing two teenage girls in the small Indiana community of Delphi. The court ruled in a 2-1 decision issued Friday that the tr",
+   "url": "https://www.wxxv25.com/indiana-appeals-court-overturns-convictions-and-130-year-sentence-in-delphi-teen-murders/",
    "breaking": false,
    "marked": false
   },
@@ -310,42 +310,22 @@
    "marked": false
   },
   {
-   "title": "Mother of 2 dies after horse falls on her during equestrian competition, reports say",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T21:39:36+00:00",
-   "summary": "A 42-year-old woman died after her horse landed on her during a fall at an equestrian event in England this summer, according to reports.",
-   "url": "https://www.wlox.com/2026/12/18/mother-2-dies-after-horse-falls-her-during-equestrian-competition-reports-say/",
+   "title": "Mike Waltz says if U.S. decides to intervene in Cuba, its people \"will be far better for it\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T03:36:08+00:00",
+   "summary": "Incoming White House press secretary Mike Waltz said the Trump administration's plans for Cuba are \"ultimately [Mr. Trump's] choice,\" but pointed to the operation to remove Nicolas Maduro from power in Venezuela as a success.",
+   "url": "https://www.cbsnews.com/video/mike-waltz-says-if-u-s-decides-to-intervene-in-cuba-its-people-will-be-far-better-for-it/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare\u2019s Brian Thompson",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-18T21:31:29+00:00",
-   "summary": "By MICHAEL R. SISAK and LARRY NEUMEISTER NEW YORK (AP) \u2014 Luigi Mangione was sentenced to more than 35 years in prison on Friday for fatally stalking UnitedHealthcare CEO Brian Thompson, whose family tearfully told the court he wasn\u2019t a symbol of corporate greed and didn\u2019t deserve",
-   "url": "https://www.wxxv25.com/luigi-mangione-gets-more-than-35-years-in-prison-in-the-killing-of-unitedhealthcares-brian-thompson/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mississippi burn survivor faces challenges in recovery",
-   "source": "Mississippi Today",
-   "scope": "local",
-   "published": "2026-12-18T21:24:33+00:00",
-   "summary": "Tyler Fisher, 22, survived one of the most severe burn injuries in Mississippi history. But he now faces a double bind as he tries to afford the cost of living outside the hospital and gaining independence.",
-   "url": "https://mississippitoday.org/2026/12/18/mississippi-burn-survivor-faces-challenges-in-recovery/?utm_medium=rss",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman who has lived in US for 21 years faces deportation to country she\u2019s never been to",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T21:19:02+00:00",
-   "summary": "An Alabama woman who has lived in the country for more than two decades faces deportation to Ghana.",
-   "url": "https://www.wlox.com/2026/12/18/woman-who-has-lived-us-21-years-faces-deportation-country-shes-never-been/",
+   "title": "Waltz: If U.S. intervenes in Cuba, its people \"will be far better\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T03:32:24+00:00",
+   "summary": "Asked how the administration is weighing the prospect of a military operation in Cuba, Waltz said \"it's not just military action,\" pointing to the charges against Ra\u00fal Castro.",
+   "url": "https://www.cbsnews.com/news/mike-waltz-cuba-venezuela/",
    "breaking": false,
    "marked": false
   },
@@ -436,6 +416,26 @@
    "published": "2026-12-19T01:13:39+00:00",
    "summary": "Airlines are closely monitoring weather reports with millions expected to travel this holiday season. Kris Van Cleave reports and Rob Marciano has the forecast.",
    "url": "https://www.cbsnews.com/video/airports-prepare-for-holiday-travel-surge-as-severe-weather-threatens-disruptions/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Commerce Department adds more foreign companies to exports blacklist",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T01:10:47+00:00",
+   "summary": "The Commerce Department on Friday added 47 entities and individuals to its export blacklist. The move blocks them from getting products like Nvidia's most advanced AI chips. CBS News' Sam Vinograd has more.",
+   "url": "https://www.cbsnews.com/video/commerce-department-adds-more-foreign-companies-to-blacklist/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Appeals court tosses Richard Allen's convictions in Delphi murders case",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T01:10:11+00:00",
+   "summary": "A court has overturned Richard Allen's convictions for the 2017 murders of teen girls Libby German and Abby Williams in Delphi, Indiana. Jason Allen reports.",
+   "url": "https://www.cbsnews.com/video/appeals-court-tosses-richard-allens-convictions-in-delphi-murders-case/",
    "breaking": false,
    "marked": false
   }
