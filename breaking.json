@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-18T23:47:08.336641+00:00",
+ "updated": "2026-12-19T00:17:28.512441+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,22 +15,22 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 14 in 6h window"
+   "note": "20 items in feed, 13 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 5 in 6h window"
+   "note": "12 items in feed, 4 in 6h window"
   },
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 6 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,26 @@
   }
  },
  "items": [
+  {
+   "title": "Ohio woman ordered held on $1M bond in fatal shootings of 2 girls who were fighting her daughter",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-19T00:00:49+00:00",
+   "summary": "COLUMBUS, Ohio (AP) \u2014 An Ohio woman charged in the fatal shootings of two girls fighting with her daughter was ordered held on $1 million bond Friday. Defense attorney Lewis Dye entered a not guilty plea on behalf of Allesha Young, who appeared by videoconference at the arraignme",
+   "url": "https://www.wxxv25.com/ohio-woman-ordered-held-on-1m-bond-in-fatal-shootings-of-2-girls-who-were-fighting-her-daughter/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "CEO's widow reveals last text he sent before he was killed",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-18T23:52:49+00:00",
+   "summary": "Paulette Thompson cried in court as she read her victim impact statement and remarks on behalf of her sons Friday.",
+   "url": "https://www.cbsnews.com/news/mangione-sentencing-united-healthcare-ceo-widow-family-shattered-killing/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "3 arrested in deadly Florida campsite shooting",
    "source": "CBS News",
@@ -50,13 +70,23 @@
    "marked": false
   },
   {
-   "title": "Appeals court overturns Richard Allen's convictions in Delphi murders",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-18T22:23:22+00:00",
-   "summary": "An Indiana appeals court has overturned Richard Allen's convictions for the 2017 murders of Libby German and Abby Williams in Delphi.",
-   "url": "https://www.cbsnews.com/news/richard-allen-convictions-overturned-delphi-murders-indiana/",
-   "breaking": true,
+   "title": "Man sentenced to nearly 10 years in prison after pointing laser at ICE helicopter",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-19T00:14:59+00:00",
+   "summary": "A man was sentenced to more than eight years in prison after pointing a laser at a helicopter working with federal immigration enforcement.",
+   "url": "https://www.wlox.com/2026/12/19/man-sentenced-nearly-10-years-prison-after-pointing-laser-ice-helicopter/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Biloxi hosts annual Senior Christmas Luncheon",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-18T23:52:21+00:00",
+   "summary": "Biloxi hosts annual Senior Christmas Luncheon",
+   "url": "https://www.wlox.com/2026/12/18/biloxi-hosts-annual-senior-christmas-luncheon/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -406,36 +436,6 @@
    "published": "2026-12-18T18:37:07+00:00",
    "summary": "SHARKEY COUNTY, Miss. (WJTV) - There is a new black bear record in Mississippi. According to the Mississippi Department of Wildlife, Fisheries, and Parks (MDWFP), the MDWFP Black Bear Program captured a 551-pound black bear in Sharkey County near Onward on December 14, 2026. The ",
    "url": "https://www.wjtv.com/news/state/black-bear-breaks-mississippi-weight-record/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Natchez man arrested on felony warrant for indecent behavior",
-   "source": "WJTV",
-   "scope": "local",
-   "published": "2026-12-18T18:31:00+00:00",
-   "summary": "NATCHEZ, Miss. (WJTV) - The Adams County Sheriff's Office announced a Natchez man, who was wanted in Louisiana for indecent behavior with a juvenile, was arrested at an apartment complex. Adams County Sheriff Travis Patten said deputies responded to Riverbreeze Apartments in Natc",
-   "url": "https://www.wjtv.com/news/local-news/natchez-man-arrested-on-felony-warrant-for-indecent-behavior/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Murder suspect and alleged accomplice captured, Rankin County sheriff says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T18:26:45+00:00",
-   "summary": "The suspect and his accomplice wanted in connection with a murder in Rankin County on Thursday have been captured.",
-   "url": "https://www.wlox.com/2026/12/18/murder-suspect-alleged-accomplice-captured-rankin-county-sheriff-says/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Pass Christian man arrested for stealing, damaging lawn mowers, sheriff says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-18T18:16:49+00:00",
-   "summary": "Sheriff Haley said 40-year-old Kevin Parfait was arrested and charged with one felony count of commercial burglary.",
-   "url": "https://www.wlox.com/2026/12/18/pass-christian-man-arrested-stealing-damaging-lawn-mowers-sheriff-says/",
    "breaking": false,
    "marked": false
   }
