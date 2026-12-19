@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T16:16:59.195431+00:00",
+ "updated": "2026-12-19T16:48:04.405792+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,17 +35,17 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 14 in 6h window"
+   "note": "30 items in feed, 21 in 6h window"
   }
  },
  "items": [
   {
-   "title": "Mom charged with murder after allegedly injecting chemical mixture into toddler\u2019s feeding tube",
+   "title": "Former high school state wrestling champion dies in car crash",
    "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-19T15:02:24+00:00",
-   "summary": "An Alabama mother is accused of killing her 17-month-old son by injecting a chemical mixture into his feeding tube, according to authorities.",
-   "url": "https://www.wlox.com/2026/12/19/mom-charged-with-murder-after-allegedly-injecting-chemical-mixture-into-toddlers-feeding-tube-authorities-say/",
+   "published": "2026-12-19T16:22:19+00:00",
+   "summary": "A Kentucky high school state wrestling champion died after a car crash.",
+   "url": "https://www.wlox.com/2026/12/19/former-high-school-state-wrestling-champion-dies-car-crash/",
    "breaking": true,
    "marked": false
   },
@@ -66,16 +66,6 @@
    "published": "2026-12-19T15:27:04+00:00",
    "summary": "Funeral attendees gathered to mourn Jacky Liang, the man who died after being fatally beaten in a New York City subway station.",
    "url": "https://www.cbsnews.com/video/nyc-community-family-mourns-jacky-liang-man-killed-in-subway-attack/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Ukraine charges suspect for car bomb that killed military commander",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T15:02:51+00:00",
-   "summary": "The Security Service of Ukraine said in a statement that the suspect planted the car bomb on the orders of Russian intelligence services.",
-   "url": "https://www.cbsnews.com/news/ukraine-car-bomb-suspect-charged-russia/",
    "breaking": true,
    "marked": false
   },
@@ -110,6 +100,16 @@
    "marked": false
   },
   {
+   "title": "Mom charged with murder after allegedly injecting chemical mixture into toddler\u2019s feeding tube",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-19T15:02:24+00:00",
+   "summary": "An Alabama mother is accused of killing her 17-month-old son by injecting a chemical mixture into his feeding tube, according to authorities.",
+   "url": "https://www.wlox.com/2026/12/19/mom-charged-with-murder-after-allegedly-injecting-chemical-mixture-into-toddlers-feeding-tube-authorities-say/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Mississippi offers state IDs for people without permanent addresses",
    "source": "WXXV",
    "scope": "local",
@@ -126,6 +126,76 @@
    "published": "2026-12-19T14:00:03+00:00",
    "summary": "By SOPHIE BATES JACKSON, Miss. (AP) \u2014 Mississippi\u2019s sole surviving home designed by famed architect Frank Lloyd Wright is slowly coming apart at the seams. Belinda Stewart\u2019s job is to sew \u2014 or rather solder \u2014 it back together. Stewart, a renowned preservation architect, is leadin",
    "url": "https://www.wxxv25.com/a-damaged-frank-lloyd-wright-home-to-debut-publicly-after-major-restorations/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Saturday Sessions: Kat Edmonson performs \"It's Snowing\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:41:20+00:00",
+   "summary": "Kat Edmonson's hit jazz albums and airy vocals have earned her awards and renown. Her album \"Have Your Merry Christmas With Me\" is a heartfelt, cozy soundtrack to the holiday season. Here's Kat Edmonson with \"It's Snowing.\"",
+   "url": "https://www.cbsnews.com/video/saturday-sessions-kat-edmonson-performs-its-snowing/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Saturday Sessions: Kat Edmonson sings \"Have Your Merry Christmas With Me\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:40:00+00:00",
+   "summary": "Kat Edmonson's hit jazz albums and airy vocals have earned her awards and renown. Her album \"Have Your Merry Christmas With Me\" is a heartfelt, cozy soundtrack to the holiday season. Here's Kat Edmonson with the title track.",
+   "url": "https://www.cbsnews.com/video/saturday-sessions-kat-edmonson-sings-have-your-merry-christmas-with-me/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Saturday Sessions: Kat Edmonson sings \"Christmas Time is Here\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:39:44+00:00",
+   "summary": "Kat Edmonson's hit jazz albums and airy vocals have earned her awards and renown. Her album \"Have Your Merry Christmas With Me\" is a heartfelt, cozy soundtrack to the holiday season. Here's Kat Edmonson with \"Christmas Time is Here.\"",
+   "url": "https://www.cbsnews.com/video/saturday-sessions-kat-edmonson-sings-christmas-time-is-here/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "NYC's iconic Plaza Hotel prepares to close for yearslong renovations",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:22:02+00:00",
+   "summary": "The Plaza Hotel in New York City has appeared in novels, television and film. Now, the hotel will close for several years for renovations.",
+   "url": "https://www.cbsnews.com/video/nycs-iconic-plaza-hotel-prepares-to-close-for-yearslong-renovations/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "\"Dunesday\" weekend could break box office records",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:17:03+00:00",
+   "summary": "Cinema enthusiasts are excited as a blockbuster weekend continues. \"Dune: Part Three\" and \"Avengers: Doomsday\" could break box office records, experts say. Jared Ochacher has more.",
+   "url": "https://www.cbsnews.com/video/dunesday-weekend-could-break-box-office-records/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Teaching kids about gratitude in a season of gift-giving",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:12:18+00:00",
+   "summary": "Dr. Kimberly Alexander of the Child Mind Institute explains how parents can help their children practice gratitude in a season of gift-giving.",
+   "url": "https://www.cbsnews.com/video/teaching-kids-about-gratitude-in-a-season-of-gift-giving/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Exclusive discounts from CBS Mornings Deals",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:09:10+00:00",
+   "summary": "On this edition of CBS Deals, we show you items that could help improve your everyday lifestyle. Visit cbsdeals.com to take advantage of these exclusive deals today. CBS earns commissions on purchases made through cbsdeals.com.",
+   "url": "https://www.cbsnews.com/video/cbs-mornings-deals-121926/",
    "breaking": false,
    "marked": false
   },
@@ -186,6 +256,16 @@
    "published": "2026-12-19T15:19:00+00:00",
    "summary": "Severe weather could cause travel troubles for some making their way home for the holidays. All that and all that matters in today's Eye Opener.",
    "url": "https://www.cbsnews.com/video/eye-opener-severe-weather-threatens-holiday-travel/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Ukraine charges suspect for car bomb that killed military commander",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T15:02:51+00:00",
+   "summary": "The Security Service of Ukraine said in a statement that the suspect planted the car bomb on the orders of Russian intelligence services.",
+   "url": "https://www.cbsnews.com/news/ukraine-car-bomb-suspect-charged-russia/",
    "breaking": false,
    "marked": false
   },
