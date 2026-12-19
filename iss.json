@@ -1,10 +1,39 @@
 {
- "generated": "2026-12-19T01:26:28-06:00",
+ "generated": "2026-12-19T07:24:46-06:00",
  "location": "Gulfport, MS",
  "windowDays": 10,
- "tleEpochISO": "2026-12-18T13:05:57.703217+00:00",
+ "tleEpochISO": "2026-12-19T03:01:34.896576+00:00",
  "source": "CelesTrak GP elements (ISS 25544) + Skyfield SGP4",
  "criteria": "Sunlit station, sun below the horizon, max elevation 20\u00b0+; rise/set at 10\u00b0 altitude. Brightness is an estimate.",
- "passes": [],
- "note": "No visible ISS passes over Gulfport in the next 10 days."
+ "passes": [
+  {
+   "date": "Tue Dec 29",
+   "rise": {
+    "time": "6:41 AM",
+    "iso": "2026-12-29T12:41:26.113586+00:00"
+   },
+   "max": {
+    "time": "6:44 AM",
+    "iso": "2026-12-29T12:44:39.490248+00:00"
+   },
+   "set": {
+    "time": "6:47 AM",
+    "iso": "2026-12-29T12:47:51.603750+00:00"
+   },
+   "maxElevDeg": 46,
+   "durationMin": 6.4,
+   "direction": "NNW \u2192 ESE",
+   "riseAzDeg": 328,
+   "maxAzDeg": 43,
+   "maxCompass": "NE",
+   "setAzDeg": 118,
+   "magEst": -2.3,
+   "brightness": "Bright",
+   "rangeKm": 563,
+   "sunAltDeg": -2.3,
+   "brightSky": true,
+   "morning": true
+  }
+ ],
+ "note": null
 }
