@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T10:47:13.005867+00:00",
+ "updated": "2026-12-19T11:16:04.042873+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,7 +30,7 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
@@ -39,6 +39,16 @@
   }
  },
  "items": [
+  {
+   "title": "High fuel costs are eating into city budgets, which has a domino effect",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-19T11:00:00+00:00",
+   "summary": "Gas prices are down, but cities are blowing through their fuel budgets. This is hurting their ability to fund other priorities.",
+   "url": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
    "source": "NPR News",
