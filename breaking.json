@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T22:47:19.846501+00:00",
+ "updated": "2026-12-19T23:16:02.239806+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 11 in 6h window"
+   "note": "20 items in feed, 10 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 13 in 6h window"
+   "note": "30 items in feed, 12 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Family honors teen killed in Kentucky crash with fund to help children go hunting",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-19T21:40:58+00:00",
-   "summary": "The family of a teen who died in a car crash is working to establish a legacy fund to help children share in an experience he loved: hunting.",
-   "url": "https://www.wlox.com/2026/12/19/family-honors-teen-killed-kentucky-crash-with-fund-help-children-go-hunting/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "Long Beach Fieldhouse opens with training, pickleball and fun for all ages",
    "source": "WLOX",
@@ -76,6 +66,16 @@
    "published": "2026-12-19T22:00:17+00:00",
    "summary": "By BRETT MARTEL NEW ORLEANS (AP) \u2014 New Orleans Saints coach Kellen Moore can only wonder what might have been if his offense and defense could both play well in the same game. Had it happened in Carolina on Sunday, New Orleans might have remained at least technically alive for a ",
    "url": "https://www.wxxv25.com/saints-focusing-on-consistency-with-the-playoffs-again-out-of-reach/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Family honors teen killed in Kentucky crash with fund to help children go hunting",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-19T21:40:58+00:00",
+   "summary": "The family of a teen who died in a car crash is working to establish a legacy fund to help children share in an experience he loved: hunting.",
+   "url": "https://www.wlox.com/2026/12/19/family-honors-teen-killed-kentucky-crash-with-fund-help-children-go-hunting/",
    "breaking": false,
    "marked": false
   },
@@ -200,12 +200,12 @@
    "marked": false
   },
   {
-   "title": "Arlington National Cemetery hosts Wreaths Across America",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-19T17:15:00+00:00",
-   "summary": "Visitors arrived at Arlington National Cemetery at sunrise to place wreaths on the graves of veterans as part of National Wreaths Across America Day.",
-   "url": "https://www.wlox.com/2026/12/19/arlington-national-cemetery-hosts-wreaths-across-america/",
+   "title": "Thousands of anti-government protesters rally in Tel Aviv",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T23:09:39+00:00",
+   "summary": "Thousands of right-wing anti-government protesters gathered on Saturday night in central Tel Aviv for their largest rally yet since new Israeli Prime Minister Gadi Eisenkot took office earlier this month.",
+   "url": "https://www.cbsnews.com/news/israel-anti-government-protest-tel-aviv-netanyahu-eisenkot/",
    "breaking": false,
    "marked": false
   },
@@ -336,26 +336,6 @@
    "published": "2026-12-19T17:28:39+00:00",
    "summary": "\"48 Hours\" uncovers the narrative behind true crime cases with unmatched reporting and suspense.",
    "url": "https://www.cbsnews.com/48-hours/episode-schedule/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Mentalist Oz Pearlman talks new special, \"Magic of the Mind\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T16:48:26+00:00",
-   "summary": "Mentalist and magician Oz Pearlman is known for his ability to appear to read minds. Pearlman talks about his new special, \"Magic of the Mind.\"",
-   "url": "https://www.cbsnews.com/video/mentalist-oz-pearlman-talks-new-special-magic-of-the-mind/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "This NYC Indian restaurant won a Michelin star in its first year",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T16:48:16+00:00",
-   "summary": "NYC fine-dining Indian mainstay Junoon opened in 2010 and earned a Michelin star within its first year. Chef Akshay Bhardwaj looks back on Junoon's history and reflects on his own journey.",
-   "url": "https://www.cbsnews.com/video/this-nyc-indian-restaurant-won-a-michelin-star-in-its-first-year/",
    "breaking": false,
    "marked": false
   }
