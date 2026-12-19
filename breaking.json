@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T16:48:04.405792+00:00",
+ "updated": "2026-12-19T17:16:59.072154+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,12 +30,12 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 2 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 21 in 6h window"
+   "note": "30 items in feed, 23 in 6h window"
   }
  },
  "items": [
@@ -46,26 +46,6 @@
    "published": "2026-12-19T16:22:19+00:00",
    "summary": "A Kentucky high school state wrestling champion died after a car crash.",
    "url": "https://www.wlox.com/2026/12/19/former-high-school-state-wrestling-champion-dies-car-crash/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "Several charged in connection with fatal campsite shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T15:31:03+00:00",
-   "summary": "After initially saying there would be no charges filed, investigators have arrested three men and are looking for a fourth in connection with the fatal shooting of a 19-year-old college student at a campsite in Florida. Tom Hanson reports.",
-   "url": "https://www.cbsnews.com/video/several-charged-in-connection-with-fatal-campsite-shooting/",
-   "breaking": true,
-   "marked": false
-  },
-  {
-   "title": "NYC community, family mourns Jacky Liang, man killed in subway attack",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T15:27:04+00:00",
-   "summary": "Funeral attendees gathered to mourn Jacky Liang, the man who died after being fatally beaten in a New York City subway station.",
-   "url": "https://www.cbsnews.com/video/nyc-community-family-mourns-jacky-liang-man-killed-in-subway-attack/",
    "breaking": true,
    "marked": false
   },
@@ -126,6 +106,26 @@
    "published": "2026-12-19T14:00:03+00:00",
    "summary": "By SOPHIE BATES JACKSON, Miss. (AP) \u2014 Mississippi\u2019s sole surviving home designed by famed architect Frank Lloyd Wright is slowly coming apart at the seams. Belinda Stewart\u2019s job is to sew \u2014 or rather solder \u2014 it back together. Stewart, a renowned preservation architect, is leadin",
    "url": "https://www.wxxv25.com/a-damaged-frank-lloyd-wright-home-to-debut-publicly-after-major-restorations/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mentalist Oz Pearlman talks new special, \"Magic of the Mind\"",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:48:26+00:00",
+   "summary": "Mentalist and magician Oz Pearlman is known for his ability to appear to read minds. Pearlman talks about his new special, \"Magic of the Mind.\"",
+   "url": "https://www.cbsnews.com/video/mentalist-oz-pearlman-talks-new-special-magic-of-the-mind/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "This NYC Indian restaurant won a Michelin star in its first year",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T16:48:16+00:00",
+   "summary": "NYC fine-dining Indian mainstay Junoon opened in 2010 and earned a Michelin star within its first year. Chef Akshay Bhardwaj looks back on Junoon's history and reflects on his own journey.",
+   "url": "https://www.cbsnews.com/video/this-nyc-indian-restaurant-won-a-michelin-star-in-its-first-year/",
    "breaking": false,
    "marked": false
   },
@@ -223,19 +223,39 @@
    "title": "Trump says he'll sign farm bill amid congressional Epstein files rebuke",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-19T15:44:31+00:00",
+   "published": "2026-12-19T15:44:00+00:00",
    "summary": "Republicans turned against President Trump by overriding his veto of an Epstein bill and joining Democrats in grilling Commerce Secretary Howard Lutnick on the Nvidia chip-smuggling scandal. Cristian Benavides reports.",
    "url": "https://www.cbsnews.com/video/trump-says-hell-sign-farm-bill-amid-congressional-epstein-files-rebuke/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Luigi Mangione sentenced to 35 years in prison",
+   "title": "Several charged in connection with fatal campsite shooting",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-19T15:23:11+00:00",
+   "published": "2026-12-19T15:31:03+00:00",
+   "summary": "After initially saying there would be no charges filed, investigators have arrested three men and are looking for a fourth in connection with the fatal shooting of a 19-year-old college student at a campsite in Florida. Tom Hanson reports.",
+   "url": "https://www.cbsnews.com/video/several-charged-in-connection-with-fatal-campsite-shooting/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "NYC community, family mourns Jacky Liang, man killed in subway attack",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T15:27:00+00:00",
+   "summary": "Funeral attendees gathered to mourn Jacky Liang, the man who died after being fatally beaten in a New York City subway station.",
+   "url": "https://www.cbsnews.com/video/nyc-community-family-mourns-jacky-liang-man-killed-in-subway-attack/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Luigi Mangione sentenced to over 35 years in prison",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T15:23:00+00:00",
    "summary": "Luigi Mangione was sentenced to 35 years and five months in prison for charges related to the killing of UnitedHealthcare CEO Brian Thompson.",
-   "url": "https://www.cbsnews.com/video/luigi-mangione-sentenced-to-35-years-in-prison/",
+   "url": "https://www.cbsnews.com/video/luigi-mangione-sentenced-to-over-35-years-in-prison/",
    "breaking": false,
    "marked": false
   },
@@ -326,16 +346,6 @@
    "published": "2026-12-19T11:58:09+00:00",
    "summary": "In many countries, including Kenya, a woman who loses her husband could also lose her property and face other injustices. Now there's a campaign to protect the rights of dispossessed widows.",
    "url": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "High fuel costs are eating into city budgets, which has a domino effect",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-19T11:00:00+00:00",
-   "summary": "Gas prices are down, but cities are blowing through their fuel budgets. This is hurting their ability to fund other priorities.",
-   "url": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
    "breaking": false,
    "marked": false
   }
