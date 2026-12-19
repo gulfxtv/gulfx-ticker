@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T10:17:09.247859+00:00",
+ "updated": "2026-12-19T10:47:13.005867+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -15,7 +15,7 @@
   "WXXV": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 1 in 6h window"
+   "note": "20 items in feed, 0 in 6h window"
   },
   "Mississippi Today": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 0 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "Gulfport Sophomore Kannon Wood Named to 2026 Bassmaster High School All-American Fishing Team",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-19T04:35:53+00:00",
-   "summary": "Gulfport High School sophomore Kannon Wood is making a name for himself on the water after earning one of the nation\u2019s top honors in high school fishing. Wood has been named to the 2026 Bassmaster High School All-American Fishing Team, which recognizes the top 12 student anglers ",
-   "url": "https://www.wxxv25.com/gulfport-sophomore-kannon-wood-named-to-2026-bassmaster-high-school-all-american-fishing-team/",
-   "breaking": false,
-   "marked": false
-  },
   {
    "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
    "source": "NPR News",
@@ -66,26 +56,6 @@
    "published": "2026-12-19T07:29:05+00:00",
    "summary": "Major League Baseball will no longer allow clubs to wear special uniforms or hats for Pride Night celebrations as the Los Angeles Dodgers and San Francisco Giants had been able to do since 2023, according to memo obtained by The Associated Press.",
    "url": "https://www.npr.org/2026/12/19/g-s1-160537/mlb-commissioner-rob-manfred-sends-memo-to-clubs-that-special-pride-night-uniforms-no-longer-allowed",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Rubio says Somalis without permanent residence can be deported",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T04:29:38+00:00",
-   "summary": "Secretary of State Marco Rubio has determined that thousands of Somalis admitted to the United States who have not acquired permanent residence status are a potential national security threat and may be deported.",
-   "url": "https://www.cbsnews.com/news/marco-rubio-determines-somali-refugees-without-permanent-residence-national-security-risk-deported/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Luigi Mangione sentenced to 35 years in UnitedHealthcare CEO killing",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T04:22:42+00:00",
-   "summary": "Luigi Mangione was sentenced Friday to 35 years and five months in prison for the 2024 killing of UnitedHealthcare CEO Brian Thompson.",
-   "url": "https://www.cbsnews.com/news/luigi-mangione-sentencing-federal-trial-unitedhealthcare-brian-thompson-murder/",
    "breaking": false,
    "marked": false
   }
