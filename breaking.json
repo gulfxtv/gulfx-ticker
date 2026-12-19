@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T13:16:03.149431+00:00",
+ "updated": "2026-12-19T13:46:50.433117+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,15 +30,35 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 4 in 6h window"
+   "note": "10 items in feed, 3 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 2 in 6h window"
+   "note": "30 items in feed, 4 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Trump vetoes Epstein files bill minutes before midnight deadline",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T13:18:24+00:00",
+   "summary": "Minutes before a midnight deadline, President Trump vetoed legislation that would compel the release of the remaining Justice Department files related to the late sex offender Jeffrey Epstein.",
+   "url": "https://www.cbsnews.com/news/trump-vetoes-epstein-bill-ahead-of-midnight-deadline/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Blanche says DOJ will challenge new Epstein files law in court",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T13:16:51+00:00",
+   "summary": "The Justice Department plans to mount legal challenges against a new law aimed at forcing the release of more Epstein files, Attorney General Todd Blanche said.",
+   "url": "https://www.cbsnews.com/news/blanche-says-justice-department-will-challenge-new-epstein-files-bill-in-court/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Woman diagnosed with rare, painful condition after \"weird\" rash",
    "source": "CBS News",
@@ -86,16 +106,6 @@
    "published": "2026-12-19T10:00:00+00:00",
    "summary": "In lawsuit filings, former employees detailed how company leadership relaxed their safety commitments and revealed new information about OpenAI's hack on Hugging Face.",
    "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-19T07:29:05+00:00",
-   "summary": "Major League Baseball will no longer allow clubs to wear special uniforms or hats for Pride Night celebrations as the Los Angeles Dodgers and San Francisco Giants had been able to do since 2023, according to memo obtained by The Associated Press.",
-   "url": "https://www.npr.org/2026/12/19/g-s1-160537/mlb-commissioner-rob-manfred-sends-memo-to-clubs-that-special-pride-night-uniforms-no-longer-allowed",
    "breaking": false,
    "marked": false
   }
