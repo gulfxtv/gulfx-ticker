@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-19T23:45:57.619129+00:00",
+ "updated": "2026-12-20T00:17:17.896416+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -25,7 +25,7 @@
   "WJTV": {
    "status": "ok",
    "scope": "local",
-   "note": "10 items in feed, 0 in 6h window"
+   "note": "10 items in feed, 1 in 6h window"
   },
   "NPR News": {
    "status": "ok",
@@ -35,10 +35,40 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 12 in 6h window"
+   "note": "30 items in feed, 11 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "One killed, child injured in Rankin County shootout",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-20T00:11:21+00:00",
+   "summary": "BRANDON, Miss. (WJTV) - A Jackson man is charged with murder after a Saturday afternoon shooting in Rankin County left one man dead and an 11-year-old girl injured, Sheriff Bryan Bailey announced. Jimmy Antonia Blockman was arrested without incident at his Jackson home within hou",
+   "url": "https://www.wjtv.com/news/local-news/one-killed-child-injured-in-rankin-county-shootout/",
+   "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "MacKenzie Scott gifts $1 billion to Feeding America\u2019s hunger relief network",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-20T00:00:38+00:00",
+   "summary": "By JAMES POLLARD NEW YORK (AP) \u2014 Feeding America, the largest domestic network of hunger-relief groups in the United States, announced Tuesday a $1 billion gift from the philanthropist MacKenzie Scott. The nonprofit will spread the unrestricted funds across partners in its networ",
+   "url": "https://www.wxxv25.com/mackenzie-scott-gifts-1-billion-to-feeding-americas-hunger-relief-network/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "MSU professor receives national fellowship aimed at making offshore oil platforms safer",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-20T00:00:17+00:00",
+   "summary": "A Mississippi State University professor is receiving national recognition for research aimed at making offshore oil platforms safer. Mechanical Engineering Professor Gang Li is one of seven researchers selected for a national fellowship. Li plans to develop an artificial intelli",
+   "url": "https://www.wxxv25.com/msu-professor-receives-national-fellowship-aimed-at-making-offshore-oil-platforms-safer/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Long Beach Fieldhouse opens with training, pickleball and fun for all ages",
    "source": "WLOX",
@@ -180,22 +210,12 @@
    "marked": false
   },
   {
-   "title": "USM Awarded $5 Million in funding to support marine aquaculture industry",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-19T18:00:50+00:00",
-   "summary": "The United States Department of Commerce\u2019s economic development administration announced over $96 million in disaster supplemental funding awards. That money is going to six states that were impacted by storms and other natural disasters in 2023 and 2024. One of those affected ar",
-   "url": "https://www.wxxv25.com/usm-awarded-5-million-in-funding-to-support-marine-aquaculture-industry/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "For 120 runners, a spin through an IKEA store in London becomes a real marathon",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-19T18:00:23+00:00",
-   "summary": "By BRIAN MELLEY A long-running joke about a trip to IKEA turning into a marathon became a reality Sunday, and like on most trips to the world\u2019s largest furniture retailer, there was some assembly required. Competitors raced their way through a maze of assembled living rooms, bedr",
-   "url": "https://www.wxxv25.com/for-120-runners-a-spin-through-an-ikea-store-in-london-becomes-a-real-marathon/",
+   "title": "ICE prepares for nationwide arrests of Somali refugees following Rubio directive",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-19T23:56:26+00:00",
+   "summary": "ICE has asked officials at U.S. Citizenship and Immigration Services for a list of Somali immigrants who could be targeted for arrest and deportation under a directive issued by Secretary of State Marco Rubio.",
+   "url": "https://www.cbsnews.com/news/ice-prepares-for-nationwide-arrests-somali-refugees-following-rubio-directive/",
    "breaking": false,
    "marked": false
   },
@@ -316,26 +336,6 @@
    "published": "2026-12-19T18:28:00+00:00",
    "summary": "Secretary of State Marco Rubio has determined that thousands of Somalis admitted to the United States who have not acquired permanent residence status are a potential national security threat and may be deported.",
    "url": "https://www.cbsnews.com/news/marco-rubio-determines-somali-refugees-without-permanent-residence-national-security-risk-deported/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "4 arrests made in deadly campsite shooting",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T17:47:50+00:00",
-   "summary": "Four people have been arrested in connection with the fatal shooting\u200b of a 19-year-old college student last month at a campsite in the Florida Panhandle, sheriff's officials said.",
-   "url": "https://www.cbsnews.com/news/carey-vinson-florida-campsite-shooting-arrests/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Woman diagnosed with rare, painful condition after \"weird\" rash",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-19T17:46:12+00:00",
-   "summary": "Krista Sasek began experiencing strange symptoms in August 2025. It took months to learn why \u2014 and to make them stop.",
-   "url": "https://www.cbsnews.com/news/adult-onset-stills-disease-cleveland-clinic-chronic-pain-autoimmune/",
    "breaking": false,
    "marked": false
   }
