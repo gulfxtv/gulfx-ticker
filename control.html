@@ -523,7 +523,9 @@ const VIDEOS=[
  ['NOAA Swimming Crinoid','video/noaa-swimming-crinoid.mp4','NOAA Deep Gulf','NASA / NOAA'],
  ['NASA OSIRIS-REx Bennu','video/nasa-osiris-bennu.mp4','NASA','NASA / NOAA'],
  ['NASA Green Run Stennis','video/nasa-greenrun-stennis.mp4','NASA','NASA / NOAA'],
- ['NOAA Chaceon Crab','video/noaa-chaceon-crab.mp4','NOAA Deep Gulf','NASA / NOAA']];
+ ['NOAA Chaceon Crab','video/noaa-chaceon-crab.mp4','NOAA Deep Gulf','NASA / NOAA'],
+ ['NASA GOES-U Launch','video/nasa-goes-u-launch.mp4','NASA','NASA / NOAA'],
+ ['NOAA Methane Seep','video/noaa-methane-seep.mp4','NOAA Deep Gulf','NASA / NOAA']];
 function vidSeries(label,slug,n,group,cat,from){
  for(let i=(from||1);i<=(from||1)+n-1;i++)
   VIDEOS.push([label+' #'+i,'video/'+slug+'-'+String(i).padStart(2,'0')+'.mp4',group,cat]);}
