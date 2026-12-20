@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-20T19:47:20.616258+00:00",
+ "updated": "2026-12-20T20:16:37.306726+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -30,23 +30,53 @@
   "NPR News": {
    "status": "ok",
    "scope": "national",
-   "note": "10 items in feed, 3 in 6h window"
+   "note": "10 items in feed, 2 in 6h window"
   },
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 28 in 6h window"
+   "note": "30 items in feed, 26 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Murder suspect captured back at hospital after escape, authorities say",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-20T19:57:31+00:00",
+   "summary": "A murder suspect who escaped from an Atlanta hospital on Friday morning was apprehended back at the hospital Saturday.",
+   "url": "https://www.wlox.com/2026/12/20/murder-suspect-captured-back-hospital-after-escape-authorities-say/",
+   "breaking": true,
+   "marked": false
+  },
   {
    "title": "Fatal shooting on I-55 frontage road leaves one dead",
    "source": "WJTV",
    "scope": "local",
    "published": "2026-12-20T19:17:58+00:00",
-   "summary": "JACKSON, Miss. (WJTV) \u2014 One person is dead after a shooting early Sunday along the Interstate 55 Frontage Road, according to Capitol Police. Officers responded around 2:06 a.m. Dec. 20 to a report of a possible shooting and found a person suffering from a gunshot wound. The perso",
+   "summary": "JACKSON, Miss. (WJTV) \u2014 One person is dead after a shooting early Sunday along the Interstate 55 Frontage Road, according to Capitol Police. Officers responded around 2:06 a.m. Dec. 20 to a report of a possible shooting near the 4500 block of I-55 Frontage Road and found a person",
    "url": "https://www.wjtv.com/news/local-news/fatal-shooting-on-i-55-frontage-road-leaves-one-dead/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "FIFA announces Netflix wins US broadcast rights to the 2030 and 2034 men\u2019s World Cups",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-20T20:00:44+00:00",
+   "summary": "By JOE REEDY FIFA officially announced Thursday that Netflix won the U.S. rights to stream the 2030 and 2034 men\u2019s World Cups. News broke last Friday during the Women\u2019s World Cup draw that the streaming giant had secured the English- and Spanish-language rights. Fox Sports had ca",
+   "url": "https://www.wxxv25.com/fifa-announces-netflix-wins-us-broadcast-rights-to-the-2030-and-2034-mens-world-cups/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Keesler Air Force Base announces upcoming blood drives",
+   "source": "WXXV",
+   "scope": "local",
+   "published": "2026-12-20T20:00:31+00:00",
+   "summary": "Keesler Air Force Base is sharing where next week\u2019s blood drives will be taking place. On Monday, the drive will take place at the base\u2019s medical center from 8 a.m. until 1 p.m. On Tuesday, the Blood Center plays host from 8:30 to 2. If you miss that one, the Blood Center will al",
+   "url": "https://www.wxxv25.com/keesler-air-force-base-announces-upcoming-blood-drives/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -140,32 +170,22 @@
    "marked": false
   },
   {
-   "title": "Rotary Club of Picayune gives back to local families",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-20T14:00:49+00:00",
-   "summary": "PICAYUNE, Miss. (WXXV)- The Rotary Club of Picayune continued another annual tradition, distributing over 100 food baskets to local families for the holidays. The rotary club is also giving thanks to the National Technical Honor Society students and Mr. Raverty\u2019s auto services te",
-   "url": "https://www.wxxv25.com/rotary-club-of-picayune-gives-back-to-local-families/",
+   "title": "Full transcript of \"Face the Nation with Margaret Brennan,\" Dec. 20, 2026",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-20T20:04:17+00:00",
+   "summary": "On this \"Face the Nation with Margaret Brennan\" broadcast, Sens. John Kennedy and Bernie Sanders join Margaret Brennan.",
+   "url": "https://www.cbsnews.com/news/face-the-nation-full-transcript-12-20-2026/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "Melania Trump shares a fashion moment with a toddler during a holiday visit at a children\u2019s hospital",
-   "source": "WXXV",
-   "scope": "local",
-   "published": "2026-12-20T14:00:34+00:00",
-   "summary": "By DARLENE SUPERVILLE WASHINGTON (AP) \u2014 First lady Melania Trump went to a children\u2019s hospital on Tuesday to spread some holiday cheer and ended up sharing a fashion moment with a toddler. Trump was reading \u201cSanta Mouse,\u201d a children\u2019s book written by Michael Brown and published i",
-   "url": "https://www.wxxv25.com/melania-trump-shares-a-fashion-moment-with-a-toddler-during-a-holiday-visit-at-a-childrens-hospital/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\u2018My military career\u2019s f****** over\u2019: Airman found guilty in deadly wrong-way crash",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-20T13:57:47+00:00",
-   "summary": "Rahni Alasri was found guilty and sentenced after a 2025 wrong-way crash on Interstate 64 killed 29-year-old Alexander Whalen in St. Louis.",
-   "url": "https://www.wlox.com/2026/12/20/my-military-careers-f-over-airman-found-guilty-deadly-wrong-way-crash/",
+   "title": "Iran orders one-day government shutdown to save energy",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-20T19:57:48+00:00",
+   "summary": "The country, which is home to some of the world's largest gas reserves, has been grappling with gas and energy shortages in recent years \u2014 particularly in winter.",
+   "url": "https://www.cbsnews.com/news/iran-government-shutdown-save-energy-us-sanctions/",
    "breaking": false,
    "marked": false
   },
@@ -370,32 +390,12 @@
    "marked": false
   },
   {
-   "title": "Nature: Snow geese and trumpeter swans",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-20T15:30:15+00:00",
-   "summary": "We leave you this Sunday morning with snow geese and trumpeter swans at the Loess Bluffs National Wildlife Refuge in Missouri. Videographer: Keven Kjergaard.",
-   "url": "https://www.cbsnews.com/video/nature-snow-geese-and-trumpeter-swans/",
-   "breaking": false,
-   "marked": false
-  },
-  {
    "title": "12/20: Face The Nation",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-20T15:30:00+00:00",
    "summary": "This week on \"Face the Nation with Margaret Brennan,\" Sens. John Kennedy and Bernie Sanders join after a marathon overnight Senate sprint before Democrats take control of the chamber in January. Plus, as the number of measles cases nationwide nears 10,000, Wisconsin Health Secret",
    "url": "https://www.cbsnews.com/video/122026-face-the-nation/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senator-elect Adam Hamilton on \"knocking holes in the darkness\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-20T15:26:30+00:00",
-   "summary": "The minister of the largest Methodist congregation in the country, now heading to the U.S. Senate representing Kansas, speaks to the ability of all of us to overcome darkness through a focus on kindness and compassion for others.",
-   "url": "https://www.cbsnews.com/news/senator-elect-adam-hamilton-on-knocking-holes-in-the-darkness/",
    "breaking": false,
    "marked": false
   },
