@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-20T06:15:50.578635+00:00",
+ "updated": "2026-12-20T06:46:57.058434+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 7 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,20 +35,10 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 4 in 6h window"
   }
  },
  "items": [
-  {
-   "title": "4 more killed in latest U.S. strike on alleged drug boat in Caribbean",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-20T04:47:46+00:00",
-   "summary": "Four people were killed Saturday in the third U.S. military strike in as many days on an alleged drug-smuggling boat in Latin American waters, the Pentagon said.",
-   "url": "https://www.cbsnews.com/news/4-killed-u-s-strike-alleged-drug-boat-caribbean-pentagon/",
-   "breaking": true,
-   "marked": false
-  },
   {
    "title": "More than 200 vendors fill downtown Gulfport for Mistletoe and Main Street Christmas Festival",
    "source": "WLOX",
@@ -130,22 +120,22 @@
    "marked": false
   },
   {
-   "title": "Families and volunteers place wreaths at South Mississippi veterans\u2019 graves",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-20T00:37:28+00:00",
-   "summary": "Wreaths Across America ceremonies held in Long Beach and Waveland.",
-   "url": "https://www.wlox.com/2026/12/20/families-volunteers-place-wreaths-south-mississippi-veterans-graves/",
+   "title": "Serbia seeks international help in explosives blast probe",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-20T06:37:04+00:00",
+   "summary": "Serbian officials have not ruled out sabotage as a possible explanation for the explosion.",
+   "url": "https://www.cbsnews.com/news/serbia-explosion-factory-tnt-sabotage/",
    "breaking": false,
    "marked": false
   },
   {
-   "title": "\u2018TOTAL LOSS\u2019: Harrison County Fire crews respond to mobile home fire, chief says",
-   "source": "WLOX",
-   "scope": "local",
-   "published": "2026-12-20T00:30:05+00:00",
-   "summary": "Harrison County Fire Chief Pat Sullivan said crews worked the fire, which was on Northrup Cuevas Road at about 10:30 a.m.",
-   "url": "https://www.wlox.com/2026/12/20/total-loss-harrison-county-fire-crews-respond-mobile-home-fire-chief-says/",
+   "title": "Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-20T06:27:11+00:00",
+   "summary": "Thousands of anti-government protesters in Israel blocked a major highway and lit bonfires on Saturday night in their largest rally yet since Prime Minister Gadi Eisenkot took office earlier this month, while authorities stepped up warnings against protest violence targeting Arab",
+   "url": "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot",
    "breaking": false,
    "marked": false
   },
@@ -160,22 +150,22 @@
    "marked": false
   },
   {
+   "title": "4 more killed in latest U.S. strike on alleged drug boat in Caribbean",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-20T04:47:46+00:00",
+   "summary": "Four people were killed Saturday in the third U.S. military strike in as many days on an alleged drug-smuggling boat in Latin American waters, the Pentagon said.",
+   "url": "https://www.cbsnews.com/news/4-killed-u-s-strike-alleged-drug-boat-caribbean-pentagon/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Thousands of anti-government protesters rally in Tel Aviv",
    "source": "CBS News",
    "scope": "national",
    "published": "2026-12-20T01:06:20+00:00",
    "summary": "Thousands of right-wing anti-government protesters gathered on Saturday night in central Tel Aviv for their largest rally yet since new Israeli Prime Minister Gadi Eisenkot took office earlier this month.",
    "url": "https://www.cbsnews.com/news/israel-anti-government-protest-tel-aviv-netanyahu-eisenkot/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-20T00:38:41+00:00",
-   "summary": "Gannon Van Dyke faces up to 20 years in federal prison for a single count of wire fraud after using classified information to profit from bets on a prediction market platform.",
-   "url": "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
    "breaking": false,
    "marked": false
   }
