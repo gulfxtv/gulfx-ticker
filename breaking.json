@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-20T11:46:18.170861+00:00",
+ "updated": "2026-12-20T12:16:27.298610+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 3 in 6h window"
+   "note": "30 items in feed, 4 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Mississippi legislators hoard reserve funds and neglect the state\u2019s needs",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-20T12:00:00+00:00",
+   "summary": "Mississippi legislators and Gov. Tate Reeves have neglected many state needs while the revenue has been and is available with $2.2 billion in reserve funds,",
+   "url": "https://mississippitoday.org/2026/12/20/mississippi-legislators-hoard-reserve-funds-neglect-states-needs/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Missing grandmother\u2019s body found in submerged car days after she sent \u2018I\u2019m drowning\u2019 text",
    "source": "WLOX",
@@ -60,12 +70,12 @@
    "marked": false
   },
   {
-   "title": "What to know about Trump Accounts \u2014 and its $1,000 gift",
-   "source": "NPR News",
+   "title": "Top U.S. posts at U.N. about to be vacant amid turmoil, harassment allegations",
+   "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-20T10:00:00+00:00",
-   "summary": "Some parents are leaving accounts unclaimed because of the association with President Trump and privacy concerns.",
-   "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+   "published": "2026-12-20T12:15:01+00:00",
+   "summary": "The ex-U.N. ambassador is about to be White House press secretary and his deputy has been fired. A third Trump administration official at the U.N. has been under scrutiny over complaints of harassment.",
+   "url": "https://www.cbsnews.com/news/us-posts-united-nations-vacant-turmoil-racist-sexist-harassment-diplomat/",
    "breaking": false,
    "marked": false
   },
@@ -76,6 +86,16 @@
    "published": "2026-12-20T10:00:00+00:00",
    "summary": "Residents of Guam, American Samoa, Northern Mariana Islands, U.S. Virgin Islands, Puerto Rico and Washington, D.C., contribute to the economy and serve in the military, but have no vote in Congress.",
    "url": "https://www.npr.org/2026/12/20/nx-s1-6043192/nonvoting-members-congress",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "What to know about Trump Accounts \u2014 and its $1,000 gift",
+   "source": "NPR News",
+   "scope": "national",
+   "published": "2026-12-20T10:00:00+00:00",
+   "summary": "Some parents are leaving accounts unclaimed because of the association with President Trump and privacy concerns.",
+   "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
    "breaking": false,
    "marked": false
   },
