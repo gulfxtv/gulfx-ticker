@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-20T20:46:29.530291+00:00",
+ "updated": "2026-12-20T21:16:27.565332+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 5 in 6h window"
+   "note": "20 items in feed, 7 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 25 in 6h window"
+   "note": "30 items in feed, 22 in 6h window"
   }
  },
  "items": [
@@ -50,13 +50,23 @@
    "marked": false
   },
   {
-   "title": "Fatal shooting on I-55 frontage road leaves one dead",
-   "source": "WJTV",
+   "title": "Golden Nugget Biloxi donates more than $35k to local charities for the holidays",
+   "source": "WLOX",
    "scope": "local",
-   "published": "2026-12-20T19:17:58+00:00",
-   "summary": "JACKSON, Miss. (WJTV) \u2014 One person is dead after a shooting early Sunday along the Interstate 55 Frontage Road, according to Capitol Police. Officers responded around 2:06 a.m. Dec. 20 to a report of a possible shooting near the 4500 block of I-55 Frontage Road and found a person",
-   "url": "https://www.wjtv.com/news/local-news/fatal-shooting-on-i-55-frontage-road-leaves-one-dead/",
-   "breaking": true,
+   "published": "2026-12-20T20:58:24+00:00",
+   "summary": "Chett Harrison, giving manager of Golden Nugget Casino Biloxi, said giving back to the community is important to the identity of the casino.",
+   "url": "https://www.wlox.com/2026/12/20/golden-nugget-biloxi-donates-more-than-35k-local-charities-holidays/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Orange Grove Mardi Gras parade returns after 10 years",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-20T20:51:30+00:00",
+   "summary": "Organizers are accepting registrations through Jan. 3 for the Jan. 16 parade.",
+   "url": "https://www.wlox.com/2026/12/20/orange-grove-mardi-gras-parade-returns-after-10-years/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -96,6 +106,16 @@
    "published": "2026-12-20T20:00:31+00:00",
    "summary": "Keesler Air Force Base is sharing where next week\u2019s blood drives will be taking place. On Monday, the drive will take place at the base\u2019s medical center from 8 a.m. until 1 p.m. On Tuesday, the Blood Center plays host from 8:30 to 2. If you miss that one, the Blood Center will al",
    "url": "https://www.wxxv25.com/keesler-air-force-base-announces-upcoming-blood-drives/",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Fatal shooting on I-55 frontage road leaves one dead",
+   "source": "WJTV",
+   "scope": "local",
+   "published": "2026-12-20T19:17:58+00:00",
+   "summary": "JACKSON, Miss. (WJTV) \u2014 One person is dead after a shooting early Sunday along the Interstate 55 Frontage Road, according to Capitol Police. Officers responded around 2:06 a.m. Dec. 20 to a report of a possible shooting near the 4500 block of I-55 Frontage Road and found a person",
+   "url": "https://www.wjtv.com/news/local-news/fatal-shooting-on-i-55-frontage-road-leaves-one-dead/",
    "breaking": false,
    "marked": false
   },
@@ -416,26 +436,6 @@
    "published": "2026-12-20T15:30:00+00:00",
    "summary": "This week on \"Face the Nation with Margaret Brennan,\" Sens. John Kennedy and Bernie Sanders join after a marathon overnight Senate sprint before Democrats take control of the chamber in January. Plus, as the number of measles cases nationwide nears 10,000, Wisconsin Health Secret",
    "url": "https://www.cbsnews.com/video/122026-face-the-nation/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "Senate burns the midnight oil in last gasp of 119th Congress",
-   "source": "NPR News",
-   "scope": "national",
-   "published": "2026-12-20T15:23:20+00:00",
-   "summary": "The Senate wrapped up work for the year in the early hours of Sunday morning. They approved a federal overhaul for college sports but did not pass an annual defense bill.",
-   "url": "https://www.npr.org/2026/12/20/nx-s1-6086783/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\"Dune: Part Three\" director Denis Villeneuve on becoming a filmmaker: \"It was not supposed to happen\"",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-20T15:11:00+00:00",
-   "summary": "Growing up in Quebec, Denis Villeneuve was a self-described \"nerd\" who dreamed of making science fiction films set on other worlds. He has now completed his third film in the blockbuster \"Dune\" trilogy based on Frank Herbert's classic books.",
-   "url": "https://www.cbsnews.com/news/dune-part-three-director-denis-villeneuve/",
    "breaking": false,
    "marked": false
   }
