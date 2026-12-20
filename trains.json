@@ -1,6 +1,6 @@
 {
  "source": "Schedule: Amtrak Mardi Gras Service timetable \u2022 Live status: Amtrak data via Amtraker (amtraker.com)",
- "updated": "2026-12-20T02:14:39.648390+00:00",
+ "updated": "2026-12-20T02:44:31.888066+00:00",
  "trains": [
   {
    "num": "23",
@@ -90,31 +90,7 @@
      "time": "6:26 PM"
     }
    ],
-   "live": {
-    "state": "Completed",
-    "msg": " ",
-    "lat": 29.95149,
-    "lon": -90.08742,
-    "speed": 0,
-    "lastDep": {
-     "name": "Bay St. Louis",
-     "time": "6:26 PM",
-     "lateMin": 0
-    },
-    "lateMin": 0,
-    "nextStop": {
-     "name": "New Orleans",
-     "eta": "8:13 PM",
-     "sched": "8:13 PM",
-     "lateMin": 0
-    },
-    "dest": {
-     "name": "New Orleans",
-     "eta": "8:13 PM",
-     "sched": "8:13 PM",
-     "lateMin": 0
-    }
-   }
+   "live": null
   },
   {
    "num": "26",
@@ -147,27 +123,26 @@
    "live": {
     "state": "Active",
     "msg": " ",
-    "lat": 30.37637,
-    "lon": -88.60434,
-    "speed": 59,
-    "next": "Next Coast stop: Pascagoula",
+    "lat": 30.57096,
+    "lon": -88.15717,
+    "speed": 80,
     "lastDep": {
-     "name": "Biloxi",
-     "time": "7:50 PM",
-     "lateMin": 9
-    },
-    "lateMin": 5,
-    "nextStop": {
      "name": "Pascagoula",
-     "eta": "8:11 PM",
-     "sched": "8:06 PM",
-     "lateMin": 5
+     "time": "8:15 PM",
+     "lateMin": 7
+    },
+    "lateMin": 0,
+    "nextStop": {
+     "name": "Mobile",
+     "eta": "9:14 PM",
+     "sched": "9:14 PM",
+     "lateMin": 0
     },
     "dest": {
      "name": "Mobile",
-     "eta": "8:55 PM",
+     "eta": "9:14 PM",
      "sched": "9:14 PM",
-     "lateMin": -19
+     "lateMin": 0
     }
    }
   }
