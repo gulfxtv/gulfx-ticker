@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-20T20:16:37.306726+00:00",
+ "updated": "2026-12-20T20:46:29.530291+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 4 in 6h window"
+   "note": "20 items in feed, 5 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -20,7 +20,7 @@
   "Mississippi Today": {
    "status": "ok",
    "scope": "local",
-   "note": "12 items in feed, 0 in 6h window"
+   "note": "12 items in feed, 1 in 6h window"
   },
   "WJTV": {
    "status": "ok",
@@ -35,7 +35,7 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 26 in 6h window"
+   "note": "30 items in feed, 25 in 6h window"
   }
  },
  "items": [
@@ -57,6 +57,26 @@
    "summary": "JACKSON, Miss. (WJTV) \u2014 One person is dead after a shooting early Sunday along the Interstate 55 Frontage Road, according to Capitol Police. Officers responded around 2:06 a.m. Dec. 20 to a report of a possible shooting near the 4500 block of I-55 Frontage Road and found a person",
    "url": "https://www.wjtv.com/news/local-news/fatal-shooting-on-i-55-frontage-road-leaves-one-dead/",
    "breaking": true,
+   "marked": false
+  },
+  {
+   "title": "Senate confirms Mississippi attorney to 5th US Circuit Court of Appeals",
+   "source": "Mississippi Today",
+   "scope": "local",
+   "published": "2026-12-20T20:28:47+00:00",
+   "summary": "The U.S. Senate has confirmed Mississippi attorney Todd Butler to the 5th U.S. Circuit Court of Appeals, which hears cases from Mississippi, Louisiana and Texas.",
+   "url": "https://mississippitoday.org/2026/12/20/senate-confirms-mississippi-attorney-to-5th-us-circuit-court-of-appeals/?utm_medium=rss",
+   "breaking": false,
+   "marked": false
+  },
+  {
+   "title": "Mississippi Power\u2019s \u201812 Days of Savings\u2019 gives ways to save energy and money",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-20T20:18:09+00:00",
+   "summary": "Mississippi Power is giving customers ways to save as the company urges \u201c12 Days of Savings\u201d on its social media channels.",
+   "url": "https://www.wlox.com/2026/12/20/mississippi-powers-12-days-savings-gives-ways-save-energy-money/",
+   "breaking": false,
    "marked": false
   },
   {
@@ -416,26 +436,6 @@
    "published": "2026-12-20T15:11:00+00:00",
    "summary": "Growing up in Quebec, Denis Villeneuve was a self-described \"nerd\" who dreamed of making science fiction films set on other worlds. He has now completed his third film in the blockbuster \"Dune\" trilogy based on Frank Herbert's classic books.",
    "url": "https://www.cbsnews.com/news/dune-part-three-director-denis-villeneuve/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "\"Dune: Part Three\" director Denis Villeneuve",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-20T15:08:00+00:00",
-   "summary": "Growing up in Quebec, Denis Villeneuve dreamed of making science fiction films set on other worlds. And now he has completed his third film in the \"Dune\" trilogy based on Frank Herbert's classic books. Correspondent Tracy Smith talks with Villeneuve about his journey to the peak ",
-   "url": "https://www.cbsnews.com/video/dune-part-three-director-denis-villeneuve/",
-   "breaking": false,
-   "marked": false
-  },
-  {
-   "title": "The power of Kirk Franklin's message",
-   "source": "CBS News",
-   "scope": "national",
-   "published": "2026-12-20T14:55:00+00:00",
-   "summary": "By fusing hip hop and gospel, Kirk Franklin's blend of modern music and raw vulnerability has found crossover success, while collecting 20 Grammys. He talks about his struggles and troubled childhood, and taking risks in his music.",
-   "url": "https://www.cbsnews.com/news/the-power-of-kirk-franklins-message/",
    "breaking": false,
    "marked": false
   }
