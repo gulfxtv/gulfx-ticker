@@ -1,6 +1,6 @@
 {
  "source": "Local + national news RSS (WLOX, WXXV, Mississippi Today, WJTV, NPR News, CBS News) \u2014 headlines, summaries and times are the feeds' own",
- "updated": "2026-12-20T12:46:22.869137+00:00",
+ "updated": "2026-12-20T13:17:31.795779+00:00",
  "gate": {
   "collect_window_hours": 6,
   "scene_max_age_hours": 3,
@@ -10,7 +10,7 @@
   "WLOX": {
    "status": "ok",
    "scope": "local",
-   "note": "20 items in feed, 2 in 6h window"
+   "note": "20 items in feed, 3 in 6h window"
   },
   "WXXV": {
    "status": "ok",
@@ -35,10 +35,20 @@
   "CBS News": {
    "status": "ok",
    "scope": "national",
-   "note": "30 items in feed, 4 in 6h window"
+   "note": "30 items in feed, 5 in 6h window"
   }
  },
  "items": [
+  {
+   "title": "Chilly weekend gives way to storm chances before a colder Christmas",
+   "source": "WLOX",
+   "scope": "local",
+   "published": "2026-12-20T12:50:40+00:00",
+   "summary": "South Mississippi has a mostly dry weekend ahead, but a midweek storm system could bring strong storms before a chilly holiday.",
+   "url": "https://www.wlox.com/2026/12/19/chilly-weekend-gives-way-storm-chances-before-colder-christmas/",
+   "breaking": false,
+   "marked": false
+  },
   {
    "title": "Mississippi legislators hoard reserve funds and neglect the state\u2019s needs",
    "source": "Mississippi Today",
@@ -70,10 +80,20 @@
    "marked": false
   },
   {
+   "title": "Thousands of anti-government protesters rally in Tel Aviv",
+   "source": "CBS News",
+   "scope": "national",
+   "published": "2026-12-20T12:51:53+00:00",
+   "summary": "Thousands of right-wing anti-government protesters gathered on Saturday night in central Tel Aviv for their largest rally yet since new Israeli Prime Minister Gadi Eisenkot took office earlier this month.",
+   "url": "https://www.cbsnews.com/news/israel-anti-government-protest-tel-aviv-netanyahu-eisenkot/",
+   "breaking": false,
+   "marked": false
+  },
+  {
    "title": "Timoth\u00e9e Chalamet calls for AI guardrails on SNL appearance",
    "source": "CBS News",
    "scope": "national",
-   "published": "2026-12-20T12:43:50+00:00",
+   "published": "2026-12-20T12:48:32+00:00",
    "summary": "The star of \"Dune\" made the appeal in an impassioned speech that included an on-air expletive.",
    "url": "https://www.cbsnews.com/news/timothee-chalamet-snl-ai-guardrails-saturday-night-live/",
    "breaking": false,
